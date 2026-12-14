@@ -15,33 +15,33 @@
 <circle cx="114.8" cy="355.2" r="3"/>
 <circle cx="845.2" cy="355.2" r="3"/>
 </g>
-<circle cx="505.5" cy="313.0" r="13" fill="#d7263d" stroke="#ffffff" stroke-width="2"/>
-<text x="505.5" y="318.0" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">24</text>
-<circle cx="620.8" cy="341.1" r="8" fill="#d7263d" stroke="#ffffff" stroke-width="2"/>
-<circle cx="486.2" cy="404.5" r="13" fill="#d7263d" stroke="#ffffff" stroke-width="2"/>
-<text x="486.2" y="409.5" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">10</text>
-<circle cx="604.1" cy="195.9" r="8" fill="#d7263d" stroke="#ffffff" stroke-width="2"/>
-<circle cx="509.0" cy="451.1" r="13" fill="#71c7e8" stroke="#ffffff" stroke-width="2"/>
-<text x="509.0" y="456.1" font-size="14" font-weight="700" text-anchor="middle" fill="#10202a">19</text>
-<circle cx="555.7" cy="275.1" r="13" fill="#71c7e8" stroke="#ffffff" stroke-width="2"/>
-<text x="555.7" y="280.1" font-size="14" font-weight="700" text-anchor="middle" fill="#10202a">21</text>
-<circle cx="509.0" cy="62.2" r="13" fill="#d7263d" stroke="#ffffff" stroke-width="2"/>
-<text x="509.0" y="67.2" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
-<circle cx="480.9" cy="265.4" r="13" fill="#71c7e8" stroke="#ffffff" stroke-width="2"/>
-<text x="480.9" y="270.4" font-size="14" font-weight="700" text-anchor="middle" fill="#10202a">18</text>
-<circle cx="468.6" cy="160.7" r="13" fill="#71c7e8" stroke="#ffffff" stroke-width="2"/>
-<text x="468.6" y="165.7" font-size="14" font-weight="700" text-anchor="middle" fill="#10202a">7</text>
-<circle cx="435.1" cy="441.4" r="8" fill="#e8c84a" stroke="#ffffff" stroke-width="2"/>
-<circle cx="446.6" cy="359.6" r="13" fill="#71c7e8" stroke="#ffffff" stroke-width="2"/>
-<text x="446.6" y="364.6" font-size="14" font-weight="700" text-anchor="middle" fill="#10202a">42</text>
-<text x="505.5" y="344.0" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Fletcher</text>
-<text x="486.2" y="435.5" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Rooney</text>
-<text x="509.0" y="482.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Nasri</text>
-<text x="555.7" y="306.1" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Silva</text>
-<text x="509.0" y="93.2" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Evra</text>
-<text x="480.9" y="296.4" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Barry</text>
-<text x="468.6" y="191.7" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Milner</text>
-<text x="446.6" y="390.6" font-size="15" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Toure</text>
+<circle cx="505.5" cy="313.0" r="15" fill="#d7263d" stroke="#ffffff" stroke-width="2"/>
+<text x="505.5" y="319.0" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">24</text>
+<circle cx="620.8" cy="341.1" r="9" fill="#d7263d" stroke="#ffffff" stroke-width="2"/>
+<circle cx="486.2" cy="404.5" r="15" fill="#d7263d" stroke="#ffffff" stroke-width="2"/>
+<text x="486.2" y="410.5" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">10</text>
+<circle cx="604.1" cy="195.9" r="9" fill="#d7263d" stroke="#ffffff" stroke-width="2"/>
+<circle cx="509.0" cy="451.1" r="15" fill="#71c7e8" stroke="#ffffff" stroke-width="2"/>
+<text x="509.0" y="457.1" font-size="16" font-weight="700" text-anchor="middle" fill="#10202a">19</text>
+<circle cx="555.7" cy="275.1" r="15" fill="#71c7e8" stroke="#ffffff" stroke-width="2"/>
+<text x="555.7" y="281.1" font-size="16" font-weight="700" text-anchor="middle" fill="#10202a">21</text>
+<circle cx="509.0" cy="62.2" r="15" fill="#d7263d" stroke="#ffffff" stroke-width="2"/>
+<text x="509.0" y="68.2" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<circle cx="480.9" cy="265.4" r="15" fill="#71c7e8" stroke="#ffffff" stroke-width="2"/>
+<text x="480.9" y="271.4" font-size="16" font-weight="700" text-anchor="middle" fill="#10202a">18</text>
+<circle cx="468.6" cy="160.7" r="15" fill="#71c7e8" stroke="#ffffff" stroke-width="2"/>
+<text x="468.6" y="166.7" font-size="16" font-weight="700" text-anchor="middle" fill="#10202a">7</text>
+<circle cx="435.1" cy="441.4" r="9" fill="#e8c84a" stroke="#ffffff" stroke-width="2"/>
+<circle cx="446.6" cy="359.6" r="15" fill="#71c7e8" stroke="#ffffff" stroke-width="2"/>
+<text x="446.6" y="365.6" font-size="16" font-weight="700" text-anchor="middle" fill="#10202a">42</text>
+<text x="505.5" y="348.0" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Fletcher</text>
+<text x="486.2" y="439.5" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Rooney</text>
+<text x="509.0" y="486.1" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Nasri</text>
+<text x="555.7" y="310.1" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Silva</text>
+<text x="509.0" y="97.2" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Evra</text>
+<text x="480.9" y="300.4" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Barry</text>
+<text x="468.6" y="195.7" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Milner</text>
+<text x="446.6" y="394.6" font-size="18" font-weight="600" text-anchor="middle" fill="#ffffff" stroke="#0f1a14" stroke-width="3" paint-order="stroke">Toure</text>
 <circle cx="599.7" cy="194.2" r="6" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
 <circle cx="33" cy="28" r="9" fill="#71c7e8" stroke="#ffffff" stroke-width="2"/>
 <text x="50" y="34" font-size="18" fill="#ffffff">Manchester City</text>
