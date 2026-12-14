@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="One broadcast tracking chain, sport by sport: football works today, the rest is a plan.">
+<title>One tracking chain, sport by sport</title>
+<style>
+:root{--paper:#f5f6f3;--card:#fff;--ink:#16201c;--mute:#5a6862;--rule:#dfe4e0;--acc:#1f6b4d;--acc2:#e6f0eb;
+ --on:#1f6b4d;--close:#b58a12;--off:#b3261e;--track:#e3e8e5;--flood:#1f6b4d;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--paper:#0e1513;--card:#151e1b;--ink:#e6ece8;--mute:#97a69f;--rule:#26332e;
+ --acc:#5fbf93;--acc2:#1b2b25;--on:#5fbf93;--close:#d9b44a;--off:#ef6b62;--track:#24302c;--flood:#5fbf93}}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1080px;margin:0 auto;padding:56px 20px 72px;display:flex;flex-direction:column;gap:88px}
+section,header{display:flex;flex-direction:column;gap:18px;min-width:0}
+h1,h2,h3{margin:0;letter-spacing:-.015em;font-weight:750;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.4vw,3.6rem);line-height:1.05;max-width:20ch}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15}
+h3{font-size:1.08rem;line-height:1.3}
+p{margin:0}a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.kicker{font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.lead{font-size:1.18rem;max-width:62ch}
+.who{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--mute);font-weight:500}
+.sub{color:var(--mute);max-width:62ch}
+.small{font-size:.86rem;color:var(--mute);max-width:80ch}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
+.tile{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.tile b{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1;font-weight:800;letter-spacing:-.02em;color:var(--acc);font-variant-numeric:tabular-nums}
+.tile span{font-size:.92rem;color:var(--mute);line-height:1.35}
+/* map (copied from the detailed page) */
+#plmap-sec{gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-weight:500;padding:6px 14px;border-radius:5px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.chips button,.seg button{font-size:.84rem;padding:4px 11px;border-radius:999px;line-height:1.4}
+#plmap-matches button{font-weight:600;white-space:normal;max-width:100%}
+.mapsel{display:none;font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--rule);background:var(--card);color:var(--ink);max-width:100%}
+.mapwrap{position:relative}
+canvas{display:block;width:100%;height:auto}
+#plmap{max-width:100%;border-radius:12px;touch-action:manipulation}
+.tip{position:absolute;pointer-events:none;background:rgba(10,18,15,.92);color:#fff;font-size:.82rem;padding:4px 9px;border-radius:5px;white-space:nowrap;transform:translate(-50%,-130%)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:.93rem}
+.ctrl{gap:10px}
+.ctrl .chk{font-size:.84rem;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.ctrl .play{min-width:76px;font-weight:700;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--rule);border-radius:999px;background:var(--card)}
+.seg button{border:0}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--acc);height:28px}
+input[type=checkbox]{accent-color:var(--acc)}
+.clock{font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums;min-width:64px}
+.legend{font-size:.86rem;color:var(--mute);justify-content:flex-end;margin:0}
+.key{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin:0 4px 0 10px;border:1px solid rgba(0,0,0,.35)}
+.stretchrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.rowlab{font-size:.84rem;font-weight:600;color:var(--mute)}
+.clocklab{font-size:.78rem;color:var(--mute);margin-left:auto}
+#plmap-title{font-size:1.15rem}
+/* how it works */
+ol.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;counter-reset:s}
+ol.flow li{counter-increment:s;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+ol.flow li::before{content:counter(s);font-weight:800;font-size:.85rem;color:var(--acc)}
+ol.flow svg{width:28px;height:28px;color:var(--acc);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ol.flow p{font-size:.92rem;color:var(--mute);line-height:1.45}
+ol.flow strong.n{font-size:.92rem;color:var(--acc);font-weight:700;line-height:1.35;margin-top:auto}
+/* charts */
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.chart{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px;margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.chart.wide{grid-column:1/-1}.chart.wide>svg{max-width:520px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.c-lab{fill:var(--ink);font-size:14px}.c-val{fill:var(--ink);font-size:14px;font-weight:700}.c-mute{fill:var(--mute);font-size:13px}
+.c-in{fill:#fff;font-size:13px;font-weight:700}
+.c-track{fill:var(--track)}.c-acc{fill:var(--acc)}.c-on{fill:var(--on)}.c-close{fill:var(--close)}.c-off{fill:var(--off)}
+.chart rect.hit:hover,.chart g:hover>rect{opacity:.85}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.86rem;color:var(--mute)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.pm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pm-card{min-width:0}.pm-card h4{margin:0 0 8px;font-size:.95rem}
+.pm-pitch{width:100%;height:auto;display:block;border-radius:8px;background:#1e4a38}
+.pm-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+/* how good */
+.good{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.good div{background:var(--acc2);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.good b{font-size:1.6rem;line-height:1.05;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+.good span{font-size:.84rem;line-height:1.35}
+/* can / cannot */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.three>div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.three ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+.three>div:first-child{border-top:4px solid var(--acc)}
+footer{border-top:1px solid var(--rule);padding-top:20px;font-size:.9rem;color:var(--mute);display:flex;flex-direction:column;gap:10px}
+@media (max-width:900px){.three{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.charts,.pm-grid,.pm-bars{grid-template-columns:1fr}}
+@media (max-width:640px){main{padding:32px 14px 56px;gap:64px}
+ #plmap-matches,#plmap-tabs{display:none}.mapsel{display:block;width:100%}
+ .ctrl input[type=range]{order:5;flex-basis:100%}.ctrl .clocklab{order:6;margin-left:0}.ctrl .clock{order:7}
+ .tile{padding:14px}.chart{padding:14px}}
+
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sport{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sport.live{border-top:4px solid var(--acc)}
+.sport svg{width:100%;height:auto;display:block;color:var(--mute);fill:none;stroke:currentColor;stroke-width:.35}
+.sport.live svg{color:var(--acc)}
+.sport ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.pill{align-self:flex-start;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--mute)}
+.live .pill{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.btn{margin-top:auto;align-self:flex-start;font-weight:700;font-size:.9rem;padding:6px 14px;border-radius:6px;border:1px solid var(--acc);text-decoration:none}
+.live .btn{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+table.mx{border-collapse:collapse;width:100%;max-width:720px;font-size:.92rem;background:var(--card);border-radius:12px;overflow:hidden}
+.mx th,.mx td{border-bottom:1px solid var(--rule);padding:9px 6px;text-align:center}
+.mx th:first-child,.mx td:first-child{text-align:left;padding-left:14px}
+.mx thead th{font-size:.8rem;color:var(--mute)}
+.mk{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px}
+.mk-b{background:var(--acc)}.mk-s{border:2px solid var(--acc)}.mk-n{background:var(--close);border-radius:3px}
+.mk-x{width:14px;height:2px;border-radius:0;background:var(--mute);vertical-align:3px}
+.lg .mk{margin-right:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ol.road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:r}
+ol.road li{counter-increment:r;position:relative;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+ol.road li::before{content:counter(r);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--paper);font-weight:800;font-size:.85rem}
+ol.road li:not(:last-child)::after{content:"";position:absolute;top:28px;right:-12px;width:12px;border-top:2px solid var(--acc)}
+ol.road p{font-size:.92rem;color:var(--mute);line-height:1.45}
+@media (max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.board,ol.road{grid-template-columns:1fr}ol.road li:not(:last-child)::after{display:none}
+ .mx th,.mx td{padding:8px 3px}.mx th:first-child,.mx td:first-child{padding-left:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="kicker">Tracking from TV footage</p><h1>One tracking chain, sport by sport</h1><p class="lead">I want to turn an ordinary TV broadcast into positions on the playing surface, with no stadium cameras. Football is working today. The same six steps carry over to other sports, and this page says where each sport stands.</p><p class="who"><span>Built by Neel Shah</span><a href="mailto:neeljshah22@gmail.com">neeljshah22@gmail.com</a><a href="https://github.com/neeljshah/court-vision">github.com/neeljshah/court-vision</a></p></header>
+<section><h2>Where each sport stands</h2><div class="board"><div class="sport live"><h3>Football</h3><span class="pill">Working sample</span><svg viewBox="-2 -2 109 72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Football pitch, 105 by 68 metres"><title>Football pitch, 105 by 68 metres</title><rect x="0" y="0" width="105" height="68"/><line x1="52.5" y1="0" x2="52.5" y2="68"/><circle cx="52.5" cy="34" r="9.2"/><rect x="0" y="13.9" width="16.5" height="40.3"/><rect x="0" y="24.9" width="5.5" height="18.3"/><rect x="88.5" y="13.9" width="16.5" height="40.3"/><rect x="99.5" y="24.9" width="5.5" height="18.3"/></svg><ul><li>7 full broadcasts processed start to finish.</li><li>511 of 556 people found in wide shots.</li><li>165 of 167 readable shirt numbers matched.</li></ul><a class="btn" href="../soccer-tracking/">Open the football page</a></div><div class="sport"><h3>Basketball</h3><span class="pill">Earlier pipeline, paused</span><svg viewBox="-2 -2 32.6 19.2" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Basketball court, 28.65 by 15.24 metres"><title>Basketball court, 28.65 by 15.24 metres</title><rect x="0" y="0" width="28.6" height="15.2"/><line x1="14.3" y1="0" x2="14.3" y2="15.2"/><circle cx="14.3" cy="7.6" r="1.8"/><rect x="0" y="5.2" width="5.8" height="4.9"/><circle cx="1.6" cy="7.6" r="0.2"/><line x1="0" y1="0.9" x2="4.3" y2="0.9"/><line x1="0" y1="14.3" x2="4.3" y2="14.3"/><path d="M4.3 0.9A7.2 7.2 0 0 1 4.3 14.3"/><rect x="22.8" y="5.2" width="5.8" height="4.9"/><circle cx="27" cy="7.6" r="0.2"/><line x1="28.6" y1="0.9" x2="24.3" y2="0.9"/><line x1="28.6" y1="14.3" x2="24.3" y2="14.3"/><path d="M24.3 0.9A7.2 7.2 0 0 0 24.3 14.3"/></svg><ul><li>An earlier pipeline turned basketball broadcast video into court positions: a detector, a camera fit to the court lines, a tracker and player re-identification.</li><li>It has been paused since 2026-09-17.</li><li>Its audit accepted no game as coordinate-quality evidence, and the tracked features showed no measured forecast lift.</li></ul><a class="btn" href="https://github.com/neeljshah/court-vision/blob/master/docs/TRACKING.md">Read the audit</a></div><div class="sport"><h3>Tennis</h3><span class="pill">Planned</span><svg viewBox="-2 -2 27.8 15" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tennis court, 23.77 by 10.97 metres"><title>Tennis court, 23.77 by 10.97 metres</title><rect x="0" y="0" width="23.8" height="11"/><line x1="0" y1="1.4" x2="23.8" y2="1.4"/><line x1="0" y1="9.6" x2="23.8" y2="9.6"/><line x1="11.9" y1="-0.9" x2="11.9" y2="11.9"/><line x1="5.5" y1="1.4" x2="5.5" y2="9.6"/><line x1="18.3" y1="1.4" x2="18.3" y2="9.6"/><line x1="5.5" y1="5.5" x2="18.3" y2="5.5"/></svg><ul><li>Nothing built yet.</li><li>A good next sport: one fixed main camera, a small court with clear lines, and two or four players.</li><li>The hard part is the ball, which is small and fast.</li></ul></div><div class="sport"><h3>Baseball</h3><span class="pill">Planned</span><svg viewBox="-2 -2 64 50" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Baseball infield, bases 27.43 metres apart"><title>Baseball infield, bases 27.43 metres apart</title><path d="M30 44 L49.4 24.6 L30 5.2 L10.6 24.6Z"/><line x1="30" y1="44" x2="60" y2="14"/><line x1="30" y1="44" x2="0" y2="14"/><circle cx="30" cy="25.6" r="2.7"/><rect x="29.4" y="43.4" width="1.2" height="1.2"/><rect x="48.8" y="24" width="1.2" height="1.2"/><rect x="29.4" y="4.6" width="1.2" height="1.2"/><rect x="10" y="24" width="1.2" height="1.2"/></svg><ul><li>Nothing built yet.</li><li>The hard part: many camera angles and few wide shots of the whole field.</li><li>A sensible first target is pitch location and the batter and pitcher view from the centre-field camera.</li></ul></div></div><p class="small">Planned means not started. The notes on tennis and baseball are my assessment, not results.</p></section>
+<section><h2>What carries over</h2><p class="sub">The six steps of the football chain, and what each sport needs.</p><table class="mx"><thead><tr><th>Step</th><th>Football</th><th>Basketball</th><th>Tennis</th><th>Baseball</th></tr></thead><tbody><tr><th scope="row">Find the players</th><td><span class="mk mk-b" title="Built and checked"></span><span class="vh">Built and checked</span></td><td><span class="mk mk-s" title="Same method, needs that sport's data"></span><span class="vh">Same method, needs that sport's data</span></td><td><span class="mk mk-s" title="Same method, needs that sport's data"></span><span class="vh">Same method, needs that sport's data</span></td><td><span class="mk mk-s" title="Same method, needs that sport's data"></span><span class="vh">Same method, needs that sport's data</span></td></tr><tr><th scope="row">Follow them</th><td><span class="mk mk-b" title="Built and checked"></span><span class="vh">Built and checked</span></td><td><span class="mk mk-s" title="Same method, needs that sport's data"></span><span class="vh">Same method, needs that sport's data</span></td><td><span class="mk mk-s" title="Same method, needs that sport's data"></span><span class="vh">Same method, needs that sport's data</span></td><td><span class="mk mk-s" title="Same method, needs that sport's data"></span><span class="vh">Same method, needs that sport's data</span></td></tr><tr><th scope="row">Sort the teams</th><td><span class="mk mk-b" title="Built and checked"></span><span class="vh">Built and checked</span></td><td><span class="mk mk-s" title="Same method, needs that sport's data"></span><span class="vh">Same method, needs that sport's data</span></td><td><span class="mk mk-x" title="Not needed"></span><span class="vh">Not needed</span></td><td><span class="mk mk-s" title="Same method, needs that sport's data"></span><span class="vh">Same method, needs that sport's data</span></td></tr><tr><th scope="row">Work out the camera</th><td><span class="mk mk-b" title="Built and checked"></span><span class="vh">Built and checked</span></td><td><span class="mk mk-s" title="Same method, needs that sport's data"></span><span class="vh">Same method, needs that sport's data</span></td><td><span class="mk mk-s" title="Same method, needs that sport's data"></span><span class="vh">Same method, needs that sport's data</span></td><td><span class="mk mk-n" title="Needs new work"></span><span class="vh">Needs new work</span></td></tr><tr><th scope="row">Read the shirts</th><td><span class="mk mk-b" title="Built and checked"></span><span class="vh">Built and checked</span></td><td><span class="mk mk-s" title="Same method, needs that sport's data"></span><span class="vh">Same method, needs that sport's data</span></td><td><span class="mk mk-x" title="Not needed"></span><span class="vh">Not needed</span></td><td><span class="mk mk-n" title="Needs new work"></span><span class="vh">Needs new work</span></td></tr><tr><th scope="row">Find the ball</th><td><span class="mk mk-b" title="Built and checked"></span><span class="vh">Built and checked</span></td><td><span class="mk mk-n" title="Needs new work"></span><span class="vh">Needs new work</span></td><td><span class="mk mk-n" title="Needs new work"></span><span class="vh">Needs new work</span></td><td><span class="mk mk-n" title="Needs new work"></span><span class="vh">Needs new work</span></td></tr></tbody></table><div class="lg"><span><span class="mk mk-b"></span>Built and checked</span><span><span class="mk mk-s"></span>Same method, needs that sport&#x27;s data</span><span><span class="mk mk-n"></span>Needs new work</span><span><span class="mk mk-x"></span>Not needed</span></div><p class="small">Football column: checks are on the football page. Other columns are my plan, not results.</p></section>
+<section><h2>How a new sport gets added</h2><ol class="flow"><li><p>Collect broadcasts of that sport.</p></li><li><p>Label a small set of frames and train the detector from scratch.</p></li><li><p>Model the playing surface and fit the camera to its lines.</p></li><li><p>Run full broadcasts, then spot-check a random sample.</p></li><li><p>Publish the checks, including the ones that fail.</p></li></ol></section>
+<section><h2>Order of work</h2><ol class="road"><li><h3>Football</h3><p>Score position accuracy in metres, join each player into one track.</p></li><li><h3>Basketball</h3><p>Restart on the football chain.</p></li><li><h3>Tennis</h3><p>First new sport.</p></li><li><h3>Baseball</h3><p>Pitch and batter view first.</p></li></ol><p class="sub">An order, not a schedule.</p></section>
+<footer><p>Everything described as working is on the football page with its checks. Everything else on this page is a plan.</p><p class="who"><span>Neel Shah</span><a href="mailto:neeljshah22@gmail.com">neeljshah22@gmail.com</a><a href="https://github.com/neeljshah/court-vision">github.com/neeljshah/court-vision</a></p></footer>
+</main>
+</body>
+</html>

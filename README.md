@@ -12,6 +12,7 @@ betting-edge claim. The engine is private; this repository is the evidence surfa
 - [Site home](https://neeljshah.github.io/court-vision/) -- the whole public record
 - [About](https://neeljshah.github.io/court-vision/about/) -- scope and how built
 - [Calibration](https://neeljshah.github.io/court-vision/analytics/calibration/) -- verdicts with n and intervals
+- [Football tracking](https://neeljshah.github.io/court-vision/soccer-tracking/) -- broadcast video to player positions, a work sample
 - [Retractions](https://neeljshah.github.io/court-vision/evidence/retractions/) -- six withdrawn figures, reasons
 - [Paper record](https://neeljshah.github.io/court-vision/paper-trading/) -- simulated fills, PAPER ONLY
 
@@ -27,6 +28,22 @@ what exists and what it is evidence of, and what is not shown.
 [![Deploy analytics site](https://github.com/neeljshah/court-vision/actions/workflows/deploy-demo.yml/badge.svg)](https://github.com/neeljshah/court-vision/actions/workflows/deploy-demo.yml)
 [![Honesty gate + webapp QA](https://github.com/neeljshah/court-vision/actions/workflows/webapp-qa.yml/badge.svg)](https://github.com/neeljshah/court-vision/actions/workflows/webapp-qa.yml)
 [![Proof harness](https://github.com/neeljshah/court-vision/actions/workflows/proof.yml/badge.svg)](https://github.com/neeljshah/court-vision/actions/workflows/proof.yml)
+
+## Tracking from TV footage (new, December 2026)
+
+![One frame of the football tracking output](docs/assets/football_tracking_map.svg)
+
+A football broadcast goes in and player positions on the pitch come out, with teams, shirt numbers, names and the ball. Seven full Premier League broadcasts have gone through it. Every network was trained from random weights. Position accuracy in metres has not been scored yet, and positions cover part of each broadcast.
+
+| Spot check result | What was checked |
+|---|---|
+| 92% | of people found in wide shots (511 of 556) |
+| 82 of 90 | camera spot checks right on the painted lines, three main matches; the other 8 were close and none were off |
+| 165 of 167 | readable shirt numbers matched |
+
+[Football tracking page](https://neeljshah.github.io/court-vision/soccer-tracking/) | [Tracking plan by sport](https://neeljshah.github.io/court-vision/tracking/)
+
+The plan is the same chain for each sport; football is the working sample, the others are plans.
 
 [![CourtVision home: pregame verdict rows against the devigged close, the PAPER ONLY forward status, and what is not claimed](docs/img/analytics_home.png)](https://neeljshah.github.io/court-vision/)
 
@@ -54,7 +71,7 @@ the system also built the instruments that caught his own overclaims, and publis
 
 ## How far it goes
 
-One person directing an agentic build pipeline. This public repository holds 6,556 commits from 2026-03-09 to
+One person directing an agentic build pipeline. This public repository held 6,556 commits from 2026-03-09 to
 commit 4f033b5a5 (`git rev-list --count 4f033b5a5`, counted 2026-10-21; 1,620 of them, 24.7%, carry a Claude or Codex Co-Authored-By trailer), most of them agent-authored under direction; the audited count in the
 private repository was 5,504 at 2026-09-07 (packet section 4) and has grown since. Counts below are read
 from committed artifacts or the audited [evidence packet](docs/JOB_EVIDENCE_PACKET.md); the layer-by-layer
@@ -65,12 +82,13 @@ map is **[docs/CAPABILITIES.md](docs/CAPABILITIES.md)**.
 | Sports covered by one kernel + per-sport adapters | NBA, MLB, soccer, tennis |
 | Analytics site (public, static, CI-gated) | 29 research papers, 77 measurement modules, 16 findings (as of 2026-10-21), 10 interactive inspectors, 1,549 entity cards, 1,653 searchable records |
 | Intelligence layer between raw data and models | 151 files; a 291,625-pair player-vs-player matchup matrix; 1,249 player dossiers across 28 categories |
-| Signal discovery under a gate built to refute | 60 candidate signal classes, 0 shipped; 513 recorded reject / defer verdicts; 197 hypothesis-ledger rows with every NULL kept ([the ledgers are public](domains/)) |
+| Signal discovery under a gate built to refute | 60 candidate signal classes, 0 shipped; 513 recorded reject / defer verdicts; 197 hypothesis-ledger rows (as of 2026-07-10) with every NULL kept ([the ledgers are public](domains/)) |
 | Fact-claims corpus | 103,048 generated claims, 101,864 re-verified from their declared source and formula |
 | Simulation | possession-level Monte Carlo where the negative teammate correlation emerges from a shared scoring pie instead of a hand-tuned matrix |
 | Engine (private repository, not runnable here) | FastAPI serving layer, about 99 routes across 12 routers ([API reference](docs/API.md), [capability map](docs/CAPABILITIES.md)), 9 long-running daemons under a watchdog, a 430-module codebase, about 7,400 tests; read access on request |
-| Computer vision (paused) | Broadcast video to court coordinates (YOLOv8n, SIFT homography, Kalman + Hungarian tracker, OSNet re-ID). Status: paused since 2026-09-17; the frozen audit accepted no game as coordinate-quality evidence, and tracked features carry no measured forecast lift. Code is in the private repository; the audit and design notes are [TRACKING.md](docs/TRACKING.md) and [CV_TRACKING.md](docs/CV_TRACKING.md) |
-| Execution | paper only, behind [six pre-registered go-live gates](docs/GO_LIVE_GATES.md); the order lifecycle has no reachable live path; a daily forward paper desk has run since 2026-10-06 (130 games served on in-game markets through 10-22, night receipts under `docs/evidence/forward/`, every scored cell still below its 30-game floor -- [forward record, packet section 5](docs/JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23)) |
+| Football broadcast tracking (work sample, December 2026) | Own detector, tracker, team sorting, camera solve from the pitch lines, shirt-number reader and ball network, run on seven full Premier League broadcasts; position accuracy in metres not yet scored; [page](https://neeljshah.github.io/court-vision/soccer-tracking/) |
+| Basketball computer vision (paused) | Broadcast video to court coordinates (YOLOv8n, SIFT homography, Kalman + Hungarian tracker, OSNet re-ID). Status: paused since 2026-09-17; the frozen audit accepted no game as coordinate-quality evidence, and tracked features carry no measured forecast lift. Code is in the private repository; the audit and design notes are [TRACKING.md](docs/TRACKING.md) and [CV_TRACKING.md](docs/CV_TRACKING.md) |
+| Execution | paper only, behind [six pre-registered go-live gates](docs/GO_LIVE_GATES.md); the order lifecycle has no reachable live path; a daily forward paper desk has run since 2026-10-06 (observed through 2026-10-22, as of 2026-10-23: 130 games served on in-game markets, night receipts under `docs/evidence/forward/`, every scored cell below its 30-game floor -- [forward record, packet section 5](docs/JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23)) |
 
 ## What is on the site
 
@@ -193,6 +211,6 @@ engineering and founding-engineer roles, and to conversations about the system i
 
 ---
 
-*All numbers are calibration and sharpness measures (Brier, CRPS, MAE, ECE). Retracted figures
+*All forecasting numbers are calibration and sharpness measures (Brier, CRPS, MAE, ECE). Retracted figures
 appear only in explicit retraction context in [docs/JOB_EVIDENCE_PACKET.md](docs/JOB_EVIDENCE_PACKET.md)
 and [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md), never here.*

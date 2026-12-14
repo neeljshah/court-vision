@@ -1,5 +1,12 @@
 # Computer Vision Tracking Pipeline
 
+> **Status: historical and paused.** This document describes the earlier basketball
+> broadcast pipeline as designed and run through mid-2026. The program has been paused
+> since 2026-09-17: the frozen audit accepted no game as coordinate-quality evidence,
+> and tracked features carry no measured forecast lift. Nothing below is a validated
+> accuracy claim. The current tracking work is the football broadcast sample at
+> https://neeljshah.github.io/court-vision/soccer-tracking/
+
 > Deep-dive on the broadcast-video → court-coordinate pipeline.
 > For system-level context see [`ARCHITECTURE.md`](../ARCHITECTURE.md).
 > For honest accuracy numbers and limitations see
@@ -9,9 +16,9 @@
 
 ## What It Does and Why It Matters
 
-The pipeline converts raw NBA broadcast `.mp4` footage into per-frame 2D court
+The pipeline was designed to convert raw NBA broadcast `.mp4` footage into per-frame 2D court
 positions, player identities, ball location, and game events — without any
-special camera hardware. Everything runs on a single consumer RTX 4060 GPU.
+special camera hardware. Everything ran on a single consumer RTX 4060 GPU.
 
 **Cost comparison:**
 
@@ -21,14 +28,14 @@ special camera hardware. Everything runs on a single consumer RTX 4060 GPU.
 | Sportradar / Second Spectrum | ~$10,000–$100,000+ | Commercial tracking systems |
 
 The gap exists because commercial systems use dedicated arena camera rigs and
-proprietary software. This pipeline extracts equivalent spatial features from the
-broadcast feed alone, trading some accuracy for a several-orders-of-magnitude
-cost reduction.
+proprietary software. This pipeline was designed to extract spatial features from the
+broadcast feed alone at a several-orders-of-magnitude lower cost; the quality of
+those features was not validated.
 
-**Current honest state:** CV-derived features (defender distance, spacing, fatigue
-proxy) are wired into the production prop models and correctly assigned SHAP
-importance ≈ 0.0 in production. The CV layer is real, running plumbing — it is not
-yet a demonstrated predictive edge. See `docs/JOB_EVIDENCE_PACKET.md §4`.
+**State when paused:** CV-derived features (defender distance, spacing, fatigue
+proxy) were wired into the production prop models and were assigned SHAP
+importance ≈ 0.0 in production. The CV layer was running plumbing — it was not
+a demonstrated predictive edge. See `docs/JOB_EVIDENCE_PACKET.md §4`.
 
 ---
 
@@ -300,8 +307,8 @@ When two teams have visually similar uniforms:
 | In-play, no ball holder | `_POSE_INTERVAL = 15` | Reasonably current |
 | Suspended (no ball holder, game paused) | `_POSE_INTERVAL_SUSPENDED = 30` | Reduce compute |
 
-Ankle keypoints replace bbox-bottom for court coordinate estimation (reduces foot
-position error from ~±18" to ~±4" when pose is available).
+Ankle keypoints replace bbox-bottom for court coordinate estimation (intended to reduce foot
+position error when pose is available; a design target, not measured against ground truth).
 
 ### Tracking Quality Constants
 
@@ -474,7 +481,7 @@ comments and the audit packet, not aspirational.
 | 2 Ball | `ball_valid_pct = 0%` on some games (`ball_track_suspended` stuck True) | Events fire on degraded ball signal | EventDetector falls back to last-known possessor coords; ~8% of games degrade to imputed means (triage queued at 80 games) |
 | 3 Tracking | Re-ID creates stationary "ghost" slots near stars (pass frame-count, fail motion) | Phantom players / mis-attributed positions | Phantom-slot eviction at `FREEZE_AGE=20`; physical-validity speed caps; `MAX_2D_JUMP=250` |
 | 3 Tracking | 10-slot ceiling; subs collapse players via mode-jersey vote | Only ~5-6 stable slots on broadcast | Documented; full 10-player tracking not yet demonstrated |
-| 4 Identity | Jersey OCR noise wall (occlusion, rotation, overlay graphics) | ~4% per-player attribution accuracy | Dual-pass crop + 3-frame majority vote; aggregate team/position features are ship-ready, per-player is not |
+| 4 Identity | Jersey OCR noise wall (occlusion, rotation, overlay graphics) | ~4% per-player attribution accuracy | Dual-pass crop + 3-frame majority vote; the frozen audit accepted no game as coordinate-quality evidence, so neither aggregate team/position nor per-player features are validated |
 | 5 Events | EventDetector perimeter-calibrated; center-paint shots missed | Ghost / missed shot events | PBP fallback anchoring (gated on scoreboard-clock OCR) |
 | 6 Scoreboard | Per-quarter `scoreboard_period` NaN / percentile-filled | Per-quarter signals defeated | Confidence = fraction of 5 primary fields read; last-known caching on skip |
 | 7 Features | Pixel-vs-feet unit confusion when M is wrong | Silently corrupted spatial features | ~10 documented sentinel-leak guards (`Bug 30/31/34/...`); auto-rescale + validity caps |

@@ -2,10 +2,12 @@
 // the snapshot as-of line. Server-safe (no hooks); the layouts pass the dates in.
 import Link from "next/link";
 import { CONTACT_EMAIL, GITHUB, PORTFOLIO, githubDoc } from "./nav";
+import { basePath } from "@/lib/seo/meta";
 import { snapshotLine, type SnapshotDates } from "./snapshot.server";
 import s from "./shell.module.css";
 
-const EVIDENCE_LINKS: Array<{ label: string; href: string; external?: boolean }> = [
+// static: a plain HTML page in public/ (outside the router), so a plain <a> with the basePath.
+const EVIDENCE_LINKS: Array<{ label: string; href: string; external?: boolean; static?: boolean }> = [
   { label: "Evidence packet", href: githubDoc("docs/JOB_EVIDENCE_PACKET.md"), external: true },
   { label: "Receipts", href: "/receipts/" },
   { label: "Reproduce", href: githubDoc("REPRODUCE.md"), external: true },
@@ -15,6 +17,8 @@ const EVIDENCE_LINKS: Array<{ label: string; href: string; external?: boolean }>
   { label: "Desk health", href: "/desk/health/" },
   { label: "Findings", href: "/analytics/findings/" },
   { label: "About", href: "/about/" },
+  { label: "Football tracking", href: "/soccer-tracking/", static: true },
+  { label: "Tracking plan by sport", href: "/tracking/", static: true },
 ];
 
 export function SiteFooter({ dates }: { dates: SnapshotDates }) {
@@ -30,7 +34,7 @@ export function SiteFooter({ dates }: { dates: SnapshotDates }) {
           <ul>
             {EVIDENCE_LINKS.map((l) => (
               <li key={l.label}>
-                {l.external ? <a href={l.href}>{l.label}</a> : <Link href={l.href} prefetch={false}>{l.label}</Link>}
+                {l.external ? <a href={l.href}>{l.label}</a> : l.static ? <a href={`${basePath()}${l.href}`}>{l.label}</a> : <Link href={l.href} prefetch={false}>{l.label}</Link>}
               </li>
             ))}
           </ul>

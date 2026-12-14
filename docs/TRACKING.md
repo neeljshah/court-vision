@@ -1,5 +1,10 @@
 # Multi-sport broadcast tracking — status and evidence
 
+> **Notice:** the table below is the frozen September 2026 audit of the earlier generation of
+> tracking work. The December 2026 football broadcast sample
+> (https://neeljshah.github.io/court-vision/soccer-tracking/) is newer work that has not
+> been run through this audit and has no metre-accuracy score yet.
+
 **Updated 2026-09-01.** Tracking here is a **training-only teacher**: it exists to
 label footage so models can learn from it. It is never used live and never
 serves data at inference. That contract shapes every decision below — an honest
@@ -60,7 +65,8 @@ Zero fabricated positions.
 
 See `docs/evidence/tracking/` — short clips rendered directly from pipeline
 output: image-pixel overlays for preserved-corpus sports, and a top-down
-court-feet animation for the calibrated tennis output.
+court-feet animation for the calibrated tennis output (historical research output that
+did not pass the harness; see the RETRACTED, no pass row above).
 
 ## Architecture (one paragraph)
 

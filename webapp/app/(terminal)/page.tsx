@@ -19,7 +19,7 @@ import { HomeByline } from "@/components/home/HomeByline";
 import { HomeScoreboard, type Scoreboard } from "@/components/home/HomeScoreboard";
 import { Term } from "@/components/evidence";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { pageMeta } from "@/lib/seo/meta";
+import { basePath, pageMeta } from "@/lib/seo/meta";
 import { personJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = pageMeta("/", {
@@ -72,6 +72,19 @@ export default function Home() {
       </section>
 
       <HomeScoreboard board={board} />
+
+      {/* Plain HTML pages in public/ (outside the router): plain <a> with the basePath. */}
+      <section aria-labelledby="tracking-h" className="mt-10">
+        <h2 id="tracking-h" className="microlabel">Football tracking from TV footage</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+          A broadcast goes in and player positions on the pitch come out, with teams, shirt numbers,
+          names and the ball. Work sample, with its checks and its limits.
+        </p>
+        <p className="mt-2 flex flex-wrap gap-x-4 text-sm">
+          <a href={`${basePath()}/soccer-tracking/`} className="font-semibold text-foreground underline underline-offset-2">Open the football page</a>
+          <a href={`${basePath()}/tracking/`} className="text-foreground underline underline-offset-2">Tracking plan by sport</a>
+        </p>
+      </section>
 
       <p className="mt-8 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
         How to check: the headline figures are read from <span className="font-data">{CANONICAL_PATH}</span> (recompute memo{" "}

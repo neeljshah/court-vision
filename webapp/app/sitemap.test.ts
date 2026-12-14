@@ -6,7 +6,7 @@ describe("sitemap", () => {
   const paths = sitemap().map((u) => u.url.replace(/^https?:\/\/[^/]+/, "").replace(/^\/court-vision/, ""));
 
   it("lists every kept section root", () => {
-    for (const p of ["/", "/games/", "/desk/", "/analytics/calibration/", "/analytics/papers/", "/analytics/evidence/", "/evidence/", "/evidence/retractions/", "/about/", "/graveyard/", "/desk/execution/", "/desk/ingame/", "/desk/model-cards/"]) {
+    for (const p of ["/", "/games/", "/desk/", "/analytics/calibration/", "/analytics/papers/", "/analytics/evidence/", "/evidence/", "/evidence/retractions/", "/about/", "/graveyard/", "/desk/execution/", "/desk/ingame/", "/desk/model-cards/", "/soccer-tracking/"]) {
       expect(paths).toContain(p);
     }
   });

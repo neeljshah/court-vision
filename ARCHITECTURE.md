@@ -32,7 +32,10 @@ broken upstream stage — the system is deliberately auditable at each boundary.
 
 ## Broadcast-CV Pipeline
 
-The CV pipeline is the most structurally distinct component. It converts raw
+**Status: paused since 2026-09-17; no game was accepted as coordinate-quality evidence. The
+description below is the historical design.**
+
+The CV pipeline is the most structurally distinct component. It was designed to convert raw
 `.mp4` broadcast footage into per-frame player positions, ball location, and
 game events using only a consumer GPU (RTX 4060). Cost: **~$0.10–0.13/game**
 vs six-figure commercial tracking systems.
@@ -400,14 +403,15 @@ keep the layering honest — kernel purity (`kernel/` imports no
 (`predict_service` Auto-API on :8099 + a DAG-ordered supervisor) serves one
 calibrated envelope per sport.
 
-**Honest read on the platform numbers:** pregame MATCHES the devigged close on
-team-strength markets and is BEHIND on totals/ATP only by freshness data a box
-model cannot see; in-game conditioning is a *calibration* win (lower Brier), not
+**Honest read on the platform numbers:** per the README's per-market verdicts (recomputed
+2026-09-24), pregame is TRAILS_CLOSE on MLB moneyline and soccer O/U, MATCHES_CLOSE
+(underpowered) on NBA, totals and ATP trail by more, and no row scores better than the
+close; in-game conditioning is a *calibration* win (lower Brier), not
 a dollar edge. No $ edge / ROI is claimed for any sport — full per-sport detail
 and the do-not-claim list live in [`docs/JOB_EVIDENCE_PACKET.md`](docs/JOB_EVIDENCE_PACKET.md)
 and [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md).
 
-Detailed plan: `.planning/platform/` (private). High-level vision + the full
+High-level vision + the full
 kernel/adapter contract and 9-step new-sport playbook:
 [`docs/PLATFORM.md`](docs/PLATFORM.md). Tooling + supervisor process table +
 robustness test matrix: [`docs/PLATFORM_TOOLING.md`](docs/PLATFORM_TOOLING.md).

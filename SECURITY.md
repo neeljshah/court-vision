@@ -18,7 +18,7 @@ You can expect an acknowledgement within 72 hours.
 - `data/`, `vault/`, and planning trees are never committed; a pre-push guard
   (`scripts/hooks/prepush_guard.py`) refuses any push that touches a private tree or adds a
   credential pattern, and refuses non-fast-forward updates.
-- Secrets live in environment variables only (`.env.example` lists names, never values).
+- Secrets live in environment variables only (never committed; the private repository's `.env.example` lists names, never values).
 - The order-lifecycle code has no reachable live path by default: it is double-gated and
   tested against a mock exchange (`scripts/platformkit/execution/executor/`).
 - Public JSON published to the site passes a scrub and receipt check in CI before deploy

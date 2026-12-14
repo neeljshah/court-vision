@@ -27,12 +27,14 @@ const ROOTS = [
   "/analytics/evidence", "/evidence", "/evidence/retractions", "/receipts",
   "/about", "/how-it-works", "/methodology",
   "/graveyard", "/desk/execution", "/desk/ingame", "/desk/model-cards",
+  "/soccer-tracking", "/tracking",
 ];
 
-/** True when a static page.tsx backs this route in either route group. */
+/** True when a page.tsx in either route group, or a plain public/<route>/index.html, backs this route. */
 function exists(route: string): boolean {
   const rel = route === "/" ? "" : route.slice(1);
-  return ["(terminal)", "(analytics)"].some((g) => existsSync(join(process.cwd(), "app", g, rel, "page.tsx")));
+  return ["(terminal)", "(analytics)"].some((g) => existsSync(join(process.cwd(), "app", g, rel, "page.tsx")))
+    || (rel !== "" && existsSync(join(process.cwd(), "public", rel, "index.html")));
 }
 
 /** Kept = not a redirect stub and not inside a retired dynamic family; /paper/<fill> pages are real, /paper is a stub. */

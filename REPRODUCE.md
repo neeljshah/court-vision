@@ -1,6 +1,6 @@
 # REPRODUCE.md
 
-Three commands, no private data, under 5 minutes on a fresh clone.
+Four commands, no private data, under 5 minutes on a fresh clone.
 
 ## Scope (read this first)
 
@@ -14,7 +14,7 @@ pending instead of inventing a result. That is ACM-taxonomy **Artifacts
 Evaluated -- Functional**, self-serve. It is not third-party **Results
 Reproduced** -- file the attestation issue template below to make it that.
 
-## The three commands
+## The four commands
 
 ```bash
 git clone https://github.com/neeljshah/court-vision.git
