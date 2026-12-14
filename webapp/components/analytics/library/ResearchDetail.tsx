@@ -8,6 +8,7 @@ import { sourceUrl } from "@/lib/analytics/dashboardTypes";
 import { DistributionSummary, DistributionPlot } from "@/components/analytics/lab/DistributionSummary";
 import { RankedPlot, ScatterPlot } from "@/components/analytics/lab/LabPlot";
 import { useResearchView } from "./useResearchView";
+import { researchRowMatcher } from "@/lib/analytics/searchText";
 import { LabTable, exportLabCSV } from "@/components/analytics/lab/LabTable";
 import { ResearchProvenance } from "./ResearchProvenance";
 import { MeasurementPosition } from "../lab/MeasurementPosition";
@@ -35,16 +36,16 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
   const sourceIds = [...new Set([a.source, ...(a.sources || []).map(source => source.id)])];
   const integrityNotices = noticesForModules(sourceIds);
   const groups = Array.from(new Set(a.rows.map(r => r.group)));
-  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const matches = researchRowMatcher(query);
   const publishedPopulation = comparison.compatible ? a.rows.filter(r => group === "all" || r.group === group) : showAllRows ? a.rows : activePopulation ? a.rows.filter(r => matchesResearchPopulation(r, activePopulation)) : [];
   const aggregateIds = new Set(comparison.aggregateRows.map(row => row.id));
   const aggregateRows = publishedPopulation.filter(row => aggregateIds.has(row.id));
   const population = publishedPopulation.filter(row => !aggregateIds.has(row.id));
-  const filtered = population.filter(r => terms.every(t => `${r.label} ${r.group} ${r.note || ""}`.toLowerCase().includes(t)));
+  const filtered = population.filter(matches);
   const ranked = rankedRows(filtered, metric, ascending);
   // A population that may not be pooled keeps published source order; only a compatible one is ranked.
   const rows = suppressPooledSummaries ? filtered : [...ranked, ...filtered.filter(r => r.values[metric] === null || !Number.isFinite(r.values[metric]))];
-  const selected = publishedPopulation.find(r => r.id === state.row && (aggregateIds.has(r.id) || terms.every(t => `${r.label} ${r.group} ${r.note || ""}`.toLowerCase().includes(t))));
+  const selected = publishedPopulation.find(r => r.id === state.row && (aggregateIds.has(r.id) || matches(r)));
   const inspect = (r: LabRow) => { trigger.current = document.activeElement; change({ row: r.id }); };
   const close = () => {
     const target = trigger.current;

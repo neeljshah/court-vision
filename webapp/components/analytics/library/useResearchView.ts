@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { matchesResearchPopulation, researchComparisonPolicy } from "@/lib/analytics/researchComparisonPolicy";
 import type { ResearchAnalysis } from "@/lib/analytics/researchTypes";
 import { LAB_TABLE_PAGE_SIZE } from "@/components/analytics/lab/LabTable";
+import { researchRowMatcher } from "@/lib/analytics/searchText";
 
 type View = { metric: string; second: string; group: string; population: string; query: string; ascending: boolean; view: string; row: string; page: number };
 function defaultChartView(comparison: ReturnType<typeof researchComparisonPolicy>, population: string): string {
@@ -34,10 +35,9 @@ function visibleRows(a: ResearchAnalysis, view: View) {
 function validateRow(a: ResearchAnalysis, next: View): View {
   const comparison = researchComparisonPolicy(a.rows, a), initial = defaults(a);
   if (!comparison.compatible && next.population !== "all" && !comparison.populations.some(item => item.key === next.population)) next.population = initial.population;
-  const terms = next.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const matches = researchRowMatcher(next.query);
   const aggregateIds = new Set(comparison.aggregateRows.map(row => row.id));
   const published = visibleRows(a, next);
-  const matches = (r: ResearchAnalysis["rows"][number]) => terms.every(t => `${r.label} ${r.group} ${r.note || ""}`.toLowerCase().includes(t));
   const selected = published.find(r => r.id === next.row && (aggregateIds.has(r.id) || matches(r)));
   const total = published.filter(r => !aggregateIds.has(r.id) && matches(r)).length;
   const requestedPage = Number.isSafeInteger(next.page) && next.page > 0 ? next.page : 1;

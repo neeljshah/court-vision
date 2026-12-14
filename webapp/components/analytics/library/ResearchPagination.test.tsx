@@ -24,6 +24,24 @@ beforeEach(() => window.history.replaceState(null, "", "/analytics/research/pagi
 afterEach(() => vi.restoreAllMocks());
 
 describe("shared research table pages", () => {
+  it("restores a page and selection across accent variants without merging rows or losing punctuation", () => {
+    const rows = analysis.rows.map((row, i) => ({
+      ...row, label: i === 0 ? "Martin" : "Mart\u00edn", note: i < 13 ? "id-7" : "id+7",
+    }));
+    open("view=table&q=martin+id-7&page=2&row=12", { ...analysis, rows });
+    expect(screen.getByText("Page 2 / 2")).toBeInTheDocument();
+    expect(firstRow()).toHaveTextContent("Mart\u00edn");
+    expect(screen.getByRole("region", { name: "Selected measurement" })).toHaveTextContent("Mart\u00edn");
+    expect(params().get("q")).toBe("martin id-7");
+    expect(params().get("row")).toBe("12");
+    fireEvent.change(screen.getByRole("textbox", { name: "Search analysis rows" }), {
+      target: { value: "MARTI\u0301N east id-7" },
+    });
+    expect(firstRow()).toHaveTextContent("Martin");
+    expect(screen.getByText(/^13 matching rows/)).toBeInTheDocument();
+    expect(params().has("row")).toBe(false);
+  });
+
   it("copies page two and reopens the same rows and inspector", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });

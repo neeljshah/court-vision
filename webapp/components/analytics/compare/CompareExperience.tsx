@@ -11,6 +11,7 @@ import { type TennisSurface } from "@/lib/analytics/tennisSurfaceComparison";
 import { mlbAtlasFamily, mlbAtlasFamilyOptions, parseMlbAtlasFamily, type MlbAtlasFamily } from "@/lib/analytics/mlbAtlasFamily";
 import { ComparisonResults } from "./ComparisonResults";
 import { marqueePair } from "@/lib/analytics/compareDefaults";
+import { matchProfileInput } from "@/lib/analytics/searchText";
 
 const DATA_ROOT = "/data/showcase/";
 type RequestedPair = { pack: ComparisonPackKey; a?: string; b?: string; family?: MlbAtlasFamily };
@@ -224,11 +225,11 @@ export function CompareExperience() {
     setPairReady(false);
     writeSelectionUrl(family);
   };
-  const findByName = (value: string) => selectableEntities.find((entity) => entity.name.toLocaleLowerCase() === value.trim().toLocaleLowerCase());
+  const lookup = (value: string) => matchProfileInput(selectableEntities, value);
   const chooseA = (value: string) => {
     setAQuery(value);
     if (!value.trim()) { clearSlot("a"); return; }
-    const hit = findByName(value);
+    const { hit } = lookup(value);
     if (!hit) return;
     if (packKey === "mlb_pitch") {
       if (hit.slug === bSlug) return;
@@ -249,7 +250,7 @@ export function CompareExperience() {
   const chooseB = (value: string) => {
     setBQuery(value);
     if (!value.trim()) { clearSlot("b"); return; }
-    const hit = findByName(value);
+    const { hit } = lookup(value);
     if (packKey !== "mlb_pitch" && hit?.slug === aSlug) {
       setBSlug(hit.slug); setASlug(bSlug); setBQuery(hit.name); setAQuery(b?.name || "");
       if (!bSlug) writeSelectionUrl(undefined, "", hit.slug);
@@ -261,19 +262,18 @@ export function CompareExperience() {
       else { setPairReady(Boolean(aSlug)); if (!aSlug) writeSelectionUrl(undefined, "", hit.slug); }
     }
   };
-  const commitA = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter") chooseA(event.currentTarget.value);
-  };
-  const commitB = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter") chooseB(event.currentTarget.value);
-  };
-  const aMatchesInput = Boolean(a && aQuery.trim() && a.name.toLocaleLowerCase() === aQuery.trim().toLocaleLowerCase());
-  const bMatchesInput = Boolean(b && bQuery.trim() && b.name.toLocaleLowerCase() === bQuery.trim().toLocaleLowerCase());
-  const unmatchedQuery = !aMatchesInput ? aQuery.trim() : !bMatchesInput ? bQuery.trim() : "";
+  const commitA = (event: KeyboardEvent<HTMLInputElement>) => { if (event.key === "Enter") chooseA(event.currentTarget.value); };
+  const commitB = (event: KeyboardEvent<HTMLInputElement>) => { if (event.key === "Enter") chooseB(event.currentTarget.value); };
+  const inputA = lookup(aQuery), inputB = lookup(bQuery);
+  const aMatchesInput = Boolean(a && (a.name === aQuery || inputA.hit === a));
+  const bMatchesInput = Boolean(b && (b.name === bQuery || inputB.hit === b));
+  const checkA = !aMatchesInput && aQuery.trim() !== "";
+  const unmatchedQuery = checkA ? aQuery.trim() : !bMatchesInput ? bQuery.trim() : "";
   const noMatch = Boolean(data && unmatchedQuery);
-  const duplicate = noMatch && Boolean(findByName(unmatchedQuery)) && aQuery.trim().toLocaleLowerCase() === bQuery.trim().toLocaleLowerCase();
-  const hasCandidate = noMatch && selectableEntities.some((entity) => entity.name.toLocaleLowerCase().includes(unmatchedQuery.toLocaleLowerCase()) && (aQuery.trim() && !aMatchesInput ? packKey !== "mlb_pitch" || entity.slug !== bSlug : entity.slug !== aSlug));
-  const hiddenMatch = noMatch && selectableEntities.some((entity) => entity.slug === (aQuery.trim() && !aMatchesInput ? bSlug : aSlug) && entity.name.toLocaleLowerCase().includes(unmatchedQuery.toLocaleLowerCase()));
+  const duplicate = noMatch && inputA.hit && inputA.hit === inputB.hit;
+  const { candidates } = checkA ? inputA : inputB;
+  const hasCandidate = candidates.some(entity => checkA ? packKey !== "mlb_pitch" || entity !== b : entity !== a);
+  const hiddenMatch = candidates.some(entity => entity === (checkA ? b : a));
   return (
     <section className="compare-experience" aria-label="Entity comparison controls and results">
       <div className="compare-sport-switcher" aria-label="Choose a sport">
@@ -293,7 +293,7 @@ export function CompareExperience() {
       </div>
       <p className="compare-status" aria-live="polite">{error ? "Comparison data unavailable." : data ? `${data.nInPack} profiles in ${info.label}.` : "Loading published pack data..."}</p>
       {error ? <p className="compare-error" role="alert">{error} <button type="button" onClick={() => setRetry((value) => value + 1)}>Retry</button></p> : null}
-      {noMatch ? <p className="compare-empty" role="status">{duplicate ? `${unmatchedQuery} is already selected. Choose a different profile for A or B.` : hasCandidate ? "Select a matching profile from the list." : hiddenMatch ? packKey === "mlb_pitch" ? "Matching profile is selected in the other slot. Choose a different profile." : "Matching profile is selected in the other slot. Enter its full name to swap, or choose a different profile." : `No published profile named ${unmatchedQuery} in this pack.`}</p> : null}
+      {noMatch ? <p className="compare-empty" role="status">{duplicate ? `${unmatchedQuery} is already selected. Choose a different profile for A or B.` : hasCandidate ? "Select a matching profile from the list. You can also type the full name." : hiddenMatch ? packKey === "mlb_pitch" ? "Matching profile is selected in the other slot. Choose a different profile." : "Matching profile is selected in the other slot. Enter its full name to swap, or choose a different profile." : `No published profile named ${unmatchedQuery} in this pack.`}</p> : null}
       {pairReady && data?.key === packKey && a && b && aMatchesInput && bMatchesInput ? <ComparisonResults pack={data} a={a} b={b} manifest={info.manifest} sport={activeSport?.key} surface={surface} onSurfaceChange={setSurface} /> : null}
     </section>
   );

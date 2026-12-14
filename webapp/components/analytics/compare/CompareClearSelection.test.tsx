@@ -133,6 +133,35 @@ describe("non-MLB comparison selection clearing", () => {
     expect(results()).toBeInTheDocument();
   });
 
+  it("resolves a unique unaccented name and requires the published spelling for ambiguous matches", async () => {
+    const entries = [
+      ...manifest.entries,
+      { ...manifest.entries[0], entity: "Mart\u00edn Maldonado", card_path: "atlas/mart_n_maldonado.png" },
+      { ...manifest.entries[0], entity: "Jos\u00e9", card_path: "atlas/first.png" },
+      { ...manifest.entries[0], entity: "Jos\u00e8", card_path: "atlas/second.png" },
+    ];
+    vi.stubGlobal("fetch", vi.fn((url: string) => Promise.resolve({
+      ok: true, json: async () => url.includes("manifest") ? { entries } : url.includes("percentiles") ? percentiles : { packs: {} },
+    })));
+    render(<CompareExperience />);
+    await waitFor(() => expect(results()).toBeInTheDocument());
+    const [a, b] = profiles();
+    fireEvent.change(a, { target: { value: "martin mal" } });
+    expect(screen.getByRole("status")).toHaveTextContent("Select a matching profile");
+    fireEvent.change(a, { target: { value: " Martin Maldonado " } });
+    expect(screen.getByRole("heading", { name: "Mart\u00edn Maldonado" })).toBeInTheDocument();
+    expect(window.location.search).toContain("a=mart_n_maldonado");
+    fireEvent.change(b, { target: { value: "Jose" } });
+    expect(results()).not.toBeInTheDocument();
+    expect(window.location.search).toContain("b=beta");
+    fireEvent.change(b, { target: { value: "Jose\u0300" } });
+    expect(window.location.search).toContain("b=second");
+    expect(results()).toBeInTheDocument();
+    fireEvent.change(a, { target: { value: "" } });
+    fireEvent.change(b, { target: { value: "Martin Mal" } });
+    expect(screen.getByRole("status")).toHaveTextContent("Select a matching profile");
+  });
+
   it.each(["?pack=nba_players", "?pack=nba_players&a=", "?pack=nba_players&b="])("distinguishes omitted defaults from explicit clearing: %s", async (search) => {
     window.history.replaceState(null, "", `/analytics/compare${search}`);
     render(<CompareExperience />);
