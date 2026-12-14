@@ -9,6 +9,8 @@ const SITE_PAGES: Array<[string, string]> = [
   ["/", "Today"], ["/games", "Games"], ["/desk", "Desk"], ["/desk/health", "Desk health"], ["/paper-trading", "Paper record"],
   ["/evidence", "Evidence"], ["/evidence/retractions", "Retraction record"], ["/receipts", "Receipts"],
   ["/about", "About"], ["/how-it-works", "How it works"], ["/methodology", "Methodology"], ["/graveyard", "Graveyard"],
+  // Plain static pages in public/ (no RSC payload, so a palette jump ends in a full page load).
+  ["/soccer-tracking", "Football tracking"], ["/tracking", "Tracking plan by sport"],
 ];
 export function GET() {
   const original = snapshot<{ records: unknown[] }>("search_records");

@@ -97,17 +97,21 @@ kernel rewrite.
 
 ---
 
-## Origin / NBA computer-vision lineage (engineering history, not the product)
+## Tracking: current football work and the earlier basketball pipeline
 
-The platform grew out of **CourtVision**, an NBA broadcast-video computer-vision
-pipeline. This is real, substantial engineering and the origin of the validation
+Current tracking work is the football broadcast sample (first two rows of the table).
+
+The platform grew out of **CourtVision**, an earlier NBA broadcast-video computer-vision
+pipeline, paused since 2026-09-17. This is real, substantial engineering and the origin of the validation
 machinery -- but it is **lineage, not the headline**. The CV-derived features
 carry ~0 measured predictive value in production today (SHAP ~0); there is NO CV
-moat / edge claim. The product is the converged predictor platform above. These
-docs document the CV pipeline as engineering evidence:
+moat / edge claim. The product is the converged predictor platform above. The older
+docs below document that CV pipeline as engineering evidence:
 
 | Document | Description |
 |----------|-------------|
+| [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md) | Football broadcast tracking work sample: how it works, spot checks, limits (2026-12-14). |
+| [FOOTBALL_TRACKING_QA.md](FOOTBALL_TRACKING_QA.md) | Football tracking questions and answers: checks, failures, what carries to a new match (2026-12-14). |
 | [CV_TRACKING.md](CV_TRACKING.md) | The CV pipeline: YOLOv8n -> SIFT homography -> Kalman + Hungarian -> OSNet re-ID. |
 | [architecture/cv-pipeline.md](architecture/cv-pipeline.md) | Full CV layer design. |
 | [ML_MODELS.md](ML_MODELS.md) | The NBA prop / win-prob model stack. |

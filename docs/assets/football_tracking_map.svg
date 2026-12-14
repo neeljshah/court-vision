@@ -48,5 +48,6 @@
 <circle cx="333" cy="28" r="9" fill="#d7263d" stroke="#ffffff" stroke-width="2"/>
 <text x="350" y="34" font-size="18" fill="#ffffff">Manchester United</text>
 <circle cx="640" cy="28" r="6" fill="#ffffff" stroke="#000000" stroke-width="1.5"/><text x="654" y="34" font-size="18" fill="#ffffff">ball</text>
+<circle cx="760" cy="28" r="8" fill="#e8c84a" stroke="#ffffff" stroke-width="2"/><text x="776" y="34" font-size="18" fill="#ffffff">official</text>
 <text x="18" y="692" font-size="19" fill="#e6efe9">Man United 1-6 Man City, 23 Oct 2011: one frame of the tracking output</text>
 </svg>

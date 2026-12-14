@@ -12,7 +12,7 @@ The public repository holds only the paths allowed by `scripts/hooks/public_allo
 
 ## What this repo is
 
-**CourtVision** — end-to-end NBA intelligence platform, architected and directed solo by [Neel Shah](https://neelshahportfolio.netlify.app) over an agentic build pipeline (most commits are agent-authored under direction). The system takes raw broadcast video, converts it to court-coordinate tracking data at ~$0.10/game, feeds that into a prediction + decision stack, and wraps everything in an agentic self-improving loop.
+**CourtVision** — end-to-end NBA intelligence platform, architected and directed solo by [Neel Shah](https://neelshahportfolio.netlify.app) over an agentic build pipeline (most commits are agent-authored under direction). The earlier basketball design took raw broadcast video, converted it to court-coordinate tracking data at ~$0.10/game, and fed that into a prediction + decision stack (that basketball tracking pipeline has been paused since 2026-09-17; separate, newer work is a football broadcast tracking sample, see [docs/FOOTBALL_TRACKING.md](docs/FOOTBALL_TRACKING.md)). The system also wraps everything in an agentic self-improving loop.
 
 **Architecture direction (June 2026):** a domain-agnostic, multi-sport engine where sport-agnostic machinery (validation, calibration, Monte Carlo sim, Kelly/devig, agent loop) lives in a shared `kernel/`, and each sport is an adapter in `domains/<sport>/`. About 38% of the current codebase is already kernel-quality. See [docs/PLATFORM.md](docs/PLATFORM.md).
 

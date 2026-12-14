@@ -49,8 +49,8 @@ agentic loop that re-validates every stage. Each stage refines the one above it.
 End-to-end NBA intelligence system: 6,556 commits in the public repository from 2026-03-09 to commit 4f033b5a5 (counted 2026-10-21)
 (most are agent-authored under direction; the private repository's audited count was 5,504 at 2026-09-07,
 [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4), human-architected over an agentic build pipeline.
-Broadcast video to court coordinates (CV pipeline on a consumer GPU; tracking paused since 2026-09-17, and the
-frozen audit accepted no game as coordinate-quality evidence, see [TRACKING.md](TRACKING.md)) → 151-file intelligence layer (`data/intelligence/`) → 7 prop models +
+Broadcast video to court coordinates (earlier basketball CV pipeline on a consumer GPU; earlier basketball tracking paused since 2026-09-17, and the
+frozen audit accepted no game as coordinate-quality evidence, see [TRACKING.md](TRACKING.md); separate December 2026 football sample: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md)) → 151-file intelligence layer (`data/intelligence/`) → 7 prop models +
 in-play snapshot heads → devig / sim / decision engines → calibrated predictions → 1,249-dossier
 intelligence layer + a self-improving agentic loop. **430 Python modules** across the full stack.
 
@@ -65,8 +65,8 @@ produce.
 
 ### 1 · DATA — *engineering lineage, paused; no measured forecast lift*
 
-- **Status: tracking paused since 2026-09-17; the frozen audit accepted no game as coordinate-quality
-  evidence ([TRACKING.md](TRACKING.md)).** What was built:
+- **Status: earlier basketball tracking paused since 2026-09-17; the frozen audit accepted no game as coordinate-quality
+  evidence ([TRACKING.md](TRACKING.md)); separate December 2026 football sample: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).** What was built:
 - Full broadcast-video → court-coordinate tracking pipeline on a single consumer RTX 4060:
   YOLOv8n → SIFT homography → from-scratch Kalman+Hungarian tracker → OSNet re-ID → EventDetector.
   ~150 structured columns per game on a single consumer GPU (the per-game cost estimate and its

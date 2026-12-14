@@ -32,8 +32,9 @@ broken upstream stage — the system is deliberately auditable at each boundary.
 
 ## Broadcast-CV Pipeline
 
-**Status: paused since 2026-09-17; no game was accepted as coordinate-quality evidence. The
-description below is the historical design.**
+**Status: the earlier basketball pipeline has been paused since 2026-09-17; its audit accepted no
+game as coordinate-quality evidence. This section is the historical design. Separate, newer work:
+the football broadcast tracking sample, December 2026 ([write-up](docs/FOOTBALL_TRACKING.md)).**
 
 The CV pipeline is the most structurally distinct component. It was designed to convert raw
 `.mp4` broadcast footage into per-frame player positions, ball location, and
@@ -506,7 +507,7 @@ These constraints are load-bearing. Violating them causes silent failures or OOM
 
 *Related: [`README.md`](README.md) · [`docs/CV_TRACKING.md`](docs/CV_TRACKING.md) · [`docs/ML_MODELS.md`](docs/ML_MODELS.md) · [`docs/API.md`](docs/API.md) · [`docs/JOB_EVIDENCE_PACKET.md`](docs/JOB_EVIDENCE_PACKET.md)*
 
-*Last verified: 2026-06-11*
+*Historical technical description last verified: 2026-06-11*
 
 
 ---

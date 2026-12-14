@@ -100,8 +100,9 @@ Status: **LIVE** on the site - **PAPER** - **RESEARCH** (recorded artifact) - **
 | CV features reaching the models | every CV feature SHAP importance 0.0 in production prop models | PAUSED | [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) |
 | Prior-season tracking aggregates added to the prop model | pts / reb / ast all `CEILING_ZERO` across three seasons | REJECT | [q06_gate_b_tracking_ablation_summary.json](evidence/props/q06_gate_b_tracking_ablation_summary.json) |
 
-Tracking is paused as of 2026-09-17 pending new hardware. It was always a training-time teacher,
-never a runtime dependency, so nothing on the live site depends on it.
+Earlier basketball tracking is paused as of 2026-09-17 pending new hardware. It was always a training-time teacher,
+never a runtime dependency, so nothing on the live site depends on it. The separate football broadcast
+sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 
 ### Data and intelligence layer
 
@@ -267,7 +268,7 @@ at [live: data-integrity finding](https://neeljshah.github.io/court-vision/analy
   edge, ROI or profit. Six earlier headline figures were withdrawn as measurement artifacts, named
   with their defects in [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4; the CI honesty
   gate fails a build that reprints them outside retraction framing.
-- **Tracking is paused** as of 2026-09-17 pending new hardware. The measured wall is registration
+- **Earlier basketball tracking is paused** as of 2026-09-17 pending new hardware (separate, newer football sample: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md)). The measured wall is registration
   validity -- calibration is hand-seeded per clip and does not generalise -- not detection, and CV
   features carry SHAP 0.0 into the production prop models today.
 - **The engine is private.** `src/`, `api/`, `domains/` beyond the four committed ledgers, most of

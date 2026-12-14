@@ -21,7 +21,7 @@ The market is efficient; the system confirms that, rather than hiding it behind 
 numbers. What survived adversarial self-audit: leak-free prop MAE of PTS ~4.83 / REB ~1.92
 / AST ~1.39 / FG3M ~0.89 (re-measured 2026-07-20 on the grown corpus; earlier smaller-corpus
 figures were 4.58/1.90/1.34/0.88), win-probability accuracy 70.9% / Brier 0.193, and a
-broadcast-video CV pipeline that runs at ~$0.10–0.13 per game on a consumer GPU. (The earlier
+broadcast-video CV pipeline that ran at ~$0.10–0.13 per game on a consumer GPU (the earlier basketball pipeline, paused since 2026-09-17). (The earlier
 "one durable ~+4–5% signal on assists" claim is RETRACTED 2026-07-21 — regime-dependent, broke
 in the playoffs; no dollar/ROI edge is claimed anywhere.)
 
@@ -59,8 +59,8 @@ It's stated plainly because it's the discipline.
 
 Whether or not broadcast CV produces a betting edge, the engineering value is independent:
 a team, broadcast partner, or data vendor that wants behavioral spatial data from any game
-in the archive — not just games with dedicated tracking — can extract it from the broadcast.
-The pipeline runs on anything.
+in the archive — not just games with dedicated tracking — could in principle extract it from the broadcast.
+*Status 2026-12-14: the earlier basketball pipeline is paused and no game passed its coordinate-quality audit, so this is a thesis, not a demonstrated capability. Separate football work: seven full broadcasts processed, positions cover part of each, accuracy in metres not scored ([write-up](docs/FOOTBALL_TRACKING.md)).*
 
 ---
 

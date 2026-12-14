@@ -6,7 +6,9 @@
 - **Total 24 games** in data/games/
 
 ## What We're Doing
-Reprocessing all games with the **latest tracking pipeline** which includes:
+> Historical notice (2026-12-14): this describes the earlier basketball reprocessing procedure; that pipeline has been paused since 2026-09-17. Separate, newer work: [football tracking sample](FOOTBALL_TRACKING.md).
+
+Earlier basketball reprocessing of all games with the **tracking pipeline of the time**, which included:
 ✅ Jersey number extraction via OCR
 ✅ Player name resolution (jersey → player_name mapping)
 ✅ Spatial feature recomputation (nearest_opponent, handler_isolation)

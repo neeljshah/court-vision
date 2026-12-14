@@ -224,7 +224,7 @@ The `models/artifacts/` directory contains 5 older `.joblib` files — these are
 
 | Directory | Status | Action |
 |-----------|--------|--------|
-| `src/tracking/` | ✅ Active | Keep — production tracker |
+| `src/tracking/` | Earlier basketball pipeline; paused since 2026-09-17 | Keep — earlier basketball tracker (historical) |
 | `tracking/` (root) | Legacy | Archive → `scripts/legacy/tracking/` |
 
 The root `tracking/` contains 8 files: `tracker.py`, `ball_kalman.py`, `homography.py`, `coordinate_writer.py`, `database.py`, `seed_historical.py`, `schema.sql`. These predate the current `src/tracking/` architecture.

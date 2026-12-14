@@ -80,8 +80,12 @@ export default function Home() {
           A broadcast goes in and player positions on the pitch come out, with teams, shirt numbers,
           names and the ball. Work sample, with its checks and its limits.
         </p>
+        <a href={`${basePath()}/soccer-tracking/`} className="mt-3 block max-w-xl">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain file in public/ */}
+          <img src={`${basePath()}/tracking/frame.svg`} width={960} height={710} loading="lazy" className="h-auto w-full rounded-md border border-border" alt="One frame of the football tracking output: player dots on a pitch map with shirt numbers and names, Man United 1-6 Man City" />
+        </a>
         <p className="mt-2 flex flex-wrap gap-x-4 text-sm">
-          <a href={`${basePath()}/soccer-tracking/`} className="font-semibold text-foreground underline underline-offset-2">Open the football page</a>
+          <a href={`${basePath()}/soccer-tracking/`} className="font-semibold text-foreground underline underline-offset-2">Football tracking page</a>
           <a href={`${basePath()}/tracking/`} className="text-foreground underline underline-offset-2">Tracking plan by sport</a>
         </p>
       </section>

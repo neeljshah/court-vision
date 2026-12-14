@@ -37,15 +37,17 @@ what exists and what it is evidence of, and what is not shown.
 
 A football broadcast goes in and player positions on the pitch come out, with teams, shirt numbers, names and the ball. Seven full Premier League broadcasts have gone through it. Every network was trained from random weights. Position accuracy in metres has not been scored yet, and positions cover part of each broadcast.
 
+The camera and shirt checks use frames and tracks picked at random, judged by a separate vision model that was not shown what the system said. None of it was checked by hand.
+
 | Spot check result | What was checked |
 |---|---|
-| 92% | of people found in wide shots (511 of 556) |
+| 92% | of people found in wide shots (511 of 556), a once-only test on 45 held-out frames from 2 matches |
 | 82 of 90 | camera spot checks right on the painted lines, three main matches; the other 8 were close and none were off |
-| 165 of 167 | readable shirt numbers matched |
+| 165 of 167 | readable shirt numbers matched, three main matches |
 
-[Football tracking page](https://neeljshah.github.io/court-vision/soccer-tracking/) | [Tracking plan by sport](https://neeljshah.github.io/court-vision/tracking/)
+[Football tracking page](https://neeljshah.github.io/court-vision/soccer-tracking/) | [Tracking plan by sport](https://neeljshah.github.io/court-vision/tracking/) | [Write-up](docs/FOOTBALL_TRACKING.md) | [Questions and answers](docs/FOOTBALL_TRACKING_QA.md)
 
-The plan is the same chain for each sport; football is the working sample, the others are plans.
+The plan is the same chain for each sport: football has a working sample, basketball is paused, and tennis and baseball are planned.
 
 [![CourtVision home: pregame verdict rows against the devigged close, the PAPER ONLY forward status, and what is not claimed](docs/img/analytics_home.png)](https://neeljshah.github.io/court-vision/)
 
@@ -82,7 +84,7 @@ map is **[docs/CAPABILITIES.md](docs/CAPABILITIES.md)**.
 | Layer | Scale |
 |---|---|
 | Sports covered by one kernel + per-sport adapters | NBA, MLB, soccer, tennis |
-| Analytics site (public, static, CI-gated) | 29 research papers, 77 measurement modules, 16 findings (as of 2026-10-21), 10 interactive inspectors, 1,549 entity cards, 1,653 searchable records |
+| Analytics site (public, static, CI-gated) | 29 research papers, 77 measurement modules, 17 findings (as of 2026-12-14), 10 interactive inspectors, 1,549 entity cards, 1,653 searchable records |
 | Intelligence layer between raw data and models | 151 files; a 291,625-pair player-vs-player matchup matrix; 1,249 player dossiers across 28 categories |
 | Signal discovery under a gate built to refute | 60 candidate signal classes, 0 shipped; 513 recorded reject / defer verdicts; 197 hypothesis-ledger rows (as of 2026-07-10) with every NULL kept ([the ledgers are public](domains/)) |
 | Fact-claims corpus | 103,048 generated claims, 101,864 re-verified from their declared source and formula |
@@ -101,6 +103,7 @@ map is **[docs/CAPABILITIES.md](docs/CAPABILITIES.md)**.
 - **Inspectors** -- state reliability, residual anatomy, blowout timing, pitch sequencing, score decomposition, cross-sport comparability.
 - **Experimental metrics, the measurement lab, Compare, the entity library (1,549 cards), and Ask Scout** -- every answer cites its artifact and `as_of` date, or returns `NO_DATA`.
 - **[The retraction finding](https://neeljshah.github.io/court-vision/evidence/retractions/)** -- what was claimed, what was wrong, how it was caught.
+- **Tracking pages** -- [football tracking](https://neeljshah.github.io/court-vision/soccer-tracking/) and the [tracking plan by sport](https://neeljshah.github.io/court-vision/tracking/); [the write-up](docs/FOOTBALL_TRACKING.md).
 
 The site is a static export built from [`webapp/`](webapp/) on every push; published JSON is
 scrubbed and receipt-checked in CI before it ships. Page-by-page map, data lineage and the CI gates:

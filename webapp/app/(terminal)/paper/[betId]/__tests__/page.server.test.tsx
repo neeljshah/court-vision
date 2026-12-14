@@ -118,9 +118,11 @@ describe("BetDetailPage (server) first render", () => {
 });
 
 describe("fill title", () => {
-  it("derives Paper fill: <sport> <game> <side> <date> from the row, for metadata and header alike", () => {
-    expect(fillTitle({ sport: "nba", game_id: "KXNBAGAME-26OCT08ATLSAS", matchup: "", side: "no", ts: "2026-10-09T00:51:29Z" }))
-      .toBe("Paper fill: NBA ATL @ SAS NO 2026-10-09");
+  it("derives Paper fill: <sport> <game> <side> <date> <time> UTC, <units> units from the row, for metadata and header alike", () => {
+    expect(fillTitle({ sport: "nba", game_id: "KXNBAGAME-26OCT08ATLSAS", matchup: "", side: "no", ts: "2026-10-09T00:51:29Z", stake_units: 0.23 }))
+      .toBe("Paper fill: NBA ATL @ SAS NO 2026-10-09 00:51:29 UTC, 0.23 units");
+    const titles = baked.trail.map(fillTitle);
+    expect(new Set(titles).size).toBe(titles.length);
     expect(generateMetadata({ params: { betId: fillParam(first) } }).title).toBe(fillTitle(first));
   });
 });

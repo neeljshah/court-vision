@@ -193,9 +193,11 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [DAEMONS](DAEMONS.md) -- the always-on background daemons (governors, reapers, capture loops) and what each one guards
 - operations/ *(private repository)* -- data-pipeline, deployment, full-game-production, RunPod runbooks, backfill
 
-### Computer-vision lineage (origin, not the headline)
-- [TRACKING](TRACKING.md) -- multi-sport tracking status, coordinate contract, demo evidence (2026-09-01)
-- [CV_TRACKING](CV_TRACKING.md) -- the broadcast-video CV pipeline internals
+### Tracking: current football work and the earlier basketball pipeline
+- [FOOTBALL_TRACKING](FOOTBALL_TRACKING.md) -- football broadcast tracking work sample: how it works, spot checks, limits (2026-12-14)
+- [FOOTBALL_TRACKING_QA](FOOTBALL_TRACKING_QA.md) -- football tracking questions and answers: checks, failures, what carries to a new match (2026-12-14)
+- [TRACKING](TRACKING.md) -- the frozen September 2026 audit of the earlier generation: multi-sport tracking status, coordinate contract, demo evidence (2026-09-01)
+- [CV_TRACKING](CV_TRACKING.md) -- the earlier basketball broadcast-video CV pipeline internals (paused since 2026-09-17)
 - [tracking_pipeline](tracking_pipeline.md) -- the tracking orchestrator
 
 ### How AI built this (the factory)

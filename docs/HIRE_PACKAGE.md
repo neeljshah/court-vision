@@ -23,7 +23,7 @@ build/validation loop -- about six months (2026-03-09 to 2026-09-07, 5,504 commi
 [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4), architected and directed by one person,
 with most commits agent-authored under direction.
 
-### Computer vision in production
+### Earlier basketball computer-vision pipeline
 Broadcast NBA video -> court coordinates -> behavioral features, on a single consumer RTX 4060
 (paused since 2026-09-17; the frozen audit accepted no game as coordinate-quality evidence, see
 [TRACKING.md](TRACKING.md)). Implemented from primitives, not black-box wrappers:

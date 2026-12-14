@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { CONTACT_EMAIL, GITHUB, PORTFOLIO, githubDoc } from "@/components/shell/nav";
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo/meta";
+import { basePath, pageMeta } from "@/lib/seo/meta";
 import { FIGURES } from "@/lib/figures";
 import { ReceiptChip, Term } from "@/components/evidence";
 import {
@@ -88,6 +88,20 @@ export default function AboutPage() {
         </p>
       </section>
 
+      <section aria-labelledby="tracking">
+        <h2 id="tracking" className={H2}>Tracking from TV footage</h2>
+        <p className={`mt-2 ${P}`}>
+          A football broadcast goes in and player positions on the pitch come out, with teams,
+          shirt numbers, names and the ball. It is a work sample with spot checks and stated limits:
+          position accuracy in metres has not been scored. The earlier basketball pipeline is
+          paused, and tennis and baseball are planned. See the{" "}
+          <a href={`${basePath()}/soccer-tracking/`} className={A}>football tracking page</a> and the{" "}
+          <a href={`${basePath()}/tracking/`} className={A}>tracking plan by sport</a>. The{" "}
+          <a href="https://github.com/neeljshah/court-vision/blob/master/docs/FOOTBALL_TRACKING.md" className={A}>write-up</a> and the{" "}
+          <a href="https://github.com/neeljshah/court-vision/blob/master/docs/FOOTBALL_TRACKING_QA.md" className={A}>questions and answers</a> are on GitHub.
+        </p>
+      </section>
+
       <section aria-labelledby="not" className="rounded-md border border-border bg-card p-4">
         <h2 id="not" className={H2}>What this is not</h2>
         <ul className={`mt-2 list-disc space-y-1 pl-5 ${P}`}>
@@ -99,7 +113,7 @@ export default function AboutPage() {
         <h2 id="next" className={H2}>What is next</h2>
         <p className={`mt-2 ${P}`}>
           The forward paper series keeps running until each cell reaches its {FIGURES.forward_cell_floor_games.value}-game
-          floor; the NBA fitted arms need a new dated seal. Computer-vision tracking stays paused.
+          floor; the NBA fitted arms need a new dated seal. Basketball computer-vision tracking stays paused; football tracking is the active work.
         </p>
       </section>
 

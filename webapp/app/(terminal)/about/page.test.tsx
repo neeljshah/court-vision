@@ -59,10 +59,20 @@ describe("About page", () => {
     const text = (container.textContent ?? "").replace(/\s+/g, " ");
     expect(text).toContain("the former headline return figure was withdrawn once its grader was found never to read the model.");
     expect(screen.getByRole("heading", { name: "What is next" })).toBeTruthy();
-    expect(text).toContain("The forward paper series keeps running until each cell reaches its 30-game floor; the NBA fitted arms need a new dated seal. Computer-vision tracking stays paused.");
+    expect(text).toContain("The forward paper series keeps running until each cell reaches its 30-game floor; the NBA fitted arms need a new dated seal. Basketball computer-vision tracking stays paused; football tracking is the active work.");
     expect(screen.getByTestId("about-why").textContent).toBe("The aim is a forecaster whose every number someone else can check against the market.");
     const open = screen.getByTestId("open-to");
     expect(open.textContent!.trim()).toBe("Open to data-science / forecasting, quant-research, ML-engineering and analytics-engineering roles.");
     expect(open.nextElementSibling!.textContent).toMatch(/^\s*Built by Neel Shah, who has three years of data-science coursework/);
+  });
+
+  it("points to the tracking work as plain static pages, with no numbers", () => {
+    const { container } = render(<AboutPage />);
+    expect(screen.getByRole("heading", { name: "Tracking from TV footage" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "football tracking page" })).toHaveAttribute("href", expect.stringMatching(/\/soccer-tracking\/$/));
+    expect(screen.getByRole("link", { name: "tracking plan by sport" })).toHaveAttribute("href", expect.stringMatching(/\/tracking\/$/));
+    const text = container.querySelector("#tracking")!.closest("section")!.textContent ?? "";
+    expect(text).toMatch(/position accuracy in metres has not been scored/);
+    expect(text).not.toMatch(/\d/);
   });
 });

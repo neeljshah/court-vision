@@ -13,6 +13,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 > L5-proxy ceiling — not realized edge. These historical entries are kept as an honest
 > record of what was claimed when. Full account: [docs/JOB_EVIDENCE_PACKET.md](docs/JOB_EVIDENCE_PACKET.md).
 
+## [0.20.0] - 2026-12-14 -- Football tracking work sample
+
+### Added
+- **Football broadcast tracking work sample published:** two pages on the site (football tracking, tracking plan by sport) a write-up, [docs/FOOTBALL_TRACKING.md](docs/FOOTBALL_TRACKING.md), and questions and answers, [docs/FOOTBALL_TRACKING_QA.md](docs/FOOTBALL_TRACKING_QA.md).
+
+### Changed
+- Paused notices added to the older basketball tracking docs, and present-tense basketball tracking claims in the older strategy and capability docs scoped to the earlier pipeline (paused since 2026-09-17).
+
 ## [0.19.0] - 2026-09-17 -- The evidence surface
 
 ### Changed
@@ -78,11 +86,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## [0.17.0] - 2026-05-27 — In-play backtest + filter calibration + shadow logger
 
 ### Added
-- **In-play backtest harness** (`scripts/run_backtest.py`) — drives a full replay → settle → report pipeline over historical games. Produces `vault/Reports/backtest_<date>.md`. First run on 50 finalized games yielded **90,846 evaluated bets** across endQ1/endQ2/endQ3 windows.
+- **In-play backtest harness** (`scripts/run_backtest.py`) — drives a full replay → settle → report pipeline over historical games. Produces `vault/Reports/backtest_<date>.md` (private, not in this repository). First run on 50 finalized games yielded **90,846 evaluated bets** across endQ1/endQ2/endQ3 windows.
 - **Shadow logger** (`src/prediction/shadow_logger.py`) — records every bet evaluation incl. blocked, with `gate_blocked_by` reason. CSVs at `data/shadow/<game_id>_<date>.csv`. This is the audit trail that makes post-hoc filter calibration *possible* rather than guesswork.
 - **Settlement engine** (`src/prediction/settlement_engine.py`) — joins shadow log against cdn.nba.com finals to compute realized W/L/P + ROI nightly. Run via `python scripts/settle_day.py --date YYYY-MM-DD`.
 - **Snapshot replay** (`src/prediction/snapshot_replay.py`) — streams historical games through the live projector so the backtest harness uses the exact same code path as the live engine.
-- **Filter calibrator** (`scripts/calibrate_filters.py`) — sweeps per-quarter EV emit floor against shadow log. Produces `vault/Reports/filter_calibration_<date>.md` and patches `src/prediction/decision_engine.py` with new thresholds.
+- **Filter calibrator** (`scripts/calibrate_filters.py`) — sweeps per-quarter EV emit floor against shadow log. Produces `vault/Reports/filter_calibration_<date>.md` (private, not in this repository) and patches `src/prediction/decision_engine.py` with new thresholds.
 - **Decision engine** (`src/prediction/decision_engine.py`) — gate chain (projection_sane, min_edge, three_book_consensus) + per-quarter EV floor + S/A/B/C tier classification. EV floor calibrated from **0.01 → 0.12** on 2026-05-27.
 - **Daily ROI reporter** (`src/reporting/daily_roi.py`) — `python -m src.reporting.daily_roi --date YYYY-MM-DD` produces a per-day operator brief from shadow logs.
 - **`/api/shadow` endpoint** (`api/live_v2_app.py`) — surfaces the shadow audit trail to the live dashboard.
@@ -168,7 +176,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - RunPod RERUN (2026-05-25) confirms retro_inplay_mae_v2 5/5 win on 46 dated-model games (`2bad1fca`).
 - RunPod pytest: 2,661 passed, ~26 failed (failures are tracking-suite + transient pyarrow-missing — not prediction-critical).
 
-### Lessons captured (`vault/Improvements/`)
+### Lessons captured (`vault/Improvements/`, private, not in this repository)
 - At architecture/feature ceiling for pre-game. Remaining gains are DATA: live injury feeds, real sportsbook lines, CV defender_distance at scale, lineup projection.
 - Residual heads + period-specific heads are the right architecture for in-play (additive layers on top of base pregame model).
 - WF gate now requires 4/4 folds positive AND production single-split positive AND >=4/7 stats wins; cycle 105a (play_probability) failed >=4 ship gate despite WF 4/4 on 2/7 stats.
@@ -206,7 +214,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - WinProb primary + secondary leaks (cycles 3 + 10) — `_sim_features` no longer carry season-final aggregates as features for per-game predictions.
 - `scoreboardv2` nba_api bug (`KeyError 'WinProbability'`) — `predict_slate.py` calls the raw HTTP endpoint and parses GameHeader manually.
 
-### Lessons captured (`vault/Improvements/`)
+### Lessons captured (`vault/Improvements/`, private, not in this repository)
 - Walk-forward is the only honest gate — six cycles avoided regressions that single-split missed.
 - The dual gate (4/4 WF folds positive AND production single-split MAE strictly down) is correct. Cycle 19 Huber-on-log1p had 4/4 WF for FG3M but single-split was wash — correctly rejected. Cycle 23 multitask MLP had 4/4 WF AND single-split positive for AST/STL — shipped.
 - Season-level or prior-season features consistently regress walk-forward even when single-split looks fine.

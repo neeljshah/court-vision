@@ -1,5 +1,7 @@
 # Why CourtVision Can Become The Best In The World
 
+> Status notice 2026-12-14: this July strategy is historical on tracking. The earlier basketball tracking pipeline has been paused since 2026-09-17 and its coordinate accuracy was never validated. Separate, newer work: [football tracking sample](FOOTBALL_TRACKING.md).
+
 > Updated 2026-07-15: Renaissance of sports framing added. CourtVision is an AI-native sports intelligence platform, not a prediction model.
 
 This document is the strategic case for CourtVision as a category-defining sports intelligence platform — the Renaissance of sports.
@@ -94,7 +96,7 @@ This turns performance from storytelling into auditable evidence.
 
 To replicate CourtVision, a competitor needs all of the following to work together:
 
-- robust broadcast CV tracking pipeline,
+- earlier broadcast-tracking prototype (basketball; paused, coordinate accuracy unvalidated),
 - basketball-specific feature ontology,
 - broad data and market integration,
 - production prediction serving,
@@ -103,7 +105,7 @@ To replicate CourtVision, a competitor needs all of the following to work togeth
 
 Most teams can build one of these. Few can build all of them with coherent architecture and ongoing operations.
 
-CourtVision has already assembled the foundation of all six.
+CourtVision had assembled a first version of the foundation of all six as of July 2026; the tracking component is paused as noted above.
 
 ---
 

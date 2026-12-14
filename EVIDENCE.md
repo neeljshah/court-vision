@@ -88,6 +88,7 @@ Rows marked *descriptive (no verdict)* report a measurement and draw no verdict.
 | The honesty gate: a build fails on edge language or a retracted figure outside retraction framing | every push | CI-enforced | [webapp-qa.yml](.github/workflows/webapp-qa.yml), [docs/HONESTY_SYSTEM.md](docs/HONESTY_SYSTEM.md) | push |
 | Walk-forward harness, leak guard, calibration and deflated-metric code | readable source | engineering sample | [scripts/platformkit/eval_gate/](scripts/platformkit/eval_gate/), [kernel/](kernel/) | `python -m pytest scripts/platformkit/eval_gate/test_leak_contract.py -q` |
 | Order-lifecycle code has no reachable live path; tested against a mock exchange | double-gated | engineering control | [docs/JOB_EVIDENCE_PACKET.md](docs/JOB_EVIDENCE_PACKET.md) section G | recorded |
+| Football broadcast tracking: work sample; spot checks by a separate vision model; position accuracy in metres not scored; code is private | no number | work sample | [football page](https://neeljshah.github.io/court-vision/soccer-tracking/), [docs/FOOTBALL_TRACKING.md](docs/FOOTBALL_TRACKING.md) | not reproducible here (private code) |
 
 
 ## G. Execution discipline (paper only -- no live order path exists)
