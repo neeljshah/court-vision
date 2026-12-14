@@ -48,8 +48,8 @@ factors. This in-game update is the one measured calibration improvement in the 
 - **Injury monitor** (`src/data/injury_monitor.py`): pulls the injury feed and returns a
   DNP probability per player. A DNP probability above 0.30 suppresses that player's
   prediction at the confidence-gate stage.
-- **Broadcast video (offline)**: a YOLOv8n ball detector, SIFT homography, Kalman +
-  Hungarian multi-object tracker, OSNet re-ID, and EasyOCR scoreboard reader turn raw
+- **Broadcast video (offline; the earlier basketball pipeline, paused since 2026-09-17)**: a YOLOv8n ball detector, SIFT homography, Kalman +
+  Hungarian multi-object tracker, OSNet re-ID, and EasyOCR scoreboard reader turned raw
   broadcast frames into per-player court-coordinate and event data stored in
   `data/nba_ai.db`. This feed is wired into the feature layer as an optional enhancement
   but carries SHAP importance ~0 in current production prop models -- the pipeline exists

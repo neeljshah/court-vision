@@ -5,7 +5,7 @@
 > (https://neeljshah.github.io/court-vision/soccer-tracking/) is newer work that has not
 > been run through this audit and has no metre-accuracy score yet.
 
-**Updated 2026-09-01.** Tracking here is a **training-only teacher**: it exists to
+**Frozen audit, updated 2026-09-01.** Tracking here is a **training-only teacher**: it exists to
 label footage so models can learn from it. It is never used live and never
 serves data at inference. That contract shapes every decision below — an honest
 empty output beats a plausible fabricated one, because fabricated labels poison

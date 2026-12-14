@@ -116,8 +116,8 @@ lines up.
 - Goalkeepers and the ball carrier are not labelled reliably.
 - It processes recorded matches and has not been run live.
 
-The [questions and answers](FOOTBALL_TRACKING_QA.md) name the matches and give the numbers behind each of
-these limits.
+The [questions and answers](FOOTBALL_TRACKING_QA.md) give the matches and numbers behind the coverage, naming
+and camera limits.
 
 ## What comes next
 

@@ -55,8 +55,8 @@ Every stage is re-validated by an agentic loop and a fail-closed ship gate.
         \__________________________ agentic discover / validate / SHIP-or-REJECT loop __________________________/
 ```
 
-- **DATA** -- a from-scratch computer-vision pipeline turns NBA broadcast video into
-  player court coordinates and behavioral features (`src/pipeline/unified_pipeline.py`,
+- **DATA** -- a from-scratch computer-vision pipeline (the earlier basketball pipeline, paused since
+  2026-09-17) turned NBA broadcast video into player court coordinates and behavioral features (`src/pipeline/unified_pipeline.py`,
   `src/tracking/advanced_tracker.py`), plus keyless odds/box-score feeds and reverse-
   engineered multi-book scrapers, across four sports' historical corpora.
 - **SIGNALS** -- a signal factory and an 80-artifact intelligence layer produce hundreds of

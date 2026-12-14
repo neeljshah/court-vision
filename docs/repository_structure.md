@@ -197,7 +197,7 @@ The repository has grown organically, resulting in several parallel implementati
 
 | Directory | Status | Action |
 |-----------|--------|--------|
-| `src/pipeline/` | ✅ Active | Keep — this is the production pipeline |
+| `src/pipeline/` | Earlier basketball pipeline; paused since 2026-09-17 | Keep — earlier basketball pipeline (historical) |
 | `pipeline/` (root) | Legacy | Archive → `scripts/legacy/pipeline/` |
 | `pipelines/` (root) | Legacy | Archive → `scripts/legacy/pipelines/` |
 

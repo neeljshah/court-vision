@@ -10,7 +10,8 @@
 
 ## Honest framing (read first)
 
-The CV layer is **real, running plumbing** at **~$0.10-0.13 per full game on one
+Status 2026-12-14: this is the earlier basketball pipeline, paused since 2026-09-17; the newer football
+sample is in [FOOTBALL_TRACKING.md](../FOOTBALL_TRACKING.md). The CV layer was **real plumbing that ran** at **~$0.10-0.13 per full game on one
 consumer GPU** (vs ~$10k-$100k+ for Sportradar / Second Spectrum). But the
 CV-derived features carry **SHAP importance ~ 0.0** in the production prop models
 today (`cv_lift_report.json: has_cv_data: false`). They are wired end-to-end; the

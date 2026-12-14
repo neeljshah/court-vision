@@ -41,7 +41,7 @@ six- or seven-figure annual contracts for Sportradar or Second Spectrum.
 This is the moat thesis: not that broadcast CV is better than optical tracking
 today, but that the cost barrier is dramatically lower.
 
-**What the pipeline produces per game:**
+**What the earlier basketball pipeline produced per game (paused since 2026-09-17; the newer football sample is in [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md)):**
 
 | Output | Description |
 |---|---|

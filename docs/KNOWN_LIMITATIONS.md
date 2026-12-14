@@ -72,7 +72,7 @@ are validated on **structure**, not profit:
 
 ## Data coverage limits
 
-### CV coverage (counts as of 2026-06-11; CV paused since 2026-09-17, see README)
+### CV coverage (counts as of 2026-06-11; the earlier basketball pipeline, paused since 2026-09-17; football sample: FOOTBALL_TRACKING.md)
 
 - **~85 games tracked** in `data/tracking/` (YOLOv8 + SIFT + OSNet output)
 - **7 games with full feature extraction** (defender_distance / spacing / fatigue end-to-end)
