@@ -14,7 +14,7 @@ export type ArtifactLink = { label: string; path?: string; route?: string };
 export type MethodEntry = { id: string; term: string; body: ReactNode; links: ArtifactLink[]; asOf: ReactNode };
 
 const LINK = "text-primary underline-offset-2 hover:underline";
-const EXCERPT_AS_OF = "excerpt pinned at commit 626fe42f0";
+const EXCERPT_AS_OF = "as of excerpt pinned at commit 626fe42f0";
 
 /** The artifact links and the as-of line under an entry. */
 export function EntryMeta({ links, asOf }: { links: ArtifactLink[]; asOf: ReactNode }) {
@@ -31,7 +31,7 @@ export function EntryMeta({ links, asOf }: { links: ArtifactLink[]; asOf: ReactN
           )}
         </span>
       ))}
-      {" "}| as of {asOf}
+      {" "}| {asOf}
     </span>
   );
 }

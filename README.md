@@ -2,6 +2,8 @@
 
 **Calibrated multi-sport forecasting, audited in public -- with the rejects and retractions left in.**
 
+**New, December 2026:** [football broadcast tracking](#tracking-from-tv-footage-new-december-2026) -- TV footage to player positions on the pitch, a work sample with its checks and limits.
+
 **What it is.** A four-sport forecasting system (NBA, MLB, soccer, tennis) with a leak-guarded walk-forward
 harness and a paper-only execution layer. Pregame probabilities match or trail the devigged close; the in-game
 model is behind the live market; honest rejects and six retractions are published. Nothing here is a
