@@ -95,6 +95,8 @@ lines up.
 | Crystal Palace 0-3 Chelsea | 4.1 min |
 | Tottenham 5-3 Chelsea | 1.3 min |
 
+Each match is rounded to a tenth of a minute, so the rows can differ from the total by a tenth.
+
 ## What it does today
 
 - Finds players in the wide shots of a whole broadcast and follows them within each shot.
