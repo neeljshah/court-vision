@@ -4,6 +4,7 @@ import { expect, it, vi } from "vitest";
 import type { ComparisonEntity, ComparisonPack } from "@/lib/analytics/comparisonData";
 import { normalizeComparisonPack } from "@/lib/analytics/comparisonData";
 import calibrationManifest from "../../../public/data/showcase/atlas_calibration_manifest.json";
+import teamManifest from "../../../public/data/showcase/atlas_nba_teams_manifest.json";
 import batterManifest from "../../../public/data/showcase/atlas_mlb_batters_manifest.json";
 import entityPercentiles from "../../../public/data/showcase/entity_percentiles.json";
 import { ComparisonResults } from "./ComparisonResults";
@@ -12,6 +13,65 @@ vi.mock("next/link", () => ({ default: ({ children, prefetch: _prefetch, ...prop
 
 const a: ComparisonEntity = { slug: "a", name: "Alpha", values: { rate: 0.6 }, percentiles: { rate: 82 } };
 const b: ComparisonEntity = { slug: "b", name: "Beta", values: { rate: 0.5 }, percentiles: { rate: 50 } };
+
+it("identifies the player behind each team leader result without ranking the name", () => {
+  const pack = normalizeComparisonPack("nba_teams", teamManifest, entityPercentiles, {});
+  const bos = pack.entities.find(e => e.slug === "bos")!;
+  const den = pack.entities.find(e => e.slug === "den")!;
+  const props = { pack, manifest: "atlas_nba_teams_manifest.json", surface: "hard" as const, onSurfaceChange: () => undefined };
+  const { rerender } = render(<ComparisonResults {...props} a={bos} b={den} />);
+  const insights = screen.getByRole("region", { name: "Largest measured differences" });
+  const ladder = screen.getByRole("region", { name: "Percentile ladder" });
+  const table = screen.getByRole("table");
+  expect(insights).toHaveTextContent("6 measurements recorded for both profiles");
+  expect(insights).toHaveTextContent("most total minutes");
+  expect(insights).toHaveTextContent("points, rebounds and assists per 36 minutes");
+  expect(insights).toHaveTextContent("Points per game and the pace proxy cover the latest season in the sample.");
+  expect(insights).toHaveTextContent("The game total covers all seasons.");
+  expect(within(ladder).getAllByRole("article")).toHaveLength(6);
+  expect(within(table).getAllByRole("rowheader")).toHaveLength(6);
+  for (const [label, left, right] of [
+    ["Team leader minutes", "7576.2", "7429"],
+    ["Team leader PRA / 36", "27.4", "51.2"],
+  ]) {
+    const row = within(table).getByText(label).closest("tr")!;
+    expect(row.cells[1]).toHaveTextContent("Derrick White");
+    expect(row.cells[1]).toHaveTextContent(left);
+    expect(row.cells[2]).toHaveTextContent("Nikola Jokic");
+    expect(row.cells[2]).toHaveTextContent(right);
+    const contrast = within(ladder).getByText(label).closest("article")!;
+    expect(contrast).toHaveTextContent("BOS / Derrick White");
+    expect(contrast).toHaveTextContent("DEN / Nikola Jokic");
+  }
+  const pra = within(insights).getByText("Team leader PRA / 36").closest("article")!;
+  expect(pra).toHaveTextContent("Derrick White");
+  expect(pra).toHaveTextContent("Nikola Jokic");
+  expect(pra).toHaveTextContent("Boston Celtics - 22nd percentile");
+  expect(pra).toHaveTextContent("Denver Nuggets - 98th percentile");
+  rerender(<ComparisonResults {...props} a={den} b={bos} />);
+  const reversed = within(table).getByText("Team leader PRA / 36").closest("tr")!;
+  expect(reversed.cells[1]).toHaveTextContent("Nikola Jokic");
+  expect(reversed.cells[2]).toHaveTextContent("Derrick White");
+});
+
+it("keeps missing names and missing measurements independent and limits names to NBA teams", () => {
+  const field = "top_contributor_minutes";
+  const alpha = { ...a, values: { [field]: 0, top_contributor: "  " }, percentiles: { [field]: 0 } };
+  const beta = { ...b, values: { [field]: null, top_contributor: "Casey Lee" }, percentiles: { [field]: 90 } };
+  const pack = { key: "nba_teams", nInPack: 2, metricKeys: [field], nRankedByMetric: { [field]: 1 }, entities: [alpha, beta] };
+  const props = { a: alpha, b: beta, manifest: "fixture.json", surface: "hard" as const, onSurfaceChange: () => undefined };
+  const { rerender } = render(<ComparisonResults {...props} pack={pack} />);
+  const cells = screen.getAllByRole("cell");
+  expect(within(cells[0]).getByText("Name not reported")).toBeVisible();
+  expect(within(cells[0]).getByText("0")).toBeVisible();
+  expect(within(cells[1]).getByText("Casey Lee")).toBeVisible();
+  expect(within(cells[1]).getByText("Not reported")).toBeVisible();
+  expect(within(cells[1]).getByText("Not ranked")).toBeVisible();
+  rerender(<ComparisonResults {...props} pack={{ ...pack, key: "nba_players" }} />);
+  expect(screen.queryByText("Casey Lee")).toBeNull();
+  expect(screen.queryByText("Name not reported")).toBeNull();
+  expect(screen.queryByText(/most total minutes/)).toBeNull();
+});
 
 it("keeps exit-velocity row counts distinct from wOBA support in batter comparisons", () => {
   const pack = normalizeComparisonPack("mlb_batters", batterManifest, entityPercentiles, {});

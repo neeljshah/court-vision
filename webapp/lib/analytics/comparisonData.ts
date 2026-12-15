@@ -181,6 +181,8 @@ export function normalizeComparisonPack(
 }
 
 export function metricLabel(key: string): string {
+  if (key === "top_contributor_minutes") return "Team leader minutes";
+  if (key === "top_contributor_pra_per36") return "Team leader PRA / 36";
   if (key === "n_batted_balls") return "Rows with recorded exit velocity";
   if (key === "velo_p10") return "Release speed P10";
   if (key === "velo_p50") return "Release speed median (P50)";
