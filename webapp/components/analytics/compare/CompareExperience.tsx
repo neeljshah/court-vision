@@ -80,7 +80,7 @@ export function CompareExperience() {
   const intendedPack = useRef<ComparisonPackKey>("nba_players");
   const intentRevision = useRef(0);
   const [activeRevision, setActiveRevision] = useState(0);
-
+  const controls = useRef<HTMLDivElement>(null);
   const beginNavigation = (pack: ComparisonPackKey) => {
     intendedPack.current = pack;
     intentRevision.current += 1;
@@ -282,7 +282,7 @@ export function CompareExperience() {
           {SPORT_GROUPS.map((sport) => <button key={sport.key} type="button" aria-pressed={activeSport?.key === sport.key} className={activeSport?.key === sport.key ? "is-active" : ""} onClick={() => { if (activeSport?.key !== sport.key) changePack(sport.packs[0]); }}>{sport.label}</button>)}
         </div>
       </div>
-      <div className={`compare-controls${packKey === "mlb_pitch" ? " has-family" : ""}`}>
+      <div ref={controls} role="group" aria-label="Comparison controls" tabIndex={-1} className={`compare-controls${packKey === "mlb_pitch" ? " has-family" : ""}`}>
         <label><span>Pack</span><select value={packKey} onChange={(event) => changePack(event.target.value)}>{COMPARISON_PACKS.map((pack) => <option key={pack.key} value={pack.key}>{pack.label}</option>)}</select></label>
         {packKey === "mlb_pitch" ? <label className="compare-family"><span>Record type</span><select value={activeMlbFamily || ""} onChange={(event) => chooseMlbFamily(event.target.value)} aria-label="MLB atlas record type"><option value="">Choose a record type</option>{mlbAtlasFamilyOptions(data?.entities || []).map((option) => <option key={option.family} value={option.family}>{option.label} ({option.count})</option>)}</select></label> : null}
         <label><span>Profile A</span><input list="compare-entities-a" value={aQuery} onChange={(event) => chooseA(event.target.value)} onKeyDown={commitA} placeholder="Search a profile" aria-label="Profile A" />
@@ -294,7 +294,7 @@ export function CompareExperience() {
       <p className="compare-status" aria-live="polite">{error ? "Comparison data unavailable." : data ? `${data.nInPack} profiles in ${info.label}.` : "Loading published pack data..."}</p>
       {error ? <p className="compare-error" role="alert">{error} <button type="button" onClick={() => setRetry((value) => value + 1)}>Retry</button></p> : null}
       {noMatch ? <p className="compare-empty" role="status">{duplicate ? `${unmatchedQuery} is already selected. Choose a different profile for A or B.` : hasCandidate ? "Select a matching profile from the list. You can also type the full name." : hiddenMatch ? packKey === "mlb_pitch" ? "Matching profile is selected in the other slot. Choose a different profile." : "Matching profile is selected in the other slot. Enter its full name to swap, or choose a different profile." : `No published profile named ${unmatchedQuery} in this pack.`}</p> : null}
-      {pairReady && data?.key === packKey && a && b && aMatchesInput && bMatchesInput ? <ComparisonResults pack={data} a={a} b={b} manifest={info.manifest} sport={activeSport?.key} surface={surface} onSurfaceChange={setSurface} /> : null}
+      {pairReady && data?.key === packKey && a && b && aMatchesInput && bMatchesInput ? <ComparisonResults onPairNavigate={() => { readUrl(); controls.current?.focus(); }} pack={data} a={a} b={b} manifest={info.manifest} sport={activeSport?.key} surface={surface} onSurfaceChange={setSurface} /> : null}
     </section>
   );
 }

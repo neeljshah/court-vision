@@ -20,7 +20,7 @@ function publicPath(path: string): string { return `${process.env.NEXT_PUBLIC_BA
 function rankedCount(pack: ComparisonPack, field: string): number | undefined { const value = pack.nRankedByMetric?.[field]; return typeof value === "number" && Number.isInteger(value) && value > 0 ? value : undefined; }
 function pitchType(value: unknown): string { return typeof value === "string" && value.trim() ? value.trim() : "Not reported"; }
 
-export function ComparisonResults({ pack, a, b, manifest, sport, surface, onSurfaceChange }: { pack: ComparisonPack; a: ComparisonEntity; b: ComparisonEntity; manifest: string; sport?: string; surface: TennisSurface; onSurfaceChange: (surface: TennisSurface) => void }) {
+export function ComparisonResults({ pack, a, b, manifest, sport, surface, onSurfaceChange, onPairNavigate }: { onPairNavigate?: () => void; pack: ComparisonPack; a: ComparisonEntity; b: ComparisonEntity; manifest: string; sport?: string; surface: TennisSurface; onSurfaceChange: (surface: TennisSurface) => void }) {
   if (pack.key === "calibration") return <CalibrationComparison a={a} b={b} sourceHref={publicPath(manifest)} />;
   const aFamily = pack.key === "mlb_pitch" ? mlbAtlasFamily(a.sourceEntity) : undefined;
   const bFamily = pack.key === "mlb_pitch" ? mlbAtlasFamily(b.sourceEntity) : undefined;
@@ -35,7 +35,7 @@ export function ComparisonResults({ pack, a, b, manifest, sport, surface, onSurf
     : topPitchContext || batterPitchContext ? [...new Set([...pack.metricKeys.filter((key) => key !== pitchTypeKey), pitchShareKey])] : pack.metricKeys;
   const insights = matchupInsights(pack, a, b), axisCount = sharedMeasuredAxisCount(pack, a, b);
   const ladder = sharedPercentileLadder(pack, a, b);
-  return <><div className="compare-profiles" aria-label="Compared profiles"><ProfileHeading entity={a} pack={pack.key} label="Profile A" comparables={pack.comparablesByEntity?.[a.slug]} antipode={pack.antipodeByEntity?.[a.slug]} hasPackComparables={Boolean(pack.comparablesByEntity)} /><div className="compare-versus" aria-hidden="true">vs</div><ProfileHeading entity={b} pack={pack.key} label="Profile B" comparables={pack.comparablesByEntity?.[b.slug]} antipode={pack.antipodeByEntity?.[b.slug]} hasPackComparables={Boolean(pack.comparablesByEntity)} /></div>
+  return <><div className="compare-profiles" aria-label="Compared profiles"><ProfileHeading onPairNavigate={onPairNavigate} entity={a} pack={pack.key} label="Profile A" comparables={pack.comparablesByEntity?.[a.slug]} antipode={pack.antipodeByEntity?.[a.slug]} hasPackComparables={Boolean(pack.comparablesByEntity)} /><div className="compare-versus" aria-hidden="true">vs</div><ProfileHeading onPairNavigate={onPairNavigate} entity={b} pack={pack.key} label="Profile B" comparables={pack.comparablesByEntity?.[b.slug]} antipode={pack.antipodeByEntity?.[b.slug]} hasPackComparables={Boolean(pack.comparablesByEntity)} /></div>
     <ComparableContext pack={pack} />
     {batterPitchContext ? <BatterPitchSpeeds a={a} b={b} sourceHref={publicPath(manifest)} /> : null}
     {batterPitchContext ? <p className="compare-note">{MLB_BATTER_SUPPORT_NOTE}</p> : null}

@@ -8,7 +8,7 @@ import batterManifest from "../../../public/data/showcase/atlas_mlb_batters_mani
 import entityPercentiles from "../../../public/data/showcase/entity_percentiles.json";
 import { ComparisonResults } from "./ComparisonResults";
 
-vi.mock("next/link", () => ({ default: ({ children, ...props }: React.ComponentProps<"a">) => <a {...props}>{children}</a> }));
+vi.mock("next/link", () => ({ default: ({ children, prefetch: _prefetch, ...props }: React.ComponentProps<"a"> & { prefetch?: boolean }) => <a {...props}>{children}</a> }));
 
 const a: ComparisonEntity = { slug: "a", name: "Alpha", values: { rate: 0.6 }, percentiles: { rate: 82 } };
 const b: ComparisonEntity = { slug: "b", name: "Beta", values: { rate: 0.5 }, percentiles: { rate: 50 } };

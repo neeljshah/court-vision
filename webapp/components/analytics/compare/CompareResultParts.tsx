@@ -1,17 +1,39 @@
 import Link from "next/link";
+import type { MouseEvent } from "react";
 import { formatMetric, formatPercentile, metricLabel, metricUnit, type ComparisonComparable, type ComparisonEntity } from "@/lib/analytics/comparisonData";
 
 function displayDate(value?: string): string | undefined {
   return value && /^\d{4}-\d{2}-\d{2}[ T]\d{2}:/.test(value) ? value.slice(0, 10) : value;
 }
 
-function PairAction({ entity, comparable, pack }: { entity: ComparisonEntity; comparable: ComparisonComparable; pack: string }) {
-  return <Link className="compare-pair-action" href={`/analytics/compare?pack=${pack}&a=${entity.slug}&b=${comparable.slug}`}>Compare with {entity.name}</Link>;
+type PairNavigation = { onPairNavigate?: () => void };
+
+function PairAction({ entity, comparable, pack, onPairNavigate }: PairNavigation & {
+  entity: ComparisonEntity; comparable: ComparisonComparable; pack: string;
+}) {
+  function select(event: MouseEvent<HTMLAnchorElement>) {
+    if (!onPairNavigate || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (event.currentTarget.target && event.currentTarget.target !== "_self") return;
+    event.preventDefault();
+    const url = new URL(window.location.href);
+    url.searchParams.set("pack", pack);
+    url.searchParams.set("a", entity.slug);
+    url.searchParams.set("b", comparable.slug);
+    if (url.href !== window.location.href) window.history.pushState(window.history.state, "", url);
+    // Same-page pushes do not fire popstate. Apply the new pair immediately.
+    onPairNavigate();
+  }
+
+  return <Link className="compare-pair-action" prefetch={false} onClick={select}
+    aria-label={`Compare with ${entity.name} (${comparable.name})`}
+    href={`/analytics/compare?pack=${pack}&a=${entity.slug}&b=${comparable.slug}`}>
+    Compare with {entity.name}
+  </Link>;
 }
 
-export function ProfileHeading({ entity, pack, label, comparables, antipode, hasPackComparables }: { entity: ComparisonEntity; pack: string; label: string; comparables?: ComparisonComparable[]; antipode?: ComparisonComparable; hasPackComparables: boolean }) {
+export function ProfileHeading({ entity, pack, label, comparables, antipode, hasPackComparables, onPairNavigate }: PairNavigation & { entity: ComparisonEntity; pack: string; label: string; comparables?: ComparisonComparable[]; antipode?: ComparisonComparable; hasPackComparables: boolean }) {
   const asOf = displayDate(entity.asOf);
-  return <article className="compare-profile"><span className="compare-profile-label">{label}</span><div className="compare-monogram" aria-hidden="true">{entity.name.slice(0, 1)}</div><h2><Link href={`/analytics/players/${pack}/${entity.slug}`}>{entity.name}</Link></h2><p>{asOf ? `As of ${asOf}` : "No published as-of date"}</p>{entity.floors || entity.status ? <details className="compare-profile-evidence"><summary>Published evidence</summary>{entity.floors ? <p><b>Floors:</b> {entity.floors}</p> : null}{entity.status ? <p><b>Status:</b> {entity.status}</p> : null}</details> : null}<div className="compare-comparables"><span>Closest comparables</span>{comparables?.length ? <ul>{comparables.slice(0, 5).map((item) => <li key={item.slug}><span><Link href={`/analytics/players/${pack}/${item.slug}`}>{item.name}</Link><b>{item.score.toFixed(3)}</b></span><PairAction entity={entity} comparable={item} pack={pack} /></li>)}</ul> : <p>{hasPackComparables ? "No published comparable profiles for this profile." : "This pack has no published comparable profiles."}</p>}{antipode ? <div className="compare-antipode"><span>Most distant profile</span><div><Link href={`/analytics/players/${pack}/${antipode.slug}`}>{antipode.name}</Link><b>{antipode.score.toFixed(3)}</b></div><PairAction entity={entity} comparable={antipode} pack={pack} /></div> : null}</div></article>;
+  return <article className="compare-profile"><span className="compare-profile-label">{label}</span><div className="compare-monogram" aria-hidden="true">{entity.name.slice(0, 1)}</div><h2><Link prefetch={false} href={`/analytics/players/${pack}/${entity.slug}`}>{entity.name}</Link></h2><p>{asOf ? `As of ${asOf}` : "No published as-of date"}</p>{entity.floors || entity.status ? <details className="compare-profile-evidence"><summary>Published evidence</summary>{entity.floors ? <p><b>Floors:</b> {entity.floors}</p> : null}{entity.status ? <p><b>Status:</b> {entity.status}</p> : null}</details> : null}<div className="compare-comparables"><span>Closest comparables</span>{comparables?.length ? <ul>{comparables.slice(0, 5).map((item) => <li key={item.slug}><span><Link prefetch={false} href={`/analytics/players/${pack}/${item.slug}`}>{item.name}</Link><b>{item.score.toFixed(3)}</b></span><PairAction entity={entity} comparable={item} pack={pack} onPairNavigate={onPairNavigate} /></li>)}</ul> : <p>{hasPackComparables ? "No published comparable profiles for this profile." : "This pack has no published comparable profiles."}</p>}{antipode ? <div className="compare-antipode"><span>Most distant profile</span><div><Link prefetch={false} href={`/analytics/players/${pack}/${antipode.slug}`}>{antipode.name}</Link><b>{antipode.score.toFixed(3)}</b></div><PairAction entity={entity} comparable={antipode} pack={pack} onPairNavigate={onPairNavigate} /></div> : null}</div></article>;
 }
 
 export function MetricRow({ field, a, b, showRanks = true, nRanked }: { field: string; a: ComparisonEntity; b: ComparisonEntity; showRanks?: boolean; nRanked?: number }) {
