@@ -191,7 +191,7 @@ function AtlasTableSection({ pack, entries, heading, id, routeEntries = entries 
     <PackSectionHeading heading={heading} color={SPORT_COLOR[pack.sport]} count={entries.length} asOf={asOf} manifest={pack.manifest} />
     <p style={{ color: "var(--ink-3)", fontSize: 12, marginBottom: 14 }}>Published fields: {fieldDefinitions}.</p>
     <div className="pl-tblwrap"><table className="pl-tbl"><thead><tr><th scope="col">Entity</th>{colKeys(entries).map((key) => <th key={key} scope="col">{label(key)}</th>)}</tr></thead>
-      <tbody>{rows.map(({ slug, entry }) => <tr key={slug} data-name={nameFor(entry).toLowerCase()}><td><Link href={`/analytics/players/${pack.slug}/${slug}`}>{nameFor(entry)}</Link></td>{colKeys(entries).map((key) => <td key={key} className="num">{fmtCell(key, entry.key_numbers[key])}</td>)}</tr>)}</tbody>
+      <tbody>{rows.map(({ slug, entry }) => <tr key={slug} data-name={nameFor(entry).toLowerCase()}><td><Link href={`/analytics/players/${pack.slug}/${slug}`} prefetch={false}>{nameFor(entry)}</Link></td>{colKeys(entries).map((key) => <td key={key} className="num">{fmtCell(key, entry.key_numbers[key])}</td>)}</tr>)}</tbody>
     </table></div>
   </section>;
 }
@@ -232,7 +232,7 @@ export default function EntitiesIndexPage() {
           {marquee.map(({ ins, sport, packLabel }) => {
             const hero = heroStat(ins);
             return (
-              <Link key={`${ins.pack}/${ins.slug}`} href={`/analytics/players/${ins.pack}/${ins.slug}`} className="pl-card" data-name={ins.display_name.toLowerCase()}>
+              <Link key={`${ins.pack}/${ins.slug}`} href={`/analytics/players/${ins.pack}/${ins.slug}`} prefetch={false} className="pl-card" data-name={ins.display_name.toLowerCase()}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
                   <span aria-hidden style={{ width: 7, height: 7, borderRadius: "50%", background: SPORT_COLOR[sport] }} />
                   <span className="overline" style={{ color: "var(--ink-3)" }}>{packLabel}</span>

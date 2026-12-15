@@ -57,7 +57,7 @@ export function CalibrationTableSection({ entries, heading, id }: Props) {
       Published fields: {fields.map((key) => atlasFieldDefinition("calibration", key).label).join("; ")}.
     </p>
     <div className="pl-tblwrap"><table className="pl-tbl"><thead><tr><th scope="col">Entity</th>{fields.map((key) => <th key={key} scope="col">{atlasFieldDefinition("calibration", key).label}</th>)}</tr></thead>
-      <tbody>{entries.map((entry) => <tr key={entry.entity} data-name={displayName(entry).toLowerCase()}><td><Link href={`/analytics/players/calibration/${slugFor(entry)}`}>{displayName(entry)}</Link></td>{fields.map((key) => {
+      <tbody>{entries.map((entry) => <tr key={entry.entity} data-name={displayName(entry).toLowerCase()}><td><Link href={`/analytics/players/calibration/${slugFor(entry)}`} prefetch={false}>{displayName(entry)}</Link></td>{fields.map((key) => {
         const value = entry.key_numbers[key];
         return <td key={key} className="num">{isScalar(value) ? formatValue(key, value) : "--"}</td>;
       })}</tr>)}</tbody>
