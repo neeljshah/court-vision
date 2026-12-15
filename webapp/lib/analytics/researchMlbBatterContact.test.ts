@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { rankedRows } from "./labTypes";
 import {
   buildMlbBatterContactResearch,
   getMlbBatterContactResearch,
@@ -16,12 +17,21 @@ describe("MLB batter recorded exit-velocity research", () => {
     expect(analysis.rows).toHaveLength(485);
     const judge = analysis.rows.find(row => row.label === "Aaron Judge")!;
     expect(judge.values).toMatchObject({ exit_velo_p90: 109.5, avg_exit_velo: 87.6, recorded_exit_velocities: 698, pitches_faced: 2715 });
-    expect(judge.values.p90_minus_mean_exit_velo).toBeCloseTo(21.9, 10);
+    expect(judge.values.p90_minus_mean_exit_velo).toBe(21.9);
     expect(judge.id).toBe("mlb-contact-592450");
     expect(judge.note).toContain("Source batter_id 592450.");
     const arraez = analysis.rows.find(row => row.label === "Luis Arraez")!;
     expect(arraez.values).toMatchObject({ exit_velo_p90: 95.4, avg_exit_velo: 81.2, recorded_exit_velocities: 1072, pitches_faced: 2393 });
-    expect(arraez.values.p90_minus_mean_exit_velo).toBeCloseTo(14.2, 10);
+    expect(arraez.values.p90_minus_mean_exit_velo).toBe(14.2);
+  });
+
+  it("sorts equal differences as ties at the precision of the published operands", () => {
+    const rows = getMlbBatterContactResearch()[0].rows.filter(row =>
+      row.label === "Mike Trout" || row.label === "Randal Grichuk");
+    const key = "p90_minus_mean_exit_velo";
+    expect(rankedRows(rows, key, false).map(row => [row.label, row.values[key]])).toEqual([
+      ["Mike Trout", 21.4], ["Randal Grichuk", 21.4],
+    ]);
   });
 
   it("states the source semantics and keeps input and generation dates distinct", () => {

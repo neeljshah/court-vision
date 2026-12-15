@@ -50,7 +50,8 @@ function contactRows(entries: MlbBatterContactEntry[]): LabRow[] {
       label,
       group: "Recorded exit velocity",
       values: {
-        p90_minus_mean_exit_velo: p90 - mean,
+        // Keep ties and exported differences at the published 0.1 mph precision.
+        p90_minus_mean_exit_velo: Number((p90 - mean).toFixed(1)),
         exit_velo_p90: p90,
         avg_exit_velo: mean,
         recorded_exit_velocities: recorded,
