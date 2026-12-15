@@ -94,6 +94,7 @@ export default function TheLoopPage() {
   const provisional = by.provisional ?? 0;
   const graveyard = (by.null ?? 0) + (by.not_testable ?? 0) + (by.retracted ?? 0);
   const flips = flipDestinations(claimLedger);
+  const repeated = claimLedger.families.filter(family => family.history.length > 1).length;
   const stats: LoopStats = { families, verified, graveyard, provisional, flips: flips.length };
   const sbAsOf = day(claimLedger.asOf || undefined);
 
@@ -115,7 +116,7 @@ export default function TheLoopPage() {
       `The ledger retains confirmed, null, untestable and retracted claims. Of ${families} tracked families, ` +
       `**${verified}** are verified and **${graveyard}** sit in the graveyard as nulls, not-testables, or ` +
       `retractions, kept in the same ledger they are confirmed from. ` +
-            `**${stats.flips}** have more than one recorded verdict.`,
+        `**${repeated}** families have multiple recorded runs. Of those, **${stats.flips}** changed verdict.`,
     chips: [
       fwdChip({ value: String(verified), label: "verified families", verdict: "confirmed" }),
       fwdChip({ value: String(graveyard), label: "kept in the ledger (null / not-testable / retracted)", verdict: "null" }),
@@ -156,7 +157,7 @@ export default function TheLoopPage() {
           <StatCell num={families.toLocaleString("en-US")} label="claim families tracked" chip={fwdChip({ value: String(families), label: "self-grading scoreboard" })} />
           <StatCell num={String(verified)} label="verified (confirmed)" chip={fwdChip({ value: String(verified), label: "verified families", verdict: "confirmed" })} />
           <StatCell num={String(graveyard)} label="null, not-testable, or retracted" chip={fwdChip({ value: String(graveyard), label: "kept in the ledger", verdict: "null" })} />
-          <StatCell num={String(stats.flips)} label="with more than one recorded verdict" chip={fwdChip({ value: String(stats.flips), label: "self-corrections", verdict: "not_testable" })} />
+          <StatCell num={String(stats.flips)} label="with a verdict change across runs" chip={fwdChip({ value: String(stats.flips), label: "self-corrections", verdict: "not_testable" })} />
         </div>
         <p style={{ ...lede, marginTop: 18, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 10px" }}>
           <span>
@@ -174,10 +175,10 @@ export default function TheLoopPage() {
       </section>
 
       <section aria-label="Verdict flips" style={{ marginBottom: 56 }}>
-        <h2 style={{ ...h2, marginBottom: 8 }}>Five claim families changed verdict.</h2>
+        <h2 style={{ ...h2, marginBottom: 8 }}>{stats.flips} claim families changed verdict.</h2>
         <p style={{ ...lede, marginBottom: 20 }}>
-          These families carried more than one verdict across reruns. The ledger keeps the whole sequence, not
-          just the last word &mdash; the trail of a system re-testing itself as corpora grow.
+          The scoreboard records multiple runs for {repeated} families. These {stats.flips} had more than one
+          distinct status. Open a history to see each run in the order the scoreboard lists it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {flips.map((f) => {

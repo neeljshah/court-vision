@@ -67,6 +67,32 @@ describe("ClaimHistory", () => {
     expect(unlabeled).toHaveLength(0);
   });
 
+  it("counts all matching entries before pagination, including repeated timestamps and missing dates", () => {
+    const data = ledger();
+    data.families[25].history.push({ ...data.families[25].history[0] }, { ...data.families[0].history[0] });
+    data.runCount += 2;
+    data.undatedRunCount += 1;
+    render(<ClaimHistory ledger={data} />);
+    const summary = screen.getByRole("status");
+    expect(summary).toHaveTextContent("1 with multiple runs");
+    expect(summary).toHaveTextContent("Undated runs 2 of 28");
+    expect(screen.queryByRole("button", { name: /family 25/i })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Show more families" }));
+    expect(summary).toHaveTextContent("Undated runs 2 of 28");
+    const multiple = screen.getByLabelText("Multiple runs only");
+    fireEvent.click(multiple);
+    expect(summary).toHaveTextContent("1 of 26 families");
+    expect(summary).toHaveTextContent("Undated runs 1 of 3");
+    expect(screen.getByRole("button", { name: /family 25.*3 runs/i })).toBeVisible();
+    fireEvent.change(screen.getByLabelText("Sport filter"), { target: { value: "basketball_nba" } });
+    expect(summary).toHaveTextContent("0 of 26 families");
+    expect(summary).not.toHaveTextContent("Undated runs");
+    fireEvent.change(screen.getByLabelText("Sport filter"), { target: { value: "all" } });
+    fireEvent.click(multiple);
+    expect(screen.queryByRole("button", { name: /family 25/i })).toBeNull();
+    expect(screen.queryByText(/snapshot/i)).toBeNull();
+  });
+
   it("shows the next family window", () => {
     render(<ClaimHistory ledger={ledger()} />);
     expect(screen.queryByRole("button", { name: /family 25/i })).not.toBeInTheDocument();
@@ -115,12 +141,14 @@ describe("ClaimHistory", () => {
     const scrollIntoView = mockScrollIntoView();
     render(<ClaimHistory ledger={ledger()} />);
     fireEvent.change(screen.getByLabelText("Sport filter"), { target: { value: "mlb" } });
+    fireEvent.click(screen.getByLabelText("Multiple runs only"));
     window.history.replaceState(null, "", "#claim-family-basketball_nba-family_24");
     fireEvent(window, new HashChangeEvent("hashchange"));
 
     const target = screen.getByRole("button", { name: /family 24/i });
     await waitFor(() => expect(scrollIntoView).toHaveBeenCalledWith({ block: "start" }));
     expect(screen.getByLabelText("Sport filter")).toHaveValue("all");
+    expect(screen.getByLabelText("Multiple runs only")).not.toBeChecked();
     expect(target).toHaveAttribute("aria-expanded", "true");
   });
 
@@ -142,6 +170,7 @@ describe("ClaimHistory", () => {
     fireEvent.change(screen.getByLabelText("Sport filter"), { target: { value: "basketball_nba" } });
     fireEvent.change(screen.getByLabelText("Current status filter"), { target: { value: "null" } });
     fireEvent.click(screen.getByLabelText("Changed verdict only"));
+    fireEvent.click(screen.getByLabelText("Multiple runs only"));
     expect(screen.queryByRole("button", { name: /family 25/i })).not.toBeInTheDocument();
     scrollIntoView.mockClear();
     activateLink(screen.getByText("Recent verdict"), { detail: kind === "keyboard" ? 0 : 1 }, true);
@@ -153,6 +182,7 @@ describe("ClaimHistory", () => {
     expect(screen.getByLabelText("Sport filter")).toHaveValue("all");
     expect(screen.getByLabelText("Current status filter")).toHaveValue("all");
     expect(screen.getByLabelText("Changed verdict only")).not.toBeChecked();
+    expect(screen.getByLabelText("Multiple runs only")).not.toBeChecked();
     expect(window.location.hash).toBe(hash);
     expect(window.location.search).toBe("?source=recent");
   });

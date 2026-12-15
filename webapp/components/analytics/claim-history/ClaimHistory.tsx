@@ -52,6 +52,7 @@ export function ClaimHistory({ ledger }: { ledger: ClaimHistoryLedger }) {
   const [query, setQuery] = useState("");
   const [sport, setSport] = useState("all");
   const [status, setStatus] = useState("all");
+  const [multipleOnly, setMultipleOnly] = useState(false);
   const [changedOnly, setChangedOnly] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
@@ -63,10 +64,14 @@ export function ClaimHistory({ ledger }: { ledger: ClaimHistoryLedger }) {
     return ledger.families.filter(family =>
       (sport === "all" || family.sport === sport) &&
       (status === "all" || family.currentStatus === status) &&
+      (!multipleOnly || family.history.length > 1) &&
       (!changedOnly || family.flipped) &&
       (!needle || `${claimFamilyId(family)} ${family.hypothesis} ${claimFamilyLabel(family)} ${family.sport}`.toLowerCase().includes(needle)),
     );
-  }, [changedOnly, ledger.families, query, sport, status]);
+  }, [changedOnly, ledger.families, multipleOnly, query, sport, status]);
+  const multipleCount = filtered.filter(family => family.history.length > 1).length;
+  const runs = filtered.flatMap(family => family.history);
+  const undatedCount = runs.filter(run => run.runTs === null).length;
   const visibleFamilies = filtered.slice(0, visibleCount);
 
   function resetWindow() {
@@ -84,6 +89,7 @@ export function ClaimHistory({ ledger }: { ledger: ClaimHistoryLedger }) {
       setQuery("");
       setSport("all");
       setStatus("all");
+      setMultipleOnly(false);
       setChangedOnly(false);
       setVisibleCount(Math.max(PAGE_SIZE, index + 1));
       setExpanded(new Set([target]));
@@ -122,18 +128,29 @@ export function ClaimHistory({ ledger }: { ledger: ClaimHistoryLedger }) {
 
   return <section className="ch-ledger" aria-labelledby="claim-history-heading">
     <div className="ch-heading">
-      <div>
-        <div className="overline">Published rerun history</div>
-        <h2 id="claim-history-heading">Claim family ledger</h2>
-        <p>Each family keeps its recorded reruns. Published effects are displayed with no cross-family ranking because their units are not recorded in this artifact.</p>
-      </div>
-      <p className="ch-count" aria-live="polite">{filtered.length} of {ledger.families.length} families</p>
+      <div className="overline">Published rerun history</div>
+      <h2 id="claim-history-heading">Claim family ledger</h2>
+      <p>
+        Each run is one entry in the <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/data/showcase/fwd_claim_scoreboard.json`}>published scoreboard</a>
+        {ledger.asOf ? ` (snapshot ${ledger.asOf.slice(0, 10)})` : ""}. Runs can share a timestamp.
+        The scoreboard omits effect units, so effects may not be comparable across families.
+      </p>
     </div>
     <div className="ch-controls">
       <label>Search families<input aria-label="Search families" value={query} onChange={event => { setQuery(event.target.value); resetWindow(); }} placeholder="Family id or title" /></label>
       <label>Sport<select aria-label="Sport filter" value={sport} onChange={event => { setSport(event.target.value); resetWindow(); }}><option value="all">All sports</option>{sports.map(item => <option key={item} value={item}>{SPORT_LABELS[item] || item}</option>)}</select></label>
       <label>Current status<select aria-label="Current status filter" value={status} onChange={event => { setStatus(event.target.value); resetWindow(); }}><option value="all">All statuses</option>{statuses.map(item => <option key={item} value={item}>{statusLabel(item)}</option>)}</select></label>
-      <label className="ch-toggle"><input aria-label="Changed verdict only" type="checkbox" checked={changedOnly} onChange={event => { setChangedOnly(event.target.checked); resetWindow(); }} />Changed verdict only</label>
+      <div className="ch-toggles">
+        <label className="ch-toggle"><input type="checkbox" checked={multipleOnly} onChange={event => { setMultipleOnly(event.target.checked); resetWindow(); }} />Multiple runs only</label>
+        <label className="ch-toggle"><input type="checkbox" checked={changedOnly} onChange={event => { setChangedOnly(event.target.checked); resetWindow(); }} />Changed verdict only</label>
+      </div>
+    </div>
+    <div className="ch-count" role="status" aria-atomic="true">
+      <span>{filtered.length} of {ledger.families.length} families</span>
+      {runs.length > 0 && <>
+        <span><strong>{multipleCount}</strong> with multiple runs</span>
+        <span>Undated runs <strong>{undatedCount} of {runs.length}</strong></span>
+      </>}
     </div>
     <div className="ch-list">
       {visibleFamilies.map(family => {
