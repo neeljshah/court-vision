@@ -142,6 +142,8 @@ export const metadata: Metadata = pageMeta("/analytics/players/", {
 const STYLES = `
 .pl-search{width:100%;max-width:440px;font-family:var(--font-sans);font-size:15px;color:var(--ink);background:var(--paper-raised);border:1px solid var(--rule-strong);border-radius:var(--radius-pill,999px);padding:11px 18px;min-height:44px;margin:22px 0 6px}
 .pl-search::placeholder{color:var(--ink-3)}
+.pl-filter-info{display:flex;align-items:center;flex-wrap:wrap;column-gap:14px;font-size:14px;color:var(--ink-2)}
+.pl-filter-info button{min-height:44px;font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .pl-marq{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .pl-card{display:flex;flex-direction:column;background:var(--paper-raised);border:1px solid var(--rule);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:18px;transition:box-shadow var(--dur-base) var(--ease-ui),border-color var(--dur-base) var(--ease-ui),transform var(--dur-base) var(--ease-ui)}
 .pl-card:hover{box-shadow:var(--shadow-raise);border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
@@ -176,10 +178,8 @@ const STYLES = `
    opaque bg covers the columns sliding under it; a hairline marks the pinned edge. */
 .pl-tbl th:first-child,.pl-tbl td:first-child{position:sticky;left:0;z-index:1;background:var(--paper-raised);box-shadow:1px 0 0 var(--rule)}
 .pl-tbl th:first-child{background:var(--paper);z-index:2}
-/* clear the sticky nav (desktop, 64px) on anchor jumps. At <=720 the nav is
-   static (analytics.css), so a jump only needs a little breathing room. */
+/* The site header stays pinned at every viewport width. */
 .pl-anchor{scroll-margin-top:80px}
-@media(max-width:720px){.pl-anchor{scroll-margin-top:16px}}
 `;
 
 function AtlasTableSection({ pack, entries, heading, id, routeEntries = entries }: { pack: Pack; entries: Entry[]; heading: string; id: string; routeEntries?: Entry[] }) {
@@ -187,7 +187,7 @@ function AtlasTableSection({ pack, entries, heading, id, routeEntries = entries 
   const fields = getEntityMeasurementSchema(pack.slug, entries[0]).fields;
   const fieldDefinitions = fields.map((key) => atlasFieldDefinition(pack.slug, key).label).join("; ");
   const asOf = asOfDate(entries[0]?.as_of);
-  return <section id={id} className="pl-anchor pl-fsec" style={{ marginTop: 44 }}>
+  return <section id={id} data-pack={pack.slug} className="pl-anchor pl-fsec" style={{ marginTop: 44 }}>
     <PackSectionHeading heading={heading} color={SPORT_COLOR[pack.sport]} count={entries.length} asOf={asOf} manifest={pack.manifest} />
     <p style={{ color: "var(--ink-3)", fontSize: 12, marginBottom: 14 }}>Published fields: {fieldDefinitions}.</p>
     <div className="pl-tblwrap"><table className="pl-tbl"><thead><tr><th scope="col">Entity</th>{colKeys(entries).map((key) => <th key={key} scope="col">{label(key)}</th>)}</tr></thead>
@@ -219,15 +219,11 @@ export default function EntitiesIndexPage() {
         <p style={{ color: "var(--ink-3)", fontSize: 13, marginTop: 12 }}>Each table lists its as-of date and stamps the pack manifest it is read from; each card links its source artifact. <Link href="/">Analytics hub</Link> &middot; <Link href="/methodology/">Methodology</Link></p>
       </header>
 
-      <EntityFilter />
-
-      <nav aria-label="Jump to a pack" className="pl-jump">
-        {packs.filter((x) => x.manifest && x.manifest.entries.length).map(({ pack, manifest }) => (
-          <a key={pack.slug} href={`#${pack.slug}`}>
-            {pack.slug === "mlb_pitch" ? "MLB pitch atlas cards" : pack.label}<span className="n">{manifest!.entries.length.toLocaleString()}</span>
-          </a>
-        ))}
-      </nav>
+      <EntityFilter packs={packs.flatMap(({ pack, manifest }) => manifest?.entries.length ? [{
+        id: pack.slug,
+        label: pack.slug === "mlb_pitch" ? "MLB pitch atlas cards" : pack.slug === "calibration" ? "Calibration" : pack.label,
+        count: manifest.entries.length,
+      }] : [])} />
 
       <section aria-label="Profiles with accompanying analysis" className="pl-fsec" style={{ marginBottom: 8, marginTop: 20 }}>
         <h2 className="serif" style={{ fontWeight: 500, fontSize: 28, marginBottom: 4 }}>Profiles with accompanying analysis</h2>

@@ -61,6 +61,53 @@ describe("EntitiesIndexPage", () => {
     }
   });
 
+  it("points each filtered pack at its first matching table and counts all matching rows", () => {
+    render(<EntitiesIndexPage />);
+    const search = screen.getByRole("searchbox", { name: "Filter entities by name" });
+    const jumps = within(screen.getByRole("navigation", { name: "Jump to a pack" }));
+    const filter = (value: string) => fireEvent.input(search, { target: { value } });
+    const [pitchTypes, teams] = getMlbPitchAtlasCohorts(mlbPitchEntries());
+
+    filter("team KC");
+    expect(jumps.getAllByRole("link")).toHaveLength(1);
+    expect(jumps.getByRole("link", { name: "MLB pitch atlas cards 1" })).toHaveAttribute("href", "#" + teams.id);
+    filter("KC");
+    expect(pitchTypes.entries.some(entry => entry.entity === "pitch_type:KC")).toBe(true);
+    expect(jumps.getByRole("link", { name: "MLB pitch atlas cards 2" })).toHaveAttribute("href", "#mlb_pitch");
+
+    filter("soccer intl band");
+    expect(jumps.getByRole("link", { name: "Calibration 5" })).toHaveAttribute("href", "#calibration-probability-bands-soccer_intl");
+    filter("band");
+    expect(jumps.getByRole("link", { name: "Calibration 10" })).toHaveAttribute("href", "#calibration-probability-bands");
+    filter("");
+    expect(jumps.getAllByRole("link")).toHaveLength(7);
+    expect(jumps.getByRole("link", { name: "Calibration 26" })).toHaveAttribute("href", "#calibration");
+  });
+
+  it("keeps analysis cards separate from table counts and restores all links and focus on clear", () => {
+    render(<EntitiesIndexPage />);
+    const search = screen.getByRole("searchbox", { name: "Filter entities by name" });
+    const status = screen.getByRole("status");
+    fireEvent.input(search, { target: { value: "Jokic" } });
+    expect(status).toHaveTextContent("1 matching table row and 1 analysis card.");
+    const jumps = within(screen.getByRole("navigation", { name: "Jump to a pack" }));
+    expect(jumps.getByRole("link", { name: "NBA players 1" })).toHaveAttribute("href", "#nba_players");
+    fireEvent.input(search, { target: { value: "sinker" } });
+    expect(status).toHaveTextContent("0 matching table rows and 1 analysis card.");
+    expect(screen.queryByRole("navigation", { name: "Jump to a pack" })).toBeNull();
+    expect(screen.getByRole("region", { name: "Profiles with accompanying analysis" })).toBeVisible();
+    fireEvent.input(search, { target: { value: "not-a-real-profile" } });
+    expect(status).toHaveTextContent("No matching rows or analysis cards.");
+    expect(screen.queryByRole("navigation", { name: "Jump to a pack" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Clear filter" }));
+    expect(search).toHaveFocus();
+    expect(search).toHaveValue("");
+    expect(status).toBeEmptyDOMElement();
+    const restored = within(screen.getByRole("navigation", { name: "Jump to a pack" }));
+    expect(restored.getAllByRole("link")).toHaveLength(7);
+    expect(restored.getByRole("link", { name: "NBA players 482" })).toHaveAttribute("href", "#nba_players");
+  });
+
   it("stamps every pack section heading with a receipt that opens the pack manifest", () => {
     render(<EntitiesIndexPage />);
     const packs = [["NBA players", "atlas_nba_manifest.json", "2026-04-12"], ["MLB batters", "atlas_mlb_batters_manifest.json", "2025-09-28"], ["Tennis players", "atlas_tennis_manifest.json", "2026-07-19"], ["Calibration checkpoints", "atlas_calibration_manifest.json", "2026-09-16"]] as const;

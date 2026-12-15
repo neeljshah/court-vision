@@ -47,7 +47,7 @@ export function CalibrationTableSection({ entries, heading, id }: Props) {
   const unpublished = scalarFields.filter((key) => !fields.includes(key));
   const asOf = asOfDate(entries[0]?.as_of);
 
-  return <section id={id} className="pl-anchor pl-fsec" style={{ marginTop: 44 }}>
+  return <section id={id} data-pack="calibration" className="pl-anchor pl-fsec" style={{ marginTop: 44 }}>
     <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 6, flexWrap: "wrap" }}>
       <span aria-hidden style={{ width: 9, height: 9, borderRadius: "50%", background: "#8A8078" }} />
       <h3 className="serif" style={{ fontWeight: 500, fontSize: 24 }}>{heading}</h3>
