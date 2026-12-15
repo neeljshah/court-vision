@@ -50,6 +50,17 @@ describe("EntitiesIndexPage", () => {
     expect(bands).toBeVisible();
   });
 
+  it("finds an accented surname by either spelling and keeps its original profile link", () => {
+    render(<EntitiesIndexPage />);
+    const search = screen.getByRole("searchbox", { name: "Filter entities by name" });
+    const link = screen.getByText("Andy Ib\u00e1\u00f1ez").closest("a");
+    for (const value of [" IBANEZ ", "Ib\u00e1\u00f1ez", "Iba\u0301n\u0303"]) {
+      fireEvent.input(search, { target: { value } });
+      expect(link).toBeVisible();
+      expect(link).toHaveAttribute("href", "/analytics/players/mlb_batters/andy_ib_ez");
+    }
+  });
+
   it("stamps every pack section heading with a receipt that opens the pack manifest", () => {
     render(<EntitiesIndexPage />);
     const packs = [["NBA players", "atlas_nba_manifest.json", "2026-04-12"], ["MLB batters", "atlas_mlb_batters_manifest.json", "2025-09-28"], ["Tennis players", "atlas_tennis_manifest.json", "2026-07-19"], ["Calibration checkpoints", "atlas_calibration_manifest.json", "2026-09-16"]] as const;

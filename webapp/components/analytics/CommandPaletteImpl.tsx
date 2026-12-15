@@ -21,6 +21,7 @@ import { Command } from "cmdk";
 import { group } from "@/components/shell/nav";
 import shell from "@/components/shell/shell.module.css";
 import MiniSearch from "minisearch";
+import { searchText } from "@/lib/analytics/searchText";
 import { groupResults, rankHits, STARTING_POINTS, type PaletteRecord as Rec, type PaletteType } from "@/lib/analytics/paletteRank";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -74,6 +75,7 @@ export function CommandPalette({ initialOpen = false, returnFocusTo = null }: { 
           idField: "id",
           fields: ["title", "subtitle", "keywords"],
           storeFields: ["id", "title", "subtitle", "href", "type"],
+          processTerm: searchText,
           searchOptions: SEARCH_OPTIONS,
         });
         mini.addAll(recs);

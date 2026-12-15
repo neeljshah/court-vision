@@ -14,6 +14,7 @@ describe("paletteRank", () => {
   it("tiers titles: exact, prefix, phrase, other", () => {
     expect(titleTier("calibration stability", "Calibration Stability")).toBe(0);
     expect(titleTier("Cross sport comparability", "Cross-sport comparability")).toBe(0);
+    expect(titleTier("Hernandez", "Teoscar Hern\u00e1ndez")).toBe(2);
     expect(titleTier("calibration", "Calibration reliability")).toBe(1);
     expect(titleTier("calibration", "Minute-Bucket Calibration Support")).toBe(2);
     expect(titleTier("calibration", "Reliability diagrams")).toBe(3);

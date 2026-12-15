@@ -59,6 +59,26 @@ describe("CommandPalette", () => {
     expect(screen.queryByText("Archive module 0")).not.toBeInTheDocument();
   });
 
+  it("matches unaccented surnames and ranks the actual surname ahead of fuzzy hits", async () => {
+    const player = (id: string, title: string) => ({
+      id, title, subtitle: "MLB batters", href: "/analytics/players/mlb_batters/" + id, type: "entity", keywords: ["mlb"],
+    });
+    fetchMock.mockReturnValue(response([
+      player("andy_ib_ez", "Andy Ib\u00e1\u00f1ez"),
+      player("yanquiel_fern_ndez", "Yanquiel Fern\u00e1ndez"),
+      player("teoscar_hern_ndez", "Teoscar Hern\u00e1ndez"),
+    ]));
+    render(<CommandPalette />);
+    await openPalette();
+    const input = screen.getByRole("combobox", { name: "Search CourtVision" });
+    fireEvent.change(input, { target: { value: "IBANEZ" } });
+    expect(await screen.findByText("Andy Ib\u00e1\u00f1ez")).toBeVisible();
+    fireEvent.change(input, { target: { value: "Hernandez" } });
+    expect(screen.getAllByRole("option")[0]).toHaveTextContent("Teoscar Hern\u00e1ndez");
+    fireEvent.change(input, { target: { value: "Iba\u0301n\u0303" } });
+    expect(screen.getByText("Andy Ib\u00e1\u00f1ez")).toBeVisible();
+  });
+
   it("retries a failed lazy fetch", async () => {
     fetchMock.mockReturnValueOnce(Promise.reject(new Error("offline"))).mockReturnValueOnce(response([]));
     render(<CommandPalette />);

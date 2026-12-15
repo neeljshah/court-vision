@@ -2,7 +2,7 @@ import type { ComparisonEntity } from "./comparisonData";
 import type { LabRow } from "./labTypes";
 
 // Match Latin accents without changing punctuation, stored labels or identifiers.
-function searchText(value: string): string {
+export function searchText(value: string): string {
   return value.toLowerCase().normalize("NFD").replace(/([a-z])[\u0300-\u036f]+/g, "$1");
 }
 

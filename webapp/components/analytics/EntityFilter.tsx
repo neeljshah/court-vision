@@ -1,11 +1,13 @@
 "use client";
 
+import { searchText } from "@/lib/analytics/searchText";
+
 function applyFilter(query: string) {
   const items = document.querySelectorAll<HTMLElement>("[data-name]");
   const sections = document.querySelectorAll<HTMLElement>(".pl-fsec");
-  const normalized = query.toLowerCase().trim();
+  const normalized = searchText(query).trim();
   items.forEach((item) => {
-    item.style.display = !normalized || item.dataset.name?.includes(normalized) ? "" : "none";
+    item.style.display = !normalized || searchText(item.dataset.name ?? "").includes(normalized) ? "" : "none";
   });
   sections.forEach((section) => {
     const matches = [...section.querySelectorAll<HTMLElement>("[data-name]")].some((item) => item.style.display !== "none");

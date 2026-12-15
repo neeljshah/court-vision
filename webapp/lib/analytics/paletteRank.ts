@@ -3,6 +3,8 @@
 // title prefixes, then titles containing the phrase, then the rest by score, and
 // orders the result groups so the best hit is the first item on screen.
 
+import { searchText } from "./searchText";
+
 export interface PaletteRecord {
   id: string;
   title: string;
@@ -28,7 +30,7 @@ export const STARTING_POINTS: readonly PaletteRecord[] = [
 ];
 
 export function normalizeTitle(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return searchText(value).replace(/[^a-z0-9]+/g, " ").trim();
 }
 
 /** 0 exact title, 1 title starts with the query, 2 title contains the phrase, 3 anything else. */
