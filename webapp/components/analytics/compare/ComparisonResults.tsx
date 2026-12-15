@@ -10,6 +10,7 @@ import { PitchResultComparison } from "./PitchResultComparison";
 import { SoccerVenueComparison } from "./SoccerVenueComparison";
 import { CalibrationComparison } from "./CalibrationComparison";
 import { MetricRow, ProfileHeading } from "./CompareResultParts";
+import { BatterPitchSpeeds } from "./BatterPitchSpeeds";
 import { ComparableContext } from "./ComparableContext";
 import { sharedPercentileLadder } from "@/lib/analytics/percentileLadder";
 import { PercentileBar } from "@/components/analytics/PercentileBar";
@@ -36,6 +37,7 @@ export function ComparisonResults({ pack, a, b, manifest, sport, surface, onSurf
   const ladder = sharedPercentileLadder(pack, a, b);
   return <><div className="compare-profiles" aria-label="Compared profiles"><ProfileHeading entity={a} pack={pack.key} label="Profile A" comparables={pack.comparablesByEntity?.[a.slug]} antipode={pack.antipodeByEntity?.[a.slug]} hasPackComparables={Boolean(pack.comparablesByEntity)} /><div className="compare-versus" aria-hidden="true">vs</div><ProfileHeading entity={b} pack={pack.key} label="Profile B" comparables={pack.comparablesByEntity?.[b.slug]} antipode={pack.antipodeByEntity?.[b.slug]} hasPackComparables={Boolean(pack.comparablesByEntity)} /></div>
     <ComparableContext pack={pack} />
+    {batterPitchContext ? <BatterPitchSpeeds a={a} b={b} sourceHref={publicPath(manifest)} /> : null}
     {batterPitchContext ? <p className="compare-note">{MLB_BATTER_SUPPORT_NOTE}</p> : null}
     {mixedMlbAtlas ? <p className="compare-empty" role="status">Choose two pitch types, two teams, or two count states to compare recorded MLB atlas values.</p> : null}
     {pack.key === "tennis" ? <TennisSurfaceComparison a={a} b={b} surface={surface} onSurfaceChange={onSurfaceChange} sourceHref={publicPath(manifest)} nRankedByMetric={pack.nRankedByMetric} /> : null}{pack.key === "soccer" ? <SoccerVenueComparison a={a} b={b} sourceHref={publicPath(manifest)} /> : null}{rawMlbAtlas ? <><PitchCountComparison a={a} b={b} sourceHref={publicPath(manifest)} /><PitchResultComparison a={a} b={b} sourceHref={publicPath(manifest)} /></> : null}
