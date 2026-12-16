@@ -4,6 +4,7 @@ import { expect, it, vi } from "vitest";
 import type { ComparisonEntity, ComparisonPack } from "@/lib/analytics/comparisonData";
 import { normalizeComparisonPack } from "@/lib/analytics/comparisonData";
 import calibrationManifest from "../../../public/data/showcase/atlas_calibration_manifest.json";
+import playerManifest from "../../../public/data/showcase/atlas_nba_manifest.json";
 import teamManifest from "../../../public/data/showcase/atlas_nba_teams_manifest.json";
 import batterManifest from "../../../public/data/showcase/atlas_mlb_batters_manifest.json";
 import entityPercentiles from "../../../public/data/showcase/entity_percentiles.json";
@@ -13,6 +14,43 @@ vi.mock("next/link", () => ({ default: ({ children, prefetch: _prefetch, ...prop
 
 const a: ComparisonEntity = { slug: "a", name: "Alpha", values: { rate: 0.6 }, percentiles: { rate: 82 } };
 const b: ComparisonEntity = { slug: "b", name: "Beta", values: { rate: 0.5 }, percentiles: { rate: 50 } };
+
+it("retains the atlas zero without turning unknown attempts into a measured gap", () => {
+  const pack = normalizeComparisonPack("nba_players", playerManifest, entityPercentiles, {});
+  const player = (slug: string) => pack.entities.find(e => e.slug === slug)!;
+  const gobert = player("rudy_gobert"), curry = player("stephen_curry");
+  const props = { pack, manifest: "atlas_nba_manifest.json", surface: "hard" as const, onSurfaceChange: () => undefined };
+  const { rerender } = render(<ComparisonResults {...props} a={gobert} b={curry} />);
+  const insights = screen.getByRole("region", { name: "Largest measured differences" });
+  const ladder = screen.getByRole("region", { name: "Percentile ladder" });
+  const cells = () => within(screen.getByRole("table")).getByText("Corpus 3P %").closest("tr")!.cells;
+
+  for (const [left, right] of [[gobert, curry], [curry, gobert], [gobert, player("james_wiseman")]]) {
+    rerender(<ComparisonResults {...props} a={left} b={right} />);
+    expect(insights).toHaveTextContent("8 measurements recorded for both profiles");
+    expect(insights).toHaveTextContent("no attempts");
+    expect(within(insights).queryByText("Corpus 3P %")).toBeNull();
+    expect(within(ladder).queryByText("Corpus 3P %")).toBeNull();
+    expect(within(ladder).getAllByRole("article")).toHaveLength(8);
+    [left, right].forEach((entry, index) => {
+      const cell = cells()[index + 1];
+      if (entry === curry) {
+        expect(cell).toHaveTextContent("40.0%");
+        expect(cell).toHaveTextContent("90th percentile");
+      } else {
+        expect(cell).toHaveTextContent("0.0%");
+        expect(cell).toHaveTextContent("Attempts unknown");
+        expect(within(cell).queryByRole("img")).toBeNull();
+      }
+    });
+  }
+
+  rerender(<ComparisonResults {...props} a={player("tyrese_maxey")} b={curry} />);
+  expect(insights).toHaveTextContent("9 measurements recorded for both profiles");
+  expect(ladder).toHaveTextContent("90 among 482 published profiles");
+  expect(cells()[1]).not.toHaveTextContent("Attempts unknown");
+  expect(gobert.percentiles.career_fg3_pct).toBe(2);
+});
 
 it("identifies the player behind each team leader result without ranking the name", () => {
   const pack = normalizeComparisonPack("nba_teams", teamManifest, entityPercentiles, {});

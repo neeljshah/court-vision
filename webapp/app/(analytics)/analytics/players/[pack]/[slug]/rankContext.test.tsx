@@ -47,11 +47,23 @@ describe("entity rank context", () => {
       .toHaveAttribute("href", "/data/showcase/atlas_mlb_pitch_manifest.json");
   });
 
-  it("uses neutral published-pack wording for other stored ranks", () => {
+  it("labels Gobert's source zero and avoids inferring attempts or shot location", () => {
+    render(<EntityPage params={{ pack: "nba_players", slug: "rudy_gobert" }} />);
+    const cell = screen.getByText("Three-point percentage, corpus seasons").closest("div")!;
+    expect(cell).toHaveTextContent("0.0%");
+    expect(cell).toHaveTextContent("no attempts");
+    expect(within(cell).queryByRole("img")).toBeNull();
+    expect(document.body).toHaveTextContent("shot locations");
+    expect(document.body).not.toHaveTextContent(/every attempt is close range|no meaningful three-point|nothing outside the paint/);
+    expect(screen.getAllByRole("img", { name: /Percentile rank/ })).toHaveLength(8);
+  });
+
+  it("explains the published three-point ranking population for NBA players", () => {
     render(<EntityPage params={{ pack: "nba_players", slug: "nolan_traore" }} />);
 
     const note = rankNote();
-    expect(note).toHaveTextContent("measured rows in this published pack");
+    expect(note).toHaveTextContent("unknown attempts");
+    expect(screen.getByRole("img", { name: /among 482 published profiles/ })).toBeInTheDocument();
     expect(note).not.toHaveTextContent("compatible published cohort");
     expect(note).not.toHaveTextContent("six divisions");
   });

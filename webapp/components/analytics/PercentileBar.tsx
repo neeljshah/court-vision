@@ -4,13 +4,14 @@
 // no good/bad colouring, since "higher" carries no quality judgement here.
 export interface PercentileBarProps {
   pct: number; // 0..100, this entity's rank within its pack
+  published?: boolean; // The source ranks entries with unverified denominators.
   nRanked?: number; // number of profiles ranked for this specific measurement
   nInPack?: number; // legacy caller support; never used as a measurement denominator
 }
 
-export function PercentileBar({ pct, nRanked }: PercentileBarProps) {
+export function PercentileBar({ pct, nRanked, published }: PercentileBarProps) {
   const caption = nRanked
-    ? `Percentile rank ${pct} among ${nRanked} measured profiles`
+    ? `Percentile rank ${pct} among ${nRanked} ${published ? "published" : "measured"} profiles`
     : `Percentile rank ${pct}`;
   return (
     <div style={{ marginTop: 6 }}>

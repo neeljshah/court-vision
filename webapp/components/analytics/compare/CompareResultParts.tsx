@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { MouseEvent } from "react";
+import { ambiguousThreePointZero } from "@/lib/analytics/nbaThreePoint";
 import { formatMetric, formatPercentile, metricLabel, metricUnit, type ComparisonComparable, type ComparisonEntity } from "@/lib/analytics/comparisonData";
 
 function displayDate(value?: string): string | undefined {
@@ -58,6 +59,10 @@ export function MetricRow({ packKey, field, a, b, showRanks = true, nRanked }: {
 
 function MetricCell({ packKey, entity, field, showRank, nRanked }: Measurement & { showRank: boolean; nRanked?: number }) {
   const value = entity.values[field];
+  if (ambiguousThreePointZero(packKey, field, value)) {
+    return <td><strong>{formatMetric(value, field)}</strong><small className="compare-rank-context">Atlas value</small>
+      <span className="compare-rank">Attempts unknown</span></td>;
+  }
   const percentile = entity.percentiles[field];
   const raw = typeof value === "number" && Number.isFinite(value);
   const rank = typeof percentile === "number" && Number.isFinite(percentile) && percentile >= 0 && percentile <= 100 ? percentile : undefined;

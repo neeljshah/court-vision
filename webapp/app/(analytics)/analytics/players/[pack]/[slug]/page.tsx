@@ -20,6 +20,7 @@ import { ScoutQuestions } from "@/components/analytics/ScoutQuestions";
 import { asOfDate } from "@/lib/analytics/format";
 import { getMlbPitchAtlasCohorts } from "@/lib/analytics/atlasResearchCohorts";
 import { entityMeasurements, summarizeAvailableMeasurements, type EntityPercentilePack } from "@/lib/analytics/entityMeasurements";
+import { THREE_POINT_RANK_NOTE } from "@/lib/analytics/nbaThreePoint";
 import { entityObservationContext } from "@/lib/analytics/entityObservationContext";
 import { packComparables, packJoins, packPercentiles } from "@/lib/analytics/showcaseData";
 import { entityMeta } from "@/lib/seo/families";
@@ -175,6 +176,8 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
     ? `Percentiles are calculated within the ${measurements.cohort} group using each field's measured values; higher is only higher, not a quality judgement.`
     : params.pack === "soccer"
       ? "Stored percentiles rank measured rows in the published soccer pack. The pack spans six divisions without team league or match dates, so like-for-like comparisons are unverified. Higher is only higher, not a quality judgement."
+      : params.pack === "nba_players"
+      ? `Stored percentiles rank values in this snapshot. ${THREE_POINT_RANK_NOTE} Higher ranks do not imply better performance.`
       : "Stored percentiles rank measured rows in this published pack; higher is only higher, not a quality judgement.";
   const rankSource = params.pack === "mlb_pitch" ? pack.manifest : "entity_percentiles.json";
   // entity_joins.json: only nba_teams/nba_players carry any; 137 of 482 player cards legitimately have none.

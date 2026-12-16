@@ -1,6 +1,7 @@
 import { createElement } from "react";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { getAtlasPackResearch } from "@/lib/analytics/researchAtlasPacks";
 import type { LabDataset } from "@/lib/analytics/labTypes";
 import type { ResearchAnalysis, ResearchRow } from "@/lib/analytics/researchTypes";
 import { buildLabCSV, exportLabCSV, LabTable } from "./LabTable";
@@ -40,6 +41,19 @@ const researchDataset: ResearchAnalysis = {
 };
 
 describe("buildLabCSV", () => {
+  it("preserves the reason a zero three-point value is blank in the NBA player export", () => {
+    const atlas = getAtlasPackResearch().find(item => item.id === "nba-player-atlas-measurements")!;
+    const rows = ["Rudy Gobert", "Stephen Curry"].map(name => atlas.rows.find(row => row.label === name)!);
+    const [header, gobert, curry] = parseCSV(buildLabCSV(atlas, rows));
+    const column = header.findIndex(field => field.startsWith("Three-point percentage,"));
+    expect(gobert[column]).toBe("");
+    expect(gobert[header.indexOf("Row note")]).toContain("0.0%");
+    expect(gobert[header.indexOf("Formula")]).toContain("exclude");
+    expect(gobert[header.indexOf("Row source paths (JSON)")]).toContain("career_fg3_pct");
+    expect(curry[column]).toBe("0.4");
+    expect(curry[header.indexOf("Row note")]).not.toContain("0.0%");
+  });
+
   it("keeps the basic export byte-compatible, including raw null, zero, and negative measurements", () => {
     const csv = buildLabCSV(basicDataset, [
       { id: "t", label: '=HYPERLINK("bad")', group: "Tennis", values: { half: null, rate: 0.107 }, note: "Censored: >6 hours" },

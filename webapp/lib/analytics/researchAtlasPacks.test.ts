@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildAtlasResearch, getAtlasPackResearch, type AtlasManifest, type AtlasPack } from "./researchAtlasPacks";
 import { entrySlugs } from "./comparisonData";
+import playerManifest from "../../public/data/showcase/atlas_nba_manifest.json";
 import soccerAtlas from "../../public/data/showcase/atlas_soccer_manifest.json";
 import mlbPitchAtlas from "../../public/data/showcase/atlas_mlb_pitch_manifest.json";
 import { researchComparisonPolicy } from "./researchComparisonPolicy";
@@ -11,6 +12,31 @@ const pack: AtlasPack = {
 };
 
 describe("atlas pack research", () => {
+  it("keeps the original NBA 3P zeros in row notes and excludes them from measured summaries", () => {
+    const analysis = getAtlasPackResearch().find(item => item.id === pack.id)!;
+    const field = "career_fg3_pct";
+    expect(analysis.rows.filter(row => row.values[field] !== null)).toHaveLength(462);
+    expect(analysis.caveat).toContain("no attempts");
+    expect(analysis.asOf).toBe("2026-04-12");
+    analysis.rows.forEach((row, index) => {
+      const source = playerManifest.entries[index];
+      const value = source.key_numbers[field];
+      expect(row.values[field]).toBe(value === 0 ? null : value / 100);
+      expect(row.note).toContain(source.floors);
+      expect(row.note?.includes("0.0%")).toBe(value === 0);
+      expect(row.sourcePaths).toContain(`entries[${index}].key_numbers.${field}`);
+    });
+  });
+
+  it("distinguishes an absent 3P value from an atlas zero and preserves unrelated zeros", () => {
+    const entry = { entity: "Alpha", card_path: "alpha.png", key_numbers: { career_fg3_pct: null, career_reb_per36: 0 } };
+    const [row] = buildAtlasResearch(pack, { entries: [entry, { ...entry, entity: "Beta", key_numbers: { career_fg3_pct: 20 } }] }).rows;
+    expect(row.values).toMatchObject({ career_fg3_pct: null, career_reb_per36: 0 });
+    expect(row.note).toBeUndefined();
+    const other = buildAtlasResearch({ ...pack, key: "other" }, { entries: [{ ...entry, key_numbers: { career_fg3_pct: 0 } }] });
+    expect(other.rows[0].values.career_fg3_pct).toBe(0);
+  });
+
   it("builds one descriptive row per published fixture entry", () => {
     const analysis = buildAtlasResearch(pack, { entries: [{ entity: "First Player", card_path: "cards/first.png", key_numbers: { career_games: 40, career_fg_pct: 42.5 }, floors: "minutes>=800", as_of: "2026-01-02" }] });
     expect(analysis.rows).toHaveLength(1);

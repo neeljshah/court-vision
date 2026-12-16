@@ -1,10 +1,11 @@
+import { ambiguousThreePointZero, isPlayerThreePoint, THREE_POINT_ZERO_NOTE } from "./nbaThreePoint";
 import { atlasFieldDefinition, atlasPackFieldDefinitions, type AtlasFieldDefinition } from "./atlasFieldDefinitions";
 import { getMlbPitchAtlasCohorts } from "./atlasResearchCohorts";
 import { getEntityMeasurementSchema } from "./entityMeasurementSchemas";
 
 export type EntityEntry = { entity?: string; card_type?: string; key_numbers: Record<string, unknown>; floors?: string };
 export type EntityPercentilePack = { n_in_pack: number; fields: Record<string, { n_ranked: number }>; entities: Record<string, Record<string, number>> };
-export type ScalarMeasurement = { key: string; label: string; value: string; unit?: string; percentile?: number; nRanked?: number; percentileUnavailable?: boolean };
+export type ScalarMeasurement = { key: string; label: string; value: string; unit?: string; percentile?: number; nRanked?: number; percentileUnavailable?: boolean; publishedRank?: boolean; note?: string };
 export type Distribution = { key: string; label: string; rows: Array<{ key: string; share: number }> };
 export type UnavailableMeasurement = { key: string; label: string; floor?: string };
 export type MeasurementTable =
@@ -107,7 +108,15 @@ export function entityMeasurements(pack: string, entry: EntityEntry, slug: strin
       const rows = Object.entries(value).filter((row): row is [string, number] => typeof row[1] === "number").map(([rowKey, share]) => ({ key: rowKey, share }));
       if (rows.length) distributions.push({ key, label, rows }); else unavailable.push({ key, label, floor: floorFor(key, entry.floors) });
     } else if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
-      scalars.push({ key, label, ...formatted(field, value), ...(typeof value === "number" ? percentileFor(pack, key, value, entry, slug, percentilePack, cohortEntries) : {}) });
+      if (ambiguousThreePointZero(pack, key, value)) {
+        scalars.push({ key, label, ...formatted(field, value), note: THREE_POINT_ZERO_NOTE });
+        continue;
+      }
+      scalars.push({
+        key, label, ...formatted(field, value),
+        ...(isPlayerThreePoint(pack, key) ? { publishedRank: true } : {}),
+        ...(typeof value === "number" ? percentileFor(pack, key, value, entry, slug, percentilePack, cohortEntries) : {}),
+      });
     }
   }
   return { scalars, distributions, tables, unavailable, notApplicable, cohort: schema.cohort };

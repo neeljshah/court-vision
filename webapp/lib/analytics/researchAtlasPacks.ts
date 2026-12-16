@@ -1,3 +1,4 @@
+import { ambiguousThreePointZero, THREE_POINT_FIELD, THREE_POINT_ZERO_NOTE } from "./nbaThreePoint";
 import { field as f, snapshot } from "./labHelpers";
 import { atlasFieldDefinition } from "./atlasFieldDefinitions";
 import { getMlbPitchAtlasCohorts } from "./atlasResearchCohorts";
@@ -31,7 +32,7 @@ function fieldFor(pack: string, key: string): LabField {
 }
 
 function displayedValue(pack: string, value: unknown, key: string): number | null {
-  if (!finite(value)) return null;
+  if (!finite(value) || ambiguousThreePointZero(pack, key, value)) return null;
   if (atlasFieldDefinition(pack, key).unit === "percent-already") return value / 100;
   return value;
 }
@@ -61,11 +62,15 @@ export function buildAtlasResearch(pack: AtlasPack, manifest: AtlasManifest): Re
     label: entityName(entry),
     group: pack.noun,
     values: Object.fromEntries(keys.map((key) => [key, displayedValue(pack.key, entry.key_numbers?.[key], key)])),
-    note: typeof entry.floors === "string" ? entry.floors : undefined,
+    note: ambiguousThreePointZero(pack.key, THREE_POINT_FIELD, entry.key_numbers?.[THREE_POINT_FIELD])
+      ? [entry.floors, "Three-point percentage excluded.", THREE_POINT_ZERO_NOTE].filter(Boolean).join(" ")
+      : typeof entry.floors === "string" ? entry.floors : undefined,
     href: `/analytics/players/${pack.key}/${manifest.routeSlugs?.[index] ?? slug}`,
     sourcePaths: keys.map((key) => `entries[${manifest.sourceIndexes?.[index] ?? index}].key_numbers.${key}`),
   }));
   const publishedFloors = floors(entries);
+  const excluded = entries.filter(entry => ambiguousThreePointZero(pack.key, THREE_POINT_FIELD, entry.key_numbers?.[THREE_POINT_FIELD])).length;
+  const shootingNote = excluded ? `Three-point percentage is unavailable for ${excluded} ${excluded === 1 ? "profile" : "profiles"} with a published zero. ${THREE_POINT_ZERO_NOTE}` : undefined;
   const populationDefinition: ResearchAnalysis["populationDefinition"] = pack.source === "atlas_soccer_manifest" ? {
     status: "unpublished",
     reason: "The source pools six divisions but does not publish each team's league or match dates; a comparable population cannot be verified.",
@@ -78,17 +83,20 @@ export function buildAtlasResearch(pack: AtlasPack, manifest: AtlasManifest): Re
     category: "Entity atlas",
     source: pack.source,
     question: `Which published measurements are recorded for ${pack.noun}?`,
-    method: "Restates every finite scalar key_numbers field from each published entity card. Nested objects remain on the entity card and are not flattened here.",
+    method: shootingNote ? "Three-point summaries exclude ambiguous zeros. The CSV retains each original zero in the row note. Other numeric values follow the atlas."
+      : "Restates every finite scalar key_numbers field from each published entity card. Nested objects remain on the entity card and are not flattened here.",
     description: `Published scalar measurements for ${pack.noun}, with one row for each committed entity card.`,
     scope: `${rows.length} published ${pack.noun} rows and ${keys.length} scalar measurement fields.`,
-    caveat: [populationDefinition?.reason, publishedFloors || "The published manifest does not state a shared floor for this pack."].filter(Boolean).join(" "),
+    caveat: [populationDefinition?.reason, shootingNote, publishedFloors || "The published manifest does not state a shared floor for this pack."].filter(Boolean).join(" "),
     status: "Descriptive",
     fields: keys.map(key => fieldFor(pack.key, key)),
     rows,
-    formula: "Displayed values restate published scalar key_numbers fields. The field definitions preserve each published unit: already-percent values are normalized for percent display, and published fractions are shown as percentages.",
+    formula: shootingNote ? "Three-point percentage is makes divided by attempts. We exclude atlas zeros because attempts are unknown. The CSV keeps these zeros in row notes and stores measured percentages as fractions."
+      : "Displayed values restate published scalar key_numbers fields. The field definitions preserve each published unit: already-percent values are normalized for percent display, and published fractions are shown as percentages.",
     interpretation: populationDefinition ? "Inspect each team's published measurements in the data table. Fields retain their own source floors and windows; these rows do not establish a common league or observation period. Unavailable values remain unavailable."
       : "Sort a column to inspect the published measurements. Unavailable values remain unavailable, and a higher value is not a quality judgement.",
-    references: REFERENCES,
+    references: shootingNote ? [...REFERENCES, { title: "NBA glossary of shooting statistics", url: "https://www.nba.com/stats/help/glossary" },
+      { title: "Atlas shooting percentage calculations", url: "https://github.com/neeljshah/court-vision/blob/1648c6e45d7e7a69a3c4a4d5a31a322962da7a1b/scripts/platformkit/analytics_showcase/nba_player_atlas.py#L65-L67" }] : REFERENCES,
     novelty: "Derived analysis",
     asOf: dates(entries),
   };
