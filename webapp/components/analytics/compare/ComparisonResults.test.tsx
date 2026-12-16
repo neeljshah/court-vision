@@ -15,6 +15,28 @@ vi.mock("next/link", () => ({ default: ({ children, prefetch: _prefetch, ...prop
 const a: ComparisonEntity = { slug: "a", name: "Alpha", values: { rate: 0.6 }, percentiles: { rate: 82 } };
 const b: ComparisonEntity = { slug: "b", name: "Beta", values: { rate: 0.5 }, percentiles: { rate: 50 } };
 
+it("keeps profile names paired with their values and ranks throughout a ladder swap", () => {
+  const pack = normalizeComparisonPack("nba_players", playerManifest, entityPercentiles, {});
+  const jokic = pack.entities.find(e => e.slug === "nikola_jokic")!;
+  const giannis = pack.entities.find(e => e.slug === "giannis_antetokounmpo")!;
+  const props = { pack, manifest: "atlas_nba_manifest.json", surface: "hard" as const, onSurfaceChange: () => undefined };
+  const { rerender } = render(<ComparisonResults {...props} a={jokic} b={giannis} />);
+  const ladder = screen.getByRole("region", { name: "Percentile ladder" });
+  for (const pair of [[jokic, giannis], [giannis, jokic]]) {
+    rerender(<ComparisonResults {...props} a={pair[0]} b={pair[1]} />);
+    const rows = within(ladder).getAllByRole("article");
+    expect(rows).toHaveLength(9);
+    for (const row of rows) {
+      expect(within(row).getAllByRole("term").map(el => el.textContent)).toEqual(pair.map(e => e.name));
+    }
+    const games = within(ladder).getByText("Corpus games").closest("article")!;
+    within(games).getAllByRole("definition").forEach((cell, i) => {
+      expect(within(cell).getByText(String(pair[i].values.career_games))).toBeVisible();
+      expect(within(cell).getByRole("img")).toHaveAccessibleName(`Percentile rank ${pair[i].percentiles.career_games} among 482 measured profiles`);
+    });
+  }
+});
+
 it("retains the atlas zero without turning unknown attempts into a measured gap", () => {
   const pack = normalizeComparisonPack("nba_players", playerManifest, entityPercentiles, {});
   const player = (slug: string) => pack.entities.find(e => e.slug === slug)!;
