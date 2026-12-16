@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { ComparisonEntity, RawEntry } from "./comparisonData";
-import { soccerVenueComparison } from "./soccerVenueComparison";
+import { soccerRecord, soccerVenueComparison } from "./soccerVenueComparison";
 
 const FLOOR = "ppg_home_l10: n_prior_home>=10 | ppg_away_l10: n_prior_away>=10 | clean_sheet_rate_home: n_prior_home>=10 | clean_sheet_rate_away: n_prior_away>=10 (window=trailing10_asof_corpus_end; a metric a team doesn't clear shows n/a, never fabricated)";
 const entity = (name: string, values: Record<string, unknown>, floors = FLOOR, asOf = "2026-07-18T17:21:08.108324+00:00"): ComparisonEntity => ({
@@ -11,6 +11,35 @@ const entity = (name: string, values: Record<string, unknown>, floors = FLOOR, a
 const fromEntry = (entry: RawEntry): ComparisonEntity => ({
   slug: entry.card_path.split(/[\\/]/).pop()!.replace(/\.png$/, ""), name: entry.entity, sourceEntity: entry.entity,
   values: entry.key_numbers, percentiles: {}, floors: entry.floors, asOf: entry.as_of, status: entry.status,
+});
+
+describe("soccerRecord", () => {
+  const rules = "ppg_l10: n_prior>=10 | winrate_l10: n_prior>=10 | " + FLOOR;
+  const club = (ppg_l10: unknown, winrate_l10: unknown, floors = rules) =>
+    entity("Club", { ppg_l10, winrate_l10, ppg_home_l10: 3, ppg_away_l10: 1 }, floors);
+
+  it("recovers all 66 possible ten-match totals, including real zeros", () => {
+    for (let wins = 0; wins <= 10; wins++) {
+      for (let draws = 0; draws <= 10 - wins; draws++) {
+        const points = 3 * wins + draws;
+        expect(soccerRecord(club(points / 10, wins / 10))).toEqual({ wins, draws, losses: 10 - wins - draws, points });
+      }
+    }
+  });
+
+  it("withholds missing, malformed, fractional-count and impossible records", () => {
+    for (const [points, wins] of [
+      [null, 0], [1, undefined], ["1", 0], [NaN, 0], [1, Infinity], [3.1, 1], [1, -.1],
+      [1.24, .3], [1.1, .25], [1.2, .5], [2.5, .7],
+    ]) expect(soccerRecord(club(points, wins))).toBeNull();
+  });
+
+  it("requires the exact all-venue window and both prior-match floors", () => {
+    for (const floor of [FLOOR, rules.replace("ppg_l10:", "ppg_home_l10:"), rules.replace("winrate_l10: n_prior>=10", "winrate_l10: n_prior>=100"),
+      rules.replace("trailing10", "trailing5"), rules.replace("corpus_end;", "corpus_end_extra;")]) {
+      expect(soccerRecord(club(1, .3, floor))).toBeNull();
+    }
+  });
 });
 
 describe("soccerVenueComparison", () => {
@@ -63,6 +92,11 @@ describe("soccerVenueComparison", () => {
     expect(entries).toHaveLength(187);
     expect(manifest.generated_at.slice(0, 10)).toBe("2026-07-23");
     for (const item of entries) {
+      const record = soccerRecord(item)!;
+      expect(record).not.toBeNull();
+      expect(record.wins + record.draws + record.losses).toBe(10);
+      expect((3 * record.wins + record.draws) / 10).toBe(item.values.ppg_l10);
+      expect(record.wins / 10).toBe(item.values.winrate_l10);
       const result = soccerVenueComparison(item, item)!;
       expect(result).not.toBeNull();
       expect(result.entities.a.sampleCounts).toEqual({ home: null, away: null });

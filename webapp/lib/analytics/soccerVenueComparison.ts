@@ -40,6 +40,27 @@ function bounded(value: unknown, maximum: number): { value: number | null; avail
     : { value: null, availability: "invalid" };
 }
 
+// Both all-venue averages cover the same ten prior matches. Never substitute
+// a home or away average, which covers a different set of matches.
+export function soccerRecord(entity: ComparisonEntity) {
+  if (typeof entity.floors !== "string") return null;
+  const [rules, window, extra] = entity.floors.split(" (window=");
+  const floors = rules.split(" | ");
+  if (extra !== undefined || !window?.startsWith(`${WINDOW};`) ||
+      !floors.includes("ppg_l10: n_prior>=10") || !floors.includes("winrate_l10: n_prior>=10")) return null;
+
+  const ppg = bounded(entity.values.ppg_l10, 3).value;
+  const winRate = bounded(entity.values.winrate_l10, 1).value;
+  if (ppg === null || winRate === null) return null;
+
+  const points = ppg * 10;
+  const wins = winRate * 10;
+  const draws = points - 3 * wins;
+  const losses = 10 - wins - draws;
+  if (!Number.isInteger(points) || !Number.isInteger(wins) || draws < 0 || losses < 0) return null;
+  return { wins, draws, losses, points };
+}
+
 function values(entity: ComparisonEntity, key: SoccerVenueMetric): SoccerVenueValue {
   const homeResult = bounded(entity.values[key === "ppg" ? "ppg_home_l10" : "clean_sheet_rate_home"], key === "ppg" ? 3 : 1);
   const awayResult = bounded(entity.values[key === "ppg" ? "ppg_away_l10" : "clean_sheet_rate_away"], key === "ppg" ? 3 : 1);

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { ComparisonEntity } from "@/lib/analytics/comparisonData";
 import { SoccerVenueComparison } from "./SoccerVenueComparison";
@@ -21,6 +21,19 @@ describe("SoccerVenueComparison", () => {
     expect(screen.getByRole("img", { name: "Alpha FC Clean-sheet rate Home: 40.0%" }).querySelector("i")).toHaveStyle({ width: "40%" });
     expect(screen.getByText("Claim computation snapshot: 2026-07-18")).toBeVisible();
     expect(screen.getByRole("link", { name: "Raw soccer atlas manifest" })).toHaveAttribute("href", sourceHref);
+  });
+
+  it("preserves a winless club when the other record cannot be determined", () => {
+    const floors = "ppg_l10: n_prior>=10 | winrate_l10: n_prior>=10 | " + floor;
+    const first = { ...a, floors, values: { ...a.values, ppg_l10: 0, winrate_l10: 0 } };
+    const second = { ...b, floors, values: { ...b.values, ppg_l10: 1, winrate_l10: null } };
+    const view = render(<SoccerVenueComparison a={first} b={second} sourceHref={sourceHref} />);
+    const table = screen.getByRole("table", { name: "Results over 10 prior matches" });
+    expect(within(table).getAllByRole("cell").map(cell => cell.textContent)).toEqual([
+      "0", "Unavailable", "0", "Unavailable", "10", "Unavailable", "0", "Unavailable",
+    ]);
+    view.rerender(<SoccerVenueComparison a={first} b={{ ...second, asOf: "2026-06-01" }} sourceHref={sourceHref} />);
+    expect(screen.queryByRole("table", { name: "Results over 10 prior matches" })).toBeNull();
   });
 
   it("distinguishes missing from invalid venue values and preserves distinct source floors", () => {

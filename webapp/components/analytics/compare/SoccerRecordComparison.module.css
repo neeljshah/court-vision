@@ -1,0 +1,39 @@
+.records {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--cv-text);
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.records th, .records td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--cv-line);
+  text-align: left;
+}
+
+.records th:first-child { width: 25%; }
+.records thead th { background: var(--cv-soft); }
+.records tbody th { color: var(--cv-muted); font-weight: 500; }
+.records td { font: 600 14px var(--font-mono); font-variant-numeric: tabular-nums; }
+.records tbody tr:last-child > * { border: 0; font-weight: 700; color: var(--cv-text); }
+.missing { color: var(--cv-muted); font: 12px var(--font-sans); }
+
+.track, .track span {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--cv-soft);
+}
+
+.track { margin-top: 5px; }
+.track span { background: var(--cv-blue); }
+
+@media (max-width: 480px) {
+  .records { font-size: 12px; }
+  .records th, .records td { padding: 8px 5px; }
+  .records th:first-child { width: 29%; }
+  .missing { font-size: 11px; }
+}
