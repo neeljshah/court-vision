@@ -25,6 +25,8 @@ describe("entity rank context", () => {
     expect(screen.getAllByRole("img", { name: "Percentile rank 100 among 187 measured profiles" }).length).toBeGreaterThan(0);
     const note = rankNote();
     expect(note).toHaveTextContent("published soccer pack");
+    expect(note).toHaveTextContent("half the percentage tied");
+    expect(note).toHaveTextContent("rounded to a whole number");
     expect(note).toHaveTextContent("six divisions without team league or match dates");
     expect(note).toHaveTextContent("like-for-like comparisons are unverified");
     expect(note).not.toHaveTextContent("compatible published cohort");
@@ -34,6 +36,15 @@ describe("entity rank context", () => {
       .toHaveAttribute("href", "/data/showcase/entity_percentiles.json");
   });
 
+  it("counts all three tied zero-ball states among the twelve count profiles", () => {
+    render(<EntityPage params={{ pack: "mlb_pitch", slug: "0_0" }} />);
+    const balls = screen.getByText("Balls in count").closest("div")!;
+    const caption = "Percentile rank 25 among 12 measured profiles";
+    expect(within(balls).getByRole("img", { name: caption })).toHaveTextContent(caption);
+    expect(balls).not.toHaveTextContent("pct 25 of 12");
+    expect(rankNote()).toHaveTextContent("including all ties");
+  });
+
   it("describes MLB pitch ranks as calculated within the card-type cohort", () => {
     render(<EntityPage params={{ pack: "mlb_pitch", slug: "ch" }} />);
 
@@ -41,6 +52,8 @@ describe("entity rank context", () => {
     expect(screen.queryByRole("img", { name: /Percentile rank .* among 61 measured profiles/ })).not.toBeInTheDocument();
     const note = rankNote();
     expect(note).toHaveTextContent("within the MLB pitch types group using each field's measured values");
+    expect(note).toHaveTextContent("percentage at or below");
+    expect(note).not.toHaveTextContent("half the percentage tied");
     expect(note).not.toHaveTextContent("published pack");
     fireEvent.click(within(note).getByRole("button"));
     expect(within(note).getByRole("link", { name: "webapp/public/data/showcase/atlas_mlb_pitch_manifest.json" }))
@@ -63,6 +76,7 @@ describe("entity rank context", () => {
 
     const note = rankNote();
     expect(note).toHaveTextContent("unknown attempts");
+    expect(note).toHaveTextContent("half the percentage tied");
     expect(screen.getByRole("img", { name: /among 482 published profiles/ })).toBeInTheDocument();
     expect(note).not.toHaveTextContent("compatible published cohort");
     expect(note).not.toHaveTextContent("six divisions");

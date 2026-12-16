@@ -13,6 +13,21 @@ const props = { sourceArtifact: "webapp/public/data/showcase/atlas_mlb_pitch_man
   cohort: "MLB pitching teams",
 } };
 
+it("keeps a single rank caption without suggesting a count or inventing a denominator", () => {
+  const scalars = [
+    { key: "balls", label: "Balls", value: "0", percentile: 25, nRanked: 12 },
+    { key: "n_pitches", label: "Pitches", value: "178407", percentile: 100, nRanked: 12 },
+    { key: "unknown", label: "Unknown support", value: "23", percentile: 5 },
+    { key: "missing", label: "No cohort", value: "42", percentileUnavailable: true },
+  ];
+  render(<EntityMeasurements {...props} measurements={{ ...props.measurements, scalars }} />);
+  expect(screen.getByText("Percentile rank 25 among 12 measured profiles")).toBeVisible();
+  expect(screen.getByText("Percentile rank 100 among 12 measured profiles")).toBeVisible();
+  expect(screen.getByText("Percentile rank 5")).toBeVisible();
+  expect(screen.getByText("No within-cohort percentile published.")).toBeVisible();
+  expect(document.querySelector("dl")).not.toHaveTextContent(/pct .* of|\? measured/);
+});
+
 it("renders every published distribution row", () => {
   render(<EntityMeasurements {...props} />);
   expect(screen.getByText("ball")).toBeInTheDocument();

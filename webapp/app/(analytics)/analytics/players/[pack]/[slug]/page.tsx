@@ -172,13 +172,14 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
   const observationContext = entityObservationContext(params.pack, entry);
   const pctPack = packPercentiles(params.pack) as unknown as EntityPercentilePack | null;
   const measurements = entityMeasurements(params.pack, entry, params.slug, pctPack, manifest.entries);
+  const storedPopulation = params.pack === "soccer"
+    ? "Stored percentiles rank measured rows in the published soccer pack. The pack spans six divisions without team league or match dates, so like-for-like comparisons are unverified."
+    : params.pack === "nba_players"
+      ? `Stored percentiles rank values in this snapshot. ${THREE_POINT_RANK_NOTE}`
+      : "Stored percentiles rank measured rows in this published pack.";
   const rankContext = params.pack === "mlb_pitch"
-    ? `Percentiles are calculated within the ${measurements.cohort} group using each field's measured values; higher is only higher, not a quality judgement.`
-    : params.pack === "soccer"
-      ? "Stored percentiles rank measured rows in the published soccer pack. The pack spans six divisions without team league or match dates, so like-for-like comparisons are unverified. Higher is only higher, not a quality judgement."
-      : params.pack === "nba_players"
-      ? `Stored percentiles rank values in this snapshot. ${THREE_POINT_RANK_NOTE} Higher ranks do not imply better performance.`
-      : "Stored percentiles rank measured rows in this published pack; higher is only higher, not a quality judgement.";
+    ? `Percentiles are calculated within the ${measurements.cohort} group using each field's measured values. The rank is the percentage at or below this profile's value, including all ties.`
+    : `${storedPopulation} The rank is the percentage below this profile's value plus half the percentage tied with it, rounded to a whole number.`;
   const rankSource = params.pack === "mlb_pitch" ? pack.manifest : "entity_percentiles.json";
   // entity_joins.json: only nba_teams/nba_players carry any; 137 of 482 player cards legitimately have none.
   const joinPack = packJoins(params.pack);
@@ -235,7 +236,7 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
         <div style={{ flex: "3 1 440px", minWidth: 0 }}>
           <EntityMeasurements measurements={measurements} sourceArtifact={`${REPO}/${pack.manifest}`} asOf={asOf || undefined} />
           {measurements.scalars.some((item) => typeof item.percentile === "number") ? <div style={{ marginTop: 10, fontSize: 13, color: "var(--ink-3)" }}>
-            {rankContext} <Receipt sourceArtifact={`${REPO}/${rankSource}`} asOf={params.pack === "mlb_pitch" ? asOf || undefined : undefined} verdict="descriptive_only" label="descriptive_only" />
+            {rankContext} Higher ranks do not imply better performance. <Receipt sourceArtifact={`${REPO}/${rankSource}`} asOf={params.pack === "mlb_pitch" ? asOf || undefined : undefined} verdict="descriptive_only" label="descriptive_only" />
           </div> : null}
           <ScoutNote envelope={envelope} />
           {insight?.three_things?.length ? (

@@ -14,10 +14,8 @@ export function PercentileBar({ pct, nRanked, published }: PercentileBarProps) {
     ? `Percentile rank ${pct} among ${nRanked} ${published ? "published" : "measured"} profiles`
     : `Percentile rank ${pct}`;
   return (
-    <div style={{ marginTop: 6 }}>
+    <div role="img" aria-label={caption} style={{ marginTop: 6 }}>
       <div
-        role="img"
-        aria-label={caption}
         style={{
           height: 4,
           borderRadius: 2,
@@ -34,7 +32,7 @@ export function PercentileBar({ pct, nRanked, published }: PercentileBarProps) {
           }}
         />
       </div>
-      <div style={{ marginTop: 3, fontSize: 11, color: "var(--ink-3)" }}>
+      <div aria-hidden="true" style={{ marginTop: 3, fontSize: 11, color: "var(--ink-3)" }}>
         {caption}
       </div>
     </div>

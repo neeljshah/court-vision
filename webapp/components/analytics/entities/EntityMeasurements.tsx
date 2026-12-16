@@ -44,7 +44,15 @@ export function EntityMeasurements({ measurements, sourceArtifact, asOf }: Props
     <dl style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 1, background: "var(--rule)", border: "1px solid var(--rule)", borderRadius: 12 }}>
       {scalars.map((item) => <div key={item.key} style={{ background: "var(--paper-raised)", padding: "14px 16px" }}>
         <dt style={{ fontSize: 11, color: "var(--ink-3)", textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 600 }}>{item.label}</dt>
-        <dd className="mono" style={{ margin: "7px 0", fontSize: "1.05rem", color: "var(--ink)" }}>{item.value}{item.note && <div style={{ fontFamily: "var(--font-sans)", fontSize: 12, lineHeight: 1.5, color: "var(--ink-2)", marginTop: 5 }}>{item.note}</div>}{typeof item.percentile === "number" ? <><PercentileBar pct={item.percentile} nRanked={item.nRanked} published={item.publishedRank} />{!item.publishedRank && <div style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "var(--ink-3)", marginTop: 3 }}>pct {item.percentile} of {item.nRanked ?? "?"} measured</div>}</> : item.percentileUnavailable ? <div style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "var(--ink-3)", marginTop: 3 }}>No within-cohort percentile published.</div> : null}</dd>
+        <dd className="mono" style={{ margin: "7px 0", fontSize: "1.05rem", color: "var(--ink)" }}>
+          {item.value}
+          {item.note && <div style={{ fontFamily: "var(--font-sans)", fontSize: 12, lineHeight: 1.5, color: "var(--ink-2)", marginTop: 5 }}>{item.note}</div>}
+          {typeof item.percentile === "number" ? (
+            <PercentileBar pct={item.percentile} nRanked={item.nRanked} published={item.publishedRank} />
+          ) : item.percentileUnavailable ? (
+            <div style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "var(--ink-3)", marginTop: 3 }}>No within-cohort percentile published.</div>
+          ) : null}
+        </dd>
       </div>)}
     </dl>
     {/* One receipt for the whole grid: every scalar cites the same artifact and as-of. */}
