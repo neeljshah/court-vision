@@ -2,7 +2,8 @@ import { field as f, snapshot } from "./labHelpers";
 import type { LabRow } from "./labTypes";
 import type { ResearchAnalysis, ResearchReference } from "./researchTypes";
 
-type Surface = "hard" | "clay" | "grass";
+import { tennisRatePair, type TennisSurface as Surface } from "./tennisRatePair";
+
 export type TennisWindowAtlasEntry = {
   entity: string;
   key_numbers: Record<string, unknown>;
@@ -21,30 +22,16 @@ const REFERENCES: ResearchReference[] = [{
   title: "Published tennis surface method",
   url: "https://github.com/neeljshah/court-vision/blob/master/scripts/platformkit/intel_validation/tennis_surface_context_claims.py",
 }];
-const rate = (value: unknown): number | null =>
-  typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1 ? value : null;
-
-const INDEPENDENT_WINDOWS = "per metric, career+recent_form independently; below floor shows n/a";
-
-function eligible(entry: TennisWindowAtlasEntry, surface: Surface): boolean {
-  const floor = entry.floors || "";
-  const exactFloor = new RegExp(`(?:^| \\| )${surface}_wr: ${surface}_n>=30(?!\\d)(?: \\| | \\()`);
-  const atpName = entry.entity.endsWith(" (ATP)") ? entry.entity.slice(0, -6).trim() : "";
-  return atpName.length > 0 && exactFloor.test(floor) && floor.includes(INDEPENDENT_WINDOWS);
-}
 
 function rows(entries: TennisWindowAtlasEntry[], surface: Surface): LabRow[] {
-  const careerKey = `${surface}_wr_career`;
-  const recentKey = `${surface}_wr_recent`;
   return entries.flatMap((entry, index) => {
-    const career = rate(entry.key_numbers[careerKey]);
-    const recent = rate(entry.key_numbers[recentKey]);
-    if (!eligible(entry, surface) || career === null || recent === null) return [];
+    const pair = tennisRatePair(surface, entry.entity, entry.floors, entry.key_numbers);
+    if (!pair) return [];
     return [{
       id: `${surface}-${index}`,
       label: entry.entity,
       group: `${surface[0].toUpperCase()}${surface.slice(1)} paired window`,
-      values: { recent_minus_career: recent - career, recent_rate: recent, career_rate: career },
+      values: { recent_minus_career: pair.difference, recent_rate: pair.recent, career_rate: pair.career },
       note: `Source floor: ${entry.floors}. Both operands clear independent source windows; exact match counts are not published. Source status: ${entry.status || "unrecorded"}.`,
     }];
   });

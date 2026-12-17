@@ -10,6 +10,24 @@ const percentiles: RawPercentiles = publicJson("entity_percentiles.json");
 const pack = normalizeComparisonPack("tennis", manifest, percentiles, {});
 
 describe("published tennis surface integration", () => {
+  it("subtracts the published fractions only where both windows qualify", () => {
+    for (const surface of ["hard", "clay", "grass"] as const) {
+      let pairs = 0, ties = 0;
+      for (const [index, a] of pack.entities.entries()) {
+        const source = manifest.entries![index].key_numbers;
+        const pooled = source[`${surface}_wr_career`];
+        const recent = source[`${surface}_wr_recent`];
+        const result = tennisSurfaceComparison(a, pack.entities[(index + 1) % pack.entities.length], surface);
+        if (typeof pooled === "number" && typeof recent === "number") {
+          expect(result.recentMinusPooled.a).toBeCloseTo(recent - pooled, 10);
+          pairs++;
+          if (result.recentMinusPooled.a === 0) ties++;
+        } else expect(result.recentMinusPooled.a).toBeNull();
+      }
+      expect([pairs, ties]).toEqual({ hard: [113, 9], clay: [72, 6], grass: [3, 0] }[surface]);
+    }
+  });
+
   it("preserves each public field's independent availability and evidence", () => {
     expect(pack.entities.length).toBeGreaterThan(250);
     for (const [index, a] of pack.entities.entries()) {

@@ -1,6 +1,7 @@
 import type { ComparisonEntity } from "./comparisonData";
+import { tennisRate, tennisRatePair, type TennisSurface } from "./tennisRatePair";
 
-export type TennisSurface = "hard" | "clay" | "grass";
+export type { TennisSurface } from "./tennisRatePair";
 export type TennisWindow = "career" | "recent";
 export type TennisSurfaceValue = { value: number | null; percentile: number | null };
 export type TennisSurfaceRow = {
@@ -23,6 +24,7 @@ export type TennisSurfaceComparison = {
   surface: TennisSurface;
   surfaceLabel: string;
   rows: TennisSurfaceRow[];
+  recentMinusPooled: { a: number | null; b: number | null };
   entities: { a: TennisSurfaceEntityEvidence; b: TennisSurfaceEntityEvidence };
   comparability: {
     windows: Record<TennisWindow, string>;
@@ -41,7 +43,7 @@ const percentile = (value: unknown): number | null =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100 ? value : null;
 
 function measurement(entity: ComparisonEntity, key: string): TennisSurfaceValue {
-  const value = finite(entity.values[key]);
+  const value = key.includes("_wr_") ? tennisRate(entity.values[key]) : finite(entity.values[key]);
   return { value, percentile: value === null ? null : percentile(entity.percentiles[key]) };
 }
 
@@ -70,11 +72,15 @@ export function tennisSurfaceComparison(
     surface,
     surfaceLabel: LABELS[surface],
     rows,
+    recentMinusPooled: {
+      a: tennisRatePair(surface, a.sourceEntity, a.floors, a.values)?.difference ?? null,
+      b: tennisRatePair(surface, b.sourceEntity, b.floors, b.values)?.difference ?? null,
+    },
     entities: { a: entityEvidence(a), b: entityEvidence(b) },
     comparability: {
       windows: { career: "2015-2025 pooled", recent: "matches on or after 2023-01-01" },
       sameAsOf,
-      note: "Historical ATP rates from the same published atlas. They are not head-to-head results or forecasts. Per-metric floors apply independently in each window; null means the player did not have a published above-floor value.",
+      note: "These ATP records are not head-to-head results or forecasts. The atlas counts retirements as decided matches and does not adjust for opponents. Exact match counts and each player's first and last match dates are unavailable.",
     },
   };
 }

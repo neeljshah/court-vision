@@ -25,6 +25,33 @@ describe("tennisSurfaceComparison", () => {
     expect(result.rows.find(row => row.key === "grass_adapt_recent")?.nRanked).toBeUndefined();
   });
 
+  it("compares only the selected player's qualified rate pair, preserving ties and missing dates", () => {
+    const a = { ...entity("A", { hard_wr_career: .6732, hard_wr_recent: .4878 }), sourceEntity: "A (ATP)" };
+    const b = { ...entity("B", { hard_wr_career: 0, hard_wr_recent: 0 }), sourceEntity: "B (ATP)", asOf: undefined };
+    const comparison = tennisSurfaceComparison(a, b, "hard");
+    expect(comparison.recentMinusPooled.a).toBeCloseTo(-.1854, 10);
+    expect(comparison.recentMinusPooled.b).toBe(0);
+    expect(comparison.comparability.sameAsOf).toBeNull();
+    for (const invalid of [
+      { sourceEntity: undefined }, { sourceEntity: " (ATP)" }, { sourceEntity: "A (WTA)" },
+      { floors: undefined }, { floors: floor.replace("hard_n>=30", "hard_n>=300") },
+      { floors: floor.replace("independently", "combined") }, { floors: floor.replace("hard_wr", "grass_wr") },
+    ]) {
+      expect(tennisSurfaceComparison(b, { ...a, ...invalid }, "hard").recentMinusPooled).toEqual({ a: 0, b: null });
+    }
+  });
+
+  it("rejects invalid rates and ranks without substituting another surface or a signed gap", () => {
+    for (const invalid of [null, undefined, "0.5", NaN, -1, 1.1, Infinity]) {
+      const values = { grass_wr_career: .7, grass_wr_recent: invalid, grass_adapt_recent: -.1, clay_wr_recent: .5 };
+      const a = { ...entity("A", values, { grass_wr_recent: 99 }), sourceEntity: "A (ATP)" };
+      const result = tennisSurfaceComparison(a, entity("B", {}), "grass");
+      expect(result.recentMinusPooled.a).toBeNull();
+      expect(result.rows.find(row => row.key === "grass_wr_recent")?.a).toEqual({ value: null, percentile: null });
+      expect(result.rows.find(row => row.key === "grass_adapt_recent")?.a.value).toBe(-.1);
+    }
+  });
+
   it("adds the relevant clay delta, retaining zero and asymmetric missing support", () => {
     const a = entity("A", { clay_wr_career: .7, clay_minus_hard_career: 0, clay_wr_recent: null, clay_minus_hard_recent: null }, { clay_wr_career: 55, clay_minus_hard_career: 50, clay_wr_recent: 99 });
     const b = entity("B", { clay_wr_career: .6, clay_minus_hard_career: -.1, clay_wr_recent: .65, clay_minus_hard_recent: .05 });

@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { formatMetric, formatPercentile, type ComparisonEntity } from "@/lib/analytics/comparisonData";
-import { tennisSurfaceComparison, type TennisSurface } from "@/lib/analytics/tennisSurfaceComparison";
+import { tennisSurfaceComparison, type TennisSurface, type TennisSurfaceRow } from "@/lib/analytics/tennisSurfaceComparison";
 
 const SURFACES: Array<{ key: TennisSurface; label: string }> = [
   { key: "hard", label: "Hard" }, { key: "clay", label: "Clay" }, { key: "grass", label: "Grass" },
@@ -21,10 +22,24 @@ function Value({ value, percentile, field, unit, nRanked }: { value: number | nu
   return <><strong>{formatMetric(value, displayField)}</strong><small>{ranked ? formatPercentile(percentile) : "Not ranked"}</small>{ranked ? <small className="tennis-surface-rank-context">Ranked among {nRanked} profiles</small> : null}</>;
 }
 
+function RecordedRow({ row }: { row: TennisSurfaceRow }) {
+  return <div className="tennis-surface-row" role="row">
+    <span role="rowheader"><b>{row.label}</b><small>{row.window === "career" ? "Pooled" : "Recent"}</small></span>
+    <span role="cell"><Value {...row.a} field={row.key} unit={row.unit} nRanked={row.nRanked} /></span>
+    <span role="cell"><Value {...row.b} field={row.key} unit={row.unit} nRanked={row.nRanked} /></span>
+  </div>;
+}
+
+function Difference({ value }: { value: number | null }) {
+  if (value === null) return <span className="tennis-surface-unavailable">Unavailable</span>;
+  const points = Number((value * 100).toFixed(2));
+  return <strong>{points > 0 ? "+" : ""}{points.toFixed(2)} pp</strong>;
+}
+
 function surfaceEligibility(surface: TennisSurface): string {
   if (surface === "hard") return "Hard win rate needs 30 or more hard-court matches per window.";
-  if (surface === "clay") return "Clay win rate needs 30 or more clay matches; the clay-minus-hard measure needs 25 or more clay and hard matches per window.";
-  return "Grass win rate needs 30 or more grass matches; grass adaptability needs 15 or more grass matches per window.";
+  if (surface === "clay") return "Each window requires at least 30 clay matches for the win rate and 25 on each surface for clay minus hard.";
+  return "Each window requires at least 30 grass matches for the win rate and 15 for grass minus overall.";
 }
 
 function shortDate(value: string): string {
@@ -36,6 +51,7 @@ function shortDate(value: string): string {
 
 export function TennisSurfaceComparison({ a, b, surface, onSurfaceChange, sourceHref, nRankedByMetric }: Props) {
   const comparison = tennisSurfaceComparison(a, b, surface, nRankedByMetric);
+  const { recentMinusPooled, comparability } = comparison;
   const availableRows = comparison.rows.filter((row) => row.a.value !== null || row.b.value !== null);
   const aDate = comparison.entities.a.asOf;
   const bDate = comparison.entities.b.asOf;
@@ -47,20 +63,30 @@ export function TennisSurfaceComparison({ a, b, surface, onSurfaceChange, source
         {SURFACES.map((item) => <button key={item.key} type="button" aria-pressed={surface === item.key} className={surface === item.key ? "is-active" : ""} onClick={() => onSurfaceChange(item.key)}>{item.label}</button>)}
       </div>
     </div>
-    <p className="tennis-surface-intro">Published {comparison.surfaceLabel.toLowerCase()} records for each profile. Raw values lead; within-pack percentiles appear only when published.</p>
+    <p className="tennis-surface-intro">The recent window covers {comparability.windows.recent}. Those matches also count toward the {comparability.windows.career} record.
+      {" "}Differences compare each player's own win rates in percentage points (pp).</p>
     {availableRows.length ? <div className="tennis-surface-grid" role="table" aria-label={`${comparison.surfaceLabel} recorded surface history`}>
-      <div className="tennis-surface-row tennis-surface-labels" role="row"><span role="columnheader">Recorded measure</span><span role="columnheader" aria-label={a.name}><span className="tennis-surface-compact-label">Profile A</span><span className="tennis-surface-full-label">{a.name}</span></span><span role="columnheader" aria-label={b.name}><span className="tennis-surface-compact-label">Profile B</span><span className="tennis-surface-full-label">{b.name}</span></span></div>
-      {comparison.rows.map((row) => <div className="tennis-surface-row" role="row" key={row.key}>
-        <span role="rowheader"><b>{row.label}</b><small>{row.window === "career" ? "Career record" : "Recent record"}</small></span>
-        <span role="cell"><Value value={row.a.value} percentile={row.a.percentile} field={row.key} unit={row.unit} nRanked={row.nRanked} /></span>
-        <span role="cell"><Value value={row.b.value} percentile={row.b.percentile} field={row.key} unit={row.unit} nRanked={row.nRanked} /></span>
-      </div>)}
+      <div className="tennis-surface-row tennis-surface-labels" role="row">
+        <span role="columnheader">Recorded measure</span>
+        <span role="columnheader">{a.name}</span>
+        <span role="columnheader">{b.name}</span>
+      </div>
+      {comparison.rows.filter(row => row.kind === "surface_rate").map(row => <RecordedRow key={row.key} row={row} />)}
+      {recentMinusPooled.a !== null || recentMinusPooled.b !== null ? <div className="tennis-surface-row tennis-surface-difference" role="row">
+        <span role="rowheader"><b>Recent minus pooled</b><small>{comparison.surfaceLabel} win rate</small></span>
+        <span role="cell"><Difference value={recentMinusPooled.a} /></span>
+        <span role="cell"><Difference value={recentMinusPooled.b} /></span>
+      </div> : null}
+      {comparison.rows.filter(row => row.kind === "within_player_delta").map(row => <RecordedRow key={row.key} row={row} />)}
     </div> : <p className="compare-empty">No published {comparison.surfaceLabel.toLowerCase()} measurements are available for either selected profile.</p>}
     <div className="tennis-surface-meta">
-      <p><b>Eligibility:</b> {surfaceEligibility(surface)}</p>
-      <p><b>Published windows:</b> Career: {comparison.comparability.windows.career}. Recent: {comparison.comparability.windows.recent}.</p>
-      <p>{comparison.comparability.note} The shared publication date does not mean matching player observation windows; collected history can vary with active period. {comparison.comparability.sameAsOf === false ? "The profiles have different published as-of dates." : ""}</p>
-      <p>Source date: {aDate && bDate && aDate === bDate ? <time title={aDate}>{shortDate(aDate)}</time> : <>{aDate ? <span title={aDate}>{a.name}: {shortDate(aDate)}</span> : `${a.name}: not reported`}; {bDate ? <span title={bDate}>{b.name}: {shortDate(bDate)}</span> : `${b.name}: not reported`}</>}. <a href={sourceHref} target="_blank" rel="noreferrer">Raw tennis manifest</a></p>
+      <p>{surfaceEligibility(surface)} Recent minus pooled requires both qualifying rates.</p>
+      <p>{comparability.note}</p>
+      <p>{aDate && bDate && aDate === bDate ? <>Latest atlas calculation on <time title={aDate}>{shortDate(aDate)}</time>.</> : <>
+        {aDate ? <span title={aDate}>Latest atlas calculation for {a.name} on {shortDate(aDate)}.</span> : `${a.name} computation date unavailable.`}
+        {" "}{bDate ? <span title={bDate}>Latest atlas calculation for {b.name} on {shortDate(bDate)}.</span> : `${b.name} computation date unavailable.`}</>}</p>
+      <p><Link href={`/analytics/research/tennis-${surface}-recent-career-shift/`} prefetch={false}>Explore {comparison.surfaceLabel.toLowerCase()}-court win rates</Link>
+        {" / "}<a href={sourceHref} target="_blank" rel="noreferrer">Raw tennis manifest</a></p>
     </div>
   </section>;
 }
