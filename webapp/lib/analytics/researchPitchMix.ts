@@ -1,4 +1,5 @@
 import { field as f, labRows } from "./labHelpers";
+import { pitchCountShares, PRE_PITCH_COUNTS as COUNTS } from "./pitchCountShares";
 import type { ResearchAnalysis, ResearchField } from "./researchTypes";
 
 type Entry = Record<string, unknown>;
@@ -7,10 +8,7 @@ type Statcast = { n_pitches: number; pitch_type_distribution: MixRow[] };
 const ATLAS = "atlas_mlb_pitch_manifest";
 const STATCAST = "statcast_showcase";
 const COUNT_PATH = `${ATLAS}.entries[pitch_type].key_numbers.count_state_pct`;
-const COUNTS = Array.from({ length: 4 }, (_, balls) => [0, 1, 2].map(strikes => `${balls}-${strikes}`)).flat();
 const TWO_STRIKE = ["0-2", "1-2", "2-2", "3-2"];
-// Twelve percentages rounded to two decimals can differ from 100 by at most 0.06.
-const ROUNDING_TOLERANCE = 0.061;
 const record = (value: unknown): Entry => value !== null && typeof value === "object" && !Array.isArray(value) ? value as Entry : {};
 const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 const percentage = (value: unknown): value is number => finite(value) && value >= 0 && value <= 100;
@@ -37,15 +35,12 @@ function reconcile(statcast: Statcast, entries: Entry[]): boolean {
 }
 
 function countContext(value: unknown, joined: boolean) {
-  const counts = record(value);
-  const keys = Object.keys(counts);
-  const valid = keys.length > 0 && keys.every(key => COUNTS.includes(key) && percentage(counts[key]));
-  const total = valid ? keys.reduce((sum, key) => sum + (counts[key] as number), 0) : NaN;
-  const complete = keys.length === COUNTS.length;
-  const coherent = valid && total <= 100 + ROUNDING_TOLERANCE && (!complete || Math.abs(total - 100) <= ROUNDING_TOLERANCE);
   const empty = { first_pitch_share: null, two_strike_share: null, peak_count_share: null, count_states: null, peak_count: null };
   if (!joined) return { ...empty, reason: "Count context unavailable: source pitch codes, counts or overall shares do not reconcile." };
-  if (!coherent) return { ...empty, reason: "Count context unavailable: published count distribution is missing or invalid." };
+  const counts = pitchCountShares(value);
+  if (!counts) return { ...empty, reason: "Count context unavailable: published count distribution is missing or invalid." };
+  const keys = Object.keys(counts);
+  const complete = keys.length === COUNTS.length;
   const peak = complete ? Math.max(...keys.map(key => counts[key] as number)) : null;
   const peakCount = peak === null ? null : COUNTS.filter(key => counts[key] === peak).join(", ");
   return {
