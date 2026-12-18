@@ -2,11 +2,13 @@ import { ambiguousThreePointZero, isPlayerThreePoint, THREE_POINT_ZERO_NOTE } fr
 import { atlasFieldDefinition, atlasPackFieldDefinitions, type AtlasFieldDefinition } from "./atlasFieldDefinitions";
 import { getMlbPitchAtlasCohorts } from "./atlasResearchCohorts";
 import { getEntityMeasurementSchema } from "./entityMeasurementSchemas";
+import { pitchCountShares } from "./pitchCountShares";
 
 export type EntityEntry = { entity?: string; card_type?: string; key_numbers: Record<string, unknown>; floors?: string };
 export type EntityPercentilePack = { n_in_pack: number; fields: Record<string, { n_ranked: number }>; entities: Record<string, Record<string, number>> };
 export type ScalarMeasurement = { key: string; label: string; value: string; unit?: string; percentile?: number; nRanked?: number; percentileUnavailable?: boolean; publishedRank?: boolean; note?: string };
-export type Distribution = { key: string; label: string; rows: Array<{ key: string; share: number }> };
+export type PitchCountSummary = { pitches: number; strikeTotals: Array<number | null> };
+export type Distribution = { key: string; label: string; rows: Array<{ key: string; share: number }>; pitchCount?: PitchCountSummary };
 export type UnavailableMeasurement = { key: string; label: string; floor?: string };
 export type MeasurementTable =
   | { key: "velo_percentiles_by_type"; label: string; rows: Array<{ type: string; n: number; p10: number; p50: number; p90: number }> }
@@ -44,6 +46,27 @@ function floorFor(key: string, floors?: string): string | undefined {
   if (!floors) return undefined;
   const root = key.replace(/_(career|recent)$/, "");
   return floors.split("|").map((part) => part.trim()).find((part) => part.startsWith(`${root}:`));
+}
+
+function pitchDistribution(entry: EntityEntry, field: AtlasFieldDefinition): Distribution | null {
+  const shares = pitchCountShares(entry.key_numbers[field.key]);
+  if (!shares) return null;
+  const rows = Object.entries(shares).map(([key, share]) => ({ key, share: share! }));
+  const { key, label } = field;
+  const pitches = entry.key_numbers.n_pitches;
+  if (!/^pitch_type:\S+$/.test(entry.entity || "") || typeof pitches !== "number" || !Number.isSafeInteger(pitches) || pitches <= 0) {
+    return { key, label, rows };
+  }
+  const strikeTotals = [0, 1, 2].map(strikes => {
+    let total = 0;
+    for (let balls = 0; balls <= 3; balls++) {
+      const share = shares[`${balls}-${strikes}`];
+      if (share === undefined) return null;
+      total += share;
+    }
+    return Number(total.toFixed(field.decimals));
+  });
+  return { key, label, rows, pitchCount: { pitches, strikeTotals } };
 }
 
 function velocityRows(value: unknown): Array<{ type: string; n: number; p10: number; p50: number; p90: number }> | null {
@@ -102,6 +125,12 @@ export function entityMeasurements(pack: string, entry: EntityEntry, slug: strin
     const { key, label } = field;
     const value = entry.key_numbers[key];
     if (value === null || value === undefined) { unavailable.push({ key, label, floor: floorFor(key, entry.floors) }); continue; }
+    if (pack === "mlb_pitch" && key === "count_state_pct") {
+      const distribution = pitchDistribution(entry, field);
+      if (distribution) distributions.push(distribution);
+      else unavailable.push({ key, label, floor: floorFor(key, entry.floors) });
+      continue;
+    }
     if (key === "velo_percentiles_by_type") { const rows = velocityRows(value); if (rows) tables.push({ key, label, rows }); else unavailable.push({ key, label, floor: floorFor(key, entry.floors) }); continue; }
     if (key === "by_time_bucket") { const rows = timeBucketRows(value); if (rows) tables.push({ key, label, rows }); else unavailable.push({ key, label, floor: floorFor(key, entry.floors) }); continue; }
     if (value && typeof value === "object" && /_pct$/.test(key)) {

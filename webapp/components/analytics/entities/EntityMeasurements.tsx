@@ -1,5 +1,6 @@
 import { Receipt } from "@/components/analytics/Receipt";
 import { PercentileBar } from "@/components/analytics/PercentileBar";
+import { PitchCountGrid } from "./PitchCountGrid";
 import type { ReactNode } from "react";
 import type { EntityMeasurements as Measurements, MeasurementTable } from "@/lib/analytics/entityMeasurements";
 
@@ -9,7 +10,8 @@ function distributionShare(share: number): string {
   return `${share > 0 && share < 0.1 ? String(share) : share.toFixed(1)}%`;
 }
 
-function Distribution({ label, rows, sourceArtifact, asOf }: Measurements["distributions"][number] & Pick<Props, "sourceArtifact" | "asOf">) {
+function Distribution({ label, rows, pitchCount, sourceArtifact, asOf }: Measurements["distributions"][number] & Pick<Props, "sourceArtifact" | "asOf">) {
+  if (pitchCount) return <PitchCountGrid label={label} rows={rows} summary={pitchCount} sourceArtifact={sourceArtifact} asOf={asOf} />;
   const total = rows.reduce((sum, row) => sum + row.share, 0) || 1;
   return <section style={{ marginTop: 22 }}>
     <h2 className="serif" style={{ fontWeight: 500, fontSize: 20, marginBottom: 9 }}>{label}</h2>

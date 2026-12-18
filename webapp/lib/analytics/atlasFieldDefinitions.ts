@@ -44,7 +44,7 @@ export const ATLAS_FIELD_DEFINITIONS: Record<string, Record<string, AtlasFieldDe
   mlb_pitch: {
     balls: definition("balls", "Balls in count", "count", 0),
     count_leverage_pct: definition("count_leverage_pct", "Pitch share by count leverage", "percent-already", 1),
-    count_state_pct: definition("count_state_pct", "Pitch share by count state", "percent-already", 1),
+    count_state_pct: definition("count_state_pct", "Pitch share by count state", "percent-already", 2),
     n_pitch_types_used: definition("n_pitch_types_used", "Pitch types used", "count", 0),
     n_pitches: definition("n_pitches", "Pitches thrown", "count", 0),
     outcome_mix_pct: definition("outcome_mix_pct", "Pitch outcome mix", "percent-already", 1),

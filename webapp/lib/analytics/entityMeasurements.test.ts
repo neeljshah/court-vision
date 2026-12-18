@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { entityMeasurements, summarizeAvailableMeasurements } from "./entityMeasurements";
+import pitchManifest from "../../public/data/showcase/atlas_mlb_pitch_manifest.json";
 
 const pct = { n_in_pack: 69, fields: { n_pitches: { n_ranked: 61 } }, entities: { ch: { n_pitches: 82 } } };
 
@@ -8,6 +9,45 @@ describe("entityMeasurements", () => {
     const result = entityMeasurements("mlb_pitch", { key_numbers: { n_pitches: 4, pct_of_all_pitches: 0, count_leverage_pct: { pitcher_ahead: 37.1, even: 40, pitcher_behind: 22.9 }, count_state_pct: { "0-0": 16.2, "0-1": 17.0 }, outcome_mix_pct: { ball: 40.7, strike: 40.1, "in-play": 19.2 } } }, "ch", pct);
     expect(result.distributions.map((item) => item.key)).toEqual(["count_leverage_pct", "count_state_pct", "outcome_mix_pct"]);
     expect(result.distributions[0].rows.map((row) => row.key)).toEqual(["pitcher_ahead", "even", "pitcher_behind"]);
+  });
+
+  it("retains atlas shares and totals only fully reported strike columns on the 19 pitch types", () => {
+    let cells = 0;
+    const coverage = [0, 0, 0];
+    const types = pitchManifest.entries.filter(entry => entry.entity.startsWith("pitch_type:"));
+    expect(types).toHaveLength(19);
+    for (const entry of types) {
+      const count = entityMeasurements("mlb_pitch", entry, entry.entity).distributions.find(item => item.key === "count_state_pct")!;
+      const source = entry.key_numbers.count_state_pct as Record<string, number>;
+      expect(Object.fromEntries(count.rows.map(row => [row.key, row.share]))).toEqual(source);
+      cells += count.rows.length;
+      expect(count.pitchCount?.pitches).toBe(entry.key_numbers.n_pitches);
+      for (const s of [0, 1, 2]) {
+        const column = Object.entries(source).filter(([key]) => key.endsWith(`-${s}`));
+        const total = count.pitchCount?.strikeTotals[s];
+        if (column.length === 4) {
+          coverage[s]++;
+          expect(total).toBeCloseTo(column.reduce((sum, [, share]) => sum + share, 0), 8);
+        } else expect(total).toBeNull();
+      }
+    }
+    expect(cells).toBe(207);
+    expect(coverage).toEqual([14, 16, 16]);
+  });
+
+  it("rejects malformed count distributions and withholds derived totals without valid support", () => {
+    const entry = (n_pitches: unknown, count_state_pct: unknown) => entityMeasurements("mlb_pitch",
+      { entity: "pitch_type:FF", key_numbers: { n_pitches, count_state_pct } }, "ff");
+    for (const invalid of [{ "4-1": 10 }, { "1-0": NaN }, { "0-0": 75, "1-0": 40 }, { "0-1": 80, "1-1": "20" }]) {
+      const result = entry(10, invalid);
+      expect(result.distributions).toEqual([]);
+      expect(result.unavailable.some(item => item.key === "count_state_pct")).toBe(true);
+    }
+    for (const n of [undefined, 0, -1, Infinity, 1.5]) {
+      const raw = entry(n, { "0-0": 100 }).distributions[0];
+      expect(raw.rows).toEqual([{ key: "0-0", share: 100 }]);
+      expect(raw.pitchCount).toBeUndefined();
+    }
   });
 
   it("treats zero as measured rather than unavailable", () => {

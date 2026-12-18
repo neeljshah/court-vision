@@ -44,7 +44,7 @@ it.each([
   const entry = pitchManifest.entries.find((item) => item.entity === entity)!;
   render(<EntityMeasurements measurements={entityMeasurements("mlb_pitch", entry, entity)} sourceArtifact={props.sourceArtifact} />);
   const section = screen.getByRole("table", { name: "Pitch share by count state distribution" }).closest("section")!;
-  const row = within(section).getByRole("row", { name: /3-0/ });
+  const row = within(section).getByRole("row", { name: /3 balls/ });
   expect(within(row).getByRole("cell", { name: share })).toBeInTheDocument();
   expect(within(section).getByTitle(`3-0: ${share}`)).toBeInTheDocument();
 });
@@ -61,6 +61,39 @@ it("keeps a true zero and ordinary one-decimal shares unchanged", () => {
   expect(within(section).getByTitle("0-0: 40.7%")).toBeInTheDocument();
 });
 
+it.each([
+  ["ST", "9.58%", "35.99%"],
+  ["FS", "10.52%", "41.19%"],
+])("shows %s count shares at source precision with the full two-strike total", (code, share, total) => {
+  const entry = pitchManifest.entries.find(item => item.entity === `pitch_type:${code}`)!;
+  render(<EntityMeasurements measurements={entityMeasurements("mlb_pitch", entry, code)} sourceArtifact={props.sourceArtifact} asOf={entry.as_of} />);
+  const grid = screen.getByRole("table", { name: "Pitch share by count state distribution" });
+  expect(within(grid).getByTitle(`0-2: ${share}`)).toHaveTextContent(share);
+  const totals = within(grid).getByRole("row", { name: /Total/ });
+  expect(within(totals).getAllByRole("cell")[2]).toHaveTextContent(total);
+  expect(within(grid).getAllByRole("columnheader")).toHaveLength(4);
+});
+
+it("marks omitted SC counts and their incomplete totals without filling in zeros", () => {
+  const sc = pitchManifest.entries.find(item => item.entity === "pitch_type:SC")!;
+  render(<EntityMeasurements measurements={entityMeasurements("mlb_pitch", sc, "sc")} sourceArtifact={props.sourceArtifact} asOf={sc.as_of} />);
+  const table = screen.getByRole("table", { name: "Pitch share by count state distribution" });
+  expect(table.closest("section")).toHaveTextContent("all 7 pitches of this type");
+  expect(table.closest("section")).toHaveTextContent("5 of 12 counts");
+  expect(within(table).getAllByRole("cell", { name: "Unavailable" })).toHaveLength(10);
+  expect(within(table).getByTitle("0-1: 28.57%")).toHaveTextContent("28.57%");
+  expect(within(table).queryByText("0.00%")).not.toBeInTheDocument();
+});
+
+it("preserves explicit zero shares and zero totals in the count grid", () => {
+  const entry = { entity: "pitch_type:EX", key_numbers: { n_pitches: 100,
+    count_state_pct: { "0-0": 100, "0-2": 0, "1-2": 0, "2-2": 0, "3-2": 0 } } };
+  render(<EntityMeasurements measurements={entityMeasurements("mlb_pitch", entry, "ex")} sourceArtifact={props.sourceArtifact} />);
+  const table = screen.getByRole("table", { name: "Pitch share by count state distribution" });
+  expect(within(table).getAllByRole("cell", { name: "0.00%" })).toHaveLength(5);
+  expect(within(table).getByTitle("0-0: 100.00%")).toHaveTextContent("100.00%");
+});
+
 it("names all three published CH distributions and gives each a local source receipt", () => {
   const entry = pitchManifest.entries.find((item) => item.entity === "pitch_type:CH")!;
   const sourceArtifact = "webapp/public/data/showcase/atlas_mlb_pitch_manifest.json";
@@ -72,6 +105,7 @@ it("names all three published CH distributions and gives each a local source rec
     fireEvent.click(receipt);
     expect(section).toHaveTextContent(sourceArtifact);
     expect(section).toHaveTextContent("2025-09-28");
+    if (label === "Pitch share by count state") expect(section).toHaveTextContent("n=71270");
   }
   expect(screen.getAllByRole("table")).toHaveLength(3);
 });
