@@ -9,12 +9,11 @@ https://neeljshah.github.io/court-vision/soccer-tracking/ .
 ### What exactly goes in, and what comes out?
 
 One TV broadcast per match goes in: 1,920 by 1,080 pixels, 25 frames a second on six matches and 29.97 on Man
-City 2-1 Liverpool. Tracking uses only the TV picture, with no stadium cameras and no sensors. Out come player
-positions on the pitch from the wide shot of live play, split into two teams, with a shirt number and a name
-from the public team sheet where a number was read, and a ball position on five of the seven matches. Seven
-full Premier League broadcasts have gone through it so far, 1.06 million broadcast frames in all. It also
-gives simple per-player and per-team measurements such as average position and team length, but these measure
-the system's output; they are not verified football facts.
+City 2-1 Liverpool. Out come player positions on the pitch from the wide shot of live play, split into two
+teams, with a shirt number and a name from the public team sheet where a number was read, and a ball position
+on five of the seven matches. Seven full Premier League broadcasts have gone through it so far, 1.06 million
+broadcast frames in all. It also gives simple per-player and per-team measurements such as average position
+and team length, but these measure the system's output; they are not verified football facts.
 
 ### Which parts are your own, and what did they learn from?
 
@@ -26,38 +25,38 @@ classical motion prediction and matching, the team split groups a shirt-colour c
 solve fits the painted pitch lines and follows the picture between frames with classical image matching. Names
 come from the public team sheet, not from a model.
 
-### How were the checks made, and why is none of it checked by hand?
+### How were the checks made, and why did no person check them?
 
-Every check was read by an AI vision model, never by a person, and none of it was checked by hand. For the
-camera, ball and shirt checks, frames or tracks were drawn at random and the reader saw only the images, not
-what the system claimed. A different model instance read each check and I did not measure how strict each was,
-so counts across matches are not a ranking. Pass marks were fixed before these checks: at least 22 of 30
-frames on the painted lines with none off for a refitted camera, 85% of judgeable frames for the ball, and 90%
-for the extra shirt-number routes. No player-level truth exists for these matches yet, so these checks show
-consistency; they are not a substitute for human labels.
+Every check was read by an AI vision model, never by a person. For the camera, ball and shirt checks, frames
+or tracks were drawn at random and the reader saw only the images, not what the system claimed. A different
+model instance read each check and I did not measure how strict each was, so counts across matches are not a
+ranking. Pass marks were fixed before these checks: at least 22 of 30 frames on the painted lines with none
+off for a refitted camera, 85% of judgeable frames for the ball, and 90% for the extra shirt-number routes. No
+player-level truth exists for these matches yet, so these checks show consistency; they are not a substitute
+for human labels.
 
 ## How well it works
 
 ### How good is the player detector?
 
-On a once-only test of 45 held-out wide-shot frames from two matches, the detector found 511 of 556 people
-(92%) at 0.80 false boxes a frame. On 35 close-up frames from the same test it found 21 of 120 people, so
-close-ups stay weak. The truth boxes were drawn by AI vision models, two for each batch, and a batch was used
-only when the two agreed and a control check passed. The stadium of one of the two test matches also appears
-in training through other matches. A newer version found 517 of 556 at 0.87 false boxes a frame, a difference
-within noise, so I report the version that ran the matches.
+On a once-only test of 45 wide-shot frames it never trained on, from two matches, the detector found 511 of
+556 people (92%) at 0.80 false boxes a frame. On 35 close-up frames from the same test it found 21 of 120
+people, so close-ups stay weak. The truth boxes were drawn by AI vision models, two for each batch, and a
+batch was used only when the two agreed and a control check passed. The stadium of one of the two test matches
+also appears in training through other matches. A newer version found 517 of 556 at 0.87 false boxes a frame,
+a difference within noise, so I report the version that ran the matches.
 
 ### How good is the camera fit?
 
 On the three main matches, 82 of 90 randomly drawn frames that pass the map filter had the drawn pitch lines
-within about 6 pixels of the painted lines, and the other 8 were within about 6 to 15 pixels; none were
-further off. Per match that is 26, 28 and 28 of 30. The map filter is automatic: it keeps a frame only when,
-on the nearest sampled frames before and after it in the same shot, at least 95% of the pitch lines the camera
-solve predicts lie within 6 pixels of a painted line. This measures lines against paint, not where a player
-stands, and the cameras were tuned on the same matches they were checked on. Six of the seven matches have a
-check on the cameras now in use; frames off the lines range from 0 of 30 to 6 of 30. A check of that 95% bar,
-pooled over three matches on their earlier cameras, found 1 of 30 passing frames off, against 9 of 30 at 90 to
-95% and 15 of 30 at 80 to 90%. Separately, on Chelsea 4-0 Man United 6 of 30 passing frames were off, so the
+within about 6 pixels of the painted lines, and the rest were within about 6 to 15 pixels; none were further
+off. Per match that is 26, 28 and 28 of 30. The map filter is automatic: it keeps a frame only when, on the
+nearest sampled frames before and after it in the same shot, at least 95% of the pitch lines the camera solve
+predicts lie within 6 pixels of a painted line. This measures lines against paint, not where a player stands,
+and the cameras were tuned on the same matches they were checked on. Six of the seven matches have a check on
+the cameras now in use; frames off the lines range from 0 of 30 to 6 of 30. A check of that 95% bar, pooled
+over three matches on their earlier cameras, found 1 of 30 passing frames off, against 9 of 30 at 90 to 95%
+and 15 of 30 at 80 to 90%. Separately, on Chelsea 4-0 Man United 6 of 30 passing frames were off, so the
 filter does not catch every miss.
 
 ### How good is shirt-number reading?
@@ -126,11 +125,11 @@ and 74.0% for the earlier cameras. So the refit keeps only part of its gain on h
 
 ### Which results would carry to an unseen match, and which were tuned on the matches shown?
 
-Only the detector result was a once-only test on held-out frames: 511 of 556 people found. Everything about
-cameras, shirt numbers and the ball was measured on matches I also worked on, and the camera solves were tuned
-on the same matches they are checked on. So none of the camera, number or ball results show how the system
-would do on a new broadcast. All seven matches are Premier League broadcasts with one TV feed each, so I would
-not assume any result holds for other leagues or feeds.
+Only the detector result was a once-only test, on frames it never trained on: 511 of 556 people found; the
+stadium of one of the two test matches also appears in training. The camera solves were tuned on the same
+matches they are checked on, and the shirt and ball checks were run on those matches too. So none of the
+camera, number or ball results show how the system would do on a new broadcast. All seven matches are Premier
+League broadcasts with one TV feed each, so I would not assume any result holds for other leagues or feeds.
 
 ### How does this compare with commercial tracking?
 
@@ -144,21 +143,23 @@ average position sits nearer to where the play was than a stadium tracking syste
 ### Can it run live?
 
 Not yet. It processes recorded matches and has not been run live. The main chain took between 55 and 130
-minutes per full broadcast, not counting the camera solves and the ball network, which ran separately.
-Speeding it up toward live use is on the list of next steps, and I have no live result to show.
+minutes per full broadcast, not counting the camera solves and the ball network, which ran separately; the
+hardware was not recorded. Speeding it up toward live use is on the list of next steps, and I have no live
+result to show.
 
 ### What would you do first with more time?
 
 First, measure position error in metres against hand-marked positions, because it is the number a reader most
-needs and the one I cannot give. Second, cover more of the broadcast by handling more camera angles, since
-coverage limits everything after it. Third, join each player into one track for the whole match using shirt
-numbers and kit, which should raise the share of named dots. After that come more matches and leagues, and
-passes, shots and possession from the positions plus the ball and public line-ups. These are plans, not
+needs and the one I cannot give. Second, find out why the camera is lost on so much of live play and fix it,
+to get positions on more of each broadcast, since coverage limits everything after it. Third, link each player
+across camera cuts using shirt numbers and kit, so more dots carry a name. After that come people checking the
+same samples the AI readers checked, and more matches from more broadcasts and stadiums. These are plans, not
 results.
 
 ### What about other sports?
 
-Football is the working sample, and nothing here shows that another sport works. An earlier basketball
-pipeline detected and tracked players, fitted the court lines and tried to identify players; it has been
-paused since 2026-09-17, and its audit accepted no game as coordinate-quality evidence. Tennis and baseball
-are planned, not started. The plan by sport is at https://neeljshah.github.io/court-vision/tracking/ .
+Football is the working sample, and nothing here shows that another sport works. The earlier basketball
+pipeline is paused. A new one, built only on my own models, was started in December 2026 and has no public
+result yet. So far it has a people detector trained on labels drawn by AI readers; on games it never saw, it
+came close to its bar but has not passed it yet. Tennis and baseball are planned, not started. The plan by
+sport is at https://neeljshah.github.io/court-vision/tracking/ .

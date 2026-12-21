@@ -11,29 +11,31 @@ positions on the pitch. Figures and limits are copied from the football page.
 
 ## What goes in and what comes out
 
-I built a system that watches a normal Premier League broadcast and turns it into player positions on the
-pitch, with teams, shirt numbers, names and the ball. It uses only the TV picture, with no stadium cameras and
-no sensors. I built it and trained its networks myself. Seven full broadcasts have gone through it so far.
+I built a system that turns a Premier League TV broadcast into a pitch map of players, by team, with shirt
+numbers, names from the public team sheet and the ball on most matches. I trained every network myself.
 
 ## How the checks were made
 
-The camera, ball and shirt checks use frames and tracks picked at random, judged by a separate vision model
-that was not shown what the system said. The detector test uses held-out frames. None of it was checked by
-hand. The three main matches are Chelsea 3-2 Arsenal, Man United 1-6 Man City and Man City 2-1 Liverpool.
+For the camera, shirt and ball checks, an AI reader looked at frames and tracks picked at random and was not
+shown what the system said; no person checked them. The camera was tuned on these same matches, and the shirt
+and ball checks were run on them too. The detector was tested once on 45 wide-shot frames it never trained on,
+from 2 matches, at 0.80 false boxes a frame; the stadium of 1 of those matches also appears in training. The
+three main matches are Chelsea 3-2 Arsenal, Man United 1-6 Man City and Man City 2-1 Liverpool.
 
-Only the detector result is a once-only test on held-out frames. The camera, shirt and ball results were
-measured on matches I also worked on, so they do not show how the system would do on a new broadcast.
+Only the player detector has a once-only test, on frames it never trained on; the stadium of 1 of those
+matches also appears in training. So the camera, shirt and ball results do not show how the system would do on
+a new broadcast.
 
 ## How it works
 
 | Step | How it works | Spot check |
 |---|---|---|
-| Find the players | A detector I trained from scratch finds the people in the wide shot. | 511 of 556 found (a once-only test on 45 held-out wide-shot frames from 2 matches). |
+| Find the players | A detector I trained from scratch finds the people in the wide shot. | 511 of 556 people found by the player detector in a once-only test. |
 | Follow them | A tracker links each player from frame to frame within a camera shot. | No separate score on the football page. |
 | Sort the teams | Kit colour sorts people into the two clubs and, where it can, the officials. | No separate score on the football page. |
-| Work out the camera | The painted pitch lines show where the camera is pointing, which turns pixels into metres. | On the painted lines in 82 of 90 spot-checked frames, close in the other 8, three main matches. |
-| Read the shirts | A reader I trained finds shirt numbers, and the public team sheet gives the name. | 165 of 167 readable numbers matched, three main matches (the checker could read 167 of 180 tracks picked at random). |
-| Find the ball | A separate network marks the ball. | On the ball in 165 of 176 judged frames, three main matches. |
+| Work out the camera | The painted pitch lines show where the camera is pointing, so each player can be placed on a drawing of the pitch. | 82 of 90 checked frames with the drawn pitch lines on the painted lines. |
+| Read the shirts | A reader I trained finds shirt numbers, and the public team sheet gives the name. | 165 of 167 readable shirt numbers confirmed by an AI reader. |
+| Find the ball | A separate network marks the ball. | 165 of 176 checked frames with the ball mark on the ball, three main matches. |
 
 ## Results
 
@@ -41,14 +43,12 @@ measured on matches I also worked on, so they do not show how the system would d
 |---|---|
 | 7 | full broadcasts processed start to finish |
 | 1.06 million | broadcast frames analysed |
-| 92% | of people found in wide shots (511 of 556) |
-| 165 of 167 | shirt numbers right, of those the checker could read |
-| 82 of 90 | camera spot checks right on the painted lines, three main matches; the other 8 were close and none were off |
-| 165 of 176 | judged frames with the mark on the ball, three main matches; 59 of 59 on Chelsea 4-0 Man United |
-| 51 of 51 and 58 of 58 | readable shirt numbers matched on two of the three main matches |
-| 19 of 22 | starters named for 30 seconds or more in Man United 1-6 Man City; 17 and 17 on the other two main matches |
-| 0.80 | false boxes per frame from the player detector |
-| From scratch | Every network was trained from random weights, with no pretrained models; the shirt reader learned from synthetic shirts my code draws. |
+| 92% | of people found in wide shots |
+| 165 of 167 | readable shirt numbers confirmed by an AI reader |
+| 511 of 556 | people found by the player detector in a once-only test |
+| 82 of 90 | checked frames with the drawn pitch lines on the painted lines |
+| 165 of 176 | checked frames with the ball mark on the ball, three main matches |
+| 19 of 22 | starters named 30 seconds or more, best match; 17 of 22 on the others |
 
 ### Nearly every readable shirt number matched
 
@@ -60,7 +60,7 @@ The checker could read 167 of 180 tracks picked at random.
 | Man United 1-6 Man City | 56 of 58 |
 | Man City 2-1 Liverpool | 58 of 58 |
 
-### Camera lines sit on or close to the painted lines
+### Does the drawn pitch line up with the real one? (30 random frames per match)
 
 | Match | Result |
 |---|---|
@@ -80,10 +80,9 @@ Counted when the marked spot was on the ball, out of the frames the checker coul
 | Chelsea 4-0 Man United | 59 of 59 |
 | Chelsea 5-0 Huddersfield | 52 of 60 |
 
-### Minutes that pass the camera filter, per match
+### How much of each match is on the map (minutes with positions)
 
-102.6 minutes in total across seven matches. The filter is automatic and keeps frames where the camera solve
-lines up.
+Minutes of each match where the pitch lines drawn on the picture lined up with the real ones; 102.6 in total.
 
 | Match | Result |
 |---|---|
@@ -99,43 +98,42 @@ Each match is rounded to a tenth of a minute, so the rows can differ from the to
 
 ## What it does today
 
-- Finds players in the wide shots of a whole broadcast and follows them within each shot.
-- Places them on the pitch from one TV camera.
-- Sorts people into the two teams by kit colour.
-- Reads shirt numbers and names players from the team sheet (19 of 22 starters named for 30 seconds or more in
-  Man United 1-6 Man City).
-- Marks the ball on five of the seven matches.
-- Draws pitch maps, average positions and time on the map for each named player.
+- Finds 92% of people in wide shots and sorts them into the two teams by kit colour.
+- Reads shirt numbers where it can see them and takes the names from the public team sheet.
+- Marks the ball on 5 of the 7 matches.
+- Draws pitch maps, average positions, and time on the map and in each third for each named player.
 
 ## What it does not do yet
 
-- Positions cover 26% of the Chelsea 3-2 Arsenal broadcast, 31% of Man United 1-6 Man City and 17% of Man City
-  2-1 Liverpool. Only the wide live view is mapped; replays and close-ups are skipped.
-- Position accuracy in metres has not been scored yet. That needs hand-marked positions to compare against.
-- A player is followed in short spells, so only some dots carry a name: 26%, 53% and 47% on the same three
-  matches.
-- Camera refits failed on three matches, and the camera stability checks have not passed yet.
-- Goalkeepers and the ball carrier are not labelled reliably.
-- It processes recorded matches and has not been run live.
+- I do not claim a position error in metres yet. That needs positions marked by people to compare against.
+- Positions come from the wide shots of live play: 26% of the Chelsea 3-2 Arsenal broadcast, 31% of Man United
+  1-6 Man City and 17% of Man City 2-1 Liverpool. Replays and close-ups are not mapped.
+- A player is followed within one camera shot, and a new track starts after each cut, so only some dots carry
+  a name: 26%, 53% and 47% on the same three matches.
+- No person has checked the results yet; the checks so far are by AI readers.
+- A newer camera fit failed its check on three matches, and refitting on half the frames did not hold up on
+  the three main matches.
+- Goalkeepers and the player on the ball are not labelled yet, and it runs on recorded matches, not live.
 
 The [questions and answers](FOOTBALL_TRACKING_QA.md) give the matches and numbers behind the coverage, naming
 and camera limits.
 
 ## What comes next
 
-- Measure position error in metres against hand-marked positions.
-- Join each player into one track for the whole match, using shirt numbers and kit.
-- Cover more of the broadcast by handling more camera angles.
-- Add passes, shots and possession by combining positions with the ball and public line-ups.
-- More matches and more leagues.
-- Speed up processing toward live use.
+- Measure position error in metres against positions marked by people.
+- Find out why the camera is lost on so much of live play and fix it, to get positions on more of each
+  broadcast.
+- Link each player across camera cuts using shirt numbers and kit, so more dots carry a name.
+- Have people check the same samples the AI readers checked.
+- More matches from more broadcasts and stadiums.
+- Faster stages and a faster machine, toward live use.
 - The same chain for other sports: see the tracking plan by sport.
 
 ## Other sports
 
-- Basketball: An earlier basketball pipeline detected and tracked players, fitted the court lines and tried to
-  identify players. It has been paused since 2026-09-17. Its audit accepted no game as coordinate-quality
-  evidence, and the tracked features showed no measured forecast lift.
+- Basketball: The earlier basketball pipeline is paused. A new one, built only on my own models, was started
+  in December 2026 and has no public result yet. So far it has a people detector trained on labels drawn by AI
+  readers; on games it never saw, it came close to its bar but has not passed it yet.
 - Tennis: Planned, not started.
 - Baseball: Planned, not started.
 - The plan for each sport: https://neeljshah.github.io/court-vision/tracking/
