@@ -1,6 +1,7 @@
 import { ambiguousThreePointZero, THREE_POINT_FIELD, THREE_POINT_ZERO_NOTE } from "./nbaThreePoint";
 import { field as f, snapshot } from "./labHelpers";
 import { atlasFieldDefinition } from "./atlasFieldDefinitions";
+import { SOCCER_WINDOW_NOTE } from "./entityObservationContext";
 import { getMlbPitchAtlasCohorts } from "./atlasResearchCohorts";
 import { entrySlugs, entityName, type RawEntry } from "./comparisonData";
 import type { LabField } from "./labTypes";
@@ -85,7 +86,8 @@ export function buildAtlasResearch(pack: AtlasPack, manifest: AtlasManifest): Re
     question: `Which published measurements are recorded for ${pack.noun}?`,
     method: shootingNote ? "Three-point summaries exclude ambiguous zeros. The CSV retains each original zero in the row note. Other numeric values follow the atlas."
       : "Restates every finite scalar key_numbers field from each published entity card. Nested objects remain on the entity card and are not flattened here.",
-    description: `Published scalar measurements for ${pack.noun}, with one row for each committed entity card.`,
+    description: pack.source === "atlas_soccer_manifest" ? SOCCER_WINDOW_NOTE
+      : `Published scalar measurements for ${pack.noun}, with one row for each committed entity card.`,
     scope: `${rows.length} published ${pack.noun} rows and ${keys.length} scalar measurement fields.`,
     caveat: [populationDefinition?.reason, shootingNote, publishedFloors || "The published manifest does not state a shared floor for this pack."].filter(Boolean).join(" "),
     status: "Descriptive",
@@ -95,7 +97,10 @@ export function buildAtlasResearch(pack: AtlasPack, manifest: AtlasManifest): Re
       : "Displayed values restate published scalar key_numbers fields. The field definitions preserve each published unit: already-percent values are normalized for percent display, and published fractions are shown as percentages.",
     interpretation: populationDefinition ? "Inspect each team's published measurements in the data table. Fields retain their own source floors and windows; these rows do not establish a common league or observation period. Unavailable values remain unavailable."
       : "Sort a column to inspect the published measurements. Unavailable values remain unavailable, and a higher value is not a quality judgement.",
-    references: shootingNote ? [...REFERENCES, { title: "NBA glossary of shooting statistics", url: "https://www.nba.com/stats/help/glossary" },
+    references: pack.source === "atlas_soccer_manifest" ? [...REFERENCES, {
+      title: "Soccer match selection and rate calculations",
+      url: "https://github.com/neeljshah/court-vision/blob/81a77ba99bed609685835e3e35b2a2ec51d01939/scripts/platformkit/intel_validation/soccer_team_form_asof_claims.py#L111-L155",
+    }] : shootingNote ? [...REFERENCES, { title: "NBA glossary of shooting statistics", url: "https://www.nba.com/stats/help/glossary" },
       { title: "Atlas shooting percentage calculations", url: "https://github.com/neeljshah/court-vision/blob/1648c6e45d7e7a69a3c4a4d5a31a322962da7a1b/scripts/platformkit/analytics_showcase/nba_player_atlas.py#L65-L67" }] : REFERENCES,
     novelty: "Derived analysis",
     asOf: dates(entries),

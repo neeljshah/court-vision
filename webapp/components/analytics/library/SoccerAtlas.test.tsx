@@ -13,6 +13,9 @@ describe("Soccer atlas population context", () => {
   it("keeps source-order rows and their scalar values available for inspection and export", () => {
     const exportCSV = vi.spyOn(table, "exportLabCSV").mockImplementation(() => undefined);
     render(<ResearchDetail analysis={analysis} related={[]} />);
+    expect(screen.getByText(/10 overall, 10 at home and 10 away/)).toBeVisible();
+    expect(screen.getByRole("link", { name: "Soccer match selection and rate calculations" }))
+      .toHaveAttribute("href", expect.stringContaining("soccer_team_form_asof_claims.py"));
     expect(screen.getByRole("button", { name: "Data table" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("combobox", { name: "Order" })).toBeDisabled();
     expect(screen.getByRole("combobox", { name: "Order" })).toHaveTextContent("Published source order");

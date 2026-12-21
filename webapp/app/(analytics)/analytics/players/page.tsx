@@ -9,6 +9,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
 import { atlasFieldDefinition } from "@/lib/analytics/atlasFieldDefinitions";
+import { SOCCER_WINDOW_NOTE } from "@/lib/analytics/entityObservationContext";
 import { getMlbPitchAtlasCohorts } from "@/lib/analytics/atlasResearchCohorts";
 import { getEntityMeasurementSchema } from "@/lib/analytics/entityMeasurementSchemas";
 import { asOfDate } from "@/lib/analytics/format";
@@ -189,6 +190,7 @@ function AtlasTableSection({ pack, entries, heading, id, routeEntries = entries 
   const asOf = asOfDate(entries[0]?.as_of);
   return <section id={id} data-pack={pack.slug} className="pl-anchor pl-fsec" style={{ marginTop: 44 }}>
     <PackSectionHeading heading={heading} color={SPORT_COLOR[pack.sport]} count={entries.length} asOf={asOf} manifest={pack.manifest} />
+    {pack.slug === "soccer" && <p style={{ color: "var(--ink-2)", fontSize: 13, marginBottom: 8 }}>{SOCCER_WINDOW_NOTE}</p>}
     <p style={{ color: "var(--ink-3)", fontSize: 12, marginBottom: 14 }}>Published fields: {fieldDefinitions}.</p>
     <div className="pl-tblwrap"><table className="pl-tbl"><thead><tr><th scope="col">Entity</th>{colKeys(entries).map((key) => <th key={key} scope="col">{label(key)}</th>)}</tr></thead>
       <tbody>{rows.map(({ slug, entry }) => <tr key={slug} data-name={nameFor(entry).toLowerCase()}><td><Link href={`/analytics/players/${pack.slug}/${slug}`} prefetch={false}>{nameFor(entry)}</Link></td>{colKeys(entries).map((key) => <td key={key} className="num">{fmtCell(key, entry.key_numbers[key])}</td>)}</tr>)}</tbody>

@@ -18,6 +18,15 @@ function calibrationEntries() {
 }
 
 describe("EntitiesIndexPage", () => {
+  it("explains the independent match windows beside the soccer table", () => {
+    render(<EntitiesIndexPage />);
+
+    const soccer = screen.getByRole("heading", { name: "Soccer teams" }).closest("section")!;
+    expect(soccer).toHaveTextContent("10 overall, 10 at home and 10 away");
+    expect(soccer).toHaveTextContent("Points per game, prior 10 away");
+    expect(soccer).not.toHaveTextContent("matches in last 10");
+  });
+
   it("filters naturally after remount and restores calibration groups when cleared", () => {
     const first = render(<EntitiesIndexPage />);
     first.unmount();

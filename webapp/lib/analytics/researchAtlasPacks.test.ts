@@ -86,6 +86,15 @@ describe("atlas pack research", () => {
     expect(analyses.filter(analysis => analysis.populationDefinition).map(analysis => analysis.id)).toEqual([soccer.id]);
     expect(soccer.rows.map(row => row.label)).toEqual(soccerAtlas.entries.map(entry => entry.entity));
     expect(soccer.fields).toHaveLength(11);
+    for (const field of soccer.fields) {
+      if (field.key.endsWith("_season")) continue;
+      if (["ga_l10", "gd_l10", "gf_l10"].includes(field.key)) {
+        expect(field.label).toMatch(/per game, prior 10$/);
+        continue;
+      }
+      const venue = field.key.includes("_home") ? "at home" : field.key.includes("_away") ? "away" : "overall";
+      expect(field.label).toContain(`prior 10 ${venue}`);
+    }
     for (const [index, row] of soccer.rows.entries()) {
       expect(row.values).toEqual(soccerAtlas.entries[index].key_numbers);
       expect(row.sourcePaths).toEqual(soccer.fields.map(field => `entries[${index}].key_numbers.${field.key}`));

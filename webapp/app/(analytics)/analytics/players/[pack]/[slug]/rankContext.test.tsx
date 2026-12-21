@@ -17,6 +17,27 @@ describe("entity rank context", () => {
     expect(note).toHaveTextContent("Estimated wOBA on contact uses separately filtered rows; its sample count is not published");
   });
 
+  it("keeps Arsenal's three points averages tied to separate ten-match windows", () => {
+    render(<EntityPage params={{ pack: "soccer", slug: "arsenal" }} />);
+    const grid = within(screen.getByRole("region", { name: "Measurements" }));
+    for (const [label, value] of [
+      ["Points per game, prior 10 overall", "2.4"],
+      ["Points per game, prior 10 at home", "2.2"],
+      ["Points per game, prior 10 away", "2.1"],
+      ["Clean-sheet rate, prior 10 overall", "60.0%"],
+      ["Clean-sheet rate, prior 10 at home", "60.0%"],
+      ["Clean-sheet rate, prior 10 away", "50.0%"],
+      ["Clean-sheet rate, same season", "51.3%"],
+    ]) {
+      expect(grid.getByText(label).nextElementSibling).toHaveTextContent(value);
+    }
+    const context = screen.getByText(/excludes each club's latest recorded match/i);
+    expect(context).toHaveTextContent("can overlap and span seasons");
+    expect(context).toHaveTextContent("earlier matches in that season");
+    expect(context).toHaveTextContent("when the rates were calculated");
+    expect(context).toHaveTextContent("Match dates are unavailable");
+  });
+
   it("renders Como's stored soccer ranks with the published pack caveat and receipt", () => {
     render(<EntityPage params={{ pack: "soccer", slug: "como" }} />);
 
