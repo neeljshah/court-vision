@@ -8,6 +8,23 @@ function rankNote() {
 }
 
 describe("entity rank context", () => {
+  it("distinguishes all covered profiles from the consistency list on Durant's badge-only profile", () => {
+    render(<EntityPage params={{ pack: "nba_players", slug: "kevin_durant" }} />);
+    const section = screen.getByRole("heading", { name: "Also measured elsewhere" }).closest("section")!;
+    expect(section).toHaveTextContent("345 of 482 player profiles show at least one finding");
+    expect(section).toHaveTextContent("24 of 482 player profiles have a consistency badge");
+    expect(section).not.toHaveTextContent("330 of 482");
+    expect(section).toHaveTextContent("2023-24, 2024-25, 2025-26");
+    expect(within(section).getByRole("link", { name: "Coverage data (JSON)" }))
+      .toHaveAttribute("href", "/data/showcase/entity_joins.json");
+  });
+
+  it("keeps profiles without linked findings free of coverage claims", () => {
+    render(<EntityPage params={{ pack: "nba_players", slug: "aj_green" }} />);
+    expect(screen.queryByRole("heading", { name: "Also measured elsewhere" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Coverage data (JSON)" })).not.toBeInTheDocument();
+  });
+
   it.each(["aaron_judge", "mart_n_maldonado"])("defines exit-velocity support separately from wOBA on %s", (slug) => {
     render(<EntityPage params={{ pack: "mlb_batters", slug }} />);
     expect(screen.getByText("Rows with recorded exit velocity", { exact: true })).toBeInTheDocument();

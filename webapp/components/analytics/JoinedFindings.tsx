@@ -9,19 +9,57 @@ import { joinedFindingTarget } from "@/lib/analytics/related";
 import type { JoinItem } from "@/lib/analytics/showcaseData";
 import { scheduleFatigueNotice } from "@/lib/analytics/dataIntegrity";
 import { DataIntegrityNotice } from "./DataIntegrityNotice";
+import lineup from "@/public/data/showcase/ctx_lineup_proxy.json";
+import consistency from "@/public/data/showcase/nba_consistency_profiles.json";
+import form from "@/public/data/showcase/nba_form_curves.json";
+import box from "@/public/data/showcase/box_value_index.json";
 
 export interface JoinedFindingsProps {
   pack: string;
   items: JoinItem[];
   coverage: Record<string, number>;
+  profilesWithFindings?: number;
 }
 
-// The coverage sentence must be computed from the pack's own coverage object,
-// never hardcoded -- both the numbers and their meaning differ per pack (team
-// joins are uniform 30/30; player joins vary per join type).
-// A missing/!malformed coverage object must render NO sentence rather than a
-// confident "All 0 team cards" -- a wrong coverage claim is worse than none.
-function coverageLine(pack: string, coverage: Record<string, number>): string | null {
+function playerCount(count: number | undefined, total: number, description: string) {
+  if (!Number.isSafeInteger(total) || count === undefined || !Number.isSafeInteger(count) || count < 1 || count > total) return null;
+  return `${count} of ${total} player profiles ${description}.`;
+}
+
+function sourceSeasons(seasons: string[] | undefined) {
+  return seasons?.length ? `Source seasons include ${seasons.join(", ")}.` : null;
+}
+
+// The join keys and coverage keys differ for the team split and form lists.
+function playerFinding(key: string, coverage: Record<string, number>) {
+  const total = coverage.n_in_pack;
+  switch (key) {
+    case "ctx_lineup_proxy":
+      return {
+        count: playerCount(coverage.with_without, total, "show a team split"),
+        context: `${lineup.as_of ? lineup.as_of + ". " : ""}The split covers the games from the player's first through last appearance for the team shown.`,
+      };
+    case "consistency_badge":
+      return {
+        count: playerCount(coverage.consistency_badge, total, "have a consistency badge across the two lists"),
+        context: sourceSeasons(consistency.input_coverage?.seasons),
+      };
+    case "form_curve_badge":
+      return {
+        count: playerCount(coverage.form_badge, total, "have a form badge across the risers and fallers lists"),
+        context: sourceSeasons(form.input_coverage?.seasons),
+      };
+    case "box_value_badge":
+      return {
+        count: playerCount(coverage.box_value_badge, total, "have a box value badge"),
+        context: sourceSeasons(box.input_coverage?.seasons),
+      };
+    default:
+      return null;
+  }
+}
+
+function coverageLine(pack: string, coverage: Record<string, number>, profilesWithFindings?: number): string | null {
   const n = coverage.n_in_pack;
   if (!n) return null;
   if (pack === "nba_teams") {
@@ -29,28 +67,36 @@ function coverageLine(pack: string, coverage: Record<string, number>): string | 
     return `All ${n} team cards carry these ${joinCount} joins.`;
   }
   if (pack === "nba_players") {
-    const withWithout = coverage.with_without ?? 0;
-    return `Joined onto ${withWithout} of ${n} player cards; the leaderboard badges cover far fewer.`;
+    return playerCount(profilesWithFindings, n, "show at least one finding");
   }
   return `Joined onto ${n} cards in this pack.`;
 }
 
-export function JoinedFindings({ pack, items, coverage }: JoinedFindingsProps) {
+export function JoinedFindings({ pack, items, coverage, profilesWithFindings }: JoinedFindingsProps) {
   if (!items.length) return null;
-  const line = coverageLine(pack, coverage);
+  const line = coverageLine(pack, coverage, profilesWithFindings);
+  const players = pack === "nba_players";
   return (
     <section style={{ marginTop: 28 }}>
       <h2 className="serif" style={{ fontWeight: 500, fontSize: 20, marginBottom: 6 }}>
         Also measured elsewhere
       </h2>
-      {line ? (
-        <p style={{ margin: "0 0 14px", fontSize: 13, color: "var(--ink-3)" }}>{line}</p>
+      {line || players ? (
+        <p style={{ margin: "0 0 14px", fontSize: 13, color: "var(--ink-3)" }}>
+          {line}
+          {players && <> Profiles can appear in several counts.{" "}
+            {items.some(item => item.key.endsWith("_badge")) && "Badges match source lists by exact name, so alternate spellings can be missed. "}
+            <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/data/showcase/entity_joins.json`} download>Coverage data (JSON)</a>
+          </>}
+        </p>
       ) : null}
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         {items.map((item) => {
           const target = joinedFindingTarget(item.source_artifact);
+          const finding = players ? playerFinding(item.key, coverage) : null;
           const withheld = item.key === "schedule_fatigue_tax";
           const displayedValue = withheld ? "ORtg estimate withheld" : item.value;
+          const splitAt = players ? displayedValue.indexOf("=") + 1 : 0;
           return (
           <div
             key={item.key}
@@ -59,12 +105,16 @@ export function JoinedFindings({ pack, items, coverage }: JoinedFindingsProps) {
             <div style={{ fontSize: 12, color: "var(--ink-3)", textTransform: "uppercase", letterSpacing: ".05em", fontWeight: 600 }}>
               {item.label}
             </div>
-            <div style={{ fontWeight: 600, fontSize: "1.05rem", lineHeight: 1.3, margin: "8px 0 6px", color: "var(--ink)" }}>
-              {displayedValue}
+            <div style={{ fontWeight: 600, fontSize: "1.05rem", lineHeight: 1.3, margin: "8px 0 6px", color: "var(--ink)", overflowWrap: "anywhere" }}>
+              {splitAt ? <>{displayedValue.slice(0, splitAt)}<wbr />{displayedValue.slice(splitAt)}</> : displayedValue}
             </div>
             {item.detail && !withheld ? (
               <div style={{ fontSize: 12.5, color: "var(--ink-3)", marginBottom: 8 }}>{item.detail}</div>
             ) : null}
+            {(finding?.count || finding?.context) && <p style={{ fontSize: 13, lineHeight: 1.5, color: "var(--ink-2)", marginBottom: 8 }}>
+              {finding.count && <strong>{finding.count} </strong>}
+              {finding.context}
+            </p>}
             {/* The confound is the whole point of this section: always visible, never
                 behind a hover, and never truncated. */}
             <div style={{ fontSize: 12.5, color: "var(--ink-3)", lineHeight: 1.5, marginBottom: 8 }}>
