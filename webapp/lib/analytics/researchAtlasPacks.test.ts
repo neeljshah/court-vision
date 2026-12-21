@@ -12,6 +12,18 @@ const pack: AtlasPack = {
 };
 
 describe("atlas pack research", () => {
+  it("keeps zone share distinct from the all-pitch sample and preserves its source", () => {
+    const analysis = getAtlasPackResearch().find(item => item.id === "mlb-batter-atlas-measurements")!;
+    const row = analysis.rows.find(item => item.href?.endsWith("/mart_n_maldonado"))!;
+    expect(row.values.pitches_faced).toBe(543);
+    expect(row.values.pct_pitches_in_rulebook_zone).toBeCloseTo(0.542);
+    expect(row.values.top_pitch_type_seen_pct).toBeCloseTo(0.337);
+    expect(row.sourcePaths).toContain("entries[0].key_numbers.pct_pitches_in_rulebook_zone");
+    expect(analysis.description).toContain("codes 1-9 and 11-14");
+    expect(analysis.description).toContain("all pitches faced");
+    expect(analysis.references.some(ref => ref.url.includes("mlb_batter_atlas.py"))).toBe(true);
+  });
+
   it("keeps the original NBA 3P zeros in row notes and excludes them from measured summaries", () => {
     const analysis = getAtlasPackResearch().find(item => item.id === pack.id)!;
     const field = "career_fg3_pct";

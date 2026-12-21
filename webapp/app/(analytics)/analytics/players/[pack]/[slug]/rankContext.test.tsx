@@ -8,6 +8,20 @@ function rankNote() {
 }
 
 describe("entity rank context", () => {
+  it.each([
+    ["javier_b_ez", "R", "yes"], ["nolan_schanuel", "L", "yes"], ["mart_n_maldonado", "R", "no"],
+  ])("reports batting sides from the pitch sample for %s", (slug, side, multiple) => {
+    render(<EntityPage params={{ pack: "mlb_batters", slug }} />);
+    const grid = within(screen.getByRole("region", { name: "Measurements" }));
+    expect(grid.getByText("Most common batting side").nextElementSibling?.firstChild?.textContent).toBe(side);
+    const flag = grid.getByText("Multiple batting sides recorded").nextElementSibling!;
+    expect(flag.firstChild?.textContent).toBe(multiple);
+    expect(flag).toHaveTextContent("One pitch with a second code counts");
+    expect(grid.queryByText("Switch hitter")).not.toBeInTheDocument();
+    expect(grid.getByText("In-zone share of classified pitches").nextElementSibling).toHaveTextContent("codes 1-9 and 11-14");
+    expect(grid.getByText("Most-seen pitch type share").nextElementSibling).toHaveTextContent("all pitches faced");
+  });
+
   it("distinguishes all covered profiles from the consistency list on Durant's badge-only profile", () => {
     render(<EntityPage params={{ pack: "nba_players", slug: "kevin_durant" }} />);
     const section = screen.getByRole("heading", { name: "Also measured elsewhere" }).closest("section")!;

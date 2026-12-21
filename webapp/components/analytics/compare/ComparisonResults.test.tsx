@@ -209,7 +209,7 @@ const batterEntries = batterManifest.entries.filter((entry) => ["Aaron Judge", "
 const batterPack = normalizeComparisonPack("mlb_batters", { entries: batterEntries }, entityPercentiles, {});
 const judge = batterPack.entities.find((entity) => entity.slug === "aaron_judge")!;
 const rodgers = batterPack.entities.find((entity) => entity.slug === "brendan_rodgers")!;
-const batterNote = "Each share is the frequency of that batter's most-seen pitch type; the pitch categories can differ between batters.";
+const batterNote = /The most-seen pitch share uses all pitches faced.*categories can differ between batters/;
 
 function renderPair(pack: ComparisonPack, first: ComparisonEntity = pack.entities[0], second: ComparisonEntity = pack.entities[1]) {
   return render(<ComparisonResults pack={pack} a={first} b={second} manifest="atlas_mlb_batters_manifest.json" surface="hard" onSurfaceChange={() => undefined} />);
@@ -225,7 +225,8 @@ it.each([false, true])("pairs published batter pitch categories with their share
   expect(within(typeRow).queryByText(/ranked|percentile/i)).not.toBeInTheDocument();
   expect(within(typeRow).queryByRole("img")).not.toBeInTheDocument();
   const shareRow = typeRow.nextElementSibling as HTMLElement;
-  expect(within(shareRow).getByRole("rowheader")).toHaveTextContent("top pitch type seen %");
+  expect(within(shareRow).getByRole("rowheader")).toHaveTextContent("Most-seen pitch type share");
+  expect(within(table).getByRole("rowheader", { name: "In-zone share of classified pitches %" })).toBeInTheDocument();
   const shareCells = within(shareRow).getAllByRole("cell");
   for (const [index, cell] of shareCells.entries()) {
     const isJudge = pair[index].slug === "aaron_judge";
@@ -240,7 +241,7 @@ it.each([false, true])("pairs published batter pitch categories with their share
   expect(within(exitRow).getByText("43rd percentile")).toBeInTheDocument();
   expect(screen.getAllByText("As of 2025-09-28")).toHaveLength(2);
   expect(screen.getAllByText(/pitches_faced_2025>=300/)).toHaveLength(2);
-  expect(screen.getByText(batterNote)).toBeInTheDocument();
+  expect(screen.getByText(batterNote)).toHaveTextContent("codes 1-9 and 11-14");
 });
 
 it.each([undefined, null, 0, false, {}, [], "  "])("shows missing or malformed batter pitch type %j as unreported", (value) => {
@@ -287,7 +288,7 @@ it("does not duplicate batter code or share rows when metric keys already contai
   renderPair({ ...batterPack, metricKeys: ["top_pitch_type_seen", "top_pitch_type_seen_pct", "top_pitch_type_seen_pct"] }, { ...judge, percentiles: {} }, { ...rodgers, percentiles: {} });
   const table = screen.getByRole("table");
   expect(within(table).getAllByRole("rowheader", { name: "Most-seen pitch type" })).toHaveLength(1);
-  expect(within(table).getAllByRole("rowheader", { name: "top pitch type seen % %" })).toHaveLength(1);
+  expect(within(table).getAllByRole("rowheader", { name: "Most-seen pitch type share %" })).toHaveLength(1);
   expect(within(table).queryByRole("rowheader", { name: "top pitch type seen" })).not.toBeInTheDocument();
 });
 

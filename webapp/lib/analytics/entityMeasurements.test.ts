@@ -5,6 +5,14 @@ import pitchManifest from "../../public/data/showcase/atlas_mlb_pitch_manifest.j
 const pct = { n_in_pack: 69, fields: { n_pitches: { n_ranked: 61 } }, entities: { ch: { n_pitches: 82 } } };
 
 describe("entityMeasurements", () => {
+  it("keeps an unrecorded batting side distinct from a single recorded side", () => {
+    const { scalars, unavailable } = entityMeasurements("mlb_batters", {
+      key_numbers: { bats: "UNK", switch_hitter: false, pct_pitches_in_rulebook_zone: null, top_pitch_type_seen_pct: 0 },
+    }, "unknown");
+    expect(unavailable.map(item => item.key)).toEqual(expect.arrayContaining(["bats", "switch_hitter", "pct_pitches_in_rulebook_zone"]));
+    expect(scalars).toMatchObject([{ key: "top_pitch_type_seen_pct", value: "0.0%" }]);
+  });
+
   it("keeps pitch distributions in their published order", () => {
     const result = entityMeasurements("mlb_pitch", { key_numbers: { n_pitches: 4, pct_of_all_pitches: 0, count_leverage_pct: { pitcher_ahead: 37.1, even: 40, pitcher_behind: 22.9 }, count_state_pct: { "0-0": 16.2, "0-1": 17.0 }, outcome_mix_pct: { ball: 40.7, strike: 40.1, "in-play": 19.2 } } }, "ch", pct);
     expect(result.distributions.map((item) => item.key)).toEqual(["count_leverage_pct", "count_state_pct", "outcome_mix_pct"]);

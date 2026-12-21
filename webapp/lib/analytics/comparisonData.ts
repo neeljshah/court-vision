@@ -1,6 +1,8 @@
 // Normalization for the static entity comparison page. The browser reads only
 // published Atlas artifacts; this module never calculates a rank or fills blanks.
 
+import { atlasFieldDefinition } from "./atlasFieldDefinitions";
+
 export type RawEntry = {
   entity: string;
   card_path: string;
@@ -181,6 +183,7 @@ export function normalizeComparisonPack(
 }
 
 export function metricLabel(key: string): string {
+  if (key === "pct_pitches_in_rulebook_zone" || key === "top_pitch_type_seen_pct") return atlasFieldDefinition("mlb_batters", key).label;
   if (key === "top_contributor_minutes") return "Team leader minutes";
   if (key === "top_contributor_pra_per36") return "Team leader PRA / 36";
   if (key === "n_batted_balls") return "Rows with recorded exit velocity";

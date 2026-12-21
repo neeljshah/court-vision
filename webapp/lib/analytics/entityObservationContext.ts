@@ -4,6 +4,10 @@ export const SOCCER_WINDOW_NOTE = "The atlas excludes each club's latest recorde
 
 export const MLB_BATTER_SUPPORT_NOTE = "Sample definition: the count covers rows with recorded exit velocity, excluding missing values. Official batted-ball events and foul inclusion are not established. Estimated wOBA on contact uses separately filtered rows; its sample count is not published.";
 
+export const MLB_ZONE_NOTE = "Zones 1-9 are inside the strike zone. The rate uses only codes 1-9 and 11-14. The atlas omits that pitch count.";
+export const MLB_PITCH_SHARE_NOTE = "The most-seen pitch share uses all pitches faced, including unknown pitch types.";
+export const MLB_BATTER_PITCH_NOTE = `${MLB_PITCH_SHARE_NOTE} ${MLB_ZONE_NOTE}`;
+
 function finite(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value);
 }

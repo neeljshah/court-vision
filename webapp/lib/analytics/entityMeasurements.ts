@@ -3,6 +3,14 @@ import { atlasFieldDefinition, atlasPackFieldDefinitions, type AtlasFieldDefinit
 import { getMlbPitchAtlasCohorts } from "./atlasResearchCohorts";
 import { getEntityMeasurementSchema } from "./entityMeasurementSchemas";
 import { pitchCountShares } from "./pitchCountShares";
+import { MLB_PITCH_SHARE_NOTE, MLB_ZONE_NOTE } from "./entityObservationContext";
+
+const BATTER_NOTES: Record<string, string> = {
+  bats: "Based on pitches with a recorded side.",
+  switch_hitter: "One pitch with a second code counts. MLB lists batting handedness separately.",
+  pct_pitches_in_rulebook_zone: MLB_ZONE_NOTE,
+  top_pitch_type_seen_pct: MLB_PITCH_SHARE_NOTE,
+};
 
 export type EntityEntry = { entity?: string; card_type?: string; key_numbers: Record<string, unknown>; floors?: string };
 export type EntityPercentilePack = { n_in_pack: number; fields: Record<string, { n_ranked: number }>; entities: Record<string, Record<string, number>> };
@@ -123,7 +131,10 @@ export function entityMeasurements(pack: string, entry: EntityEntry, slug: strin
   for (const field of [...expected, ...extras]) {
     if (field.isIdentifier) continue;
     const { key, label } = field;
-    const value = entry.key_numbers[key];
+    // Without any recorded stance, the producer exports UNK and a false flag.
+    const missingSide = pack === "mlb_batters" && (key === "bats" || key === "switch_hitter")
+      && entry.key_numbers.bats === "UNK";
+    const value = missingSide ? null : entry.key_numbers[key];
     if (value === null || value === undefined) { unavailable.push({ key, label, floor: floorFor(key, entry.floors) }); continue; }
     if (pack === "mlb_pitch" && key === "count_state_pct") {
       const distribution = pitchDistribution(entry, field);
@@ -143,6 +154,7 @@ export function entityMeasurements(pack: string, entry: EntityEntry, slug: strin
       }
       scalars.push({
         key, label, ...formatted(field, value),
+        ...(pack === "mlb_batters" && BATTER_NOTES[key] ? { note: BATTER_NOTES[key] } : {}),
         ...(isPlayerThreePoint(pack, key) ? { publishedRank: true } : {}),
         ...(typeof value === "number" ? percentileFor(pack, key, value, entry, slug, percentilePack, cohortEntries) : {}),
       });
