@@ -11,16 +11,17 @@ positions on the pitch. Figures and limits are copied from the football page.
 
 ## What goes in and what comes out
 
-I built a system that turns a Premier League TV broadcast into a pitch map of players, by team, with shirt
-numbers, names from the public team sheet and the ball on most matches. I trained every network myself.
+I built a system that turns a Premier League TV broadcast into a pitch map of players by team, with shirt
+numbers, names from the team sheet and the ball on 5 of 7 matches. I trained every network myself.
 
 ## How the checks were made
 
-For the camera, shirt and ball checks, an AI reader looked at frames and tracks picked at random and was not
-shown what the system said; no person checked them. The camera was tuned on these same matches, and the shirt
-and ball checks were run on them too. The detector was tested once on 45 wide-shot frames it never trained on,
-from 2 matches, at 0.80 false boxes a frame; the stadium of 1 of those matches also appears in training. The
-three main matches are Chelsea 3-2 Arsenal, Man United 1-6 Man City and Man City 2-1 Liverpool.
+Who checked: an AI reader, not a person. It saw frames and tracks picked at random and was not told what my
+system said. Camera, shirt and ball checks: on matches I also used to tune the system, so they do not show how
+it would do on a new broadcast. Player detector: tested once on 45 wide-shot frames it never trained on, from
+2 matches (the stadium of 1 of those matches also appears in training). False finds: 0.80 a frame on average,
+where it marked something that was not a person, in frames with about 12 people each. The three main matches:
+Man United 1-6 Man City, Chelsea 3-2 Arsenal and Man City 2-1 Liverpool.
 
 Only the player detector has a once-only test, on frames it never trained on; the stadium of 1 of those
 matches also appears in training. So the camera, shirt and ball results do not show how the system would do on
@@ -30,42 +31,43 @@ a new broadcast.
 
 | Step | How it works | Spot check |
 |---|---|---|
-| Find the players | A detector I trained from scratch finds the people in the wide shot. | 511 of 556 people found by the player detector in a once-only test. |
-| Follow them | A tracker links each player from frame to frame within a camera shot. | No separate score on the football page. |
-| Sort the teams | Kit colour sorts people into the two clubs and, where it can, the officials. | No separate score on the football page. |
+| Find the players | A detector I trained from scratch finds the people in the wide shot. | 511 of 556 people found (92%) by the player detector in the one-time test below. |
+| Follow them | A tracker links each player from frame to frame within a camera shot. | Not scored on its own yet. |
+| Sort the teams | Kit colour sorts people into the two clubs and, where it can, the officials. | Not scored on its own yet. |
 | Work out the camera | The painted pitch lines show where the camera is pointing, so each player can be placed on a drawing of the pitch. | 82 of 90 checked frames with the drawn pitch lines on the painted lines. |
-| Read the shirts | A reader I trained finds shirt numbers, and the public team sheet gives the name. | 165 of 167 readable shirt numbers confirmed by an AI reader. |
-| Find the ball | A separate network marks the ball. | 165 of 176 checked frames with the ball mark on the ball, three main matches. |
+| Read the shirts | A reader I trained finds shirt numbers, and the public team sheet gives the name. | 165 of 167 shirt numbers right, out of those the AI checker could read. |
+| Find the ball | A separate network marks the ball. | 276 of 295 checked frames with the ball mark on the ball, over 5 matches. |
 
 ## Results
 
 | Number | What it counts, as the football page states it |
 |---|---|
 | 7 | full broadcasts processed start to finish |
-| 1.06 million | broadcast frames analysed |
-| 92% | of people found in wide shots |
-| 165 of 167 | readable shirt numbers confirmed by an AI reader |
-| 511 of 556 | people found by the player detector in a once-only test |
+| 1.06 million | broadcast frames analysed, every frame of the 7 matches |
+| 102.6 minutes | of live play placed on the pitch map, across the 7 matches |
+| 165 of 167 | shirt numbers right, out of those the AI checker could read |
+| 511 of 556 | people found (92%) by the player detector in the one-time test below |
 | 82 of 90 | checked frames with the drawn pitch lines on the painted lines |
-| 165 of 176 | checked frames with the ball mark on the ball, three main matches |
-| 19 of 22 | starters named 30 seconds or more, best match; 17 of 22 on the others |
+| 276 of 295 | checked frames with the ball mark on the ball, over 5 matches |
+| 19 of 22 | starters shown by name for 30 seconds or more, best of three main matches |
 
-### Nearly every readable shirt number matched
+### Shirt numbers right, out of those the checker could read
 
-The checker could read 167 of 180 tracks picked at random.
+The AI checker looked at 180 players picked at random. It could read the shirt number on 167; my reader got
+165 of those right.
 
 | Match | Result |
 |---|---|
-| Chelsea 3-2 Arsenal | 51 of 51 |
 | Man United 1-6 Man City | 56 of 58 |
+| Chelsea 3-2 Arsenal | 51 of 51 |
 | Man City 2-1 Liverpool | 58 of 58 |
 
 ### Does the drawn pitch line up with the real one? (30 random frames per match)
 
 | Match | Result |
 |---|---|
-| Chelsea 3-2 Arsenal | 26 on, 4 close, 0 off, of 30 frames |
 | Man United 1-6 Man City | 28 on, 2 close, 0 off, of 30 frames |
+| Chelsea 3-2 Arsenal | 26 on, 4 close, 0 off, of 30 frames |
 | Man City 2-1 Liverpool | 28 on, 2 close, 0 off, of 30 frames |
 
 ### The ball mark sits on the ball in most checked frames
@@ -80,25 +82,26 @@ Counted when the marked spot was on the ball, out of the frames the checker coul
 | Chelsea 4-0 Man United | 59 of 59 |
 | Chelsea 5-0 Huddersfield | 52 of 60 |
 
-### How much of each match is on the map (minutes with positions)
+### How much of each broadcast is on the map (minutes with positions, of the broadcast length)
 
-Minutes of each match where the pitch lines drawn on the picture lined up with the real ones; 102.6 in total.
+Minutes where the system could place players on the pitch; 102.6 in total.
 
 | Match | Result |
 |---|---|
-| Man United 1-6 Man City | 30.1 min |
-| Chelsea 3-2 Arsenal | 27.1 min |
-| Man City 2-1 Liverpool | 16.9 min |
-| Chelsea 4-0 Man United | 13.5 min |
-| Chelsea 5-0 Huddersfield | 9.5 min |
-| Crystal Palace 0-3 Chelsea | 4.1 min |
-| Tottenham 5-3 Chelsea | 1.3 min |
+| Man United 1-6 Man City | 30.1 min of 97.0 |
+| Chelsea 3-2 Arsenal | 27.1 min of 97.3 |
+| Man City 2-1 Liverpool | 16.9 min of 100.4 |
+| Chelsea 4-0 Man United | 13.5 min of 97.0 |
+| Chelsea 5-0 Huddersfield | 9.5 min of 97.8 |
+| Crystal Palace 0-3 Chelsea | 4.1 min of 97.5 |
+| Tottenham 5-3 Chelsea | 1.3 min of 102.5 |
 
 Each match is rounded to a tenth of a minute, so the rows can differ from the total by a tenth.
 
 ## What it does today
 
-- Finds 92% of people in wide shots and sorts them into the two teams by kit colour.
+- Finds people in wide shots: 511 of 556 (92%) in the one-time test. Sorts them into the two teams by kit
+  colour.
 - Reads shirt numbers where it can see them and takes the names from the public team sheet.
 - Marks the ball on 5 of the 7 matches.
 - Draws pitch maps, average positions, and time on the map and in each third for each named player.
@@ -106,14 +109,18 @@ Each match is rounded to a tenth of a minute, so the rows can differ from the to
 ## What it does not do yet
 
 - I do not claim a position error in metres yet. That needs positions marked by people to compare against.
-- Positions come from the wide shots of live play: 26% of the Chelsea 3-2 Arsenal broadcast, 31% of Man United
-  1-6 Man City and 17% of Man City 2-1 Liverpool. Replays and close-ups are not mapped.
-- A player is followed within one camera shot, and a new track starts after each cut, so only some dots carry
-  a name: 26%, 53% and 47% on the same three matches.
+- Positions come only from the wide shots of live play, 31% of the Man United 1-6 Man City broadcast, 26% of
+  the Chelsea 3-2 Arsenal broadcast and 17% of the Man City 2-1 Liverpool broadcast. Replays and close-ups are
+  not mapped.
+- A player keeps his name only until the TV picture cuts to another camera. After a cut he is a new dot, which
+  gets a name again only if his shirt number is read again. Player dots with a name: 53% on Man United 1-6 Man
+  City, 26% on Chelsea 3-2 Arsenal and 47% on Man City 2-1 Liverpool.
 - No person has checked the results yet; the checks so far are by AI readers.
-- A newer camera fit failed its check on three matches, and refitting on half the frames did not hold up on
-  the three main matches.
 - Goalkeepers and the player on the ball are not labelled yet, and it runs on recorded matches, not live.
+- It runs after the match, on one ordinary desktop graphics card. Finding, following and sorting the players
+  takes about as long as the broadcast: 97.9 minutes for a 97.8-minute broadcast (measured once, with other
+  jobs running). Finding the ball is the slow step: an estimated 6 hours a match at the rate I measured. A
+  whole match has not been timed from start to end.
 
 The [questions and answers](FOOTBALL_TRACKING_QA.md) give the matches and numbers behind the coverage, naming
 and camera limits.
@@ -133,7 +140,7 @@ and camera limits.
 
 - Basketball: The earlier basketball pipeline is paused. A new one, built only on my own models, was started
   in December 2026 and has no public result yet. So far it has a people detector trained on labels drawn by AI
-  readers; on games it never saw, it came close to its bar but has not passed it yet.
+  readers. Tested on games it never saw, it is close to good enough to use, but not there yet.
 - Tennis: Planned, not started.
 - Baseball: Planned, not started.
 - The plan for each sport: https://neeljshah.github.io/court-vision/tracking/
