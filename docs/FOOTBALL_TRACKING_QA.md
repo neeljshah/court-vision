@@ -90,7 +90,7 @@ A track never crosses a camera cut: after every cut each player starts a new tra
 when his shirt number is read again (or, on one match, when a label is carried across a short break inside one
 shot). The club and the name then come from the line-up that the read number fits. Because players are
 followed in short spells, few dots carry a name: counted frame by frame over the whole match, 50% of player
-dots on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal, 44% on Man City 2-1 Liverpool and 17% on Chelsea
+dots on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal, 45% on Man City 2-1 Liverpool and 17% on Chelsea
 5-0 Huddersfield, where only the strictest read is shown. On Man United 1-6 Man City, 19 of 22 starters are
 named for 30 seconds or more; on Chelsea 3-2 Arsenal and Man City 2-1 Liverpool it is 17 of 22, and on Chelsea
 5-0 Huddersfield 8 of 22. On that match the half-time point is known only to within 5.5 minutes, so 36 named

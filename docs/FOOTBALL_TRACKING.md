@@ -116,11 +116,13 @@ Each match is rounded to a tenth of a minute, so the rows can differ from the to
   not mapped.
 - A player keeps his name only until the TV picture cuts to another camera. After a cut he is a new dot, which
   gets a name again only if his shirt number is read again. Share of player dots with a name over the whole
-  match, counted frame by frame: 50% on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal, 44% on Man City
+  match, counted frame by frame: 50% on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal, 45% on Man City
   2-1 Liverpool and 17% on Chelsea 5-0 Huddersfield.
 - Some team dots at the touchline are not players. In a random sample of 148 dots within a metre of the
   touchline, 114 were warm-up substitutes, stewards or assistant referees. The map leaves nearly all of these
-  out, but the counts on this page still include them.
+  out. On Chelsea 3-2 Arsenal, Man City 2-1 Liverpool, Chelsea 5-0 Huddersfield and Crystal Palace 0-3 Chelsea
+  the minutes on the map and the shares of dots with a name leave them out too (a dot with a shirt number is
+  always kept); on the other three matches those figures still include them.
 - No person has checked the results yet; the checks so far are by AI readers.
 - Goalkeepers and the player on the ball are not labelled yet, and it runs on recorded matches, not live.
 - It runs after the match, on one ordinary desktop graphics card. Finding, following and sorting the players
@@ -141,7 +143,7 @@ and camera limits.
   broadcast.
 - Link each player across camera cuts using shirt numbers and kit, so more dots carry a name.
 - Tell substitutes warming up, stewards and assistant referees at the touchline apart from players, and leave
-  them out of every count.
+  them out of every count on every match.
 - Have people check the same samples the AI readers checked.
 - More matches from more broadcasts and stadiums.
 - Retrain the shirt-number reader on reader labels and try the remaining matches again.
