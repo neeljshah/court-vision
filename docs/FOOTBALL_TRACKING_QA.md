@@ -49,15 +49,16 @@ a difference within noise, so I report the version that ran the matches.
 
 ### How good is the camera fit?
 
-On the three main matches, 82 of 90 randomly drawn frames that pass the map filter had the drawn pitch lines
-within about 6 pixels of the painted lines, and the rest were within about 6 to 15 pixels; none were further
-off. Per match that is 26, 28 and 28 of 30. The map filter is automatic: it keeps a frame only when, on the
-nearest sampled frames before and after it in the same shot, at least 95% of the pitch lines the camera solve
-predicts lie within 6 pixels of a painted line. This measures lines against paint, not where a player stands,
-and the cameras were tuned on the same matches they were checked on. Six of the seven matches have a check on
-the cameras now in use; frames off the lines range from 0 of 30 to 6 of 30. A check of that 95% bar, pooled
-over three matches on their earlier cameras, found 1 of 30 passing frames off, against 9 of 30 at 90 to 95%
-and 15 of 30 at 80 to 90%. Separately, on Chelsea 4-0 Man United 6 of 30 passing frames were off, so the
+On the three main matches (Man United 1-6 Man City, Chelsea 3-2 Arsenal and Man City 2-1 Liverpool, the three
+in the camera chart on the page), 82 of 90 randomly drawn frames that pass the map filter had the drawn pitch
+lines within about 6 pixels of the painted lines, and the rest were within about 6 to 15 pixels; none were
+further off. Per match that is 26, 28 and 28 of 30. The map filter is automatic: it keeps a frame only when,
+on the nearest sampled frames before and after it in the same shot, at least 95% of the pitch lines the camera
+solve predicts lie within 6 pixels of a painted line. This measures lines against paint, not where a player
+stands, and the cameras were tuned on the same matches they were checked on. Six of the seven matches have a
+check on the cameras now in use; frames off the lines range from 0 of 30 to 6 of 30. A check of that 95% bar,
+pooled over three matches on their earlier cameras, found 1 of 30 passing frames off, against 9 of 30 at 90 to
+95% and 15 of 30 at 80 to 90%. Separately, on Chelsea 4-0 Man United 6 of 30 passing frames were off, so the
 filter does not catch every miss.
 
 ### How good is shirt-number reading?
@@ -72,8 +73,9 @@ first draw, so the two draws are not fully independent. The first three matches 
 and each extra route was checked on its own, on strips drawn only from that type, counting clear reads only:
 on Man United 1-6 Man City and Man City 2-1 Liverpool the fainter reads (94 of 102) and the every-frame reads
 (160 of 166, which includes a later check of labels added after the camera refit); on Man City 2-1 Liverpool
-labels carried across a short gap (33 of 34, with only 34 of 100 strips readable); on Chelsea 3-2 Arsenal
-labels where two routes agree (45 of 46). Each passed the 90% bar fixed beforehand. On Chelsea 3-2 Arsenal the
+labels carried across a short gap (33 of 34, with only 34 of 100 strips readable, so most of that sample could
+not be checked); on Chelsea 3-2 Arsenal labels where two reading methods agree (45 of 46). Each passed the 90%
+bar fixed beforehand, so a weak result could not be called good after the check. On Chelsea 3-2 Arsenal the
 fainter reads (36 of 41), every-frame reads (37 of 46) and labels carried across a track break (22 of 25) all
 fell under that bar, so they are not used on their own. This check does not test whether a track switches
 player between crops; a separate look at the crops on Man United 1-6 Man City found 1 switch and 3 unsure out
