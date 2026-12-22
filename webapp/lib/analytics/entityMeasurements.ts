@@ -3,6 +3,8 @@ import { atlasFieldDefinition, atlasPackFieldDefinitions, type AtlasFieldDefinit
 import { getMlbPitchAtlasCohorts } from "./atlasResearchCohorts";
 import { getEntityMeasurementSchema } from "./entityMeasurementSchemas";
 import { pitchCountShares } from "./pitchCountShares";
+import { PITCH_COUNT_CATEGORIES } from "./pitchCountComparison";
+import { PITCH_RESULT_CATEGORIES } from "./pitchResultComparison";
 import { MLB_PITCH_SHARE_NOTE, MLB_ZONE_NOTE } from "./entityObservationContext";
 
 const BATTER_NOTES: Record<string, string> = {
@@ -18,7 +20,8 @@ type RankCounts = { lower: number; same: number; higher: number };
 type Rank = { percentile?: number; nRanked?: number; counts?: RankCounts; percentileUnavailable?: boolean };
 export type ScalarMeasurement = Rank & { key: string; label: string; value: string; unit?: string; publishedRank?: boolean; note?: string };
 export type PitchCountSummary = { pitches: number; strikeTotals: Array<number | null> };
-export type Distribution = { key: string; label: string; rows: Array<{ key: string; share: number }>; pitchCount?: PitchCountSummary };
+export type PitchMix = { categories: ReadonlyArray<readonly [string, string]>; pitches?: number; outcome: boolean };
+export type Distribution = { key: string; label: string; rows: Array<{ key: string; share: number }>; pitchCount?: PitchCountSummary; pitchMix?: PitchMix };
 export type UnavailableMeasurement = { key: string; label: string; floor?: string };
 export type MeasurementTable =
   | { key: "velo_percentiles_by_type"; label: string; rows: Array<{ type: string; n: number; p10: number; p50: number; p90: number }> }
@@ -56,6 +59,22 @@ function floorFor(key: string, floors?: string): string | undefined {
   if (!floors) return undefined;
   const root = key.replace(/_(career|recent)$/, "");
   return floors.split("|").map((part) => part.trim()).find((part) => part.startsWith(`${root}:`));
+}
+
+function pitchMixDistribution(entry: EntityEntry, { key, label }: AtlasFieldDefinition): Distribution | null {
+  const source = entry.key_numbers[key];
+  if (!source || typeof source !== "object" || Array.isArray(source)) return null;
+  const outcome = key === "outcome_mix_pct";
+  const categories = outcome ? PITCH_RESULT_CATEGORIES : PITCH_COUNT_CATEGORIES;
+  const rows = categories.flatMap(([category]) => {
+    const share = (source as Record<string, unknown>)[category];
+    return typeof share === "number" && Number.isFinite(share) && share >= 0 && share <= 100
+      ? [{ key: category, share }] : [];
+  });
+  if (!rows.length) return null;
+  const n = entry.key_numbers.n_pitches;
+  const pitches = typeof n === "number" && Number.isSafeInteger(n) && n > 0 ? n : undefined;
+  return { key, label, rows, pitchMix: { categories, pitches, outcome } };
 }
 
 function pitchDistribution(entry: EntityEntry, field: AtlasFieldDefinition): Distribution | null {
@@ -161,8 +180,8 @@ export function entityMeasurements(pack: string, entry: EntityEntry, slug: strin
       && entry.key_numbers.bats === "UNK";
     const value = missingSide ? null : entry.key_numbers[key];
     if (value === null || value === undefined) { unavailable.push({ key, label, floor: floorFor(key, entry.floors) }); continue; }
-    if (pack === "mlb_pitch" && key === "count_state_pct") {
-      const distribution = pitchDistribution(entry, field);
+    if (pack === "mlb_pitch" && ["count_state_pct", "outcome_mix_pct", "count_leverage_pct"].includes(key)) {
+      const distribution = key === "count_state_pct" ? pitchDistribution(entry, field) : pitchMixDistribution(entry, field);
       if (distribution) distributions.push(distribution);
       else unavailable.push({ key, label, floor: floorFor(key, entry.floors) });
       continue;

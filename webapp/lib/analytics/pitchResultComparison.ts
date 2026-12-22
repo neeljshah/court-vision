@@ -28,7 +28,7 @@ export type PitchResultComparison = {
   note: string;
 };
 
-const CATEGORIES: ReadonlyArray<readonly [PitchResultCategory, string]> = [
+export const PITCH_RESULT_CATEGORIES: ReadonlyArray<readonly [PitchResultCategory, string]> = [
   ["ball", "Ball"], ["strike", "Strike"], ["in-play", "In play"],
 ];
 
@@ -64,7 +64,7 @@ export function pitchResultComparison(a: ComparisonEntity, b: ComparisonEntity):
   const bMix = plainObject(b.values.outcome_mix_pct) ? b.values.outcome_mix_pct : null;
   return {
     family,
-    rows: CATEGORIES.map(([key, label]) => ({ key, label, unit: "source_percent", a: sourcePercent(aMix, key), b: sourcePercent(bMix, key) })),
+    rows: PITCH_RESULT_CATEGORIES.map(([key, label]) => ({ key, label, unit: "source_percent", a: sourcePercent(aMix, key), b: sourcePercent(bMix, key) })),
     entities: { a: evidence(a, aMix !== null), b: evidence(b, bMix !== null) },
     sameAsOf: a.asOf && b.asOf ? a.asOf === b.asOf : null,
     denominator: "Each percentage uses all published pitches in that entity record as its denominator.",

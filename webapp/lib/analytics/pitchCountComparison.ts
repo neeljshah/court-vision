@@ -26,7 +26,7 @@ export type PitchCountComparison = {
   note: string;
 };
 
-const CATEGORIES: Array<[PitchCountCategory, string]> = [
+export const PITCH_COUNT_CATEGORIES: ReadonlyArray<readonly [PitchCountCategory, string]> = [
   ["pitcher_ahead", "Pitcher ahead"],
   ["even", "Even count"],
   ["pitcher_behind", "Pitcher behind"],
@@ -71,7 +71,7 @@ export function pitchCountComparison(a: ComparisonEntity, b: ComparisonEntity): 
   const aCounts = pitchCountShares(a.values.count_state_pct);
   const bCounts = pitchCountShares(b.values.count_state_pct);
   return {
-    rows: CATEGORIES.map(([key, label]) => ({ key, label, unit: "source_percent", a: sourcePercent(aShares[key]), b: sourcePercent(bShares[key]) })),
+    rows: PITCH_COUNT_CATEGORIES.map(([key, label]) => ({ key, label, unit: "source_percent", a: sourcePercent(aShares[key]), b: sourcePercent(bShares[key]) })),
     counts: aCounts || bCounts ? PRE_PITCH_COUNTS.map(key => ({
       key, category: countCategory(key), a: aCounts?.[key] ?? null, b: bCounts?.[key] ?? null,
     })) : [],
