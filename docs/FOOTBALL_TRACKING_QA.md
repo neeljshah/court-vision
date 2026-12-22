@@ -113,7 +113,12 @@ has to pass the map filter. In the first half of Chelsea 3-2 Arsenal, for exampl
 minutes, the wide live view 34.4, frames with a camera solve 19.0 and frames on the map 11.7. The camera solve
 holds on some views more than others. On Man City 2-1 Liverpool the picture is centred on the middle third in
 44% of frames with a camera solve but in 17% of frames that pass the filter, so the map under-counts the
-middle third there.
+middle third there. Some dots near the touchline are not players: in a random sample of 148 dots within a
+metre of it, 114 were warm-up substitutes, stewards or assistant referees. The map leaves nearly all of them
+out. On Chelsea 3-2 Arsenal, Man City 2-1 Liverpool, Chelsea 5-0 Huddersfield and Crystal Palace 0-3 Chelsea
+the minutes on the map and the shares of dots with a name leave them out too (a dot with a shirt number is
+always kept); on Man United 1-6 Man City, Chelsea 4-0 Man United and Tottenham 5-3 Chelsea those figures still
+include them.
 
 ### Why has position accuracy in metres not been scored, and what would it take?
 
@@ -159,8 +164,9 @@ average position sits nearer to where the play was than a stadium tracking syste
 Not yet. It processes recorded matches and has not been run live. On the earlier runs that made these matches,
 the main chain took between 55 and 130 minutes per full broadcast, not counting the camera solves and the ball
 network, which ran separately; the hardware was not recorded. The football page gives a later, separate timing
-of finding, following and sorting the players on one broadcast. Speeding it up toward live use is on the list
-of next steps, and I have no live result to show.
+of finding, following and sorting the players on one broadcast, measured once with other jobs running; its
+ball time is an estimate at the rate I measured, not a timed run. Speeding it up toward live use is on the
+list of next steps, and I have no live result to show.
 
 ### What would you do first with more time?
 

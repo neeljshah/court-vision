@@ -11,17 +11,17 @@ positions on the pitch. Figures and limits are copied from the football page.
 
 ## What goes in and what comes out
 
-I built a system that turns a Premier League TV broadcast into a pitch map of players by team, with the ball
-on 5 of 7 matches and shirt numbers and names on 4. I trained every network myself.
+I built a system that turns Premier League TV broadcasts into pitch maps: players by team, the ball on 5 of 7
+matches, shirt numbers and names on 4. I trained every network myself.
 
 ## How the checks were made
 
 Who checked: an AI reader, not a person. It saw frames and tracks picked at random and was not told what my
-system said. Camera, shirt and ball checks: on matches I also used to tune the system, so they do not show how
-it would do on a new broadcast. Player detector: tested once on 45 wide-shot frames it never trained on, from
-2 matches (the stadium of 1 of those matches also appears in training). False finds: 0.80 a frame on average,
-where it marked something that was not a person, in frames with about 12 people each. The three main matches:
-Man United 1-6 Man City, Chelsea 3-2 Arsenal and Man City 2-1 Liverpool.
+system said. Camera, shirt and ball checks were run on matches I also used to tune the system. So they do not
+show how it would do on a new broadcast. Player detector: tested once on 45 wide-shot frames it never trained
+on, from 2 matches (the stadium of 1 of those matches also appears in training). False finds: 0.80 a frame on
+average, where it marked something that was not a person, in frames with about 12 people each. The three main
+matches: Man United 1-6 Man City, Chelsea 3-2 Arsenal and Man City 2-1 Liverpool.
 
 Only the player detector has a once-only test, on frames it never trained on; the stadium of 1 of those
 matches also appears in training. So the camera, shirt and ball results do not show how the system would do on
@@ -56,9 +56,9 @@ a new broadcast.
 The AI checker looked at 240 labelled tracks picked at random from the first reads (the number my reader gives
 a track the first time it reads it). It could read the shirt number clearly on 215; my reader got 212 of those
 right. On Chelsea 5-0 Huddersfield only the first, strictest reads are shown and checked. The older matches
-also show other kinds of label. Each kind was checked the same way on its own and passed the 90% bar: fainter
-reads 94 of 102 and reads of every frame 160 of 166; labels carried across a short gap 33 of 34 (only 34 of
-100 strips could be read); labels where two routes agree 45 of 46.
+also show other kinds of label. Each kind was checked on its own and passed the 90% bar set beforehand.
+Fainter reads: 94 of 102. Reads of every frame: 160 of 166. Carried across a short gap: 33 of 34, but only 34
+of 100 strips could be read. Two routes agree: 45 of 46.
 
 | Match | Result |
 |---|---|
@@ -114,30 +114,24 @@ Each match is rounded to a tenth of a minute, so the rows can differ from the to
 ## What it does not do yet
 
 - I do not claim a position error in metres yet. That needs positions marked by people to compare against.
-- Positions come only from the wide shots of live play, 31% of the Man United 1-6 Man City broadcast, 26% of
-  the Chelsea 3-2 Arsenal broadcast and 17% of the Man City 2-1 Liverpool broadcast. Replays and close-ups are
-  not mapped.
-- A player keeps his name only until the TV picture cuts to another camera. After a cut he is a new dot, which
-  gets a name again only if his shirt number is read again. Share of player dots with a name over the whole
-  match, counted frame by frame: 50% on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal, 45% on Man City
-  2-1 Liverpool and 17% on Chelsea 5-0 Huddersfield.
-- Some team dots at the touchline are not players. In a random sample of 148 dots within a metre of the
-  touchline, 114 were warm-up substitutes, stewards or assistant referees. The map leaves nearly all of these
-  out. On Chelsea 3-2 Arsenal, Man City 2-1 Liverpool, Chelsea 5-0 Huddersfield and Crystal Palace 0-3 Chelsea
-  the minutes on the map and the shares of dots with a name leave them out too (a dot with a shirt number is
-  always kept); on the other three matches those figures still include them.
+- Positions cover only part of each broadcast: 31% of Man United 1-6 Man City, 26% of Chelsea 3-2 Arsenal and
+  17% of Man City 2-1 Liverpool. They come only from wide shots of live play, not replays or close-ups.
+- A name lasts only until the next camera cut. Dots with a name, whole match: 50% on Man United 1-6 Man City,
+  26% on Chelsea 3-2 Arsenal, 45% on Man City 2-1 Liverpool and 17% on Chelsea 5-0 Huddersfield.
+- Some dots at the touchline are not players: 114 of 148 random dots near it were warm-up substitutes,
+  stewards or assistant referees. On three matches the map, the minutes and the named shares still include
+  them.
 - No person has checked the results yet; the checks so far are by AI readers.
 - Goalkeepers and the player on the ball are not labelled yet, and it runs on recorded matches, not live.
-- It runs after the match, on one ordinary desktop graphics card. Finding, following and sorting the players
-  takes about as long as the broadcast: 97.9 minutes for a 97.8-minute broadcast (measured once, with other
-  jobs running). Finding the ball is the slow step: an estimated 6 hours a match at the rate I measured. A
-  whole match, with the camera and ball steps, has not been timed from start to end.
-- On Chelsea 5-0 Huddersfield: fewer dots carry a name, because only the strictest shirt read is shown; its
+- On one desktop graphics card, finding, following and sorting the players took 97.9 minutes for a 97.8-minute
+  broadcast, measured once. Finding the ball would take an estimated 6 hours a match. No whole match has been
+  timed end to end.
+- On Chelsea 5-0 Huddersfield, fewer dots carry a name, because only the strictest shirt read is shown. Its
   half-time point is known only to within 5.5 minutes, so 36 named seconds near it are left out of average
   positions.
 
-The [questions and answers](FOOTBALL_TRACKING_QA.md) give the matches and numbers behind the coverage, naming
-and camera limits.
+The [questions and answers](FOOTBALL_TRACKING_QA.md) give the matches and numbers behind the coverage, naming,
+touchline and camera limits.
 
 ## What comes next
 
