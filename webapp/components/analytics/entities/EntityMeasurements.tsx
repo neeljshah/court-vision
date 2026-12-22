@@ -39,6 +39,40 @@ function MeasurementTable({ table, sourceArtifact, asOf }: { table: MeasurementT
   </section>;
 }
 
+function PercentileCounts({ scalars }: Pick<Measurements, "scalars">) {
+  const rows = scalars.flatMap(({ key, label, value, counts }) => counts ? [{ key, label, value, ...counts }] : []);
+  if (!rows.length) return null;
+  return (
+    <details style={{ marginTop: 8, fontSize: 13, lineHeight: 1.5, borderBottom: "1px solid var(--rule)" }}>
+      <summary style={{ cursor: "pointer", fontWeight: 600, padding: "12px 0" }}>Counts behind the percentile ranks</summary>
+      <p style={{ margin: "0 0 10px", color: "var(--ink-2)" }}>
+        Each row compares profiles before display rounding. Same includes this profile. Missing values are excluded.
+      </p>
+      <table style={{ width: "100%", borderCollapse: "collapse", marginBottom: 12, textAlign: "right" }}>
+        <caption className="sr-only">Profiles by published value</caption>
+        <thead><tr>
+          <th scope="col" style={{ textAlign: "left" }}>Measurement</th>
+          <th scope="col">Lower</th>
+          <th scope="col" style={{ padding: "4px 8px" }}>Same</th>
+          <th scope="col">Higher</th>
+        </tr></thead>
+        <tbody>
+          {rows.map(row => (
+            <tr key={row.key} style={{ borderTop: "1px solid var(--rule)" }}>
+              <th scope="row" style={{ textAlign: "left", fontWeight: 400, padding: "8px 8px 8px 0", overflowWrap: "anywhere" }}>
+                {row.label} ({row.value})
+              </th>
+              <td className="mono">{row.lower}</td>
+              <td className="mono" style={{ padding: "0 8px", background: "var(--paper-tint)", fontWeight: 600 }}>{row.same}</td>
+              <td className="mono">{row.higher}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  );
+}
+
 export function EntityMeasurements({ measurements, sourceArtifact, asOf }: Props) {
   const { scalars, distributions, tables, unavailable, notApplicable, cohort } = measurements;
   const expected = scalars.length + distributions.length + tables.length + unavailable.length;
@@ -59,6 +93,7 @@ export function EntityMeasurements({ measurements, sourceArtifact, asOf }: Props
     </dl>
     {/* One receipt for the whole grid: every scalar cites the same artifact and as-of. */}
     {scalars.length ? <div style={{ marginTop: 6, fontSize: 13 }}><Receipt sourceArtifact={sourceArtifact} asOf={asOf} verdict="descriptive_only" label="measurements" /></div> : null}
+    <PercentileCounts scalars={scalars} />
     {distributions.map(({ key, ...distribution }) => <Distribution key={key} {...distribution} sourceArtifact={sourceArtifact} asOf={asOf} />)}
     {tables.map((table) => <MeasurementTable key={table.key} table={table} sourceArtifact={sourceArtifact} asOf={asOf} />)}
     {unavailable.length ? <p style={{ margin: "16px 0 0", fontSize: 13, color: "var(--ink-3)", lineHeight: 1.5 }}>

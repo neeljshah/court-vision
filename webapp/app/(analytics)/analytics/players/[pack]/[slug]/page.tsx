@@ -19,7 +19,7 @@ import { ScoutNote, type ScoutEnvelope } from "@/components/analytics/ScoutNote"
 import { ScoutQuestions } from "@/components/analytics/ScoutQuestions";
 import { asOfDate } from "@/lib/analytics/format";
 import { getMlbPitchAtlasCohorts } from "@/lib/analytics/atlasResearchCohorts";
-import { entityMeasurements, summarizeAvailableMeasurements, type EntityPercentilePack } from "@/lib/analytics/entityMeasurements";
+import { entityMeasurements, summarizeAvailableMeasurements } from "@/lib/analytics/entityMeasurements";
 import { THREE_POINT_RANK_NOTE } from "@/lib/analytics/nbaThreePoint";
 import { nbaSimilarityWithoutThrees } from "@/lib/analytics/nbaSimilarity";
 import { entityObservationContext } from "@/lib/analytics/entityObservationContext";
@@ -172,17 +172,18 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
   // collapse to a clean date; descriptive labels pass through.
   const asOf = asOfDate(insight?.as_of || entry.as_of) || null;
   const observationContext = entityObservationContext(params.pack, entry);
-  const pctPack = packPercentiles(params.pack) as unknown as EntityPercentilePack | null;
+  const pctPack = packPercentiles(params.pack);
   const measurements = entityMeasurements(params.pack, entry, params.slug, pctPack, manifest.entries);
   const storedPopulation = params.pack === "soccer"
     ? "Stored percentiles rank measured rows in the published soccer pack. The pack spans six divisions without team league or match dates, so like-for-like comparisons are unverified."
     : params.pack === "nba_players"
       ? `Stored percentiles rank values in this snapshot. ${THREE_POINT_RANK_NOTE}`
       : "Stored percentiles rank measured rows in this published pack.";
-  const rankContext = params.pack === "mlb_pitch"
+  const pitchRanks = params.pack === "mlb_pitch";
+  const rankContext = pitchRanks
     ? `Percentiles are calculated within the ${measurements.cohort} group using each field's measured values. The rank is the percentage at or below this profile's value, including all ties.`
     : `${storedPopulation} The rank is the percentage below this profile's value plus half the percentage tied with it, rounded to a whole number.`;
-  const rankSource = params.pack === "mlb_pitch" ? pack.manifest : "entity_percentiles.json";
+  const rankSource = pitchRanks ? pack.manifest : "entity_percentiles.json";
   // entity_joins.json: only nba_teams/nba_players carry any; 137 of 482 player cards legitimately have none.
   const joinPack = packJoins(params.pack);
   const joinItems = joinPack?.entities[params.slug]?.items || [];
@@ -240,7 +241,8 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
         <div style={{ flex: "3 1 440px", minWidth: 0 }}>
           <EntityMeasurements measurements={measurements} sourceArtifact={`${REPO}/${pack.manifest}`} asOf={asOf || undefined} />
           {measurements.scalars.some((item) => typeof item.percentile === "number") ? <div style={{ marginTop: 10, fontSize: 13, color: "var(--ink-3)" }}>
-            {rankContext} Higher ranks do not imply better performance. <Receipt sourceArtifact={`${REPO}/${rankSource}`} asOf={params.pack === "mlb_pitch" ? asOf || undefined : undefined} verdict="descriptive_only" label="descriptive_only" />
+            {rankContext} Higher ranks do not imply better performance. <Receipt sourceArtifact={`${REPO}/${rankSource}`}
+              asOf={pitchRanks ? asOf || undefined : pctPack?.generatedAt} dateKind={pitchRanks ? "source" : "snapshot"} verdict="descriptive_only" label="percentile ranks" />
           </div> : null}
           <ScoutNote envelope={envelope} />
           {insight?.three_things?.length ? (

@@ -5,10 +5,11 @@
 // chaining turns that into the same honest "nothing here" as a present-but-thin entry.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { EntityPercentilePack } from "./entityMeasurements";
 
 const SHOWCASE = join(process.cwd(), "public", "data", "showcase");
 
-export type PctPack = { n_in_pack: number; entities: Record<string, Record<string, number>> };
+export type PctPack = EntityPercentilePack & { generatedAt?: string };
 export type JoinItem = {
   key: string; label: string; value: string; detail?: string;
   source_artifact: string; confound: string;
@@ -20,13 +21,15 @@ export type JoinPack = {
 
 // calibration (26 entities, under the artifact's min_n_ranked=30 floor) ships an
 // empty entities map, so no percentile bar renders there.
-let _percentiles: Record<string, PctPack> | null = null;
+type PercentileFile = { generated_at?: string; packs?: Record<string, EntityPercentilePack> };
+let _percentiles: PercentileFile | null = null;
 export function packPercentiles(pack: string): PctPack | null {
   if (!_percentiles) {
-    try { _percentiles = (JSON.parse(readFileSync(join(SHOWCASE, "entity_percentiles.json"), "utf-8")) as { packs?: Record<string, PctPack> }).packs || {}; }
+    try { _percentiles = JSON.parse(readFileSync(join(SHOWCASE, "entity_percentiles.json"), "utf-8")) as PercentileFile; }
     catch { _percentiles = {}; }
   }
-  return _percentiles[pack] || null;
+  const entry = _percentiles?.packs?.[pack];
+  return entry ? { ...entry, generatedAt: _percentiles.generated_at } : null;
 }
 
 // Only nba_teams (30 of 30 cards) and nba_players (345 of 482) carry any joins;

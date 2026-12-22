@@ -14,7 +14,9 @@ const BATTER_NOTES: Record<string, string> = {
 
 export type EntityEntry = { entity?: string; card_type?: string; key_numbers: Record<string, unknown>; floors?: string };
 export type EntityPercentilePack = { n_in_pack: number; fields: Record<string, { n_ranked: number }>; entities: Record<string, Record<string, number>> };
-export type ScalarMeasurement = { key: string; label: string; value: string; unit?: string; percentile?: number; nRanked?: number; percentileUnavailable?: boolean; publishedRank?: boolean; note?: string };
+type RankCounts = { lower: number; same: number; higher: number };
+type Rank = { percentile?: number; nRanked?: number; counts?: RankCounts; percentileUnavailable?: boolean };
+export type ScalarMeasurement = Rank & { key: string; label: string; value: string; unit?: string; publishedRank?: boolean; note?: string };
 export type PitchCountSummary = { pitches: number; strikeTotals: Array<number | null> };
 export type Distribution = { key: string; label: string; rows: Array<{ key: string; share: number }>; pitchCount?: PitchCountSummary };
 export type UnavailableMeasurement = { key: string; label: string; floor?: string };
@@ -101,20 +103,43 @@ function timeBucketRows(value: unknown): Array<{ bucket: string; n: number; mean
   return rows.length ? rows : null;
 }
 
-function withinCohortPercentile(key: string, value: number, entry: EntityEntry, cohortEntries?: EntityEntry[]): Pick<ScalarMeasurement, "percentile" | "nRanked" | "percentileUnavailable"> {
+function countValues(rows: EntityEntry[], key: string, value: number): RankCounts {
+  const counts = { lower: 0, same: 0, higher: 0 };
+  for (const row of rows) {
+    const other = row.key_numbers[key];
+    if (typeof other !== "number" || !Number.isFinite(other)) continue;
+    if (other < value) counts.lower++;
+    else if (other === value) counts.same++;
+    else counts.higher++;
+  }
+  return counts;
+}
+
+function withinCohortPercentile(key: string, value: number, entry: EntityEntry, cohortEntries?: EntityEntry[]): Rank {
   if (!cohortEntries || !entry.entity) return { percentileUnavailable: true };
   const cohort = getMlbPitchAtlasCohorts(cohortEntries as Parameters<typeof getMlbPitchAtlasCohorts>[0])
     .find((item) => item.entries.some((candidate) => candidate.entity === entry.entity));
-  const values = cohort?.entries.map((candidate) => candidate.key_numbers[key]).filter((candidate): candidate is number => typeof candidate === "number" && Number.isFinite(candidate)) || [];
-  if (values.length < 2) return { percentileUnavailable: true };
-  const percentile = Number((100 * values.filter((candidate) => candidate <= value).length / values.length).toFixed(6));
-  return { percentile, nRanked: values.length };
+  const counts = countValues(cohort?.entries ?? [], key, value);
+  const nRanked = counts.lower + counts.same + counts.higher;
+  if (nRanked < 2 || !counts.same) return { percentileUnavailable: true };
+  const percentile = Number((100 * (counts.lower + counts.same) / nRanked).toFixed(6));
+  return { percentile, nRanked, counts };
 }
 
-function percentileFor(pack: string, key: string, value: number, entry: EntityEntry, slug: string, percentilePack?: EntityPercentilePack | null, cohortEntries?: EntityEntry[]): Pick<ScalarMeasurement, "percentile" | "nRanked" | "percentileUnavailable"> {
+function percentileFor(pack: string, key: string, value: number, entry: EntityEntry, slug: string, percentilePack?: EntityPercentilePack | null, cohortEntries?: EntityEntry[]): Rank {
   if (pack === "mlb_pitch") return withinCohortPercentile(key, value, entry, cohortEntries);
-  const rank = percentilePack?.entities[slug]?.[key];
-  return typeof rank === "number" ? { percentile: rank, nRanked: percentilePack?.fields[key]?.n_ranked } : {};
+  const percentile = percentilePack?.entities[slug]?.[key];
+  if (typeof percentile !== "number") return {};
+  const nRanked = percentilePack?.fields[key]?.n_ranked;
+  const published = { percentile, nRanked };
+  if (!cohortEntries || cohortEntries.length !== percentilePack?.n_in_pack || !nRanked) return published;
+  const counts = countValues(cohortEntries, key, value);
+  if (!counts.same || counts.lower + counts.same + counts.higher !== nRanked) return published;
+  // Reproduce entity_percentiles.py, including Python's round-half-to-even rule.
+  const midpoint = 100 * (counts.lower + 0.5 * counts.same) / nRanked;
+  const floor = Math.floor(midpoint);
+  const rounded = midpoint - floor === 0.5 && floor % 2 === 0 ? floor : Math.round(midpoint);
+  return rounded === percentile ? { ...published, counts } : published;
 }
 
 export function entityMeasurements(pack: string, entry: EntityEntry, slug: string, percentilePack?: EntityPercentilePack | null, cohortEntries?: EntityEntry[]): EntityMeasurements {

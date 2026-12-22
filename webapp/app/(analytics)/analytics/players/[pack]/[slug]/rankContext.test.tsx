@@ -8,6 +8,24 @@ function rankNote() {
 }
 
 describe("entity rank context", () => {
+  it.each([
+    ["nba_teams", "atl", "Seasons covered", [0, 30, 0]],
+    ["nba_players", "stephen_curry", "Seasons in corpus", [132, 350, 0]],
+    ["tennis", "jannik_sinner_atp", "Grass minus overall win rate, recent", [5, 1, 38]],
+    ["mlb_pitch", "0_0", "Balls in count", [0, 3, 9]],
+  ] as const)("shows counts for %s/%s using that field's ranking population", (pack, slug, label, counts) => {
+    render(<EntityPage params={{ pack, slug }} />);
+    const summary = screen.getByText("Counts behind the percentile ranks");
+    const panel = summary.closest("details")!;
+    expect(panel.open).toBe(false);
+    fireEvent.click(summary);
+    expect(panel).toHaveTextContent("includes this profile");
+    expect(panel).toHaveTextContent("before display rounding");
+    const table = within(panel).getByRole("table", { name: "Profiles by published value" });
+    const row = within(table).getByRole("row", { name: new RegExp(label) });
+    expect(within(row).getAllByRole("cell").map(cell => Number(cell.textContent))).toEqual(counts);
+  });
+
   it("keeps Gobert's published five and shows the separate comparison without 3P%", () => {
     render(<EntityPage params={{ pack: "nba_players", slug: "rudy_gobert" }} />);
     const card = screen.getByRole("heading", { name: "Most similar in this pack" }).parentElement!;
@@ -114,7 +132,7 @@ describe("entity rank context", () => {
     expect(note).toHaveTextContent("six divisions without team league or match dates");
     expect(note).toHaveTextContent("like-for-like comparisons are unverified");
     expect(note).not.toHaveTextContent("compatible published cohort");
-    expect(within(note).getByRole("button")).toHaveAccessibleName("descriptive only entity_percentiles.json -- receipt: descriptive_only");
+    expect(within(note).getByRole("button", { name: /receipt: percentile ranks/ })).toHaveTextContent("Snapshot generated 2026-07-24");
     fireEvent.click(within(note).getByRole("button"));
     expect(within(note).getByRole("link", { name: "webapp/public/data/showcase/entity_percentiles.json" }))
       .toHaveAttribute("href", "/data/showcase/entity_percentiles.json");
@@ -150,6 +168,7 @@ describe("entity rank context", () => {
     expect(cell).toHaveTextContent("0.0%");
     expect(cell).toHaveTextContent("no attempts");
     expect(within(cell).queryByRole("img")).toBeNull();
+    expect(screen.getByText("Counts behind the percentile ranks").closest("details")).not.toHaveTextContent("Three-point percentage");
     expect(document.body).toHaveTextContent("shot locations");
     expect(document.body).not.toHaveTextContent(/every attempt is close range|no meaningful three-point|nothing outside the paint/);
     expect(screen.getAllByRole("img", { name: /Percentile rank/ })).toHaveLength(8);
@@ -173,6 +192,7 @@ describe("entity rank context", () => {
     expect(screen.queryByText(/Stored percentiles rank|Percentiles are calculated/)).not.toBeInTheDocument();
     expect(screen.queryByRole("img", { name: /Percentile rank/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /entity_percentiles\.json/ })).not.toBeInTheDocument();
+    expect(screen.queryByText("Counts behind the percentile ranks")).toBeNull();
   });
 
   it.each([
