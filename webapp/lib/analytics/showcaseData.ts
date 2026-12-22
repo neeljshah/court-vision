@@ -56,14 +56,18 @@ export function packJoins(pack: string): JoinPack | null {
 // resolves without a cross-pack lookup.
 export type ComparableItem = { slug: string; name: string; score: number };
 export type ComparablesPack = {
+  generatedAt?: string;
+  n_in_pack: number;
   fields_used: string[];
   entities: Record<string, { similar: ComparableItem[]; antipode: ComparableItem }>;
 };
-let _comparables: Record<string, ComparablesPack> | null = null;
+type ComparablesFile = { generated_at?: string; packs?: Record<string, ComparablesPack> };
+let _comparables: ComparablesFile | null = null;
 export function packComparables(pack: string): ComparablesPack | null {
   if (!_comparables) {
-    try { _comparables = (JSON.parse(readFileSync(join(SHOWCASE, "entity_comparables.json"), "utf-8")) as { packs?: Record<string, ComparablesPack> }).packs || {}; }
+    try { _comparables = JSON.parse(readFileSync(join(SHOWCASE, "entity_comparables.json"), "utf-8")) as ComparablesFile; }
     catch { _comparables = {}; }
   }
-  return _comparables[pack] || null;
+  const entry = _comparables?.packs?.[pack];
+  return entry ? { ...entry, generatedAt: _comparables.generated_at } : null;
 }

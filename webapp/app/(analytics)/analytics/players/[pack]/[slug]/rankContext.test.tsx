@@ -8,6 +8,38 @@ function rankNote() {
 }
 
 describe("entity rank context", () => {
+  it("keeps Gobert's published five and shows the separate comparison without 3P%", () => {
+    render(<EntityPage params={{ pack: "nba_players", slug: "rudy_gobert" }} />);
+    const card = screen.getByRole("heading", { name: "Most similar in this pack" }).parentElement!;
+    const details = card.querySelector("details")!;
+    expect(details).toBeInTheDocument();
+    expect(details.open).toBe(false);
+    expect(details.querySelector("summary")).toHaveTextContent("4 of 5 names remain");
+    expect(card.querySelector('a[href*="daniel_gafford"]')).toHaveTextContent("0.935");
+    fireEvent.click(details.querySelector("summary")!);
+    expect(details).toHaveTextContent("482 players");
+    expect(details).toHaveTextContent("2026-04-12");
+    expect(details).toHaveTextContent("both no attempts and all misses");
+    expect(details).toHaveTextContent("8 remaining fields");
+    expect(details.querySelector('a[href*="nic_claxton"]')).toHaveTextContent("New");
+    expect(details.querySelector('a[href*="daniel_gafford"]')).toBeNull();
+    expect(details.querySelector("a[download]")).toHaveAttribute("href", "/data/showcase/atlas_nba_manifest.json");
+  });
+
+  it.each([
+    ["nba_players", "rudy_gobert"], ["nba_teams", "bos"], ["mlb_batters", "aaron_judge"], ["soccer", "arsenal"],
+  ])("links the dated similarity snapshot on %s profiles", (pack, slug) => {
+    render(<EntityPage params={{ pack, slug }} />);
+    const card = screen.getByRole("heading", { name: "Most similar in this pack" }).parentElement!;
+    if (pack !== "nba_players") expect(card.querySelector("details")).toBeNull();
+    const receipt = within(card).getByRole("button");
+    expect(receipt).toHaveTextContent("Snapshot generated 2026-07-24");
+    fireEvent.click(receipt);
+    const source = within(card).getByRole("link", { name: /entity_comparables\.json/ });
+    expect(source).toHaveAttribute("href", "/data/showcase/entity_comparables.json");
+    expect(source).toHaveAttribute("download");
+  });
+
   it.each([
     ["javier_b_ez", "R", "yes"], ["nolan_schanuel", "L", "yes"], ["mart_n_maldonado", "R", "no"],
   ])("reports batting sides from the pitch sample for %s", (slug, side, multiple) => {

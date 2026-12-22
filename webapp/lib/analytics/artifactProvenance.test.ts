@@ -4,6 +4,14 @@ import teamStates from "@/public/data/showcase/ctx_team_states.json";
 import { artifactDate, artifactUrl, describeDate, provenanceDate } from "./artifactProvenance";
 
 describe("artifact provenance", () => {
+  it("resolves the public similarity file only at its exact path", () => {
+    const source = "webapp/public/data/showcase/entity_comparables.json";
+    expect(artifactUrl(source, "/court-vision")).toBe("/court-vision/data/showcase/entity_comparables.json");
+    expect(artifactUrl(source, "")).toBe("/data/showcase/entity_comparables.json");
+    expect(artifactUrl("private/entity_comparables.json", "")).toBeNull();
+    expect(artifactUrl(source + "?draft=1", "")).toBeNull();
+  });
+
   it("resolves published artifact paths through the configured base path", () => {
     expect(artifactUrl("data/showcase/blowout_dynamics.json", "/court-vision")).toBe(
       "/court-vision/data/showcase/blowout_dynamics.json"

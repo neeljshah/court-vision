@@ -21,6 +21,7 @@ import { asOfDate } from "@/lib/analytics/format";
 import { getMlbPitchAtlasCohorts } from "@/lib/analytics/atlasResearchCohorts";
 import { entityMeasurements, summarizeAvailableMeasurements, type EntityPercentilePack } from "@/lib/analytics/entityMeasurements";
 import { THREE_POINT_RANK_NOTE } from "@/lib/analytics/nbaThreePoint";
+import { nbaSimilarityWithoutThrees } from "@/lib/analytics/nbaSimilarity";
 import { entityObservationContext } from "@/lib/analytics/entityObservationContext";
 import { packComparables, packJoins, packPercentiles } from "@/lib/analytics/showcaseData";
 import { entityMeta } from "@/lib/seo/families";
@@ -160,7 +161,8 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
   const pack = PACKS.find((p) => p.slug === params.pack);
   if (!pack) notFound();
   const manifest = readManifest(pack);
-  const hit = manifest && withSlugs(manifest.entries).find((x) => x.slug === params.slug);
+  const profiles = manifest ? withSlugs(manifest.entries) : [];
+  const hit = profiles.find((x) => x.slug === params.slug);
   if (!manifest || !hit) notFound();
   const entry = hit.entry;
   const display = displayFor(pack, entry);
@@ -186,6 +188,8 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
   const joinItems = joinPack?.entities[params.slug]?.items || [];
   // Comparables: mlb_pitch/tennis/calibration carry no pack here by design (too few shared fields).
   const cmpPack = packComparables(params.pack);
+  const withoutThrees = params.pack === "nba_players" && cmpPack
+    ? nbaSimilarityWithoutThrees(profiles, cmpPack, params.slug) : null;
 
   // The receipt popover header names WHAT this number cites (the field path), like
   // m/[id]/page.tsx does -- not the verdict token, which the dot + verdict already
@@ -263,7 +267,8 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
         </div>
 
         <aside style={{ flex: "1 1 240px" }}>
-          {cmpPack?.entities[params.slug] ? <Comparables pack={params.pack} fieldsUsed={cmpPack.fields_used} similar={cmpPack.entities[params.slug].similar} antipode={cmpPack.entities[params.slug].antipode} /> : null}
+          {cmpPack?.entities[params.slug] ? <Comparables pack={params.pack} fieldsUsed={cmpPack.fields_used} generatedAt={cmpPack.generatedAt} withoutThrees={withoutThrees}
+            similar={cmpPack.entities[params.slug].similar} antipode={cmpPack.entities[params.slug].antipode} /> : null}
           {entry.floors ? (
             <div style={box}>
               <h2 className="serif" style={{ fontWeight: 500, fontSize: 20, marginBottom: 10 }}>Floors</h2>
