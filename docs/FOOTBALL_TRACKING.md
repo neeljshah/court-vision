@@ -11,8 +11,8 @@ positions on the pitch. Figures and limits are copied from the football page.
 
 ## What goes in and what comes out
 
-I built a system that turns a Premier League TV broadcast into a pitch map of players by team, with shirt
-numbers, names from the team sheet and the ball on 5 of 7 matches. I trained every network myself.
+I built a system that turns a Premier League TV broadcast into a pitch map of players by team, with the ball
+on 5 of 7 matches and shirt numbers and names on 3. I trained every network myself.
 
 ## How the checks were made
 
@@ -42,9 +42,9 @@ a new broadcast.
 
 | Number | What it counts, as the football page states it |
 |---|---|
-| 7 | full broadcasts processed start to finish |
-| 1.06 million | broadcast frames analysed, every frame of the 7 matches |
-| 102.6 minutes | of live play placed on the pitch map, across the 7 matches |
+| 7 | full broadcasts went in; players are found and placed on their wide main-camera shots |
+| 1.06 million | broadcast frames in the 7 matches |
+| 100.5 minutes | with players placed on the pitch map, across the 7 matches |
 | 165 of 167 | shirt numbers right, out of those the AI checker could read |
 | 511 of 556 | people found (92%) by the player detector in the one-time test below |
 | 82 of 90 | checked frames with the drawn pitch lines on the painted lines |
@@ -53,8 +53,8 @@ a new broadcast.
 
 ### Shirt numbers right, out of those the checker could read
 
-The AI checker looked at 180 players picked at random. It could read the shirt number on 167; my reader got
-165 of those right.
+The AI checker looked at 180 labelled tracks picked at random. It could read the shirt number on 167; my
+reader got 165 of those right.
 
 | Match | Result |
 |---|---|
@@ -84,12 +84,12 @@ Counted when the marked spot was on the ball, out of the frames the checker coul
 
 ### How much of each broadcast is on the map (minutes with positions, of the broadcast length)
 
-Minutes where the system could place players on the pitch; 102.6 in total.
+Minutes with at least one player placed on the pitch; 100.5 in total.
 
 | Match | Result |
 |---|---|
 | Man United 1-6 Man City | 30.1 min of 97.0 |
-| Chelsea 3-2 Arsenal | 27.1 min of 97.3 |
+| Chelsea 3-2 Arsenal | 25.1 min of 97.3 |
 | Man City 2-1 Liverpool | 16.9 min of 100.4 |
 | Chelsea 4-0 Man United | 13.5 min of 97.0 |
 | Chelsea 5-0 Huddersfield | 9.5 min of 97.8 |
@@ -113,14 +113,18 @@ Each match is rounded to a tenth of a minute, so the rows can differ from the to
   the Chelsea 3-2 Arsenal broadcast and 17% of the Man City 2-1 Liverpool broadcast. Replays and close-ups are
   not mapped.
 - A player keeps his name only until the TV picture cuts to another camera. After a cut he is a new dot, which
-  gets a name again only if his shirt number is read again. Player dots with a name: 53% on Man United 1-6 Man
-  City, 26% on Chelsea 3-2 Arsenal and 47% on Man City 2-1 Liverpool.
+  gets a name again only if his shirt number is read again. Share of player dots with a name over the whole
+  match, counted frame by frame: 50% on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal and 44% on Man
+  City 2-1 Liverpool.
+- Some team dots at the touchline are not players. In a random sample of 148 dots within a metre of the
+  touchline, 114 were warm-up substitutes, stewards or assistant referees. The map leaves nearly all of these
+  out, but the counts on this page still include them.
 - No person has checked the results yet; the checks so far are by AI readers.
 - Goalkeepers and the player on the ball are not labelled yet, and it runs on recorded matches, not live.
 - It runs after the match, on one ordinary desktop graphics card. Finding, following and sorting the players
   takes about as long as the broadcast: 97.9 minutes for a 97.8-minute broadcast (measured once, with other
   jobs running). Finding the ball is the slow step: an estimated 6 hours a match at the rate I measured. A
-  whole match has not been timed from start to end.
+  whole match, with the camera and ball steps, has not been timed from start to end.
 
 The [questions and answers](FOOTBALL_TRACKING_QA.md) give the matches and numbers behind the coverage, naming
 and camera limits.
@@ -131,6 +135,8 @@ and camera limits.
 - Find out why the camera is lost on so much of live play and fix it, to get positions on more of each
   broadcast.
 - Link each player across camera cuts using shirt numbers and kit, so more dots carry a name.
+- Tell substitutes warming up, stewards and assistant referees at the touchline apart from players, and leave
+  them out of every count.
 - Have people check the same samples the AI readers checked.
 - More matches from more broadcasts and stadiums.
 - Faster stages and a faster machine, toward live use.

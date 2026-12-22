@@ -11,9 +11,10 @@ https://neeljshah.github.io/court-vision/soccer-tracking/ .
 One TV broadcast per match goes in: 1,920 by 1,080 pixels, 25 frames a second on six matches and 29.97 on Man
 City 2-1 Liverpool. Out come player positions on the pitch from the wide shot of live play, split into two
 teams, with a shirt number and a name from the public team sheet where a number was read, and a ball position
-on five of the seven matches. Seven full Premier League broadcasts have gone through it so far, 1.06 million
-broadcast frames in all. It also gives simple per-player and per-team measurements such as average position
-and team length, but these measure the system's output; they are not verified football facts.
+on five of the seven matches. Seven full Premier League broadcasts have gone in so far, 1.06 million broadcast
+frames in all; players are found and placed only on their wide main-camera shots. It also gives simple
+per-player and per-team measurements such as average position and team length, but these measure the system's
+output; they are not verified football facts.
 
 ### Which parts are your own, and what did they learn from?
 
@@ -71,8 +72,9 @@ between crops; a separate look at the crops on Man United 1-6 Man City found 1 s
 
 ### How good is the ball detection, and on which matches?
 
-The ball network ran on every fifth wide-shot frame of all seven matches, 141,904 frames, and the ball is
-drawn on five of them. Each drawn match passed a bar set beforehand, the marked spot on the ball in at least
+A first pass of the ball network ran on every fifth wide-shot frame of all seven matches, 141,904 frames. The
+ball is drawn on five of them, and on those five it was then re-run on every frame: the ball shown on the map
+comes from that rerun. Each drawn match passed a bar set beforehand, the marked spot on the ball in at least
 85% of judgeable frames: 58 of 59 on Chelsea 3-2 Arsenal, 54 of 58 on Man United 1-6 Man City, 53 of 59 on Man
 City 2-1 Liverpool, 59 of 59 on Chelsea 4-0 Man United and 52 of 60 on Chelsea 5-0 Huddersfield. Chelsea 3-2
 Arsenal and Chelsea 4-0 Man United first failed at 43 of 60 and 45 of 60; both passed a second check limited
@@ -84,22 +86,23 @@ so no ball is drawn there. The ball is placed where it meets the grass, so a hig
 A track never crosses a camera cut: after every cut each player starts a new track, and a name comes back only
 when his shirt number is read again (or, on one match, when a label is carried across a short break inside one
 shot). The club and the name then come from the line-up that the read number fits. Because players are
-followed in short spells, only 26%, 53% and 47% of player dots carry a name on the three main matches. On Man
-United 1-6 Man City, 19 of 22 starters are named for 30 seconds or more; on the other two main matches it is
-17 of 22. Goalkeepers are not resolved yet.
+followed in short spells, few dots carry a name: counted frame by frame over the whole match, 50% of player
+dots on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal and 44% on Man City 2-1 Liverpool. On Man United
+1-6 Man City, 19 of 22 starters are named for 30 seconds or more; on the other two main matches it is 17 of
+22. Goalkeepers are not resolved yet.
 
 ## Where it breaks
 
 ### What share of a broadcast gets positions, and why not more?
 
 Positions cover 26% of the Chelsea 3-2 Arsenal broadcast, 31% of Man United 1-6 Man City and 17% of Man City
-2-1 Liverpool. Across all seven matches, 102.6 minutes of frames pass the map filter. Three steps each remove
-time: only the wide shot of live play is mapped, the camera has to be solved on it, and the frame then has to
-pass the map filter. In the first half of Chelsea 3-2 Arsenal, for example, the broadcast is 47.7 minutes, the
-wide live view 34.4, frames with a camera solve 19.0 and frames on the map 11.7. The camera solve holds on
-some views more than others. On Man City 2-1 Liverpool the picture is centred on the middle third in 44% of
-frames with a camera solve but in 17% of frames that pass the filter, so the map under-counts the middle third
-there.
+2-1 Liverpool. Across all seven matches, players are placed on the pitch on 100.5 minutes. Three steps each
+remove time: only the wide shot of live play is mapped, the camera has to be solved on it, and the frame then
+has to pass the map filter. In the first half of Chelsea 3-2 Arsenal, for example, the broadcast is 47.7
+minutes, the wide live view 34.4, frames with a camera solve 19.0 and frames on the map 11.7. The camera solve
+holds on some views more than others. On Man City 2-1 Liverpool the picture is centred on the middle third in
+44% of frames with a camera solve but in 17% of frames that pass the filter, so the map under-counts the
+middle third there.
 
 ### Why has position accuracy in metres not been scored, and what would it take?
 
@@ -142,10 +145,11 @@ average position sits nearer to where the play was than a stadium tracking syste
 
 ### Can it run live?
 
-Not yet. It processes recorded matches and has not been run live. The main chain took between 55 and 130
-minutes per full broadcast, not counting the camera solves and the ball network, which ran separately; the
-hardware was not recorded. Speeding it up toward live use is on the list of next steps, and I have no live
-result to show.
+Not yet. It processes recorded matches and has not been run live. On the earlier runs that made these matches,
+the main chain took between 55 and 130 minutes per full broadcast, not counting the camera solves and the ball
+network, which ran separately; the hardware was not recorded. The football page gives a later, separate timing
+of finding, following and sorting the players on one broadcast. Speeding it up toward live use is on the list
+of next steps, and I have no live result to show.
 
 ### What would you do first with more time?
 
