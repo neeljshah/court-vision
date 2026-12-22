@@ -12,7 +12,7 @@ positions on the pitch. Figures and limits are copied from the football page.
 ## What goes in and what comes out
 
 I built a system that turns a Premier League TV broadcast into a pitch map of players by team, with the ball
-on 5 of 7 matches and shirt numbers and names on 3. I trained every network myself.
+on 5 of 7 matches and shirt numbers and names on 4. I trained every network myself.
 
 ## How the checks were made
 
@@ -35,7 +35,7 @@ a new broadcast.
 | Follow them | A tracker links each player from frame to frame within a camera shot. | Not scored on its own yet. |
 | Sort the teams | Kit colour sorts people into the two clubs and, where it can, the officials. | Not scored on its own yet. |
 | Work out the camera | The painted pitch lines show where the camera is pointing, so each player can be placed on a drawing of the pitch. | 82 of 90 checked frames with the drawn pitch lines on the painted lines. |
-| Read the shirts | A reader I trained finds shirt numbers, and the public team sheet gives the name. | 165 of 167 shirt numbers right, out of those the AI checker could read. |
+| Read the shirts | A reader I trained finds shirt numbers, and the public team sheet gives the name. | 212 of 215 shirt numbers right, out of those the AI checker could read. |
 | Find the ball | A separate network marks the ball. | 276 of 295 checked frames with the ball mark on the ball, over 5 matches. |
 
 ## Results
@@ -45,22 +45,24 @@ a new broadcast.
 | 7 | full broadcasts went in; players are found and placed on their wide main-camera shots |
 | 1.06 million | broadcast frames in the 7 matches |
 | 100.5 minutes | with players placed on the pitch map, across the 7 matches |
-| 165 of 167 | shirt numbers right, out of those the AI checker could read |
+| 212 of 215 | shirt numbers right, out of those the AI checker could read |
 | 511 of 556 | people found (92%) by the player detector in the one-time test below |
 | 82 of 90 | checked frames with the drawn pitch lines on the painted lines |
 | 276 of 295 | checked frames with the ball mark on the ball, over 5 matches |
-| 19 of 22 | starters shown by name for 30 seconds or more, best of three main matches |
+| 19 of 22 | starters named for 30 seconds or more, best of the four named matches |
 
 ### Shirt numbers right, out of those the checker could read
 
-The AI checker looked at 180 labelled tracks picked at random. It could read the shirt number on 167; my
-reader got 165 of those right.
+The AI checker looked at 240 labelled tracks picked at random. It could read the shirt number clearly on 215;
+my reader got 212 of those right. On Chelsea 5-0 Huddersfield only the first, strictest reads are shown and
+checked.
 
 | Match | Result |
 |---|---|
 | Man United 1-6 Man City | 56 of 58 |
 | Chelsea 3-2 Arsenal | 51 of 51 |
 | Man City 2-1 Liverpool | 58 of 58 |
+| Chelsea 5-0 Huddersfield | 47 of 48 |
 
 ### Does the drawn pitch line up with the real one? (30 random frames per match)
 
@@ -114,8 +116,8 @@ Each match is rounded to a tenth of a minute, so the rows can differ from the to
   not mapped.
 - A player keeps his name only until the TV picture cuts to another camera. After a cut he is a new dot, which
   gets a name again only if his shirt number is read again. Share of player dots with a name over the whole
-  match, counted frame by frame: 50% on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal and 44% on Man
-  City 2-1 Liverpool.
+  match, counted frame by frame: 50% on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal, 44% on Man City
+  2-1 Liverpool and 17% on Chelsea 5-0 Huddersfield.
 - Some team dots at the touchline are not players. In a random sample of 148 dots within a metre of the
   touchline, 114 were warm-up substitutes, stewards or assistant referees. The map leaves nearly all of these
   out, but the counts on this page still include them.
@@ -125,6 +127,9 @@ Each match is rounded to a tenth of a minute, so the rows can differ from the to
   takes about as long as the broadcast: 97.9 minutes for a 97.8-minute broadcast (measured once, with other
   jobs running). Finding the ball is the slow step: an estimated 6 hours a match at the rate I measured. A
   whole match, with the camera and ball steps, has not been timed from start to end.
+- On Chelsea 5-0 Huddersfield: fewer dots carry a name, because only the strictest shirt read is shown; its
+  half-time point is known only to within 5.5 minutes, so 36 named seconds near it are left out of average
+  positions.
 
 The [questions and answers](FOOTBALL_TRACKING_QA.md) give the matches and numbers behind the coverage, naming
 and camera limits.
@@ -139,6 +144,7 @@ and camera limits.
   them out of every count.
 - Have people check the same samples the AI readers checked.
 - More matches from more broadcasts and stadiums.
+- Retrain the shirt-number reader on reader labels and try the remaining matches again.
 - Faster stages and a faster machine, toward live use.
 - The same chain for other sports: see the tracking plan by sport.
 

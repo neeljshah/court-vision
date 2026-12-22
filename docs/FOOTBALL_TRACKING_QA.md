@@ -62,13 +62,16 @@ filter does not catch every miss.
 
 ### How good is shirt-number reading?
 
-On the three main matches an AI reader saw eight crops from each of 180 labelled tracks drawn at random. It
-could read 167 and saw the claimed number on 165: 51 of 51 on Chelsea 3-2 Arsenal, 56 of 58 on Man United 1-6
-Man City and 58 of 58 on Man City 2-1 Liverpool. These are first reads by my number network. Each extra route
-to a number is checked on its own before use: on Chelsea 3-2 Arsenal the fainter reads (36 of 41), every-frame
-reads (37 of 46) and labels carried across a track break (22 of 25) all fell under the 90% bar fixed
-beforehand, so they are not used on their own. This check does not test whether a track switches player
-between crops; a separate look at the crops on Man United 1-6 Man City found 1 switch and 3 unsure out of 60.
+On the four matches with names an AI reader saw eight crops from each of 240 labelled tracks drawn at random.
+It could read the number clearly on 215 and saw the claimed number on 212: 51 of 51 on Chelsea 3-2 Arsenal, 56
+of 58 on Man United 1-6 Man City, 58 of 58 on Man City 2-1 Liverpool and 47 of 48 on Chelsea 5-0 Huddersfield.
+These are first reads by my number network. On Chelsea 5-0 Huddersfield the first check, with all label types,
+did not meet the bar when reads with some doubt were counted as readable, so only first reads are shown there,
+checked on a fresh draw. On the first three each extra route to a number is checked on its own before use: on
+Chelsea 3-2 Arsenal the fainter reads (36 of 41), every-frame reads (37 of 46) and labels carried across a
+track break (22 of 25) all fell under the 90% bar fixed beforehand, so they are not used on their own. This
+check does not test whether a track switches player between crops; a separate look at the crops on Man United
+1-6 Man City found 1 switch and 3 unsure out of 60.
 
 ### How good is the ball detection, and on which matches?
 
@@ -87,9 +90,11 @@ A track never crosses a camera cut: after every cut each player starts a new tra
 when his shirt number is read again (or, on one match, when a label is carried across a short break inside one
 shot). The club and the name then come from the line-up that the read number fits. Because players are
 followed in short spells, few dots carry a name: counted frame by frame over the whole match, 50% of player
-dots on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal and 44% on Man City 2-1 Liverpool. On Man United
-1-6 Man City, 19 of 22 starters are named for 30 seconds or more; on the other two main matches it is 17 of
-22. Goalkeepers are not resolved yet.
+dots on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal, 44% on Man City 2-1 Liverpool and 17% on Chelsea
+5-0 Huddersfield, where only the strictest read is shown. On Man United 1-6 Man City, 19 of 22 starters are
+named for 30 seconds or more; on Chelsea 3-2 Arsenal and Man City 2-1 Liverpool it is 17 of 22, and on Chelsea
+5-0 Huddersfield 8 of 22. On that match the half-time point is known only to within 5.5 minutes, so 36 named
+seconds near it are left out of average positions. Goalkeepers are not resolved yet.
 
 ## Where it breaks
 
