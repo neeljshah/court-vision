@@ -35,7 +35,7 @@ a new broadcast.
 | Follow them | A tracker links each player from frame to frame within a camera shot. | Not scored on its own yet. |
 | Sort the teams | Kit colour sorts people into the two clubs and, where it can, the officials. | Not scored on its own yet. |
 | Work out the camera | The painted pitch lines show where the camera is pointing, so each player can be placed on a drawing of the pitch. | 82 of 90 checked frames with the drawn pitch lines on the painted lines. |
-| Read the shirts | A reader I trained finds shirt numbers, and the public team sheet gives the name. | 212 of 215 shirt numbers right, out of those the AI checker could read. |
+| Read the shirts | A reader I trained finds shirt numbers, and the public team sheet gives the name. | 212 of 215 first-read shirt numbers right, out of those the AI checker could read. |
 | Find the ball | A separate network marks the ball. | 276 of 295 checked frames with the ball mark on the ball, over 5 matches. |
 
 ## Results
@@ -45,17 +45,20 @@ a new broadcast.
 | 7 | full broadcasts went in; players are found and placed on their wide main-camera shots |
 | 1.06 million | broadcast frames in the 7 matches |
 | 100.5 minutes | with players placed on the pitch map, across the 7 matches |
-| 212 of 215 | shirt numbers right, out of those the AI checker could read |
+| 212 of 215 | first-read shirt numbers right, out of those the AI checker could read |
 | 511 of 556 | people found (92%) by the player detector in the one-time test below |
 | 82 of 90 | checked frames with the drawn pitch lines on the painted lines |
 | 276 of 295 | checked frames with the ball mark on the ball, over 5 matches |
 | 19 of 22 | starters named for 30 seconds or more, best of the four named matches |
 
-### Shirt numbers right, out of those the checker could read
+### First-read shirt numbers right, out of those the checker could read
 
-The AI checker looked at 240 labelled tracks picked at random. It could read the shirt number clearly on 215;
-my reader got 212 of those right. On Chelsea 5-0 Huddersfield only the first, strictest reads are shown and
-checked.
+The AI checker looked at 240 labelled tracks picked at random from the first reads (the number my reader gives
+a track the first time it reads it). It could read the shirt number clearly on 215; my reader got 212 of those
+right. On Chelsea 5-0 Huddersfield only the first, strictest reads are shown and checked. The older matches
+also show other kinds of label. Each kind was checked the same way on its own and passed the 90% bar: fainter
+reads 94 of 102 and reads of every frame 160 of 166; labels carried across a short gap 33 of 34 (only 34 of
+100 strips could be read); labels where two routes agree 45 of 46.
 
 | Match | Result |
 |---|---|

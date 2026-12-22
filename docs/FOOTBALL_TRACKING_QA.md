@@ -67,11 +67,17 @@ It could read the number clearly on 215 and saw the claimed number on 212: 51 of
 of 58 on Man United 1-6 Man City, 58 of 58 on Man City 2-1 Liverpool and 47 of 48 on Chelsea 5-0 Huddersfield.
 These are first reads by my number network. On Chelsea 5-0 Huddersfield the first check, with all label types,
 did not meet the bar when reads with some doubt were counted as readable, so only first reads are shown there,
-checked on a fresh draw. On the first three each extra route to a number is checked on its own before use: on
-Chelsea 3-2 Arsenal the fainter reads (36 of 41), every-frame reads (37 of 46) and labels carried across a
-track break (22 of 25) all fell under the 90% bar fixed beforehand, so they are not used on their own. This
-check does not test whether a track switches player between crops; a separate look at the crops on Man United
-1-6 Man City found 1 switch and 3 unsure out of 60.
+checked on a fresh draw. That draw used new tracks, but 5 of its player-and-shot pairs also appear in the
+first draw, so the two draws are not fully independent. The first three matches also show other label types,
+and each extra route was checked on its own, on strips drawn only from that type, counting clear reads only:
+on Man United 1-6 Man City and Man City 2-1 Liverpool the fainter reads (94 of 102) and the every-frame reads
+(160 of 166, which includes a later check of labels added after the camera refit); on Man City 2-1 Liverpool
+labels carried across a short gap (33 of 34, with only 34 of 100 strips readable); on Chelsea 3-2 Arsenal
+labels where two routes agree (45 of 46). Each passed the 90% bar fixed beforehand. On Chelsea 3-2 Arsenal the
+fainter reads (36 of 41), every-frame reads (37 of 46) and labels carried across a track break (22 of 25) all
+fell under that bar, so they are not used on their own. This check does not test whether a track switches
+player between crops; a separate look at the crops on Man United 1-6 Man City found 1 switch and 3 unsure out
+of 60.
 
 ### How good is the ball detection, and on which matches?
 
