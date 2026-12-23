@@ -6357,7 +6357,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Harden averaged 8.7 assists and 21.7 points per 36 minutes across the seasons covered across 219 games. His 42.4 percent field-goal mark reflects a heavy three-point and drawn-foul diet the raw rate does not separate, and he stays reliable at the line at 87.7 percent.",
+    "answer": "Harden averaged 8.7 assists and 21.7 points per 36 minutes over 219 games in the seasons covered. His 42.4 percent field-goal mark reflects a heavy three-point and drawn-foul diet the raw rate does not separate, and he stays reliable at the line at 87.7 percent.",
     "source_artifact": "webapp/public/data/insights/entities/nba_players/james_harden.json",
     "as_of": "2026-04-12"
    },
@@ -6986,7 +6986,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Pooled over three seasons and 870 team pairings, Atlanta versus Indiana is the highest-scoring matchup at a mean of 255.7 combined points over 10 meetings, while Charlotte versus Portland is the lowest at 197.0 -- a 58-point gap between the league's fastest and slowest recurring games. This describes games already played, not a forecast of any future meeting, and it is not a home/away split.",
+    "answer": "Pooled over three seasons and 435 team pairings, Atlanta versus Indiana is the highest-scoring matchup at a mean of 255.7 combined points over 10 meetings, while Charlotte versus Portland is the lowest at 197.0 -- a gap of 58.7 points. This describes games already played, not a forecast of any future meeting, and it is not a home/away split.",
     "source_artifact": "webapp/public/data/insights/nba_matchup_grid.json",
     "as_of": "through 2026-04-12 (2023-24 to 2025-26)"
    },
@@ -7438,7 +7438,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/the-loop walks the cycle from claim to verdict: propose, gate, record, retract. The ledgers behind it are public too -- 287 tested mechanisms at /analytics/m/mechanism_survival and /analytics/m/fwd_claim_scoreboard, and the failures at /analytics/m/reject_graveyard.",
+    "answer": "/analytics/the-loop walks the cycle from claim to verdict: propose, gate, record, retract. The ledgers behind it are public too -- 287 mechanism rows at /analytics/m/mechanism_survival and /analytics/m/fwd_claim_scoreboard, and the failures at /analytics/m/reject_graveyard.",
     "source_artifact": "webapp/public/data/showcase/mechanism_ledger_export.json",
     "as_of": "unknown"
    },
@@ -7800,7 +7800,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/about covers the project and the person directing it, and /analytics/m/agent_fleet_history has the numbers: 3,224 commits between 2026-03-09 and 2026-07-22, 95.75% agent-authored. That share can no longer be recounted from git log, because a later history rewrite changed the author names. The narrative version is at /analytics/explainers/how-ai-agents-built-this. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
+    "answer": "/analytics/about covers the project and the person directing it, and /analytics/m/agent_fleet_history has the numbers: 3,224 commits between 2026-03-09 and 2026-07-22, 95.75% agent-authored; that share can no longer be recounted from git log, because a later history rewrite changed the author names. The narrative version is at /analytics/explainers/how-ai-agents-built-this. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
     "source_artifact": "webapp/public/data/showcase/agent_fleet_history.json",
     "as_of": "2026-07-22"
    },
@@ -7919,7 +7919,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/mechanism_survival and /analytics/m/fwd_claim_scoreboard between them cover 287 tested mechanisms and 259 claim families -- 121 verified, 99 null, 28 not-testable, 7 retracted and 4 provisional. /analytics/m/honesty_exhibit is the summary view, where nulls outnumber confirms 2.1 to 1.",
+    "answer": "/analytics/m/mechanism_survival and /analytics/m/fwd_claim_scoreboard between them cover 287 mechanism rows and 259 claim families -- 121 verified, 99 null, 28 not-testable, 7 retracted and 4 provisional. /analytics/m/honesty_exhibit is the summary view, where nulls outnumber confirms 2.1 to 1.",
     "source_artifact": "webapp/public/data/showcase/fwd_claim_scoreboard.json",
     "as_of": "2026-07-11"
    },

@@ -149,7 +149,7 @@
       "alt_phrasings": ["Tell me about James Harden", "Does Harden pass or score more?", "Harden scoring vs playmaking"],
       "a": {
         "status": "ok",
-        "answer": "Harden averaged 8.7 assists and 21.7 points per 36 minutes across the seasons covered across 219 games. His 42.4 percent field-goal mark reflects a heavy three-point and drawn-foul diet the raw rate does not separate, and he stays reliable at the line at 87.7 percent.",
+        "answer": "Harden averaged 8.7 assists and 21.7 points per 36 minutes over 219 games in the seasons covered. His 42.4 percent field-goal mark reflects a heavy three-point and drawn-foul diet the raw rate does not separate, and he stays reliable at the line at 87.7 percent.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/james_harden.json",
         "as_of": "2026-04-12"
       },
@@ -469,7 +469,7 @@
       "alt_phrasings": ["Highest scoring NBA matchup", "Fastest and slowest team pairings", "Which head-to-head goes over the most?"],
       "a": {
         "status": "ok",
-        "answer": "Pooled over three seasons and 870 team pairings, Atlanta versus Indiana is the highest-scoring matchup at a mean of 255.7 combined points over 10 meetings, while Charlotte versus Portland is the lowest at 197.0 -- a 58-point gap between the league's fastest and slowest recurring games. This describes games already played, not a forecast of any future meeting, and it is not a home/away split.",
+        "answer": "Pooled over three seasons and 435 team pairings, Atlanta versus Indiana is the highest-scoring matchup at a mean of 255.7 combined points over 10 meetings, while Charlotte versus Portland is the lowest at 197.0 -- a gap of 58.7 points. This describes games already played, not a forecast of any future meeting, and it is not a home/away split.",
         "source_artifact": "webapp/public/data/insights/nba_matchup_grid.json",
         "as_of": "through 2026-04-12 (2023-24 to 2025-26)"
       },
