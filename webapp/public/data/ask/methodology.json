@@ -275,7 +275,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "1.107 nulls or worse per confirmation on the claim-family scoreboard: 121 confirms against 134 nulls-or-worse out of 259 families. That ratio is presented as the product, on the reasoning that a system that only ever confirmed would not be credible.",
+    "answer": "1.107 nulls or worse per confirmation on the claim-family scoreboard: 121 confirms against 134 nulls-or-worse (99 null, 28 not testable, 7 retracted) out of 259 families. That ratio is presented as the product, on the reasoning that a system that only ever confirmed would not be credible.",
     "source_artifact": "webapp/public/data/showcase/fwd_claim_scoreboard.json",
     "as_of": "2026-07-11"
    },

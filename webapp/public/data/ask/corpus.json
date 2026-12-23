@@ -2674,7 +2674,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "1.107 nulls or worse per confirmation on the claim-family scoreboard: 121 confirms against 134 nulls-or-worse out of 259 families. That ratio is presented as the product, on the reasoning that a system that only ever confirmed would not be credible.",
+    "answer": "1.107 nulls or worse per confirmation on the claim-family scoreboard: 121 confirms against 134 nulls-or-worse (99 null, 28 not testable, 7 retracted) out of 259 families. That ratio is presented as the product, on the reasoning that a system that only ever confirmed would not be credible.",
     "source_artifact": "webapp/public/data/showcase/fwd_claim_scoreboard.json",
     "as_of": "2026-07-11"
    },
@@ -6660,7 +6660,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "A frozen, untuned box-score value index puts Nikola Jokic on top at 30.86 points of value per 36 minutes, ahead of Giannis Antetokounmpo (27.558) and Victor Wembanyama (26.261), pooled over 77,744 rows and ranking the 501 players past the 750-minute floor. Recovering the consensus star order from weights fixed in advance is a sanity check on the box-score data, not a claim to reproduce RAPM, EPM, or BPM. Accented names split across two IDs upstream, so Jokic can appear twice in the top rows.",
+    "answer": "A frozen, untuned box-score value index puts Nikola Jokic on top at 30.86 points of value per 36 minutes, ahead of Giannis Antetokounmpo (27.558) and Victor Wembanyama (26.261), pooled over 77,744 rows and ranking the 501 player ids past the 750-minute floor. Recovering the consensus star order from weights fixed in advance is a sanity check on the box-score data, not a claim to reproduce RAPM, EPM, or BPM. Accented names split across two ids upstream, so Jokic, Doncic and Valanciunas each appear twice in the top 30, and 501 counts player ids, not people.",
     "source_artifact": "webapp/public/data/insights/box_value_index.json",
     "as_of": "2023-24 through 2025-26"
    },

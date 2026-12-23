@@ -303,7 +303,7 @@
       "alt_phrasings": ["Best players by box value", "Box value index leaders", "Who ranks highest on raw box production?"],
       "a": {
         "status": "ok",
-        "answer": "A frozen, untuned box-score value index puts Nikola Jokic on top at 30.86 points of value per 36 minutes, ahead of Giannis Antetokounmpo (27.558) and Victor Wembanyama (26.261), pooled over 77,744 rows and ranking the 501 players past the 750-minute floor. Recovering the consensus star order from weights fixed in advance is a sanity check on the box-score data, not a claim to reproduce RAPM, EPM, or BPM. Accented names split across two IDs upstream, so Jokic can appear twice in the top rows.",
+        "answer": "A frozen, untuned box-score value index puts Nikola Jokic on top at 30.86 points of value per 36 minutes, ahead of Giannis Antetokounmpo (27.558) and Victor Wembanyama (26.261), pooled over 77,744 rows and ranking the 501 player ids past the 750-minute floor. Recovering the consensus star order from weights fixed in advance is a sanity check on the box-score data, not a claim to reproduce RAPM, EPM, or BPM. Accented names split across two ids upstream, so Jokic, Doncic and Valanciunas each appear twice in the top 30, and 501 counts player ids, not people.",
         "source_artifact": "webapp/public/data/insights/box_value_index.json",
         "as_of": "2023-24 through 2025-26"
       },
