@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Receipt } from "@/components/analytics/Receipt";
 import type { Distribution, PitchMix } from "@/lib/analytics/entityMeasurements";
+import { PitchTypeShares } from "./PitchTypeShares";
 
 type Props = Pick<Distribution, "label" | "rows"> & {
   mix: PitchMix;
@@ -41,5 +42,6 @@ export function PitchMixTable({ label, rows, mix, sourceArtifact, asOf }: Props)
       ? "Statcast groups called strikes, swinging strikes and fouls under Strike. This snapshot cannot separate them."
       : "The count is measured before the pitch. The pitcher is ahead when strikes outnumber balls and behind when balls outnumber strikes."}</p>
     <Receipt sourceArtifact={sourceArtifact} asOf={asOf} n={pitches} verdict="descriptive_only" label={`${label} distribution`} />
+    {mix.pitchType && pitches && <PitchTypeShares type={mix.pitchType} pitches={pitches} shares={shares} asOf={asOf} />}
   </section>;
 }

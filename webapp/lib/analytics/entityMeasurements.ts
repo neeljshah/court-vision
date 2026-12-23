@@ -20,7 +20,7 @@ type RankCounts = { lower: number; same: number; higher: number };
 type Rank = { percentile?: number; nRanked?: number; counts?: RankCounts; percentileUnavailable?: boolean };
 export type ScalarMeasurement = Rank & { key: string; label: string; value: string; unit?: string; publishedRank?: boolean; note?: string };
 export type PitchCountSummary = { pitches: number; strikeTotals: Array<number | null> };
-export type PitchMix = { categories: ReadonlyArray<readonly [string, string]>; pitches?: number; outcome: boolean };
+export type PitchMix = { categories: ReadonlyArray<readonly [string, string]>; pitches?: number; outcome: boolean; pitchType?: string };
 export type Distribution = { key: string; label: string; rows: Array<{ key: string; share: number }>; pitchCount?: PitchCountSummary; pitchMix?: PitchMix };
 export type UnavailableMeasurement = { key: string; label: string; floor?: string };
 export type MeasurementTable =
@@ -74,7 +74,8 @@ function pitchMixDistribution(entry: EntityEntry, { key, label }: AtlasFieldDefi
   if (!rows.length) return null;
   const n = entry.key_numbers.n_pitches;
   const pitches = typeof n === "number" && Number.isSafeInteger(n) && n > 0 ? n : undefined;
-  return { key, label, rows, pitchMix: { categories, pitches, outcome } };
+  const pitchType = !outcome ? entry.entity?.match(/^pitch_type:([A-Z]+)$/)?.[1] : undefined;
+  return { key, label, rows, pitchMix: { categories, pitches, outcome, pitchType } };
 }
 
 function pitchDistribution(entry: EntityEntry, field: AtlasFieldDefinition): Distribution | null {

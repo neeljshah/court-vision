@@ -2,13 +2,13 @@
  "slug": "st",
  "pack": "mlb_pitch",
  "display_name": "Sweeper (ST)",
- "one_liner": "The sweeper is thrown to put hitters away, not to catch up: 36.9% of sweepers in 2025 came with the pitcher ahead in the count, only 18.7% when behind.",
+ "one_liner": "In this 2025 Statcast sample, 44.4% of sweepers came on even counts, 36.9% with the pitcher ahead and 18.7% with the pitcher behind.",
  "three_things": [
-  "A putaway-leaning breaker: 36.9% ahead, 18.7% behind, 44.4% even.",
-  "The slowest of the four pitches profiled here: median 82.7 mph across 52,681 thrown (7.6% of all pitches).",
-  "It nearly vanishes on 3-0 (0.09%) and concentrates in two-strike counts like 0-2 (9.58%)."
+  "Pitchers threw 52,681 sweepers, or 7.6% of all pitches in the sample.",
+  "The median sweeper speed was 82.7 mph.",
+  "Of all sweepers, 9.58% came on 0-2 and 0.09% on 3-0."
  ],
- "context_note": "Descriptive only, over a single 2025 Statcast pull. The count shares are of this pitch's OWN usage (what share of sweepers fall in each count/leverage class), not the share of any count that is a sweeper. The strike bucket merges called, swinging, and foul strikes (no per-pitch swing/take in this corpus), so it is not a whiff rate. 'Slowest of these four' is scoped to the four pitch types written up in this pack. Not a prediction; descriptive only.",
+ "context_note": "The count percentages here use all sweepers in this sample. The data show the count before the pitch, but cannot establish the pitcher's intent. The strike category combines called strikes, swinging strikes and fouls, so it cannot measure whiffs separately.",
  "cited": [
   {
    "path": "webapp/public/data/showcase/atlas_mlb_pitch_manifest.json",

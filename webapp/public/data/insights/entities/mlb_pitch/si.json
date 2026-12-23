@@ -2,13 +2,13 @@
  "slug": "si",
  "pack": "mlb_pitch",
  "display_name": "Sinker (SI)",
- "one_liner": "The sinker is a get-me-over strike pitch: 32.7% of all sinkers in 2025 were thrown with the pitcher behind in the count, more than the 20.3% thrown when ahead.",
+ "one_liner": "Of the 107,136 sinkers in this 2025 Statcast sample, 32.7% came with the pitcher behind in the count and 20.3% with the pitcher ahead.",
  "three_things": [
-  "It leans opposite to the splitter -- thrown more when behind (32.7%) than ahead (20.3%), a pitch used to steal a strike.",
-  "A first-pitch staple: 31.3% of all sinkers came on 0-0.",
-  "The highest in-play rate of the four pitches profiled here -- 21.1% -- fitting a contact-inducing pitch; 107,136 thrown, median 94.0 mph."
+  "Pitchers threw 31.3% of their sinkers on 0-0.",
+  "The median sinker speed was 94.0 mph.",
+  "Batters put 21.1% of sinkers in play."
  ],
- "context_note": "Descriptive only, over a single 2025 Statcast pull. The count shares are of this pitch's OWN usage (what share of sinkers fall in each count/leverage class), not the share of any count that is a sinker. The strike bucket merges called, swinging, and foul strikes, so it is not a whiff rate; in-play is the batted-ball share. 'Highest in-play of these four' is scoped to the four pitch types written up in this pack. Not a prediction; descriptive only.",
+ "context_note": "The count percentages here use all sinkers in this sample. The data show the count before the pitch, but cannot establish the pitcher's intent. The strike category combines called strikes, swinging strikes and fouls, so it cannot measure whiffs separately.",
  "cited": [
   {
    "path": "webapp/public/data/showcase/atlas_mlb_pitch_manifest.json",

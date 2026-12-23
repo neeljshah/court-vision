@@ -239,7 +239,7 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 40, alignItems: "flex-start" }}>
         <div style={{ flex: "3 1 440px", minWidth: 0 }}>
-          <EntityMeasurements measurements={measurements} sourceArtifact={`${REPO}/${pack.manifest}`} asOf={asOf || undefined} />
+          <EntityMeasurements measurements={measurements} sourceArtifact={`${REPO}/${pack.manifest}`} asOf={params.pack === "mlb_pitch" ? entry.as_of : asOf || undefined} />
           {measurements.scalars.some((item) => typeof item.percentile === "number") ? <div style={{ marginTop: 10, fontSize: 13, color: "var(--ink-3)" }}>
             {rankContext} Higher ranks do not imply better performance. <Receipt sourceArtifact={`${REPO}/${rankSource}`}
               asOf={pitchRanks ? asOf || undefined : pctPack?.generatedAt} dateKind={pitchRanks ? "source" : "snapshot"} verdict="descriptive_only" label="percentile ranks" />

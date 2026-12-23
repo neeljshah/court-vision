@@ -2,13 +2,13 @@
  "slug": "fs",
  "pack": "mlb_pitch",
  "display_name": "Splitter (FS)",
- "one_liner": "The splitter is a putaway pitch: 42.7% of all splitters in 2025 were thrown with the pitcher ahead in the count, versus just 18.4% when behind.",
+ "one_liner": "In this 2025 Statcast sample, 42.7% of splitters came with the pitcher ahead in the count and 18.4% with the pitcher behind.",
  "three_things": [
-  "The biggest ahead-vs-behind tilt of the four pitches profiled here: 42.7% ahead, only 18.4% behind.",
-  "A relatively rare, slow offering: 22,473 thrown (3.24% of all pitches), median 86.3 mph.",
-  "It nearly vanishes on 3-0 (0.1% of splitters) and clusters in two-strike counts like 0-2 (10.52%)."
+  "Pitchers threw 22,473 splitters, or 3.24% of all pitches in the sample.",
+  "The median splitter speed was 86.3 mph.",
+  "Of all splitters, 10.52% came on 0-2 and 0.1% on 3-0."
  ],
- "context_note": "Descriptive only, over a single 2025 Statcast pull. The count shares are of this pitch's OWN usage (what share of splitters fall in each count), not the share of any count that is a splitter. The strike bucket merges called, swinging, and foul strikes (no per-pitch swing/take in this corpus), so it is not a whiff rate. 'Biggest tilt of these four' is scoped to the four pitch types written up in this pack. Not a prediction; descriptive only.",
+ "context_note": "The count percentages here use all splitters in this sample. The data show the count before the pitch, but cannot establish the pitcher's intent. The strike category combines called strikes, swinging strikes and fouls, so it cannot measure whiffs separately.",
  "cited": [
   {
    "path": "webapp/public/data/showcase/atlas_mlb_pitch_manifest.json",

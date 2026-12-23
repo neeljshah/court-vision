@@ -107,7 +107,9 @@ it("names all three published CH distributions and gives each a local source rec
     expect(section).toHaveTextContent("2025-09-28");
     if (label === "Pitch share by count state") expect(section).toHaveTextContent("n=71270");
   }
-  expect(screen.getAllByRole("table")).toHaveLength(3);
+  expect(screen.getAllByRole("table", { name: / distribution$/ })).toHaveLength(3);
+  fireEvent.click(screen.getByText("How often was CH thrown in each count group?"));
+  expect(screen.getByRole("table", { name: "CH shares by pre-pitch count group" })).toBeVisible();
 });
 
 it("names velocity and calibration bucket tables and keeps their receipts scoped", () => {
