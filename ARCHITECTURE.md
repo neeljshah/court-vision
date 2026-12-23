@@ -1,5 +1,7 @@
 # CourtVision — System Architecture
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](REPRODUCE.md).
+
 > End-to-end technical map of the platform. For the recruiter-facing evidence narrative see
 > [`docs/JOB_EVIDENCE_PACKET.md`](docs/JOB_EVIDENCE_PACKET.md). For validated metrics see
 > [`docs/ML_MODELS.md`](docs/ML_MODELS.md). For the CV pipeline deep-dive see
@@ -221,7 +223,7 @@ src/features/feature_engineering.py
 Model Stack  (see docs/ML_MODELS.md for full inventory)
   ├─ Tier 1 — PREGAME
   │    ├─ 7 prop models (XGB/LGB/MLP NNLS stack, q50 primary)
-  │    │   MAE: PTS ~4.83 | REB ~1.92 | AST ~1.39 | FG3M ~0.89 (re-measured 2026-07-20; was 4.58/1.90/1.34/0.88)
+  │    │   MAE: PTS ~4.83 | REB ~1.92 | AST ~1.39 | FG3M ~0.89 (re-measured 2026-07-20; separate OOF measurement 4.58/1.90/1.34/0.88)
   │    ├─ Win-prob: 5-way NNLS (XGBoost + logistics)
   │    │   0.709 acc / 0.193 Brier (3-fold walk-forward)
   │    └─ Game-level: total, spread, blowout, pace, first-half
@@ -249,7 +251,7 @@ src/prediction/betting_portfolio.py
   └─ Drawdown circuit breakers + isotonic win-prob override
         │
         ▼
-api/main.py  (~99 endpoints, 11 routers)
+api/main.py  (~99 endpoints, 12 routers)
   ├─ REST: props, predictions, win-prob, devig, CLV, analytics
   ├─ SSE: /sse/live_edges (cross-book arb stream)
   └─ WebSocket: live win-prob feed
@@ -361,7 +363,7 @@ remaining 62% couples to NBA API structures.
 The planned architecture separates this into:
 
 ```
-kernel/            ← sport-blind (38% of current code, today)
+kernel/            ← planned home of the sport-blind code (38% of the codebase)
   ├─ loop/         ← discovery, gate, wiring, ledger
   ├─ calibration/  ← walk_forward, conformal, calibration, Kelly
   ├─ decision/     ← gate chain, EV floor
@@ -376,10 +378,13 @@ domains/
 
 ### Realized today — `kernel/` + `domains/<sport>/`, twelve adapters
 
-The direction above is now built. Twelve domain adapters (`baseball_intl`,
+The adapter side of the direction above is now built. The `kernel/` package itself is only partly
+filled: today it holds the configuration schemas, the conformance and golden-set kit and the proof
+metrics, and its other packages (loop, calibration, decision, sim_framework and the rest) are empty
+placeholders for code that has not been moved there yet. Twelve domain adapters (`baseball_intl`,
 `baseball_kbo`, `baseball_npb`, `basketball_nba`, `basketball_wnba`,
 `cross_sport_market`, `mlb`, `nfl`, `soccer`, `soccer_intl`, `tennis`, `wnba`)
-run on one sport-blind kernel; several of the newer ones are thin census-only
+share one sport-blind contract; several of the newer ones are thin census-only
 predictors rather than full CV-backed systems. Each domain
 exposes a `predictor.py` with a pregame surface (`predict` / `to_jd`) and an
 in-game repricer (`predict_live`), and one calibrated win-prob per sport anchors
@@ -470,7 +475,7 @@ graph TD
 | Settlement | `src/prediction/settlement_engine.py` |
 | Loop orchestration | `src/loop/orchestrator.py` — `Orchestrator` |
 | Ship gate | `src/loop/gate.py` — `gate.evaluate()` |
-| API serving | `api/main.py` (11 routers included here) |
+| API serving | `api/main.py` (12 routers included here) |
 | Possession MC | `src/prediction/possession_simulator.py` |
 | Walk-forward harness | `src/prediction/walk_forward_backtester.py` |
 
@@ -482,7 +487,7 @@ graph TD
 |--------|--------|-------|
 | NBA Stats API | `src/data/nba_api_collector.py` | Live (569 gamelogs, 221K shots) |
 | The Odds API | `src/data/odds_collector.py` | Live (6 books) |
-| Pinnacle CLV | `src/prediction/betting_portfolio.py` | Scaffolded — historical archive starts Oct 2026 |
+| Pinnacle CLV | `src/prediction/betting_portfolio.py` | Scaffolded — no Pinnacle-close reading exists as of 2026-10-19 (docs/KNOWN_LIMITATIONS.md) |
 | Injury feeds | `src/data/injury_collector.py` | Live (ESPN + NBA official) |
 | RunPod GPU | `scripts/launch_multigpu.sh` | Operational |
 | B2 object storage | `scripts/sync_remote.py` | Active |

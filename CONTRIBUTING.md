@@ -12,7 +12,7 @@ This project combines computer vision, data engineering, statistical modeling, a
 
 This repository was built by one person directing coding agents. The owner set the goals, the validation rules, and the acceptance bars; agents wrote most of the code, tests, and documentation, and a second agent reviewed each landed change against those bars. Counted from git log at commit 4f033b5a5 on 2026-10-21, 1,620 of the 6,556 commits on the public master branch (24.7%) carry a Co-Authored-By trailer naming Claude or Codex (`git rev-list --count 4f033b5a5`; `git log 4f033b5a5 -i --grep='^Co-Authored-By:.*\(Claude\|Codex\)' --format=%H | wc -l`). The true agent-authored share is higher, because older and automated commits carry no trailer. One person directed, reviewed, and is accountable for every change; most lines were not hand-written, and nothing here claims otherwise. What the owner owns is the specification, the leak-free evaluation design, and the decisions to keep, reject, or retract results.
 
-Retractions are part of the audit trail, not something hidden. The full tree holds 157 retract or revert commits, and 23% of public commits mention fix, revert, or retract. Find them with `git log -i --grep="retract\|revert" --oneline`. The system is a calibrated forecaster, not a profit claim. Every number links to a committed artifact; start from [EVIDENCE.md](EVIDENCE.md).
+Retractions are part of the audit trail, not something hidden. The full tree holds 157 retract or revert commits, and 23% of public commits mention fix, revert, or retract. Find them with `git log -i --grep="retract\|revert" --oneline` (this needs the full history, not a shallow clone). The system is a calibrated forecaster, not a profit claim. Every number links to a committed artifact; start from [EVIDENCE.md](EVIDENCE.md).
 
 Note: some non-master branches and older commits predate the public/private split (2026-09-17) and still contain earlier engine and working files; the maintained public tree is `master`, and the full engine lives in a private repository.
 
@@ -26,9 +26,19 @@ Note: some non-master branches and older commits predate the public/private spli
 
 ## Development Setup
 
+On the public tree:
+
 ```bash
-git clone https://github.com/neeljshah/court-vision.git
+git clone --depth 1 https://github.com/neeljshah/court-vision.git
 cd court-vision
+pip install "numpy>=1.24" "pandas>=2.0" "matplotlib>=3.8" pytest
+python scripts/platformkit/analytics_showcase/check_all.py
+python -m pytest scripts/platformkit/eval_gate/test_shin.py -q
+```
+
+On the private tree (these setup files and tests are not in the public repository):
+
+```bash
 conda create -n basketball_ai python=3.10 -y
 conda activate basketball_ai
 cp .env.example .env
@@ -38,7 +48,7 @@ pip install -r requirements-predictor.txt    # or: pip install -e .  -> cv-match
 # full NBA computer-vision lineage:
 # pip install -r requirements.txt
 
-# run tests PER FILE (never the unscoped full suite -- it freezes on a local box):
+# run tests PER FILE (the full suite at once is too heavy for a local machine):
 python -m pytest tests/test_ingame_leak_free.py -q
 ```
 
@@ -112,8 +122,8 @@ Any change that affects model output, features, or prediction logic must clear t
 ## Testing Expectations
 
 Run tests **per file** -- the unscoped full-suite collection (`pytest tests/`)
-freezes on a local box, so never run it. Run the file(s) covering your change,
-for example:
+is too heavy for a local machine, so never run it. Run the file(s) covering your
+change, for example (private tree; on the public tree use the setup block above):
 
 ```bash
 python -m pytest tests/test_ingame_leak_free.py -q

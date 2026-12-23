@@ -25,18 +25,18 @@ Stack: YOLOv8n → SIFT homography → Kalman+Hungarian → OSNet re-ID 512-dim 
 ## Read these first
 
 1. **[docs/JOB_EVIDENCE_PACKET.md](docs/JOB_EVIDENCE_PACKET.md)** — honest, adversarially-audited account of every claim. Canonical truth source. Read this before forming any opinion about system capabilities.
-2. **[README.md](README.md)** — dense long-form: architecture, methodology, walk-forward tables, reproducibility.
+2. **[README.md](README.md)** — the short front door: results table, how to verify, repository map.
 3. **[docs/PLATFORM.md](docs/PLATFORM.md)** — multi-sport kernel/adapter architecture direction.
 4. **[docs/INTELLIGENCE.md](docs/INTELLIGENCE.md)** — manifest of the 151 artifact files between CV tracking and the prediction models.
 
-**Skip on first pass:** `docs/architecture/*` and walking `src/prediction/` (~130 modules). Only ~12 of those modules are runtime load-bearing — the list is in [README.md](README.md).
+**Skip on first pass:** `docs/architecture/*` and walking `src/prediction/` (~130 modules). Those modules are in the private repository, not in this tree.
 
 ---
 
 ## Honest numbers (leak-free, retracted headlines documented)
 
 - **CV pipeline:** broadcast video → court coordinates at **~$0.10/game** on a consumer RTX 4060
-- **Prop MAE:** PTS ~4.83 / REB ~1.92 / AST ~1.39 / FG3M ~0.89 (walk-forward, re-measured 2026-07-20 on the grown corpus; earlier smaller-corpus figures were 4.58/1.90/1.34/0.88)
+- **Prop MAE:** PTS ~4.83 / REB ~1.92 / AST ~1.39 / FG3M ~0.89 (20,354-row chronological holdout, re-measured 2026-07-20; the separate walk-forward out-of-fold measurement reads 4.58/1.90/1.34/0.88)
 - **Win-prob:** 0.709 accuracy / 0.193 Brier (walk-forward, leak-free)
 - **Betting vs real closes:** market is efficient — break-even-minus-vig overall; no dollar/ROI edge is claimed (the earlier "AST ~+4–5%" durable-edge claim is RETRACTED 2026-07-21 — regime-dependent, broke in playoffs)
 - **In-play backtest 78%/+54%** -- RETRACTED as a result (docs/JOB_EVIDENCE_PACKET.md section 4): graded against an L5 line proxy, a model-quality ceiling only, never realized edge; no closing-line-value reading exists as of 2026-10-19 (packet section 5); zero real money placed
@@ -97,9 +97,9 @@ Most candidates are correctly rejected. A correct reject is not a failure — it
 
 ## Honest gaps (don't hide these)
 
-- CV scale-up is 7/80 full-feature games; `defender_distance=200.0` sentinel fix (ISSUE-022) is the blocker
+- The earlier basketball tracking pipeline is paused since 2026-09-17; no game passed its coordinate-quality audit ([docs/TRACKING.md](docs/TRACKING.md))
 - DraftKings / Caesars / MGM scrapers are IP-blocked; Pinnacle / FanDuel / Bovada / PrizePicks cover the rest
-- `sim_win_prob` polarity bug documented in `vault/Models/Polarity Bug Audit 2026-05-27.md` — gated, unpatched
+- `sim_win_prob` polarity bug documented in a private note — gated, unpatched
 - Multi-sport `kernel/` refactor is underway (sport-blind machinery split out of NBA-only code)
 
 Full gap inventory: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).

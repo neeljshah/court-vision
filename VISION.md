@@ -1,5 +1,7 @@
 # CourtVision — Where This Is Going
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](REPRODUCE.md).
+
 > A longer-form narrative on the product, the platform, and the honest intellectual
 > trajectory. Technical architecture: [ARCHITECTURE.md](ARCHITECTURE.md).
 > Start with the honest numbers: [docs/JOB_EVIDENCE_PACKET.md](docs/JOB_EVIDENCE_PACKET.md).
@@ -9,7 +11,7 @@
 ## What this is — and what it isn't
 
 CourtVision is an AI-native sports intelligence system. The current form is an NBA
-prediction engine: broadcast video → court-coordinate CV tracking → 80-artifact
+prediction engine: broadcast video → court-coordinate CV tracking → 151-file
 intelligence layer → calibrated player-game projections → a self-improving research loop
 that discovers, validates, ships, and retires signals.
 
@@ -19,15 +21,15 @@ project is what it *refused* to claim.
 Against real sportsbook closing lines, the prop models are roughly break-even-minus-vig.
 The market is efficient; the system confirms that, rather than hiding it behind inflated
 numbers. What survived adversarial self-audit: leak-free prop MAE of PTS ~4.83 / REB ~1.92
-/ AST ~1.39 / FG3M ~0.89 (re-measured 2026-07-20 on the grown corpus; earlier smaller-corpus
-figures were 4.58/1.90/1.34/0.88), win-probability accuracy 70.9% / Brier 0.193, and a
+/ AST ~1.39 / FG3M ~0.89 (20,354-row chronological holdout, re-measured 2026-07-20; the separate
+walk-forward out-of-fold measurement reads 4.58/1.90/1.34/0.88), win-probability accuracy 70.9% / Brier 0.193, and a
 broadcast-video CV pipeline that ran at ~$0.10–0.13 per game on a consumer GPU (the earlier basketball pipeline, paused since 2026-09-17). (The earlier
 "one durable ~+4–5% signal on assists" claim is RETRACTED 2026-07-21 — regime-dependent, broke
 in the playoffs; no dollar/ROI edge is claimed anywhere.)
 
 What this is **not**: a profitable betting operation, a P&L track record, or a system
-with a demonstrated edge on closing lines. The first real forward Pinnacle closing-line
-CLV measurement happens in October 2026. Zero real money has been placed, by design.
+with a demonstrated edge on closing lines. The forward paper series has run since 2026-10-06 and, as of 2026-10-23, has no verdict and no
+closing-line-value reading ([packet section 5](docs/JOB_EVIDENCE_PACKET.md)). Zero real money has been placed, by design.
 
 The value proposition to a serious evaluator is not the headline metrics — it's the
 methodology: a system sophisticated enough to catch its own measurement artifacts, document
@@ -143,7 +145,7 @@ domains/
     prediction/             prop models, win-prob stack, in-play heads
     intel/                  NBA intelligence builders, rating systems
     api/                    trading desk templates, NBA-specific endpoints
-  tennis/                   ← planned second-domain proof-of-concept
+  tennis/                   ← built; so are mlb/ and soccer/
     ...
 ```
 
@@ -179,9 +181,9 @@ in production. The plumbing is complete; the signal isn't there yet. The roadmap
 more clean-games tracking to build the corpus, then a rigorous feature-selection campaign
 with the same gate that rejects everything else.
 
-**3. A second-domain proof.** The tennis adapter is the first test of the kernel/adapter
-architecture. If adding tennis requires minimal kernel changes — just the adapter — the
-architecture claim is validated. If it requires kernel surgery, the audit was wrong.
+**3. A second-domain proof (adapters done).** MLB, soccer and tennis adapters now run on the same
+contract as the NBA system ([docs/PLATFORM.md](docs/PLATFORM.md)); their pregame forecasts trail the
+devigged close. Most of the shared code has not been moved into `kernel/` yet.
 
 **4. Team or broadcast commercial validation.** The spatial features CourtVision extracts
 (defender pressure, spacing, play type, shot quality by context) are what NBA front offices
@@ -189,7 +191,7 @@ buy from Second Spectrum for six-figure annual contracts. The first external cus
 pays for broadcast-derived spatial data validates the cost-structure thesis independently
 of any betting application.
 
-None of these are guaranteed. They are the next testable milestones.
+The open items are not guaranteed; they are the next testable milestones.
 
 ---
 
