@@ -24,7 +24,7 @@ CONFOUNDS = [
     "proportional devig is one method among several -- it shifts absolute Brier levels, not the book ordering",
     "each book graded only on the shared-game subset all compared books quoted",
     "tennis Brier is winner-side only (the loser side is the complement by construction)",
-    "soccer draws fold into the two-way over/under market as a non-goal outcome, not a separate line",
+    "a drawn soccer match needs no special handling here: over/under 2.5 depends only on the total number of goals",
 ]
 BANNED_TERMS = ("edge", "roi", "profit", "bankroll", "forecast")
 

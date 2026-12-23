@@ -91,7 +91,7 @@ def _join_lbi(slug_by_code):
         a, b = row["estimator_a_elo_onoff"], row["estimator_b_raw_withwithout"]
         items[slug_by_code[row["team"]]] = {
             "key": "load_bearing_index",
-            "label": "Load-Bearing Index (most-indispensable player)",
+            "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
             "value": (f"Elo on/off: {a['player_name']} (delta_winprob {a['delta_winprob']:+.4f}); "
                       f"raw with/without: {b['player_name']} (delta_win_rate {b['delta_win_rate']:+.4f}); "
                       f"agreement={row['agreement_same_player']}"),

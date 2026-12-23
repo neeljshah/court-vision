@@ -837,7 +837,7 @@
     {
       "id": "why_attribution",
       "title": "Why Attribution",
-      "one_line": "Largest calibrated win-prob drop: mlb mid(inn4-6):.8-1 -> late(inn7+):0-.2 = -0.8985 (min support n=1462). Any in-game move decomposes into the adjacent-time bucket transition it crossed.",
+      "one_line": "How often the outcome happened in one group of in-game forecasts compared with a group from the next phase of the game. Largest gap: MLB forecasts of 80 to 100 percent in innings 4-6 came true 96.5 percent of the time (n=1,462), forecasts of 0 to 20 percent from the 7th on 6.7 percent (n=2,884). These are different groups, not a change followed within games.",
       "out_path": "scripts/platformkit/analytics_showcase/out/why_attribution.json",
       "chart_path": "docs/img/why_attribution.png",
       "status": "partial",

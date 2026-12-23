@@ -120,7 +120,9 @@ def compose():
             "run_ts is missing on many history rows, so 'days-lived' is a lower bound and "
             "some flips are undated.",
             "a flip reflects a re-test, on a larger, equal or smaller sample, NOT that the earlier verdict was "
-            "careless.",
+            "careless. In the reliever fatigue case the confirmed 2025 result runs the other way: "
+            "relievers used at least twice in the last three days (n=118) allowed less, 0.2522 against "
+            "0.2964 xwOBA, which the ledger calls a likely selection confound.",
         ],
     }
     if not retracted and by_status.get("retracted", 0) > 0:

@@ -8,7 +8,7 @@
  "stories": [
   {
    "key": "momentum_grain",
-   "title": "Momentum has a grain limit",
+   "title": "After winning a point, and after breaking serve",
    "summary": "At the point grain (CONFIRMED_LOCAL, n=456383) the server won 0.6173 of points after winning the previous point (n=267014) and 0.5958 after losing it (n=189369). This raw comparison does not adjust for server strength, so it does not establish momentum. At the game grain, whether a player holds serve after breaking is NULL, and null on both split halves.",
    "claims": [
     {

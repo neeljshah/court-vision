@@ -7,6 +7,10 @@ question, tagged with its source bucket, deduped by "q" (first occurrence wins).
 Run:   python -m scripts.platformkit.analytics_showcase.build_ask_corpus
 Check: python -m scripts.platformkit.analytics_showcase.build_ask_corpus --check
 --check does no filesystem writes.
+
+Note: the first question in the committed corpus.json was edited by hand and differs from
+calibration-market.json (scoutCorpus.test.ts expects both wordings). A plain run overwrites
+that edit, so change the topic file and corpus.json together instead of rebuilding.
 """
 import json
 import sys

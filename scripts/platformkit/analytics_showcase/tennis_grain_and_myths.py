@@ -12,7 +12,7 @@ OUT_JSON = os.path.join(SHOWCASE, "out", "tennis_grain_and_myths.json")
 
 # (hypothesis, reading, expected_verdict, expected_n) -- expected_* asserted at build time.
 STORY_SPECS = [
-    ("momentum_grain", "Momentum has a grain limit", [
+    ("momentum_grain", "After winning a point, and after breaking serve", [
         ("point_to_point_momentum",
          "Small raw gap: the server wins slightly more points right after winning one. Not adjusted for server strength.",
          "CONFIRMED_LOCAL", 456383),

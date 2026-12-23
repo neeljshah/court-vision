@@ -12,12 +12,12 @@ OUT_JSON = os.path.join(SHOWCASE, "out", "nba_momentum_tested.json")
 
 # (hypothesis, reading, expected_verdict, expected_n) -- expected_* asserted at build time.
 GROUP_SPECS = [
-    ("real", "Momentum-shaped effects that ARE real",
+    ("real", "Fatigue, rest and clutch effects that held in our own tests",
      "Structural fatigue, rest, and clutch effects held in our own tests; one, the timeout "
      "effect, also replicated on the 2022-23 season. None of them is the individual "
      "hot-hand kind.", [
         ("b2b_rest_penalty",
-         "Playing on a back-to-back measurably drags down scoring output.",
+         "Teams on zero days of rest had a lower average scoring margin than teams with at least one day of rest (-1.61 against 0.35 points).",
          "CONFIRMED_LOCAL", 7192, -1.955),
         ("three_in_four_fatigue",
          "Three games in four nights compounds the fatigue drag further. An earlier run of this claim came back NULL (n=4,762, effect -0.916).",

@@ -8,7 +8,7 @@
  "groups": [
   {
    "key": "real",
-   "title": "Momentum-shaped effects that ARE real",
+   "title": "Fatigue, rest and clutch effects that held in our own tests",
    "summary": "Structural fatigue, rest, and clutch effects held in our own tests; one, the timeout effect, also replicated on the 2022-23 season. None of them is the individual hot-hand kind.",
    "claims": [
     {
@@ -17,7 +17,7 @@
      "n": 7192,
      "effect": -1.955,
      "corpus": "player_boxscores_2024_25_2025_26",
-     "reading": "Playing on a back-to-back measurably drags down scoring output."
+     "reading": "Teams on zero days of rest had a lower average scoring margin than teams with at least one day of rest (-1.61 against 0.35 points)."
     },
     {
      "hypothesis": "three_in_four_fatigue",
