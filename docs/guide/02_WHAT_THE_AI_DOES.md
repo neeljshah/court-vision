@@ -29,7 +29,7 @@ Given a game scheduled tonight, the system does the following:
    the same pool of simulated paths.
 6. Passes every output through Shin/Platt calibration to convert raw model scores into
    fair-probability estimates anchored against the devigged closing line.
-7. Serves pregame predictions via the FastAPI layer (100 endpoints).
+7. Serves pregame predictions via the FastAPI layer (~99 endpoints).
 
 During a live game the system repeats a subset of those steps after each quarter checkpoint,
 conditioning the pregame prior on the realized score state, foul counts, and blowout

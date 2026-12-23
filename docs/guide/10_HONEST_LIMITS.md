@@ -45,6 +45,9 @@ soccer O/U 2.5 trail by small margins whose 95% CIs exclude 0. Totals and ATP tr
 **freshness gap** -- same-day information (injuries, starting pitchers, weather) the model
 cannot see; this is a data-bound limit, not a model defect.
 
+The NBA close in this table (0.1672) uses the proportional devig. Section 3 uses the Shin devig, which
+gives 0.1666 on the same 372 games.
+
 **Claim this as:** "The calibrated model trails the devigged close by small margins on MLB moneyline
 and soccer O/U 2.5, and cannot be separated from it on NBA moneyline at n=372. It beats the close
 nowhere."

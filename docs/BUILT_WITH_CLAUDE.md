@@ -121,7 +121,8 @@ internal research corpus.
   Design notes on the memory architecture live in the internal research corpus.
 - **Hooks enforce the invariants mechanically**, not on trust. A PreToolUse hook hard-blocks
   `--force` and a full `pytest` run (which freezes the box); a pre-push guard refuses any public push
-  that carries a path outside the reviewed allowlist. Other guards block edits to human-gated trees and block flipping a feature flag on while unattended.
+  that carries a path outside the reviewed allowlist. Other guards block edits to human-gated
+  trees and block flipping a feature flag on while unattended.
 - **The binding rails** (in `.claude/rules/`): public pushes only through the allowlist guard, never forced;
   no `data/` or `vault/` ever committed; human-gated paths (`src/`, `kernel/`, `api/`) are not
   edited autonomously; per-file tests only; **no dollar-edge claim anywhere**; ASCII-only output.

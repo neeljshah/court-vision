@@ -139,8 +139,8 @@ static-analysis time:
 These rules mean the kernel can be unit-tested without any sport adapter
 loaded, and adding sport B cannot silently depend on sport A's data.
 
-Key kernel modules (`sim_framework`, `decision` and `loop` are reserved package names with no code
-in the public tree; that logic still lives in the sport adapters, `src/` and `scripts/platformkit/`):
+Key kernel modules (`sim_framework`, `decision`, `loop` and `calibration` are reserved package names
+with no code in the public tree; that logic still lives in the sport adapters, `src/` and `scripts/platformkit/`):
 
 - `kernel/validation/proof_metrics.py` -- Brier, RMSE, ECE computed
   sport-blind; used by all four sport scoreboards
