@@ -3,6 +3,7 @@
 > **Framing note:** This system is a calibrated prediction engine. The goal is accurate,
 > well-calibrated forecasts -- matching or approaching the sharpness of the sharp closing
 > line. It is not a profit-claiming product. Where the system MATCHES the devigged close
+> (measured: NBA moneyline only, underpowered at n=372; MLB moneyline and soccer O/U 2.5 trail it)
 > that is the correct, honest result for an efficient market. The one measured calibration
 > win is in-game state conditioning (see Section 5). No retracted figures appear here; the
 > truth source for every number is `docs/JOB_EVIDENCE_PACKET.md`.
