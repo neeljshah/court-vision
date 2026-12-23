@@ -153,7 +153,7 @@ contract: it maps every corpus file-stem to a `leak_class`
 
 | Sport | Have (keyless source) | How acquired | Missing / partial |
 |---|---|---|---|
-| `basketball_nba` | schedule+elo spine, moneyline odds, as-of features, per-quarter linescores, player+team box | ESPN site API + `nba_api` (see Track 2) | true sharp-book close (Pinnacle archive accrues from Oct 2026); CV depth (~85 games) |
+| `basketball_nba` | schedule+elo spine, moneyline odds, as-of features, per-quarter linescores, player+team box | ESPN site API + `nba_api` (see Track 2) | true sharp-book close (no Pinnacle-close reading as of 2026-10-19); CV depth (~85 games) |
 | `mlb` | schedule spine, moneyline odds, starting pitchers, as-of SP form, park factor, player gamelogs | MLB StatsAPI + ESPN site API + SBR historical | full multi-season odds archive |
 | `soccer` (EPL) | match spine (Poisson-goals), O/U 2.5 odds, match stats, as-of xG-proxy, club priors | football-data.co.uk + ESPN site API | shot-level event data (xG is a proxy) |
 | `soccer_intl` (World Cup) | DFS player props, prediction-market two-way prices | Underdog (sport_id FIFA), PrizePicks, Kalshi (KXWC), Polymarket | book moneylines (DFS + PM only) |
@@ -213,7 +213,7 @@ assumed; an unmatched row is omitted rather than force-joined.
 
 ## Intelligence Layer
 
-Beyond the feature matrix, the system maintains an 80-artifact intelligence
+Beyond the feature matrix, the system maintains a 151-file intelligence
 layer folded into 690-node Obsidian notes (660 player + 30 team).
 
 | Artifact | Scale | Source |

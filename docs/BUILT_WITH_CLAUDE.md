@@ -13,8 +13,8 @@
 A single **Opus orchestrator** acts as a lean dispatcher; it plans the work, spawns as many
 **Sonnet and Opus sub-agents** as the task needs, hands each a frozen interface + an acceptance
 test, collects a short structured result, runs it through an honest **evaluation gate**, and only
-then records it as done -- looping like this for days, unattended, without ever pushing to a public
-remote, flipping a feature flag, or claiming a dollar edge.
+then records it as done -- looping like this for days, unattended, without flipping a feature
+flag or claiming a dollar edge.
 
 Claude is the **factory**. The **runtime** -- the thing that actually makes predictions -- is
 classical (XGBoost / LightGBM / NNLS / Monte-Carlo / isotonic calibration) plus a deterministic
@@ -118,9 +118,9 @@ internal research corpus.
   cap. It is how a fresh session knows what already failed and why, instead of re-deriving it.
   Design notes on the memory architecture live in the internal research corpus.
 - **Hooks enforce the invariants mechanically**, not on trust. A PreToolUse hook hard-blocks
-  `git push origin`, a full `pytest` run (which freezes the box), and `--force`. Other guards block
-  edits to human-gated trees and block flipping a feature flag on while unattended.
-- **The binding rails** (in `.claude/rules/`): local commits only / never push to public origin;
+  `--force` and a full `pytest` run (which freezes the box); a pre-push guard refuses any public push
+  that carries a path outside the reviewed allowlist. Other guards block edits to human-gated trees and block flipping a feature flag on while unattended.
+- **The binding rails** (in `.claude/rules/`): public pushes only through the allowlist guard, never forced;
   no `data/` or `vault/` ever committed; human-gated paths (`src/`, `kernel/`, `api/`) are not
   edited autonomously; per-file tests only; **no dollar-edge claim anywhere**; ASCII-only output.
 

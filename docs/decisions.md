@@ -333,7 +333,7 @@ money-adjacent yardstick the system reports.
 | SQLite instead of PostgreSQL | SQLite has no concurrent write support; multi-process pipeline needs PostgreSQL |
 | Storing video frames in DB | 30fps x 48min = 86,400 frames per game -- disk prohibitive, CVs read from file |
 | Neural net for props at current data scale | XGBoost consistently wins on tabular data at <100K rows |
-| Using only box-score features | No edge vs. public tools; spatial CV data is the entire moat |
+| Using only box-score features | Spatial CV features were the original thesis; they carry about zero measured weight (SHAP ~0) today |
 
 ---
 

@@ -83,8 +83,8 @@ then go deep on whatever you care about:
  DATA          SIGNALS         MODELS          ENGINES         PREDICTIONS      INTELLIGENCE
 broadcast CV -> signal      -> prop XGB (7) -> possession  -> calibrated    -> concept graph
 NBA/odds APIs  factory         win-prob        Monte Carlo    markets +         (playstyles,
-multi-book     (85 trained)    MOV-Elo         sim ->         Shin/Platt        schemes,
-scrapers       + 80-artifact   (per sport)     coherent       calibrated        dossiers)
+multi-book     (60 tested)     MOV-Elo         sim ->         Shin/Platt        schemes,
+scrapers       + 151-file      (per sport)     coherent       calibrated        dossiers)
 4-sport        intel layer                     markets        probabilities
    \________________ agentic discover / validate / SHIP-or-REJECT loop ________________/
 ```

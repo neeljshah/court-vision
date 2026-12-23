@@ -25,8 +25,11 @@ edge. The single honesty truth-source for every figure is
 
 ## Setup
 
+The steps after the clone need the private tree. On a public clone, follow
+[REPRODUCE.md](../REPRODUCE.md) instead.
+
 ```bash
-git clone https://github.com/neeljshah/court-vision.git
+git clone --depth 1 https://github.com/neeljshah/court-vision.git
 cd court-vision
 conda create -n basketball_ai python=3.10 -y
 conda activate basketball_ai
@@ -89,7 +92,7 @@ python -m scripts.platformkit.ingame_scoreboard         --corpus tests/fixtures/
 
 Both print a per-sport verdict table directly. The `--corpus tests/fixtures/proof`
 path runs the SAME code on a small committed slice (print-only; it never
-overwrites the canonical reports), so a fresh clone can verify the methodology
+overwrites the canonical reports), so a clone of the private tree can verify the methodology
 end-to-end without the private corpora. The canonical full-corpus numbers live in
 `vault/_Edge_Maps/_Beat_The_Close.md` and `vault/_Edge_Maps/_Ingame_Scoreboard.md`.
 
@@ -128,7 +131,7 @@ Start the server:
 uvicorn api.main:app --reload --port 8000
 ```
 
-Open `http://localhost:8000/docs` for the Swagger UI (~99 endpoints, 11 routers).
+Open `http://localhost:8000/docs` for the Swagger UI (~99 endpoints, 12 routers).
 
 ### Key routes to explore
 
@@ -260,7 +263,7 @@ win-prob model (XGBoost, expanding walk-forward)
 Monte Carlo possession sim (src/sim/basketball_sim.py)
       v
 FastAPI serving layer (~99 endpoints)
-Jinja dashboard (22 templates)
+Jinja dashboard (18 templates)
 Next.js frontend (webapp/)
 ```
 

@@ -31,7 +31,7 @@ valuable than one that claims profit it cannot substantiate.
 | **endQ3 in-play Brier 0.1191** | Two Q4-derived features leaked into the model. Honest leak-free number is ~0.141. |
 | **+54% ROI / 78% hit on 55K in-play bets** | Graded against an L5 line proxy, not real closing lines. A model-quality ceiling, not a realized edge. |
 | **Assists (AST): ~+4-5% ROI "durable, book-robust edge"** | A 2026-06-27 leak-free re-test of `ast_rate_diff_asof` vs Elo found an HONEST REJECT: Brier delta -1.4e-5 (worse), DM p=0.78, fitted weight shrinks to -0.006. AST carries no incremental win-prob signal over Elo -- the earlier figure was a box/prop-grading artifact, not a team-win-prob edge. |
-| **Real CLV measurement** | First real Pinnacle-close CLV reading is October 2026. None yet exists. |
+| **Real CLV measurement** | No real Pinnacle-close CLV reading exists as of 2026-10-19 (the first was planned for October 2026). |
 
 These retractions are documented at the source-code level in
 `docs/JOB_EVIDENCE_PACKET.md`.
@@ -208,8 +208,8 @@ A single `decide_row` evaluation, illustrative numbers only:
 | `flat_unit` | `1.0 u` |
 | `stake_units` | `~= 1.035 u` |
 
-A below-floor counter-example: if the same model prob faced a `-120` price, the
-fair edge and EV collapse below the `C` floor (`0.02`), `tier=None`, and the row
+A below-floor counter-example: if the same model prob faced a `-125` price, EV is
+`0.560 * 1.80 - 1 = +0.008`, below the `C` floor (`0.02`), `tier=None`, and the row
 is returned as `decision="no_bet"` with `stake_units = 0.0`. **No-bet is the
 modal outcome** -- the market is efficient and most candidates do not clear a
 floor. See [docs/decisions.md](decisions.md) for the floor table and the
@@ -288,8 +288,9 @@ The ledger is the single source of truth, atomic (tmpfile + `os.replace`) and
 guarded by a sidecar lockfile so concurrent writers cannot corrupt it.
 
 **Current status:** the methodology and tooling are built; real forward CLV
-against Pinnacle closing lines starts October 2026 (first regular-season closing
-lines). The system cannot yet report a real CLV figure, only a methodology. No
+against Pinnacle closing lines was planned to start in October 2026, and no such
+reading exists as of 2026-10-19 (see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)
+section 5). The system cannot yet report a real CLV figure, only a methodology. No
 real money has been placed.
 
 ---
@@ -320,7 +321,7 @@ The honest market-efficiency result required three independent harnesses:
 3. `scripts/reconcile_edge_source.py` -- root-cause audit of how the grader reads the model
 
 All three agree: the model is approximately break-even-minus-vig overall. The
-harnesses are in the public repo; the audit methodology is in
+harnesses are in the private repository; the audit methodology is in
 `docs/JOB_EVIDENCE_PACKET.md §3`.
 
 Walk-forward protocol: expanding windows, `max_train_date < min_test_date`
@@ -343,7 +344,7 @@ win-probability inputs.
 | Win-prob walk-forward accuracy | 0.709 | `winprob_walk_forward_results.json` |
 | Win-prob walk-forward Brier | 0.193 | Same |
 | endQ3 Brier (leak-free) | ~0.141 | After removing two Q4-derived features |
-| Real CLV first reading | October 2026 | Not yet available |
+| Real CLV first reading | none as of 2026-10-19 (was planned for October 2026) | packet section 5 |
 | Real money placed | $0 | |
 
 ---
@@ -359,7 +360,7 @@ win-probability inputs.
 | Multi-corpus calibration gate | `scripts/validate_calibration_multicorpus.py` | Built |
 | Shadow logger (all evaluated bets, pass and block) | `src/prediction/shadow_logger.py` | Built |
 | P&L ledger (transactional, file-locked) | `src/betting/pnl_ledger.py` | Built |
-| Real forward CLV pipeline | -- | October 2026 |
+| Real forward CLV pipeline | -- | No reading as of 2026-10-19 (was planned for October 2026) |
 
 ---
 
@@ -371,11 +372,9 @@ Live capital is **off by default and human-gated**. Two independent locks:
   execution-engine adapters log intent and skip real orders under the same flag
   (`architecture/execution-engine` global dry-run gate). Flipping a flag ON is a
   human-gated action, never taken autonomously.
-- **Evidence gate.** All of the following must pass *simultaneously* before a
-  human may consider live capital (see [risk-framework](risk-framework.md) Live
-  Capital Gate): >=50 settled paper bets, CLV beat rate >=55%, paper ROI >=3%,
-  calibration drift <10% on every stat, backtest ROI >= 0.7x paper ROI, and zero
-  circuit-breaker events in the last 7 days.
+- **Evidence gate.** The six pre-registered gates in [GO_LIVE_GATES](GO_LIVE_GATES.md)
+  (2026-09-17) must all pass before a human may consider live capital. They
+  replace the earlier, looser checklist this page used to carry.
 
 A partial pass does not unlock anything. The gate is conservative by design
 (default-deny): the honest yardstick is a recorded positive-CLV track record, not

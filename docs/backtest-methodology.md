@@ -107,8 +107,9 @@ source was active, Phase 38) are included in the tally but reported separately.
 | Primary purpose | Validate strategy; tune thresholds | Validate live execution; catch bugs |
 
 The paper-trading gate (Phase 19) requires ≥50 settled paper bets before flipping
-`LIVE_BETTING=1`. This is the only gate that validates the full system under realistic
-operating conditions — including API latency, partial lineup data, and the timing
+`LIVE_BETTING=1`. That count is necessary, not sufficient: the six pre-registered gates in
+[GO_LIVE_GATES.md](GO_LIVE_GATES.md) (2026-09-17) must also pass. Paper trading is the step
+that validates the full system under realistic operating conditions — including API latency, partial lineup data, and the timing
 decisions that the backtest cannot replicate.
 
 ---
@@ -169,7 +170,7 @@ unbiased and converges to the edge ~5x faster than ROI. Two binding rules follow
    [-0.046, +0.055] = zero); the move is the market's own sharpening, not ours to harvest
    (see [docs/MARKET_EFFICIENCY_PROOF.md](MARKET_EFFICIENCY_PROOF.md) section 3).
 2. **Unmeasurable CLV is NON-BLOCKING, never a false fail.** When no captured closing line
-   exists yet (the common pre-Oct-2026 case) `clv_check` returns `(None, True)` so the
+   exists yet (still the case as of 2026-10-19) `clv_check` returns `(None, True)` so the
    ledger records CLV as pending rather than failing the gate on absent data
    (`src/loop/gate.py::clv_check`).
 

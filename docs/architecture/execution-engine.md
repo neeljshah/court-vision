@@ -8,7 +8,7 @@
 
 The execution engine is the last mile: sized bets from the Kelly sizer flow here and get placed at the optimal venue at the best available price. It is designed to manage nine venue adapters, track account health across all books, route to P2P when price is competitive, and enforce kill switches. Currently only the generic reference layer (`src/execution/base_adapter.py`, `src/execution/book_router.py`) exists; no per-venue adapter is coded yet.
 
-No live capital is deployed until all circuit breakers are coded, tested, and the paper-trading gate is passed (≥50 paper bets, CLV beat rate ≥55%, paper ROI ≥3%).
+No live capital is deployed until all circuit breakers are coded, tested, and the six pre-registered gates in [GO_LIVE_GATES](../GO_LIVE_GATES.md) (2026-09-17) all pass.
 
 ---
 
@@ -141,8 +141,8 @@ Before live capital:
 3. Record actual outcome for each settled bet
 4. Compute CLV (closing line at tip-off vs model probability at recommendation)
 5. Compute paper ROI (would have been returned if bets were placed)
-6. **Gate:** >=50 paper bets, CLV beat rate >=55%, paper ROI >=3%
-7. If gate passes: manual review -> flip `LIVE_BETTING=1`
+6. **Gate:** all six pre-registered gates in [GO_LIVE_GATES](../GO_LIVE_GATES.md) (2026-09-17)
+7. If all six pass: manual review -> flip `LIVE_BETTING=1`
 
 Paper trading catches real issues that backtests cannot simulate: API timeouts, stale lineup data, race conditions between injury announcements and line updates.
 

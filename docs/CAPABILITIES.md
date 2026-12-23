@@ -98,7 +98,7 @@ Status: **LIVE** on the site - **PAPER** - **RESEARCH** (recorded artifact) - **
 | Tracking-output quality, measured rather than assumed | about one detection in five sits on a player's feet; 0.181 sit on overlay furniture; both figures rater-robust across two independent model raters; the broader "on a player at all" rate failed the rater check and is withdrawn. One clip, one camera shot | PAUSED | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4 |
 | Court calibration generalisation | hand-seeded per clip: NCAA 0/300, amateur 0 usable across 5 sources, soccer 0/1,195. Registration validity is the measured wall, not detection; sub-pixel reprojection residual is not evidence a map is valid | PAUSED | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4 |
 | CV features reaching the models | every CV feature SHAP importance 0.0 in production prop models | PAUSED | [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) |
-| Prior-season tracking aggregates added to the prop model | pts / reb / ast all `CEILING_ZERO` across three seasons | REJECT | [q06_gate_b_tracking_ablation_summary.json](evidence/props/q06_gate_b_tracking_ablation_summary.json) |
+| Prior-season tracking aggregates added to the prop model | overall `CEILING_ZERO` for pts, reb and ast (pooled rule); the nine stat-by-season cells are mixed (4 positive, 3 zero, 2 negative; all three stats are positive only in 2025-26, the one season where the per-game defender-matchup columns could be tested) | REJECT | [q06_gate_b_tracking_ablation_summary.json](evidence/props/q06_gate_b_tracking_ablation_summary.json) |
 
 Earlier basketball tracking is paused as of 2026-09-17 pending new hardware. It was always a training-time teacher,
 never a runtime dependency, so nothing on the live site depends on it. The separate football broadcast
@@ -135,9 +135,9 @@ sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 |---|---|---|---|
 | Player-level possession Monte Carlo, with same-game pricing off its joint samples | teammate correlation about -0.10 emerges from a shared scoring pie sampled off real stint minutes, with no hand-tuned correlation matrix, correcting a prior simulator's +0.65; joint structure checked by a `validate_joint_calibration` harness | PRIVATE | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2F |
 | In-game conditioning against a static pregame prior | NBA Brier 0.209 to 0.159; MLB 0.241 to 0.126 -- sharpness against a static prior, not against the market | RESEARCH | [INGAME_PROOF.md](INGAME_PROOF.md), [ingame-conditioning.md](evidence/ingame-conditioning.md) |
-| The same models against the contemporaneous market price, paired ticks | MLB Brier 0.2377 vs 0.2067, delta +0.0310 [0.0170, 0.0454], 227 games; soccer 0.2279 vs 0.1427, 51 games -- `BEHIND`, the market reference is closer | RESEARCH | [GATE_A0_2026-09-14.md](evidence/ingame/GATE_A0_2026-09-14.md) |
+| The same models against the contemporaneous market price, paired ticks | MLB Brier 0.2377 vs 0.2067, delta +0.0310 [0.0170, 0.0454], 227 games; soccer 0.2279 vs 0.1427, 51 games -- `BEHIND`, the market reference is closer (measured on a corpus that later failed the join-integrity check; the per-game segmented revision, 178 MLB and 27 soccer games, keeps the verdict) | RESEARCH | [GATE_A0_2026-09-14.md](evidence/ingame/GATE_A0_2026-09-14.md) |
 | NBA in-game checkpoints vs market | end Q1 0.2006 vs 0.1922, delta -0.0084 [-0.0161, -0.0008], n=1,592 `MARKET_SHARPER_PROVISIONAL`; halftime, end Q3 and Q4-under-5:00 all have CIs including 0 | LIVE | [RECEIPTS.md](../RECEIPTS.md) |
-| MLB in-game total runs vs market | end of innings 6 / 7 / 8, CRPS deltas 0.6392 / 0.7327 / 1.4201, CIs exclude 0, n=49-55 `MODEL_SHARPER_PROVISIONAL` | LIVE | [RECEIPTS.md](../RECEIPTS.md) |
+| MLB in-game total runs vs market | end of innings 6 / 7 / 8, CRPS deltas 0.6392 / 0.7327 / 1.4201, CIs exclude 0, n=49-55 `MODEL_SHARPER_PROVISIONAL` (a small-sample retrospective diagnostic; not treated here as evidence of market outperformance) | LIVE | [RECEIPTS.md](../RECEIPTS.md) |
 | Cross-sport simulator state-cell heatmap | per-state-bucket CRPS vs market plus a ranked worst-bucket list, four sports | RESEARCH | [build_heatmap.py](../scripts/platformkit/benchmarks/sim_heatmap/build_heatmap.py) |
 
 ### Signal discovery and validation gates
@@ -166,7 +166,7 @@ sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 
 | Capability | Scale / measured result | Status | Verify publicly |
 |---|---|---|---|
-| Full order lifecycle with the live path deliberately unreachable | submit, ack, partial, fill, cancel/replace, settle behind three independent gates including an undocumented env flag and a terminal hard refusal | PAPER | [executor/lifecycle.py](../scripts/platformkit/execution/executor/lifecycle.py) |
+| Full order lifecycle with the live path deliberately unreachable | submit, ack, partial, fill, cancel/replace, settle behind three independent gates including an environment flag that is deliberately never set and a final hard refusal in the code | PAPER | [executor/lifecycle.py](../scripts/platformkit/execution/executor/lifecycle.py) |
 | Pre-registered thresholds | every constant carries its registration date, source measurement and sample size; a threshold moved after seeing its own result is treated as curve-fitting | PAPER | [thresholds.py](../scripts/platformkit/execution/thresholds.py) |
 | Venue fee model that fails closed | raises on a unit error rather than returning a zero fee, and names what it could not verify | PAPER | [venue_fees.py](../scripts/platformkit/execution/venue_fees.py) |
 | Circuit breaker on the median, not the flattering fat-tailed mean | pre-registered 2026-07-15 | PAPER | [circuit_breaker.py](../scripts/platformkit/execution/circuit_breaker.py) |
@@ -185,7 +185,7 @@ sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 | Test suite | ~7,400 tests across ~580 files, about 97-98 percent passing locally with a documented tail. **Not** claimed as all green | PRIVATE | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4 |
 | Dual-backend persistence | PostgreSQL-first with a transparent SQLite fallback that auto-translates PG SQL, 12 core tables, idempotent migration runner | PRIVATE | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2B |
 | One-command liveness harness that does not paper over problems | a live run returned `OVERALL: RED` -- 1 of 45 heartbeats red, 8 census-drift entries, 6 autonomy jobs pending restart -- and reported all of it | PRIVATE | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2G |
-| Sport-blind kernel, published as an engineering sample | 34 committed modules: typed config, validation proof metrics, a domain conformance kit, sim framework and decision seams | PUBLIC | [kernel/](../kernel/), [PLATFORM.md](PLATFORM.md) |
+| Sport-blind kernel, published as an engineering sample | 34 committed files, 16 of them package `__init__.py` files. Code is present for typed config, validation proof metrics and a domain conformance kit; the sim framework, loop, calibration and decision packages are reserved names with no code here | PUBLIC | [kernel/](../kernel/), [PLATFORM.md](PLATFORM.md) |
 
 ### Agentic build pipeline
 
@@ -195,14 +195,14 @@ sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 | Multi-agent orchestration playbook | model-tier routing, parallel branch-isolated execution, protected-file guardrails, atomic crash-safe state, self-stocking queue | PRIVATE | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2E |
 | Self-shadowing and self-proposal, the two previously-missing autonomy stages | forward-settles the loop's own provisional verdicts against real outcomes; proposes and gates new candidates on a schedule with no LLM call | PRIVATE | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2G |
 | Failsafe sentinels that watch the watchers | disk pressure, exception bursts, stalled heartbeats, and hash-based tamper-evidence on the invariant-enforcing code itself | PRIVATE | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2G |
-| Honesty gate in CI | a build fails when edge language or one of the six retracted figures appears in shipped HTML outside explicit retraction framing | LIVE | [webapp-qa.yml](../.github/workflows/webapp-qa.yml), [HONESTY_SYSTEM.md](HONESTY_SYSTEM.md) |
+| Honesty gate in CI | the QA run fails when one of five of the six retracted figures (the sixth collides with legitimate tennis rates and is checked by hand) appears in exported HTML outside the retraction pages; separately, a prohibited-word scan of the analytics source and data blocks the deploy (it does not cover the terminal pages) | LIVE | [webapp-qa.yml](../.github/workflows/webapp-qa.yml), [deploy-demo.yml](../.github/workflows/deploy-demo.yml), [HONESTY_SYSTEM.md](HONESTY_SYSTEM.md) |
 | The public/private boundary enforced in code | a pre-push guard refuses a push to the public remote whose tip tree holds any non-allowlisted path | LIVE | [public_allowlist.txt](../scripts/hooks/public_allowlist.txt) |
 
 ### Analytics site
 
 | Capability | Scale / measured result | Status | Verify publicly |
 |---|---|---|---|
-| Static export, no backend and no runtime fetch outside committed JSON | a page-count tripwire fails the build below 3,200 exported HTML pages | LIVE | [webapp-qa.yml](../.github/workflows/webapp-qa.yml) |
+| Static export, no backend and no runtime fetch outside committed JSON | a page-count tripwire fails the build below 1,700 exported HTML pages | LIVE | [webapp-qa.yml](../.github/workflows/webapp-qa.yml) |
 | Showcase modules, paired human insight, and the entity atlas | 77 modules in the site manifest; 102 committed showcase JSON files; 241 insight files paired 1:1 with a module id; 1,549 entity cards | LIVE | [site_manifest.json](../webapp/public/data/showcase/site_manifest.json) |
 | Research papers, evidence-checked at build time | 29 authored papers; a paper citing an artifact that does not exist fails the deploy | LIVE | [papers/](../webapp/public/data/papers/), [check-paper-evidence.mjs](../webapp/scripts/check-paper-evidence.mjs) |
 | Module self-checks on the committed artifacts | 110 entries in the committed report: 96 PASS, 14 NO_CHECK, 0 FAIL, as of 2026-09-17 | LIVE | [check_all_report.json](../scripts/platformkit/analytics_showcase/out/check_all_report.json) |

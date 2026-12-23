@@ -255,6 +255,9 @@ the paper CLV ledger and checks five pre-registered criteria (fixed before the d
 | Fraction of record on TRUE (not proxy) closes | >= 90% |
 | ROI | NOT a criterion -- CLV is the honest yardstick |
 
+These five are what this module checks. They are not the full bar: the six pre-registered
+gates in [GO_LIVE_GATES.md](../GO_LIVE_GATES.md) (2026-09-17) must also all pass.
+
 Even when all five pass, the gate returns `eligible=True` as advice only. A human
 flip of a separate environment variable is the only path to real-money placement.
 The system has never placed real money. The ledger that would seed the gate does not

@@ -114,7 +114,7 @@ live results.
 |---|---|---|
 | **+18.38% pregame ROI** (also +15.04% flat; per-stat splits BLK +26% / STL +17%) | Market-follow grading artifact. The grader bets the market's own devigged direction, never reads the model. Priced at flat -110 fiction. Filters tuned in-sample on the same file. Model vs real closes: ~-2% unfiltered (`gate1_full_analysis.json`). | "Break-even-minus-vig vs real closes (~-2% to -5%). No dollar/ROI edge is claimed -- the earlier 'AST ~+4-5% durable edge' is retracted (2026-07-21, regime-dependent)." |
 | **endQ3 in-play Brier 0.1191 "inside Pinnacle's range"** | Two features computed from Q4 data (`halftime_pace_shift`, `trailing_team_q4_usg_hhi`) let the model peek at the quarter it predicts. Cited source file actually reports 0.1354, not 0.1191. | "Leak-free walk-forward endQ3 Brier ~0.141, after removing a Q4 feature leak I found in my own pipeline." |
-| **+54.57% ROI / 78.11% hit rate on 55,073 in-play bets** | Graded against an L5 rolling-average line proxy, not real sharp closes. L5 lines are softer than Pinnacle/DK. | "L5-proxy model-quality ceiling only. No realized-ROI estimate quoted; nothing counts until graded against real closing lines (first real CLV Oct 2026). Not a tradeable result." |
+| **+54.57% ROI / 78.11% hit rate on 55,073 in-play bets** | Graded against an L5 rolling-average line proxy, not real sharp closes. L5 lines are softer than Pinnacle/DK. | "L5-proxy model-quality ceiling only. No realized-ROI estimate quoted; nothing counts until graded against real closing lines (no such reading exists as of 2026-10-19). Not a tradeable result." |
 | **+8.94pp aggregate CLV** | Circular: computed on the same model-unused, devig-direction corpus. No Pinnacle closing-line archive existed at computation time. | Do not quote a CLV figure. "Real sharp-book CLV can't be measured yet; I built the methodology that will measure it." |
 
 Root causes documented in `docs/KNOWN_LIMITATIONS.md` (retraction table). Proof artifacts
@@ -124,11 +124,11 @@ in `docs/JOB_EVIDENCE_PACKET.md` section 4.
 
 ## Validation gaps: what is NOT yet measured
 
-### Sharp-book CLV -- first reading October 2026
+### Sharp-book CLV -- no reading yet (as of 2026-10-19)
 
 No historical Pinnacle closing-line archive is publicly available. The Pinnacle scraper daemon
-(`scripts/pinnacle_scraper.py`) accumulates closes from October 2026 onward. Until that gate
-runs, **vs-close CLV is UNPROVEN**. No real-money bet is justified on unverified CLV.
+(`scripts/pinnacle_scraper.py`) was built to accumulate closes from October 2026; no Pinnacle-close
+reading exists as of 2026-10-19. Until that gate runs, **vs-close CLV is UNPROVEN**. No real-money bet is justified on unverified CLV.
 
 What exists now: a walk-forward graded against DK/FD/MGM/BetRivers archives (8,360+ bets),
 sufficient for the current honest read (break-even-minus-vig) but not a multi-season sharp-line

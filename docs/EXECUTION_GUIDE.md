@@ -1,4 +1,4 @@
-# NBA AI System — 20 Perfect Games Execution Guide
+# Execution Guide — batch reprocessing (historical) and paper execution
 
 ## Current State
 - **8 complete games** (all 4 processing stages done)
@@ -176,7 +176,7 @@ cat vault/Sessions/Reprocessing_*.md
 | 3 | ~24 min | Reprocess all 8 games |
 | 4 | 5 min | Post-processing validation |
 | 5 | 10 min | Audit sample games |
-| **Total** | **~2 hours** | Get 20+ perfect games |
+| **Total** | **~2 hours** | Get 20+ complete games |
 
 ## After Reprocessing
 
@@ -292,10 +292,9 @@ realized ROI; if it does not, the "edge" is variance.
 ## The real-money gate (human-gated)
 
 `LIVE_BETTING=0` is hard-enforced in `bet_selector.py`. Live capital is unlocked
-**only by a human**, and only after the full evidence gate in
-[risk-framework](risk-framework.md) passes simultaneously: >=50 settled paper
-bets, CLV beat rate >=55%, paper ROI >=3%, calibration drift <10% per stat,
-backtest ROI >= 0.7x paper, and zero circuit-breaker events in the last 7 days.
+**only by a human**, and only after all six pre-registered gates in
+[GO_LIVE_GATES](GO_LIVE_GATES.md) (2026-09-17) pass. They replace the earlier,
+looser checklist this page used to carry.
 A partial pass unlocks nothing. The defensible win is a recorded positive-CLV
 track record -- not a dollar ROI claim.
 

@@ -30,14 +30,14 @@ All URLs verified `200` on 2026-09-17 with
 | [Papers / one paper](https://neeljshah.github.io/court-vision/analytics/papers/how-to-read-a-courtvision-paper/) | A single paper's sections with inline evidence citations | [`how-to-read-a-courtvision-paper.json`](../webapp/public/data/papers/how-to-read-a-courtvision-paper.json) | n/a (authored; evidence resolved at build time) |
 | [Calibration](https://neeljshah.github.io/court-vision/analytics/calibration/) | Reliability bins (mean predicted vs. observed) with bootstrap CIs, model vs. market | [`calibration_stability.json`](../webapp/public/data/showcase/calibration_stability.json) | `scripts/platformkit/analytics_showcase/calibration_stability.py` |
 | [State reliability](https://neeljshah.github.io/court-vision/analytics/state-reliability/) | Calibration error by probability band x game-state time bucket, model vs. closing reference | [`state_conditioned_calibration.json`](../webapp/public/data/showcase/state_conditioned_calibration.json) | `scripts/platformkit/analytics_showcase/state_conditioned_calibration.py` |
-| [Forecaster](https://neeljshah.github.io/court-vision/analytics/forecaster/) | Published pregame + in-game calibration checks (walk-forward proof + aggregate receipts) | [`results/winprob_walk_forward_results.json`](../results/winprob_walk_forward_results.json), [`state_conditioned_calibration.json`](../webapp/public/data/showcase/state_conditioned_calibration.json), [`murphy_decomposition.json`](../webapp/public/data/showcase/murphy_decomposition.json), [`calibration_stability.json`](../webapp/public/data/showcase/calibration_stability.json), [`brier_skill_scores.json`](../webapp/public/data/showcase/brier_skill_scores.json), [`cross_sport_scoreboard.json`](../webapp/public/data/showcase/cross_sport_scoreboard.json) | `stage_webapp_assets.py` copies these five aggregates into `forecaster/`; each has its own generator module |
+| [Forecaster](https://neeljshah.github.io/court-vision/analytics/forecaster/) | In-game Brier comparison for NBA and MLB: pregame-only, score-only and combined forecasts (not a market comparison) | [`forecaster-arms.json`](../webapp/public/data/forecaster/forecaster-arms.json) | n/a (recorded from [`INGAME_PROOF.md`](INGAME_PROOF.md)) |
 | [Experimental metrics](https://neeljshah.github.io/court-vision/analytics/novel/) | Candidate novel-stat cards (market foresight, schedule fatigue, load-bearing index, etc.), each with a SHIP/REJECT-style verdict | [`novel_stats_index.json`](../webapp/public/data/showcase/novel_stats_index.json) | `scripts/platformkit/analytics_showcase/novel_stats_index.py` |
 | [Measurement lab](https://neeljshah.github.io/court-vision/analytics/lab/) | Interactive scatter/distribution explorer over established + candidate measurements | `webapp/public/data/showcase/*.json` (module-selectable) | varies by selected module |
 | [Compare](https://neeljshah.github.io/court-vision/analytics/compare/) | Side-by-side comparison of two Atlas profiles within one published pack (client-side fetch of static JSON) | `webapp/public/data/showcase/atlas_*.json` | `scripts/platformkit/analytics_showcase/atlas_factory.py` family |
 | [Library](https://neeljshah.github.io/court-vision/analytics/browse/) | Searchable index of every published measurement, finding, and explainer | [`explainers.json`](../webapp/public/data/explainers/explainers.json) + showcase/insights/papers/findings indexes | `libraryData.ts` composes from the same showcase/insights/papers artifacts |
 | [Ask Scout](https://neeljshah.github.io/court-vision/analytics/ask/) | Q&A search over the published corpus; answers cite source artifacts | [`webapp/public/data/ask/corpus.json`](../webapp/public/data/ask) + every showcase/paper/explainer artifact | `scripts/platformkit/analytics_showcase/build_ask_corpus.py` |
 | [Findings](https://neeljshah.github.io/court-vision/analytics/findings/) | Index of individually-titled research findings (momentum, parity, shrinkage, verdict flips, etc.) | [`findingsIndex.ts`](../webapp/lib/analytics/findingsIndex.ts) composed from each finding's own artifact | one generator per finding, e.g. `nba_momentum_tested.py`, `league_parity_index.py` |
-| [Findings / Retraction](https://neeljshah.github.io/court-vision/evidence/retractions/) | Six withdrawn headline figures with defect, withdrawal date, editorial date, and replacement | [`RETRACTIONS`](<../webapp/app/(analytics)/analytics/findings/retraction/retractions.ts>) sourced from `docs/JOB_EVIDENCE_PACKET.md` | authored; not a generated artifact |
+| [Findings / Retraction](https://neeljshah.github.io/court-vision/evidence/retractions/) | Six withdrawn headline figures with defect, withdrawal date, editorial date, and replacement | [`packetTable.ts`](<../webapp/app/(terminal)/evidence/retractions/packetTable.ts>), which reads `docs/JOB_EVIDENCE_PACKET.md` at build time | authored; not a generated artifact |
 | [Findings / Data integrity](https://neeljshah.github.io/court-vision/analytics/findings/ingame-join-integrity/) | The in-game join-integrity incident: fail-closed audit, revision-2 re-segmentation, before/after receipts | [`mlb-ingame-integrity.json`](../webapp/public/data/audits/mlb-ingame-integrity.json), [`mlb-ingame-regeneration.json`](../webapp/public/data/audits/mlb-ingame-regeneration.json), [`mlb-ingame-timing-regeneration.json`](../webapp/public/data/audits/mlb-ingame-timing-regeneration.json) | `scripts/platformkit/check_ingame_join_integrity.py`, `scripts/platformkit/segment_ingame_join.py` |
 | [About](https://neeljshah.github.io/court-vision/analytics/about/) | Scope statement, what is/isn't claimed, and how to read the site | authored copy | n/a |
 | [Evidence & Platform](https://neeljshah.github.io/court-vision/analytics/evidence/) | Chart gallery + pipeline ledger + links to `JOB_EVIDENCE_PACKET.md` / `PLATFORM.md` / `KNOWN_LIMITATIONS.md` | `webapp/public/img/showcase/*.png` + [`site_manifest.json`](../webapp/public/data/showcase/site_manifest.json) | `scripts/platformkit/analytics_showcase/build_site_manifest.py` |
@@ -62,9 +62,9 @@ following the same loader pattern documented in Section 3.
 | [`webapp/public/data/insights/`](../webapp/public/data/insights) | 241 | Human-written headline/verdict/caveat text paired 1:1 with a showcase module id |
 | [`webapp/public/data/papers/`](../webapp/public/data/papers) | 29 | Authored long-form papers with an `evidence[]` array citing showcase/insights artifacts |
 | [`webapp/public/data/ask/`](../webapp/public/data/ask) | 9 | Ask Scout's search corpus and answer index |
-| [`webapp/public/data/audits/`](../webapp/public/data/audits) | 3 | Incident receipts (the in-game join-integrity finding) |
+| [`webapp/public/data/audits/`](../webapp/public/data/audits) | 4 | Incident receipts (the in-game join-integrity finding, plus the NBA schedule-fatigue units audit) |
 | [`webapp/public/data/explainers/`](../webapp/public/data/explainers) | 1 | Methodology essays, one JSON file holding all essays |
-| [`webapp/public/data/forecaster/`](../webapp/public/data/forecaster) | 1 | Staged walk-forward proof receipt for the Forecaster page |
+| [`webapp/public/data/forecaster/`](../webapp/public/data/forecaster) | 1 | Three-arm in-game record (pregame-only, score-only, combined) for the Forecaster page |
 
 ---
 
@@ -87,16 +87,18 @@ following the same loader pattern documented in Section 3.
 |---|---|---|---|
 | Artifact shape validation | [`scripts/platformkit/analytics_showcase/validate_webapp_artifacts.py`](../scripts/platformkit/analytics_showcase/validate_webapp_artifacts.py) | A JSON shape drift that a blind TypeScript `as T` cast would silently mis-render | before staging, part of the showcase build |
 | Module self-check | [`scripts/platformkit/analytics_showcase/check_all.py`](../scripts/platformkit/analytics_showcase/check_all.py) | A module whose `--check` mode fails (e.g. artifact was never rebuilt) | on demand, and by any lane touching `analytics_showcase/` |
-| Analytics unit tests | [`.github/workflows/deploy-demo.yml`](../.github/workflows/deploy-demo.yml) (`Analytics unit tests` step, ~90 named `vitest` files) | Component/loader logic regressions across calibration, lab, compare, library, ask, findings | on every push to `webapp/**` on `master` |
+| Analytics unit tests | [`.github/workflows/deploy-demo.yml`](../.github/workflows/deploy-demo.yml) (`Analytics unit tests` step, 214 named `vitest` runs, one process each) | Component/loader logic regressions across calibration, lab, compare, library, ask, findings | on every push to `webapp/**` on `master` |
 | Verify published JSON | [`webapp/scripts/verify-public-json.mjs`](../webapp/scripts/verify-public-json.mjs) | Non-finite numbers (`NaN`/`Infinity`) or malformed JSON reaching the public data tree | `deploy-demo.yml`, pre- and post-export |
 | Verify paper evidence | [`webapp/scripts/check-paper-evidence.mjs`](../webapp/scripts/check-paper-evidence.mjs) | A published paper citing an evidence artifact that doesn't exist, or using forbidden betting/wagering language | `deploy-demo.yml` |
 | Client-import boundary | [`webapp/scripts/check-client-imports.mjs`](../webapp/scripts/check-client-imports.mjs) | A `"use client"` component reaching a module that imports `node:fs`/`node:path` (passes locally, fails only in static `next build`) | `deploy-demo.yml`, post-export |
 | Analytics copy scan | [`webapp/scripts/check-analytics-copy.mjs`](../webapp/scripts/check-analytics-copy.mjs) | Prohibited betting-adjacent words (wager, bankroll, payout, and similar -- see the script's own token list) appearing anywhere in analytics source or published data | `deploy-demo.yml`, post-export (`--data` flag also scans `public/data/*`) |
 | Export shape verification | [`webapp/scripts/verify-analytics-export.mjs`](../webapp/scripts/verify-analytics-export.mjs) | Required routes missing from the static export, or the export otherwise malformed | `deploy-demo.yml`, post-export |
 | Typecheck (hard gate) | [`.github/workflows/webapp-qa.yml`](../.github/workflows/webapp-qa.yml) (`npm run typecheck`) | Type contract violations across the webapp | on every push/PR touching `webapp/**` |
-| Honesty gate (hard gate) | [`webapp-qa.yml`](../.github/workflows/webapp-qa.yml) (`Honesty gate` step) | Any of the six retracted headline figures (see `docs/JOB_EVIDENCE_PACKET.md`'s do-not-claim list) appearing in shipped HTML outside pages that explicitly frame it as a retraction | `webapp-qa.yml`, post-export |
-| Page-count tripwire (hard gate) | [`webapp-qa.yml`](../.github/workflows/webapp-qa.yml) (`Page-count tripwire` step) | A template refactor silently dropping thousands of exported routes (fails if fewer than 3200 HTML pages exist) | `webapp-qa.yml`, post-export |
-| Lint / unit tests (report-only) | `webapp-qa.yml` | Reported as warnings, not blocking -- repo carries known pre-existing lint warnings and unrelated terminal-app test failures | `webapp-qa.yml` |
+| Honesty gate (hard gate) | [`webapp-qa.yml`](../.github/workflows/webapp-qa.yml) (`Honesty gate` step) | Five of the six retracted headline figures (the sixth collides with legitimate tennis rates; see Known limits and `docs/JOB_EVIDENCE_PACKET.md`'s do-not-claim list) appearing in shipped HTML outside pages that explicitly frame it as a retraction | `webapp-qa.yml`, post-export |
+| Page-count tripwire (hard gate) | [`webapp-qa.yml`](../.github/workflows/webapp-qa.yml) (`Page-count tripwire` step) | A template refactor silently dropping thousands of exported routes (fails if fewer than 1700 HTML pages exist) | `webapp-qa.yml`, post-export |
+| Lint / unit tests (report-only) | `webapp-qa.yml` | Reported as warnings, not blocking | `webapp-qa.yml` |
+| Performance budget (hard gate) | [`webapp/scripts/perf-budget.mjs`](../webapp/scripts/perf-budget.mjs) | A listed page whose gzip JS, CSS or HTML exceeds [`budget.json`](../webapp/perf/budget.json), or an image over its size cap | `webapp-qa.yml`, post-export |
+| Accessibility (hard gate) | [`webapp/scripts/a11y-gate.mjs`](../webapp/scripts/a11y-gate.mjs) | Any serious or critical axe-core violation on the listed pages, in either theme | `webapp-qa.yml`, post-export |
 
 Two workflows run independently on the same push: `deploy-demo.yml` builds
 and ships the site; `webapp-qa.yml` is the honesty/regression signal and does
@@ -169,7 +171,7 @@ Everything below runs from a bare clone; nothing reads `data/` or `vault/`
 | `node scripts/check-client-imports.mjs` | No client component reaches `node:fs`/`node:path` | Yes |
 | `node scripts/check-analytics-copy.mjs --data` | No prohibited betting language in source or data | Yes |
 | `node scripts/verify-analytics-export.mjs` | Required routes exist in `webapp/out/` after build | Yes |
-| `npm run test` | Vitest unit suite (report-only in CI; known pre-existing failures unrelated to analytics) | Yes |
+| `npm run test` | Vitest unit suite (report-only in `webapp-qa.yml`; a named subset is a hard step in `deploy-demo.yml`) | Yes |
 
 The honesty-gate grep and page-count tripwire in
 [`webapp-qa.yml`](../.github/workflows/webapp-qa.yml) are shell one-liners,
@@ -178,7 +180,7 @@ without any additional tooling.
 
 ---
 
-## 8. Evidence kit (both halves render a number the same way)
+## 7. Evidence kit (both halves render a number the same way)
 
 Every page of the site -- the terminal half (home scoreboard, paper desk, paper
 trading, games, records, labs) and the analytics half (calibration, findings,
@@ -227,7 +229,7 @@ The deploy workflow runs the same files one per process.
 
 ---
 
-## 7. Known limits (honest)
+## 8. Known limits (honest)
 
 - **Static snapshot, not live.** The site has no backend and no runtime
   fetch outside its own committed JSON. Every page carries an `as_of` /
@@ -242,8 +244,8 @@ The deploy workflow runs the same files one per process.
   deliberately excludes it from its numeric grep; a human reviewer, not a
   regex, is the control for that one retracted value.
 - **Lint and unit-test steps in `webapp-qa.yml` are report-only,** not hard
-  gates -- the repo carries known pre-existing lint warnings and terminal-app
-  test failures unrelated to the analytics site.
+  gates -- a lint warning or a failing unit test there is reported but does
+  not fail that run.
 - **The in-game timing artifacts** listed under `timing_artifacts_regenerated`
   in the audit receipts were rebuilt in revision 2; any artifact still
   flagged `derived_artifacts_under_review` in

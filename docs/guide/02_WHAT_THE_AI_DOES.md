@@ -265,7 +265,7 @@ finite-sample coverage guarantees without distributional assumptions.
 
 ## Step 7 -- Pregame predictions served via API
 
-The FastAPI layer (`api/main.py`, 100 endpoints across 11 routers) serves the outputs:
+The FastAPI layer (`api/main.py`, ~99 endpoints across 12 routers) serves the outputs:
 
 - `GET /predictions/props/{player}` -- per-player stat predictions with calibrated intervals
 - `GET /predictions/winprob/{home}/{away}` -- calibrated win probability

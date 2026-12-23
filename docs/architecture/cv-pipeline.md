@@ -16,8 +16,8 @@ consumer GPU** (vs ~$10k-$100k+ for Sportradar / Second Spectrum). But the
 CV-derived features carry **SHAP importance ~ 0.0** in the production prop models
 today (`cv_lift_report.json: has_cv_data: false`). They are wired end-to-end; the
 predictive lift is unproven. Treat the spatial features below as **lineage, not a
-moat** — there is no CV predictive-edge claim. (The phrase "primary model moat"
-elsewhere in this file is the original engineering intent, not a measured result.)
+moat** — there is no CV predictive-edge claim. (Earlier versions of this file called
+them the "primary model moat"; that was the original engineering intent, not a measured result.)
 
 ## Pipeline Overview
 
@@ -121,7 +121,7 @@ Joins tracking data with event records on `(game_id, event_id, player_id)`. Comp
 
 | Feature | Computation | Notes |
 |---------|-------------|-------|
-| `defender_distance` | Distance (meters) from shooter to nearest defender in court coords at shot release frame | Primary moat feature |
+| `defender_distance` | Distance (meters) from shooter to nearest defender in court coords at shot release frame | Primary spatial feature (SHAP ~ 0 today) |
 | `spacing_score` | Convex hull area of 4 off-ball offensive players, normalized to half-court | Ball-handler excluded from hull |
 | `legs_fatigue` | Cumulative running distance over last 6 minutes, exponentially decayed (λ=0.02/min) | Uses full track history |
 | `nearest_opponent` | Distance to nearest opponent across all frames of possession | Different from shot-release distance |

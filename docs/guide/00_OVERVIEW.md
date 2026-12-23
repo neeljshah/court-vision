@@ -49,8 +49,8 @@ Every stage is re-validated by an agentic loop and a fail-closed ship gate.
    DATA            SIGNALS           MODELS            ENGINES           PREDICTIONS        INTELLIGENCE
  broadcast CV  ->  signal       ->  prop XGB (7)  ->  possession   ->  calibrated      ->  concept graph
  NBA/odds APIs     factory          win-prob          Monte Carlo      markets +           (playstyles,
- multi-book        (629 trained)    MOV-Elo           sim ->           Shin/Platt          schemes,
- scrapers          + 80-artifact    (per sport)       coherent         calibrated          dossiers)
+ multi-book        (60 tested)      MOV-Elo           sim ->           Shin/Platt          schemes,
+ scrapers          + 151-file       (per sport)       coherent         calibrated          dossiers)
  4-sport corpora   intel layer                        markets          probabilities
         \__________________________ agentic discover / validate / SHIP-or-REJECT loop __________________________/
 ```
@@ -59,7 +59,7 @@ Every stage is re-validated by an agentic loop and a fail-closed ship gate.
   2026-09-17) turned NBA broadcast video into player court coordinates and behavioral features (`src/pipeline/unified_pipeline.py`,
   `src/tracking/advanced_tracker.py`), plus keyless odds/box-score feeds and reverse-
   engineered multi-book scrapers, across four sports' historical corpora.
-- **SIGNALS** -- a signal factory and an 80-artifact intelligence layer produce hundreds of
+- **SIGNALS** -- a signal factory and a 151-file intelligence layer produce hundreds of
   candidate features per player/team. Note: CV-derived features are *wired in* as a future
   edge but do **not** yet move the model (SHAP ~ 0 in production today).
 - **MODELS** -- seven per-stat prop models (XGBoost), a stacked win-probability model, and a
@@ -80,7 +80,8 @@ Every stage is re-validated by an agentic loop and a fail-closed ship gate.
 The validated machinery lives in a sport-agnostic `kernel/` (calibration, validation, sim
 framework, decision, loop, brain, fusion, model_ops). Each sport is a thin adapter under
 `domains/<sport>/` (`basketball_nba`, `mlb`, `soccer`, `tennis`, ...). Adding a sport means
-writing an adapter, not re-deriving the math -- which is how the same instruments produced
+writing an adapter, not re-deriving the math (in the public tree several of these kernel packages,
+including `sim_framework`, `decision`, `loop` and `calibration`, are reserved names with no code yet) -- which is how the same instruments produced
 the 6-corpus efficiency proof. See [docs/PLATFORM.md](../PLATFORM.md).
 
 ## The live stack and the self-improving loop
@@ -105,7 +106,7 @@ the 6-corpus efficiency proof. See [docs/PLATFORM.md](../PLATFORM.md).
 |---|---|
 | `00_OVERVIEW.md` | (this file) what the system is + the honest north star |
 | Data / CV | the broadcast-CV pipeline, odds feeds, and 4-sport corpora |
-| Signals & intelligence | the signal factory + 80-artifact intelligence layer + concept graph |
+| Signals & intelligence | the signal factory + 151-file intelligence layer + concept graph |
 | Models | the 7 prop XGBs, win-prob stack, and MOV-Elo |
 | Engines | the possession Monte Carlo sim and coherent market pricing |
 | Calibration & proof | Shin/Platt calibration, the leak-free gate, the efficiency proof |

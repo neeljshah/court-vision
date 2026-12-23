@@ -14,7 +14,7 @@ always-on Python process.
 1. The nba-ai-system repo lives on GitHub (any visibility, private is fine).
    If it isn't there yet:
    ```bash
-   cd C:\Users\neelj\nba-ai-system
+   cd C:\Users\you\nba-ai-system
    git init && git add . && git commit -m "init"
    gh repo create courtvision-live --private --source=. --push
    ```

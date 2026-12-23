@@ -11,8 +11,8 @@
 
 This is the bottom of the funnel's input stack: **DATA -> SIGNALS -> INTELLIGENCE**.
 It covers what we ingest per sport, the signal factory that turns raw data into
-candidate features, the person-free intelligence graph, the computer-vision
-tracking moat, and -- most importantly -- the validation discipline that decides
+candidate features, the person-free intelligence graph, the earlier
+computer-vision tracking pipeline, and -- most importantly -- the validation discipline that decides
 which signals are real. The headline of this whole layer is counter-intuitive:
 **an honest REJECT is a success.** Most candidate signals are correctly thrown
 away, and that is exactly what proves the gate works.
@@ -86,7 +86,7 @@ job (section 5) is to decide. The catalog of verdicts lives in
 
 ## 3. The person-free intelligence vault
 
-Between raw tracking and the models sits an **80-artifact intelligence layer**
+Between raw tracking and the models sits a **151-file intelligence layer**
 (~10 MB of parquet+json) that answers questions the models would otherwise guess:
 *who is this player right now, what scheme is the opponent imposing, how confident
 should we be here?* It clusters into identity/archetype, form/trend, matchup/scheme,
@@ -121,7 +121,7 @@ served predictor is ~0 today, and CLV vs the close is ~0. (See
 
 ---
 
-## 4. The CV tracking moat
+## 4. The earlier CV tracking pipeline
 
 The computer-vision pipeline converts NBA broadcast video into player court
 coordinates and behavioral features end-to-end on a single consumer GPU. It is built

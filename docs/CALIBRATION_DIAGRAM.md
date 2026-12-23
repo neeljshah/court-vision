@@ -8,6 +8,8 @@
 
 **N = 78,986 observations** across 227 settled game files; base rate (outcome mean) = 0.4563.
 
+> **Withdrawn revision 1 corpus.** These rows predate the 2026-09 join-integrity re-segmentation, which cut the corpus from 78,986 to 27,351 ticks. On the segmented corpus the MLB model reliability is 0.005619 and the resolution is 0.087187 ([mlb-ingame-regeneration.json](../webapp/public/data/audits/mlb-ingame-regeneration.json)). The figures on this page show the tool, not a current measurement.
+
 ---
 
 ## Reliability table (10 equal-width bins)

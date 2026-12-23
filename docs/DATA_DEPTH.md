@@ -24,7 +24,7 @@ CENSUS  ->  DIFF  ->  FACTORY
   status -- `BUILT`, `PARTIAL`, or `UNBUILT` -- so the gap between "the data exists" and "the claim
   is validated" stays explicit, never assumed closed.
 - **FACTORY**: `UNBUILT` families with a `leverage_rank` feed the standing priority queue
-  ([top10_unbuilt](#top10-unbuilt-the-priority-queue) below); the claims factory
+  ([top10_unbuilt](#top10_unbuilt-the-priority-queue) below); the claims factory
   (`scripts/platformkit/intel_validation/`) and its independent validator turn a recipe into a
   VERIFIED claim, gated the same way every other claim in the system is (see
   [INTELLIGENCE.md](INTELLIGENCE.md) and [signal-inventory.md](signal-inventory.md)).
@@ -74,7 +74,7 @@ sub-level pbp or shot x/y outside them. In-play tick + depth history are empty (
 | `box_rate_claims` | nba_player_box_rate / nba_team_box_rate / shooting / schedule claim families | BUILT | -- |
 | `defender_suppression` | defender_matchup_states priors + reclaim gates | BUILT | -- |
 
-**Closed classes:** `ingame_hot_night`, `ingame_scheme_fit` (see [do_not_reopen](#do-not-reopen-closed-classes)).
+**Closed classes:** `ingame_hot_night`, `ingame_scheme_fit` (see [do_not_reopen](#do_not_reopen-closed-classes)).
 
 The first four rows of this table are the **keystone** -- see
 [The keystone: NBA lineup reconstruction](#the-keystone-nba-lineup-reconstruction) below.
@@ -416,7 +416,7 @@ a claim of predictive edge. `edge_claimed: false` is stamped in the source censu
 for any number: [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).*
 
 **Siblings:** [DATA.md](DATA.md) (ingest pipeline + CV track) *
-[INTELLIGENCE.md](INTELLIGENCE.md) (80-artifact intelligence-layer manifest) *
+[INTELLIGENCE.md](INTELLIGENCE.md) (151-file intelligence-layer manifest) *
 [signal-inventory.md](signal-inventory.md) (feature catalog + SHIP/REJECT verdicts) *
 [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) * [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) *
 [full doc map](INDEX.md).

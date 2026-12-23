@@ -17,9 +17,9 @@ structure** — not a smarter model on existing features.
 
 | Tier | What unlocks it | Betting read | Intelligence read |
 |------|-----------------|--------------|-------------------|
-| **Now** (MEASURED) | Leak-free prop MAE · 80-artifact intel · agentic loop | **Break-even-minus-vig** vs real closes; AST edge RETRACTED 2026-07-21 (regime-dependent; no ROI edge claimed) | Funnel live end-to-end; CV features wired (SHAP ≈ 0 today) |
-| +Pinnacle Gate 1 (Oct 2026) | First real sharp-close CLV archive | First *true* edge measurement vs sharp closes | — |
-| +80 CV games live | Spatial features actually move the model | CV moat converts plumbing → measured lift (unproven) | Per-player behavioral signal at scale |
+| **Now** (MEASURED) | Leak-free prop MAE · 151-file intel · agentic loop | **Break-even-minus-vig** vs real closes; AST edge RETRACTED 2026-07-21 (regime-dependent; no ROI edge claimed) | Funnel live end-to-end; CV features wired (SHAP ≈ 0 today) |
+| +Pinnacle Gate 1 (planned for Oct 2026; no reading as of 2026-10-19) | First real sharp-close CLV archive | First *true* edge measurement vs sharp closes | — |
+| +80 CV games live | Spatial features actually move the model | CV plumbing → measured lift (unproven) | Per-player behavioral signal at scale |
 | +Possession sim + real SGP capture | Joint pricing on live markets | Same-game-parlay edge (if any) becomes measurable | Full-distribution game understanding |
 | +Agentic loop at scale (500+ signals) | Larger validated signal universe | More durable selections survive the refute-gate | Deepest tier of automated understanding |
 
@@ -31,8 +31,8 @@ structure** — not a smarter model on existing features.
   claimed anywhere. Honest rejects are the result.
 - The **+18.38% / +8.94pp CLV** figures are retracted as market-follow grading artifacts.
   See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) and [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).
-- The forward tiers are **directional headroom, not forecasts.** Real sharp-close CLV cannot be
-  measured until Oct 2026; zero real money placed by design.
+- The forward tiers are **directional headroom, not forecasts.** Real sharp-close CLV has not
+  been measured (no reading as of 2026-10-19); zero real money placed by design.
 
 ---
 
@@ -115,7 +115,7 @@ features**. The loop's real value is at the three open frontiers (joint, in-game
 |-------------------|---------|------------------------------|
 | Hypotheses tested per week | 50–100 (LLM-free proposer running) | 500+ (broader frontier coverage) |
 | Signal retirement | Systematic (IR threshold) | Faster (continuous monitoring) |
-| Signal universe | ~85 models, point-feature ceiling hit | 500+ signals at open frontiers |
+| Signal universe | 60 candidate classes tested, 0 shipped; point-feature ceiling hit | 500+ signals at open frontiers |
 | Edge decay detection | IR monitor + held-out flag | Caught by IR monitor before live |
 
 The LLM-free proposer (`src/loop/discovery.py`) enumerates feature transforms automatically;
@@ -150,7 +150,8 @@ in retrain. Current SHAP = 0 — these are the ceiling, not the current state.*
 
 - Not a "65%+ win rate guaranteed" claim. That ceiling requires: CV features validated, 500+
   signals running, real SGP price capture, and the agentic loop at scale.
-- Not a claim that CLV has been validated. Gate 1 has not been run. First reading: Oct 2026.
+- Not a claim that CLV has been validated. Gate 1 has not been run. No reading exists as
+  of 2026-10-19 (the first was planned for Oct 2026).
 - Not a claim that the agentic loop has produced positive results on point features. It
   correctly REJECTS on the current frontier — that is the correct behavior.
 - Not a claim of any real-money edge. Zero real money placed, by design.
@@ -159,7 +160,7 @@ in retrain. Current SHAP = 0 — these are the ceiling, not the current state.*
 (PTS 4.83 / REB 1.92 / AST 1.39 / FG3M 0.89; 20,354-row chronological holdout,
 `scripts/verify_production_mae.py`, re-measured 2026-07-20), win-prob at 0.709 acc /
 0.193 Brier (WF), market efficient on closing-line props (AST edge RETRACTED 2026-07-21
-as regime-dependent; no ROI edge claimed), Gate 1 pending (Oct 2026).
+as regime-dependent; no ROI edge claimed), Gate 1 pending (no reading as of 2026-10-19).
 
 ---
 
@@ -206,13 +207,13 @@ is the honest result, recorded as a success.
 ```
 NOW                                          CEILING
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Gate 1 not run (Oct 2026) ───────────────► Gate 1 passed (CLV validated vs Pinnacle)
+Gate 1 not run (2026-10-19) ─────────────► Gate 1 passed (CLV validated vs Pinnacle)
 241 CV games (252 player IDs), SHAP=0 ───► 80 CLEAN games + retrain, SHAP > 0
 Season backtest: CLV ≈ 0 ────────────────► Freshness edge captured (live feed)
 Point-feature ceiling hit ───────────────► V2 substrate (shot-zone/on-court-5/defender)
 No real SGP price capture ───────────────► Joint/SGP correlation edge measurable
 Win-prob Brier 0.34–0.40 in-series ──────► In-game live re-pricing validated
-Polarity bug unpatched ──────────────────► Polarity fix + retrain cascade (+1.5–3.5pp CLV)
+Polarity bug unpatched ──────────────────► Polarity fix + retrain cascade (effect not measured)
 kelly_corr matrix empty ─────────────────► Full correlation matrix live
 ```
 
