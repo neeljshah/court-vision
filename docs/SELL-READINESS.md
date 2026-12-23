@@ -60,6 +60,10 @@ collapses.
       [docs/CALIBRATION_RECORD.md](CALIBRATION_RECORD.md) badged `[model in-corpus, real-corpus]`,
       with the honest "not a $ edge; a live book sees the score" caveat and the
       synthetic-fixture (no-improvement) vs real-corpus (the win) scoping. `edge_claimed=False`.
+- [x] **Odds-API key** -- the the-odds-api key appeared in public git history. Resolved
+      2026-07-22: the service is no longer used, no tracked file holds a key, and the old key
+      is treated as dead ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md), pre-outreach
+      housekeeping).
 
 ## HUMAN-CONFIRM / PENDING (do NOT claim as done; cannot be automated)
 
@@ -69,9 +73,6 @@ collapses.
       (`run_gate --corpus data/domains/<sport>`, `replay_proof` on the live ledger). This is
       `VALIDATION_PENDING`; no real-data win is claimed until a human runs it. The honest
       expected outcome is still MATCHES_CLOSE / market-efficient -- a success, not a miss.
-- [ ] **Odds-API key rotation** -- the the-odds-api key appeared in public git history;
-      treat it as compromised and rotate it. See docs/SECURITY_REMEDIATION.md *(private repository)*
-      ("ROTATE THE KEY").
 - [ ] **Public push** -- this page, the documentation and part of the code are now public in this
       repository; the engine and bulk data stay private. Publishing the rest is a deliberate
       human decision (and must follow the security remediation first).

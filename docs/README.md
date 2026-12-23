@@ -61,8 +61,8 @@ disagree. The full layer-by-layer walkthrough with code paths at every arrow is
 ## New here? Three ways in
 
 1. **I want the big picture.** [../README.md](../README.md) -> [docs/architecture/system-overview.md](architecture/system-overview.md).
-2. **I want to add a sport.** [PLATFORM.md](PLATFORM.md) (the 9-step playbook) -> [docs/kernel/README.md](kernel/README.md) (what you get for free) -> an existing adapter under `domains/tennis/` or `domains/mlb/` as a template.
-3. **I want to run something.** [../README.md](../README.md) for the predictor CLI, or [docs/PREDICTOR_QUICKSTART.md](PREDICTOR_QUICKSTART.md) for the fuller quickstart.
+2. **I want to add a sport.** [PLATFORM.md](PLATFORM.md) (the 9-step playbook) -> [docs/kernel/README.md](kernel/README.md) (what you get for free) -> an existing adapter as a template (the adapters are in the private repository; the public `domains/` folder holds only each sport's validation ledger).
+3. **I want to run something.** [../REPRODUCE.md](../REPRODUCE.md) has the four commands that work on a public clone. The predictor CLI is in the private repository; [PREDICTOR_QUICKSTART.md](PREDICTOR_QUICKSTART.md) describes it.
 
 ---
 <!-- nav-footer -->

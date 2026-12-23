@@ -8,7 +8,7 @@
 > (generated 2026-07-08, `edge_claimed: false`, standing queue input for the autoloop).
 
 The platform runs the same six-stage funnel -- data, claims, calibration, capture, market
-benchmark -- across seven sport surfaces. Coverage is deliberately uneven: NBA and MLB have the
+benchmark -- across eight sport surfaces. Coverage is deliberately uneven: NBA and MLB have the
 deepest corpora because they carry the richest public play-by-play, while WNBA/NPB/KBO run on
 results-only or checkpoint-only data and are honest about it. Nothing here is padded to look more
 complete than it is; a sport's `biggest_absence` line below is copied straight from the census, not
@@ -17,7 +17,10 @@ softened.
 **Claim totals** are VERIFIED rows counted from every `*_validation.json` summary under
 `data/cache/intel_claims/` and `data/frontend/ops/`, `verdict == "VERIFIED"` only (matches the
 scale in [`docs/ASK_SURFACES.md`](ASK_SURFACES.md)). Total across all stores: **101,104 VERIFIED
-claim rows** as of 2026-07-10 (nearly double the 52,381 counted on 2026-07-07).
+claim rows** as of 2026-07-10 (nearly double the 52,381 counted on 2026-07-07). The latest tracked
+tally is 101,864 (2026-07-22, `scripts/platformkit/analytics_showcase/out/claims_corpus_meta.json`);
+the per-sport counts on this page are the older 2026-07-10 snapshot. VERIFIED means the number
+recomputes from its source, not that it predicts anything.
 
 ---
 
@@ -272,6 +275,7 @@ conditioning, not a cleverer pregame model.
 | NBA | ~61,665 | `nba_player_box_rate` (59,268) |
 | MLB | ~21,377 | `mlb_bullpen_fatigue_chains` (9,060) + `mlb_batter_rate` (7,452) + `mlb_pitcher_rate` (4,434) |
 | Tennis | ~13,677 | `tennis_fatigue_schedule_density` (10,914) + `tennis_p1/p2_match_context` (2,658 combined) |
+| Soccer (club) | 2,736 | `soccer_referee_card_foul_profiles` (2,736) |
 | Soccer (intl) | ~1,461 | `soccer_intl_team_travel_rate` (1,458) |
 | WNBA | 8 | `wnba_claims` |
 | NPB | 4 | `npb_kbo_claims` (NPB half) |

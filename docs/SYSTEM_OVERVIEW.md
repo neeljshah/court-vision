@@ -40,7 +40,7 @@ ROI is claimed for any sport.
 | End-to-end technical map (CV origin -> ML -> serving) | [ARCHITECTURE.md](../ARCHITECTURE.md) |
 | Kernel/adapter contract + 9-step new-sport playbook + parity mechanism | [PLATFORM.md](PLATFORM.md) |
 | Tooling CLIs, supervisor process table, robustness test matrix | [PLATFORM_TOOLING.md](PLATFORM_TOOLING.md) |
-| The six core decision systems + interconnects | [architecture/system-overview.md](architecture/system-overview.md) |
+| The architecture layer by layer | [architecture/system-overview.md](architecture/system-overview.md) |
 | Honest, adversarially-audited numbers + do-not-claim list | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) |
 | Known limitations | [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) |
 | Full doc map | [INDEX.md](INDEX.md) |
