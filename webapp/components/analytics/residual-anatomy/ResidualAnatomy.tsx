@@ -52,14 +52,15 @@ function segmentLabel(segment: ResidualSegment): string {
 function Rankings({ sport }: { sport: ResidualSport }) {
   const volume = sport.rankings.byVolume.slice(0, 3);
   const perRow = sport.rankings.byPerRowError.slice(0, 3);
-  return <div className="ra-rankings" aria-label={`${sportLabel(sport.sport)} rankings`}>
+  return <div className="ra-rankings" role="group" aria-label={`${sportLabel(sport.sport)} rankings`}>
     <section>
-      <h3>Recorded volume</h3>
+      <h3>Largest sum of absolute forecast errors</h3>
       <ol>{volume.map(segment => <li key={`volume-${segmentLabel(segment)}`}><span>{segmentLabel(segment)}</span><strong>{mass(segment.totalAbsResidualMass)}</strong></li>)}</ol>
     </section>
     <section>
-      <h3>Per-row absolute residual</h3>
-      <ol>{perRow.map(segment => <li key={`per-row-${segmentLabel(segment)}`}><span>{segmentLabel(segment)}</span><strong>{residual(segment.meanAbsResidual)}</strong></li>)}</ol>
+      <h3>Largest mean absolute residual</h3>
+      <ol>{perRow.map(segment => <li key={`per-row-${segmentLabel(segment)}`}><span>{segmentLabel(segment)} ({count(segment.n)} rows)</span><strong>{residual(segment.meanAbsResidual)}</strong></li>)}</ol>
+      <p>No minimum row count is applied, so a cell with a handful of rows can rank first.</p>
     </section>
   </div>;
 }
@@ -67,7 +68,7 @@ function Rankings({ sport }: { sport: ResidualSport }) {
 function Inspector({ segment }: { segment: ResidualSegment }) {
   return <aside id="ra-selected-segment" className="ra-inspector" aria-live="polite" aria-label="Selected residual segment">
     <p>Selected segment</p><h2>{sportLabel(segment.sport)}: {segmentLabel(segment)}</h2>
-    <dl><div><dt>n</dt><dd>{count(segment.n)}</dd></div><div><dt>mean_abs_residual</dt><dd>{residual(segment.meanAbsResidual)}</dd></div><div><dt>total_abs_residual_mass</dt><dd>{mass(segment.totalAbsResidualMass)}</dd></div></dl>
+    <dl><div><dt>Rows</dt><dd>{count(segment.n)}</dd></div><div><dt>Mean absolute residual</dt><dd>{residual(segment.meanAbsResidual)}</dd></div><div><dt>Sum of absolute forecast errors</dt><dd>{mass(segment.totalAbsResidualMass)}</dd></div></dl>
     <p className="ra-worked">This published segment contains {count(segment.n)} rows. Its per-row absolute error is {residual(segment.meanAbsResidual)}; the published sum of absolute forecast errors across those rows is {mass(segment.totalAbsResidualMass)}.</p>
   </aside>;
 }
@@ -95,7 +96,7 @@ export function ResidualAnatomy({ data }: { data: ResidualAnatomyData }) {
   if (!data.sports.length) return <p className="ra-empty">No published residual segments are available in this snapshot.</p>;
 
   return <section className="ra-shell" aria-label="Residual anatomy explorer">
-    <div className="ra-controls" aria-label="Residual metric">
+    <div className="ra-controls" role="group" aria-label="Residual metric">
       <span>Cell measure</span>
       <div>{METRICS.map(item => <button key={item.key} type="button" aria-pressed={view.metric === item.key} onClick={() => setView(current => ({ ...current, metric: item.key }))}>{item.label}</button>)}</div>
     </div>
@@ -105,7 +106,7 @@ export function ResidualAnatomy({ data }: { data: ResidualAnatomyData }) {
       return <section className="ra-sport" key={sport.sport} aria-labelledby={`${sport.sport}-residual-title`}>
       <header className="ra-sport-head">
         <div><p>Forecasts grouped by game state</p><h2 id={`${sport.sport}-residual-title`}>{sportLabel(sport.sport)}</h2></div>
-        <dl><div><dt>n_records</dt><dd>{count(sport.nRecords)}</dd></div><div><dt>n_skipped</dt><dd>{count(sport.nSkipped)}</dd></div></dl>
+        <dl><div><dt>Games</dt><dd>{count(sport.nFiles)}</dd></div><div><dt>Rows recorded</dt><dd>{count(sport.nRecords)}</dd></div><div><dt>Rows left out (no game state)</dt><dd>{count(sport.nSkipped)}</dd></div></dl>
       </header>
       <div className="ra-selected-view">
       <div className="ra-grid-wrap" role="region" aria-label={`${sportLabel(sport.sport)} residual grid`} data-scroll-region tabIndex={0}>
@@ -113,7 +114,7 @@ export function ResidualAnatomy({ data }: { data: ResidualAnatomyData }) {
         <table className="ra-grid"><caption>{sportLabel(sport.sport)} time bucket by probability bucket. Blank cells have no published segment.</caption><thead><tr><th scope="col">Time bucket</th>{sport.probBuckets.map(bucket => <th scope="col" key={bucket}>{bucket}</th>)}</tr></thead><tbody>{sport.grid.map(row => <tr key={row.timeBucket}><th scope="row">{row.timeBucket}</th>{row.cells.map((segment, index) => {
           const selected = segment?.sport === view.sport && segment.timeBucket === view.time && segment.probBucket === view.prob;
           const step = segment ? scaleStep(metricValue(segment, view.metric), metricMaximum) : 0;
-          return <td className={segment ? undefined : "ra-cell-missing"} key={`${row.timeBucket}-${sport.probBuckets[index]}`}>{segment ? <button type="button" data-ink={sequentialInk(step)} className={`${selected ? "ra-cell-selected " : ""}ra-cell-seq-${step}`} aria-pressed={selected} aria-controls="ra-selected-segment" aria-label={`${sportLabel(sport.sport)} ${segmentLabel(segment)} ${selectedMetric}`} onClick={() => setView(current => ({ ...current, sport: segment.sport, time: segment.timeBucket, prob: segment.probBucket }))}>{metricText(segment, view.metric)}{selected && <span className="ra-selected-mark">Selected</span>}</button> : null}</td>;
+          return <td className={segment ? undefined : "ra-cell-missing"} key={`${row.timeBucket}-${sport.probBuckets[index]}`}>{segment ? <button type="button" data-ink={sequentialInk(step)} className={`${selected ? "ra-cell-selected " : ""}ra-cell-seq-${step}`} aria-pressed={selected} aria-controls="ra-selected-segment" aria-label={`${sportLabel(sport.sport)} ${segmentLabel(segment)} ${selectedMetric}: ${metricText(segment, view.metric)}`} onClick={() => setView(current => ({ ...current, sport: segment.sport, time: segment.timeBucket, prob: segment.probBucket }))}>{metricText(segment, view.metric)}{selected && <span className="ra-selected-mark">Selected</span>}</button> : null}</td>;
         })}</tr>)}</tbody></table>
       </div>
       {selected && <Inspector segment={selected} />}

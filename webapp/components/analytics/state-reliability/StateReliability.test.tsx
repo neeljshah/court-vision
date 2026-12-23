@@ -33,7 +33,7 @@ describe("StateReliability", () => {
     render(<StateReliability sports={sports} />);
     expect(modelHeaders()).toEqual(["Time", ...buckets]);
     expect(within(screen.getByTestId("model-early-0-.2")).getByText("not published")).toBeInTheDocument();
-    expect(screen.getByText((_, element) => element?.tagName === "P" && (element.textContent || "").includes("200 forecast observations across 5 cells; 26 skipped without a state field."))).toBeInTheDocument();
+    expect(screen.getByText((_, element) => element?.tagName === "P" && (element.textContent || "").includes("174 forecast observations across 5 cells; 26 more were skipped without a state field."))).toBeInTheDocument();
     expect(screen.getByText(/signed gap scale/i)).toBeInTheDocument();
     expect(screen.getByText(/support scale/i)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("State reliability sport"), { target: { value: "soccer_intl" } });

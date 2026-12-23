@@ -12,21 +12,21 @@ const data = { asOf: "2026-07-25", classes: [
 describe("CountContext", () => {
   it("changes the selected pitch-mix table and includes the unpublished remainder", () => {
     render(<CountContext data={data} />);
-    const mix = within(screen.getByRole("region", { name: "behind pitch mix table" }));
+    const mix = within(screen.getByRole("region", { name: "Pitcher behind pitch mix table" }));
     expect(mix.getByText("FF")).toBeInTheDocument();
     expect(mix.getByText("44.44%")).toBeInTheDocument();
     expect(screen.getByText("Unpublished remainder")).toBeInTheDocument();
     expect(screen.getByText(/100% minus the sum of the rounded published frequencies/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "two_strike" }));
-    expect(within(screen.getByRole("region", { name: "two_strike pitch mix table" })).getByText("SL")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Two strikes" }));
+    expect(within(screen.getByRole("region", { name: "Two strikes pitch mix table" })).getByText("SL")).toBeInTheDocument();
   });
 
   it("renders the overlap distinction and sends the selected class to sequencing", () => {
     render(<CountContext data={data} />);
     expect(screen.getByText(/Overlapping views: two-strike and three-ball/i)).toBeInTheDocument();
     expect(screen.getByText(/Overlapping view; it is not additive/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "two_strike" }));
-    expect(screen.getByRole("link", { name: "the two_strike sequencing view" })).toHaveAttribute("href", expect.stringMatching(/^\/analytics\/pitch-sequencing\/?\?class=two_strike$/));
+    fireEvent.click(screen.getByRole("button", { name: "Two strikes" }));
+    expect(screen.getByRole("link", { name: "the two strikes sequencing view" })).toHaveAttribute("href", expect.stringMatching(/^\/analytics\/pitch-sequencing\/?\?class=two_strike$/));
   });
 
   it("formats all outcome fractions as percentages with their denominators", () => {

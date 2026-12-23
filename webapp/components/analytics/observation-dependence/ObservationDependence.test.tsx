@@ -32,6 +32,7 @@ describe("ObservationDependence", () => {
     const market = container.querySelector('[data-side="market"][data-series-count="3"]');
     expect(model?.querySelectorAll("circle")).toHaveLength(2);
     expect(market?.querySelectorAll("circle")).toHaveLength(3);
+    expect(market).toHaveTextContent("0.5 or lower: 1; 0.5 to 0.9: 0; 0.9 to 0.95: 1; 0.95 to 0.99: 1; above 0.99: 0.");
     expect(within(screen.getAllByRole("figure")[0]).getByText(/dots are not paired/i)).toBeInTheDocument();
   });
 

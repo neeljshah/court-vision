@@ -32,7 +32,7 @@ function maxDelta(rows: StateContrast[]): number {
   return Math.max(1, ...rows.map(row => Math.abs(deltaPercentagePoints(row.winprobDelta))));
 }
 
-export function StateContrasts({ sports }: { sports: StateContrastSport[] }) {
+export function StateContrasts({ sports, asOf = null }: { sports: StateContrastSport[]; asOf?: string | null }) {
   const [sport, setSport] = useState(sports[0]?.sport || "");
   const selectedSport = sports.find(item => item.sport === sport) || sports[0];
   const pairs = selectedSport?.adjacentTimePairs || [];
@@ -81,10 +81,10 @@ export function StateContrasts({ sports }: { sports: StateContrastSport[] }) {
     <div className="sc-controls">
       <label>Sport<select aria-label="State contrast sport" value={selectedSport?.sport || ""} onChange={event => chooseSport(event.target.value)}>{sports.map(item => <option key={item.sport} value={item.sport}>{sportLabel(item.sport)}</option>)}</select></label>
       <label>Adjacent time buckets<select aria-label="Adjacent time buckets" value={selectedPair?.id || ""} onChange={event => choosePair(event.target.value)}>{pairs.map(pair => <option key={pair.id} value={pair.id}>{pairLabel(pair.fromTime, pair.toTime)}</option>)}</select></label>
-      <label>Same forecast band<select aria-label="Same forecast band" value={bandScope} onChange={event => setBandScope(event.target.value)}><option value="same">Same forecast band</option><option value="all">All forecast-band contrasts</option>{originBands.map(band => <option key={band} value={band}>Origin band {band}</option>)}</select></label>
+      <label>Forecast band<select aria-label="Forecast band" value={bandScope} onChange={event => setBandScope(event.target.value)}><option value="same">Same forecast band</option><option value="all">All forecast-band contrasts</option>{originBands.map(band => <option key={band} value={band}>Origin band {band}</option>)}</select></label>
       <label>Sort rows<select aria-label="Sort state contrasts" value={sort} onChange={event => setSort(event.target.value as "difference" | "support")}><option value="difference">Largest difference</option><option value="support">Minimum support</option></select></label>
     </div>
-    {selectedSport && selectedPair ? <Figure source={SOURCE} asOf="published snapshot" title={`${sportLabel(selectedSport.sport)} bucket contrasts`} subtitle={`Each row compares published bucket populations from ${pairLabel(selectedPair.fromTime, selectedPair.toTime)}. The bar is scaled only within this selected time-pair.`} verdict="descriptive_only">
+    {selectedSport && selectedPair ? <Figure source={SOURCE} asOf={asOf} denominator="Forecast observations are shown per row" title={`${sportLabel(selectedSport.sport)} bucket contrasts`} subtitle={`Each row compares published bucket populations from ${pairLabel(selectedPair.fromTime, selectedPair.toTime)}. The bar is scaled only within this selected time-pair.`} verdict="descriptive_only">
       {pairRows.length === 0 ? <p className="sc-empty">No published contrasts are available for this pair.</p> : <>
         {isFilteredEmpty && <p className="sc-filter-empty" role="status">{filterEmptyMessage}</p>}
         <div className="sc-compact-list" role="list" aria-label={`${sportLabel(selectedSport.sport)} compact state contrasts`}>

@@ -26,6 +26,13 @@ describe("CrossSportComparability", () => {
     expect(within(screen.getByLabelText("Comparable reliability rows")).getAllByRole("link")).toHaveLength(2);
   });
 
+  it("says in words that the model is worse than the market, and from how many games", () => {
+    render(<CrossSportComparability data={data} />);
+    expect(screen.getByText(/In both sports the model has the higher \(worse\) value/)).toBeInTheDocument();
+    expect(screen.getByText(/the rows come from \d+ MLB games and \d+ international soccer games/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Comparable reliability rows")).toHaveTextContent("n=78,986");
+  });
+
   it("lists all three unsupported reasons verbatim", () => {
     render(<CrossSportComparability data={data} />);
     const rows = screen.getAllByTestId("unsupported-row");

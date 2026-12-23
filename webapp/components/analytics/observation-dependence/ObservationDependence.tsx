@@ -19,6 +19,9 @@ function skipped(side: DependenceSide): string {
   return `low rows ${side.skipped.lowN}; flat residuals ${side.skipped.flat}`;
 }
 
+// Upper-inclusive ranges that narrow toward 1, where most values fall and the dots overlap.
+const RANGES: Array<[string, number, number]> = [["0.5 or lower", -Infinity, 0.5], ["0.5 to 0.9", 0.5, 0.9], ["0.9 to 0.95", 0.9, 0.95], ["0.95 to 0.99", 0.95, 0.99], ["above 0.99", 0.99, Infinity]];
+
 function DotStrip({ sport, side }: { sport: string; side: DependenceSide }) {
   const color = side.side === "model" ? "var(--accent)" : "var(--signal)";
   const x = linear(-1, 1, 28, 292);
@@ -31,6 +34,7 @@ function DotStrip({ sport, side }: { sport: string; side: DependenceSide }) {
       <text x="28" y="103" textAnchor="middle">-1</text><text x={x(0.9)} y="103" textAnchor="middle">0.9</text><text x="292" y="103" textAnchor="middle">1</text>
     </svg>
     <p className="od-strip-meta">Median <span>{side.median?.toFixed(4) ?? "Not published"}</span>; above 0.9 <span>{percent(side.shareAbovePointNine)}</span></p>
+    <p className="od-strip-meta">Series by range: {RANGES.map(([label, low, high]) => `${label}: ${side.values.filter(value => value > low && value <= high).length}`).join("; ")}.</p>
   </div>;
 }
 
@@ -39,7 +43,7 @@ export function ObservationDependence({ sports, asOf, dateKind = "source" }: { s
     {sports.map((sport) => <section className="od-sport" key={sport.sport} aria-labelledby={`od-${sport.sport}`}>
       <h2 id={`od-${sport.sport}`}>{sportLabel(sport.sport)}</h2>
       <p className="od-sport-meta">Published corpus: {sport.nRecords?.toLocaleString() ?? "Not published"} ticks across {sport.nSeries?.toLocaleString() ?? "Not published"} candidate series.</p>
-      <Figure source={SOURCE} asOf={asOf || "published snapshot"} dateKind={dateKind} title={`${sportLabel(sport.sport)} within-game distributions`} subtitle="Each dot is one eligible game-side series. Model and market are separate populations; dots are not paired." verdict="descriptive_only" denominator={sport.sides.map((side) => `${side.side === "model" ? "Model" : "Market"}: ${side.nGames.toLocaleString("en-US")} eligible series`).join("; ")}>
+      <Figure source={SOURCE} asOf={asOf || "published snapshot"} dateKind={dateKind} title={`${sportLabel(sport.sport)} within-game distributions`} subtitle="Each dot is one eligible game-side series. Model and market are separate populations; dots are not paired. Vertical position only separates overlapping dots." verdict="descriptive_only" denominator={sport.sides.map((side) => `${side.side === "model" ? "Model" : "Market"}: ${side.nGames.toLocaleString("en-US")} eligible series`).join("; ")}>
         <div className="od-strips">{sport.sides.map((side) => <DotStrip key={side.side} sport={sport.sport} side={side} />)}</div>
       </Figure>
     </section>)}

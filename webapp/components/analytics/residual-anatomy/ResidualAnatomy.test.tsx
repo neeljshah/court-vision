@@ -62,13 +62,13 @@ describe("ResidualAnatomy", () => {
     const controls = screen.getByLabelText("Residual metric");
     fireEvent.click(within(controls).getByRole("button", { name: "Rows" }));
     expect(within(controls).getByRole("button", { name: "Rows" })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("button", { name: "MLB early, 0-.2 Rows" })).toHaveTextContent("10");
+    expect(screen.getByRole("button", { name: "MLB early, 0-.2 Rows: 10" })).toHaveTextContent("10");
   });
 
   it("shows all three published values for an inspected cell", () => {
     render(<ResidualAnatomy data={data} />);
-    const initial = screen.getByRole("button", { name: "MLB early, 0-.2 Sum of absolute forecast errors" });
-    const selected = screen.getByRole("button", { name: "MLB late, .2-.4 Sum of absolute forecast errors" });
+    const initial = screen.getByRole("button", { name: "MLB early, 0-.2 Sum of absolute forecast errors: 2.00" });
+    const selected = screen.getByRole("button", { name: "MLB late, .2-.4 Sum of absolute forecast errors: 0.80" });
     expect(initial).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(selected);
     expect(initial).toHaveAttribute("aria-pressed", "false");
@@ -86,7 +86,7 @@ describe("ResidualAnatomy", () => {
     window.history.replaceState(null, "", "/analytics/residual-anatomy?sport=soccer_intl&time=0-15&prob=0-.2&metric=n");
     render(<ResidualAnatomy data={data} />);
     const soccerGrid = screen.getByRole("region", { name: "International soccer residual grid" });
-    expect(within(soccerGrid).getByRole("button", { name: "International soccer 0-15, 0-.2 Rows" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(soccerGrid).getByRole("button", { name: "International soccer 0-15, 0-.2 Rows: 4" })).toHaveAttribute("aria-pressed", "true");
     const sportPanel = soccerGrid.closest("section");
     expect(sportPanel).not.toBeNull();
     expect(within(sportPanel!).getByLabelText("Selected residual segment")).toHaveTextContent("published segment contains 4 rows");
@@ -94,8 +94,8 @@ describe("ResidualAnatomy", () => {
   });
   it("inks each grid cell from its own fill and underlines inline prose links", () => {
     render(<ResidualAnatomy data={data} />);
-    expect(screen.getByRole("button", { name: "MLB early, 0-.2 Sum of absolute forecast errors" })).toHaveAttribute("data-ink", "light");
-    expect(screen.getByRole("button", { name: "MLB late, .2-.4 Sum of absolute forecast errors" })).toHaveAttribute("data-ink", "dark");
+    expect(screen.getByRole("button", { name: "MLB early, 0-.2 Sum of absolute forecast errors: 2.00" })).toHaveAttribute("data-ink", "light");
+    expect(screen.getByRole("button", { name: "MLB late, .2-.4 Sum of absolute forecast errors: 0.80" })).toHaveAttribute("data-ink", "dark");
     const css = readFileSync(join(process.cwd(), "app", "(analytics)", "analytics", "residual-anatomy", "residual-anatomy.css"), "utf8");
     expect(css).toMatch(/.ra-page p a {[^}]*text-decoration: underline;[^}]*text-underline-offset/);
   });

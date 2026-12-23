@@ -55,9 +55,14 @@ describe("ExactCountExplorer", () => {
     expect(screen.getByText("Published count states (11 of 12 available)")).toBeInTheDocument();
   });
 
-  it("uses an available comparison when the default 0-0 count is missing", () => {
+  it("opens on a comparison with 3-0", () => {
     render(<ExactCountExplorer data={{ ...data, rows: rows.filter(row => row.id !== "0-0") }} />);
-    expect(screen.getByLabelText("Compare with")).toHaveValue("0-1");
-    expect(screen.getByRole("region", { name: "Count comparison" })).toHaveTextContent("0-1: 45.00%; 0-1: 45.00%; signed difference: +0.00 pp");
+    expect(screen.getByLabelText("Compare with")).toHaveValue("3-0");
+    expect(screen.getByRole("region", { name: "Count comparison" })).toHaveTextContent("0-1: 45.00%; 3-0: 40.00%; signed difference: +5.00 pp");
+  });
+
+  it("falls back to the first published count when 3-0 is missing", () => {
+    render(<ExactCountExplorer data={{ ...data, rows: rows.filter(row => row.id !== "3-0") }} />);
+    expect(screen.getByLabelText("Compare with")).toHaveValue("0-0");
   });
 });

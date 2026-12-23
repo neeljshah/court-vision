@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import type { ExactCountData } from "@/lib/analytics/exactCountContext";
+import { pitchCodeKey } from "@/components/analytics/pitchLabels";
 import styles from "./ExactCountExplorer.module.css";
 
 type Metric = "inZoneRate" | "strikeRate" | "topPitchPct";
@@ -33,7 +34,7 @@ function DetailValue({ label, children }: { label: string; children: ReactNode }
 export function ExactCountExplorer({ data }: { data: ExactCountData }) {
   const [selectedId, setSelectedId] = useState("0-0");
   const [metric, setMetric] = useState<Metric>("inZoneRate");
-  const [compareId, setCompareId] = useState("0-0");
+  const [compareId, setCompareId] = useState("3-0");
   const rows = useMemo(() => new Map(data.rows.map(row => [row.id, row])), [data.rows]);
   const selected = rows.get(selectedId) || data.rows[0] || null;
   const effectiveCompareId = rows.has(compareId) ? compareId : data.rows[0]?.id || "";
@@ -52,7 +53,7 @@ export function ExactCountExplorer({ data }: { data: ExactCountData }) {
     </header>
     <p className={styles.intro}>Choose the balls-strikes count before a pitch. Each cell shows the selected published measurement; a count cohort is not a rate denominator.</p>
 
-    <div className={styles.metricGroup} aria-label="Displayed metric">
+    <div className={styles.metricGroup} role="group" aria-label="Displayed metric">
       {metrics.map(item => <button key={item.key} type="button" aria-pressed={metric === item.key} onClick={() => setMetric(item.key)}>{item.label}</button>)}
     </div>
 
@@ -60,9 +61,9 @@ export function ExactCountExplorer({ data }: { data: ExactCountData }) {
       <p className={styles.axis}>Strikes before pitch</p>
       <div className={styles.matrix}>
         <span className={styles.corner}>Balls<br />before pitch</span>
-        {[0, 1, 2].map(strikes => <span className={styles.columnLabel} key={strikes}>{strikes} strikes</span>)}
+        {[0, 1, 2].map(strikes => <span className={styles.columnLabel} key={strikes}>{strikes} {strikes === 1 ? "strike" : "strikes"}</span>)}
         {[0, 1, 2, 3].flatMap(balls => [
-          <span className={styles.rowLabel} key={`label-${balls}`}>{balls} balls</span>,
+          <span className={styles.rowLabel} key={`label-${balls}`}>{balls} {balls === 1 ? "ball" : "balls"}</span>,
           ...[0, 1, 2].map(strikes => {
             const id = countId(balls, strikes);
             const row = rows.get(id);
@@ -94,7 +95,7 @@ export function ExactCountExplorer({ data }: { data: ExactCountData }) {
       <small>Descriptive comparison only. It applies no weighting or statistical inference.{metric === "topPitchPct" ? " Top pitch share compares the most-used pitch in each count; it may differ in other snapshots." : ""}</small>
     </section>
 
-    <p className={styles.denominator}>The source does not publish pitch-type, coded-strike, or in-zone rate denominators for exact counts. <strong>n is the count cohort size only; it is not used as a rate denominator.</strong> Coded strikes are Statcast <code>type S</code> (called, swinging, and foul strikes), not whiffs.</p>
+    <p className={styles.denominator}>The source does not publish pitch-type, coded-strike, or in-zone rate denominators for exact counts. <strong>n is the count cohort size only; it is not used as a rate denominator.</strong> Coded strikes are Statcast <code>type S</code> (called, swinging, and foul strikes), not whiffs. {pitchCodeKey(data.rows.flatMap(row => row.topPitchType ? [row.topPitchType] : []))}</p>
 
     <details className={styles.tableDetails}><summary>Published count states ({data.rows.length} of 12 available)</summary><div className={styles.tableWrap}><table><caption>Published exact-count values</caption><thead><tr><th>Count</th><th>Class</th><th>n</th><th>Top pitch</th><th>Top share</th><th>In zone</th><th>Coded strikes</th></tr></thead><tbody>{data.rows.map(row => <tr key={row.id}><th scope="row">{row.id}</th><td>{countClass(row.leverageClass)}</td><td>{formatCount(row.n)}</td><td>{row.topPitchType || "Not published"}</td><td>{formatRate(row.topPitchPct, "topPitchPct")}</td><td>{formatRate(row.inZoneRate, "inZoneRate")}</td><td>{formatRate(row.strikeRate, "strikeRate")}</td></tr>)}</tbody></table></div></details>
     <footer className={styles.footer}>Source: <Link href="/analytics/m/mlb_count_leverage/">MLB count leverage</Link>. Statcast field definitions: <a href="https://baseballsavant.mlb.com/csv-docs">Baseball Savant CSV documentation</a>. Descriptive published snapshot; no full pitch mix or independent-game totals are inferred.</footer>

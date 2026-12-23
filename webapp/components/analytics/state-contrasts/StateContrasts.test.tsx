@@ -23,9 +23,15 @@ describe("StateContrasts", () => {
     expect(within(table).queryByText("early / .2-.4")).not.toBeInTheDocument();
   });
 
+  it("prints the artifact date and says where the observation counts are", () => {
+    const { container } = render(<StateContrasts sports={sports} asOf="2026-09-17" />);
+    expect(container.querySelector("figcaption")).toHaveTextContent("2026-09-17");
+    expect(container.querySelector("figcaption")).toHaveTextContent("Forecast observations are shown per row");
+  });
+
   it("keeps all forecast-band contrasts behind an explicit control", () => {
     render(<StateContrasts sports={sports} />);
-    const control = screen.getByLabelText("Same forecast band");
+    const control = screen.getByLabelText("Forecast band");
     expect(within(control).getByRole("option", { name: "All forecast-band contrasts" })).toBeInTheDocument();
     fireEvent.change(control, { target: { value: "all" } });
     expect(screen.getByRole("table")).toBeInTheDocument();
@@ -44,7 +50,7 @@ describe("StateContrasts", () => {
   it("resets an unavailable origin band to same band when the time pair changes", () => {
     render(<StateContrasts sports={sports} />);
     fireEvent.change(screen.getByLabelText("State contrast sport"), { target: { value: "soccer_intl" } });
-    const bandControl = screen.getByLabelText("Same forecast band");
+    const bandControl = screen.getByLabelText("Forecast band");
     fireEvent.change(bandControl, { target: { value: ".4-.6" } });
     fireEvent.change(screen.getByLabelText("Adjacent time buckets"), { target: { value: "60-75__75-90" } });
     expect(bandControl).toHaveValue("same");

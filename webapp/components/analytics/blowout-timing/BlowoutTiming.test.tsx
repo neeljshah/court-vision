@@ -40,7 +40,7 @@ describe("BlowoutTiming", () => {
     expect(bars.length).toBeGreaterThan(0);
     expect(bars.every(bar => bar.getAttribute("aria-hidden") === "true")).toBe(true);
     expect(screen.getAllByText("10 / 20 (50.0%)").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("4 inning / 6 inning / 8 inning").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("inning 4 / inning 6 / inning 8").length).toBeGreaterThan(0);
   });
 
   it("shows raw and usable game counts beside the panels with both floors", () => {
@@ -57,13 +57,13 @@ describe("BlowoutTiming", () => {
     const compactRows = container.querySelectorAll(".bt-compact-row");
     expect(compactRows).toHaveLength(3);
     expect(compactRows[0]).toHaveTextContent("2 runs");
-    expect(compactRows[0]).toHaveTextContent("Conditional support 10 / 20");
+    expect(compactRows[0]).toHaveTextContent("Margin held to the last tick in 10 / 20 (50.0%) games");
     expect(compactRows[0]).toHaveTextContent("p25");
-    expect(compactRows[0]).toHaveTextContent("4 inning");
+    expect(compactRows[0]).toHaveTextContent("inning 4");
     expect(compactRows[0]).toHaveTextContent("median");
-    expect(compactRows[0]).toHaveTextContent("6 inning");
+    expect(compactRows[0]).toHaveTextContent("inning 6");
     expect(compactRows[0]).toHaveTextContent("p75");
-    expect(compactRows[0]).toHaveTextContent("8 inning");
+    expect(compactRows[0]).toHaveTextContent("inning 8");
   });
 
   it("marks only compact rows as mobile-visible", () => {

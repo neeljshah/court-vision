@@ -14,7 +14,7 @@ function percent(value: number | null): string {
 }
 
 function clock(value: number | null, unit: string): string {
-  return value === null ? "Not published" : `${value.toFixed(2).replace(/\.00$/, "")} ${unit}`;
+  return value === null ? "Not published" : `${unit} ${value.toFixed(2).replace(/\.00$/, "")}`;
 }
 
 function timingDomain(rows: BlowoutTimingThreshold[]): number {
@@ -22,7 +22,7 @@ function timingDomain(rows: BlowoutTimingThreshold[]): number {
 }
 
 function ThresholdLabel({ row, unit }: { row: BlowoutTimingThreshold; unit: string }) {
-  return <span className="bt-threshold mono">{row.threshold} {unit}</span>;
+  return <span className="bt-threshold mono">{row.threshold} {row.threshold === 1 ? unit.replace(/s$/, "") : unit}</span>;
 }
 
 function Eligibility({ sport }: { sport: BlowoutTimingSport }) {
@@ -76,7 +76,7 @@ function CompactRows({ sport }: { sport: BlowoutTimingSport }) {
   return <div className="bt-compact-rows bt-mobile-visible" role="list" aria-label={`${sportLabel(sport.sport)} compact threshold details`}>
     {sport.thresholds.map(row => <div className={`bt-compact-row${row.masked ? " bt-is-masked" : ""}`} key={row.threshold} role="listitem" data-masked={row.masked || undefined}>
       <ThresholdLabel row={row} unit={sport.unit} />
-      <p className="bt-compact-support">Conditional support <span className="mono">{row.nGamesDecided.toLocaleString()} / {row.nGamesTotal.toLocaleString()}</span></p>
+      <p className="bt-compact-support">Margin held to the last tick in <span className="mono">{row.nGamesDecided.toLocaleString()} / {row.nGamesTotal.toLocaleString()}{!row.masked && ` (${percent(row.incidence)})`}</span> games</p>
       <dl className="bt-compact-quartiles">
         <div><dt>p25</dt><dd>{clock(row.p25, sport.clockField)}</dd></div>
         <div><dt>median</dt><dd>{clock(row.median, sport.clockField)}</dd></div>
