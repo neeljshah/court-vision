@@ -44,7 +44,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - Two L5-proxy figures in an older "Measured" block below are now explicitly framed as retracted.
 
 ### Measured (calibration only)
-- A verification of the published in-game MLB corpus found the per-game segmentation anchors on the wrong timestamp and splits on a scoreboard clock wobble, dropping about 14 percent of legitimate ticks. The published verdict does not change on the corrected selection (the model trails the market reference by about +0.016 Brier, interval excluding 0). A revision-3 regeneration is queued; nothing is retracted.
+- A verification of the published in-game MLB corpus found the per-game segmentation anchors on the wrong timestamp and splits on a scoreboard clock wobble, dropping about 14 percent of legitimate ticks. The published verdict does not change on the corrected selection (the model trails the market reference by about +0.016 Brier, interval excluding 0). A revision-3 regeneration is queued; nothing is retracted. (Update: a 2026-09-22 audit could not reconcile the 14 percent figure with any tracked count and asks for it to be restated or withdrawn; see [the corpus data cards](docs/evidence/CORPUS_DATA_CARDS_2026-09-22.md), part 3.)
 
 ## [0.18.0] - 2026-06 — Multi-sport platform direction + in-game projector + self-improving loop
 
@@ -53,7 +53,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ### Shipped
 - **Possession-level Monte Carlo simulator** (`src/sim/basketball_sim.py` + GPU `fast_sim.py`): player-level role-aware usage, real PBP assist network, defense-drives-predictions, shared-pie routing. Defense walk-forward validated (+0.597 pts/team-game CI [+0.25, +0.93]).
-- **In-game projector** (`src/prediction/live_engine.py`): per-player possession projector with walk-forward PBP replay validation over NYK/SAS Finals G1–G3. Ship baseline = foul-out-only adjustment (minute-share/heat/full-heat refuted; garbage-time untested). Pooled win-prob Brier Q1–Q3: 0.34–0.40 (worse than a coin flip in-game, confirming no in-game market edge).
+- **In-game projector** (`src/prediction/live_engine.py`): per-player possession projector with walk-forward PBP replay validation over NYK/SAS Finals G1–G3. Ship baseline = foul-out-only adjustment (minute-share/heat/full-heat refuted; garbage-time untested). Pooled win-prob Brier Q1–Q3: 0.34–0.40 (worse than a coin flip in-game, three games, no market comparison).
 - **LLM-free signal-discovery loop** (`src/loop/discovery.py`): enumerates feature transforms → cheap screen → honest walk-forward gate decides ship/reject without LLM involvement. Wired into orchestrator behind `CV_LOOP_DISCOVERY` flag (default OFF). On current point-feature surface, correctly REJECTs (ceiling confirmed). Real value is joint/in-game/freshness frontier.
 - **LLM scheme-prior layer** (`src/sim/scheme_prior.py`, flag `CV_LLM_SCHEME`, default OFF): LLM emits bounded multipliers on existing sim knobs; sim computes all numbers. REJECTED for the betting number (leak-free scheme signal redundant with sim: corr-with-residual +0.005, p=0.87). Ships as scouting-only.
 - **Full-market intelligence stack** (`scripts/team_system/market_intelligence.py`): one sim → 372 markets (every stat/combo/DD/TD/longshot). `CV_MIN_VAR` layer validated (rank-remap fixes median shift; cross-season data confirms).
@@ -63,7 +63,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ### Validated (honest discipline)
 - Markets are efficient: pregame spread/total CLV explains 0.13%/0.29% of line movement; correlation with outcome 0.001.
 - Every candidate edge was ultimately rejected or retracted by the gates; the strongest (assists ~+4-5% ROI) was RETRACTED 2026-07-21 as regime-dependent. No ROI/dollar edge is claimed anywhere.
-- In-game win-prob Brier 0.34–0.40 (Q1–Q3): coin-flip territory — no in-game edge on current architecture.
+- In-game win-prob Brier 0.34–0.40 (Q1–Q3): worse than a coin flip over three games, with no market comparison. No in-game edge is claimed.
 - Zero real money placed; first real CLV reading October 2026 (update: no reading exists as of 2026-10-23, [packet section 5](docs/JOB_EVIDENCE_PACKET.md)).
 
 ### Retracted (documented, not buried)
@@ -75,10 +75,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## [Untagged] - 2026-06 to 2026-07 -- Proof Room and claims engine
 
 ### Shipped
-- **Proof Room snapshot exporter** (`scripts/platformkit/showcase/`, commit `f390b5a1`): 8 receipt-backed rooms driven off a `SPEC.md` contract, fail-closed honesty lint. Bundle verified 11/11 lint-clean on real data (45/45 fleet, 29.2M odds ticks, 21,201 cards, 102,847 fact claims with a 715-sample/689-verified split; in-game hero cites `docs/JOB_EVIDENCE_PACKET.md` numbers, not new ones).
-- **Claims engine scale-up + bulk validation** (commit `8fe05b26`): scaled to 21k pre-registered cards with autonomous bulk validation, building on the P5 consumer (shadow-route/trust-seg/proven-line) + P6 report layer.
-- **Reserved-corpus independence discipline** (commit `cdf7aa4d`): discovery now excludes a reserve slice so replication is independent by construction, not by convention.
-- **Entry-timing execution study** (commits `089e571f`, `8868f609`): timing_policy artifact + Q1 entry-timing verdict — a mix of the middle two hypotheses, not the naive one. Execution-mechanics finding, not a pricing edge.
+- **Proof Room snapshot exporter** (`scripts/platformkit/showcase/`, commit `7b08626d2`): 8 receipt-backed rooms driven off a `SPEC.md` contract, fail-closed honesty lint. Bundle verified 11/11 lint-clean on real data (45/45 fleet, 29.2M odds ticks, 21,201 cards, 102,847 fact claims with a 715-sample/689-verified split; in-game hero cites `docs/JOB_EVIDENCE_PACKET.md` numbers, not new ones).
+- **Claims engine scale-up + bulk validation** (commit `97749579c`): scaled to 21k cards with autonomous bulk validation, building on the P5 consumer (shadow-route/trust-seg/proven-line) + P6 report layer.
+- **Reserved-corpus independence discipline** (commit `80fbef8cf`): discovery now excludes a reserve slice so replication is independent by construction, not by convention.
+- **Entry-timing execution study** (commits `fb4c5a9de`, `6816f8d99`): timing_policy artifact + Q1 entry-timing verdict — a mix of the middle two hypotheses, not the naive one. Execution-mechanics finding, not a pricing edge.
 - **Public docs reframed around the funnel** (DATA→SIGNALS→MODELS→ENGINES→PREDICTIONS→INTELLIGENCE) and reconciled to the leak-free audited numbers; retracted +18.38%/endQ3-0.119/+54%-as-edge headlines corrected across README, ARCHITECTURE, START_HERE, AGENTS, VISION, PREDICTIONS_QUICKSTART, PLAYER_INTELLIGENCE, CEILING, PUBLIC_EVIDENCE, CLAUDE.
 - **Gitignore hardened** to robustly exclude the data/ moat (intelligence layer, registry, all parquets) — `data/intelligence/` was documented as ignored but never actually was.
 
@@ -141,22 +141,22 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## [0.15.0] - 2026-05-25 — in-play prediction + execute_loop infra
 
 ### Added
-- **Residual heads (pregame)** — `src/prediction/residual_heads.py`. Per-stat additive residual learners on top of base predictions; 6/7 stats SHIP at pregame (improve_loop R7, commit `61c454eb`).
-- **Residual heads (endQ1 + endQ2)** — period-specific residual layers wired into `live_engine.project_from_snapshot` (cycle 106a `6178d8e3`; improve_loop R3+R4 `476d02a7`). EndQ3 residual REJECTED (cycle 109).
-- **Learned Q4 minutes** — `src/prediction/minute_trajectory.py` end-of-Q3 minutes head: PTS -0.2312 MAE, 7/7 stats positive (cycle 110 `fe27de4a`).
-- **Live quantile bands** — `src/prediction/live_quantile_bands.py` calibrated to 80% empirical coverage on in-play projections (cycle 105c `cd3e4fda`; recalibrated cycle 109).
-- **Period-specific projection heads** — endQ1/endQ2 trained artifacts (cycle 105b `96840002`); endQ3 head rejected (2/7).
-- **In-play foul_change residual head** — wired into `live_engine`; SHIP PTS -0.24 on foul stratum, 0.00 on non-foul, WF 4/4 (`cb39cbd6`).
-- **Blowout flip residual + heat_check shrinkage** — stratified dispatch (`dfd4ce0b`, `f1ae0919`).
-- **Multitask MLP with live head** (back-compat opt-in, cycle 103c `b15d5ac1`).
+- **Residual heads (pregame)** — `src/prediction/residual_heads.py`. Per-stat additive residual learners on top of base predictions; 6/7 stats SHIP at pregame (improve_loop R7, commit `b11bf2eaa`).
+- **Residual heads (endQ1 + endQ2)** — period-specific residual layers wired into `live_engine.project_from_snapshot` (cycle 106a `80017a290`; improve_loop R3+R4 `43fc350ab`). EndQ3 residual REJECTED (cycle 109).
+- **Learned Q4 minutes** — `src/prediction/minute_trajectory.py` end-of-Q3 minutes head: PTS -0.2312 MAE, 7/7 stats positive (cycle 110 `f9e5ece73`).
+- **Live quantile bands** — `src/prediction/live_quantile_bands.py` calibrated to 80% empirical coverage on in-play projections (cycle 105c `4e027ce25`; recalibrated cycle 109).
+- **Period-specific projection heads** — endQ1/endQ2 trained artifacts (cycle 105b `0530981f9`); endQ3 head rejected (2/7).
+- **In-play foul_change residual head** — wired into `live_engine`; SHIP PTS -0.24 on foul stratum, 0.00 on non-foul, WF 4/4 (`60750612f`).
+- **Blowout flip residual + heat_check shrinkage** — stratified dispatch (`d9bcfdb80`, `b95d1a2b2`).
+- **Multitask MLP with live head** (back-compat opt-in, cycle 103c `d0949f333`).
 - **In-game system end-to-end** — `probe_inplay_vs_pregame`, `live_inplay_daemon`, `recommend_endQ2_bets`, `live_engine` consolidated API, retro_inplay_mae_v2 (550-game retro; 7/7 wins, -43% to -53% MAE vs pregame at endQ3).
-- **execute_loop V1 39/40 layers shipped** — 532/532 tests pass across 5 rounds (`cae147b9`). Order-management, multi-exchange (Kalshi/Polymarket/Sporttrade), cross-exchange EV, late-swap, live trader, hedger, edge-erosion + postmortem layers, cash + GPP optimizers, ownership/contests models, ledger/bankroll/CLV/alerts dashboard, market-making (R5 `a27fc7d8`).
-- **Daily ops chain** — `daily_run.py` orchestrator (`--auto-lineups --auto-lines --kelly --bankroll N --report` morning; `--settle --report` post-game), `update_inactives.py`, `place_bet.py`, `live_dashboard.py`, A/B strategy framework (`b489a241`).
+- **execute_loop V1 39/40 layers shipped** — 532/532 tests pass across 5 rounds (`e4d653901`). Order-management, multi-exchange (Kalshi/Polymarket/Sporttrade), cross-exchange EV, late-swap, live trader, hedger, edge-erosion + postmortem layers, cash + GPP optimizers, ownership/contests models, ledger/bankroll/CLV/alerts dashboard, market-making (R5 `6c8f924a0`).
+- **Daily ops chain** — `daily_run.py` orchestrator (`--auto-lineups --auto-lines --kelly --bankroll N --report` morning; `--settle --report` post-game), `update_inactives.py`, `place_bet.py`, `live_dashboard.py`, A/B strategy framework (`b013cc8a4`).
 - **Live data feeds** — `fetch_live_prop_lines` (DK/FD/Odds-API/Action Network), `fetch_dk_props` 3-tier scraper, `webhook_alerts` (Slack/Discord), `live_hedge` calculator, `pnl_ledger` + CLIs, CLV calculator, RLM scraper.
-- **Gate 1 infrastructure** — `nba_data.db` schema + backfill + closing-line ingestion (`e1323461`).
-- **Swish Analytics demo materials** — `scripts/swish_demo.py` (end-to-end demo runnable on RunPod), `docs/SWISH_DEMO.md` interview cheat-sheet, `docs/system_metrics.html` visual KPI dashboard, `scripts/register_bankroll.py` (`ffd55c48`, `3c4d0aa2`).
+- **Gate 1 infrastructure** — `nba_data.db` schema + backfill + closing-line ingestion (`37e4db802`).
+- **Swish Analytics demo materials** — `scripts/swish_demo.py` (end-to-end demo runnable on RunPod), `docs/SWISH_DEMO.md` interview cheat-sheet, `docs/system_metrics.html` visual KPI dashboard, `scripts/register_bankroll.py` (`bf15b3fe1`, `0ec2243ae`).
 - **Health check** — `scripts/health_check.py` offseason-aware live system status (cycle 105e). Latest: 14 OK / 7 WARN / 1 ERROR.
-- **operator_morning / operator_eod runbook scripts** + `docs/LIVE_OPERATOR_RUNBOOK.md` (`e78a01f3`).
+- **operator_morning / operator_eod runbook scripts** + `docs/LIVE_OPERATOR_RUNBOOK.md` (`7163c5426`).
 
 ### Changed
 - **Pre-game production MAE (post cycle 96a)**: PTS 4.6104 | REB 1.9075 | AST 1.3570 | FG3M 0.8941 | STL 0.7153 | BLK 0.4398 | TOV 0.8932. Down from prior cycle 40 anchor on every stat.
@@ -167,15 +167,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - `team_advanced_stats` parquet + 16 opp_l5 features at 100% coverage.
 
 ### Fixed
-- `swish_demo.py` Kelly% display (missing *100, commit `81b940a8`), Windows cp1252 encoding (`4693f214`, `be2af2cd`).
-- `model_roi.py` dashboard R² sort crash (cycle 107c `d5710b1f`).
+- `swish_demo.py` Kelly% display (missing *100, commit `583ac6d0b`), Windows cp1252 encoding (`7cc45e438`, `ecf569586`).
+- `model_roi.py` dashboard R² sort crash (cycle 107c `0598d40bd`).
 - `home_spread` join coverage 13% → 99.9% (95a).
 - 89a/89b schema + foul-table unification (live_factors canonical); 97a validator + silent-join audit (2 high-severity bugs found).
 
 ### Measured (in-play system, 550-game retro)
 - **endQ3 MAE vs pre-game**: PTS 2.46 (-47%) | REB 1.00 (-47%) | AST 0.68 (-50%) | FG3M 0.42 (-53%) | STL 0.32 (-55%) | BLK 0.20 (-55%) | TOV 0.45 (-50%) — 7/7 stats win.
 - **In-play betting ROI vs L5 proxy**: 7/7 stats win at threshold 1.0, ROI 0.70-0.89 (superseded: proxy line, not real closes; not a current result, see the note at the top of this file).
-- RunPod RERUN (2026-05-25) confirms retro_inplay_mae_v2 5/5 win on 46 dated-model games (`2bad1fca`).
+- RunPod RERUN (2026-05-25) confirms retro_inplay_mae_v2 5/5 win on 46 dated-model games (`7400bad9d`).
 - RunPod pytest: 2,661 passed, ~26 failed (failures are tracking-suite + transient pyarrow-missing — not prediction-critical).
 
 ### Lessons captured (`vault/Improvements/`, private, not in this repository)
