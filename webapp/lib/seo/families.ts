@@ -20,7 +20,7 @@ export type EntityInput = { pack: string; slug: string; name: string; packLabel:
 export function entityMeta(e: EntityInput): Metadata {
   return pageMeta(`/analytics/players/${e.pack}/${e.slug}/`, {
     title: `${e.name} -- ${e.packLabel}`,
-    description: fitDescription(`Descriptive reference card for ${e.name} (${e.packLabel}, ${e.sport}): measured historical rates from the published pack, not a prediction.`, asOf(e.asOf)),
+    description: fitDescription(`Descriptive reference card for ${e.name} (${e.packLabel}, ${e.sport}), not a prediction: measured historical rates.`, asOf(e.asOf)),
   });
 }
 
@@ -49,12 +49,13 @@ export function paperMeta(p: PaperInput): Metadata {
 }
 
 export type ClaimInput = { slug: string; title: string; lede?: string | null; claim?: string | null; bucket?: string | null; status?: string | null };
-/** /evidence/<claim>/ -- one evidence claim: its short title, then the lede (else the index teaser), then its bucket. */
+/** /evidence/<claim>/ -- one evidence claim: the lede (else the claim text) as plain words, then its bucket. */
 export function claimMeta(c: ClaimInput): Metadata {
   const short = c.title.split(" -- ")[0].trim();
-  const body = (c.lede || c.claim || "").replace(/[*`]/g, "").trim() || "Evidence claim.";
+  const body = (c.lede || c.claim || "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*`]/g, "")
+    .replace(/The single truth-source for any figure(?: below)? is \S+\.\s+/, "").trim() || "Evidence claim.";
   const prefix = c.status === "VALIDATION_PENDING" ? "Validation pending. " : "";
-  return pageMeta(`/evidence/${c.slug}/`, { title: `${short} -- Evidence`, description: fitDescription(`${prefix}${short}: ${body}`, c.bucket ? ` (${c.bucket}.)` : "") });
+  return pageMeta(`/evidence/${c.slug}/`, { title: short.length > 43 ? short : `${short} -- Evidence`, description: fitDescription(`${prefix}${body}`, c.bucket ? ` (${c.bucket}.)` : "") });
 }
 
 export type FillInput = {
@@ -64,27 +65,31 @@ export type FillInput = {
 };
 /** /paper/<fill>/ -- one forward paper fill; the canonical is the double-encoded href (lib/paperLinks). */
 export function fillMeta(f: FillInput): Metadata {
-  const game = humanizeMatchup(f.gameId) || humanizeMatchup(f.matchup) || "matchup not published";
+  const game = humanizeMatchup(f.matchup) || humanizeMatchup(f.gameId) || "matchup not published";
   const when = f.ts ? f.ts.slice(0, 19).replace("T", " ") + "Z" : "time not published";
   const side = f.side || "side not published";
   const units = typeof f.stakeUnits === "number" ? `, ${f.stakeUnits} units` : "";
+  const market = f.marketType === "kalshi_ingame_contract" ? "in-game contract" : f.marketType || "market not published";
   return pageMeta(paperDetailHref(f.param), {
     title: `Paper fill: ${game}, ${side}, ${when}`,
-    description: fitDescription(`${sportLabel(f.sport)} paper fill on ${game}: side ${side}, ${f.marketType || "market not published"} at ${f.book || "venue not published"}, ${when}${units}, status ${f.status || "not published"}.`, " Paper record; paper units only."),
+    description: fitDescription(`${sportLabel(f.sport)} paper fill on ${game}: side ${side}, ${market} at ${f.book || "venue not published"}, ${when}${units}, status ${f.status || "not published"}.`, " Paper record; paper units only."),
   });
 }
 
-/** "verdict X" only for a packet verdict; any other ledger token is named as a ledger status. */
+/** "Verdict X" only for a packet verdict; any other ledger token is named as a ledger status. */
 export function receiptVerdict(v: string): string {
-  return isPacketVerdict(v) ? `verdict ${verdictLabel(v)}` : `ledger status: ${String(v || "none").replace(/_/g, " ").toLowerCase()} (not a packet verdict)`;
+  return isPacketVerdict(v) ? `Verdict ${verdictLabel(v)}` : `Ledger status: ${String(v || "none").replace(/_/g, " ").toLowerCase()} (not a packet verdict)`;
 }
 
 export type ReceiptInput = { index: number; sportMarket: string; checkpoint: string; verdict: string; src?: string | null };
 /** /receipts/<i>/ -- one ledger row, named by its market, checkpoint and packet verdict. */
 export function receiptMeta(r: ReceiptInput): Metadata {
+  const words = (s: string) => s.replace(/\|/g, ", ").replace(/_/g, " ");
+  const [sport, ...market] = r.sportMarket.split("/");
+  const name = [sportLabel(sport), ...market.map(words)].join(" ");
   return pageMeta(`/receipts/${r.index}/`, {
-    title: `Receipt ${r.index}: ${r.sportMarket} at ${r.checkpoint}`,
-    description: fitDescription(`Receipt ${r.index}: ${r.sportMarket}, ${r.checkpoint}`, `. ${receiptVerdict(r.verdict)}. Descriptive calibration.`),
+    title: `Receipt ${r.index}: ${name} at ${words(r.checkpoint)}`,
+    description: fitDescription(`Receipt ${r.index}: ${name}, ${words(r.checkpoint)}`, `. ${receiptVerdict(r.verdict)}. Descriptive calibration.`),
   });
 }
 
@@ -95,7 +100,7 @@ export function gameMeta(g: GameInput): Metadata {
   const when = day(g.tipoff) ? ` on ${day(g.tipoff)}` : "";
   return pageMeta(`/games/${g.sport}/${g.gameId}/`, {
     title: `${matchup} -- ${sportLabel(g.sport)} game`,
-    description: fitDescription(`${matchup}, ${sportLabel(g.sport)}${when}: pregame probability, market surface and in-game calibration.`, ` Paper units only.${asOf(g.asOf)}`),
+    description: fitDescription(`${matchup}, ${sportLabel(g.sport)}${when}: pregame probability and market surface.`, ` Paper units only.${asOf(g.asOf)}`),
   });
 }
 
