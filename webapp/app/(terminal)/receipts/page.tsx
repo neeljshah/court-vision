@@ -88,7 +88,8 @@ export default function ReceiptsPage() {
           verdicts include losses (MARKET_SHARPER_PROVISIONAL, UNDERPOWERED) exactly
           as measured. Every row is retrospective. MODEL_SHARPER_PROVISIONAL is a small-sample
           diagnostic, not evidence of market outperformance; in the MLB in-game rows the market
-          price can be up to 10 minutes old. Full history:{" "}
+          price can be up to 10 minutes old. The difference column is shown as model minus market;
+          RECEIPTS.md stores it as market minus model, so its signs are reversed. Full history:{" "}
           <a className="font-data text-foreground underline" href={githubDoc("RECEIPTS.md")}>RECEIPTS.md</a> in the repo
           root.
         </p>

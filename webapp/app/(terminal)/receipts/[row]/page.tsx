@@ -137,8 +137,8 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
         <Link href="/receipts" className="microlabel text-primary hover:underline">
           &larr; receipts / scoreboard
         </Link>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-          {r.sport_market}
+        <h1 className="mt-2 break-words text-2xl font-semibold tracking-tight text-foreground">
+          {r.sport_market} -- {r.checkpoint}
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           The figures in this header are the ledger row. The panels below, where

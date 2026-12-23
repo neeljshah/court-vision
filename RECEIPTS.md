@@ -11,7 +11,10 @@ prospective scoreboard). Do not read "ledger" as "every row pre-registered"
 retrospective; the forward record since then is in docs/JOB_EVIDENCE_PACKET.md
 section 5 and docs/evidence/forward/. This file claims calibration/sharpness
 only, never a dollar edge, ROI, or bankroll result; verdicts include losses
-(MARKET_SHARPER, UNDERPOWERED) exactly as measured. MODEL_SHARPER_PROVISIONAL
+(MARKET_SHARPER, UNDERPOWERED) exactly as measured. The Delta column is market
+minus model, and a lower score is better, so a negative Delta means the model
+scored worse; the site's receipts page shows the same rows with the sign
+reversed. MODEL_SHARPER_PROVISIONAL
 marks a small-sample retrospective diagnostic, not evidence of market
 outperformance. The mlb and soccer_intl in-game rows use a tick corpus that
 later failed the project's join-integrity check (EVIDENCE.md, sections B and C)
