@@ -1109,7 +1109,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "Every candidate pregame signal was rejected across at least two corpora and the model does not beat the market's Brier at any in-game grain, so the system's own evidence points to market efficiency.",
+    "answer": "Every candidate pregame signal was rejected across at least two corpora and in the published MLB and international soccer in-game comparisons the model's Brier is worse than the market's, so the system's own evidence points to market efficiency.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },
@@ -2994,7 +2994,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The gate is, and it is mechanical. Agents can propose and implement anything, but a claim only becomes publishable by clearing the leak-free gate on two corpora, and the reject ledger's 804 recorded verdict rows against 95 SHIPs shows how often the answer is no. Autonomy in writing code is not autonomy in asserting results.",
+    "answer": "The human director, who decides what may be claimed. A mechanical gate supports that decision: agents can propose and implement anything, but a predictive signal must clear the leak-free gate on two corpora, and only 95 of the reject ledger's 804 recorded verdict rows are SHIPs. Descriptive and single-corpus findings are published under those labels instead. Autonomy in writing code is not autonomy in asserting results.",
     "source_artifact": "webapp/public/data/showcase/reject_graveyard.json",
     "as_of": "unknown"
    },
@@ -3034,7 +3034,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "77 modules and 1,549 atlas entity cards, all built from the same output directory and all flagged descriptive-only. The 2026-10-20 check report covers 111 builder scripts: 97 pass and 14 have no self-check.",
+    "answer": "77 modules and 1,549 atlas entity cards, all built from the same output directory. Every module is marked edge_claimed: false, and every atlas manifest is marked descriptive_only. The 2026-10-20 check report covers 111 builder scripts: 97 pass and 14 have no self-check.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -3094,7 +3094,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "BSS = 1 - Brier/Brier_ref, the fractional improvement over a reference forecast. Two references are used here: climatology, meaning a constant sport-level base rate, and the market. A BSS above 0 against climatology is easy; against the market it is the only number that would matter, and it is negative everywhere measured.",
+    "answer": "BSS = 1 - Brier/Brier_ref, the fractional improvement over a reference forecast. Two references are used here: climatology, meaning a constant sport-level base rate, and the market. A BSS above 0 against climatology is easy; against the market it is the number that matters, and it is negative at every checkpoint in this exhibit, which covers MLB and international soccer.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
     "as_of": "unknown"
    },
@@ -3254,7 +3254,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Because accuracy has no scale. A 71% accurate NBA win-probability model sounds strong until you notice the closing line does at least as well on the same games. The devigged close is a live, adversarial, well-capitalized benchmark, so scoring against it is the only test that can distinguish a good model from an easy sample.",
+    "answer": "Because accuracy has no scale. On its own, an accuracy figure does not say how easy the games were or how the closing line did on the same games. The devigged close is a live, adversarial, well-capitalized benchmark, so scoring against it is the only test that can distinguish a good model from an easy sample.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },
@@ -3446,15 +3446,15 @@
    "bucket": "methodology"
   },
   {
-   "q": "Why does every module say the descriptive-only flag?",
+   "q": "Why do modules carry a descriptive-only flag?",
    "alt_phrasings": [
     "what does descriptive flag mean",
-    "why the descriptive flag flag",
+    "why the descriptive-only flag",
     "no advantage flag"
    ],
    "a": {
     "status": "ok",
-    "answer": "It is a machine-checkable stamp that the module is a calibration or description artifact. It appears on the showcase manifest, on every novel-stat card and on the Brier skill pack, and it is the reason a question phrased as financial guidance comes back refused rather than answered.",
+    "answer": "It is a machine-checkable stamp that a module describes or scores forecasts and claims no market advantage. The individual novel-stat modules and the Brier skill pack carry it as descriptive_only, and every module in the showcase manifest carries the related field edge_claimed: false.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -3594,7 +3594,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes -- the proof document names the modules directly, including the Diebold-Mariano implementation under the eval-gate package and the close-comparison scoreboard entry point, and notes that when the real corpora are absent the harness prints VALIDATION_PENDING and falls back to recorded tables rather than silently reproducing them.",
+    "answer": "In part. The public repository includes the Diebold-Mariano implementation, scripts/platformkit/eval_gate/dm_test.py, with other eval-gate modules. The close-comparison and candidate-reject scoreboards that the proof document names are in the private tree, so its recorded tables cannot be re-run from a public clone.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },
@@ -3634,7 +3634,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Through dedicated modules that re-score the same forecaster across time slices -- calibration_over_time and calibration_stability. The second is also in the forecaster proof pack (the pack manifest is dated 2026-07-23; the current calibration_stability snapshot is dated 2026-09-16). Stability is treated as a separate question from average calibration, because a model can be well-calibrated on average and badly calibrated in every individual period.",
+    "answer": "Only calibration_over_time looks across time: it scores two month groups, 2026-06 and 2026-07. calibration_stability is a different check: it resamples games 1,000 times to put intervals on each reliability bin, with no time split. That second module is also in the forecaster proof pack (the pack manifest is dated 2026-07-23; the current calibration_stability snapshot is dated 2026-09-16). Stability is treated as a separate question from average calibration, because a model can be well-calibrated on average and badly calibrated in every individual period.",
     "source_artifact": "webapp/public/data/showcase/forecaster/manifest.json",
     "as_of": "2026-07-23"
    },
