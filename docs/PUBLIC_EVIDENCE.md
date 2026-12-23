@@ -174,12 +174,14 @@ produce.
   section — verified in July 2026 to correctly return `OVERALL: RED` with the specific
   failing subsystem named.
 - **A 4-sport answer-engine oracle**, built from claims already on the books: a "what
-  affects what" **effect graph** (555 nodes / 296 edges, NBA+MLB+soccer+tennis) computed
+  affects what" **effect graph** (555 nodes / 296 edges, NBA+MLB+soccer+tennis;
+  counted before a ledger repair that found 94 of the 296 edges were duplicates, not recounted here) computed
   entirely by labeling and linking existing ledger rows — zero new statistics — plus a
   resolver registry that REFUSES any unregistered question type instead of improvising.
-  The knowledge engine feeding it is now fully drained: **197 mechanism hypotheses closed
-  across all 4 sports** (89 CONFIRMED_LOCAL, 74 honest NULLs, 34 not-testable/other) —
-  the large NULL share is the expected shape of a real audit, and every mechanism answer
+  The published hypothesis ledgers behind it hold **291 distinct rows across 4 sports** (synced
+  2026-09-17; corrected 2026-12-22: this page earlier said 197 hypotheses closed as of 2026-07-10, but
+  79 of those 197 rows were exact duplicates, leaving 118 distinct: 47 confirmed, 40 null,
+  31 not-testable or other). The large NULL share is the expected shape of a real audit, and every mechanism answer
   carries its own verdict, sample size, p-value, and source file. No folklore, no
   plausible-sounding guesses.
 - *Proof:* `scripts/platformkit/autoloop/{shadow_settle_job,propose_gate_job}.py`,
