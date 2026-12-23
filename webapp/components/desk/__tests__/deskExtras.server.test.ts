@@ -7,7 +7,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { FIGURES } from "@/lib/figures";
-import { CENSUS, UPTIME_RE, UPTIME_SRC, loadChecks, loadUptime } from "../deskExtras.server";
+import { CENSUS, UPTIME_RE, UPTIME_SRC, loadChecks, loadUptime, receiptHref } from "../deskExtras.server";
 
 const REPO = join(process.cwd(), "..");
 const tmp = mkdtempSync(join(tmpdir(), "desk-extras-"));
@@ -61,7 +61,7 @@ describe("loadUptime", () => {
 
   it("derives the as-of from the file name and validates every numeric with Number.isFinite", () => {
     const ok = loadUptime(fixture("DESK_UPTIME_2026-09-25.json", good));
-    expect(ok).toMatchObject({ asOf: "2026-09-25", window: "2026-09-24 to 2026-09-25", days: 2, share: 1, complete: 1 });
+    expect(ok).toMatchObject({ asOf: "2026-09-25", window: "2026-09-24 to 2026-09-25", windowEnd: "2026-09-25", days: 2, share: 1, complete: 1 });
     expect(() => loadUptime(fixture("DESK_UPTIME_2026-09-26.json", { ...good, scored_share: "0.76" })))
       .toThrow(/"scored_share" must be a finite number, got "0.76"/);
     expect(() => loadUptime(fixture("DESK_UPTIME_2026-09-27.json", { ...good, table: [] }))).toThrow(/non-empty array of days/);
@@ -79,6 +79,13 @@ describe("loadUptime", () => {
     for (const k of ["days", "scheduled", "served", "scored", "complete", "partial", "share", "noReceipt"] as const) {
       expect(Number.isFinite(real![k]), k).toBe(true);
     }
+  });
+});
+
+describe("receiptHref", () => {
+  it("links a file that is in the repository and returns null for one that is not", () => {
+    expect(receiptHref(UPTIME_SRC)).toBe(`https://github.com/neeljshah/court-vision/blob/master/${UPTIME_SRC}`);
+    expect(receiptHref("docs/evidence/forward/nights/1999-01-01.json")).toBeNull();
   });
 });
 

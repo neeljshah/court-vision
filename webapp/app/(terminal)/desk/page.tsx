@@ -9,7 +9,7 @@ import { loadDesk, refusalsFor } from "@/lib/desk.server";
 import { DeskShell, NotAvailable, Section, T } from "@/components/desk/DeskShell";
 import { ScoreboardCompact } from "@/components/desk/ScoreboardCompact";
 import { StatusCard, CensusSummary, DeskNotClaimed } from "@/components/desk/DeskStatus";
-import { CENSUS, CENSUS_SRC, ghBlob, loadUptime } from "@/components/desk/deskExtras.server";
+import { CENSUS, CENSUS_SRC, loadUptime, receiptHref } from "@/components/desk/deskExtras.server";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 
@@ -26,6 +26,8 @@ export default function DeskRecordPage() {
   const rec = desk?.record ?? null;
   const sb = desk?.scoreboard ?? null;
   const cov = desk?.coverage ?? null;
+  const ledger = [...(rec?.ledger ?? [])].sort((a, b) => a.date.localeCompare(b.date));
+  const ledgerEnd = ledger[ledger.length - 1]?.date;
   const nights = [...(desk?.health?.nights ?? [])].reverse();
   const refusalRows: [string, string, number][] = [
     ...Object.entries(sb?.refusal_counts ?? {}).map(([k, v]) => ["scoreboard", k, v] as [string, string, number]),
@@ -61,13 +63,14 @@ export default function DeskRecordPage() {
         <CensusSummary />
       </Section>
 
-      <Section title="Ledger per night (counts only)" asOf={desk?.date} source={`${SRC}/paper_result/LEDGER.jsonl`}>
+      <Section title="Ledger per night (counts only)" asOf={ledgerEnd} source={`${SRC}/paper_result/LEDGER.jsonl`}>
         {rec ? (
           <T head={["night", "quote life s", "fills", "settled", "unsettled", "contracts", "note"]}
-            rows={rec.ledger.map((r) => [r.date, r.quote_life_s ?? "-", r.fills ?? "-",
+            rows={ledger.map((r) => [r.date, r.quote_life_s ?? "-", r.fills ?? "-",
               r.settled_fills ?? "-", r.unsettled_fills ?? "-", r.contracts ?? "-", r.note ?? ""])} />
         ) : <NotAvailable refusals={refusalsFor(desk, "record")} />}
         <p className="px-3 py-2 text-xs text-muted-foreground">
+          {ledgerEnd ? `The newest ledger night in this export is ${ledgerEnd}; later nights have no ledger row here. ` : ""}
           The fills themselves are on the <Link href="/paper-trading/" className="underline">paper record</Link>.
         </p>
       </Section>
@@ -83,19 +86,28 @@ export default function DeskRecordPage() {
       </Section>
 
       <Section title="Night receipts on GitHub" asOf={desk?.date} source={`${SRC}/nights/`}>
+        <p className="px-3 pt-2 text-xs text-muted-foreground">
+          A night is linked when its receipt is in the public repository; the others are named only.
+        </p>
         {nights.length ? (
           <ul className="grid gap-1 px-3 py-2 text-xs sm:grid-cols-2" data-testid="night-receipt-links">
-            {nights.map((n) => (
-              <li key={n.date}>
-                <a className="font-data underline" href={ghBlob(`${SRC}/nights/${n.date}.json`)}>nights/{n.date}.json</a>{" "}
-                <span className="text-muted-foreground">{n.status ?? "status not stated"}</span>
-              </li>
-            ))}
+            {nights.map((n) => {
+              const href = receiptHref(`${SRC}/nights/${n.date}.json`);
+              return (
+                <li key={n.date}>
+                  {href ? <a className="font-data underline" href={href}>nights/{n.date}.json</a>
+                    : <span className="font-data">nights/{n.date}.json</span>}{" "}
+                  <span className="text-muted-foreground">
+                    {n.status ?? "status not stated"}{href ? "" : "; receipt not published"}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         ) : <NotAvailable refusals={refusalsFor(desk, "health")} />}
       </Section>
 
-      <DeskNotClaimed />
+      <DeskNotClaimed desk={desk} />
     </DeskShell>
   );
 }

@@ -10,7 +10,7 @@ import { heartbeats } from "@/components/desk/DeskStatus";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 import {
-  CHECK_ALL_SRC, UPTIME_SRC, ghBlob, loadChecks, loadIssues, loadUptime,
+  CHECK_ALL_SRC, UPTIME_SRC, ghBlob, loadChecks, loadIssues, loadUptime, receiptHref,
 } from "@/components/desk/deskExtras.server";
 
 export const metadata: Metadata = pageMeta("/desk/health/", {
@@ -64,6 +64,7 @@ export default function DeskHealthPage() {
               Window {uptime.window} ({uptime.days} days): {uptime.scored} scored nights ({uptime.complete} COMPLETE,{" "}
               {uptime.partial} PARTIAL), {(uptime.share * 100).toFixed(1)} pct of days; {uptime.noReceipt} days with
               no night receipt. A missed night is absent from the record, never filtered out after the fact.
+              Not recomputed after {uptime.windowEnd}.
             </p>
             <T head={["date", "scheduled", "games served", "night receipt", "partial reasons"]}
               rows={uptime.table.map((d) => [d.date, d.scheduled ? "yes" : "no", d.served, d.night ?? "none",
@@ -84,7 +85,7 @@ export default function DeskHealthPage() {
       <Section title="Open issues" asOf={issues?.date} source={issues?.file ?? null}>
         {issues ? (
           <p className="px-3 py-2 text-xs" data-testid="open-issues">
-            {issues.open} open of {issues.total} issues in the newest daily ledger{" "}
+            {issues.open} open of {issues.total} issues in the newest daily ledger published here{" "}
             <a className="font-data underline" href={ghBlob(issues.file)}>{issues.file}</a>.
           </p>
         ) : <Reason>No dated issue ledger under docs/evidence/forward/issues/ was readable at build time.</Reason>}
@@ -120,7 +121,7 @@ export default function DeskHealthPage() {
       <Section title="Sources read by this export" asOf={desk?.generated_at_utc} source={EXPORT}>
         {desk ? (
           <T head={["path", "sha256", "mtime UTC"]}
-            rows={desk.sources.map((s) => [s.path, (s.sha256 ?? "-").slice(0, 16), s.mtime_utc ?? "-"])} />
+            rows={desk.sources.map((s) => [receiptHref(s.path) ? s.path : `${s.path} (not published)`, (s.sha256 ?? "-").slice(0, 16), s.mtime_utc ?? "-"])} />
         ) : <NotAvailable refusals={refusalsFor(desk, "sources")} />}
       </Section>
     </DeskShell>

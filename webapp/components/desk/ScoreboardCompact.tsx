@@ -9,6 +9,8 @@ import { T } from "./DeskShell";
 import { FIGURES } from "@/lib/figures";
 
 const FLOOR = FIGURES.forward_cell_floor_games.value;
+// PREREG_2026-10-23.json has effective_from 2026-10-23; earlier nights in this record were scored under 2026-10-07.
+const sealFor = (night: string) => (night >= "2026-10-23" ? "PREREG_2026-10-23" : "PREREG_2026-10-07");
 const MID_NOTE = "arm A scored against its own mid price, so Brier 0.0000 by construction; not a result";
 
 type Sb = NonNullable<Desk["scoreboard"]>;
@@ -107,7 +109,7 @@ export function ScoreboardCompact({ sb, arms }: { sb: Sb; arms: Record<string, s
       <details className="px-3 text-xs">
         <summary className="cursor-pointer py-1 underline">show the full cell grid ({sb.rows.length} cells)</summary>
         <p className="py-2 text-muted-foreground">
-          Sealed pre-registration PREREG_2026-10-07. Each cell is one sport, segment, target and arm, scored on Brier
+          Sealed pre-registration {sealFor(sb.date)}. Each cell is one sport, segment, target and arm, scored on Brier
           and log loss; arm A is the venue YES mid (the reference), not a devigged price. A cell reads INSUFFICIENT
           until it holds {FLOOR} games. This export: {sb.games} games, {sb.ticks} ticks, {sb.rows.length} cells.
           Lower loss is better. The column for most games in a cell counts target=mid cells too.

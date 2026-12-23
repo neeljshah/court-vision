@@ -6,7 +6,7 @@
 // fails instead of printing a wrong number. Nothing here reads the viewer's clock.
 // PAPER ONLY: operations accounting, no scored comparison, no money figure.
 
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { GITHUB } from "@/components/shell/nav";
 import { FIGURES, FIGURES_SOURCE } from "@/lib/figures";
@@ -18,6 +18,9 @@ const finite = (v: unknown): v is number => typeof v === "number" && Number.isFi
 
 /** Public GitHub link for a repo-relative receipt path. */
 export const ghBlob = (rel: string) => `${GITHUB}/blob/master/${rel}`;
+
+/** The same link, or null when the file is not in this repository at build time (the link would be dead). */
+export const receiptHref = (rel: string) => (existsSync(join(REPO, rel)) ? ghBlob(rel) : null);
 
 export const EVIDENCE_DIR = "docs/evidence";
 export const ISSUES_DIR = "docs/evidence/forward/issues";
@@ -42,7 +45,7 @@ export type UptimeDay = {
   date: string; scheduled: boolean; served: number; night: string | null; reasons: string[]; attempt_file: boolean;
 };
 export type Uptime = {
-  window: string; asOf: string; days: number; scheduled: number; served: number; scored: number;
+  window: string; windowEnd: string; asOf: string; days: number; scheduled: number; served: number; scored: number;
   complete: number; partial: number; share: number; noReceipt: number; table: UptimeDay[];
   partialReasons: Record<string, number>;
 };
@@ -82,7 +85,7 @@ export function loadUptime(rel = UPTIME_SRC): Uptime | null {
     }
   }
   return {
-    window: `${table[0].date} to ${table[table.length - 1].date}`, asOf,
+    window: `${table[0].date} to ${table[table.length - 1].date}`, windowEnd: table[table.length - 1].date, asOf,
     days: n.days, scheduled: n.scheduled, served: n.served, scored: n.scored,
     complete: n.scored_complete, partial: n.scored_partial, share: n.scored_share,
     noReceipt: n.no_receipt_days, table, partialReasons: (j.partial_reasons as Record<string, number>) ?? {},

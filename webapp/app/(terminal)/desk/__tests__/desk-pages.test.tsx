@@ -7,6 +7,8 @@ import { join } from "node:path";
 import { render, screen, cleanup, within } from "@testing-library/react";
 import DeskRecordPage from "../page";
 import DeskHealthPage from "../health/page";
+import { loadDesk } from "@/lib/desk.server";
+import { receiptHref } from "@/components/desk/deskExtras.server";
 
 vi.mock("next/link", () => ({
   default: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a>,
@@ -46,7 +48,7 @@ describe("/desk Record hub", () => {
     const status = screen.getByTestId("desk-status-card").textContent ?? "";
     expect(status).toMatch(/Last scored night\s*\d{4}-\d{2}-\d{2} (COMPLETE|PARTIAL)/);
     expect(status).toMatch(/\d+ of \d+ days/);
-    expect(status).toMatch(/pct of days, window 2026-09-24 to 2026-10-18/);
+    expect(status).toMatch(/pct of days, window 2026-09-24 to 2026-10-18; not recomputed after 2026-10-18/);
     expect(status).toMatch(/min before the export was generated/);
     // one row per (sport, arm), INSUFFICIENT kept, per-cell detail behind <details>
     const table = screen.getByTestId("scoreboard-compact");
@@ -71,6 +73,22 @@ describe("/desk Record hub", () => {
     const links = within(screen.getByTestId("night-receipt-links")).getAllByRole("link");
     expect(links[0].getAttribute("href")).toMatch(
       /^https:\/\/github\.com\/neeljshah\/court-vision\/blob\/master\/docs\/evidence\/forward\/nights\/\d{4}-\d{2}-\d{2}\.json$/);
+    // every night is listed; only a receipt that exists in this repository is a link
+    const desk = loadDesk()!;
+    const items = within(screen.getByTestId("night-receipt-links")).getAllByRole("listitem");
+    expect(items).toHaveLength(desk.health!.nights.length);
+    for (const li of items) {
+      const name = /nights\/\d{4}-\d{2}-\d{2}\.json/.exec(li.textContent ?? "")![0];
+      const published = receiptHref(`docs/evidence/forward/${name}`) !== null;
+      expect(within(li).queryAllByRole("link")).toHaveLength(published ? 1 : 0);
+      expect(/receipt not published/.test(li.textContent ?? "")).toBe(!published);
+    }
+    // the ledger panel carries its own newest night, not the export date
+    const ledgerEnd = desk.record!.ledger.map((r) => r.date).sort().pop()!;
+    expect(document.body.textContent).toContain(`as of ${ledgerEnd}`);
+    expect(document.body.textContent).toContain(`The newest ledger night in this export is ${ledgerEnd};`);
+    expect(screen.getByTestId("desk-refreshed").textContent).toBe(
+      `This public copy was last refreshed on ${desk.generated_at_utc.slice(0, 10)}; nights after ${desk.date} are not in it.`);
     expect(screen.getByTestId("desk-not-claimed")).toBeTruthy();
     commonRails();
   });

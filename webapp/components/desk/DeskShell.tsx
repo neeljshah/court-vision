@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Desk, Refusal } from "@/lib/desk.server";
 import { Panel } from "@/components/ui/terminal";
-import { ghBlob } from "./deskExtras.server";
+import { receiptHref } from "./deskExtras.server";
 import { ReceiptChip } from "@/components/showcase/ReceiptChip";
 
 export const PAPER_HEADER =
@@ -66,13 +66,15 @@ export function Section({ title, asOf, source, verdict, children, id }: {
   title: string; asOf?: string | null; source?: string | null; verdict?: string | null;
   children: ReactNode; id?: string;
 }) {
+  const href = source?.includes("/") ? receiptHref(source) : null;
   return (
     <Panel>
       <div id={id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-border px-3 py-2">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</h2>
         <div className="ml-auto flex flex-wrap items-baseline gap-3 font-data text-xs text-faint">
           {source ? <ReceiptChip sourceArtifact={source} asOf={asOf ?? null} verified="descriptive_only"
-            verdict={verdict ?? null} href={source.includes("/") ? ghBlob(source) : null} /> : null}
+            verdict={verdict ?? null} href={href} /> : null}
+          {source?.includes("/") && !href ? <span>{source.split("/").pop()}: receipt not published</span> : null}
           {asOf || source ? <span data-testid="section-asof">{asOf ? `as of ${asOf.slice(0, 10)}` : "as of: not stated in the receipt"}</span> : null}
         </div>
       </div>
@@ -96,11 +98,17 @@ export function DeskShell({ desk, title, active, children }: {
           {desk ? `export ${desk.date}, generated ${desk.generated_at_utc}; ${desk.refusals.length} refusal(s)` :
             "desk export not staged"}
         </p>
+        {desk ? (
+          <p className="mt-1 text-xs text-muted-foreground" data-testid="desk-refreshed">
+            This public copy was last refreshed on {desk.generated_at_utc.slice(0, 10)}; nights after {desk.date} are not in it.
+          </p>
+        ) : null}
         <p className="mt-1 max-w-3xl text-xs text-muted-foreground" data-testid="desk-dates">
           Three dates frame this record. Capture history starts 2026-09-24, the first night in the fill-realism
           table. The first ledger night with paper fills is 2026-10-03. The prospective forward paper series, with
-          schedules written before the games, runs from 2026-10-06 (evidence packet section 5). No calibration
-          verdict yet, for or against the model.
+          schedules written before the games, runs from 2026-10-06 (evidence packet section 5). The series
+          has no calibration verdict, for or against the model, in the evidence packet (through 2026-10-22) or in
+          this export&apos;s scoreboard.
         </p>
         <nav aria-label="Desk pages" className="mt-3 flex flex-wrap gap-2">
           {TABS.map((t) => (

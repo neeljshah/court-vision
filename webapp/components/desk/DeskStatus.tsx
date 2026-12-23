@@ -6,12 +6,13 @@ import type { Desk } from "@/lib/desk.server";
 import { ReceiptChip } from "@/components/showcase/ReceiptChip";
 import { GateStatus, GateStatusLegend, ReceiptChip as KitReceiptChip, gateStatusesIn, isGateStatus } from "@/components/evidence";
 import {
-  CENSUS, CENSUS_SRC, PACKET_SRC, UPTIME_SRC, ghBlob, minutesBetween, type Uptime,
+  CENSUS, CENSUS_SRC, PACKET_SRC, UPTIME_SRC, minutesBetween, receiptHref, type Uptime,
 } from "./deskExtras.server";
 
 function Row({ label, value, asOf, src, verdict }: {
   label: string; value: string; asOf: string | null; src: string; verdict?: string | null;
 }) {
+  const href = receiptHref(src);
   return (
     <div className="flex flex-col gap-0.5 border-b border-border/50 px-3 py-2 sm:flex-row sm:items-baseline sm:gap-3">
       <dt className="text-xs text-muted-foreground sm:w-56 sm:shrink-0">{label}</dt>
@@ -19,7 +20,8 @@ function Row({ label, value, asOf, src, verdict }: {
         <span>{value}</span>
         <span className="font-data text-xs text-faint">as of {asOf ?? "not stated"}</span>
         <ReceiptChip sourceArtifact={src} asOf={asOf} verified="descriptive_only" verdict={verdict ?? null}
-          href={ghBlob(src)} />
+          href={href} />
+        {href ? null : <span className="font-data text-xs text-faint">{src.split("/").pop()}: receipt not published</span>}
       </dd>
     </div>
   );
@@ -51,9 +53,9 @@ export function StatusCard({ desk, uptime }: { desk: Desk | null; uptime: Uptime
       {uptime ? (
         <>
           <Row label="Nights scored / days in window" asOf={uptime.asOf} src={UPTIME_SRC}
-            value={`${uptime.scored} of ${uptime.days} days (${uptime.complete} COMPLETE, ${uptime.partial} PARTIAL); ${uptime.scheduled} days scheduled; window ${uptime.window}`} />
+            value={`${uptime.scored} of ${uptime.days} days (${uptime.complete} COMPLETE, ${uptime.partial} PARTIAL); ${uptime.scheduled} days scheduled; window ${uptime.window}; not recomputed after ${uptime.windowEnd}`} />
           <Row label="Scored-night share (host uptime)" asOf={uptime.asOf} src={UPTIME_SRC}
-            value={`${(uptime.share * 100).toFixed(1)} pct of days, window ${uptime.window}`} />
+            value={`${(uptime.share * 100).toFixed(1)} pct of days, window ${uptime.window}; not recomputed after ${uptime.windowEnd}`} />
         </>
       ) : (
         <div><dt className="sr-only">Status</dt><dd className="px-3 py-2 text-xs text-stale">The uptime receipt {UPTIME_SRC} could not be read at build time, so no uptime share is shown.</dd></div>
@@ -100,14 +102,19 @@ export function CensusSummary() {
   );
 }
 
-export function DeskNotClaimed() {
+export function DeskNotClaimed({ desk }: { desk: Desk | null }) {
+  const sb = desk?.scoreboard;
+  const maxGames = Math.max(0, ...(sb?.rows ?? []).map((r) => r.n_games ?? 0));
+  const cov = desk?.coverage;
+  const pass = (cov?.sports ?? []).reduce((a, s) => a + (s.qualified?.PASS ?? 0), 0);
   return (
     <aside aria-label="What this record is not" data-testid="desk-not-claimed"
       className="border border-border bg-card px-3 py-3 text-xs text-muted-foreground">
       <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-foreground">What this record is not</h2>
       <ul className="list-disc pl-4">
         <li>Not a verdict on the model: through 2026-10-22, the last night the evidence packet covers, no scored cell had
-          reached its 30-game floor and no game had qualified.</li>
+          reached its 30-game floor and no game had qualified.
+          {sb && cov ? ` This export scores one night, ${sb.date}: at most ${maxGames} games in a cell. Its coverage for ${cov.date} shows ${pass} games qualified.` : ""}</li>
         <li>Not an execution record: no order was placed; every fill is simulated on the recorded tape.</li>
         <li>Not a return figure: these pages show fill and contract counts only. The raw ledger also holds simulated settlement
           sums in cents, labelled a paper result and not a verdict.</li>
