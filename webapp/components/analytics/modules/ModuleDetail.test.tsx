@@ -28,7 +28,7 @@ describe("ModuleDetail", () => {
     expect(screen.queryByText(/Anchor -1\.73|Effect -0\.38|Raw -1\.73/)).not.toBeInTheDocument();
   });
   it("places authored guidance directly below the chart figure", () => {
-    render(<ModuleDetail mod={mod} out={out} subtitle="When a lead becomes permanent." insight={{ how_to_read: "For each (sport, threshold), decided_frac_of_games is how often that gap ever became permanent and decided_clock_median is the typical clinch time; cells below the game floor are masked." }} />);
+    render(<ModuleDetail mod={mod} out={out} subtitle="When a lead becomes permanent." insight={{ how_to_read: "For each (sport, threshold), decided_frac_of_games is how often that gap ever became permanent and decided_clock_median is the typical clinch time; cells below the game floor are masked.", cited: [{ field: "games", value: 20, path: mod.out_path }] }} />);
     const figure = screen.getByRole("img", { name: "Blowout dynamics chart" }).closest("figure");
     const guide = screen.getByRole("heading", { name: "How to read this figure" }).closest("section");
     expect(figure?.compareDocumentPosition(guide!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
@@ -143,6 +143,17 @@ describe("ModuleDetail", () => {
       expect(caption()).not.toHaveTextContent("Source corpus:");
     },
   );
+
+  it("captions a chart with the per-sport counts its artifact publishes", () => {
+    render(<ModuleDetail mod={mod} out={{ sports: { mlb: { n_games_raw: 178, n_games_usable: 174 }, soccer_intl: { n_games_usable: 26 }, nba: {} } }} subtitle="Published measurements." insight={null} />);
+    expect(caption()).toHaveTextContent("Source counts: MLB: 174 usable games; International soccer: 26 usable games");
+    expect(caption()).not.toHaveTextContent("n not published");
+  });
+
+  it("points a chart with no cited measurements to its source file", () => {
+    render(<ModuleDetail mod={mod} out={out} subtitle="Published measurements." insight={null} />);
+    expect(screen.getByRole("img", { name: "Blowout dynamics chart. The values behind it are in the JSON file linked under Receipts." })).toBeInTheDocument();
+  });
 
   it("does not infer a pitch denominator for another module", () => {
     render(<ModuleDetail mod={mod} out={{ n_pitches: 693037 }} subtitle="Published measurements." insight={null} />);

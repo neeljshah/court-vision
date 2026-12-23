@@ -47,6 +47,22 @@ function value(value: unknown): string {
   return value == null ? "-" : typeof value === "number" ? Number(value.toFixed(6)).toString() : String(value);
 }
 
+const COUNT_FIELDS = [["n_games_usable", "usable games"], ["n_games", "games"], ["n_rows", "rows"]] as const;
+
+/** Per-sport counts the artifact itself publishes; undefined (caption: "n not published") when it has none. */
+function publishedCounts(out: Out): string | undefined {
+  const sports = out.sports;
+  if (!sports || typeof sports !== "object" || Array.isArray(sports)) return undefined;
+  const parts = Object.entries(sports as Record<string, Record<string, unknown> | null>).flatMap(([sport, row]) => {
+    const counts = COUNT_FIELDS.flatMap(([key, noun]) => {
+      const n = row?.[key];
+      return typeof n === "number" && Number.isSafeInteger(n) && n >= 0 ? [`${n.toLocaleString("en-US")} ${noun}`] : [];
+    });
+    return counts.length ? [`${sport === "soccer_intl" ? "International soccer" : sport.toUpperCase()}: ${counts.join(", ")}`] : [];
+  });
+  return parts.length ? `Source counts: ${parts.join("; ")}` : undefined;
+}
+
 export function ModuleDetail({ mod, out, insight, subtitle }: { mod: Mod; out: Out; insight: Insight | null; subtitle: string }) {
   const fatigueReview = mod.id === "novel_schedule_fatigue_tax";
   const timing = getTimingModuleEvidence(mod.id, out);
@@ -62,7 +78,7 @@ export function ModuleDetail({ mod, out, insight, subtitle }: { mod: Mod; out: O
   const denominator = mod.id === "statcast_showcase" && typeof pitchCount === "number"
     && Number.isSafeInteger(pitchCount) && pitchCount >= 0
     ? `Source corpus: ${pitchCount.toLocaleString("en-US")} pitches (pitch-type mix base; panel samples may differ)`
-    : undefined;
+    : publishedCounts(out);
   const replacement = fallbackData(out, mod.id);
   const evidence = classifyModuleEvidence(mod.id, mod.status, out);
   const integrityNotices = noticesForModules([mod.id]);
@@ -80,8 +96,8 @@ export function ModuleDetail({ mod, out, insight, subtitle }: { mod: Mod; out: O
     <VerdictLegend style={{ margin: "0 0 24px" }} />
     <div className="mv-grid"><div>
       {timing && <TimingModulePanel evidence={timing} source={mod.out_path} moduleId={mod.id} />}
-      {useChartImage && <Figure source={mod.out_path} {...date} title={mod.title} denominator={denominator} verdict="descriptive_only"><img src={chart} alt={`${mod.title} chart`} style={{ width: "100%", height: "auto", display: "block" }} /></Figure>}
-      {!timing && chart && !useChartImage && <Figure source={mod.out_path} {...date} title={safeTitle} denominator={denominator} note={presentation.reason} verdict="descriptive_only"><div className="mv-data-figure" data-testid="published-data-figure" role="region" tabIndex={0} aria-label="Published replacement measurements (scrollable table)" data-scroll-region><table><thead><tr>{replacement.headers.map(header => <th key={header}>{header.replaceAll("_", " ")}</th>)}</tr></thead><tbody>{replacement.rows.map((row, index) => <tr key={index}>{replacement.headers.map(header => <td key={header}>{value(row[header])}</td>)}</tr>)}</tbody></table></div></Figure>}
+      {useChartImage && <Figure source={mod.out_path} {...date} title={mod.title} denominator={denominator} verdict="descriptive_only"><img src={chart} alt={cited.length ? `${mod.title} chart` : `${mod.title} chart. The values behind it are in the JSON file linked under Receipts.`} style={{ width: "100%", height: "auto", display: "block" }} /></Figure>}
+      {!timing && chart && !useChartImage && <Figure source={mod.out_path} {...date} title={safeTitle} denominator={denominator} note={presentation.reason} verdict="descriptive_only"><div className="mv-data-figure" data-testid="published-data-figure" role="region" tabIndex={0} aria-label="Published replacement measurements (scrollable table)" data-scroll-region><table><thead><tr>{replacement.headers.map(header => <th scope="col" key={header}>{header.replaceAll("_", " ")}</th>)}</tr></thead><tbody>{replacement.rows.map((row, index) => <tr key={index}>{replacement.headers.map(header => <td key={header}>{value(row[header])}</td>)}</tr>)}</tbody></table></div></Figure>}
       {!fatigueReview && <ModuleReadingGuide howToRead={insight?.how_to_read} />}
       <ModuleEvidence evidence={evidence} moduleId={mod.id} />
       {!timing && !chart && evidence.availability === "published" && <div className="mv-nochart mono">{mod.id === "novel_stats_index" ? <>This source is the index of the experimental metrics. <Link href="/analytics/novel/">Open the experimental metrics page</Link></> : cited.length ? "This source has no chart. Its cited measurements appear below." : "This source has no chart or summary table on this page. Its measurements are in the source file linked under Receipts."}</div>}
