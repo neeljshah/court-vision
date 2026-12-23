@@ -19,14 +19,15 @@ describe("Breadcrumbs", () => {
     render(<Breadcrumbs path="/court-vision/analytics/findings/nba-momentum/" />);
     const nav = screen.getByRole("navigation", { name: "Breadcrumb" });
     const items = within(nav).getAllByRole("listitem").map((li) => li.textContent);
-    expect(items).toEqual(["Home", "Research", "Findings", "Nba momentum"]);
+    expect(items).toEqual(["Home", "Research", "Findings", "NBA momentum"]);
     expect(within(nav).getByRole("link", { name: "Research" })).toHaveAttribute("href", expect.stringMatching(/^\/analytics\/papers\/?$/));
-    expect(within(nav).getByText("Nba momentum")).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByText("NBA momentum")).toHaveAttribute("aria-current", "page");
   });
 
   it("labels desk pages and skips the section segment", () => {
     expect(crumbsFor("/desk/model-cards/").map((c) => c.label)).toEqual(["Home", "Desk", "Model cards"]);
     expect(crumbsFor("/evidence/retractions/").map((c) => c.label)).toEqual(["Home", "Evidence", "Retraction record"]);
+    expect(crumbsFor("/analytics/research/nba-on-off-net-rating-by-player/").map((c) => c.label)).toEqual(["Home", "Research", "NBA on off net rating by player"]);
   });
 });
 

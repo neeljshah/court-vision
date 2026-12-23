@@ -1,6 +1,6 @@
 // components/shell/snapshot.server.ts -- the two snapshot dates the banner and footer
 // print (moved from the old terminal layout): model data as of = demo-data manifest
-// generated_at; paper desk record through = desk latest.json date. Build-time only.
+// generated_at (the terminal pages; analysis files carry later dates); paper desk record through = desk latest.json date. Build-time only.
 // ponytail: a missing or unreadable file omits that date rather than failing the build.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -30,10 +30,10 @@ export function snapshotDates(): SnapshotDates {
   return { modelAsOf, deskThrough };
 }
 
-/** "model data as of 2026-07-16; paper desk record through 2026-10-16" (parts omitted when unknown). */
+/** "model data as of 2026-07-16 (analysis files carry their own dates); paper desk record through 2026-10-16" (parts omitted when unknown). */
 export function snapshotLine(d: SnapshotDates): string | null {
   const parts = [
-    d.modelAsOf ? `model data as of ${d.modelAsOf}` : null,
+    d.modelAsOf ? `model data as of ${d.modelAsOf} (analysis files carry their own dates)` : null,
     d.deskThrough ? `paper desk record through ${d.deskThrough}` : null,
   ].filter(Boolean);
   return parts.length ? parts.join("; ") : null;

@@ -8,7 +8,7 @@ vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 
 import { SiteHeader } from "../SiteHeader";
 
-const ORDER = ["Today", "Desk", "Calibration", "Research", "Evidence", "About"];
+const ORDER = ["Home", "Desk", "Calibration", "Research", "Evidence", "About"];
 
 beforeEach(() => {
   pathname = "/";
@@ -30,8 +30,8 @@ describe("SiteHeader", () => {
   });
 
   it.each([
-    ["/", "Today"],
-    ["/court-vision/games/mlb/x/", "Today"],
+    ["/", "Home"],
+    ["/court-vision/games/mlb/x/", "Home"],
     ["/desk/health/", "Desk"],
     ["/paper-trading/", "Desk"],
     ["/analytics/state-reliability/", "Calibration"],

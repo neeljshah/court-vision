@@ -4,7 +4,7 @@
 export type Section = { label: string; href: string; match: RegExp };
 
 export const SITE_NAV: readonly Section[] = [
-  { label: "Today", href: "/", match: /^\/(games)(\/|$)/ },
+  { label: "Home", href: "/", match: /^\/(games)(\/|$)/ },
   { label: "Desk", href: "/desk/", match: /^\/(desk|paper-trading|paper)(\/|$)/ },
   {
     label: "Calibration",
@@ -72,7 +72,7 @@ export function humanize(seg: string): string {
   if (LABELS[seg]) return LABELS[seg];
   let s = seg;
   try { s = decodeURIComponent(seg); } catch { /* keep raw */ }
-  s = s.replace(/[-_]+/g, " ").trim();
+  s = s.replace(/[-_]+/g, " ").trim().replace(/\b(nba|wnba|mlb|atp|wta)\b/gi, (a) => a.toUpperCase());
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
@@ -89,7 +89,7 @@ export function crumbsFor(raw: string | null | undefined): Crumb[] {
   const segs = p.split("/").filter(Boolean);
   segs.forEach((seg, i) => {
     const path = `/${segs.slice(0, i + 1).join("/")}`;
-    if (path === "/analytics" || path === sectionPath) return;
+    if (path === "/analytics" || path === "/analytics/research" || path === sectionPath) return;
     const last = i === segs.length - 1;
     out.push({ label: segs[0] === "paper" && i === 1 && last ? "Fill" : humanize(seg), href: !last && INDEXES.has(path) ? `${path}/` : null });
   });

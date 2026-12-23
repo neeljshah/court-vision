@@ -12,9 +12,10 @@ describe("SiteFooter", () => {
       expect(screen.getByRole("link", { name })).toBeTruthy();
     }
     expect(screen.getByRole("link", { name: "Retraction record" })).toHaveAttribute("href", expect.stringMatching(/^\/evidence\/retractions\/?$/));
+    expect(screen.getByRole("link", { name: "Model cards" })).toHaveAttribute("href", expect.stringMatching(/^\/desk\/model-cards\/?$/));
     expect(screen.getByRole("link", { name: "Football tracking" })).toHaveAttribute("href", expect.stringMatching(/\/soccer-tracking\/$/));
     expect(screen.getByRole("link", { name: "Tracking plan by sport" })).toHaveAttribute("href", expect.stringMatching(/\/tracking\/$/));
-    expect(document.body.textContent).toContain("model data as of 2026-07-16; paper desk record through 2026-10-16");
+    expect(document.body.textContent).toContain("model data as of 2026-07-16 (analysis files carry their own dates); paper desk record through 2026-10-16");
   });
 
   it("states the request inventory's finding: no analytics, no cookies, no third-party requests", () => {

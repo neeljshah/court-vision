@@ -12,7 +12,7 @@ describe("site 404", () => {
     expect(screen.getByRole("contentinfo")).toBeTruthy();
     const body = screen.getByRole("region", { name: "This page is not in the record." });
     expect(within(body).getAllByRole("link").map((l) => l.textContent)).toEqual(
-      ["Today", "Desk", "Calibration", "Research", "Evidence", "About"],
+      ["Home", "Desk", "Calibration", "Research", "Evidence", "About"],
     );
   });
 
