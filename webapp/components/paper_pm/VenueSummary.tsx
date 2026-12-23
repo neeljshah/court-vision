@@ -162,7 +162,7 @@ export function VenueSummary({ rows, loading, error }: Props) {
       <p className="mt-3 text-[12px] text-faint">
         One tile per venue the system executed on -- best available price per market.
         Paper mode -- stakes are units (no $). CLV (better-number-than-close) is
-        the only honest calibration yardstick; shown as INSUFFICIENT_DATA when no
+        the only closing-line comparison shown here; shown as INSUFFICIENT_DATA when no
         settled closing line is captured. No edge is claimed.
       </p>
     </section>

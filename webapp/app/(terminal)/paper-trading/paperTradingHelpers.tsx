@@ -6,7 +6,7 @@
 // Exports: fetchPaperCombined, StatTile, deriveTally, DoneSummary,
 //          deriveDoneSummary, TallySummary, toPaperTrailRows, mergeVenueRows.
 //
-// HONESTY RAILS: units only; no $ edge; CLV = honest calibration yardstick.
+// HONESTY RAILS: units only; no $ edge; CLV compares prices with the close.
 
 import type { PaperTrailRow, PmTrailRow, ClvScoreboard } from "@/lib/p5api";
 import type { PaperTrailRow as PaperTrailRowType } from "@/lib/p5api";

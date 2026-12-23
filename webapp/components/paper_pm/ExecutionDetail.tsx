@@ -253,7 +253,7 @@ export function ExecutionDetail({ row, loading, error }: Props) {
         Paper only. Stakes are units -- there is no dollar column. Model EV is a
         probability ratio (p * decimal_odds - 1), never a dollar amount. Fair odds
         = 1 / model_prob (unitless price ratio, not a $ payout). CLV is the only
-        honest calibration yardstick; it may be INSUFFICIENT_DATA when no closing
+        closing-line comparison shown here; it reads INSUFFICIENT_DATA when no closing
         line was captured. No edge is claimed.
       </p>
     </Panel>

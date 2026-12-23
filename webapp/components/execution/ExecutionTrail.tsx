@@ -244,8 +244,8 @@ function RealMoneyDenyNote() {
     >
       <p className="text-[11px] leading-relaxed text-danger">
         REAL-MONEY DENY: This system does not place real-money bets. Stakes are
-        in units (no $ column). Execution is paper-only. CLV is the honest
-        calibration yardstick; it may be INSUFFICIENT_DATA when no closing
+        in units (no $ column). Execution is paper-only. CLV is the only
+        closing-line comparison shown here; it reads INSUFFICIENT_DATA when no closing
         line was captured. No edge is claimed.
       </p>
     </div>

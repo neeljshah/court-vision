@@ -2,7 +2,7 @@
 
 // PmTrailTable -- paginated, filterable PM paper-trail table.
 // UNITS / probability only -- NO $ column, NO dollar P&L field.
-// CLV is the only honest calibration yardstick. Absent/no-close -> EMPTY_CELL.
+// CLV is the only closing-line comparison shown here. Absent/no-close -> EMPTY_CELL.
 //
 // WS8: PmGradedTable (renders PmDisplayRow[] from toPaperTrailRows) is in
 // PmGradedTable.tsx to keep each file under the 300-LOC rail.
@@ -209,7 +209,7 @@ export function PmTrailTable({ rows, loading, error, rankMode }: Props) {
 
       <p className="text-[12px] text-faint">
         Paper mode -- stakes are units (no $). CLV (better-number-than-close) is
-        the only honest calibration yardstick. No edge is claimed.
+        the only closing-line comparison shown here. No edge is claimed.
       </p>
     </div>
   );

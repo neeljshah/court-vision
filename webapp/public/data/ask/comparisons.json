@@ -717,7 +717,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The only rows where the model is provisionally sharper are distributional MLB totals and margin checkpoints, not win probability -- 3 MODEL_SHARPER_PROVISIONAL out of 10 in-game checkpoints, with the other 7 underpowered, while pregame total_runs is underpowered at n=300. On binary win probability the market leads at every grain measured.",
+    "answer": "The only rows where the model is provisionally sharper are MLB total-runs checkpoints, not win probability -- 3 MODEL_SHARPER_PROVISIONAL out of 10 MLB in-game checkpoints, with the other 7 (including every home-margin row) underpowered, while pregame total_runs is underpowered at n=300. On binary win probability no row favors the model with a verdict: the market is sharper or the row is underpowered.",
     "source_artifact": "webapp/public/data/showcase/kernel_transfer.json",
     "as_of": "unknown"
    },

@@ -85,6 +85,7 @@ type Side = {
     gap?: number;
     gap_ci?: [number, number];
     significant?: boolean;
+    low_n?: boolean;
   }[];
 };
 
@@ -243,7 +244,7 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
                         {b.gap_ci ? `[${b.gap_ci[0].toFixed(3)}, ${b.gap_ci[1].toFixed(3)}]` : "--"}
                       </td>
                       <td className={`px-3 py-1.5 font-mono text-[11px] ${b.significant ? "text-down" : "text-faint"}`}>
-                        {b.significant ? "yes" : "no -- within noise"}
+                        {b.low_n ? "not counted -- fewer than 5 games" : b.significant ? "yes" : "no -- within noise"}
                       </td>
                     </tr>
                   ))}

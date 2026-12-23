@@ -24,4 +24,12 @@ describe("receipt detail accessibility", () => {
     region.focus();
     expect(region).toHaveFocus();
   });
+
+  it("does not call a bin under the 5-game floor within noise", () => {
+    renderReceipt("15");
+    const region = screen.getByRole("region", { name: "Model calibration confidence intervals" });
+    const bin = within(region).getByText("[0.112, 0.163]").closest("tr")!;
+    expect(bin).toHaveTextContent("not counted -- fewer than 5 games");
+    expect(bin).not.toHaveTextContent("within noise");
+  });
 });

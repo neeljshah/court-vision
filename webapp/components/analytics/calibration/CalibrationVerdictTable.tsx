@@ -68,7 +68,7 @@ export function CalibrationVerdictTable({ figures }: { figures: CanonicalFigure[
                 <td>{ingame ? (INGAME_TICKS[f.key] ? `${INGAME_TICKS[f.key].toLocaleString("en-US")} ticks` : "not published") : `${f.n?.toLocaleString("en-US")} (one per game)`}</td>
                 <td>{f4(f.model)} <small>(lower is better)</small></td>
                 <td>{f4(f.close)}</td>
-                <td>{DRAW_BASELINE[f.key] ? <>{DRAW_BASELINE[f.key]} <small>(constant 50%; a draw scores 0)</small></> : "0.2500"}</td>
+                <td>{DRAW_BASELINE[f.key] ? <>{DRAW_BASELINE[f.key]} <small>(constant 50%; a draw is graded 0.5, so it adds no error)</small></> : "0.2500"}</td>
                 <td data-role="interval">
                   {f.gap != null ? s4(f.gap) : "--"}{" "}
                   {f.ci95 ? `[${s4(f.ci95[0])}, ${s4(f.ci95[1])}]` : "no interval"}
