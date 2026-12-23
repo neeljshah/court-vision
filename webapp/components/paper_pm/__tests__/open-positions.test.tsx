@@ -102,7 +102,7 @@ describe("OpenPositions -- renders open rows from mixed trail", () => {
 
   it("renders open-positions-table with correct aria-label", () => {
     render(<OpenPositions rows={MIXED_ROWS} loading={false} />);
-    expect(screen.getByRole("grid", { name: "Open paper positions" })).toBeInTheDocument();
+    expect(screen.getByRole("table", { name: "Open paper positions" })).toBeInTheDocument();
   });
 
   it("renders exactly 3 open rows (not the 2 settled rows)", () => {

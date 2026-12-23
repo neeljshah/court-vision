@@ -25,6 +25,7 @@ import { PaperTrailSettled } from "@/components/paper_pm/PaperTrailSettled";
 import { OpenPositions } from "@/components/paper_pm/OpenPositions";
 import { VenueSummary } from "@/components/paper_pm/VenueSummary";
 import { PanelErrorBoundary } from "@/components/p6/PanelErrorBoundary";
+import { CLV_UNAVAILABLE } from "@/lib/clvUnavailable";
 import { cn } from "@/lib/utils";
 import { PaperTradingTally } from "./PaperTradingTally";
 import { PaperTradingDoneSummary } from "./PaperTradingDoneSummary";
@@ -57,6 +58,8 @@ export default function PaperTradingPageClient({ initial }: { initial?: Combined
   const partialError = Object.keys(feedErrors).length ? "Some paper data is unavailable" : null;
   const trailError = feedErrors.trail ?? error;
   const pmError = feedErrors.pmTrail ?? error;
+  // The published snapshot has no PM trail: its panels would only repeat one "unavailable" reason.
+  const showPm = !isSnapshotMode || pmTrail !== null;
 
   // All trail rows from /api/paper/trail (open + settled, newest-first within bucket).
   const trailRows: PaperTrailRow[] = trail?.trail ?? [];
@@ -97,7 +100,7 @@ export default function PaperTradingPageClient({ initial }: { initial?: Combined
           <h1 className="text-xl font-semibold text-foreground">Paper record</h1>
           <PaperRecordIntro asOf={trailMeta.as_of ?? null} lastNight={trailMeta.last_night ?? null} />
           <p className="mt-0.5 text-[12px] text-muted-foreground">
-            Settled book first, then open fills and the venue breakdown. Units and probability only. No dollars.
+            Settled book first, then open fills{showPm ? " and the venue breakdown" : ""}. Units and probability only. No dollars.
             {!loading && pmTrail !== null && (
               <span
                 data-testid="pm-total-count"
@@ -152,10 +155,10 @@ export default function PaperTradingPageClient({ initial }: { initial?: Combined
 
       <PaperTradingDoneSummary summary={doneSummary} loading={loading} error={trailError} />
 
-      <PaperTradingTally tally={tally} clv={clv} loading={loading} />
+      {showPm && <PaperTradingTally tally={tally} clv={clv} loading={loading} />}
 
       {/* SCOPE FILTER: All / World Cup / In-game -- de-noise the trail firehose */}
-      <div
+      {showPm && <div
         data-testid="scope-filter"
         role="group"
         aria-label="Filter paper trail by scope"
@@ -182,7 +185,7 @@ export default function PaperTradingPageClient({ initial }: { initial?: Combined
             {label} ({trail ? n : EMPTY_CELL})
           </button>
         ))}
-      </div>
+      </div>}
 
       {/* OPEN POSITIONS: trail rows, OpenPositions filters status=open||!graded */}
       <section
@@ -203,7 +206,7 @@ export default function PaperTradingPageClient({ initial }: { initial?: Combined
 
       {/* Per-venue execution breakdown -- real trail across every venue (sportsbooks +
           DFS prop books + Kalshi/Polymarket + live in-game). venueRows = mergeVenueRows. */}
-      <section
+      {showPm && <section
         data-testid="venue-summary-section"
         aria-label="Per-venue paper trading summary"
         className="mb-5 mt-2"
@@ -217,7 +220,7 @@ export default function PaperTradingPageClient({ initial }: { initial?: Combined
         <PanelErrorBoundary label="venue summary">
           <VenueSummary rows={venueRows} loading={loading && !data} error={trailError ?? pmError ?? null} />
         </PanelErrorBoundary>
-      </section>
+      </section>}
 
       {/* PM honest-empty: 0 liquid PM markets -- LiveBadge refresh still running */}
       {isPmEmpty && (
@@ -238,7 +241,7 @@ export default function PaperTradingPageClient({ initial }: { initial?: Combined
       )}
 
       {/* SECONDARY: PM trade trail (Kalshi / Polymarket) */}
-      <Panel
+      {showPm ? <Panel
         title="PM trade trail (Kalshi / Polymarket)"
         right={
           <button
@@ -263,9 +266,12 @@ export default function PaperTradingPageClient({ initial }: { initial?: Combined
             <PmTrailTable rows={pmRows} loading={loading} error={pmError} rankMode={rankMode} />
           </PanelErrorBoundary>
         )}
-      </Panel>
+      </Panel> : pmError && <p className="text-[12px] text-muted-foreground">{pmError}</p>}
 
-      <JulySnapshotBox>
+      {!showPm && !pnl && !bankroll ? <>
+        <JulySnapshotBox />
+        <p className="text-[12px] text-muted-foreground">{CLV_UNAVAILABLE}</p>
+      </> : <JulySnapshotBox>
         {/* Hold the unavailable-feeds notice slot during the first poll so the panel below does not jump (CLS). */}
         {loading && !data && <div className="mb-4 min-h-12" aria-busy="true" />}
         {partialError && (
@@ -282,7 +288,7 @@ export default function PaperTradingPageClient({ initial }: { initial?: Combined
         <PanelErrorBoundary label="bankroll and equity curve">
           <PaperEquityPanel series={pnl} bankroll={bankroll} loading={loading && !data} />
         </PanelErrorBoundary>
-      </JulySnapshotBox>
+      </JulySnapshotBox>}
 
       <p className="mt-4 text-[12px] text-faint">
         Paper mode -- stakes are units (no dollars). No edge is claimed.

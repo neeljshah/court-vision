@@ -103,7 +103,13 @@ export function ExecutionDetail({ row, loading, error }: Props) {
       ? (1 / row.model_prob).toFixed(3)
       : EMPTY_CELL;
 
+  const selection = `${humanizeMatchup(row.matchup || row.game_id)} / ${describeBet(row)}`;
+
   return (
+    <>
+    {/* The traded position is the page's title: an <h1> above the panel's own <h2>
+        (axe page-has-heading-one). */}
+    <h1 className="mb-3 font-mono text-base font-normal text-foreground">{selection}</h1>
     <Panel
       title="Execution detail"
       right={<Badge tone="amber">paper mode</Badge>}
@@ -111,11 +117,7 @@ export function ExecutionDetail({ row, loading, error }: Props) {
       <div className="space-y-0">
         {/* Selection: matchup + market + side (the traded position) */}
         <DetailRow label="Selection">
-          {/* The traded position is the page's title: an <h1> at the same size and
-              weight (the page had no level-one heading; axe page-has-heading-one). */}
-          <h1 data-testid="detail-selection" className="font-mono text-base font-normal text-foreground">
-            {`${humanizeMatchup(row.matchup || row.game_id)} / ${describeBet(row)}`}
-          </h1>
+          <span data-testid="detail-selection" className="font-mono text-base text-foreground">{selection}</span>
         </DetailRow>
         <DetailRow label="Matchup">{humanizeMatchup(row.matchup || row.game_id)}</DetailRow>
         <DetailRow label="Sport">
@@ -255,5 +257,6 @@ export function ExecutionDetail({ row, loading, error }: Props) {
         line was captured. No edge is claimed.
       </p>
     </Panel>
+    </>
   );
 }

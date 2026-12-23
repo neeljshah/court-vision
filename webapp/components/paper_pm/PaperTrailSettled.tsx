@@ -252,7 +252,6 @@ export function PaperTrailSettled({
         <ScrollArea className="h-[480px] w-full rounded-lg border border-border">
           <table
             className="min-w-full text-left"
-            role="grid"
             aria-label="Settled paper book"
             data-testid="settled-records-table"
           >
@@ -267,7 +266,7 @@ export function PaperTrailSettled({
                 <th scope="col" className="px-2 py-2">Side</th>
                 {cols.tier && <th scope="col" className="px-2 py-2">Tier</th>}
                 {cols.prob && <th scope="col" className="px-2 py-2 text-right">Model P</th>}
-                <th scope="col" className="px-2 py-2 text-right">Entry</th>
+                <th scope="col" className="px-2 py-2 text-right">Entry (decimal odds)</th>
                 <th scope="col" className="px-2 py-2">Book</th>
                 {cols.clv && <th scope="col" className="px-2 py-2 text-right">CLV</th>}
                 <th scope="col" className="px-2 py-2">CLV status</th>

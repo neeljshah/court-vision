@@ -58,7 +58,7 @@ function makeSettledRow(overrides: Partial<PaperTrailRow> = {}): PaperTrailRow {
 describe("PaperTrailSettled -- WS2 taken_book column", () => {
   it("table header contains 'Book' column header", () => {
     render(<PaperTrailSettled rows={[makeSettledRow()]} loading={false} />);
-    const table = screen.getByRole("grid", { name: "Settled paper book" });
+    const table = screen.getByRole("table", { name: "Settled paper book" });
     expect(table.textContent).toMatch(/Book/i);
   });
 
@@ -104,7 +104,7 @@ describe("PaperTrailSettled -- WS2 taken_book column", () => {
 describe("PaperTrailSettled -- no Model EV column; never-published columns dropped", () => {
   it("has no 'Model EV' header or cell even when model_ev is set", () => {
     render(<PaperTrailSettled rows={[makeSettledRow({ model_ev: 0.0101 })]} loading={false} />);
-    const table = screen.getByRole("grid", { name: "Settled paper book" });
+    const table = screen.getByRole("table", { name: "Settled paper book" });
     expect(table.textContent).not.toMatch(/Model EV/i);
     expect(screen.queryByTestId("model-ev-cell")).toBeNull();
   });
@@ -157,14 +157,14 @@ describe("PaperTrailSettled -- WS2 model_prob column", () => {
   it("model_prob renders as percentage in a settled row", () => {
     const row = makeSettledRow({ model_prob: 0.4655 });
     render(<PaperTrailSettled rows={[row]} loading={false} />);
-    const table = screen.getByRole("grid", { name: "Settled paper book" });
+    const table = screen.getByRole("table", { name: "Settled paper book" });
     // 0.4655 should appear as "46.6%"
     expect(table.textContent).toMatch(/46\.6%/);
   });
 
   it("Model P header is present in the table", () => {
     render(<PaperTrailSettled rows={[makeSettledRow()]} loading={false} />);
-    const table = screen.getByRole("grid", { name: "Settled paper book" });
+    const table = screen.getByRole("table", { name: "Settled paper book" });
     expect(table.textContent).toMatch(/Model P/i);
   });
 });
@@ -176,7 +176,7 @@ describe("PaperTrailSettled -- WS2 model_prob column", () => {
 describe("PaperTrailSettled -- WS2 all required columns together", () => {
   it("table has all required WS2 column headers: Book, Model P, Result", () => {
     render(<PaperTrailSettled rows={[makeSettledRow()]} loading={false} />);
-    const table = screen.getByRole("grid", { name: "Settled paper book" });
+    const table = screen.getByRole("table", { name: "Settled paper book" });
     const text = table.textContent ?? "";
     expect(text).toMatch(/Book/);
     expect(text).not.toMatch(/Model EV/);
@@ -202,7 +202,7 @@ describe("PaperTrailSettled -- WS2 all required columns together", () => {
     expect(resultLabels.some((el) => el.textContent === "win")).toBe(true);
 
     // model_prob (shown as text in table)
-    const table = screen.getByRole("grid", { name: "Settled paper book" });
+    const table = screen.getByRole("table", { name: "Settled paper book" });
     expect(table.textContent).toMatch(/46\.6%/);
   });
 

@@ -193,7 +193,7 @@ export function OpenPositions({ rows, loading, error }: OpenPositionsProps) {
       {/* Units convention clarifier */}
       <p className="text-[12px] text-muted-foreground">
         Stakes shown in <span className="font-semibold text-foreground">UNITS</span> (not dollars).
-        Quarter-Kelly sizing -- a stake can exceed 1.0u when the model is highly confident.
+        One unit is one contract; partial fills show as fractions.
         {hasLargeStake && (
           <span
             className="ml-1 font-mono text-warning"
@@ -207,7 +207,6 @@ export function OpenPositions({ rows, loading, error }: OpenPositionsProps) {
       <ScrollArea className="h-[280px] w-full rounded-lg border border-border">
         <table
           className="min-w-full text-left"
-          role="grid"
           aria-label="Open paper positions"
           data-testid="open-positions-table"
         >
@@ -222,7 +221,7 @@ export function OpenPositions({ rows, loading, error }: OpenPositionsProps) {
               <th scope="col" className="px-2 py-2">Side</th>
               <th scope="col" className="px-2 py-2">Tier</th>
               <th scope="col" className="px-2 py-2 text-right">Model P</th>
-              <th scope="col" className="px-2 py-2 text-right">Entry</th>
+              <th scope="col" className="px-2 py-2 text-right">Entry (decimal odds)</th>
               <th scope="col" className="px-2 py-2">Book</th>
               <th scope="col" className="px-2 py-2">Status</th>
               <th scope="col" className="px-2 py-2 text-right">Units</th>

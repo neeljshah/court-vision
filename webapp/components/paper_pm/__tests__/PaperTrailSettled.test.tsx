@@ -184,7 +184,7 @@ describe("PaperTrailSettled -- populated settled table", () => {
 
   it("table has aria-label='Settled paper book'", () => {
     render(<PaperTrailSettled rows={ROWS_54} loading={false} />);
-    expect(screen.getByRole("grid", { name: "Settled paper book" })).toBeInTheDocument();
+    expect(screen.getByRole("table", { name: "Settled paper book" })).toBeInTheDocument();
   });
 
   it("result labels appear in the table (win/loss/push)", () => {
@@ -199,7 +199,7 @@ describe("PaperTrailSettled -- populated settled table", () => {
 
   it("open positions table is rendered when there are open rows", () => {
     render(<PaperTrailSettled rows={ROWS_54} loading={false} />);
-    expect(screen.getByRole("grid", { name: "Open paper positions" })).toBeInTheDocument();
+    expect(screen.getByRole("table", { name: "Open paper positions" })).toBeInTheDocument();
   });
 });
 
@@ -313,11 +313,11 @@ describe("PaperTrailSettled -- no dollar figure in DOM (honesty rail)", () => {
 describe("PaperTrailSettled -- settledOnly prop", () => {
   it("when settledOnly=true, open-positions-table is not rendered", () => {
     render(<PaperTrailSettled rows={ROWS_54} loading={false} settledOnly />);
-    expect(screen.queryByRole("grid", { name: "Open paper positions" })).toBeNull();
+    expect(screen.queryByRole("table", { name: "Open paper positions" })).toBeNull();
   });
 
   it("when settledOnly=false (default), open-positions-table renders for open rows", () => {
     render(<PaperTrailSettled rows={ROWS_54} loading={false} settledOnly={false} />);
-    expect(screen.getByRole("grid", { name: "Open paper positions" })).toBeInTheDocument();
+    expect(screen.getByRole("table", { name: "Open paper positions" })).toBeInTheDocument();
   });
 });

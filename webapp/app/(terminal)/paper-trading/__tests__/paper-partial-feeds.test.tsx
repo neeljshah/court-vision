@@ -56,7 +56,7 @@ describe("PaperTradingPage independent feed failures", () => {
     mocks().trail.mockResolvedValue(missing("Primary"));
     render(<PaperTradingPage />);
     await summariesLoaded();
-    expect(screen.getByRole("grid", { name: "PM paper trade trail" })).toHaveTextContent("PM fixture");
+    expect(screen.getByRole("table", { name: "PM paper trade trail" })).toHaveTextContent("PM fixture");
     expect(screen.getAllByText(/Primary feed missing/).length).toBeGreaterThan(0);
     expect(screen.queryByTestId("no-settled-records")).not.toBeInTheDocument();
     expect(screen.getByTestId("done-total")).toHaveTextContent("--");
@@ -136,7 +136,7 @@ describe("PaperTradingPage independent feed failures", () => {
     await waitFor(() => expect(screen.getAllByText(/Primary feed missing/).length).toBeGreaterThan(0));
     expect(screen.queryAllByText("Primary fixture")).toHaveLength(0);
     expect(screen.queryByTestId("settled-records-table")).not.toBeInTheDocument();
-    expect(screen.getByRole("grid", { name: "PM paper trade trail" })).toHaveTextContent("PM fixture");
+    expect(screen.getByRole("table", { name: "PM paper trade trail" })).toHaveTextContent("PM fixture");
     await summariesLoaded();
     noHealthyBadge();
   });

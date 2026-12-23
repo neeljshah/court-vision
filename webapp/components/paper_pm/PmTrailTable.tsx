@@ -163,7 +163,6 @@ export function PmTrailTable({ rows, loading, error, rankMode }: Props) {
       <ScrollArea className="h-[560px] w-full rounded-lg border border-border">
         <table
           className="min-w-full text-left"
-          role="grid"
           aria-label="PM paper trade trail"
         >
           <caption className="sr-only">
