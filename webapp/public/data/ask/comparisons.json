@@ -106,7 +106,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Tennis and WNBA: both complete more than half their pre-game line motion before the 6-hour mark, so they are reported as '>6.0' rather than assigned a number. Of the three sports whose crossing can be pinned, NBA reaches half first, 4.76 hours before the start (half_life_hours 4.7567, n_move_pairs 182,054); MLB follows at 3.67h and soccer_intl is last at 2.75h.",
+    "answer": "Tennis and WNBA: both complete more than half their pre-game line motion before the 6-hour mark, so they are reported as '>6.0' rather than assigned a number. Of the three sports whose crossing can be pinned, NBA reaches half first, 4.76 hours before the start (half_life_hours 4.7567, n_move_pairs 182,054); MLB follows at 3.67h and soccer_intl is last at 2.75h. The NBA figures come from 160 price series in a 30-day window that starts after the regular season.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },
@@ -125,7 +125,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "NBA, at 32.47% of total absolute movement inside the final hour, ahead of soccer_intl at 26.10%, MLB at 18.13%, WNBA at 11.76% and tennis at 10.70%. Late-breaking lineup news is the obvious candidate explanation, but this measurement does not test it.",
+    "answer": "NBA, at 32.47% of total absolute movement inside the final hour, ahead of soccer_intl at 26.10%, MLB at 18.13%, WNBA at 11.76% and tennis at 10.70%. The measurement does not test why. It covers 30 days, 2026-06-18 to 2026-07-17, and the NBA figure comes from 160 price series in a window that starts after the regular season.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },
@@ -622,7 +622,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Barely detectable in-game. Favorites at 0.60 or above show a mean market probability of 0.8948 against a mean outcome of 0.8997 -- a gap of +0.005 -- and longshots at 0.40 or below show 0.0694 against 0.0682, a gap of -0.0012, across 243,727 and 172,402 ticks respectively. Both gaps are consistent with the classic direction but tiny.",
+    "answer": "Barely detectable in-game. Favorites at 0.60 or above show a mean market probability of 0.8948 against a mean outcome of 0.8997 -- a gap of +0.005 -- and longshots at 0.40 or below show 0.0694 against 0.0682, a gap of -0.0012, across 243,727 and 172,402 ticks respectively. Both gaps are consistent with the classic direction but tiny. About half of the NBA ticks in the source corpus (244,183 of 465,249) were recorded after the final buzzer, when price and outcome are both near 0 or 1, so these gaps look smaller than they might on live ticks alone (docs/evidence/harness/S148_live_requote_2026-09-03.md).",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -945,7 +945,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "NBA is far more back-loaded: 32.47% of its absolute pre-game motion arrives in the final hour versus 18.13% for MLB, even though MLB's half-life (3.67h) is shorter than NBA's (4.76h). The two facts fit together because NBA is bimodal -- early motion plus a distinct final-hour spike -- which a single half-life hides.",
+    "answer": "NBA is far more back-loaded: 32.47% of its absolute pre-game motion arrives in the final hour versus 18.13% for MLB, even though MLB's half-life (3.67h) is shorter than NBA's (4.76h). The two facts fit together because NBA is bimodal -- early motion plus a distinct final-hour spike -- which a single half-life hides. The NBA figures come from 160 price series in a 30-day window that starts after the regular season.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },

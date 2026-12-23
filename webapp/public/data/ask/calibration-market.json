@@ -581,7 +581,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Between 23.3% and 25.5% of games across the three seasons measured (23.3% in 2023-24, 25.2% in 2024-25, 25.5% in 2025-26), with mean absolute final margins of 12.58, 12.71 and 13.03 points. Roughly a quarter of games are one-possession-tight at the buzzer.",
+    "answer": "Between 23.3% and 25.5% of games across the three seasons measured (23.3% in 2023-24, 25.2% in 2024-25, 25.5% in 2025-26), with mean absolute final margins of 12.58, 12.71 and 13.03 points. Roughly a quarter of games finish within five points, about two possessions.",
     "source_artifact": "webapp/public/data/showcase/league_parity_index.json",
     "as_of": "2026-04-12"
    },
@@ -676,7 +676,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "In the WNBA sample it does: the devigged market Brier sharpens from 0.2454 at T-6h to 0.2280 at the close (delta +0.0174 over 30 games). This is the expected pattern of a market improving as game time approaches, though the window is a single capture and flagged provisional.",
+    "answer": "In the WNBA sample it does: the devigged market Brier sharpens from 0.2454 at T-6h to 0.2280 at the close (delta +0.0174). The two figures cover partly different games, 26 at T-6h and 29 at the close, so this is not a paired comparison. This is the expected pattern of a market improving as game time approaches, though the window is a single capture and flagged provisional.",
     "source_artifact": "webapp/public/data/showcase/micro_closing_decay.json",
     "as_of": "2026-07-17"
    },
@@ -695,7 +695,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Not in this sample, but it is underpowered. Soccer Brier went from 0.1355 at T-24h to 0.1374 at the close (delta -0.0019 over just 13 games), so no sharpening is visible and the read is flagged UNDERPOWERED. Too few games to conclude either way.",
+    "answer": "Not in this sample, but it is underpowered. Soccer Brier went from 0.1355 at T-24h to 0.1374 at the close (delta -0.0019), but the first figure covers 7 games and the second 13. On the 7 games scored at both times it went from 0.1355 to 0.1568, so no sharpening is visible and the read is flagged UNDERPOWERED. Too few games to conclude either way.",
     "source_artifact": "webapp/public/data/showcase/micro_closing_decay.json",
     "as_of": "2026-07-17"
    },
@@ -1094,7 +1094,7 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "No data. The measured corpora are NBA, MLB, soccer and tennis; NFL and NHL are not covered, so there are no calibration or market-comparison numbers to report for them.",
+    "answer": "No data. The measured corpora are NBA, MLB, soccer and tennis; neither NFL nor NHL has a graded calibration or market-comparison result to report.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
     "as_of": "unknown"
    },

@@ -84,7 +84,7 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "Current moneylines are not available. The system does not poll live prices; it stores closing and historical odds only for scoring, so there is no present-tense number to quote.",
+    "answer": "Current moneylines are not available. This search box reads committed files and does not poll prices. The paper desk records venue prices on a local machine and publishes dated receipts afterwards, so there is no present-tense number to quote.",
     "source_artifact": "docs/AI_CONSUMER_CONTRACT.md",
     "as_of": "unknown"
    },
@@ -813,7 +813,7 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "The NFL is not in the covered set. This system's committed data spans NBA, MLB, soccer, and tennis; there is no NFL corpus, so there is nothing to answer. Asking about one of the four covered sports will get a real result.",
+    "answer": "There is no NFL forecast or graded result to quote here. The prepared answers cover NBA, MLB, soccer, and tennis. The separate paper desk also has NFL and college football in its coverage list, on paper only, and every scored cell in its record published through 2026-10-22 is below its 30-game floor. Asking about one of the four covered sports will get a real result.",
     "source_artifact": "docs/AI_CONSUMER_CONTRACT.md",
     "as_of": "unknown"
    },
@@ -885,7 +885,7 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "WNBA predictions are not produced here; the WNBA appears only in the pre-game line-movement measurement (Line Half-Life), with no WNBA forecast or calibration corpus. The covered basketball league for forecasts is the NBA. Ask an NBA question for a real result.",
+    "answer": "WNBA predictions are not produced here. The WNBA appears only in descriptive material, such as the pre-game line-movement timing (Line Half-Life) and a 30-game sample that scores the market price at several times before the start. There is no WNBA forecast to score. The covered basketball league for forecasts is the NBA. Ask an NBA question for a real result.",
     "source_artifact": "docs/AI_CONSUMER_CONTRACT.md",
     "as_of": "unknown"
    },
