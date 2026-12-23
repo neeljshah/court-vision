@@ -401,3 +401,21 @@ main { overflow-wrap: break-word; }
 /* Command palette backdrop on site-group pages (the analytics group styles it in
    analytics.css; the two stylesheets never coexist, so the rule lives in both). */
 .cv-cmdk-overlay { position: fixed; inset: 0; background: rgba(20, 16, 10, .45); z-index: 90; }
+
+/* Printing from the dark theme: light-theme inks on white, since browsers drop backgrounds. */
+@media print {
+  :root.dark {
+    --background: 0 0% 100%; --card: 0 0% 100%; --popover: 0 0% 100%;
+    --foreground: 222 16% 13%; --card-foreground: 222 16% 13%; --popover-foreground: 222 16% 13%;
+    --secondary: 42 25% 92%; --secondary-foreground: 222 16% 13%;
+    --muted: 42 25% 92%; --muted-foreground: 222 10% 42%;
+    --accent: 42 25% 89%; --accent-foreground: 222 16% 13%;
+    --primary: 38 80% 30%; --primary-foreground: 45 33% 98%;
+    --border: 40 17% 82%; --input: 40 17% 82%;
+    --success: 147 60% 23%; --warning: 38 80% 28%; --danger: 4 58% 42%; --info: 207 69% 37%;
+    --stale: 38 80% 28%; --faint: 219 10% 40%;
+    --s-model: 37 86% 36%; --s-market: 207 69% 44%;
+    --tier-s: 38 80% 28%; --tier-a: 147 60% 23%; --tier-b: 222 10% 42%; --tier-c: 219 10% 40%;
+    --surface-0: 0 0% 100%; --surface-1: 0 0% 100%; --surface-2: 42 25% 92%; --surface-3: 40 17% 82%;
+  }
+}

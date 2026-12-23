@@ -89,6 +89,7 @@
 .notFound a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sh-ink);
   text-decoration: underline; text-underline-offset: 2px; }
 .page { min-height: 100vh; background: var(--sh-page); }
+:global(body):has(.page) { margin: 0; }
 
 /* The palette's search input sits flush inside an overflow-hidden dialog, so its ring is drawn
    inside the box (a 2px offset would be clipped). Ring colour: the analytics token, else the
@@ -104,3 +105,15 @@
   --radius-card: 6px; --radius-chip: 4px; --shadow-raise: 0 12px 32px rgba(0, 0, 0, .25);
 }
 .terminalScope { display: contents; }
+
+/* Print: no site menu, and light inks in both themes (browsers drop dark backgrounds). */
+@media print {
+  :global(html):has(.header) { color-scheme: light !important; }
+  .header { display: none; }
+  :global(html[data-theme="dark"]) .footer, :global(html[data-theme="dark"]) .crumbs,
+  :global(html[data-theme="dark"]) .banner, :global(html[data-theme="dark"]) .page,
+  :global(html[data-theme="dark"]) .notFound {
+    --sh-page: #fff; --sh-card: #fff; --sh-ink: #1C1F26; --sh-muted: #5F6675;
+    --sh-rule: #D8D3C8; --sh-accent: #B37B14; --sh-warn-ink: #7A5210;
+  }
+}

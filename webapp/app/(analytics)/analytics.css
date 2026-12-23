@@ -2,7 +2,7 @@
    Imported ONLY by app/(analytics)/layout.tsx. The analytics group has its own
    root <html>/<body>, so the terminal's globals.css never loads here -- true zero
    bleed. DESIGN_ANALYTICS Sec. 1 (palette) + Sec. 2 (type) + Sec. 3 (space/motion).
-   Light is the default; dark is opt-in via [data-theme="dark"]. Cool paper, Fraunces
+   The stored choice wins, else the OS setting; dark is [data-theme="dark"]. Cool paper, Fraunces
    display, navy accent, amber reserved as the graphic "signal" mark. No glow, no neon. */
 
 /* ---- theme-independent design tokens ---- */
@@ -187,6 +187,7 @@ main table { max-width: none; }
     --ink: #111; --ink-2: #222; --ink-3: #555; --rule: #ccc; --rule-strong: #999;
   }
   body { background: #fff; }
+  :root .cv-workspace.cv-workspace { --cv-bg: #fff; --cv-surface: #fff; --cv-soft: #fff; --cv-text: #111; --cv-muted: #555; --cv-line: #ccc; }
   * { box-shadow: none !important; }
   a { color: #111; }
   .a-nav, .a-theme, .mv-dl, .mv-links,
