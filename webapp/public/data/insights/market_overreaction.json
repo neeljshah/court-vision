@@ -1,11 +1,11 @@
 {
  "id": "market_overreaction",
- "title": "Price moves overshoot in MLB, undershoot in soccer",
+ "title": "In-game prices sit above the outcome rate in MLB, below it in soccer",
  "headline_insight": "After an in-game price move, MLB prices land a few points above the eventual outcome (moved-to-minus-outcome +0.03 to +0.0642 across move sizes), while in soccer the moved-to price sits well below it (-0.2671 to -0.3184).",
- "what_it_means": "This is the classic price-move-versus-outcome test, bucketed by move size. In MLB, wherever the price moved to, the outcome came in a few points lower -- a small overshoot. In soccer the moved-to price sat well below the eventual outcome -- an undershoot, and a larger one on the segment-clean corpus than the earlier reading showed. The directions differ by sport, and the effect is one the finance literature already documents.",
- "how_to_read": "moved_to_minus_outcome is the moved-to price minus the realized outcome rate; positive means the move overshot, negative means it undershot.",
- "why_it_matters": "It maps whether in-game markets over- or under-react per sport -- a useful structural description of the observed price path.",
- "caveat": "The authors label this INCREMENTAL, not novel -- it replicates Moskowitz-style reversion tests -- and the soccer buckets above one point are now tiny (the 6-10pt bucket is n=11) and unreliable.",
+ "what_it_means": "This is the classic price-move-versus-outcome test, bucketed by move size. In MLB the outcome rate came in a few points below the price at every move size, including moves under one point (+0.0302). In soccer it came in far above the price at every move size, again including the smallest (-0.2837). Because the gap is already there when the price has barely moved, it is mostly a level difference between price and outcome in these samples, not evidence that moves overshoot or undershoot.",
+ "how_to_read": "moved_to_minus_outcome is the moved-to price minus the realized outcome rate; positive means the price sat above the outcome rate, negative means below. Only a gap that grows with move size would point to over- or under-reaction.",
+ "why_it_matters": "It checks whether in-game markets over- or under-react per sport. In these samples the gap does not grow steadily with move size, so neither is shown.",
+ "caveat": "The authors label this INCREMENTAL, not novel -- it replicates Moskowitz-style reversion tests -- and the soccer buckets above three points are now tiny (n=65, 11 and 57) and unreliable.",
  "cited": [
   {"path": "webapp/public/data/showcase/market_overreaction.json", "field": "buckets.mlb.3-6pt.moved_to_minus_outcome", "value": 0.0642},
   {"path": "webapp/public/data/showcase/market_overreaction.json", "field": "buckets.mlb.10pt+.moved_to_minus_outcome", "value": 0.0368},
