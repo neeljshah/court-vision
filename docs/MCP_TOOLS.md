@@ -58,17 +58,17 @@ receipts). The query is classified into exactly one category (or you may force o
   "category": "atlas_card",
   "sport": "mlb",
   "source_artifact": "scripts/platformkit/analytics_showcase/out/atlas_calibration_manifest.json",
-  "as_of": "2026-07-23T01:39:22.086535+00:00",
+  "as_of": "2026-09-16T22:17:04.659068+00:00",
   "entity": "mlb inning 1",
   "card_path": "docs/img/atlas/calibration/mlb_inning_1.png",
-  "key_numbers": {"market_ece": 0.0903, "model_ece": 0.1329, "n": 7646},
+  "key_numbers": {"n": 3589, "model_ece": 0.0768, "market_ece": 0.0716},
   "floors": "n>=30 rows required for a checkpoint/band card to render (declared floor, not tuned to today's data)",
   "descriptive_only": true,
   "edge_claimed": false
 }
 ```
 
-**Example envelope** (`mechanism_effect` -- verbatim validation-ledger row(s)):
+**Example envelope** (`mechanism_effect` -- values from one of the two ledger rows for this hypothesis; the slope is above 1, so the finding is in the AMPLIFYING direction, not the claimed compression):
 ```json
 {
   "status": "ok",
@@ -78,8 +78,8 @@ receipts). The query is classified into exactly one category (or you may force o
   "as_of": "2026-07-22T...",
   "hypothesis": "clutch_usage_compression",
   "findings": [
-    {"verdict": "CONFIRMED_LOCAL", "effect_local": 0.041, "n": 812, "p": 0.03,
-     "corpus": "nba_2023_24", "note": "AMPLIFYING direction, not the claimed compression"}
+    {"verdict": "CONFIRMED_LOCAL", "effect_local": 0.5031, "n": 8164, "p": 0.0,
+     "corpus": "player_boxscores_2024_25_2025_26", "note": "regression slope of clutch_share~overall_share = 1.5031 (r=0.546, n=8164); slope<1 means high-usage share compresses in clutch"}
   ],
   "framing": "LOCAL single-corpus finding(s) -- not a market-beating or causal claim"
 }
@@ -438,7 +438,7 @@ claims survive re-grading), `verification` (independent-corpus re-checks), `cont
 {"name": "analytics_receipts", "arguments": {"kind": "claim_survival", "sport": "all"}}
 ```
 
-**Example envelope** (`ok`, `claim_survival`):
+**Example envelope** (`ok`, `claim_survival`; shape only, the values are illustrative):
 ```json
 {
   "status": "ok",
@@ -481,7 +481,7 @@ report. Prefer `system_health` for a read that touches nothing.
 
 | name | type | required | description |
 |------|------|----------|-------------|
-| `steps` | string | no | comma list: `line_snapshot,settle_sweep,pnl_bestbets,analytics_verify,feed_health,freshness_sla` (first three are network/slow) |
+| `steps` | string | no | comma list: `line_snapshot,settle_sweep,pnl_bestbets,analytics_verify,feed_health,freshness_sla` (`line_snapshot`, `settle_sweep` and `feed_health` are network/slow) |
 | `skip_slow` | boolean | no | run only the cheap local-only steps (`pnl_bestbets`, `analytics_verify`, `freshness_sla`) |
 
 **Example call:**

@@ -94,7 +94,7 @@ These features come from the earlier basketball video pipeline (paused since 202
 | `off_ball_movement` | Total off-ball player distance per possession | Meters | Planned |
 | `shot_release_angle` | Angle of ball trajectory at release | Degrees | Planned |
 
-**SHAP contribution (combined CV spatial):** 31% of mass on pts model. Δ R² over API-only: +0.08.
+**SHAP contribution (combined CV spatial):** about 0 in the production models. An earlier version of this page gave a large SHAP share and an R² gain from a small development sample; neither is a current result.
 
 **Current state (2026-07-15):** `data/output/cv_lift_report.json` reports `has_cv_data: false` — zero games currently have CV features in use for production predictions (confirmed at `src/prediction/prop_pergame.py:204`, SHAP ~= 0.0). The 29-game figure (9 CLEAN + 20 PARTIAL of 75 attempted) is a historical artifact from earlier development, not the current deployment status. CV infrastructure is present but not active; bootstrap CIs on defender_distance/spacing_score from that earlier corpus were wide enough on tail markets to overlap zero at 95%. Retrain at N=80 CLEAN games before reconsidering deployment.
 

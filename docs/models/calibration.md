@@ -35,7 +35,7 @@ Platt scaling assumes the calibration curve is sigmoid-shaped, which is appropri
 
 ### Stage 2: Isotonic Regression (when Platt is insufficient)
 
-When the calibration curve has non-monotone structure (common for low-volume prop types like blk and stl), isotonic regression is more appropriate:
+When the calibration curve is not sigmoid-shaped (common for low-volume prop types like blk and stl), isotonic regression is more appropriate:
 
 ```python
 from sklearn.isotonic import IsotonicRegression
@@ -135,7 +135,7 @@ Separate from model calibration — this is for removing the book's vig before c
 The Shin (1992) method estimates an insider-trading probability z and corrects observed probabilities:
 
 ```
-p_true = (p_observed - z) / (1 - 2z)
+p_true = (sqrt(z^2 + 4*(1-z)*p_observed^2 / sum) - z) / (2*(1-z))
 ```
 
 z is solved numerically per market by finding the z that satisfies the market-clearance condition across all outcomes. On NBA mainline props, z ≈ 0.02–0.04. On low-liquidity alternates, z is higher.
@@ -211,8 +211,8 @@ Given a market of `-115 / -105` (over/under) on a points prop:
 2. Overround:            sum = 1.0471  (4.71% hold to remove)
 3. Shin solves z s.t. the z-corrected probs sum to 1:
       p_true = (sqrt(z^2 + 4*(1-z)*p_imp^2 / sum) - z) / (2*(1-z))
-   For this market z ~ 0.012 -> p_over_fair ~ 0.513, p_under_fair ~ 0.487.
-4. Edge vs model:  if the model says P(over) = 0.55, edge = 0.55 - 0.513 = +3.7pp.
+   For this market z ~ 0.047 -> p_over_fair ~ 0.511, p_under_fair ~ 0.489.
+4. Edge vs model:  if the model says P(over) = 0.55, edge = 0.55 - 0.511 = +3.9pp.
 ```
 
 Shin is preferred over the symmetric power-sum (just dividing by the sum) because

@@ -1,5 +1,7 @@
 # ML Models — CourtVision
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > Model zoo, validation discipline, and honest metrics.
 > For the full evidence narrative see
 > [`docs/JOB_EVIDENCE_PACKET.md`](JOB_EVIDENCE_PACKET.md).
@@ -292,8 +294,7 @@ Four de-vig methods implemented from scratch:
 | Method | Notes |
 |--------|-------|
 | **Shin (1992)** | Default; insider-trading model; numerically stable bisection solver |
-| Additive | Simple hold removal |
-| Proportional | Proportional to implied probabilities |
+| Proportional (alias `additive`) | Each implied probability divided by their sum |
 | Multiplicative | Log-linear |
 | Power | Exponent shrinkage |
 
@@ -379,9 +380,9 @@ model is a **5-way stacked ensemble** combined by a non-negative least-squares
 p = w_xgb*P_xgb + w_lgb*P_lgb + w_lr*P_lr + w_mlp*mean(P_mlp_i) + w_nb*P_nb
 # Suppose weights (0.45, 0.20, 0.10, 0.15, 0.10) and base probs
 #   (0.64, 0.61, 0.58, 0.60, 0.55):
-p = 0.45*0.64 + 0.20*0.61 + 0.10*0.58 + 0.15*0.60 + 0.10*0.55  = 0.6055
-p = isotonic.predict(0.6055)            # only if calibrator deployed
-margin_est = (p - 0.5) * 30  -> ~3.2    # heuristic point-spread surface
+p = 0.45*0.64 + 0.20*0.61 + 0.10*0.58 + 0.15*0.60 + 0.10*0.55  = 0.6130
+p = isotonic.predict(0.6130)            # only if calibrator deployed
+margin_est = (p - 0.5) * 30  -> ~3.4    # heuristic point-spread surface (uncalibrated p)
 ```
 
 **Training data window is a tuned decision, not an accident.** The default is

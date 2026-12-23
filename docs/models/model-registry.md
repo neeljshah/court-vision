@@ -1,4 +1,4 @@
-# Model Registry — 56 Models, What Each Does, Current Performance
+# Model Registry — 56 Models, What Each Does and Its Status
 
 *56 models organized by data-requirement tier, with current performance metrics. (No fixed platform-wide model count — see `.planning/CANONICAL_VALUES.md`; this is the tally of models named in this doc's tiers below.)*
 
@@ -41,6 +41,8 @@ The foundational layer. Trained on 6+ seasons of NBA API data. These are the mod
 | lineup_net | Lineup net rating | — | — | — | Feeds lineup weighting |
 | blowout_prob | Blowout probability | — | — | — | Garbage time trigger |
 | team_pace | Actual team pace | — | — | — | Feeds pts/possession calc |
+
+**These are older development figures, not the current holdout.** The audited production-model holdout (20,354 player-games) is MAE PTS 4.83, REB 1.92, AST 1.39, FG3M 0.89, STL 0.71, BLK 0.44, TOV 0.89; see [JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md) section 3.
 
 **Stl note:** R²=0.09 is not a data problem — it's a target-noise problem. Steals are Poisson-distributed with mean < 1 per game. The zero-inflated specification is required, not more data. Model ships because the Monte Carlo needs a distribution, not because it's predictive. Do not bet stl markets until a proper zero-inflated model is validated.
 

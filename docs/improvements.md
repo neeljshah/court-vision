@@ -57,6 +57,11 @@ All data sources that Phase 4.6 features depend on have been fetched and cached.
 
 7 prop models retrained with BBRef BPM + contract year features added.
 
+**Do not quote these as model accuracy.** They are the values logged in March 2026 and were not
+audited. The audited chronological-holdout MAE is PTS 4.83, REB 1.92, AST 1.39, FG3M 0.89
+([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 3). The tracking impact percentages in
+this log are unaudited too.
+
 | Model | MAE |
 |-------|-----|
 | Points | 0.32 |
