@@ -196,4 +196,5 @@ A front-end dev can pick up DETAILS here with confidence. Map:
 ---
 
 *Calibrated decision-support only. Markets are efficient; no dollar edge claimed.
-CLV (better-number-than-close) is the only honest yardstick. Paper mode only.*
+Brier score against the devigged close is the pregame yardstick; closing-line
+value cannot be measured yet. Paper mode only.*
