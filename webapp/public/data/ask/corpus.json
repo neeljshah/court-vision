@@ -8220,7 +8220,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Every named mechanism the system tests is written to an append-only validation ledger with its verdict, effect size, p-value, and the corpus it ran on. The scoreboard over those ledgers currently counts 287 rows across four sports, of which 129 of 256 testable hypotheses survived as confirmed -- a survival rate of 0.5039. A confirmed, a null, and a not-testable are all recorded and counted; a system that only ever confirmed would not be credible.",
+    "answer": "Every named mechanism the system tests is written to an append-only validation ledger with its verdict, the corpus it ran on, and an effect size and p-value where recorded. The scoreboard over those ledgers currently counts 287 rows across four sports, of which 129 of 256 testable hypotheses survived as confirmed -- a survival rate of 0.5039. A confirmed, a null, and a not-testable are all recorded and counted; a system that only ever confirmed would not be credible.",
     "source_artifact": "webapp/public/data/showcase/mechanism_survival.json",
     "as_of": "unknown"
    },
@@ -8983,7 +8983,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The knowledge-engine mechanism ledger currently exports 287 rows across four sports, bucketed as 130 confirmed, 126 null, and 31 not-testable. A large null share is the expected shape of a real audit, and every row keeps its verdict, effect size, p-value, and source corpus.",
+    "answer": "The knowledge-engine mechanism ledger currently exports 287 rows across four sports, bucketed as 130 confirmed, 126 null, and 31 not-testable. A large null share is the expected shape of a real audit, and every row keeps its verdict and source corpus, with an effect size and p-value where recorded.",
     "source_artifact": "webapp/public/data/showcase/mechanism_ledger_export.json",
     "as_of": "2026-07-11"
    },
