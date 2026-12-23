@@ -16,7 +16,7 @@
   "Brier",
   "transfer"
  ],
- "abstract": "CourtVision runs the same reliability decomposition and the same skill-score formula in more than one sport, but an identical formula run in two places does not by itself make the two results comparable. kernel_transfer.json (recomposed 2026-09-17) records five sport/market comparability decisions and marks only two reliability_comparable: mlb moneyline_ingame and soccer_intl moneyline_ingame, because both score a probability against a resolved binary win/loss outcome on the same 0-1 Murphy reliability scale. The other three are not comparable by construction: mlb totals_margin is scored with CRPS (n=671); nba win-probability stores per-checkpoint Brier means with no reliability split (n=6,371); tennis has no market-side probability at all (n=55,075). Both comparable rows were recomposed from the revision-2 Murphy decomposition on 2026-09-17: the reliability gap is 0.002194 for mlb (n=27,351) and 0.103894 for soccer_intl (n=4,265). The sign agrees in both sports, the model being the less reliable side, but the magnitudes differ by about 47.4-fold and the two rows no longer attribute the gap to the same thing -- mlb's verdict reads resolution-driven, soccer_intl's now reads reliability-driven and fixable by recalibration. The file itself calls a two-sport sign match a coincidence worth re-checking, not a pattern. cross_sport_scoreboard.json, which was not rebuilt and reads a different corpus, mixes a Brier-scale and a CRPS-scale family inside one paired_delta_mean column; its ten mlb_ingame CRPS rows split 7 UNDERPOWERED to 3 MODEL_SHARPER_PROVISIONAL. brier_skill_scores.json, rebuilt on 2026-09-16, still returns a BSS below zero against the market at every grain in both sports. On soccer_intl the model also scores worse than a constant base-rate guess (BSS vs climatology -0.8569 on 4,265 rows); on mlb it scores better (+0.3327).",
+ "abstract": "CourtVision runs the same reliability decomposition and the same skill-score formula in more than one sport, but an identical formula run in two places does not by itself make the two results comparable. kernel_transfer.json (recomposed 2026-09-17) records five sport/market comparability decisions and marks only two reliability_comparable: mlb moneyline_ingame and soccer_intl moneyline_ingame, because the file treats both as a probability scored against a binary win/loss outcome on the same 0-1 Murphy reliability scale (the soccer corpus in fact scores a draw as 0.5). The other three are not comparable by construction: mlb totals_margin is scored with CRPS (n=671); nba win-probability stores per-checkpoint Brier means with no reliability split (n=6,371); tennis has no market-side probability at all (n=55,075). Both comparable rows were recomposed from the revision-2 Murphy decomposition on 2026-09-17: the reliability gap is 0.002194 for mlb (n=27,351) and 0.103894 for soccer_intl (n=4,265). The sign agrees in both sports, the model being the less reliable side, but the magnitudes differ by about 47.4-fold and the two rows no longer attribute the gap to the same thing -- mlb's verdict reads resolution-driven, soccer_intl's now reads reliability-driven and fixable by recalibration. The file itself calls a two-sport sign match a coincidence worth re-checking, not a pattern. cross_sport_scoreboard.json, which was not rebuilt and reads a different corpus, mixes a Brier-scale and a CRPS-scale family inside one paired_delta_mean column; its ten mlb_ingame CRPS rows split 7 UNDERPOWERED to 3 MODEL_SHARPER_PROVISIONAL. brier_skill_scores.json, rebuilt on 2026-09-16, still returns a BSS below zero against the market at every grain in both sports. On soccer_intl the model also scores worse than a constant base-rate guess (BSS vs climatology -0.8569 on 4,265 rows); on mlb it scores better (+0.3327).",
  "sections": [
   {
    "id": "question",
@@ -56,7 +56,7 @@
     {
      "type": "callout",
      "label": "Definition",
-     "text": "kernel_transfer.json marks a row reliability_comparable only when both sides score a probability against a resolved binary outcome using the Murphy reliability component on the same 0-1 scale -- reliability_unit is the string brier_reliability_component (probability scale, 0-1) for both comparable rows. Sharing that scale says the two numbers are measured the same way, and nothing about the corpus or the games behind them."
+     "text": "kernel_transfer.json marks a row reliability_comparable only when both sides score a probability against a resolved binary outcome using the Murphy reliability component on the same 0-1 scale -- reliability_unit is the string brier_reliability_component (probability scale, 0-1) for both comparable rows. Sharing that scale says the two numbers are measured the same way, and nothing about the corpus or the games behind them. One caveat: the file calls both outcomes binary, but the soccer corpus scores a draw as 0.5, and draws are 13.8 percent of its scored ticks (mlb-ingame-regeneration.json), so the soccer row is not a pure win/loss score."
     }
    ]
   },
@@ -313,7 +313,7 @@
        "UNDERPOWERED"
       ]
      ],
-     "note": "Verdict labels copied verbatim. CRPS-scale rows (mlb_ingame, mlb_pregame) and Brier-scale rows (nba, soccer_intl) are not on one numeric axis -- see the caution below."
+     "note": "A positive paired delta favors the model and a negative one favors the market, the opposite of the reliability gap in Table 1, where positive means the model is worse. Verdict labels copied verbatim. CRPS-scale rows (mlb_ingame, mlb_pregame) and Brier-scale rows (nba, soccer_intl) are not on one numeric axis -- see the caution below."
     },
     {
      "type": "callout",
@@ -664,7 +664,7 @@
   "Two soccer_intl scoreboard rows (n=17, n=22) have confidence intervals that exclude zero yet carry an UNDERPOWERED verdict, and the file does not document the labeling rule.",
   "brier_skill_scores.json's named grains do not sum to each sport's all row (97.6 percent of mlb rows, 79.3 percent of soccer_intl rows), so grain-level and all-level figures describe overlapping but not identical row sets.",
   "On soccer_intl the model also scores worse than a constant base-rate guess (BSS vs climatology -0.8569 on 4,265 rows); on mlb it scores better (+0.3327).",
-  "None of the three artifacts here tests why the market is more reliable, or has better resolution, than the model in mlb and soccer_intl; a measured gap is reported, not a mechanism."
+  "None of the artifacts here tests why the market is more reliable, or has better resolution, than the model in mlb and soccer_intl; a measured gap is reported, not a mechanism."
  ],
  "related": [
   {

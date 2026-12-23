@@ -6,6 +6,7 @@
     "CourtVision research"
   ],
   "date": "2026-09-16",
+  "revised": "2026-12-22",
   "sport": "all",
   "keywords": [
     "null result",
@@ -14,7 +15,7 @@
     "selection bias",
     "signal graveyard"
   ],
-  "abstract": "CourtVision keeps two published ledgers of ideas that did not ship, read here as a record of a search process, not as findings about any one idea. honesty_exhibit.json, generated 2026-07-22, buckets 1290 tested rows across five validation ledgers (basketball_nba, mlb, soccer, tennis, and a larger interaction_factory source) into confirmed, null, not_testable, failed_replication or other; the pooled count is 168 confirmed against 351 null, a 2.1-nulls-per-confirm ratio. reject_graveyard.json reads an earlier pipeline stage -- the signal-audit gate a candidate feature passes through before a hypothesis about it is even framed -- and holds 804 recorded verdict rows, of which 628 carry a REJECT-family verdict; collapsing reruns to each signal's latest test leaves 68 distinct signals currently sitting on a rejected verdict. A regex-matched reason taxonomy partitions those 628 rows into 11 populated categories; one, asof_reclaim_sweep, accounts for 510 of them (81.2%), a bulk re-validation sweep rather than 510 separately discovered failure modes, while the next four categories each sit in the teens. A third file, paper_execution_audit.json, shows the same discipline one stage downstream: of 83 paper-only records, 37 settled by final score, and every one records its closing-price comparison as null rather than estimated, because no independent close feed was captured. The argument here is structural: a pipeline reporting only what shipped would look stronger than one reporting both counts, at the same true rate of underlying success. These ledgers are published so that is not what happened.",
+  "abstract": "CourtVision keeps two published ledgers of ideas that did not ship, read here as a record of a search process, not as findings about any one idea. honesty_exhibit.json, generated 2026-07-22, buckets 1290 tested rows across five validation ledgers (basketball_nba, mlb, soccer, tennis, and a larger interaction_factory source) into confirmed, null, not_testable, failed_replication or other; the pooled count is 168 confirmed against 351 null, a 2.1-nulls-per-confirm ratio. reject_graveyard.json reads an earlier pipeline stage -- the signal-audit gate a candidate feature passes through before a hypothesis about it is even framed -- and holds 804 recorded verdict rows, of which 628 carry a REJECT-family verdict; collapsing reruns to each signal's latest test leaves 68 distinct signals currently sitting on a rejected verdict. A regex-matched reason taxonomy partitions those 628 rows into 11 populated categories; one, asof_reclaim_sweep, accounts for 510 of them (81.2%), a bulk re-validation sweep rather than 510 separately discovered failure modes, while the next four categories hold between 14 and 20 rows each. A third file, paper_execution_audit.json, shows the same discipline one stage downstream: of 83 paper-only records, 37 settled by final score, and every one records its closing-price comparison as null rather than estimated, because no independent close feed was captured. The argument here is structural: a pipeline reporting only what shipped would look stronger than one reporting both counts, at the same true rate of underlying success. These ledgers are published so that is not what happened.",
   "sections": [
     {
       "id": "question",
@@ -27,6 +28,11 @@
         {
           "type": "p",
           "text": "This is not the companion piece to how-proposed-signals-survive-testing, which reads fwd_claim_scoreboard.json and verdict_flip_anatomy.json at the claim-family level: which hypotheses are currently verified, which flipped verdict on a re-test, and which were retracted outright. That ledger and this one track different objects -- tested hypotheses versus audited candidate features -- and this note does not re-report its five flips or seven retractions. The question here is narrower: across the reason categories a much larger reject ledger records, what does the shape of the failure taxonomy look like, and what does a search process that keeps and counts its own nulls avoid that one reporting only its wins cannot?"
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: the abstract said the four categories after the largest each sit in the teens. They hold between 14 and 20 rows. The text also misreported the source file's note on REJECT and DEFER verdicts."
         }
       ]
     },
@@ -40,7 +46,7 @@
         },
         {
           "type": "p",
-          "text": "reject_graveyard.json reads a separate ledger -- scripts/platformkit/reject_ledger.py, backed by data/frontend/reject_ledger.jsonl -- that records every verdict logged for a candidate engineered signal, not a tested hypothesis. Its full recorded history holds 804 rows (full_history_row_count); collapsing each (sport, signal) pair to only its latest verdict leaves 68 distinct signals currently sitting on a REJECT-family verdict (latest_per_signal_graveyard_count). history_vs_latest_disclosure names the gap directly: signals retested more than once (as-of-reclaim sweeps, re-gating) plus rows whose latest verdict has since flipped to SHIP. Of the 804 rows, 628 carry a REJECT-family verdict (reject_row_count); the file's own note states that a REJECT or DEFER verdict is evidence the gate is doing its job, not a failure to hide."
+          "text": "reject_graveyard.json reads a separate ledger -- scripts/platformkit/reject_ledger.py, backed by data/frontend/reject_ledger.jsonl -- that records every verdict logged for a candidate engineered signal, not a tested hypothesis. Its full recorded history holds 804 rows (full_history_row_count); collapsing each (sport, signal) pair to only its latest verdict leaves 68 distinct signals currently sitting on a REJECT-family verdict (latest_per_signal_graveyard_count). history_vs_latest_disclosure names the gap directly: signals retested more than once (as-of-reclaim sweeps, re-gating) plus rows whose latest verdict has since flipped to SHIP. Of the 804 rows, 628 carry a REJECT-family verdict (reject_row_count); the file's own note calls a REJECT or DEFER verdict honest market-efficiency evidence, not a failure."
         },
         {
           "type": "p",
@@ -289,7 +295,7 @@
         },
         {
           "type": "p",
-          "text": "The argument for publishing this table rather than only the confirmed rows is structural, not a claim about any particular signal: a process that reports its confirms and discards its nulls will always look stronger than one reporting both, at the same true rate of success. honesty_exhibit.json's pooled count -- 351 null against 168 confirmed -- is the concrete form: if those 351 rows were simply not recorded, the ledger would read as a strong track record rather than the ordinary base rate a search over hundreds of hypotheses produces. The reject ledger makes the same point at a larger scale: 628 of 804 recorded verdicts are REJECT-family, and even after collapsing reruns to each signal's latest test, 68 signals are still sitting on a rejected verdict -- what makes the 95 SHIP and 45 SHIP_REVIEW verdicts elsewhere in the same ledger legible as a rate rather than a chosen-after-the-fact count."
+          "text": "The argument for publishing this table rather than only the confirmed rows is structural, not a claim about any particular signal: a process that reports its confirms and discards its nulls will always look stronger than one reporting both, at the same true rate of success. honesty_exhibit.json's pooled count -- 351 null against 168 confirmed -- is the concrete form: if those 351 rows were simply not recorded, the ledger would read as a strong track record rather than the ordinary base rate a search over hundreds of hypotheses produces. The reject ledger makes the same point at a larger scale: 628 of 804 recorded verdicts are REJECT-family, and even after collapsing reruns to each signal's latest test, 68 signals are still sitting on a rejected verdict -- what makes the 95 SHIP and 45 SHIP_REVIEW verdicts elsewhere in the same ledger legible as a rate rather than a chosen-after-the-fact count. Those 95 are rows, which count repeat tests, not distinct signals; the ledger does not say that any of them cleared the project's full bar of two independent corpora and a real closing line."
         },
         {
           "type": "p",

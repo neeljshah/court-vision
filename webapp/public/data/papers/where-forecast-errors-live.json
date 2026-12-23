@@ -487,7 +487,7 @@
             "668 of 27,351 MLB rows and 882 of 4,265 soccer_intl rows are dropped for carrying no game-state field.",
             "why_attribution.json's winprob_delta is an unpaired difference between two bucket-level group means, not an observed within-game transition, and it drops any bucket with n below 30.",
             "Every n here counts rows, not games. Rows inside one game are strongly dependent, and the soccer corpus is 27 files, so a cell with several hundred rows can rest on a handful of games; no per-cell game count is published.",
-            "soccer_intl's cells run as low as n=7, where single-cell numbers are noise-dominated. This is a calibration and error-decomposition exercise and does not measure whether acting on either forecast would have produced a return."
+            "The soccer outcome field is not a plain home-win label: a draw is scored 0.5 (13.8 percent of scored ticks), and a side that advances from a knockout tie can be scored 1.0 after a regulation draw. Some of the soccer gap between forecast and outcome may therefore come from the label, not the forecaster. soccer_intl's cells run as low as n=7, where single-cell numbers are noise-dominated. This is a calibration and error-decomposition exercise and does not measure whether acting on either forecast would have produced a return."
           ]
         }
       ]
@@ -563,7 +563,7 @@
     "668 of 27,351 MLB rows and 882 of 4,265 soccer_intl rows are dropped for carrying no game-state field; that dropped share may not be a random sample, so the state-conditioned view still covers a subset of each corpus.",
     "why_attribution.json's winprob_delta is an unpaired difference between two bucket-level group means, not an observed within-game transition, and it drops any bucket with n below 30.",
     "Every n here counts rows, not games. Rows inside one game are strongly dependent, and the soccer corpus is 27 files, so a cell with several hundred rows can rest on a handful of games; no per-cell game count is published.",
-    "soccer_intl's populated cells run as low as n=7 (75-90+/.2-.4, not shown in Table 3); single-cell numbers at that size are noise-dominated and should not be read as settled findings on their own."
+    "The soccer outcome field is not a plain home-win label: a draw is scored 0.5 (13.8 percent of scored ticks), and a side that advances from a knockout tie can be scored 1.0 after a regulation draw. Some of the soccer gap between forecast and outcome may therefore come from the label, not the forecaster. soccer_intl's populated cells run as low as n=7 (75-90+/.2-.4, not shown in Table 3); single-cell numbers at that size are noise-dominated and should not be read as settled findings on their own."
   ],
   "related": [
     {
