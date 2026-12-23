@@ -40,7 +40,7 @@ agentic loop that re-validates every stage. Each stage refines the one above it.
 
 ## October 23 forward-record update
 
-- Forward paper record 2026-10-06 to 2026-10-22 (PAPER ONLY; no schedule on 10-11, 10-17 or 10-18; as of 2026-10-23): 130 games served on prospective schedules, 4 COMPLETE and 9 PARTIAL nights, every scoreboard cell INSUFFICIENT against the 30-game floor, 0 of 61 judged games qualified. Night 10-20 has no scoreboard (a shallow checkout), and games that finished while the desk was dark (no ticks; the host laptop off or asleep) are unscored. There is no calibration verdict yet. See [JOB_EVIDENCE_PACKET.md section 5](JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23).
+- Forward paper record 2026-10-06 to 2026-10-22 (PAPER ONLY; no schedule on 10-11, 10-17 or 10-18; as of 2026-10-23): 130 games served on prospective schedules, 4 COMPLETE and 9 PARTIAL nights, every scoreboard cell INSUFFICIENT against the 30-game floor, 0 of 61 judged games qualified. Night 10-20 had no scoreboard when these counts were taken (a shallow checkout); its rerun later on 2026-10-23 is COMPLETE, with every cell INSUFFICIENT. Games that finished while the desk was dark (no ticks; the host laptop off or asleep) are unscored. There is no calibration verdict yet. See [JOB_EVIDENCE_PACKET.md section 5](JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23).
 
 ---
 
@@ -106,7 +106,11 @@ produce.
   `edge_claimed=False` (a live book sees the score too).
   **Versus the contemporaneous market price the in-game models are BEHIND** (Gate A-0,
   2026-09-14, paired ticks, game-clustered CI: MLB Brier 0.2377 vs 0.2067, delta +0.0310,
-  CI [0.0170, 0.0454], 227 games; soccer 0.2279 vs 0.1427, 51 games). The residual question
+  CI [0.0170, 0.0454], 227 games; soccer 0.2279 vs 0.1427, 51 games).
+  That corpus later failed the project's own join-integrity check (126 of 227 MLB files mixed more than
+  one game); the segmented revision keeps 178 MLB games / 27,351 ticks and 27 soccer games / 4,265 ticks,
+  and the market reference is still closer (`webapp/public/data/audits/mlb-ingame-regeneration.json`,
+  2026-09-16). The paired test itself has not been re-run on the segmented corpus. The residual question
   -- whether the model adds anything once the price is the anchor -- is open. Decomposed
   honestly: a rating-blind score-only baseline already reaches 0.172 (NBA) / 0.128 (MLB);
   the model's own pregame prior adds the last ~0.014 (NBA) / ~0.001 (MLB).
@@ -134,7 +138,7 @@ produce.
   (The older 0.208 vs 0.198 pair was corrected 2026-09-14 -- no artifact on disk, did not
   reproduce -- see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 3.)
   Spread/total CLV ≈ 0; corr-with-outcome = 0.001. PBP Finals replay: win-prob Brier 0.34–0.40
-  in-series (worse than coin flip).
+  in-series (worse than coin flip; three games, no market comparison).
 - Prop backtests do not separate from the market price; **no durable positive edge survives cross-corpus.**
   Every candidate signal was rejected on ≥2 independent corpora, and positive full-sample lifts
   sign-flip out-of-sample — the overfit signature, caught by the gate. Calibration/sharpness, not a
@@ -165,7 +169,7 @@ produce.
   trigger, no model call. A **sentinel layer** (disk pressure, exception bursts, stalled
   heartbeats, tamper-evidence hashes) and a **one-command system-liveness harness**
   compose every gate/ledger into one readout that refuses to report green over a down
-  section — verified this week to correctly return `OVERALL: RED` with the specific
+  section — verified in July 2026 to correctly return `OVERALL: RED` with the specific
   failing subsystem named.
 - **A 4-sport answer-engine oracle**, built from claims already on the books: a "what
   affects what" **effect graph** (555 nodes / 296 edges, NBA+MLB+soccer+tennis) computed
