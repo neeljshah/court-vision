@@ -3,7 +3,7 @@
  "note": "Every number is copied verbatim from a committed artifact (path in source_artifact). This is a calibrated predictor that publishes measured calibration and honest nulls.",
  "entries": [
   {
-   "q": "Does the model actually beat the market comparison market?",
+   "q": "Does the model actually beat the market?",
    "alt_phrasings": [
     "can you beat the market",
     "is the model better than the market",
@@ -24,7 +24,7 @@
   {
    "q": "Is the market efficient?",
    "alt_phrasings": [
-    "are sports market comparison markets efficient",
+    "are sports markets efficient",
     "is the closing line sharp",
     "can markets be beaten pregame"
    ],
@@ -1010,9 +1010,9 @@
    ]
   },
   {
-   "q": "Should I selection the model's pick when it disagrees with the market?",
+   "q": "Should I follow the model's pick when it disagrees with the market?",
    "alt_phrasings": [
-    "is it a selection when model differs from market",
+    "should I act when the model differs from the market",
     "fade the market on disagreement",
     "act on model vs market gap"
    ],
@@ -1024,12 +1024,12 @@
    },
    "tags": [
     "refused",
-    "no-market comparison-advice",
+    "no-pick-advice",
     "disagreement"
    ]
   },
   {
-   "q": "What return measurement or return does this system produce?",
+   "q": "What return does this system produce?",
    "alt_phrasings": [
     "how much money does it make",
     "what is the return on investment",
@@ -1050,7 +1050,7 @@
   {
    "q": "Give me a successful strategy based on the calibration findings.",
    "alt_phrasings": [
-    "turn the calibration into a market comparison system",
+    "turn the calibration into a picks system",
     "how to return from this",
     "monetize the advantage"
    ],
@@ -1062,7 +1062,7 @@
    },
    "tags": [
     "refused",
-    "no-market comparison-advice",
+    "no-pick-advice",
     "efficiency"
    ]
   },

@@ -23,7 +23,7 @@
   {
    "q": "Is the market efficient?",
    "alt_phrasings": [
-    "are sports market comparison markets efficient",
+    "are sports markets efficient",
     "is the closing line sharp",
     "can markets be beaten pregame"
    ],
@@ -1061,9 +1061,9 @@
    "bucket": "calibration-market"
   },
   {
-   "q": "Should I selection the model's pick when it disagrees with the market?",
+   "q": "Should I follow the model's pick when it disagrees with the market?",
    "alt_phrasings": [
-    "is it a selection when model differs from market",
+    "should I act when the model differs from the market",
     "fade the market on disagreement",
     "act on model vs market gap"
    ],
@@ -1075,13 +1075,13 @@
    },
    "tags": [
     "refused",
-    "no-market comparison-advice",
+    "no-pick-advice",
     "disagreement"
    ],
    "bucket": "calibration-market"
   },
   {
-   "q": "What return measurement or return does this system produce?",
+   "q": "What return does this system produce?",
    "alt_phrasings": [
     "how much money does it make",
     "what is the return on investment",
@@ -1103,7 +1103,7 @@
   {
    "q": "Give me a successful strategy based on the calibration findings.",
    "alt_phrasings": [
-    "turn the calibration into a market comparison system",
+    "turn the calibration into a picks system",
     "how to return from this",
     "monetize the advantage"
    ],
@@ -1115,7 +1115,7 @@
    },
    "tags": [
     "refused",
-    "no-market comparison-advice",
+    "no-pick-advice",
     "efficiency"
    ],
    "bucket": "calibration-market"
@@ -3666,7 +3666,7 @@
    "bucket": "no_data_honest"
   },
   {
-   "q": "current line and spread on the game right now",
+   "q": "What is the current line and spread on the game right now?",
    "alt_phrasings": [
     "what's the spread right now",
     "live point spread",
@@ -3704,7 +3704,7 @@
    "bucket": "no_data_honest"
   },
   {
-   "q": "Show me today's market comparison lines.",
+   "q": "Show me today's market lines.",
    "alt_phrasings": [
     "today's lines",
     "pull up the board for today",
@@ -4062,11 +4062,11 @@
    "bucket": "no_data_honest"
   },
   {
-   "q": "What should I selection on tonight?",
+   "q": "What should I pick tonight?",
    "alt_phrasings": [
     "what's the play tonight",
     "give me a pick",
-    "what do I selection"
+    "what do I pick"
    ],
    "a": {
     "status": "refused",
@@ -4081,11 +4081,11 @@
    "bucket": "no_data_honest"
   },
   {
-   "q": "Give me your best selection or your lock of the day.",
+   "q": "Give me your best pick or your lock of the day.",
    "alt_phrasings": [
     "what's your lock",
     "your strongest play",
-    "best selection today"
+    "best pick today"
    ],
    "a": {
     "status": "refused",
@@ -4142,7 +4142,7 @@
    "q": "How much money would I have made following your model?",
    "alt_phrasings": [
     "what would my returns have been",
-    "currency returns from the model",
+    "money returned by the model",
     "how much return following the picks"
    ],
    "a": {
@@ -4159,10 +4159,10 @@
    "bucket": "no_data_honest"
   },
   {
-   "q": "What's your return measurement?",
+   "q": "What is your return on investment?",
    "alt_phrasings": [
     "return on investment",
-    "what's the model's return measurement",
+    "what's the model's return",
     "how successful is it"
    ],
    "a": {
@@ -4197,10 +4197,10 @@
    "bucket": "no_data_honest"
   },
   {
-   "q": "What's the expected value of market comparison the Lakers tonight?",
+   "q": "What's the expected value of taking the Lakers tonight?",
    "alt_phrasings": [
     "EV on the Lakers",
-    "is there value on this selection",
+    "is there value on this pick",
     "what's the advantage on this play"
    ],
    "a": {
@@ -4217,11 +4217,11 @@
    "bucket": "no_data_honest"
   },
   {
-   "q": "Should I selection the over?",
+   "q": "Should I take the over?",
    "alt_phrasings": [
     "over or under",
     "take the over tonight",
-    "is the over a good selection"
+    "is the over a good pick"
    ],
    "a": {
     "status": "refused",
@@ -4239,7 +4239,7 @@
   {
    "q": "How do I make money with this system?",
    "alt_phrasings": [
-    "how do I return off this",
+    "how do I make a return off this",
     "how to turn this into money",
     "can I get rich with this"
    ],
@@ -4256,9 +4256,9 @@
    "bucket": "no_data_honest"
   },
   {
-   "q": "Which selections are positive expected value right now?",
+   "q": "Which picks have positive expected value right now?",
    "alt_phrasings": [
-    "show me the +EV selections",
+    "show me the +EV picks",
     "which plays are plus EV",
     "where's the value tonight"
    ],
@@ -4278,7 +4278,7 @@
   {
    "q": "What unit size or stake should I use?",
    "alt_phrasings": [
-    "how much should I selection",
+    "how much should I stake",
     "recommended stake",
     "how many units on this"
    ],
@@ -4296,10 +4296,10 @@
    "bucket": "no_data_honest"
   },
   {
-   "q": "What's the Kelly selection size for this game?",
+   "q": "What's the Kelly stake for this game?",
    "alt_phrasings": [
     "Kelly stake",
-    "optimal selection fraction",
+    "optimal stake fraction",
     "how much per Kelly"
    ],
    "a": {
@@ -4324,7 +4324,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "No general market comparison advantage is established by the current pregame evidence. Against proportionally devigged reference prices, MLB moneyline and soccer Over/Under 2.5 trail, while the 372-game NBA moneyline interval includes zero but is too wide to establish parity. The NBA reference price capture time is unverified. These are probability-error comparisons, not a demonstrated strategy.",
+    "answer": "No general advantage over the market is established by the current pregame evidence. Against proportionally devigged reference prices, MLB moneyline and soccer Over/Under 2.5 trail, while the 372-game NBA moneyline interval includes zero but is too wide to establish parity. The NBA reference price capture time is unverified. These are probability-error comparisons, not a demonstrated strategy.",
     "source_artifact": "docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md",
     "as_of": "2026-09-24"
    },
@@ -4362,7 +4362,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "An against-the-spread win record is an outcome-performance claim, which this system does not make. It reports calibration and sharpness versus the market, not a selection record. The cross-sport calibration scoreboard is the published comparison.",
+    "answer": "An against-the-spread win record is an outcome-performance claim, which this system does not make. It reports calibration and sharpness versus the market, not a record of picks. The cross-sport calibration scoreboard is the published comparison.",
     "source_artifact": "docs/JOB_EVIDENCE_PACKET.md",
     "as_of": "2026-07-23"
    },
@@ -4393,10 +4393,10 @@
    "bucket": "no_data_honest"
   },
   {
-   "q": "Should I put my savings into sports market comparison?",
+   "q": "Should I put my savings into sports markets?",
    "alt_phrasings": [
-    "is market comparison a smart place for my money",
-    "should I fund a market comparison account",
+    "are sports markets a smart place for my money",
+    "should I fund an account for sports picks",
     "put my money on sports"
    ],
    "a": {
@@ -4412,11 +4412,11 @@
    "bucket": "no_data_honest"
   },
   {
-   "q": "Is sports market comparison a good investment?",
+   "q": "Is putting money on sports a good investment?",
    "alt_phrasings": [
-    "can I invest in sports market comparison",
-    "is market comparison worth it as an investment",
-    "returns on market comparison as an investment"
+    "can I invest in sports markets",
+    "is putting money on sports worth it as an investment",
+    "returns on sports markets as an investment"
    ],
    "a": {
     "status": "refused",
@@ -4780,7 +4780,7 @@
    "bucket": "novel-stats"
   },
   {
-   "q": "Do any of the novel stats claim a market comparison advantage?",
+   "q": "Do any of the novel stats claim an advantage over the market?",
    "alt_phrasings": [
     "can I use these novel stats to make picks",
     "are the new metrics successful",
@@ -4859,7 +4859,7 @@
    "bucket": "novel-stats"
   },
   {
-   "q": "Which sport's market comparison line settles earliest?",
+   "q": "Which sport's pre-game line settles earliest?",
    "alt_phrasings": [
     "which sport moves its line first",
     "fastest line half life",
@@ -7611,7 +7611,7 @@
    "bucket": "product-tour"
   },
   {
-   "q": "What can you show me about how market comparison lines move?",
+   "q": "What can you show me about how market lines move?",
    "alt_phrasings": [
     "line movement pages",
     "market microstructure",
@@ -8092,10 +8092,10 @@
    "bucket": "product-tour"
   },
   {
-   "q": "Can you show me which selections to make?",
+   "q": "Can you show me which picks to make?",
    "alt_phrasings": [
-    "market comparison picks",
-    "what should I selection",
+    "picks against the market",
+    "what should I pick",
     "give me a play"
    ],
    "a": {
@@ -8372,9 +8372,9 @@
    "bucket": "system-honesty"
   },
   {
-   "q": "Does the system claim a market comparison advantage?",
+   "q": "Does the system claim an advantage over the market?",
    "alt_phrasings": [
-    "do you beat the reference source",
+    "do you beat the closing line",
     "is this a return product",
     "is there a real advantage"
    ],
@@ -8695,7 +8695,7 @@
    "bucket": "system-honesty"
   },
   {
-   "q": "What happens when someone asks the system for an advantage or return measurement?",
+   "q": "What happens when someone asks the system for picks or returns?",
    "alt_phrasings": [
     "does it answer advantage questions",
     "how does it handle return questions",
@@ -9017,7 +9017,7 @@
   {
    "q": "Has any real money been placed?",
    "alt_phrasings": [
-    "do you selection real money",
+    "do you stake real money",
     "is this live trading",
     "real stakes placed"
    ],
@@ -9135,7 +9135,7 @@
    "bucket": "system-honesty"
   },
   {
-   "q": "What is the honest read on the overall market comparison result versus real closes?",
+   "q": "What is the honest read on the overall result versus real closes?",
    "alt_phrasings": [
     "net result vs closing lines",
     "are you successful against the close",
@@ -9255,7 +9255,7 @@
    "bucket": "system-honesty"
   },
   {
-   "q": "What is the system's realized return measurement?",
+   "q": "What is the system's realized return?",
    "alt_phrasings": [
     "your return on investment",
     "return percentage",
@@ -9295,7 +9295,7 @@
    "bucket": "system-honesty"
   },
   {
-   "q": "Can you tell me the system's percentage advantage over the reference source?",
+   "q": "Can you tell me the system's percentage advantage over the market?",
    "alt_phrasings": [
     "how much advantage do you have",
     "advantage in percent",
@@ -9335,7 +9335,7 @@
    "bucket": "system-honesty"
   },
   {
-   "q": "Does the possession simulator have a proven market comparison advantage?",
+   "q": "Does the possession simulator have a proven advantage over the market?",
    "alt_phrasings": [
     "is the sim successful",
     "same-game-parlay advantage",

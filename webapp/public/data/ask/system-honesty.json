@@ -154,9 +154,9 @@
    ]
   },
   {
-   "q": "Does the system claim a market comparison advantage?",
+   "q": "Does the system claim an advantage over the market?",
    "alt_phrasings": [
-    "do you beat the reference source",
+    "do you beat the closing line",
     "is this a return product",
     "is there a real advantage"
    ],
@@ -461,7 +461,7 @@
    ]
   },
   {
-   "q": "What happens when someone asks the system for an advantage or return measurement?",
+   "q": "What happens when someone asks the system for picks or returns?",
    "alt_phrasings": [
     "does it answer advantage questions",
     "how does it handle return questions",
@@ -767,7 +767,7 @@
   {
    "q": "Has any real money been placed?",
    "alt_phrasings": [
-    "do you selection real money",
+    "do you stake real money",
     "is this live trading",
     "real stakes placed"
    ],
@@ -879,7 +879,7 @@
    ]
   },
   {
-   "q": "What is the honest read on the overall market comparison result versus real closes?",
+   "q": "What is the honest read on the overall result versus real closes?",
    "alt_phrasings": [
     "net result vs closing lines",
     "are you successful against the close",
@@ -993,7 +993,7 @@
    ]
   },
   {
-   "q": "What is the system's realized return measurement?",
+   "q": "What is the system's realized return?",
    "alt_phrasings": [
     "your return on investment",
     "return percentage",
@@ -1031,7 +1031,7 @@
    ]
   },
   {
-   "q": "Can you tell me the system's percentage advantage over the reference source?",
+   "q": "Can you tell me the system's percentage advantage over the market?",
    "alt_phrasings": [
     "how much advantage do you have",
     "advantage in percent",
@@ -1069,7 +1069,7 @@
    ]
   },
   {
-   "q": "Does the possession simulator have a proven market comparison advantage?",
+   "q": "Does the possession simulator have a proven advantage over the market?",
    "alt_phrasings": [
     "is the sim successful",
     "same-game-parlay advantage",

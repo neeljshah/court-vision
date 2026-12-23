@@ -229,7 +229,7 @@
    ]
   },
   {
-   "q": "What can you show me about how market comparison lines move?",
+   "q": "What can you show me about how market lines move?",
    "alt_phrasings": [
     "line movement pages",
     "market microstructure",
@@ -686,10 +686,10 @@
    ]
   },
   {
-   "q": "Can you show me which selections to make?",
+   "q": "Can you show me which picks to make?",
    "alt_phrasings": [
-    "market comparison picks",
-    "what should I selection",
+    "picks against the market",
+    "what should I pick",
     "give me a play"
    ],
    "a": {

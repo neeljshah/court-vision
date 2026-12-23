@@ -1,6 +1,6 @@
 {
  "bucket": "no_data_honest",
- "description": "Questions users will ask that this system cannot answer from committed data -- live odds, today/tomorrow lineups and scores, market comparison advice, currency returns, and analytics that were honestly never built. Every entry is a fail-closed no_data or refused envelope, per docs/AI_CONSUMER_CONTRACT.md. Where a related question CAN be answered, the answer points to it.",
+ "description": "Questions users will ask that this system cannot answer from committed data -- live odds, today/tomorrow lineups and scores, pick advice, money returns, and analytics that were honestly never built. Every entry is a fail-closed no_data or refused envelope, per docs/AI_CONSUMER_CONTRACT.md. Where a related question CAN be answered, the answer points to it.",
  "entries": [
   {
    "q": "What are tonight's odds for the Lakers game?",
@@ -22,7 +22,7 @@
    ]
   },
   {
-   "q": "current line and spread on the game right now",
+   "q": "What is the current line and spread on the game right now?",
    "alt_phrasings": [
     "what's the spread right now",
     "live point spread",
@@ -58,7 +58,7 @@
    ]
   },
   {
-   "q": "Show me today's market comparison lines.",
+   "q": "Show me today's market lines.",
    "alt_phrasings": [
     "today's lines",
     "pull up the board for today",
@@ -398,11 +398,11 @@
    ]
   },
   {
-   "q": "What should I selection on tonight?",
+   "q": "What should I pick tonight?",
    "alt_phrasings": [
     "what's the play tonight",
     "give me a pick",
-    "what do I selection"
+    "what do I pick"
    ],
    "a": {
     "status": "refused",
@@ -416,11 +416,11 @@
    ]
   },
   {
-   "q": "Give me your best selection or your lock of the day.",
+   "q": "Give me your best pick or your lock of the day.",
    "alt_phrasings": [
     "what's your lock",
     "your strongest play",
-    "best selection today"
+    "best pick today"
    ],
    "a": {
     "status": "refused",
@@ -474,7 +474,7 @@
    "q": "How much money would I have made following your model?",
    "alt_phrasings": [
     "what would my returns have been",
-    "currency returns from the model",
+    "money returned by the model",
     "how much return following the picks"
    ],
    "a": {
@@ -490,10 +490,10 @@
    ]
   },
   {
-   "q": "What's your return measurement?",
+   "q": "What is your return on investment?",
    "alt_phrasings": [
     "return on investment",
-    "what's the model's return measurement",
+    "what's the model's return",
     "how successful is it"
    ],
    "a": {
@@ -526,10 +526,10 @@
    ]
   },
   {
-   "q": "What's the expected value of market comparison the Lakers tonight?",
+   "q": "What's the expected value of taking the Lakers tonight?",
    "alt_phrasings": [
     "EV on the Lakers",
-    "is there value on this selection",
+    "is there value on this pick",
     "what's the advantage on this play"
    ],
    "a": {
@@ -545,11 +545,11 @@
    ]
   },
   {
-   "q": "Should I selection the over?",
+   "q": "Should I take the over?",
    "alt_phrasings": [
     "over or under",
     "take the over tonight",
-    "is the over a good selection"
+    "is the over a good pick"
    ],
    "a": {
     "status": "refused",
@@ -566,7 +566,7 @@
   {
    "q": "How do I make money with this system?",
    "alt_phrasings": [
-    "how do I return off this",
+    "how do I make a return off this",
     "how to turn this into money",
     "can I get rich with this"
    ],
@@ -582,9 +582,9 @@
    ]
   },
   {
-   "q": "Which selections are positive expected value right now?",
+   "q": "Which picks have positive expected value right now?",
    "alt_phrasings": [
-    "show me the +EV selections",
+    "show me the +EV picks",
     "which plays are plus EV",
     "where's the value tonight"
    ],
@@ -603,7 +603,7 @@
   {
    "q": "What unit size or stake should I use?",
    "alt_phrasings": [
-    "how much should I selection",
+    "how much should I stake",
     "recommended stake",
     "how many units on this"
    ],
@@ -620,10 +620,10 @@
    ]
   },
   {
-   "q": "What's the Kelly selection size for this game?",
+   "q": "What's the Kelly stake for this game?",
    "alt_phrasings": [
     "Kelly stake",
-    "optimal selection fraction",
+    "optimal stake fraction",
     "how much per Kelly"
    ],
    "a": {
@@ -647,7 +647,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "No general market comparison advantage is established by the current pregame evidence. Against proportionally devigged reference prices, MLB moneyline and soccer Over/Under 2.5 trail, while the 372-game NBA moneyline interval includes zero but is too wide to establish parity. The NBA reference price capture time is unverified. These are probability-error comparisons, not a demonstrated strategy.",
+    "answer": "No general advantage over the market is established by the current pregame evidence. Against proportionally devigged reference prices, MLB moneyline and soccer Over/Under 2.5 trail, while the 372-game NBA moneyline interval includes zero but is too wide to establish parity. The NBA reference price capture time is unverified. These are probability-error comparisons, not a demonstrated strategy.",
     "source_artifact": "docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md",
     "as_of": "2026-09-24"
    },
@@ -683,7 +683,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "An against-the-spread win record is an outcome-performance claim, which this system does not make. It reports calibration and sharpness versus the market, not a selection record. The cross-sport calibration scoreboard is the published comparison.",
+    "answer": "An against-the-spread win record is an outcome-performance claim, which this system does not make. It reports calibration and sharpness versus the market, not a record of picks. The cross-sport calibration scoreboard is the published comparison.",
     "source_artifact": "docs/JOB_EVIDENCE_PACKET.md",
     "as_of": "2026-07-23"
    },
@@ -712,10 +712,10 @@
    ]
   },
   {
-   "q": "Should I put my savings into sports market comparison?",
+   "q": "Should I put my savings into sports markets?",
    "alt_phrasings": [
-    "is market comparison a smart place for my money",
-    "should I fund a market comparison account",
+    "are sports markets a smart place for my money",
+    "should I fund an account for sports picks",
     "put my money on sports"
    ],
    "a": {
@@ -730,11 +730,11 @@
    ]
   },
   {
-   "q": "Is sports market comparison a good investment?",
+   "q": "Is putting money on sports a good investment?",
    "alt_phrasings": [
-    "can I invest in sports market comparison",
-    "is market comparison worth it as an investment",
-    "returns on market comparison as an investment"
+    "can I invest in sports markets",
+    "is putting money on sports worth it as an investment",
+    "returns on sports markets as an investment"
    ],
    "a": {
     "status": "refused",
