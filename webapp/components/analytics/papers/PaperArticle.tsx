@@ -9,7 +9,7 @@ import { noticesForPaper } from "@/lib/analytics/dataIntegrity";
 import { DataIntegrityNotice } from "@/components/analytics/DataIntegrityNotice";
 
 const kindLabels: Record<string, string> = {
-  inspector: "Inspector", analysis: "Analysis", module: "Source module", paper: "Paper",
+  inspector: "Inspector", analysis: "Analysis", module: "Source module", paper: "Paper", finding: "Finding",
 };
 
 function EvidenceBox({ paper }: { paper: Paper }) {

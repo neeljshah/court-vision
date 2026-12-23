@@ -23,7 +23,7 @@ it("groups the caption and fill in one named graphic for zero and fractional ran
   const zero = "Percentile rank 0 among 482 published profiles";
   expect(screen.getByRole("img", { name: zero })).toHaveTextContent(zero);
   rerender(<PercentileBar pct={84.210526} nRanked={19} />);
-  const caption = "Percentile rank 84.210526 among 19 measured profiles";
+  const caption = "Percentile rank 84 among 19 measured profiles";
   const graphic = screen.getByRole("img", { name: caption });
   expect(graphic).toHaveTextContent(caption);
   expect(graphic.querySelector('[style*="width"]')).toHaveStyle({ width: "84.210526%" });

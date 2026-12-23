@@ -59,7 +59,7 @@ export function TennisSurfaceComparison({ a, b, surface, onSurfaceChange, source
   return <section className="tennis-surface-comparison" aria-labelledby="tennis-surface-title">
     <div className="tennis-surface-heading">
       <div><span className="compare-section-label">Tennis context</span><h2 id="tennis-surface-title">Recorded surface history</h2></div>
-      <div className="tennis-surface-tabs" aria-label="Choose a tennis surface">
+      <div className="tennis-surface-tabs" role="group" aria-label="Choose a tennis surface">
         {SURFACES.map((item) => <button key={item.key} type="button" aria-pressed={surface === item.key} className={surface === item.key ? "is-active" : ""} onClick={() => onSurfaceChange(item.key)}>{item.label}</button>)}
       </div>
     </div>

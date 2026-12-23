@@ -71,7 +71,7 @@ describe("EvidenceGallery", () => {
     expect(within(dialog).getByText("Under review")).toBeVisible();
     expect(within(dialog).getByText("As-of not stamped")).toBeInTheDocument();
     expect(dialog).toHaveTextContent("Derived effects are under review");
-    expect(within(dialog).getByRole("link", { name: "Source module" })).toHaveAttribute("href", "https://example.com/fatigue-source");
+    expect(within(dialog).getByRole("link", { name: "Source data (JSON)" })).toHaveAttribute("href", "https://example.com/fatigue-source");
     expect(within(dialog).queryByRole("img")).not.toBeInTheDocument();
   });
 });

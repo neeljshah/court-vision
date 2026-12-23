@@ -24,7 +24,7 @@ export function PitchResultComparison({ a, b, sourceHref }: Props) {
   return <section className="pitch-result-comparison" aria-labelledby="pitch-result-title">
     <div><span className="compare-section-label">MLB pitch context</span><h2 id="pitch-result-title">Recorded pitch-result mix</h2></div>
     <p className="pitch-result-intro">Published share of pitches recorded as Ball, Strike, or In play. Each bar uses the same 0-100% scale and the exact published percentage.</p>
-    <div className="pitch-result-chart" aria-label="Recorded pitch-result shares">
+    <div className="pitch-result-chart" role="group" aria-label="Recorded pitch-result shares">
       <div className="pitch-result-head"><span>Result</span><Axis name={a.name} /><Axis name={b.name} /></div>
       {comparison.rows.map((row) => <div className="pitch-result-row" key={row.key}><strong>{row.label}</strong><ResultBar name={a.name} label={row.label} value={row.a} available={comparison.entities.a.outcomeAvailable} tone={`pitch-result-${row.key}`} /><ResultBar name={b.name} label={row.label} value={row.b} available={comparison.entities.b.outcomeAvailable} tone={`pitch-result-${row.key}`} /></div>)}
     </div>

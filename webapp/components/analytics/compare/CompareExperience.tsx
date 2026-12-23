@@ -76,7 +76,7 @@ export function CompareExperience() {
   const [retry, setRetry] = useState(0);
   const [surface, setSurface] = useState<TennisSurface>("hard");
   const [urlReady, setUrlReady] = useState(false);
-  const [pairReady, setPairReady] = useState(false);
+  const [pairReady, setPairReady] = useState(false), [fallbackPair, setFallbackPair] = useState("");
   const intendedPack = useRef<ComparisonPackKey>("nba_players");
   const intentRevision = useRef(0);
   const [activeRevision, setActiveRevision] = useState(0);
@@ -94,8 +94,7 @@ export function CompareExperience() {
     setPairReady(false);
     setASlug("");
     setBSlug("");
-    setAQuery("");
-    setBQuery("");
+    setAQuery(""); setBQuery("");
     const family = pack === "mlb_pitch" ? parseMlbAtlasFamily(params.get("family")) : undefined;
     setRequested({ pack, a: pack === "mlb_pitch" ? params.get("a") || undefined : params.get("a") ?? undefined, b: pack === "mlb_pitch" ? params.get("b") || undefined : params.get("b") ?? undefined, family });
     setExplicitMlbFamily(family);
@@ -143,8 +142,9 @@ export function CompareExperience() {
     const requestedPairFamily = packKey === "mlb_pitch" ? mlbAtlasFamily(data.entities.find((entity) => entity.slug === a)?.sourceEntity) : undefined;
     const linkedFamily = parseMlbAtlasFamily(new URL(window.location.href).searchParams.get("family"));
     if (requestedPairFamily && requestedPairFamily === mlbAtlasFamily(data.entities.find((entity) => entity.slug === b)?.sourceEntity) && linkedFamily && linkedFamily !== requestedPairFamily) { setExplicitMlbFamily(undefined); setRequested({ ...requested, family: undefined }); const url = new URL(window.location.href); url.searchParams.delete("family"); window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`); }
-    setASlug(a);
-    setBSlug(b);
+    const linked = requested.pack === packKey ? [requested.a, requested.b] : [];
+    setFallbackPair(linked.some((slug) => slug && !valid.has(slug)) || linked[0] && linked[0] === linked[1] ? `${a}|${b}` : "");
+    setASlug(a); setBSlug(b);
     setAQuery(data.entities.find((entity) => entity.slug === a)?.name || "");
     setBQuery(data.entities.find((entity) => entity.slug === b)?.name || "");
     setPairReady(Boolean(a && b));
@@ -180,8 +180,7 @@ export function CompareExperience() {
     setExplicitMlbFamily(undefined);
     setASlug("");
     setBSlug("");
-    setAQuery("");
-    setBQuery("");
+    setAQuery(""); setBQuery("");
     const url = new URL(window.location.href);
     url.searchParams.set("pack", next);
     url.searchParams.delete("a");
@@ -276,7 +275,7 @@ export function CompareExperience() {
   const hiddenMatch = candidates.some(entity => entity === (checkA ? b : a));
   return (
     <section className="compare-experience" aria-label="Entity comparison controls and results">
-      <div className="compare-sport-switcher" aria-label="Choose a sport">
+      <div className="compare-sport-switcher" role="group" aria-label="Choose a sport">
         <span className="compare-section-label">Start with a sport</span>
         <div className="compare-sport-tabs">
           {SPORT_GROUPS.map((sport) => <button key={sport.key} type="button" aria-pressed={activeSport?.key === sport.key} className={activeSport?.key === sport.key ? "is-active" : ""} onClick={() => { if (activeSport?.key !== sport.key) changePack(sport.packs[0]); }}>{sport.label}</button>)}
@@ -291,9 +290,10 @@ export function CompareExperience() {
         <label><span>Profile B</span><input list="compare-entities-b" value={bQuery} onChange={(event) => chooseB(event.target.value)} onKeyDown={commitB} placeholder="Search a profile" aria-label="Profile B" />
           <datalist id="compare-entities-b">{selectableEntities.filter((entity) => entity.slug !== aSlug).map((entity) => <option key={entity.slug} value={entity.name} />)}</datalist></label>
       </div>
-      <p className="compare-status" aria-live="polite">{error ? "Comparison data unavailable." : data ? `${data.nInPack} profiles in ${info.label}.` : "Loading published pack data..."}</p>
+      <p className="compare-status" aria-live="polite">{error ? "Comparison data unavailable." : data ? `${data.nInPack} profiles in ${info.label}.${fallbackPair && fallbackPair === `${aSlug}|${bSlug}` ? " The link did not name two different profiles from this group, so a default is shown." : ""}` : "Loading published pack data..."}</p>
       {error ? <p className="compare-error" role="alert">{error} <button type="button" onClick={() => setRetry((value) => value + 1)}>Retry</button></p> : null}
       {noMatch ? <p className="compare-empty" role="status">{duplicate ? `${unmatchedQuery} is already selected. Choose a different profile for A or B.` : hasCandidate ? "Select a matching profile from the list. You can also type the full name." : hiddenMatch ? packKey === "mlb_pitch" ? "Matching profile is selected in the other slot. Choose a different profile." : "Matching profile is selected in the other slot. Enter its full name to swap, or choose a different profile." : `No published profile named ${unmatchedQuery} in this pack.`}</p> : null}
+      {data && !noMatch && (!aSlug || !bSlug) ? <p className="compare-empty">Choose a profile for both A and B to see the comparison.</p> : null}
       {pairReady && data?.key === packKey && a && b && aMatchesInput && bMatchesInput ? <ComparisonResults onPairNavigate={() => { readUrl(); controls.current?.focus(); }} pack={data} a={a} b={b} manifest={info.manifest} sport={activeSport?.key} surface={surface} onSurfaceChange={setSurface} /> : null}
     </section>
   );

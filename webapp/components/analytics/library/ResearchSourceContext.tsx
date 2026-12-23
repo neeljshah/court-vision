@@ -77,11 +77,12 @@ export function ResearchSourceContext({ sources, fields }: { sources?: ResearchS
     Promise.all(sources.map(async source => {
       try {
         const response = await fetch(sourceUrl(source.id));
-        const document = response.ok ? record(await response.json()) : {};
+        if (!response.ok) throw new Error(`${source.id} unavailable`);
+        const document = record(await response.json());
         const asOfDetails = Object.entries(record(document.as_of)).filter((entry): entry is [string, string] =>
           entry[0].trim().length > 0 && typeof entry[1] === "string" && entry[1].trim().length > 0);
         return [source.id, { period: observationPeriod(document), asOfDetails }] as const;
-      } catch { return [source.id, { period: null, asOfDetails: [] }] as const; }
+      } catch { return [source.id, { period: "could not be loaded", asOfDetails: [] }] as const; }
     })).then(items => { if (active) setMetadata(Object.fromEntries(items)); });
     return () => { active = false; };
   }, [sources]);
@@ -98,7 +99,7 @@ export function ResearchSourceContext({ sources, fields }: { sources?: ResearchS
         return <li key={source.id} style={{ display: "grid", gap: 2 }}>
         {link}
         <span className="cv-muted" style={{ fontSize: 13 }}>Snapshot date: {source.asOf || "not recorded"}</span>
-        <span className="cv-muted" style={{ fontSize: 13 }}>Source coverage: {metadata[source.id]?.period || "not recorded"}</span>
+        <span className="cv-muted" style={{ fontSize: 13 }}>Source coverage: {metadata[source.id] ? metadata[source.id].period || "not recorded" : "loading"}</span>
         {metadata[source.id]?.asOfDetails.map(([key, value]) => <span key={key} className="cv-muted" style={{ fontSize: 13 }}>
           Source as of, {key.replace(/^estimator_([a-z])$/, (_, letter: string) => `Estimator ${letter.toUpperCase()}`)}: {value}
         </span>)}

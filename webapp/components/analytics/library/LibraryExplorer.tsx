@@ -5,7 +5,13 @@ import { ArrowDown, ArrowUpRight, Search, SlidersHorizontal, Layers3 } from "luc
 import { SPORTS, type Sport } from "@/lib/analytics/dashboardTypes";
 import { filterLibrary, type LibraryEntry } from "@/lib/analytics/libraryTypes";
 import { collectionMemberIds, readingCollections } from "@/lib/analytics/readingCollections";
+import { asOfDate } from "@/lib/analytics/format";
 import { libraryViewSearch, readLibraryViewState, type LibraryViewState } from "@/lib/analytics/libraryViewState";
+
+const dateText = (asOf: LibraryEntry["asOf"]): string => {
+  const date = asOfDate(asOf);
+  return !date || /^(unknown|not published)$/i.test(date) ? "Date not published" : date;
+};
 
 function MeasurementPreview({ values, label }: { values: number[]; label: string }) {
   if (!values.length) return <div className="library-source-preview"><Layers3 size={25} /><span>Published source module</span></div>;
@@ -21,7 +27,7 @@ function SourceEvidence({ entry }: { entry: LibraryEntry }) {
   if (!summary) return null;
   const dateLabel = { source: "Source as of", snapshot: "Snapshot generated", window: "Observation window", published: "Published date" }[entry.dateKind || "published"];
   return <div className="library-source-evidence">
-    <div className="library-source-date"><span>{dateLabel}</span><time>{entry.asOf || "Date not published"}</time>{summary.availability !== "published" && <b>{summary.availability}</b>}</div>
+    <div className="library-source-date"><span>{dateLabel}</span><time>{dateText(entry.asOf)}</time>{summary.availability !== "published" && <b>{summary.availability}</b>}</div>
     <p className="library-source-scope">{summary.scope}</p>
     {summary.measurements.length > 0 && <dl className="library-measurements">{summary.measurements.slice(0, 3).map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>}
     {summary.previewRows[0] && <dl className="library-labelled-preview">{summary.previewRows[0].slice(0, 3).map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>}
@@ -29,7 +35,7 @@ function SourceEvidence({ entry }: { entry: LibraryEntry }) {
 }
 
 function DerivedEvidence({ entry }: { entry: LibraryEntry }) {
-  return <div className="library-source-evidence"><div className="library-source-date"><span>Snapshot</span><time>{entry.asOf || "Date not published"}</time></div></div>;
+  return <div className="library-source-evidence"><div className="library-source-date"><span>Snapshot</span><time>{dateText(entry.asOf)}</time></div></div>;
 }
 
 export default function LibraryExplorer({ entries }: { entries: LibraryEntry[] }) {
@@ -66,13 +72,13 @@ export default function LibraryExplorer({ entries }: { entries: LibraryEntry[] }
   const derived = entries.filter(e => e.kind === "derived"), sources = entries.filter(e => e.kind === "source");
   return <div className="cv-workspace library-page"><div className="cv-workspace-inner">
     <header className="library-hero"><div><p className="cv-eyebrow">CourtVision / Intelligence library</p><h1>Sports analyses<br /><em>and their source data.</em></h1><p>Choose an analysis, inspect its calculation, and download its rows.</p><a href="#library-results" className="library-hero-action">Explore the library <ArrowDown size={17} /></a></div>
-      <div className="library-hero-index"><span>THE COLLECTION</span><strong>{entries.length}</strong><p>{sources.length} published source modules<br />{derived.length} derived analyses</p><div><span>04 sports</span><span>Sources included</span></div></div>
+      <div className="library-hero-index"><span>THE COLLECTION</span><strong>{entries.length}</strong><p>{sources.length} published source modules<br />{derived.length} derived analyses<br />{entries.length - sources.length - derived.length} findings, inspectors, explainers and papers</p><div><span>04 sports</span><span>Sources included</span></div></div>
     </header>
-    <div className="library-journeys"><Link href="/analytics/compare/"><span>01 / MATCHUPS</span><strong>Compare two profiles <ArrowUpRight size={18} /></strong></Link><Link href="/analytics/research/nba-matchup-profile-contrast/"><span>02 / HISTORICAL NBA</span><strong>Explore 435 team pairings <ArrowUpRight size={18} /></strong></Link><Link href="/analytics/ask/"><span>03 / ASK SCOUT</span><strong>Start with your own question <ArrowUpRight size={18} /></strong></Link></div>
+    <div className="library-journeys"><Link href="/analytics/compare/"><span>01 / MATCHUPS</span><strong>Compare two profiles <ArrowUpRight size={18} /></strong></Link><Link href="/analytics/research/nba-matchup-profile-contrast/"><span>02 / HISTORICAL NBA</span><strong>Explore 435 team pairings <ArrowUpRight size={18} /></strong></Link><Link href="/analytics/ask/" prefetch={false}><span>03 / ASK SCOUT</span><strong>Start with your own question <ArrowUpRight size={18} /></strong></Link></div>
     <section id="library-results" className="library-catalog" aria-label="Browse analytics">
       <div className="library-toolbar"><div><p className="cv-eyebrow"><SlidersHorizontal size={13} /> Browse by question</p><h2>The analytics collection</h2></div><label className="library-search"><Search size={17} /><span className="sr-only">Search analytics library</span><input value={query} onChange={e => update(sport, kind, e.target.value)} placeholder="Search a metric, formula, or question" /></label></div>
-      <div className="library-question-collections" aria-label="Question-led collections">{readingCollections.map(item => <button key={item.id} aria-pressed={collection === item.id} onClick={() => update(sport, kind, query, collection === item.id ? "all" : item.id)}><span>{item.title}</span><small>{collectionMemberIds(item.id).length} readings</small><p>{item.description}</p></button>)}</div>
-      <div className="library-filters"><div className="cv-sports" aria-label="Library sport">{SPORTS.map(s => <button key={s.id} aria-pressed={sport === s.id} onClick={() => update(s.id, kind, query)}>{s.label}</button>)}</div><label>Entry type<select value={kind} onChange={e => update(sport, e.target.value as LibraryViewState["kind"], query)}><option value="all">All entries</option><option value="derived">Derived analyses</option><option value="source">Source modules</option><option value="finding">Findings</option><option value="inspector">Inspectors</option><option value="explainer">Explainers</option><option value="paper">Research papers</option></select></label></div>
+      <div className="library-question-collections" role="group" aria-label="Question-led collections">{readingCollections.map(item => <button key={item.id} aria-pressed={collection === item.id} onClick={() => update(sport, kind, query, collection === item.id ? "all" : item.id)}><span>{item.title}</span><small>{collectionMemberIds(item.id).length} readings</small><p>{item.description}</p></button>)}</div>
+      <div className="library-filters"><div className="cv-sports" role="group" aria-label="Library sport">{SPORTS.map(s => <button key={s.id} aria-pressed={sport === s.id} onClick={() => update(s.id, kind, query)}>{s.label}</button>)}</div><label>Entry type<select value={kind} onChange={e => update(sport, e.target.value as LibraryViewState["kind"], query)}><option value="all">All entries</option><option value="derived">Derived analyses</option><option value="source">Source modules</option><option value="finding">Findings</option><option value="inspector">Inspectors</option><option value="explainer">Explainers</option><option value="paper">Research papers</option></select></label></div>
       <div className="library-count"><p role="status">{matched.length} {matched.length === 1 ? "entry" : "entries"}{collection !== "all" ? " in this question" : ""}{sport !== "all" ? " including checks used across sports" : ""}{query ? ` matching "${query}"` : ""}</p><span>Derived analyses use published snapshots; methods remain inspectable.</span></div>
       {visible.length ? <div className="library-grid">{visible.map((e, index) => <Link ref={index === 0 ? firstResult : null} href={e.href} key={`${e.kind}-${e.id}`} className={`library-card library-card-${e.kind}`}><div className="library-card-meta"><span>{e.sport === "all" ? "Shared / cross-sport" : e.sport.toUpperCase()}</span><span>{e.kindLabel}</span></div><h3>{e.title}</h3>{e.integrityNotice && <p className="library-integrity-notice">{e.integrityNotice}</p>}<p>{e.description}</p>{e.kind === "source" ? <SourceEvidence entry={e} /> : e.kind === "derived" ? <><DerivedEvidence entry={e} /><MeasurementPreview values={e.preview} label={e.previewLabel} /></> : <DerivedEvidence entry={e} />}<div className="library-card-footer"><span>{e.rows === null ? e.status.replace(/_/g, " ") : `${e.rows.toLocaleString("en-US")} rows / ${e.fields} fields`}</span><ArrowUpRight size={19} /></div></Link>)}</div> : <div className="cv-empty">No analytics match these filters. Try fewer search terms or another collection.<button onClick={() => update("all", "all", "", "all")}>Reset filters</button></div>}
       <nav className="library-pagination" aria-label="Library pages"><button onClick={() => updatePage(Math.max(1, safePage - 1))} disabled={safePage === 1}>Previous</button><span>Page {safePage} of {pages}</span><button onClick={() => updatePage(Math.min(pages, safePage + 1))} disabled={safePage >= pages}>Next</button></nav>

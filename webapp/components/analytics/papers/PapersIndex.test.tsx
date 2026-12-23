@@ -18,6 +18,7 @@ const papers: Paper[] = [
     evidence: [{ artifact: "mlb.json", module: "mlb-module", asOf: null, fields: ["value"] }], limitations: ["A limitation."], related: [],
   },
 ];
+papers.push({ ...papers[1], slug: "mlb-counts", title: "MLB counts" }); // the keyword menu lists terms two papers share
 
 describe("PapersIndex", () => {
   beforeEach(() => window.history.replaceState(null, "", "/analytics/papers/"));
@@ -35,6 +36,12 @@ describe("PapersIndex", () => {
     render(<PapersIndex papers={papers} />);
     await waitFor(() => expect(screen.getByRole("button", { name: "All sports" })).toHaveAttribute("aria-pressed", "true"));
     expect(screen.getByLabelText("Keyword")).toHaveValue("any");
+  });
+
+  it("lists only keywords that at least two papers share", async () => {
+    render(<PapersIndex papers={papers} />);
+    const menu = await screen.findByLabelText("Keyword");
+    expect([...menu.querySelectorAll("option")].map(option => option.textContent)).toEqual(["All keywords", "pitch mix"]);
   });
 
   it("disables filters during server rendering, then enables them after URL restoration", async () => {
@@ -70,12 +77,12 @@ describe("PapersIndex", () => {
     await screen.findByLabelText("Keyword");
     fireEvent.click(screen.getByRole("button", { name: "NBA" }));
     fireEvent.change(screen.getByLabelText("Keyword"), { target: { value: "pitch mix" } });
-    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("0 of 2 papers"));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("0 of 3 papers"));
     const reset = screen.getByRole("button", { name: "Reset filters" });
     reset.focus();
     fireEvent.click(reset);
     expect(reset).toHaveFocus();
-    expect(screen.getByRole("status")).toHaveTextContent("2 of 2 papers");
+    expect(screen.getByRole("status")).toHaveTextContent("3 of 3 papers");
 
     window.history.replaceState(null, "", "/analytics/papers/?sport=mlb&keyword=pitch%20mix");
     fireEvent(window, new PopStateEvent("popstate"));

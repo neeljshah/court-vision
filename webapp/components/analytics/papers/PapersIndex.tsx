@@ -18,7 +18,8 @@ export default function PapersIndex({ papers }: { papers: PaperListItem[] }) {
   const [viewState, setViewState] = useState<PaperViewState>({ sport: "any", keyword: "any" });
   const [ready, setReady] = useState(false);
   const sports = paperSports(papers);
-  const keywords = paperKeywords(papers);
+  // Only terms that at least two papers share; a term restored from a link stays selectable.
+  const keywords = paperKeywords(papers).filter(item => item === viewState.keyword || papers.filter(paper => paper.keywords.includes(item)).length > 1);
   const visible = filterPapers(papers, viewState.sport, viewState.keyword);
   const startHere = START_HERE_SLUGS.flatMap(slug => {
     const paper = papers.find(entry => entry.slug === slug);
@@ -52,6 +53,15 @@ export default function PapersIndex({ papers }: { papers: PaperListItem[] }) {
           Each paper states a question, names the committed artifact behind every number, and ends on
           what the measurement does not establish. Calibration and description only.
         </p>
+        <nav aria-label="More research" style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px", marginTop: 16 }}>
+          <Link href="/analytics/findings/" prefetch={false}>Findings</Link>
+          <Link href="/analytics/browse/" prefetch={false}>Analytics library</Link>
+          <Link href="/analytics/players/" prefetch={false}>Players and teams</Link>
+          <Link href="/analytics/compare/" prefetch={false}>Compare profiles</Link>
+          <Link href="/analytics/lab/" prefetch={false}>Measurement lab</Link>
+          <Link href="/analytics/novel/" prefetch={false}>Experimental metrics</Link>
+          <Link href="/analytics/the-loop/" prefetch={false}>Research loop</Link>
+        </nav>
       </header>
 
       {papers.length === 0 ? (

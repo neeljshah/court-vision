@@ -17,6 +17,14 @@ it("reports measured coverage and percentage-point summaries without hiding miss
   expect(summary.querySelectorAll("dl > div > span")).toHaveLength(0);
 });
 
+it("keeps the coverage count but no spread statistics for one or two measured rows", () => {
+  render(<DistributionSummary rows={rows.slice(2)} field={field} />);
+  const summary = screen.getByRole("region", { name: "Measurement summary" });
+  expect(summary).toHaveTextContent("1 / 2");
+  expect(summary).not.toHaveTextContent("Median");
+  expect(summary).toHaveTextContent("Row counts are not independent game or event counts");
+});
+
 it("provides an accessible bin table and calculation alongside the histogram", () => {
   render(<DistributionPlot rows={rows} field={field} />);
   expect(screen.getByRole("img", { name: /Win-rate difference histogram, 2 bins/ })).toBeInTheDocument();

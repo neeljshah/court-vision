@@ -79,6 +79,7 @@ export function ScoutQuestions({
           <Link
             key={q}
             href={`/analytics/ask?q=${encodeURIComponent(q)}`}
+            prefetch={false}
             style={pill}
           >
             {q}
@@ -86,6 +87,7 @@ export function ScoutQuestions({
         ))}
         <Link
           href="/analytics/ask"
+          prefetch={false}
           style={{
             ...pill,
             border: "1px solid transparent",

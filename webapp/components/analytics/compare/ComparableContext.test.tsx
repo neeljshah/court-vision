@@ -24,7 +24,7 @@ describe("ComparableContext", () => {
   it("renders the published tennis skipped-pack reason", () => {
     const tennisPack: ComparisonPack = { key: "tennis", nInPack: 278, metricKeys: [], entities: [], comparableContext: { fieldsUsed: [], droppedZeroVariance: [], skipped: { reason: "too few common fields", nCommonFields: 0 } } };
     render(<ComparableContext pack={tennisPack} />);
-    expect(screen.getByText("tennis: 0 common fields, no comparables published.")).toBeInTheDocument();
+    expect(screen.getByText("Tennis players: 0 common fields, no comparables published.")).toBeInTheDocument();
     expect(screen.getByText("Published reason: too few common fields.")).toBeInTheDocument();
   });
 

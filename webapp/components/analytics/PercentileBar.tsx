@@ -10,9 +10,10 @@ export interface PercentileBarProps {
 }
 
 export function PercentileBar({ pct, nRanked, published }: PercentileBarProps) {
+  const rank = Math.round(pct);
   const caption = nRanked
-    ? `Percentile rank ${pct} among ${nRanked} ${published ? "published" : "measured"} profiles`
-    : `Percentile rank ${pct}`;
+    ? `Percentile rank ${rank} among ${nRanked} ${published ? "published" : "measured"} profiles`
+    : `Percentile rank ${rank}`;
   return (
     <div role="img" aria-label={caption} style={{ marginTop: 6 }}>
       <div

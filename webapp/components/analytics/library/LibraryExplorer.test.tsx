@@ -58,8 +58,8 @@ describe("LibraryExplorer", () => {
   it("labels real source windows, source dates, generated stamps and missing dates separately", () => {
     const expected = [
       ["ctx_lineup_proxy", "Observation window", "2025-26 regular season (through 2026-04-12)"],
-      ["ctx_team_states", "Source as of", "2026-05-21 16:05:11"],
-      ["novel_stats_index", "Snapshot generated", "2026-09-16T21:29:55.878078+00:00"],
+      ["ctx_team_states", "Source as of", "2026-05-21"],
+      ["novel_stats_index", "Snapshot generated", "2026-09-16"],
       ["novel_live_clock_fraction", "Published date", "2026-09-17"],
       ["nba_form_curves", "Published date", "Date not published"],
     ];

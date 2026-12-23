@@ -38,6 +38,6 @@ export function PipelineLedger() {
       <div><dt>Sports covered</dt><dd>{ledger.sports.length}</dd></div>
       <div><dt>As-of range</dt><dd>{ledger.dateRange}</dd></div>
     </dl>
-    <a className="pipeline-ledger-link" href="#published-gallery">View the {ledger.chartCount} published charts</a>
+    <a className="pipeline-ledger-link" href="#published-gallery">View all {ledger.chartCount} chart records</a>
   </section>;
 }

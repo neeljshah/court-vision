@@ -28,21 +28,21 @@ describe("RelatedReading", () => {
 
 describe("RelatedReadingLinks source dates", () => {
   it.each([
-    { asOf: "not published", display: "not published" },
-    { asOf: "not published; local 2025 pull", display: "not published; local 2025 pull" },
-    { asOf: "2025-26 regular season (through 2026-04-12)", display: "2025-26 regular season (through 2026-04-12)" },
-    { asOf: "2026-07-24T00:18:11.535624+00:00", display: "2026-07-24" },
-    { asOf: "2026-05-21 16:05:11", display: "2026-05-21" },
-    { asOf: "2026-07-24", display: "2026-07-24" },
-    { asOf: "unknown", display: "unknown" },
-    { asOf: null, display: "unrecorded" },
-    { asOf: "", display: "unrecorded" },
-  ])("shows $asOf as $display without inventing a date", ({ asOf, display }) => {
+    { asOf: "not published", display: " | date not published" },
+    { asOf: "not published; local 2025 pull", display: " | date not published; local 2025 pull" },
+    { asOf: "2025-26 regular season (through 2026-04-12)", display: " | as of 2025-26 regular season (through 2026-04-12)" },
+    { asOf: "2026-07-24T00:18:11.535624+00:00", display: " | as of 2026-07-24" },
+    { asOf: "2026-05-21 16:05:11", display: " | as of 2026-05-21" },
+    { asOf: "2026-07-24", display: " | as of 2026-07-24" },
+    { asOf: "unknown", display: " | date unknown" },
+    { asOf: null, display: "" },
+    { asOf: "", display: "" },
+  ])("shows $asOf as '$display' without inventing a date", ({ asOf, display }) => {
     render(<RelatedReadingLinks links={[{
       id: "date-example", title: "Date example", kind: "module", sport: "mlb",
       asOf, href: "/analytics/m/date-example/", purpose: "supporting source",
     }]} />);
     const link = screen.getByRole("link", { name: /Date example/ });
-    expect(within(link).getByText(`MLB | as_of ${display}`, { exact: true })).toBeInTheDocument();
+    expect(within(link).getByText(`MLB${display}`, { exact: true })).toBeInTheDocument();
   });
 });

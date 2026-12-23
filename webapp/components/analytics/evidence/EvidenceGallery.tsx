@@ -51,7 +51,7 @@ function ChartDialog({ chart }: ChartDialogProps) {
             <div><Dialog.Title>{chart.title}</Dialog.Title><span className={`evidence-status-chip ${chart.status}`}>{statusLabel(chart.status)}</span><p id={`chart-description-${chart.id}`}>{asOfLabel(chart.asOf)}</p></div>
             <Dialog.Close className="evidence-dialog-close" aria-label="Close chart"><X size={19} /></Dialog.Close>
           </div>
-          {presentation.approved ? <img src={chart.imageSrc} alt={`${chart.title} chart`} /> : <figure className="evidence-data-dialog" data-testid="published-data-figure"><figcaption>{chart.description}</figcaption><p>{presentation.reason}</p><a href={chart.sourceUrl} target="_blank" rel="noreferrer">Source module</a></figure>}
+          {presentation.approved ? <img src={chart.imageSrc} alt={`${chart.title} chart`} /> : <figure className="evidence-data-dialog" data-testid="published-data-figure"><figcaption>{chart.description}</figcaption><p>{presentation.reason}</p><a href={chart.sourceUrl} target="_blank" rel="noreferrer">Source data (JSON)</a></figure>}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
@@ -72,10 +72,11 @@ export function EvidenceGallery({ charts }: EvidenceGalleryProps) {
       <label className="evidence-search"><Search size={17} aria-hidden="true" /><span className="sr-only">Search charts</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search charts and methods" /></label>
       <label className="evidence-status">Documentation status<select value={status} onChange={(event) => setStatus(event.target.value as "all" | EvidenceChart["status"])}><option value="all">All charts</option><option value="published">Published</option><option value="partial">Partial documentation</option><option value="under-review">Under review</option></select></label>
     </div>
+    <p className="cv-muted">Published: the source module is not marked partial or under review. Partial documentation: the module marks itself partial, so some inputs or cells are missing. Under review: a result or its input is being corrected.</p>
     <p className="evidence-result-count" role="status">{results.length} chart{results.length === 1 ? "" : "s"} shown</p>
     {results.length ? <div className="evidence-grid">{results.map((chart) => <article className="evidence-card" key={chart.id}>
       <ChartDialog chart={chart} />
-      <div className="evidence-card-body"><div className="evidence-card-top"><span className={`evidence-status-chip ${chart.status}`}>{statusLabel(chart.status)}</span><span>{asOfLabel(chart.asOf)}</span></div><h3>{chart.title}</h3><p>{chart.description}</p><div className="evidence-links"><a href={chart.sourceUrl} target="_blank" rel="noreferrer">Source module</a>{chart.evidenceUrl ? <a href={chart.evidenceUrl} target="_blank" rel="noreferrer">Evidence note</a> : null}</div></div>
+      <div className="evidence-card-body"><div className="evidence-card-top"><span className={`evidence-status-chip ${chart.status}`}>{statusLabel(chart.status)}</span><span>{asOfLabel(chart.asOf)}</span></div><h3>{chart.title}</h3><p>{chart.description}</p><div className="evidence-links"><a href={chart.sourceUrl} target="_blank" rel="noreferrer">Source data (JSON)<span className="sr-only"> for {chart.title}</span></a>{chart.evidenceUrl ? <a href={chart.evidenceUrl} target="_blank" rel="noreferrer">Evidence note<span className="sr-only"> for {chart.title}</span></a> : null}</div></div>
     </article>)}</div> : <p className="evidence-empty">No charts match that search. Try a different term or clear the status filter.</p>}
   </section>;
 }
