@@ -104,14 +104,17 @@ produce.
 - **The one measured calibration win: in-game conditioning, versus a static pregame prior**
   -- conditioning on realized mid-game state sharpens win-prob calibration against a
   static prior: **Brier 0.209 -> 0.159 (NBA), 0.241 -> 0.126 (MLB)**, real-corpus OOS,
-  `edge_claimed=False` (a live book sees the score too).
+  `edge_claimed=False` (a live book sees the score too). A stricter re-run on 2026-09-04 kept the order
+  but did not reproduce these values: NBA 0.219 -> 0.163 (1,313 games), MLB 0.249 -> 0.128 (23,279 games)
+  ([S261](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md)).
   **Versus the contemporaneous market price the in-game models are BEHIND** (Gate A-0,
   2026-09-14, paired ticks, game-clustered CI: MLB Brier 0.2377 vs 0.2067, delta +0.0310,
   CI [0.0170, 0.0454], 227 games; soccer 0.2279 vs 0.1427, 51 games).
   That corpus later failed the project's own join-integrity check (126 of 227 MLB files mixed more than
   one game); the segmented revision keeps 178 MLB games / 27,351 ticks and 27 soccer games / 4,265 ticks,
   and the market reference is still closer (`webapp/public/data/audits/mlb-ingame-regeneration.json`,
-  2026-09-16). A paired re-run on a separately cleaned MLB corpus (S541, 177 games) is still BEHIND: +0.0170, CI [0.0083, 0.0254]; the segmented-corpus re-run (gate G2) is open. The residual question
+  2026-09-16); a later check found that this segmentation also drops some legitimate ticks, which does not
+  change the verdict ([CHANGELOG](../CHANGELOG.md) 0.19.0). A paired re-run on a separately cleaned MLB corpus (S541, 177 games) is still BEHIND: +0.0170, CI [0.0083, 0.0254]; the segmented-corpus re-run (gate G2) is open. The residual question
   -- whether the model adds anything once the price is the anchor -- is open. Decomposed
   honestly: a rating-blind score-only baseline already reaches 0.172 (NBA) / 0.128 (MLB);
   the model's own pregame prior adds the last ~0.014 (NBA) / ~0.001 (MLB).
