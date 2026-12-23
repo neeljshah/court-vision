@@ -53,7 +53,7 @@ export function StatusCard({ desk, uptime }: { desk: Desk | null; uptime: Uptime
       {uptime ? (
         <>
           <Row label="Nights scored / days in window" asOf={uptime.asOf} src={UPTIME_SRC}
-            value={`${uptime.scored} of ${uptime.days} days (${uptime.complete} COMPLETE, ${uptime.partial} PARTIAL); ${uptime.scheduled} days scheduled; window ${uptime.window}; not recomputed after ${uptime.windowEnd}`} />
+            value={`${uptime.scored} of ${uptime.days} days (${uptime.complete} COMPLETE, ${uptime.partial} PARTIAL); ${uptime.scheduled} days scheduled when the receipt was made, ${uptime.table.filter((d) => d.laterGames != null).length} more schedules published later; window ${uptime.window}; not recomputed after ${uptime.windowEnd}`} />
           <Row label="Scored-night share (host uptime)" asOf={uptime.asOf} src={UPTIME_SRC}
             value={`${(uptime.share * 100).toFixed(1)} pct of days, window ${uptime.window}; not recomputed after ${uptime.windowEnd}`} />
         </>

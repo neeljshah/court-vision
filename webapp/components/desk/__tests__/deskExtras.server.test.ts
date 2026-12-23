@@ -70,6 +70,14 @@ describe("loadUptime", () => {
     expect(loadUptime("docs/evidence/DESK_UPTIME_1999-01-01.json")).toBeNull();
   });
 
+  it("adds the games of a schedule file published after the receipt, and null for a day with none", () => {
+    const off = { scheduled: false, served: 0, night: null, reasons: [], attempt_file: false };
+    const u = loadUptime(fixture("DESK_UPTIME_2026-09-29.json", {
+      ...good, table: [good.table[0], { ...off, date: "2026-10-11" }, { ...off, date: "2026-10-14" }],
+    }));
+    expect(u!.table.map((d) => d.laterGames)).toEqual([undefined, null, 6]);
+  });
+
   it("reads the newest committed receipt, whose name carries its as-of", () => {
     const name = UPTIME_SRC.split("/").pop()!;
     expect(name).toMatch(UPTIME_RE);

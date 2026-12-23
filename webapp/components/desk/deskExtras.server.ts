@@ -43,6 +43,8 @@ export const UPTIME_DOC = UPTIME_SRC.replace(/\.json$/, ".md");
 
 export type UptimeDay = {
   date: string; scheduled: boolean; served: number; night: string | null; reasons: string[]; attempt_file: boolean;
+  /** Games in a schedule file published after the receipt was made; null when the day has none. */
+  laterGames?: number | null;
 };
 export type Uptime = {
   window: string; windowEnd: string; asOf: string; days: number; scheduled: number; served: number; scored: number;
@@ -53,6 +55,13 @@ export type Uptime = {
 const UPTIME_NUMERICS = [
   "days", "scheduled", "served", "scored", "scored_complete", "scored_partial", "scored_share", "no_receipt_days",
 ] as const;
+
+/** Distinct games in a day's published schedule file (the receipt's own "served" count), or null. */
+function scheduleGames(date: string): number | null {
+  const rel = `docs/evidence/forward/schedules/${date}_maker_forward.json`;
+  if (!existsSync(join(REPO, rel))) return null;
+  return new Set((JSON.parse(read(rel)) as { game_id: string }[]).map((x) => x.game_id)).size;
+}
 
 /** The uptime receipt at `rel` (default: the newest). Missing -> null; malformed -> throws. */
 export function loadUptime(rel = UPTIME_SRC): Uptime | null {
@@ -88,7 +97,8 @@ export function loadUptime(rel = UPTIME_SRC): Uptime | null {
     window: `${table[0].date} to ${table[table.length - 1].date}`, windowEnd: table[table.length - 1].date, asOf,
     days: n.days, scheduled: n.scheduled, served: n.served, scored: n.scored,
     complete: n.scored_complete, partial: n.scored_partial, share: n.scored_share,
-    noReceipt: n.no_receipt_days, table, partialReasons: (j.partial_reasons as Record<string, number>) ?? {},
+    noReceipt: n.no_receipt_days, partialReasons: (j.partial_reasons as Record<string, number>) ?? {},
+    table: table.map((d) => (d.scheduled ? d : { ...d, laterGames: scheduleGames(d.date) })),
   };
 }
 

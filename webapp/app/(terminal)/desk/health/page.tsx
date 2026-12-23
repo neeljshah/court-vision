@@ -65,9 +65,14 @@ export default function DeskHealthPage() {
               {uptime.partial} PARTIAL), {(uptime.share * 100).toFixed(1)} pct of days; {uptime.noReceipt} days with
               no night receipt. A missed night is absent from the record, never filtered out after the fact.
               Not recomputed after {uptime.windowEnd}.
+              {uptime.table.some((d) => d.laterGames != null)
+                ? " Published later means the day's schedule file was published after this table was made: the receipt counts that day as not scheduled, with 0 games, and the number shown is read from the schedule file."
+                : null}
             </p>
             <T head={["date", "scheduled", "games served", "night receipt", "partial reasons"]}
-              rows={uptime.table.map((d) => [d.date, d.scheduled ? "yes" : "no", d.served, d.night ?? "none",
+              rows={uptime.table.map((d) => [d.date,
+                d.scheduled ? "yes" : d.laterGames != null ? "yes (published later)" : "no",
+                d.laterGames != null ? `${d.laterGames} (published later)` : d.served, d.night ?? "none",
                 d.reasons.join(", ") || "-"])} />
           </>
         ) : <Reason>{`The uptime receipt ${UPTIME_SRC} could not be read at build time, so the table is not shown.`}</Reason>}
@@ -85,7 +90,7 @@ export default function DeskHealthPage() {
       <Section title="Open issues" asOf={issues?.date} source={issues?.file ?? null}>
         {issues ? (
           <p className="px-3 py-2 text-xs" data-testid="open-issues">
-            {issues.open} open of {issues.total} issues in the newest daily ledger published here{" "}
+            {issues.open} open of {issues.total} issues in the newest daily ledger published here (read from the repository, so it can be newer than the desk export){" "}
             <a className="font-data underline" href={ghBlob(issues.file)}>{issues.file}</a>.
           </p>
         ) : <Reason>No dated issue ledger under docs/evidence/forward/issues/ was readable at build time.</Reason>}

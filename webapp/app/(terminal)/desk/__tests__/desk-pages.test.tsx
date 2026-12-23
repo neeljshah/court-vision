@@ -103,6 +103,9 @@ describe("/desk/health", () => {
     expect(screen.getByTestId("health-paper-gloss").textContent).toMatch(/^PAPER ONLY: /);
     expect(text).toMatch(/Live shadow recorder:/);
     expect(text).toMatch(/Window 2026-09-24 to 2026-10-18 \(25 days\)/);
+    // Schedules published after the receipt: 10-14 lists 6 games; 10-11 has no schedule file.
+    expect(text).toMatch(/2026-10-14yes \(published later\)6 \(published later\)PARTIAL/);
+    expect(text).toMatch(/2026-10-11no0none/);
     expect(screen.getByTestId("check-all-count").textContent).toMatch(/\d+ of \d+ module self-checks PASS/);
     expect(screen.getByTestId("open-issues").textContent).toMatch(/\d+ open of \d+ issues/);
     commonRails();
