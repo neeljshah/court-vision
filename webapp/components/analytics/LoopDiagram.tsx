@@ -97,14 +97,14 @@ function Node({ k, h, sub, stat, unit }: { k: string; h: string; sub: string; st
 export function LoopDiagram({ stats }: { stats: LoopStats }) {
   const n = (v: number) => v.toLocaleString("en-US");
   return (
-    <div className="lp" role="img" aria-label={`Self-grading pipeline: ${stats.families} candidate families proposed, run through a leak-free gate, ${stats.verified} verified and ${stats.graveyard} not confirmed`}>
+    <div className="lp" role="group" aria-label={`Self-grading pipeline: ${stats.families} candidate families proposed, run through a leak-free gate, ${stats.verified} verified and ${stats.graveyard} not confirmed`}>
       <div className="lp-row">
         <Node k="01 / Propose" h="Discovery" sub="candidate signals, no LLM" stat={n(stats.families)} unit="families" />
         <span className="lp-rail" aria-hidden>
           <span className="lp-emit" />
           <span className="lp-token" />
         </span>
-        <Node k="02 / Leak-free gate" h="Walk-forward" sub="2+ corpora, truncation-invariant" stat="" />
+        <Node k="02 / Leak-free gate" h="Test" sub="corpora named per claim" stat="" />
         <span className="lp-rail" aria-hidden>
           <span className="lp-token" style={{ animationDelay: "1.1s" } as CSSProperties} />
         </span>
@@ -130,7 +130,7 @@ export function LoopDiagram({ stats }: { stats: LoopStats }) {
           <div className="lp-outbox v">
             <span className="lp-outlbl">Verified</span>
             <div className="lp-outnum">{n(stats.verified)}</div>
-            <span className="lp-outsub">confirmed families</span>
+            <span className="lp-outsub">held in our own test; most not replicated</span>
           </div>
           <div className="lp-outbox g">
             <span className="lp-outlbl">Not confirmed</span>
@@ -142,8 +142,15 @@ export function LoopDiagram({ stats }: { stats: LoopStats }) {
       <p className="lp-legend">
         <span className="dot d-prov" aria-hidden />
         <span>
-          <b>{stats.flips}</b> families changed their own verdict on new evidence; <b>{stats.provisional}</b> are still provisional.
+          <b>{stats.flips}</b> families have runs with different verdicts, where a run can be another season, a larger sample or a re-grading of the same data; <b>{stats.provisional}</b> are still provisional.
         </span>
+      </p>
+      {/* Receipt.tsx links here ("What does verified mean?"). */}
+      <p id="verified" className="lp-legend" style={{ display: "block", scrollMarginTop: 64 }}>
+        <b>Verified</b> means the ledger files the family&apos;s latest recorded run as confirmed on the corpus named in
+        its row. Most of these are CONFIRMED LOCAL: they held in one local test and have not been replicated. The row&apos;s
+        name is the idea that was tested; the measured effect can run the other way. Verified is a statement about past
+        data, not a forecast result or a market result.
       </p>
       {/* eslint-disable-next-line react/no-danger */}
       <style dangerouslySetInnerHTML={{ __html: CSS }} />

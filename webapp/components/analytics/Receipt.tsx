@@ -216,7 +216,7 @@ export function Receipt(r: ReceiptData) {
           )}
           <span style={{ ...path, marginTop: 2 }}>{date}</span>
           <Link
-            href="/analytics/the-loop"
+            href="/analytics/the-loop#verified"
             style={{
               display: "inline-block",
               marginTop: 8,
