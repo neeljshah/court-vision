@@ -59,6 +59,18 @@ describe("CommandPalette", () => {
     expect(screen.queryByText("Archive module 0")).not.toBeInTheDocument();
   });
 
+  it("does not open the first result when Enter is pressed on a scope button", async () => {
+    fetchMock.mockReturnValue(response([{ id: "module-0", title: "Archive module 0", subtitle: "module", href: "/analytics/m/0", type: "module", keywords: ["archive"] }]));
+    render(<CommandPalette />);
+    await openPalette();
+    const input = screen.getByRole("combobox", { name: "Search CourtVision" });
+    fireEvent.change(input, { target: { value: "archive" } });
+    await screen.findByText("Archive module 0");
+    fireEvent.keyDown(screen.getByRole("button", { name: "Entities" }), { key: "Enter" });
+    expect(push).not.toHaveBeenCalled();
+    expect(input).toBeInTheDocument();
+  });
+
   it("matches unaccented surnames and ranks the actual surname ahead of fuzzy hits", async () => {
     const player = (id: string, title: string) => ({
       id, title, subtitle: "MLB batters", href: "/analytics/players/mlb_batters/" + id, type: "entity", keywords: ["mlb"],

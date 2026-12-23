@@ -185,12 +185,12 @@ export function CommandPalette({ initialOpen = false, returnFocusTo = null }: { 
         aria-label="Search CourtVision"
         style={inputS}
       />
-      <div role="group" aria-label="Search scope" style={scopeS}>
+      <div role="group" aria-label="Search scope" style={scopeS} onKeyDown={(e) => { if (e.key === "Enter") e.stopPropagation(); }}>
         {SCOPES.map((item) => <button key={item.value} type="button" onClick={() => setScope(item.value)} aria-pressed={scope === item.value} style={{ ...scopeButtonS, ...(scope === item.value ? scopeActiveS : null) }}>{item.label}</button>)}
       </div>
       <Command.List style={listS}>
         {loadState === "error" ? (
-          <Command.Empty style={emptyS}>Search unavailable. <button type="button" onClick={() => load(true)} style={retryS}>Retry</button></Command.Empty>
+          <Command.Empty style={emptyS}>Search unavailable. <button type="button" onKeyDown={(e) => { if (e.key === "Enter") e.stopPropagation(); }} onClick={() => load(true)} style={retryS}>Retry</button></Command.Empty>
         ) : loadState === "loading" ? (
           <Command.Loading style={emptyS}>Loading...</Command.Loading>
         ) : noHits ? (
