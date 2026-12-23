@@ -21,7 +21,7 @@ pregame through in-game.
   pregame, `live_read` for in-game).
 - One command-line entry point (`scripts/platformkit/predict_matchup.py`, installed as
   `cv-matchup`).
-- 70+ leak-free / OOS proof modules (81 including tests) that grade the platform against the
+- Leak-free / OOS proof modules (indexed in [PROOFS.md](PROOFS.md)) that grade the platform against the
   market and against itself -- beat-the-close, in-game, calibration, platform, and edge-hunt
   scoreboards among them.
 
@@ -59,14 +59,15 @@ Source: `vault/_Edge_Maps/_Beat_The_Close.md`.
 **In-game -- conditioning on the realized state vs the static pregame line.**
 A live book also sees the state, so this is forecaster QUALITY, not a dollar edge.
 NOTE: NBA row is real-corpus-only (VALIDATION_PENDING without the private corpus -- committed fixture
-prints no-improvement for NBA = SYNTHETIC ANCHOR ARTIFACT). MLB/Soccer/Tennis reproduce.
+prints no-improvement for NBA = SYNTHETIC ANCHOR ARTIFACT). For MLB/Soccer/Tennis the direction
+reproduces on the fixture, not the numbers below.
 
 | Sport  | Static -> Conditional Brier  | When                               | Corpus |
 |--------|------------------------------|------------------------------------|--------|
 | NBA    | 0.209 -> 0.159               | end Q1/Q2/Q3 (rating prior + score)| VALIDATION_PENDING (real-corpus only; fixture = no-improvement) |
-| MLB    | 0.241 -> 0.126               | after inning 3/5/7                 | reproduces on committed fixture |
-| Soccer | 1X2 0.626 -> 0.502; O/U 0.264 -> 0.176 | half-time               | reproduces on committed fixture |
-| Tennis | 0.219 -> 0.151               | after set 1 (leak-free leader)     | reproduces on committed fixture |
+| MLB    | 0.241 -> 0.126               | after inning 3/5/7                 | direction reproduces on the fixture |
+| Soccer | 1X2 0.626 -> 0.502; O/U 0.264 -> 0.176 | half-time               | direction reproduces on the fixture |
+| Tennis | 0.219 -> 0.151               | after set 1 (leak-free leader)     | direction reproduces on the fixture |
 
 Source: `vault/_Edge_Maps/_Ingame_Scoreboard.md`. edge_claimed = False.
 
@@ -74,7 +75,7 @@ Source: `vault/_Edge_Maps/_Ingame_Scoreboard.md`. edge_claimed = False.
 totals / ATP by freshness data the market sees and we cannot. IN-GAME conditioning -- the
 pregame intelligence prior fused with the realized state -- is the one measured calibration gain,
 against a static pregame prior; against the live market price, measured on MLB and soccer, it is
-behind. MLB/Soccer/Tennis wins reproduce on committed fixtures; NBA in-game
+behind. For MLB/Soccer/Tennis the direction reproduces on the fixture; NBA in-game
 win is real-corpus (VALIDATION_PENDING for buyers without the private corpus). We never claim a
 dollar edge.
 
@@ -117,13 +118,13 @@ python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL 
 Returns one JSON object: a calibrated pregame block (`p_home_win`, `total_mean`, `margin_home`)
 and an in-game block that reprices off the realized state -- with `edge_claimed: false` baked in.
 
-2. Reproduce the pregame beat-the-close scoreboard on committed fixtures:
+2. Run the pregame beat-the-close scoreboard on committed fixtures (demo numbers):
 
 ```
 python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/proof
 ```
 
-3. Reproduce the in-game scoreboard on committed fixtures:
+3. Run the in-game scoreboard on committed fixtures (demo numbers):
 
 ```
 python -m scripts.platformkit.ingame_scoreboard --corpus tests/fixtures/proof

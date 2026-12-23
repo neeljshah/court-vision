@@ -30,7 +30,7 @@ Three honest claims, all calibration/sharpness, never a dollar edge:
    Against the live market price, measured on MLB and soccer, the in-game models are behind
    ([Gate A-0](evidence/ingame/GATE_A0_2026-09-14.md)).
    Conditioning the same pregame intelligence prior on the realized mid-game state is sharper
-   than the static pregame line. MLB/Soccer/Tennis WIN rows reproduce on the committed fixture;
+   than the static pregame line. For the MLB/Soccer/Tennis WIN rows the direction reproduces on the fixture;
    the NBA in-game WIN is a real-corpus measurement (VALIDATION_PENDING without the private corpus -- the
    committed fixture prints no-improvement for NBA, a SYNTHETIC ANCHOR ARTIFACT). (A live book
    also sees the state, so this is forecaster QUALITY, not a tradeable dollar edge - we never
@@ -93,18 +93,19 @@ state, not either alone. Forecaster quality, NOT a dollar edge (a live book sees
 Source: `vault/_Edge_Maps/_Ingame_Scoreboard.md`.
 **NOTE: NBA row is real-corpus-only (VALIDATION_PENDING without the private corpus). The committed
 fixture prints no-improvement for NBA -- a SYNTHETIC ANCHOR ARTIFACT, not a refutation of the
-real-data result. MLB, Soccer, and Tennis WIN rows reproduce on the committed fixture.**
+real-data result. For the MLB, Soccer, and Tennis WIN rows the direction
+reproduces on the fixture; the fixture prints its own demo numbers (section 7).**
 
 | Sport | Checkpoint | Metric | Conditional | Static | Verdict | Corpus |
 |---|---|---|---|---|---|---|
 | NBA | end Q1/Q2/Q3 | Brier | **0.159** | 0.209 | WIN (real-corpus) | VALIDATION_PENDING -- fixture prints no-improvement (SYNTHETIC ANCHOR ARTIFACT); edge_claimed = False |
-| MLB | after inning 3/5/7 | Brier | **0.126** | 0.241 | WIN | reproduces on committed fixture |
-| Soccer | half-time | Brier (1X2) | **0.502** | 0.626 | WIN | reproduces on committed fixture; O/U-2.5 0.264 -> 0.176 also WIN |
-| Tennis | after set 1 | Brier | **0.151** | 0.219 | WIN | reproduces on committed fixture (leak-free leader framing) |
+| MLB | after inning 3/5/7 | Brier | **0.126** | 0.241 | WIN | direction reproduces on the fixture |
+| Soccer | half-time | Brier (1X2) | **0.502** | 0.626 | WIN | direction reproduces on the fixture; O/U-2.5 0.264 -> 0.176 also WIN |
+| Tennis | after set 1 | Brier | **0.151** | 0.219 | WIN | direction reproduces on the fixture (leak-free leader framing) |
 
 **Reading it:** where a leak-free per-period corpus exists, the conditional-on-state forecaster
 is decisively sharper than the static pregame line. The strongest forecaster fuses the pregame
-prior with the realized state. MLB/Soccer/Tennis wins reproduce on the committed fixture in under
+prior with the realized state. For MLB/Soccer/Tennis the direction reproduces on the fixture in under
 60 seconds in the private tree. The NBA in-game win is a real-corpus measurement -- VALIDATION_PENDING for anyone
 without the full private corpus (data/domains/basketball_nba). Forecaster quality, not a dollar
 edge; edge_claimed = False across all rows.
@@ -146,12 +147,13 @@ One sport-blind kernel + per-sport adapters. Adding a sport is an adapter, not a
 - **`scripts/platformkit/predict_matchup.py`** (`cv-matchup`) - the unified CLI a buyer runs:
   one matchup -> pregame surface + in-game reprice in a single JSON read, with an explicit
   `"edge_claimed": false` and honest framing baked into every response.
-- **62 leak-free / OOS proof modules** under `scripts/platformkit/proof_*` (`proof_nba`,
+- **Leak-free / OOS proof modules** under `scripts/platformkit/proof_*` (`proof_nba`,
   `proof_mlb`, `proof_soccer`, `proof_tennis`, `proof_basketball_nba`, `proof_harness`, plus
-  shared `proof_common`) reproduce every
-  scorecard number: beat-the-close, in-game accuracy, as-of/leak-free gate tests, fusion, and
+  shared `proof_common`) cover
+  beat-the-close, in-game accuracy, as-of/leak-free gate tests, fusion, and
   calibration. The two roll-up scoreboards (`beat_the_close_scoreboard.py`,
-  `ingame_scoreboard.py`) regenerate the tables in sections 3-4 from committed fixtures.
+  `ingame_scoreboard.py`) produce the tables in sections 3-4 from the private corpora; on the small
+  fixtures they print demo numbers instead (section 7).
 
 The CLI returns an explicit no-edge contract. Real output (NBA, BOS vs LAL, pregame):
 
@@ -188,8 +190,8 @@ The CLI returns an explicit no-edge contract. Real output (NBA, BOS vs LAL, preg
   context, in [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) and
   [docs/KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md). This doc cites the honest numbers only.
 - **In-game conditioning is the one measured calibration gain, against a static prior** (against the
-  live market price, measured on MLB and soccer, it is behind; MLB/Soccer/Tennis
-  reproduce on the committed fixture; NBA is real-corpus, VALIDATION_PENDING without the private corpus)
+  live market price, measured on MLB and soccer, it is behind; for MLB/Soccer/Tennis
+  the direction reproduces on the fixture; NBA is real-corpus, VALIDATION_PENDING without the private corpus)
   and shipped through `predict_live` / `cv-live`.
 
 ---

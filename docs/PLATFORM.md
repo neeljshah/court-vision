@@ -8,7 +8,7 @@
 
 ## The Thesis
 
-The NBA system took months and 5,504 commits to reach production quality. A naive port to a second sport would cost another several months each -- because the machinery would be rebuilt from scratch every time.
+The NBA system took months of work to reach production quality (the whole repository, all sports included, held 5,504 commits at the 2026-09-07 audit). A naive port to a second sport would cost another several months each -- because the machinery would be rebuilt from scratch every time.
 
 The insight is that the hard, compounding work is sport-agnostic:
 
@@ -177,14 +177,14 @@ Two AST-only guards keep the seams honest at the import layer (`scripts/platform
 
 ---
 
-## Current State: 4 Sports Shipped, ~25 Leak-Free Proof Modules
+## Current State: Four Sport Adapters and Their Leak-Free Proof Modules
 
 Four domain adapters are built and validated against real corpora -- `basketball_nba`, `mlb`, `soccer`, `tennis` -- each importing the shared machinery. The platform now ships:
 
 - A pregame surface per sport (`cohesive_read` -> `predict` / `to_jd`)
 - An in-game repricer per sport (`live_read` -> `predict_live`)
 - The unified CLI `scripts/platformkit/predict_matchup.py` (`cv-matchup`)
-- ~25 leak-free / OOS proof modules, including fixture-backed scoreboards (private tree; recorded outputs are in [PROOFS.md](PROOFS.md))
+- Leak-free / OOS proof modules, including fixture-backed scoreboards (private tree; recorded outputs are in [PROOFS.md](PROOFS.md))
 
 The kernel is being isolated into `kernel/` so a new adapter imports it cleanly; much of the validated machinery already lives sport-blind.
 
@@ -194,7 +194,7 @@ The kernel is being isolated into `kernel/` so a new adapter imports it cleanly;
 # Pregame + in-game for one matchup
 python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL --elapsed 0 --home-score 0 --away-score 0
 
-# Reproduce the scoreboards on committed fixtures (private tree only)
+# Run the scoreboards on committed fixtures (private tree only; prints demo numbers, not the tables below)
 python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/proof
 python -m scripts.platformkit.ingame_scoreboard       --corpus tests/fixtures/proof
 
@@ -221,14 +221,15 @@ All numbers are calibration/sharpness (lower Brier/RMSE = sharper). They are NOT
 
 **In-game -- conditioning on realized state vs the static pregame line:**
 NOTE: NBA row is real-corpus-only (VALIDATION_PENDING without the private corpus -- committed fixture
-prints no-improvement for NBA due to SYNTHETIC ANCHOR ARTIFACT; MLB/Soccer/Tennis reproduce).
+prints no-improvement for NBA due to SYNTHETIC ANCHOR ARTIFACT; for MLB/Soccer/Tennis the direction reproduces
+on the fixture, not the numbers below).
 
 | Sport | Static -> conditional (Brier) | Corpus |
 |---|---|---|
 | NBA (end Q1/Q2/Q3) | 0.209 -> 0.159 | real-corpus only; VALIDATION_PENDING on fixture |
-| MLB (after inning 3/5/7) | 0.241 -> 0.126 | reproduces on committed fixture |
-| Soccer 1X2 (half-time) | 0.626 -> 0.502 ; O/U-2.5 0.264 -> 0.176 | reproduces on committed fixture |
-| Tennis (after set 1) | 0.219 -> 0.151 | reproduces on committed fixture |
+| MLB (after inning 3/5/7) | 0.241 -> 0.126 | direction reproduces on the fixture |
+| Soccer 1X2 (half-time) | 0.626 -> 0.502 ; O/U-2.5 0.264 -> 0.176 | direction reproduces on the fixture |
+| Tennis (after set 1) | 0.219 -> 0.151 | direction reproduces on the fixture |
 
 **The thesis:** pregame matches the devigged close on NBA moneyline at an underpowered n and trails it
 by small, interval-resolved margins on MLB moneyline and soccer O/U 2.5; totals and ATP also trail,
@@ -247,7 +248,7 @@ edge_claimed = False. No fabricated $ edge.
 
 ## Why The Machinery Compounds Across Sports
 
-The same validation discipline that caught a leaky +18.38% ROI over-claim in NBA (retracted -- see [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)) applies identically to every sport. The walk-forward harness, the truncation-invariance tests, the calibration gates, the shadow logger -- these are sport-blind, and they are exactly what let us reproduce the four-sport scoreboards on committed fixtures.
+The same validation discipline that caught a leaky +18.38% ROI over-claim in NBA (retracted -- see [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)) applies identically to every sport. The walk-forward harness, the truncation-invariance tests, the calibration gates, the shadow logger -- these are sport-blind, and they are exactly what let us run the four-sport scoreboards through one harness.
 
 The hard-won lessons compound too:
 

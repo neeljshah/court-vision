@@ -71,7 +71,7 @@ kernel rewrite.
 | `scripts/platformkit/cohesive_read.py` (`cv-predict`) | The coherent pregame surface off the anchor: moneyline, totals, margin. |
 | `scripts/platformkit/live_read.py` (`cv-live`) | The in-game repricer: conditions the same prior on the realized state. |
 | `scripts/platformkit/predict_matchup.py` (`cv-matchup`) | The unified CLI: pregame surface + in-game reprice in one JSON read, `edge_claimed: false` baked in. |
-| `scripts/platformkit/proof_*` | ~25 leak-free / OOS proof modules (`proof_nba`, `proof_mlb`, `proof_soccer`, `proof_tennis`, shared `proof_common`) that regenerate every scorecard number. |
+| `scripts/platformkit/proof_*` | Leak-free / OOS proof modules (`proof_nba`, `proof_mlb`, `proof_soccer`, `proof_tennis`, shared `proof_common`) behind the scorecards; the scorecard numbers come from the private corpora. |
 | `kernel/` | Sport-blind configuration schemas, conformance and golden-set kit, proof metrics; the other packages are empty placeholders. |
 
 ---

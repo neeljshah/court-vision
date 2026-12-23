@@ -18,8 +18,10 @@
 
 ## How to reproduce (private tree)
 
-The PREGAME scoreboard and the MLB/Soccer/Tennis in-game rows reproduce on committed
-fixtures -- no private corpus needed. **EXCEPTION: the NBA in-game row prints
+The pregame scoreboard and the MLB/Soccer/Tennis in-game rows run on small fixtures without
+the private corpora, but they print demo numbers, not the canonical ones below (MLB in-game prints
+0.256 -> 0.128 on the fixture; recorded output in [PREDICTOR_QUICKSTART.md](PREDICTOR_QUICKSTART.md)
+section 3). For those in-game rows, what reproduces is the direction: conditional sharper than static. **EXCEPTION: the NBA in-game row prints
 no-improvement on the committed fixture** (the synthetic pregame Elo in the fixture
 already anchors near the realized outcome -- a SYNTHETIC ANCHOR ARTIFACT). The canonical
 NBA in-game number (0.209 -> 0.159 Brier) is a real-corpus measurement; reproducing it
@@ -78,13 +80,13 @@ Source: `vault/_Edge_Maps/_Ingame_Scoreboard.md`. Lower Brier = sharper.
 | Sport | Checkpoint | Static (pregame) -> Conditional | Verdict | Corpus |
 |---|---|---|---|---|
 | NBA | end Q1/Q2/Q3 | 0.209 -> 0.159 Brier | WIN (real-corpus) | VALIDATION_PENDING on committed fixture (prints no-improvement / SYNTHETIC ANCHOR ARTIFACT) |
-| MLB | after inning 3/5/7 | 0.241 -> 0.126 Brier | WIN | reproduces on committed fixture |
-| Soccer 1X2 | half-time | 0.626 -> 0.502 Brier | WIN | reproduces on committed fixture |
-| Soccer O/U-2.5 | half-time | 0.264 -> 0.176 Brier | WIN | reproduces on committed fixture |
-| Tennis | after set 1 | 0.219 -> 0.151 Brier | WIN | reproduces on committed fixture |
+| MLB | after inning 3/5/7 | 0.241 -> 0.126 Brier | WIN | direction reproduces on the fixture |
+| Soccer 1X2 | half-time | 0.626 -> 0.502 Brier | WIN | direction reproduces on the fixture |
+| Soccer O/U-2.5 | half-time | 0.264 -> 0.176 Brier | WIN | direction reproduces on the fixture |
+| Tennis | after set 1 | 0.219 -> 0.151 Brier | WIN | direction reproduces on the fixture |
 
 The sharpest forecaster FUSES the pregame intelligence (ratings) AS THE PRIOR with the
-realized state -- not either alone. MLB/Soccer/Tennis wins reproduce on the committed fixture.
+realized state -- not either alone. For MLB/Soccer/Tennis the direction reproduces on the fixture.
 NBA in-game win is a real-corpus measurement (VALIDATION_PENDING for buyers without the full
 private corpus); the fixture's no-improvement result is a SYNTHETIC ANCHOR ARTIFACT, not a
 refutation of the real-data result. No $ edge claimed; edge_claimed = False.
