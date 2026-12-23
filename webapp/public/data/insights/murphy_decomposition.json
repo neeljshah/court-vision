@@ -1,10 +1,10 @@
 {
  "id": "murphy_decomposition",
- "title": "Where the MLB gap lives: information, not calibration",
- "headline_insight": "In MLB the model's reliability is within 0.0022 Brier of the market's, but its resolution trails by 0.0149 -- the shortfall is missing information, not miscalibration.",
- "what_it_means": "A Murphy decomposition splits a Brier score into reliability (are the probabilities honest), resolution (do they separate winners from losers), and an irreducible uncertainty term. The MLB in-game model is almost as well-calibrated as the market (reliability differs by only +0.0022) but separates outcomes less sharply (resolution trails by -0.0149). That means re-scaling the probabilities cannot close the gap -- the market simply knows things the model does not.",
+ "title": "MLB Brier gap to the market: mostly in the resolution component",
+ "headline_insight": "In MLB the model's reliability is within 0.0022 Brier of the market's, but its resolution trails by 0.0149 -- in these 10 bins the observed gap is mostly in resolution, not reliability.",
+ "what_it_means": "A Murphy decomposition splits a Brier score into reliability (are the probabilities honest), resolution (do they separate winners from losers), and an irreducible uncertainty term. The MLB in-game model is almost as well-calibrated as the market (reliability differs by only +0.0022) but separates outcomes less sharply (resolution trails by -0.0149). These are descriptive components. They do not show what causes the gap, and no recalibration method was tested here.",
  "how_to_read": "Each reliability curve plots predicted probability against actual outcome frequency across 10 bins; the closer the curve hugs the diagonal, the more honest the numbers.",
- "why_it_matters": "It pinpoints the MLB deficit as an information problem, not a calibration bug, so the right fix is better inputs (lineups, weather, late news), not recalibration.",
+ "why_it_matters": "It shows that most of the observed MLB gap sits in resolution rather than reliability. It does not establish the cause or which change to the model would help.",
  "caveat": "Soccer behaves differently: its gap is far larger (model Brier 0.332522 vs market 0.195157) and is driven mainly by reliability, which is a calibration problem; its reconstructed Brier (0.366753) also diverges from the direct Brier, a sign the 10-bin decomposition is coarse on the smaller n=4265 soccer corpus.",
  "cited": [
   {"path": "webapp/public/data/showcase/murphy_decomposition.json", "field": "sports.mlb.model_prob.brier", "value": 0.166759},
