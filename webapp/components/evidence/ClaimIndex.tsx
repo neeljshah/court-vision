@@ -24,7 +24,7 @@ export function ClaimIndex({ data }: { data: ClaimIndexData }) {
                   <div className="min-w-0">
                     <div className="text-sm font-medium text-foreground">{c.title}</div>
                     {c.claim && (
-                      <div className="mt-0.5 truncate text-[13px] text-muted-foreground">
+                      <div className="mt-0.5 line-clamp-3 text-[13px] text-muted-foreground sm:line-clamp-1">
                         {c.claim}
                       </div>
                     )}

@@ -1,8 +1,8 @@
 // ReliabilityBins.tsx -- calibration diagram (inline SVG, DESIGN tokens only).
 //
 // Predicted probability (x) vs observed frequency (y), against the 45-degree
-// perfect-calibration ideal (faint dashed). Model bins render amber
-// (--s-model), market bins blue (--s-market); a bin's row count n shows on
+// perfect-calibration ideal (thin grey dashed). Model bins render amber and solid
+// (--s-model), market bins blue and dashed (--s-market); a bin's row count n shows on
 // hover via a native <title> (the only interactivity DESIGN allows).
 //
 // Pure presentational server component: no deps, no recharts, no hooks. Sits
@@ -59,13 +59,20 @@ export function ReliabilityBins({
       .map((b, i) => `${i === 0 ? "M" : "L"}${px(b.p).toFixed(1)},${py(b.y).toFixed(1)}`)
       .join(" ");
 
+  // The label carries the bin values: role="img" hides the per-point titles from screen readers.
+  const values = (["model", "market"] as const)
+    .map((s) => [s, bySource(s)] as const)
+    .filter(([, pts]) => pts.length > 0)
+    .map(([s, pts]) => `${s} ${pts.map((b) => `${b.p.toFixed(2)} predicted, ${b.y.toFixed(2)} observed`).join("; ")}`)
+    .join(". ");
+
   return (
     <svg
       width={width}
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       role="img"
-      aria-label="calibration diagram: predicted probability vs observed frequency"
+      aria-label={`calibration diagram: predicted probability vs observed frequency. ${values}.`}
       className="max-w-full"
     >
       {/* grid + axis ticks */}
@@ -128,7 +135,7 @@ export function ReliabilityBins({
         return (
           <g key={s}>
             {pts.length > 1 && (
-              <path d={line(pts)} fill="none" stroke={SRC_COLOR[s]} strokeWidth={2} />
+              <path d={line(pts)} fill="none" stroke={SRC_COLOR[s]} strokeWidth={2} strokeDasharray={s === "market" ? "6 3" : undefined} />
             )}
             {pts.map((b, i) => (
               <circle

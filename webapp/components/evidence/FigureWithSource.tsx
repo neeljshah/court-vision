@@ -3,6 +3,7 @@
 // tokens only. Images resolve to the staged public tree (img/showcase/<base>) that
 // evidence.server produces, so no C:/Users path can ever render.
 
+import { inline } from "./inline";
 import { ReceiptChip, type ReceiptChipProps } from "@/components/showcase/ReceiptChip";
 
 // Static-export basePath landmine (same as Nav.tsx / lib/fetchHonest.ts): asset
@@ -34,7 +35,7 @@ export function FigureWithSource({
       />
       {(caption || chip) && (
         <figcaption className="flex items-baseline gap-1 border-t border-border px-3 py-2 text-[11px] leading-relaxed text-faint">
-          <span>{caption}</span>
+          <span>{caption ? inline(caption) : null}</span>
           {chip && <ReceiptChip {...chip} />}
         </figcaption>
       )}

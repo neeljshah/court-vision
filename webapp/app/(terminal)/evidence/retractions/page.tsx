@@ -67,7 +67,7 @@ export default function RetractionsPage() {
       </header>
 
       {rows ? (
-        <div className="overflow-x-auto rounded-md border border-border">
+        <div role="region" aria-label="Retraction table, scrolls sideways" tabIndex={0} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary overflow-x-auto rounded-md border border-border">
           <table className="w-full min-w-[720px] border-collapse text-left text-sm">
             <caption className="sr-only">Retired and retracted figures with their replacements</caption>
             <thead className="bg-secondary text-foreground">

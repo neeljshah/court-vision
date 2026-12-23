@@ -10,10 +10,13 @@ import { cn } from "@/lib/utils";
 
 export function ReproduceBlock({
   command,
+  title = "reproduce on a fresh clone",
   note,
   className,
 }: {
   command: string;
+  /** Block heading; say something else when the command cannot run on a public clone. */
+  title?: string;
   note?: string;
   className?: string;
 }) {
@@ -34,7 +37,7 @@ export function ReproduceBlock({
   return (
     <div className={cn("border border-border bg-card", className)}>
       <div className="flex items-center justify-between border-b border-border px-3 py-2">
-        <span className="microlabel">reproduce on a fresh clone</span>
+        <span className="microlabel">{title}</span>
         <button
           type="button"
           onClick={copy}

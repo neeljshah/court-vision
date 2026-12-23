@@ -3,6 +3,7 @@
 // here as a child). Dumb renderer: ClaimPage does the build-time artifact join
 // and hands resolved rows in. Tokens only, honest empty state.
 
+import { inline } from "./inline";
 import { ReceiptChip, type ReceiptChipProps } from "@/components/showcase/ReceiptChip";
 
 export type ReceiptTableRow = {
@@ -10,7 +11,7 @@ export type ReceiptTableRow = {
   label: string;
   /** The receipt value (a number or short proof); optional (2-col tables omit it). */
   value?: string;
-  /** Raw artifact cell text, shown in mono. */
+  /** Artifact cell text (inline markdown), shown in mono. */
   artifact: string;
   /** Receipt chip for the artifact, when it resolves to a staged JSON. */
   chip?: ReceiptChipProps;
@@ -22,13 +23,13 @@ export function ReceiptTable({ rows }: { rows: ReceiptTableRow[] }) {
   const hasLabel = rows.some((r) => r.label);
 
   return (
-    <div className="overflow-x-auto">
+    <div role="region" aria-label="Receipts, scrolls sideways" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="border-b border-border text-left">
-            {hasLabel && <th className="microlabel px-3 py-1.5">claim</th>}
-            {hasValue && <th className="microlabel px-3 py-1.5">receipt</th>}
-            <th className="microlabel px-3 py-1.5">committed artifact</th>
+            {hasLabel && <th scope="col" className="microlabel px-3 py-1.5">claim</th>}
+            {hasValue && <th scope="col" className="microlabel px-3 py-1.5">receipt</th>}
+            <th scope="col" className="microlabel px-3 py-1.5">committed artifact</th>
           </tr>
         </thead>
         <tbody>
@@ -39,16 +40,16 @@ export function ReceiptTable({ rows }: { rows: ReceiptTableRow[] }) {
             >
               {hasLabel && (
                 <td className="px-3 py-1.5 leading-relaxed text-foreground">
-                  {r.label}
+                  {inline(r.label)}
                 </td>
               )}
               {hasValue && (
                 <td className="px-3 py-1.5 font-data tabular-nums text-foreground">
-                  {r.value}
+                  {r.value ? inline(r.value) : null}
                 </td>
               )}
               <td className="px-3 py-1.5 font-data text-[11px] leading-relaxed text-faint">
-                {r.artifact}
+                {inline(r.artifact)}
                 {r.chip && <ReceiptChip {...r.chip} />}
               </td>
             </tr>

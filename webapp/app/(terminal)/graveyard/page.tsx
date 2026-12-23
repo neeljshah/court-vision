@@ -74,7 +74,7 @@ function mergeSports(bySport: Record<string, Survival>): [string, Survival][] {
 }
 
 function Th({ label, raw, right = true }: { label: string; raw: string; right?: boolean }) {
-  return <th className={`microlabel px-3 py-1.5${right ? " text-right" : ""}`} title={raw}>{label}</th>;
+  return <th scope="col" className={`microlabel px-3 py-1.5${right ? " text-right" : ""}`} title={raw}>{label}</th>;
 }
 
 function Bar({ share }: { share: number }) {
@@ -100,7 +100,7 @@ export default function GraveyardPage() {
   const asOf = [honestyChip.asOf, rejectChip.asOf, survivalChip.asOf].find(Boolean)?.slice(0, 10) ?? null;
 
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
       <header>
         <p className="microlabel">honesty / graveyard</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
@@ -119,7 +119,7 @@ export default function GraveyardPage() {
 
       <Panel>
         <PanelHead title="nulls by sport (validation ledgers)" asOf={honesty?.generated_at ?? null} right={<ReceiptChip {...honestyChip} />} />
-        <div className="overflow-x-auto">
+        <div role="region" aria-label="Nulls by sport" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-border text-left">
@@ -153,7 +153,7 @@ export default function GraveyardPage() {
           <div className="p-3 text-sm">
             <div className="flex items-baseline gap-2">
               <span className="text-lg font-semibold text-foreground"><Num>{rejects?.reject_row_count ?? "--"}</Num></span>
-              <span className="text-muted-foreground">REJECT rows</span>
+              <span className="text-muted-foreground">reject or defer rows</span>
             </div>
             <div className="mt-1 font-data text-[11px] text-faint">
               <Num>{rejects?.full_history_row_count ?? "--"}</Num> total verdict rows across all reruns -- <Num>{rejects?.latest_per_signal_graveyard_count ?? "--"}</Num> distinct (sport, signal) currently on a REJECT-family verdict
@@ -175,6 +175,9 @@ export default function GraveyardPage() {
             <div className="mt-1 font-data text-[11px] text-faint">
               <Num>{survival?.overall?.n_confirmed ?? "--"}</Num> confirmed of <Num>{survival?.overall?.n_testable ?? "--"}</Num> testable, <Num>{survival?.overall?.n ?? "--"}</Num> total hypotheses
             </div>
+            <p className="mt-2 text-[11px] leading-relaxed text-faint">
+              The research loop page counts one more, because it includes one claim confirmed only from a stored artifact.
+            </p>
             {survival?.note && <p className="mt-2 text-[11px] leading-relaxed text-faint">{survival.note}</p>}
           </div>
         </Panel>
@@ -182,8 +185,15 @@ export default function GraveyardPage() {
 
       <Panel>
         <PanelHead title="verdicts and gate statuses by type (full history)" />
-        <div className="overflow-x-auto">
+        <div role="region" aria-label="Verdicts and gate statuses by type" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <table className="w-full border-collapse text-sm" data-testid="ledger-by-type">
+            <caption className="sr-only">Verdicts and gate statuses by type, full history</caption>
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className="microlabel px-3 py-1.5 text-left">Verdict or status</th>
+                <th scope="col" className="microlabel px-3 py-1.5 text-right">Rows</th>
+              </tr>
+            </thead>
             <tbody>
               {verdictRows.map(([verdict, count]) => (
                 <tr key={verdict} className="border-b border-border">
@@ -210,7 +220,7 @@ export default function GraveyardPage() {
         <PanelHead title="reject reason categories" />
         <div className="flex flex-col gap-2 p-3">
           {reasonRows.map(([reason, count]) => (
-            <div key={reason} className="grid grid-cols-[10rem_1fr_3rem] items-center gap-3 text-sm">
+            <div key={reason} className="grid grid-cols-[11rem_1fr_3rem] items-center gap-3 text-sm">
               <span className="truncate font-data text-[11px] text-muted-foreground">{reason}</span>
               <Bar share={count / reasonMax} />
               <span className="text-right"><Num>{count}</Num></span>
@@ -222,7 +232,7 @@ export default function GraveyardPage() {
       {survival?.by_sport && (
         <Panel>
           <PanelHead title="survival rate by sport" />
-          <div className="overflow-x-auto">
+          <div role="region" aria-label="Survival rate by sport" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-border text-left">
@@ -248,6 +258,6 @@ export default function GraveyardPage() {
           </div>
         </Panel>
       )}
-    </main>
+    </div>
   );
 }

@@ -10,7 +10,8 @@
 // JSON gets a real receipt chip (as_of/verdict/verified) or an honest pending chip
 // when it was not staged. No dollar-edge language is introduced here.
 
-import * as React from "react";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { notFound } from "next/navigation";
 import { Panel, PanelHead } from "@/components/ui/terminal";
 import { HonestBanner } from "@/components/showcase/HonestBanner";
@@ -24,6 +25,7 @@ import {
 import type { ClaimPageProps } from "@/lib/evidence.server";
 import { ReceiptTable, type ReceiptTableRow } from "./ReceiptTable";
 import { FigureWithSource } from "./FigureWithSource";
+import { inline } from "./inline";
 
 // Resolve a receipt chip from an artifact cell: find the first .json path token,
 // load that staged artifact, and read its honesty header. Missing/unstaged -> an
@@ -37,41 +39,16 @@ function chipForArtifact(cell: string | null): ReceiptChipProps | undefined {
   return receiptChip(loadArtifact(base));
 }
 
-const stripTicks = (s: string) => s.replace(/`/g, "").trim();
-
 // Public origin blob base -- for the honest "see evidence page source" fallback
 // chip when a claim resolves no staged JSON receipt. (Matches RetractionCard.)
-const REPO_BLOB = "https://github.com/neeljshah/court-vision/blob/main/";
+const REPO_BLOB = "https://github.com/neeljshah/court-vision/blob/master/";
 
-// ponytail: a ~30-line markdown-ish renderer, NOT a full parser -- handles the
-// only inline forms the evidence md uses (bold / code / link) plus paragraphs and
-// dash lists. No new dep (react-markdown is not installed and none may be added).
-// Ceiling: nested lists, tables, headings inside a section are not handled; add a
-// real renderer only if the evidence prose grows those.
-export function inline(text: string): React.ReactNode[] {
-  const out: React.ReactNode[] = [];
-  // bold, then code, then link, then single-asterisk emphasis (bold matched
-  // first so ** never falls through to *). em is [^*\n] so it never spans **.
-  const re =
-    /\*\*(.+?)\*\*|`([^`]+?)`|\[([^\]]+?)\]\(([^)]+?)\)|\*([^*\n]+?)\*/g;
-  let last = 0;
-  let k = 0;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text))) {
-    if (m.index > last) out.push(text.slice(last, m.index));
-    if (m[1] != null) out.push(<strong key={k++}>{m[1]}</strong>);
-    else if (m[2] != null) out.push(<code key={k++}>{m[2]}</code>);
-    else if (m[3] != null)
-      out.push(
-        <a key={k++} href={m[4]}>
-          {m[3]}
-        </a>
-      );
-    else out.push(<em key={k++}>{m[5]}</em>);
-    last = re.lastIndex;
-  }
-  if (last < text.length) out.push(text.slice(last));
-  return out;
+// True when a reproduce command names a script or test this repository does not hold (the
+// engine behind some claims is private). Reads "x/y.py" paths and "-m x.y" modules.
+function needsPrivateEngine(command: string): boolean {
+  const paths = command.match(/[\w./-]+\.py\b/g) ?? [];
+  const modules = [...command.matchAll(/-m (scripts\.[\w.]+)/g)].map((m) => `${m[1].replace(/\./g, "/")}.py`);
+  return [...paths, ...modules].some((p) => !existsSync(join(process.cwd(), "..", p)));
 }
 
 // A markdown horizontal rule: a block of only --- / *** / ___ (>=3).
@@ -116,12 +93,13 @@ function Section({ title, md }: { title: string; md: string }) {
 
 export function ClaimPage(props: ClaimPageProps) {
   if (!props.slug) notFound();
+  const privateCommands = needsPrivateEngine(props.reproduce ?? "");
   const pending = props.status === "VALIDATION_PENDING";
 
   const receiptRows: ReceiptTableRow[] = props.receipts.map((r) => ({
     label: r.guarantee,
     value: r.receipt || undefined,
-    artifact: stripTicks(r.artifact),
+    artifact: r.artifact.trim(),
     chip: chipForArtifact(r.artifact),
   }));
   // Fresh-clone / 2-column tables yield no parsed receipts: fall back to the
@@ -130,7 +108,7 @@ export function ClaimPage(props: ClaimPageProps) {
     receiptRows.length === 0
       ? props.citedArtifacts.map((a) => ({
           label: "",
-          artifact: stripTicks(a),
+          artifact: a.trim(),
           chip: chipForArtifact(a),
         }))
       : [];
@@ -165,7 +143,7 @@ export function ClaimPage(props: ClaimPageProps) {
         : fallbackRows;
 
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
       <header className="prose-console">
         <p className="microlabel">evidence / {props.bucket || "claim"}</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
@@ -179,6 +157,13 @@ export function ClaimPage(props: ClaimPageProps) {
       </header>
 
       {pending && <HonestBanner kind="validation_pending" />}
+
+      {props.slug === "mcp-live-demo" && (
+        <p role="note" className="m-0 border border-border bg-card px-3 py-2 text-sm leading-relaxed text-muted-foreground">
+          The MCP server described here ships with the private engine. It is not in the public repository, so
+          the setup steps do not run on a public clone.
+        </p>
+      )}
 
       {props.strongestReceipt.label && (
         <Panel>
@@ -225,12 +210,20 @@ export function ClaimPage(props: ClaimPageProps) {
         <Panel>
           <PanelHead title="reproduce" />
           <div className="p-4">
-            <ReproduceBlock command={props.reproduce} />
+            <ReproduceBlock
+              command={props.reproduce}
+              title={privateCommands ? "commands used" : undefined}
+              note={
+                privateCommands
+                  ? "Some or all of these commands need the private engine, which is not in the public repository. REPRODUCE.md lists the commands that run on a public clone."
+                  : undefined
+              }
+            />
           </div>
         </Panel>
       )}
 
       <HonestBanner kind="no_edge" />
-    </main>
+    </div>
   );
 }

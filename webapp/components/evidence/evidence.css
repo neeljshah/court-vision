@@ -213,5 +213,12 @@ a.ev-chip:hover .ev-chip__status { color: var(--ev-link); }
 .ev-term:focus-within .ev-term__tip { visibility: visible; opacity: 1; }
 .ev-term[data-dismissed] .ev-term__tip { visibility: hidden; opacity: 0; }
 .ev-term__tip b { font-weight: 700; }
+/* Phones and narrow windows: a sheet at the bottom of the screen. An absolute tip anchored
+   mid-line runs past the right edge and widens the page even while hidden; a fixed box adds
+   no scrollable overflow. */
+@media (max-width: 899px) {
+  .ev-term__tip { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto;
+    max-height: 50vh; overflow-y: auto; z-index: 60; }
+}
 @media (prefers-reduced-motion: reduce) { .ev-term__tip { transition: none; } }
 @media print { .ev-term__tip { display: none; } }

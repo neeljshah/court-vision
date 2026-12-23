@@ -54,7 +54,7 @@ export function MurphyBars({
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       role="img"
-      aria-label="Murphy decomposition: reliability, resolution, uncertainty"
+      aria-label={`Murphy decomposition: ${rows.map((r) => `${r.label.toLowerCase()} ${r.value.toFixed(digits)}`).join(", ")}`}
       className="max-w-full"
     >
       {rows.map((r, i) => {

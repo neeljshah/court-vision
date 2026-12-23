@@ -22,7 +22,7 @@ export default function EvidencePage() {
   const index = INDEX;
 
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
       <header>
         <p className="microlabel">evidence / claim index</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
@@ -44,6 +44,6 @@ export default function EvidencePage() {
       ) : (
         <ClaimIndex data={index} />
       )}
-    </main>
+    </div>
   );
 }
