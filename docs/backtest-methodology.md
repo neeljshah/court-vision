@@ -1,4 +1,4 @@
-Status: current as of 2026-04-23.
+Status: a design document written 2026-04-23, with later corrections dated in the text. The engine code, scripts and data files it names are in the private repository and do not run from a public clone; what does run is listed in [REPRODUCE.md](../REPRODUCE.md). No closing-line value has been measured against a Pinnacle close as of 2026-10-19.
 
 # Backtest Methodology
 
@@ -49,7 +49,7 @@ For over/under prop bets, "toward the bet" means the line moved in the direction
 benefits the bettor after the bet was placed.
 
 **Why CLV over ROI.** On 312 settled bets, realized ROI has a standard error of
-~3–4% — it cannot distinguish a 3.8% edge from noise. CLV against Pinnacle's close
+roughly 5% — it cannot distinguish a 3.8% edge from noise. CLV against Pinnacle's close
 is approximately unbiased because Pinnacle's closing line is the best available
 estimate of the game's true probability at tip-off. CLV converges to the edge at
 roughly 5× the rate of ROI on typical bet counts.
@@ -116,7 +116,7 @@ decisions that the backtest cannot replicate.
 
 ## Reproducibility Hashing
 
-Release v0.14.0-80g ships:
+Release v0.14.0-80g (private repository; none of these files is in the public tree, so this check cannot be run from a public clone) contains:
 - `data/release/v0.14/game_list.json` — ordered list of 80 game IDs used in the holdout
 - `data/release/v0.14/seeds.json` — random seeds for Monte Carlo and model training
 - `data/release/v0.14/pod_config.json` — RunPod instance spec used for the CV run

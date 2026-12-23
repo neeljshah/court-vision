@@ -258,7 +258,7 @@ Game clips currently available (24 game directories, excluding `_templates`):
 
 ## 9. PostgreSQL Schema — `database/schema.sql`
 
-Nine tables designed for production-scale storage of all system outputs.
+Twelve core tables designed for production-scale storage of all system outputs.
 
 ```sql
 -- Key table relationships
@@ -384,9 +384,9 @@ Updated continuously during the season:
 
 1. **Shot enrichment gap**: shots across the 24 game directories in `data/games/` have not been enriched with NBA PBP outcomes yet -- requires running `run_clip.py --game-id [id]` on a real game clip. Planned for Phase 6.
 
-2. **Identity resolution**: Jersey OCR resolves ~70% of players per clip in good lighting. Unknown players are tracked with anonymous IDs (`unknown_N`) and linked to rosters manually in `data/player_identity_map.json`.
+2. **Identity resolution**: Jersey OCR resolves some players per clip; the rate has not been measured against labels. Unknown players are tracked with anonymous IDs (`unknown_N`) and linked to rosters manually in `data/player_identity_map.json`.
 
-3. **Court coordinate accuracy**: Current SIFT homography gives +/-12-15 inches spatial accuracy. Phase 2.5 pose estimation (ankle keypoints) will improve this to +/-6-8 inches.
+3. **Court coordinate accuracy**: not measured. The homography outputs court coordinates, but no labelled ground truth exists, so no position accuracy in inches is claimed (see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4).
 
 4. **PBP coverage**: 3,627/3,685 games (98.4%) have play-by-play data. Remaining 58 are preseason games.
 

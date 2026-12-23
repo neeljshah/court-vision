@@ -44,7 +44,7 @@
 
 ## Scoring metrics
 
-- **Brier score** -- mean squared error of probabilistic forecasts (lower = sharper).
+- **Brier score** -- mean squared error of probabilistic forecasts (lower = more accurate).
 - **BSS (Brier Skill Score)** -- Brier improvement vs a baseline (>0 = better than baseline).
 - **ECE (Expected Calibration Error)** -- average gap between predicted and observed probability
   across bins (lower = better calibrated).

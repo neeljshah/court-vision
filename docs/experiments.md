@@ -1,5 +1,7 @@
 # Experiments Log
 
+> Historical log, mostly March 2026. Current numbers live in [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).
+
 This document tracks model experiments, architecture iterations, and their measured results. Each entry records what was tested, the outcome, and what was learned.
 
 ---
@@ -23,7 +25,7 @@ This document tracks model experiments, architecture iterations, and their measu
 
 **Training data:** 2,455 games across 2 seasons (2023-24, 2024-25) (`data/models/win_prob_metrics.json`)
 
-**Validation:** Walk-forward cross-validation (train on t-1 seasons, predict current season)
+**Validation:** single split for the table below
 
 **Results:**
 | Metric | Value |
@@ -36,7 +38,7 @@ This document tracks model experiments, architecture iterations, and their measu
 (Accuracy/Brier per `data/models/win_prob_metrics.json`, current model; Log Loss/AUC-ROC are from the original 2026-03-17 run and have not been re-measured against the current model.)
 
 **Baseline comparison:**
-- Vegas implied probability baseline: ~67.5% (using moneyline as probability)
+- The table above is a single-split result. The 3-fold walk-forward figures are 0.709 accuracy and 0.193 Brier ([winprob_walk_forward_results.json](../results/winprob_walk_forward_results.json)). An earlier market baseline of about 67.5% was listed here with no artifact and on no stated game set, so it is not a comparison with the market
 - Interpretation: matching the devigged close is the honest bar here, not beating it -- see `docs/JOB_EVIDENCE_PACKET.md` for what is currently claimable. CV features (Phase 7) + behavioral features (Phase 4.6) were the planned next steps.
 
 **Top features (SHAP):**
@@ -90,7 +92,9 @@ This document tracks model experiments, architecture iterations, and their measu
 7. Opponent context (opp_def_rtg, opp_pts_allowed_to_position)
 
 **Results:**
-| Model | Walk-forward MAE | R² |
+> **Do not quote the MAE tables in this entry.** These March 2026 figures have not been reproduced. The current per-game holdout MAE is PTS 4.83, REB 1.92, AST 1.39, FG3M 0.89 ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 3).
+
+| Model | MAE as recorded in March 2026 | R² |
 |-------|-----------------|-----|
 | Points | **0.32** | 0.92 |
 | Rebounds | **0.11** | 0.94 |
@@ -145,7 +149,7 @@ This document tracks model experiments, architecture iterations, and their measu
 - momentum_shift_flag, scoring_run_length
 
 **Target:**
-| Model | Current MAE | Target MAE |
+| Model | March 2026 MAE (not reproduced) | Target MAE |
 |-------|------------|-----------|
 | Points | 0.32 | ~0.22 |
 | Rebounds | 0.11 | ~0.07 |
@@ -283,7 +287,7 @@ This document tracks model experiments, architecture iterations, and their measu
 
 **Key fix (ISSUE-022):** Pre-compute `det["deep_emb"]` before the cost matrix loop. Was computing 256-dim embedding per match attempt, causing O(n²) GPU calls.
 
-**Timeline per game type:**
+**Timeline per game type** (these timings do not agree with the frame rates above and have not been re-measured):
 - 30-second clip: ~8 seconds
 - 5-minute clip: ~1.5 minutes
 - 20-minute period: ~6 minutes
@@ -294,6 +298,8 @@ This document tracks model experiments, architecture iterations, and their measu
 ## Tracking Quality
 
 ### EXP-010: Phase 2 Tracking Quality Metrics (2026-03-16)
+
+> These are estimates written down at the time. No labelled ground truth exists, so no accuracy figure in this entry is a validated metric (see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4).
 
 **Baseline (before Phase 2 fixes):**
 - Team separation accuracy: ~45% (all players labeled same team)

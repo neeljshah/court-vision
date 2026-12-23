@@ -1,6 +1,6 @@
 # Data Outputs
 
-All data categories and fields produced by the NBA AI system.
+Data categories and fields the NBA system was designed to produce. This is a design list, not an inventory: several tracking-based items (screen coverage, defensive rotations, passing networks) are not computed today, and basketball tracking has been paused since 2026-09-17. The columns that exist are in [data_schema.md](data_schema.md). The data itself is private.
 
 ---
 

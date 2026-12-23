@@ -1,7 +1,7 @@
 # CourtVision — Prediction Ceiling
 
 > What the system can realistically achieve — by phase, by market, by model.
-> Honest numbers. No inflated projections. All win% at standard -110 vig (break-even = 52.4%).
+> Honest numbers. No inflated projections.
 > The betting "Now" read is **break-even-minus-vig** vs efficient closing lines; the ceiling is
 > **funnel depth + basketball understanding**, not a printed ROI.
 > Cross-links: [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) · [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
@@ -25,7 +25,8 @@ structure** — not a smarter model on existing features.
 
 **Important caveats — read before quoting any number:**
 
-- The honest **Now** read: vs real DK/FD/MGM/Pinnacle closing lines the market is efficient —
+- Basketball tracking has been paused since 2026-09-17, so the CV tiers above are not in progress.
+- The honest **Now** read: vs real DK/FD/MGM closing lines the market is efficient —
   break-even-minus-vig overall. The strongest candidate (assists) was stress-tested then
   **RETRACTED (2026-07-21) as regime-dependent** (broke in playoffs); no ROI/dollar edge is
   claimed anywhere. Honest rejects are the result.
@@ -148,8 +149,8 @@ in retrain. Current SHAP = 0 — these are the ceiling, not the current state.*
 
 ## What This Is NOT
 
-- Not a "65%+ win rate guaranteed" claim. That ceiling requires: CV features validated, 500+
-  signals running, real SGP price capture, and the agentic loop at scale.
+- Not a win-rate claim. No win rate is projected at any tier; the realistic ceiling on existing
+  features and pregame mainlines is to match the close.
 - Not a claim that CLV has been validated. Gate 1 has not been run. No reading exists as
   of 2026-10-19 (the first was planned for Oct 2026).
 - Not a claim that the agentic loop has produced positive results on point features. It
@@ -217,7 +218,7 @@ Polarity bug unpatched ──────────────────►
 kelly_corr matrix empty ─────────────────► Full correlation matrix live
 ```
 
-Every step is an engineering checklist, not a fantasy. The hardest part (validation framework)
+None of these steps is promised to work; each is listed because it is untested. The hardest part (validation framework)
 is already running — and it already correctly caught the inflated numbers.
 
 ---

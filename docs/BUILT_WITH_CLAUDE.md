@@ -4,7 +4,7 @@
 
 > **The system you see was designed by a human and built by a fleet of Claude agents under hard
 > ship-gates.** This document explains that pipeline in depth: who plans, who writes code, how work
-> stays honest, and -- importantly -- why **the running product contains no Claude at all**.
+> stays honest, and -- importantly -- why **no prediction is made by Claude** (an optional chat endpoint in the private API does call it).
 >
 > Navigation: [Index](INDEX.md) - [Home](../README.md)
 
@@ -156,5 +156,5 @@ internal research corpus.
 
 ---
 
-*Claude is the factory, not a runtime dependency. Every prediction number this pipeline produced is
+*Claude is the factory, not part of the prediction path. Every prediction number this pipeline produced is
 calibration / sharpness, never a dollar edge; truth-source [JOB_EVIDENCE_PACKET](JOB_EVIDENCE_PACKET.md).*

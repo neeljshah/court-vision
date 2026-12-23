@@ -18,7 +18,7 @@ Track 1: Broadcast video
         ↓
     src/pipeline/unified_pipeline.py  (YOLO → homography → Kalman+Hungarian → OSNet → EasyOCR)
         ↓
-    data/tracking_data.csv  (~$0.10/game CV cost on consumer RTX 4060)
+    data/tracking_data.csv  (~$0.10/game CV cost on consumer RTX 4060; earlier estimate, not re-measured)
 
 Track 2: Statistical / market data
     nba_api + BBRef + odds scrapers
@@ -38,7 +38,7 @@ inputs but currently carry SHAP importance ≈ 0 in the production prop models
 
 ## Track 1: CV Pipeline from Broadcast Video
 
-**Cost benchmark:** ~$0.10–$0.13 per game on a consumer RTX 4060, versus
+**Cost benchmark:** ~$0.10–$0.13 per game on a consumer RTX 4060 (earlier estimate, not re-measured), versus
 six- or seven-figure annual contracts for Sportradar or Second Spectrum.
 This is the moat thesis: not that broadcast CV is better than optical tracking
 today, but that the cost barrier is dramatically lower.
@@ -57,8 +57,8 @@ today, but that the cost barrier is dramatically lower.
 - Stable tracker slots: ~5–6 per frame on the calibration clip; reliable
   10-player tracking not yet demonstrated on broadcast footage.
 - Player identity: 17,254 rows / 241 games / 252 distinct real NBA player IDs
-  in `data/nba_ai.db cv_features`. Per-player CV attribution is ~4% of
-  production data.
+  in `data/nba_ai.db cv_features`. Per-player CV attribution is only about
+  4% accurate, so these rows are not reliable per-player data.
 - Positional accuracy: output via homography; no ground-truth labels exist,
   so MOTA/IDF1/positional-RMSE are not benchmarked — only self-consistency
   gates.
@@ -128,7 +128,7 @@ is built from 2,214 raw per-game tracking files across three seasons via
 | `src/ingest/ref_stats.py` | Referee assignment feeds | `data/nba/ref_assignments.json` | pace_tendency, foul_rate_tendency |
 | `src/ingest/rest_travel.py` | Static schedule + arena coords | In-memory | rest_days, B2B flag, travel miles |
 | `src/ingest/lineup_data.py` | RotoWire scrape | `data/lineups_<date>.json` | Projected starters |
-| `src/ingest/vegas_lines.py` | The Odds API + DK direct scraper | `data/lines/<date>.csv` | Live props, 15-min TTL |
+| `src/ingest/vegas_lines.py` | The Odds API (abandoned 2026-07-22) + DK direct scraper | `data/lines/<date>.csv` | Live props, 15-min TTL |
 | `src/ingest/prop_line_movement.py` | Line-movement monitor | In-memory | Opening vs closing delta |
 
 ---

@@ -1,10 +1,10 @@
-# Reliability diagram + Murphy Brier decomposition -- the calibration-analysis tool, worked on the *pre-conditioning baseline*
+# Reliability diagram and Murphy Brier decomposition: a worked example on a withdrawn corpus
 
-> **READ-ONLY calibration artifact + methodology demo.** Computed over already-settled (predicted probability, binary outcome) pairs. No model is trained, loaded, or re-predicted here; this only re-scores outcomes that are already final. `edge_claimed = False` -- this is forecaster calibration, not a dollar/ROI/edge claim. A live book sees the same in-game state, so no beat-the-market test applies.
+> **READ-ONLY calibration artifact + methodology demo.** Computed over already-settled (predicted probability, binary outcome) pairs. No model is trained, loaded, or re-predicted here; this only re-scores outcomes that are already final. `edge_claimed = False` -- this is forecaster calibration, not a dollar/ROI/edge claim. On these same 78,986 rows the live market price scores better than the model: Brier 0.2067 against 0.2377, verdict BEHIND ([Gate A-0](evidence/ingame/GATE_A0_2026-09-14.md)).
 
-> **What this diagram is (read this first).** The rows below are the **STATIC pre-conditioning in-game signal** -- the *baseline*, not the shipped forecaster. Its binned Brier (~0.237) sits right at the static MLB baseline (0.241) that [INGAME_PROOF.md](INGAME_PROOF.md) reports, and it is deliberately shown here **uncalibrated on purpose**: the whole point of the in-game conditioning step is to correct exactly this miscalibration, moving MLB Brier 0.241 -> 0.126 (calibration only). So a large gap here is the problem being solved, not a defect in the shipped output. This page exists to demonstrate the reliability/decomposition **tooling** (`scripts/platformkit/calibration_diagram.py`) and to make the baseline's shape legible; read it alongside INGAME_PROOF for the conditional (post-fix) result.
+> **What this diagram is (read this first).** The rows below are the in-game model's probabilities from the joined MLB tick corpus, the same rows that [Gate A-0](evidence/ingame/GATE_A0_2026-09-14.md) scores as the in-game model. The large gaps are that model's calibration error on this corpus. An earlier version of this page called the rows a static pregame baseline that a later step corrects; that was wrong. The 0.241 -> 0.126 result in [INGAME_PROOF.md](INGAME_PROOF.md) is a separate test, scored after innings 3, 5 and 7, and does not describe these rows. This page demonstrates the reliability and decomposition tool (`scripts/platformkit/calibration_diagram.py`, private repository).
 
-**Data it ran on:** local MLB in-game settlement join (`data/cache/ingame_grade_joined/mlb/*.jsonl`, gitignored -- absent from a fresh clone), each row = static model_prob vs realized outcome, `edge_claimed=False`. No committed per-observation win-prob walk-forward arrays exist yet (`results/winprob_walk_forward_results.json` holds only 3-fold summary scalars), so this worked example runs on the real settled baseline corpus; the tool retargets to any `(p, y)` jsonl via `--input` the moment conditional per-obs arrays are committed.
+**Data it ran on:** local MLB in-game settlement join (`data/cache/ingame_grade_joined/mlb/*.jsonl`, gitignored -- absent from a fresh clone), each row = model_prob vs realized outcome, `edge_claimed=False`. No committed per-observation win-prob walk-forward arrays exist yet (`results/winprob_walk_forward_results.json` holds only 3-fold summary scalars), so this worked example runs on the settled tick corpus; the tool retargets to any `(p, y)` jsonl via `--input` the moment conditional per-obs arrays are committed.
 
 **N = 78,986 observations** across 227 settled game files; base rate (outcome mean) = 0.4563.
 
@@ -29,8 +29,6 @@
 
 - **ECE** (n-weighted mean |gap|) = **0.0973**
 - **MCE** (worst-bin |gap|) = **0.2909**
-
-*(Reminder: this is the pre-conditioning baseline. High ECE/MCE here is the miscalibration the in-game conditioning step corrects -- see [INGAME_PROOF.md](INGAME_PROOF.md) for the post-conditioning MLB Brier 0.241 -> 0.126.)*
 
 ## ASCII reliability chart
 

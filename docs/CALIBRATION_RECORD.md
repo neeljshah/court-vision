@@ -60,7 +60,7 @@ Fixture rows (graded): 120 [model-in-corpus]
 
 ## 3. In-game conditioning -- the one measured CALIBRATION win [model in-corpus, real-corpus]
 
-Conditioning the SAME pregame intelligence prior on the realized mid-game state sharpens the win-prob forecaster (lower Brier = sharper). FORECASTER QUALITY / calibration, NOT a $ edge -- a live book also sees the score, so no DM-vs-close applies and edge_claimed stays False. SCOPING: real-PRIVATE-corpus OOS numbers; on the committed SYNTHETIC fixture the NBA row prints no-improvement (a synthetic-anchor artifact, not a refutation). Reproduced by scripts/platformkit/proof_<sport>/ingame_accuracy.py, rolled up in scripts/platformkit/ingame_scoreboard.py.
+Conditioning the SAME pregame intelligence prior on the realized mid-game state sharpens the win-prob forecaster (lower Brier = sharper). FORECASTER QUALITY / calibration, NOT a $ edge -- a live book also sees the score, and where the in-game models were scored against the live market price on the same ticks they were BEHIND it (MLB Brier 0.2377 vs 0.2067 over 227 games, [Gate A-0](evidence/ingame/GATE_A0_2026-09-14.md); on a cleaned corpus of 177 games the gap is +0.0170, 95% CI [0.0083, 0.0254], [S541](evidence/harness/S541_gate_a0_rederive_2026-09-29.md)). edge_claimed stays False. SCOPING: real-PRIVATE-corpus OOS numbers; on the committed SYNTHETIC fixture the NBA row prints no-improvement (a synthetic-anchor artifact, not a refutation). Reproduced by scripts/platformkit/proof_<sport>/ingame_accuracy.py, rolled up in scripts/platformkit/ingame_scoreboard.py.
 
 | sport | checkpoint | static Brier | score-only Brier (rating-blind) | conditional Brier | gain (model-prior share) | source | corpus scope |
 |-------|-----------|--------------|--------------------------------|-------------------|--------------------------|--------|--------------|
@@ -71,7 +71,8 @@ MLB/Soccer/Tennis in-game wins reproduce on the committed fixture; the NBA win i
 
 ## 3a. Per-sport calibration record (consolidated, vs the devigged close)
 
-Pregame calibration/sharpness per sport+market, leak-free OOS, vs the Shin-devigged close
+Pregame calibration/sharpness per sport+market, leak-free OOS, vs the devigged close (the NBA and MLB
+moneyline and soccer O/U 2.5 rows use proportional devig; with Shin devig the NBA close is 0.1666)
 (lower Brier/RMSE = sharper). MATCHES_CLOSE = within sampling noise of the close (the honest
 best case); TRAILS_CLOSE = the 95% CI of the gap lies above 0 (recompute 2026-09-24,
 [DM_RECOMPUTE_2026-09-24.md](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)); BEHIND = a measurable freshness gap (data-bound, not a defect). Source: the

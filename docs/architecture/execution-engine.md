@@ -82,7 +82,7 @@ Current implementation: neither option is coded per-book yet. Only the generic r
 
 | Exchange | API | Adapter | Notes |
 |----------|-----|---------|-------|
-| Kalshi | REST (CFTC-regulated) | Planned (market-data reader exists at `src/venues/kalshi_reader.py`; no execution adapter coded) | Limit orders preferred -- captures maker rebates |
+| Kalshi | REST (CFTC-regulated) | Planned (market-data reader exists at `src/venues/kalshi_reader.py`; no execution adapter coded) | Limit orders preferred -- makers pay a lower fee than takers ([KALSHI_NOTE](../KALSHI_NOTE.md)) |
 | Polymarket | CLOB order placement | Planned (market-data reader exists at `src/venues/polymarket_reader.py`; no execution adapter coded) | USDC; US residents technically prohibited |
 | Sporttrade | Connect Trade REST | Planned | Exchange-model sportsbook |
 | Novig | API (sweepstakes) | Planned | Zero vig; no limiting |
@@ -90,7 +90,7 @@ Current implementation: neither option is coded per-book yet. Only the generic r
 
 ### Kalshi Detail
 
-Kalshi operates as a CFTC-regulated event contract exchange. Player performance contracts are available for some markets (primarily game-level; some player performance). The calibration layer (`CalibrationLayer.win_prob()`) converts stat projections to binary contract prices. Limit orders at FV − half_spread capture maker rebates and reduce effective cost.
+Kalshi operates as a CFTC-regulated event contract exchange. Player performance contracts are available for some markets (primarily game-level; some player performance). The calibration layer (`CalibrationLayer.win_prob()`) converts stat projections to binary contract prices. Limit orders at FV − half_spread pay the lower maker fee when they fill.
 
 Market making on Kalshi: quote at `FV ± half_spread`, where FV is calibrated win probability and half_spread widens under high model uncertainty or detected adverse-selection flow. Kill switch: inventory > 10% bankroll or adverse-selection ratio > 2.0.
 

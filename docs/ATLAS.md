@@ -29,7 +29,7 @@ PNG count in its card directory. The 1,549 total is disk-verified against
 | NBA teams | **30** | all 30 franchises | `docs/img/atlas/nba_teams/` | `.../atlas_nba_teams_manifest.json` | 2026-04-12 |
 | MLB pitching | **61** | 19 pitch types + 30 staffs + 12 counts | `docs/img/atlas/mlb_pitch/` | `.../atlas_mlb_pitch_manifest.json` | 2025-09-28 |
 | MLB batters | **485** | one qualified batter | `docs/img/atlas/mlb_batters/` | `.../atlas_mlb_batters_manifest.json` | 2025-09-28 |
-| Calibration | **26** | game-time checkpoint / prob-band | `docs/img/atlas/calibration/` | `.../atlas_calibration_manifest.json` | 2026-07-23 |
+| Calibration | **26** | game-time checkpoint / prob-band | `docs/img/atlas/calibration/` | `.../atlas_calibration_manifest.json` | 2026-09-16 (images: 2026-07 revision 1) |
 | Tennis (ATP) | **278** | one ATP singles player | `docs/img/atlas/tennis/` | `.../atlas_tennis_manifest.json` | 2026-07-19 corpus |
 | Soccer clubs | **187** | one club | `docs/img/atlas/soccer/` | `.../atlas_soccer_manifest.json` | 2026-07-18 corpus |
 
@@ -166,7 +166,8 @@ rate, and exit velocity / estimated wOBA on contact.
 
 ## Calibration -- 26 cards
 
-Built 2026-07-23 from the in-game checkpoint corpora (MLB moneyline + international soccer). Floor:
+The manifest was rebuilt 2026-09-16 from the segmented in-game checkpoint corpora (MLB moneyline +
+international soccer); the card images are still the withdrawn July 2026 revision 1. Floor:
 **n >= 30 rows per card** (declared, not tuned). Two card types: `time_checkpoint` cards plot the
 model's ECE against the devigged market's ECE at each game-time slice; `prob_band` cards plot the
 realized mean outcome inside a probability band, split by time bucket. This pack is where the
@@ -175,15 +176,15 @@ show it.**
 
 **MLB inning 1**
 ![MLB inning 1 calibration card](img/atlas/calibration/mlb_inning_1.png)
-*n=7646; model ECE 0.1329 vs market ECE 0.0903 -- market better.*
+*Current manifest (revision 2): n=3589; model ECE 0.0768 vs market ECE 0.0716 -- market better. The image above is the withdrawn revision 1 card and shows different numbers.*
 
 **MLB inning 5**
 ![MLB inning 5 calibration card](img/atlas/calibration/mlb_inning_5.png)
-*n=6021; model ECE 0.0363 vs market ECE 0.0486 -- model better here.*
+*Current manifest (revision 2): n=3139; model ECE 0.0891 vs market ECE 0.0355 -- market better. The image above is the withdrawn revision 1 card and shows different numbers.*
 
 **International soccer, minute 0-15**
 ![Soccer minute 0-15 calibration card](img/atlas/calibration/soccer_intl_minute_0_15.png)
-*n=627; model ECE 0.3065 vs market ECE 0.2204 -- market better.*
+*Current manifest (revision 2): n=566; model ECE 0.3369 vs market ECE 0.2573 -- market better. The image above is the withdrawn revision 1 card and shows different numbers.*
 
 > These are ECE (calibration-error) readouts, not accuracy or profit. Showing the buckets where
 > the market wins is the point: it is a backlog map, not an edge claim.
@@ -296,6 +297,8 @@ edge.
 ---
 
 ## Reproduce
+
+The source parquet files are private, so these builders do not run on a public clone.
 
 From the repo root (Python 3.10 local / 3.12 on the pod), each builder reads its parquet, writes
 its PNGs, and rewrites its manifest. Runs are idempotent.

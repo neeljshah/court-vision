@@ -17,12 +17,12 @@ This document records key architectural decisions, the alternatives considered, 
 **Why YOLOv8n:**
 - Detectron2 is not installable on Python 3.10 + PyTorch 2.1. No workaround available.
 - YOLOv8n runs at 5.7 fps on RTX 4060 — sufficient for real-time processing
-- 87% detection accuracy is good enough for tracking; Phase 2.5 upgrades to YOLOv8x (94%)
+- Judged good enough for tracking at the time; detection accuracy was never measured against labels
 - `ultralytics` API is clean: `model(frame, classes=[0], conf=0.35)`
 
 **Tradeoffs:**
-- YOLOv8x would give 94% accuracy but drops to ~3.5 fps
-- YOLOv8n misses ~13% of detections (mostly partial occlusions) — handled by Kalman prediction
+- YOLOv8x was expected to be more accurate but drops to ~3.5 fps
+- YOLOv8n misses some detections (mostly partial occlusions) — handled by Kalman prediction
 
 ---
 
@@ -215,7 +215,7 @@ Layer 7: Live state (current score, fatigue, momentum)    — real-time
 
 ---
 
-### DEC-013: Role player props as primary betting edge (not star props)
+### DEC-013: Look at role player props first (original hypothesis; no edge found)
 
 **Decision:** Focus edge detection on role player props (6-15 pts, 2-5 reb/ast range).
 
@@ -223,7 +223,7 @@ Layer 7: Live state (current score, fatigue, momentum)    — real-time
 - Sportsbooks price star props with heavy sharp money action — lines move to true probability quickly
 - Role player props have wider bid/ask spread and slower line movement
 - Injury-to-star scenarios create massive role player props mispricing (blowout risk, usage shifts)
-- Our spatial CV data (off-ball movement, spacing contribution) is most differentiated for role players — public has no edge here
+- The original thesis was that spatial CV data would help most for role players. That has not been shown: CV features carry about zero weight in the production prop models (SHAP ~0), and every candidate prop edge was rejected or retracted ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4)
 
 ---
 
