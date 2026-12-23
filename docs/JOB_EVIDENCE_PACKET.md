@@ -419,13 +419,16 @@ B_lag cells on 5 or 6 games carry one; those cells are INSUFFICIENT all the same
   descriptive reader, a development population with no interval and no verdict; positive means C
   trails the mid), mlb only and unchanged since 10-14: seal 6abb1a85 4 games, Brier +0.2073 (log loss
   +1.2649); seal 801af61b 3 games, Brier -0.0648 (log loss -0.1665); seal 806fa58a 1 game, Brier
-  +0.0283 (log loss +0.1925). All are INSUFFICIENT. The current seal has 1 of the 30 games its floor
-  needs, and the reader now makes no projection (rate 0 under this seal). nba and soccer have 0
-  C-and-A outcome games.
+  +0.0283 (log loss +0.1925). All are INSUFFICIENT. Seal 806fa58a then had 1 of the 30 games its floor
+  needs, and the reader made no projection (rate 0 under this seal). nba and soccer have 0
+  C-and-A outcome games. **Update:** the cited file was regenerated after the 10-20 rerun. It now reads,
+  for seal 806fa58a, 2 games, Brier +0.0989 (log loss +0.2679), still INSUFFICIENT, with the 30-game
+  floor projected for 2027-05-06; the other two seals are unchanged.
 - Registry arm E (`cumulative/2026-10-22.md`): 967 ticks scored on 10-12 and 401 on 10-13, none
   since. Every E row was refused on 10-14 (`training_class_refused`) and on 10-16
   (`training_history_absent`); 10-19, 10-21 and 10-22 produced 0 E rows, and the 10-20 E step was
-  refused (`caller_policy_not_prospective`, the shallow checkout). All INSUFFICIENT.
+  refused (`caller_policy_not_prospective`, the shallow checkout). All INSUFFICIENT. **Update:** the
+  regenerated file shows 206 E ticks scored on 10-20, from the later rerun.
 
 **Qualification** (from `qualification/<D>.json`; a receipt judges every selected game, served or
 not): **0 PASS of 61 games judged** (10-06 0/3, 10-12 0/8, 10-13 0/14, 10-14 0/6, 10-16 0/13, 10-20
@@ -460,7 +463,7 @@ feed) carry no p50 on any night; the 10-21 NBA ledger matched no play event and 
 UNDERPOWERED (`daily/2026-10-23.md`).
 
 **NBA forward test from 2026-10-20.** The NBA regular season opened 2026-10-20. NBA games were
-served on every scheduled day from 10-07 except 10-19, and NBA is scored under the current seal:
+served on every scheduled day from 10-07 except 10-19, and NBA was scored in this window under the seal then in force:
 `PREREG_2026-10-07.json` (effective 2026-10-07, before the regular season) covers every served sport,
 and the night-10-12 scoreboard holds NBA arm A (the mid) and B_lag cells over 3 games / 3,431 ticks,
 all INSUFFICIENT (`docs/evidence/forward/scoreboard/2026-10-12.json`; readiness audit
