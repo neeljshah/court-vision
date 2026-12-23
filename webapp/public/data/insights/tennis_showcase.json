@@ -10,6 +10,8 @@
   {"path": "webapp/public/data/showcase/tennis_showcase.json", "field": "pregame_prior_cross_corpus.directions.wta_train_atp_test.brier_base", "value": 0.155},
   {"path": "webapp/public/data/showcase/tennis_showcase.json", "field": "pregame_prior_cross_corpus.directions.wta_train_atp_test.brier_prior", "value": 0.1432},
   {"path": "webapp/public/data/showcase/tennis_showcase.json", "field": "pregame_prior_cross_corpus.directions.wta_train_atp_test.brier_delta", "value": 0.01184},
+  {"path": "webapp/public/data/showcase/tennis_showcase.json", "field": "pregame_prior_cross_corpus.directions.atp_train_wta_test.brier_base", "value": 0.1698},
+  {"path": "webapp/public/data/showcase/tennis_showcase.json", "field": "pregame_prior_cross_corpus.directions.atp_train_wta_test.brier_prior", "value": 0.1597},
   {"path": "webapp/public/data/showcase/tennis_showcase.json", "field": "ingame_surface_context.tours.atp.pooled_delta_h1_minus_h0", "value": 0.000121},
   {"path": "webapp/public/data/showcase/tennis_showcase.json", "field": "ingame_surface_context.tours.wta.pooled_delta_h1_minus_h0", "value": 0.002492}
  ],

@@ -1,7 +1,7 @@
 {
  "id": "why_attribution",
  "title": "Why Attribution",
- "headline_insight": "The largest drop between neighbouring groups is in MLB: forecasts of 80 to 100 percent in innings 4-6 came true 96.5 percent of the time (n=1,462), and forecasts of 0 to 20 percent from the 7th inning on came true 6.7 percent of the time (n=2,884), a difference of 0.8985. It compares two groups of forecasts; it does not follow a team. The largest gain, also in MLB, is +0.9259.",
+ "headline_insight": "The largest drop between groups in neighbouring time periods is in MLB: forecasts of 80 to 100 percent in innings 4-6 came true 96.5 percent of the time (n=1,462), and forecasts of 0 to 20 percent from the 7th inning on came true 6.7 percent of the time (n=2,884), a difference of 0.8985. It compares two groups of forecasts; it does not follow a team. The largest gain, also in MLB, is +0.9259.",
  "what_it_means": "Any in-game probability move can be decomposed into the adjacent time-bucket transition it crossed, with impact measured as the difference in realized win rate between the two states rather than an observed frequency. Soccer's largest drop is between the .4-.6 group at minutes 15-30 and the .2-.4 group at minutes 30-45, a difference of -0.775.",
  "how_to_read": "Each row is a transition between consecutive time buckets; the delta is mean_y(B) minus mean_y(A), the realized (calibrated) win rate of each state.",
  "why_it_matters": "It turns a raw probability move into a readable what-changed story anchored to real state transitions.",
