@@ -1,9 +1,9 @@
-# The Hypothesis-to-Verdict Knowledge Engine -- folklore in, pre-registered verdicts out
+# The Hypothesis-to-Verdict Knowledge Engine -- folklore in, recorded verdicts out
 
 > Sports folklore goes in; recorded local verdicts come out; and the nulls are
-> published as first-class results, not buried. The title says "pre-registered", but the public
-> ledgers name no dated pre-registration file for these hypotheses, so read the verdicts as
-> exploratory. The single truth-source for any figure below is
+> published as first-class results, not buried. The public ledgers name no
+> dated pre-registration file for these hypotheses, so read the verdicts as exploratory. The
+> single truth-source for any figure below is
 > [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md) section G. Where a later working-tree
 > recount reads higher than the packet's committed count, both are shown and labeled -- the
 > packet stays the truth-source. No dollar/edge/ROI is claimed anywhere on this page; a NULL is

@@ -105,7 +105,7 @@ The pack is descriptive intelligence only. No betting data, no scraped odds, no 
 ## Why this matters
 
 Fail-closed answer engines are exactly what AI-engineering teams are trying to build right
-now: an LLM that can only relay validated facts, cannot hallucinate a number, and admits when
+now: an LLM that is given only sourced values, is instructed to relay them, and admits when
 it doesn't know. Retrieval-augmented chat usually means "the model paraphrases some documents
 and hopes." This is the harder version -- every tool returns a typed envelope, the model is
 contractually bound to honor the `status`, the numbers carry their own provenance and sample
