@@ -22,7 +22,7 @@ describe("InspectorReadingTrail", () => {
     render(<InspectorReadingTrail id={id} />);
     const trail = screen.getByRole("region", { name: "Reading trail" });
     expect(trail).toHaveClass("inspector-reading-trail");
-    const readFirst = within(trail).getByText(/Read first:/).closest("p");
+    const readFirst = within(trail).getByText(/Start here:/).closest("p");
     const nextQuestion = within(trail).getByText(/Next question:/).closest("p");
     expect(readFirst).not.toBeNull();
     expect(nextQuestion).not.toBeNull();

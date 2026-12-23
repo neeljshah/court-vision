@@ -74,7 +74,7 @@ export function StateReliability({ sports }: { sports: StateReliabilitySport[] }
     </div>
     <p className="sr-scope"><strong>{sportLabel(selected.sport)}</strong>: {number(selected.nForecastObservations - selected.nSkippedNoStateField)} forecast observations across {number(selected.nCells)} cells; {number(selected.nSkippedNoStateField)} more were skipped without a state field.</p>
     <p className="sr-pairing">Matching time and probability labels do not establish paired membership. Model and market support are shown in aligned source grids; their populations can differ.</p>
-    <p className="sr-metric" aria-live="polite">Showing <strong>{metricLabel}</strong> for {sportLabel(selected.sport)}. Signed gap is mean_y minus mean_p; absolute gap is the published calibration_error.</p>
+    <p className="sr-metric" aria-live="polite">Showing <strong>{metricLabel}</strong> for {sportLabel(selected.sport)}. Signed gap is observed frequency minus mean forecast; absolute gap is its size, as published.</p>
     <div className="sr-legend" role="group" aria-label="Grid scales"><span className="sr-legend-gap">Signed gap scale: observed minus forecast</span><span className="sr-legend-support">Support scale: published observation count</span><span className="sr-legend-missing">not published</span></div>
     <div className="sr-grid-layout">{sources.map(source => <SourceGrid key={source.id} sport={selected} source={source.id} metric={metric} />)}</div>
     <StateReliabilityRows key={selected.sport} sport={selected} label={sportLabel(selected.sport)} />

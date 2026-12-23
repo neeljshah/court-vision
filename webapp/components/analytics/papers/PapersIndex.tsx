@@ -59,7 +59,7 @@ export default function PapersIndex({ papers }: { papers: PaperListItem[] }) {
           <Link href="/analytics/players/" prefetch={false}>Players and teams</Link>
           <Link href="/analytics/compare/" prefetch={false}>Compare profiles</Link>
           <Link href="/analytics/lab/" prefetch={false}>Measurement lab</Link>
-          <Link href="/analytics/novel/" prefetch={false}>Experimental metrics</Link>
+          <Link href="/analytics/novel/" prefetch={false}>Experimental measurements</Link>
           <Link href="/analytics/the-loop/" prefetch={false}>Research loop</Link>
         </nav>
       </header>

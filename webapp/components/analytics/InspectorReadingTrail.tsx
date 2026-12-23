@@ -24,7 +24,7 @@ export function InspectorReadingTrail({ id }: { id: string }) {
     <DataIntegrityNotice notices={integrityNotices} moduleIds={inspector.sourceModuleIds} />
     <section className="inspector-reading-trail" aria-label="Reading trail" style={{ margin: "18px 0 26px", paddingTop: 14, borderTop: "1px solid var(--rule)", color: "var(--ink-2)", fontSize: 14 }}>
     <p className="overline">Reading trail</p>
-    {inspector.prerequisiteId ? <p style={{ marginTop: 6 }}>Read first: {prerequisite ? <Link href={prerequisite.href}>{inspector.prerequisite}</Link> : inspector.prerequisite}</p> : null}
+    {inspector.prerequisiteId ? <p style={{ marginTop: 6 }}>Start here: {prerequisite ? <Link href={prerequisite.href}>{inspector.prerequisite}</Link> : inspector.prerequisite}</p> : null}
     {next ? <p style={{ marginTop: 4 }}>Next question: <Link href={next.route}>{inspector.nextQuestion}</Link></p> : null}
     {paper ? <p style={{ marginTop: 4 }}>Read the analysis: <Link href={paper.href}>{paper.title}</Link></p> : null}
     {links.length ? <RelatedReadingLinks links={links} /> : null}
