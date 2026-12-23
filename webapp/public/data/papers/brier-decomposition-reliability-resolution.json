@@ -6,6 +6,7 @@
     "CourtVision research"
   ],
   "date": "2026-09-16",
+  "revised": "2026-12-22",
   "sport": "all",
   "keywords": [
     "Murphy decomposition",
@@ -38,7 +39,7 @@
         {
           "type": "callout",
           "label": "Correction",
-          "text": "2026-12-22: earlier versions named the in-game market reference as the devigged closing price. It is the venue's in-play price on the same tick. No number changed."
+          "text": "2026-12-22: earlier versions named the in-game market reference as the devigged closing price. It is the venue's in-play price on the same tick. They also called a strongly positive skill score against climatology the expected result for any in-game forecast; on soccer_intl that score is negative. No published number changed."
         }
       ]
     },
@@ -61,7 +62,7 @@
         },
         {
           "type": "p",
-          "text": "brier_skill_scores.json reports the same two sports' Brier scores again, this time by game-phase grain, alongside a climatology reference (a constant sport-level base-rate forecast) and the standard skill-score formula BSS = 1 - Brier / Brier_ref. Its honest_note field states plainly that BSS against the market is near or below 0 across sports and checkpoints, and that a strongly positive BSS against climatology is the expected result for any in-game forecast rather than an advantage."
+          "text": "brier_skill_scores.json reports the same two sports' Brier scores again, this time by game-phase grain, alongside a climatology reference (a constant sport-level base-rate forecast) and the standard skill-score formula BSS = 1 - Brier / Brier_ref. Its honest_note field states plainly that BSS against the market is near or below 0 across sports and checkpoints, and that a positive BSS against climatology, as on mlb, is the expected result for an in-game forecast rather than an advantage. On soccer_intl the model scores worse than that constant base-rate guess (BSS vs climatology -0.8569 on 4,265 rows)."
         },
         {
           "type": "p",
@@ -254,7 +255,7 @@
         },
         {
           "type": "p",
-          "text": "The model beats the climatology reference at every grain (+0.0807 early to +0.6209 late), the expected result for any in-game model against a constant base rate, rising through the game because a game in progress is easier to call than one that has not started. Against the market the model loses at every grain by a margin that is now close to flat: -0.1068 early, -0.1133 mid, -0.0918 late. The largest shortfall sits in the middle innings, and the late grain is the smallest of the three."
+          "text": "The model beats the climatology reference at every grain (+0.0807 early to +0.6209 late), the expected result for an in-game model against a constant base rate, rising through the game because a game in progress is easier to call than one that has not started. Against the market the model loses at every grain by a margin that is now close to flat: -0.1068 early, -0.1133 mid, -0.0918 late. The largest shortfall sits in the middle innings, and the late grain is the smallest of the three."
         },
         {
           "type": "p",
@@ -360,6 +361,8 @@
         "sports.mlb.grains.all.brier_market",
         "sports.mlb.grains.all.brier_clim",
         "sports.mlb.grains.all.bss_model_vs_clim",
+        "sports.soccer_intl.grains.all.n",
+        "sports.soccer_intl.grains.all.bss_model_vs_clim",
         "sports.mlb.grains.all.bss_model_vs_market",
         "sports.mlb.grains[\"early(inn1-3)\"].n",
         "sports.mlb.grains[\"early(inn1-3)\"].brier_model",
