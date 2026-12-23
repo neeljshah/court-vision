@@ -55,12 +55,12 @@
   "tennis": {
    "source_parquet": "data/domains/tennis/odds.parquet",
    "n_rows_before_shared": 33952,
-   "note": "stored odds corpora (decade-plus per sport), not a rolling cache"
+   "note": "committed odds corpora (decade-plus per sport), not a rolling cache"
   },
   "soccer": {
    "source_parquet": "data/domains/soccer/odds.parquet",
    "n_rows_before_shared": 16322,
-   "note": "stored odds corpora (decade-plus per sport), not a rolling cache"
+   "note": "committed odds corpora (decade-plus per sport), not a rolling cache"
   }
  },
  "confounds": [

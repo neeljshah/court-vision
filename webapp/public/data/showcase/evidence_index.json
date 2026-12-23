@@ -74,7 +74,7 @@
    "claim": "I don't just report that the market beats my in-game model -- I take my own Brier gap apart into its named components and publish the ranked list of exactly which game states my model handles worst. Two instruments do this:",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/murphy_decomposition.json",
-    "label": "MLB: model Brier 0.1668 is worse than market 0.1510, mostly in the resolution component. International soccer: model Brier 0.3325 is worse than market 0.1952, mostly in the reliability component. The split does not show what causes either gap."
+    "label": "mlb: model Brier 0.1668 is worse than market 0.1510 (gap=+0.0158); driven mainly by resolution (information, not fixable by recalibration) (reliability_gap=+0.0022, resolution_gap=-0.0149). soccer_intl: model Brier 0.3325 is worse than m..."
    },
    "cited_artifacts": [
     "scripts/platformkit/analytics_showcase/out/murphy_decomposition.json",
@@ -223,7 +223,7 @@
    "claim": "We do not hide the cases where the market beats us. We instrument them. Two published analytics answer two honest questions:",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/market_disagreement_profile.json",
-    "label": "Where model and market differ by 0.10 or more, the market was usually closer to the outcome. MLB: the model was closer 19.9% of the time (n=8,530). International soccer: 10.5% of the time (n=2,291)."
+    "label": "mlb: at largest disagreement (>=.10, n=8530), market usually right (model_closer_rate=0.199, model_brier=0.1778 vs market_brier=0.1298). soccer_intl: at largest disagreement (>=.10, n=2291), market usually right (model_closer_rate=0.105,..."
    },
    "cited_artifacts": [
     "scripts/platformkit/analytics_showcase/out/market_disagreement_profile.json",
