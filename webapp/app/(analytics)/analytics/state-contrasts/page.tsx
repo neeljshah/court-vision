@@ -22,7 +22,7 @@ export default function StateContrastsPage() {
       <p className="sc-lede">The published state contrast snapshot is not available in this build.</p>
       <Link href="/analytics/browse/">Browse published modules</Link>
     </> : <>
-    <p className="sc-lede">Select a sport and adjacent time buckets to inspect the published outcome-frequency difference while keeping both underlying populations in view.</p>
+    <p className="sc-lede">Each state is a phase of the game plus the range the model's forecast fell in, such as innings 1-3 with a forecast of 60 to 80 percent. For two neighbouring phases, this page compares how often the forecast outcome actually happened. It uses the model's forecasts only and leaves out states with fewer than 30 observations.</p>
     <InspectorReadingTrail id="state-contrasts" />
     <StateContrasts sports={sports} />
     <div className="sc-receipt"><Receipt sourceArtifact="public/data/showcase/why_attribution.json" label="descriptive_only" verdict="descriptive_only" /></div>
