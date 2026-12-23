@@ -36,7 +36,8 @@ rather than a library demo is that the load-bearing pieces are built from primit
 
 The end result at scale: anonymous tracker slots resolved to real NBA player identities
 across 240-plus games -- **17,254 `cv_features` rows spanning 241 games and 252 distinct
-real NBA player IDs** (counted directly from the local database this session).
+real NBA player IDs** (counted from the private local database; the same
+count is in the evidence packet).
 
 Three limits belong beside that count. Tracking accuracy is not benchmarked, because there are no
 ground-truth labels. The tracker holds about five to six stable identity slots, not ten. The CV

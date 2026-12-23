@@ -132,7 +132,7 @@ system returns a refusal instead of a fabricated curve.
 ## Reproduce
 
 ```
-cd nba-ai-system
+# run from the repository root; the builders read private data, the --check lines are self-checks
 
 # capability matrix (the map)
 python scripts/platformkit/analytics_showcase/player_metric_landscape.py

@@ -24,8 +24,8 @@ modes are first-class outcomes, not bugs:
   pointing the caller at `.claude/rules/no-edge-claims.md`.
 
 Coverage is then measured against the full question space and published *including the
-refusals*. The design goal is not "answer everything" -- it is that a connected LLM
-**cannot fabricate a number**, and the honest gaps are visible and counted.
+refusals*. The design goal is not "answer everything" -- it is that the engine
+**never supplies an unsourced number**, and the honest gaps are visible and counted.
 
 ## How it works
 
@@ -102,10 +102,10 @@ hopes" -- and hopes badly, because nothing stops it rounding a number up, borrow
 figure, or asserting a plausible claim the data never supported. This is the harder version:
 every question resolves to one declared source, every number carries its own provenance and
 sample size, and the three honest failure modes (`not_supported`, `no_data`, `refused`) are
-enforced by the server contract, not a prompt the model can talk itself out of. The
+enforced in what the server returns, not in a prompt. The
 `contract_client` returning identical numbers with no model call proves the guarantee lives in
 the engine, not the model. The transferable engineering is not that the answers are good -- it
-is that a dishonest answer is structurally unavailable, and the coverage gap is measured and
+is that the engine never returns an unsourced answer, and the coverage gap is measured and
 published rather than papered over.
 
 ---

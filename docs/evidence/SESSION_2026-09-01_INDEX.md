@@ -2,7 +2,8 @@
 
 This public-safe master index records validation outcomes and engineering
 receipts from the organization pass. It is not a betting, ROI, or live-money
-claim. Every cited path is tracked at this revision; commit subjects are exact
+claim. Cited paths under `docs/` are public; several code and `domains/` paths are
+in the private repository only; commit subjects are exact
 git-log receipts, with current-session work covered by `git log --oneline -70`.
 
 ## Tracking program
@@ -34,7 +35,7 @@ git-log receipts, with current-session work covered by `git log --oneline -70`.
 | Diebold-Mariano comparison fails closed on incompatible inputs and has no IID fallback. | `scripts/platformkit/eval_gate/dm_test.py` | `e64283034 harden(eval-gate): dm_test fails closed (length check, no iid fallback, t(G-1)) -- golden verdicts unchanged, p widened 0.0453->0.0533; fixtures upgraded to datetime availability; -O subprocess test pinned to repo root` |
 | The in-game baseline is version-locked with a testable record rather than silently redefined. | `scripts/platformkit/ingame/ingame_baseline_lock.py` | `d9bf219fb Harden baseline lock: old delta -0.0343 raw n 268; new delta -0.03425595343964605 n_games 268 ess 907.1138311847325` |
 | Null-ship calibration recorded 0 ships in 200 null runs; the post-hardening report is retained. | `scripts/platformkit/eval_gate/null_ship_calibration.py` | `41595092a test(eval-gate): record post-hardening null revalidation` |
-| Romano-Wolf correction retained documented rejections and found zero survivors in the 85-item retro catalog. | `scripts/platformkit/eval_gate/retro_correction_report.txt` | `e0d079140 feat(eval-gate): Romano-Wolf stepdown multiplicity correction + retro catalog pass -- zero survivors at K=85, every documented REJECT preserved` |
+| Romano-Wolf correction retained documented rejections and found zero survivors in the 60-class catalog, priced at a sweep width of 85. | `scripts/platformkit/eval_gate/retro_correction_report.txt` | `e0d079140 feat(eval-gate): Romano-Wolf stepdown multiplicity correction + retro catalog pass -- zero survivors at K=85, every documented REJECT preserved` |
 | Frozen-odds backtesting has a ledger and composes with redacted inputs; close echoes stay in a labelled side table. | `scripts/platformkit/eval_gate/backtest_runner.py` | `fd1e785c0 fix(eval-gate): backtest runner composes with the leak-contract redaction -- feature parity in states, close-echo via labelled side table` |
 | The frozen backtest ledger is an explicit evaluation artifact, not a performance headline. | `scripts/platformkit/eval_gate/reference_runs/fwer_backtest_ledger.jsonl` | `9e200cbef feat(eval-gate): add frozen odds backtest runner` |
 | Combinatorial purged cross-validation records a PBO estimate as an overfitting diagnostic, never a profit claim. | `scripts/platformkit/cpcv.py` | `15f0d1c34 feat: 10-module parallel build (quant harness + per-sport tracking features) + portable cache paths` |

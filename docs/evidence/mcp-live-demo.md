@@ -1,8 +1,8 @@
 # Connect Your Own Claude to My Forecaster -- Live MCP Demo
 
 > Every number below arrives inside a fail-closed MCP envelope with a verdict, an `n`, a
-> p-value, a `source_artifact`, an `as_of` date, and `edge_claimed: false`. The AI cannot
-> improvise -- it can only relay what the engine returns or say `no_data`. The single
+> p-value, a `source_artifact`, an `as_of` date, and `edge_claimed: false`. The engine
+> returns a sourced value or `no_data`, and the model is instructed to relay it. The single
 > truth-source for any figure is [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md).
 > The three exchanges below were captured live on 2026-07-22 and are quoted verbatim. The MCP
 > server and its installer are in the private repository, so the connection steps at the end do
@@ -17,8 +17,8 @@ agent -- can connect to this system's
 MCP server and get receipt-backed answers. The server does not hand the model a paragraph to
 paraphrase. It hands back a structured envelope: a `status` the model must honor verbatim
 (`ok` / `no_data` / `not_supported` / `refused` / `ambiguous`), a verdict, sample sizes,
-p-values, the exact file the number came from, and the snapshot date. There is no room for
-the model to round up, borrow a stale number, or invent a dollar edge. When the data is
+p-values, the exact file the number came from, and the snapshot date. The
+server controls what its tools return, not what a connected model writes afterwards. When the data is
 absent, the honest answer is `no_data`, and the model is instructed to say so rather than
 fill the gap. Below are three real exchanges. Each one shows a different reason this matters.
 
@@ -32,8 +32,8 @@ Ask: *"does b2b_rest_penalty hold up"*, sport = nba.
 {"status": "ok", "category": "mechanism_effect", "sport": "nba", "source_artifact": "domains/basketball_nba/knowledge/validation_ledger.jsonl", "as_of": "2026-07-16T04:09:44.644893+00:00", "hypothesis": "b2b_rest_penalty", "findings": [{"verdict": "CONFIRMED_LOCAL", "effect_local": -1.73, "n": 4732, "p": 0.005645490426098632, "corpus": "player_boxscores_2024_25_2025_26", "note": "avg margin on 0-rest (-1.41, n=856) vs >=1-day rest (0.32, n=3876)"}, {"verdict": "CONFIRMED_LOCAL", "effect_local": -1.955, "n": 7192, "p": 0.0001174325580081608, "corpus": "player_boxscores_2024_25_2025_26", "note": "avg margin on 0-rest (-1.61, n=1278) vs >=1-day rest (0.35, n=5914)"}], "framing": "LOCAL single-corpus finding(s) -- not a market-beating or causal claim"}
 ```
 
-"Back-to-backs hurt" is basketball folklore. Here it comes back with two independent splits,
-each with its own `n` and `p`, the exact margins on both sides, and the ledger file the
+"Back-to-backs hurt" is basketball folklore. Here it comes back with two ledger rows on the same named
+corpus (the second has more games and is not an independent sample), each with its own `n` and `p`, the exact margins on both sides, and the ledger file the
 finding lives in -- and the envelope's own `framing` field caps the claim at *"LOCAL
 single-corpus finding -- not a market-beating or causal claim."* The engine confirms the
 effect and refuses to let it be inflated into an edge in the same breath.
@@ -111,7 +111,7 @@ and hopes." This is the harder version -- every tool returns a typed envelope, t
 contractually bound to honor the `status`, the numbers carry their own provenance and sample
 size, and the honesty rails (`edge_claimed: false`, the caveat ladder, the market-sharper
 disclosure) are enforced by the server, not the prompt. The demo isn't that the model gives
-good answers. It's that the model *cannot* give a dishonest one -- and when the market beats
+good answers. It's that the engine never supplies an unsourced one -- and when the market beats
 the model, the model is the first to tell you. That fail-closed contract, not any single
 forecast, is the transferable engineering.
 

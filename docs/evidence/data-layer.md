@@ -4,9 +4,9 @@
 > not yet have. The single truth-source for any figure below is
 > [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md) (sections F and G); the full
 > pipeline/cache reference is [docs/DATA.md](../DATA.md). `data/` is local-only and
-> gitignored, so every number here is read from a committed artifact under
-> `scripts/platformkit/analytics_showcase/out/` or a committed builder, never from the
-> private corpora themselves.
+> gitignored, so the Statcast and claims-corpus numbers here are read from committed artifacts under
+> `scripts/platformkit/analytics_showcase/out/`. The matchup-matrix, pipeline and
+> completeness-auditor figures come from private files and cannot be checked on a public clone.
 
 ---
 
@@ -23,7 +23,7 @@ anywhere**, and the artifacts carry that fact in their own metadata.
 
 ## The layer, by the numbers
 
-Each figure below is copied verbatim from a committed artifact; the artifact path is the
+Each figure below is copied verbatim from the artifact it names; the artifact path is the
 receipt.
 
 - **693,037 MLB Statcast pitches** in one season pull, presented as a descriptive coverage
@@ -47,7 +47,7 @@ receipt.
   (e.g. `bbref_advanced_extended.parquet` = **1,470** rows); others are wired but not yet
   armed, and the shipping commits say so explicitly (MiLB StatsAPI and Action Network
   public-splits are marked `PENDING-RESTART` in their own commit messages, not claimed live).
-  Source: `scripts/platformkit/data_frontier/{bbref_advanced,understat_xg,statsbomb_open_full,savant_bat_tracking,milb_statsapi,an_public_splits}.py`.
+  Source: `scripts/platformkit/data_frontier/{bbref_advanced,understat_xg,statsbomb_open_full,savant_bat_tracking,milb_statsapi,an_public_splits}.py` *(private repository)*.
 - **A data-completeness auditor** that measures its own per-attribute/per-window coverage:
   for NBA it audits **61 attributes across 6 windows** over a **505-player** active
   universe and reports **0 all-null attributes**
@@ -90,9 +90,9 @@ edge" into the artifact's metadata. Post-game columns (`home_win`, `target_over2
 
 Because the as-of state is reconstructed from the raw post-game record, a full rebuild
 reproduces the exact pregame feature each entity would have seen at that instant -- which is
-what makes the corpus **walk-forward and truncation-invariant**. The property-based test
-that proves truncation invariance (a feature at time T is byte-identical with or without
-future events) is documented alongside the other leak instruments in
+what makes the corpus **walk-forward and truncation-invariant**. The test
+that checks truncation invariance (the row at one mid-game cut of one game has equal values with
+or without future events) is documented alongside the other leak instruments in
 [leak-instruments.md](leak-instruments.md).
 
 ---

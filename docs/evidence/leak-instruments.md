@@ -34,8 +34,8 @@ exits nonzero when the gap exceeds tolerance, so an overfit fails the build inst
 
 **Truncation-invariance test for streaming features.** Catches in-game lookahead: a feature
 computed at time T that accidentally depends on events after T. The test re-featurizes a
-truncated event stream and asserts the past rows are byte-identical with or without the future
-events present -- a property no leaking feature can satisfy. Path:
+truncated event stream and asserts that the row at one mid-game cut of one game has equal values
+with or without the future events present. Path:
 `tests/test_ingame_leak_free.py`.
 
 **Multi-corpus calibration acceptance gate.** Catches single-window overfit masquerading as a

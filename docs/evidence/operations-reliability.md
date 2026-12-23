@@ -35,7 +35,9 @@ rather than leaving a silent hole in the fleet. Paths: `scripts/daemon_watchdog.
 breaks: a token-bucket rate limiter so an error storm cannot self-DOS the channel; an
 atomic-write dead-letter queue so an alert that fails to send is retried, not dropped; and a
 per-channel circuit breaker so one wedged webhook does not block the others. EventBus-integrated;
-15 tests pass. An alerting layer you cannot trust under load is worse than none.
+15 tests pass. This is code written and unit-tested; the running system does not import it
+([evidence packet](../JOB_EVIDENCE_PACKET.md), the alerting row).
+An alerting layer you cannot trust under load is worse than none.
 
 **A transactional ledger built for concurrent writers.** The paper P&L ledger
 (`src/betting/pnl_ledger.py`, 562 LOC) records positions in *units* -- place, settle, void --
@@ -65,9 +67,9 @@ scraper lag, feed freshness, and drift flags. Path: `api/main.py`.
 The stack above is only worth as much as your ability to know when it breaks, so the capstone is
 a one-command liveness harness: `scripts/platformkit/proof_harness/system_proof.py` composes the
 gates, sentinels, and ledgers into a single health readout. It had a real bug -- a down section
-could still roll up to an overall green. Commit `2eedc37e` ("stop decorative GREEN on
+could still roll up to an overall green. Commit `27f1042fc` ("stop decorative GREEN on
 drift/staleness/empty-registry") is the fix, and the receipt that the fix works is not a green
-checkmark -- it is a red one. A live run on this box this session returned `OVERALL: RED` and
+checkmark -- it is a red one. One recorded live run returned `OVERALL: RED` and
 named exactly what was wrong: 1 of 45 heartbeats RED (`m41_public_splits`), 8 census-drift entries
 plus 1 missing store, and 6 autonomy jobs in PENDING-RESTART. A health readout that cannot turn
 red is decoration; one that names its own failing subsystems is the reliability feature.
@@ -88,11 +90,11 @@ the other paths are private.
 | Reliability component | Failure it makes visible | Path |
 |---|---|---|
 | Watchdog-supervised 9-daemon fleet | Dead daemon left as a silent hole | `scripts/daemon_watchdog.py`, `scripts/daemon_registry.json` |
-| Alerting: token-bucket + dead-letter + circuit breaker | Alert self-DOS / dropped alert / one wedged webhook blocking others | `scripts/execute_loop/L22_alerting.py` |
+| Alerting code, unit-tested but not used by the running system: token-bucket + dead-letter + circuit breaker | Alert self-DOS / dropped alert / one wedged webhook blocking others | `scripts/execute_loop/L22_alerting.py` |
 | Transactional units ledger (locking, stale-lock recovery, atomic writes) | Concurrent-writer corruption, lost row, TOCTOU race | `src/betting/pnl_ledger.py`; race test `scripts/platformkit/test_clv_ledger_io.py` |
 | Ops sentinels (disk / exception-burst / heartbeat / tamper-evidence / wedge-restart) | Disk fills, error storm, stalled loop, guard code tampered | `scripts/platformkit/ops_sentinel/` |
 | Serving layer + kill switch + ops/health dashboard | Drawdown breach, stale feed, drift, going unnoticed | `api/main.py` (`/api/risk/status`, `/health/ops`) |
-| One-command liveness harness (reports RED honestly) | A down subsystem rolling up green | `scripts/platformkit/proof_harness/system_proof.py` (fix `2eedc37e`) |
+| One-command liveness harness (reports RED honestly) | A down subsystem rolling up green | `scripts/platformkit/proof_harness/system_proof.py` (fix `27f1042fc`) |
 | Sanctioned single-PID restart, verified twice | A fleet that cannot come back after a bounce | `scripts/daemon_watchdog.py`; runtime `data/frontend/ops/post_restart_verify.json` (local-only) |
 
 ---

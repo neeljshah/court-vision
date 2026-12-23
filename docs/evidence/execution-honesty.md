@@ -23,7 +23,7 @@ not know rather than dressing a gap as a result.
 ## The discipline mechanics
 
 **Entry timing is efficient, and the policy encodes that.** The entry-timing study
-(`scripts/platformkit/execution/entry_timing/`) tested whether entering a paper position
+(`scripts/platformkit/execution/entry_timing/`, private repository) tested whether entering a paper position
 earlier than the closing tick captures value, on real drift-event data across NBA/MLB
 moneyline, spread, and total (900-1,645 drift events per market). No pre-close horizon shows
 an information edge over the contemporaneous price, so the policy is
@@ -42,13 +42,13 @@ deliberately unwired, and wiring it is a human go-live step. Every test uses
 
 **Settlement truth is hardened, forward-only.** Three integrity gaps in the paper ledger were
 root-caused and fixed without rewriting settled history. (1) A third props settle path never
-stamped `close_source` on 96/96 recent rows -- forward-fixed (`c1417777`). (2) The dedup
+stamped `close_source` on 96/96 recent rows -- forward-fixed (`38b277257`). (2) The dedup
 wrappers checked-then-appended *outside* the lock -- a TOCTOU race -- closed with a shared
 `ledger_lock()` + `append_row_if_new`, proven by a race test that spawns two real OS
-subprocesses racing the same ledger (`099476ac`,
+subprocesses racing the same ledger (`527649af7`,
 `scripts/platformkit/test_clv_ledger_io.py`). (3) A forward-only snapshot-then-diff score-drift
 audit found 76/436 settled MLB rows drifting from the resolver read; those rows are
-quarantine-flagged, not silently re-settled (`0d01a0e7`).
+quarantine-flagged, not silently re-settled (`2e9413ccd`).
 
 **The audit publishes its own nulls.** `paper_execution_audit.json` reports execution-quality
 analytics only: 83 logged paper bets, **all `executed=False`** (zero real fills),
@@ -64,21 +64,23 @@ realized CLV.
 
 | Discipline | What it enforces | Proof artifact | Honest result |
 |---|---|---|---|
-| Entry-timing study | No pre-close horizon beats the contemporaneous price | `scripts/platformkit/execution/entry_timing/` (900-1,645 drift events/market, NBA/MLB ML/spread/total); policy `last_pregame_tick` in `data/frontend/ops/timing_policy.json` (gitignored) | "Efficient on entry timing; enter at the close" |
+| Entry-timing study | No pre-close horizon beats the contemporaneous price | `scripts/platformkit/execution/entry_timing/` (private repository; 900-1,645 drift events/market, NBA/MLB ML/spread/total); policy `last_pregame_tick` in `data/frontend/ops/timing_policy.json` (gitignored) | "Efficient on entry timing; enter at the close" |
 | Double-gated executor | No real order is placeable from the module | `executor/lifecycle.py` header + `mock_exchange.py`, `dryrun.py`, `test_lifecycle.py`; env-flag gate + `live=True` gate + `resolve_exchange()` `NotImplementedError` backstop | "Plumbing proven end-to-end; trigger deliberately removed" |
-| TOCTOU write race closed | Concurrent settle can't double-write or lose a row | `099476ac`; `test_clv_ledger_io.py` (two real OS subprocesses racing the same ledger) | "Race closed and proven, not just asserted" |
-| `close_source` write-path bypass | Every settled row must stamp its close source | `c1417777` (96/96 recent props rows forward-fixed) | "Silent bypass caught; historical rows left honest, not rewritten" |
-| Score-drift audit | Post-settlement drift is flagged, not re-settled | `0d01a0e7` (76/436 settled MLB rows quarantine-flagged) | "Drift surfaced and quarantined; settled history preserved" |
+| TOCTOU write race closed | Concurrent settle can't double-write or lose a row | `527649af7`; `test_clv_ledger_io.py` (two real OS subprocesses racing the same ledger) | "Race closed and proven, not just asserted" |
+| `close_source` write-path bypass | Every settled row must stamp its close source | `38b277257` (96/96 recent props rows forward-fixed) | "Silent bypass caught; historical rows left honest, not rewritten" |
+| Score-drift audit | Post-settlement drift is flagged, not re-settled | `2e9413ccd` (76/436 settled MLB rows quarantine-flagged) | "Drift surfaced and quarantined; settled history preserved" |
 | Self-published nulls | Unmeasurable metrics are recorded as null | `paper_execution_audit.json` (83 rows, 0 fills, `edge_claimed=false`; `realized_clv_pct` null for all 37 settled) | "No close feed = no CLV; the audit says so instead of fabricating" |
 
 ---
 
 ## Reproduce on a fresh clone
 
-These two tests are hermetic (mock exchange + temp ledger) and run on a bare clone:
+Both tests are hermetic (mock exchange + temp ledger). On a bare public clone only the second one
+runs: the first imports a rate-limit module (`scripts/platformkit/odds_provider/`) that is kept in
+the private repository.
 
 ```
-# Proves the executor has no live path (every test uses MockKalshiExchange)
+# Private tree only: proves the executor has no live path (every test uses MockKalshiExchange)
 python -m pytest scripts/platformkit/execution/executor/test_lifecycle.py -q
 
 # Proves the settle race is actually closed (two real OS subprocesses)

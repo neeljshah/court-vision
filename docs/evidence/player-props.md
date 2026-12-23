@@ -47,8 +47,8 @@ labeled pair, each number bound to its own measurement basis, row count, and art
 **The centerpiece rule:** a `4.83` / `0.44` number belongs ONLY with the
 "production holdout, 20,354 rows" label; a `0.515` / `~51K` number belongs ONLY
 with the "walk-forward OOF" label. They are different measurements of the same
-stack, not interchangeable. Both are leak-free and competitive with published
-prop-model benchmarks -- but they are quoted separately, always under their own label.
+stack, not interchangeable. Both are leak-free. Neither is compared here with other published
+prop-model benchmarks. They are quoted separately, always under their own label.
 
 ---
 
@@ -89,13 +89,13 @@ Three guards keep the published numbers honest between retrains:
 
 ## Receipts -- paths
 
-The `src/` and `scripts/` paths and the commit are in the private repository; the packet is public.
+The `src/` and `scripts/` paths are in the private repository; the packet and the commit record are public.
 
 | Claim | Artifact |
 |---|---|
 | 7-stat projection stack + production inference path | `src/prediction/prop_pergame.py` |
 | Production-holdout verify script (0.02 drift-gated exit) | `scripts/verify_production_mae.py` |
-| Train-time-columns fix for the 85-vs-129 crash | commit `eb95e13b8` (2026-07-20) |
+| Train-time-columns fix for the 85-vs-129 crash | commit `90bfa3a39` (2026-07-20) |
 | Self-caught overfit + corrective regularization | `src/prediction/prop_cv_split.py` (lines ~185-186) |
 | Artifact-drift assertion (`n_features_in_` == meta count) | `scripts/audit_oof_prod_fidelity.py`, `scripts/backtest_holdout_wf.py` |
 | Both labeled measurements, with the never-mix rule | `docs/JOB_EVIDENCE_PACKET.md` section 3 |
@@ -115,7 +115,7 @@ per-stat `claim / live / delta / verdict` table and exits `0` when all seven sta
 sit within 0.02 of the published production numbers. Without the models
 (`data/models/` is local-only and gitignored) the script prints a
 documented "nothing to verify" note and exits `0` -- it never fabricates a number to
-fill the gap. The verify script was fixed to run cleanly in commit `eb95e13b8`
+fill the gap. The verify script was fixed to run cleanly in commit `90bfa3a39`
 (2026-07-20), which also re-measured the quickstart MAE table on the grown corpus.
 
 ---

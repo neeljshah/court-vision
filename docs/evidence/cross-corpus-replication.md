@@ -1,5 +1,6 @@
 # Cross-Corpus Replication -- one corpus is an anecdote, two is a finding
 
+> Which effects held on a second, independent corpus, and which did not.
 > The single truth-source for any figure is [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md).
 > Every number on this page is copied verbatim from a committed artifact, cited inline. No
 > $/edge/ROI claim appears here -- these are calibration/effect findings only, and an honest
@@ -11,12 +12,15 @@
 
 A finding that shows up once, on one slice of one corpus, is indistinguishable from a lucky
 calendar window or an overfit grid search. The discipline in this repo is: **a hypothesis is
-not "confirmed" until the same effect, at the same pre-declared bar, reproduces on a second
+not "replicated" until the same effect, at the same pre-declared bar, reproduces on a second
 corpus that is independent of the one it was discovered on** -- a disjoint season, a disjoint
 competition group, a disjoint tour, or a held-out reserve slice. The verdict taxonomy is
 recorded in `scripts/platformkit/analytics_showcase/out/mechanism_survival.json`: only
 `CONFIRMED_LOCAL`, `CONFIRMED_LOCAL_incl_2026_OOS`, and `REPLICATED` count as confirmed;
-`FAILED_REPLICATION` and `ARTIFACT_CONFIRMED` are tested-not-confirmed. Single-fold positives
+`FAILED_REPLICATION` and `ARTIFACT_CONFIRMED` are tested-not-confirmed. That rollup is looser
+than the rule above: of the 129 confirmed rows in the public ledgers, 114 are `CONFIRMED_LOCAL`
+(a local result, not yet replicated), 1 is `CONFIRMED_LOCAL_incl_2026_OOS` and 14 are `REPLICATED`;
+only the last group is marked as meeting the rule. Single-fold positives
 are kept in the ledger and labelled, never quietly dropped.
 
 The strongest example is a **true bidirectional cross-corpus gate**: fit on corpus A, test on

@@ -35,14 +35,14 @@ from forecast quality. As of 2026-09-14, model_prob changes on 8.3 pct of MLB ti
 
 **Static -> conditional calibration (self-improvement, not a market comparison).**
 
-| Sport | static (prior only) | conditional (prior + state) | Honesty label | Source |
+| Sport | static Brier (prior only) | conditional Brier (prior + state; lower is better) | Honesty label | Source |
 |---|---|---|---|---|
-| NBA | higher Brier | lower Brier (improves) | calibration finding, real-corpus OOS, `edge_claimed=False` | `scripts/platformkit/proof_nba/ingame_accuracy.py` |
-| MLB | higher Brier | lower Brier (improves) | calibration finding, real-corpus OOS, `edge_claimed=False` | `scripts/platformkit/proof_mlb/ingame_accuracy.py` |
+| NBA | 0.209 | 0.159 | calibration finding, real-corpus OOS, `edge_claimed=False` | `scripts/platformkit/proof_nba/ingame_accuracy.py` |
+| MLB | 0.241 | 0.126 | calibration finding, real-corpus OOS, `edge_claimed=False` | `scripts/platformkit/proof_mlb/ingame_accuracy.py` |
 
 The packet records these as calibration findings against a static prior (JOB_EVIDENCE_PACKET
-section 2, ML / validation table); they are not in the canonical figure list, so this page states the direction and
-not the size.
+section 2, ML / validation table); the sizes are from
+[INGAME_PROOF.md](../INGAME_PROOF.md).
 
 Most of that lift is *mechanical* -- the scoreboard itself, which anyone watching the game
 (including a live book) gets for free. A three-arm decomposition attributes most of the NBA
@@ -62,7 +62,7 @@ loss where it is powered and underpowered everywhere else -- reported exactly as
 | end_q3 | 0.1233 | 0.1244 | 0.0011 [-0.0028, 0.0052] | 1593 | UNDERPOWERED |
 | q4_under5 | 0.0938 | 0.0957 | 0.0019 [-0.0010, 0.0048] | 1593 | UNDERPOWERED |
 
-Read plainly: at the one checkpoint with enough games to resolve, **the market is sharper
+Read plainly: at the one checkpoint where the interval excludes zero, **the market is sharper
 than my model** (the CI sits entirely below zero). At every later checkpoint the CIs straddle
 zero -- I cannot distinguish the two, so I claim nothing. This is the "market is efficient"
 result, stated where it hurts. The static -> conditional improvement above is

@@ -109,18 +109,18 @@ Source: `scripts/platformkit/analytics_showcase/out/qa_coverage_stats.json`, ove
   resolved `ok`) across **1,307** total stress rows.
 - Full status split across all rows: ok 399, no_data 560, not_supported 42, ambiguous 181,
   **refused 125**, error 0.
-- Per-sport `ok`-rate on answerable questions ranges from soccer (41 of 216) to tennis
-  (89 of 213).
+- Per-sport `ok` counts over all stress rows, answerable or not, range from soccer (41 of 216)
+  to tennis (89 of 213).
 - Of the refusals, **125 rows are `edge_language`** questions -- **0% answered, 100% refused,
   by design** for edge/ROI-shaped prompts.
 
 The headline is deliberately conservative: coverage counts only questions the bank *expected*
 to be answerable (`n_expects_answer_true_ok / n_expects_answer_true`), and excludes rows where
-the correct behavior is a refusal. The majority of the gap to 100% is **deliberate** --
-missing corpora (`no_data`), unsupported sport-category combinations (`not_supported`), and
-intentional edge-language rejection (`refused`) -- not silent wrong answers, of which there
-are zero errors. A system whose honest coverage number is 37% *because it refuses the other
-63% on purpose* is more trustworthy than one that answers everything.
+the correct behavior is a refusal. So the gap to 100% is a real gap:
+547 of the 863 questions the bank expected to be answered did not resolve `ok`. Correct refusals,
+such as edge-language questions, are not in that count, so they do not explain it. The `error`
+count of 0 means no question ended in the `error` status; it is not a check that every answer was
+right. The unanswered questions come back with a status instead of a guess.
 
 ---
 
@@ -130,7 +130,7 @@ Depth in a forecasting system is usually asserted through a headline metric. Thi
 inventories it instead: 23 recorded analytics, a six-figure claims corpus with generated and
 validated volumes reported as separate numbers, a 693,037-pitch base under the MLB metrics, a
 microstructure measurement that discloses its own thinness, and an answer engine whose
-coverage number is honest *because* it refuses on purpose. Every one is a JSON file you can
+coverage number is published with its gaps. Every one is a JSON file you can
 open and a module you can re-run. The full index with per-analytic caveats is
 [docs/ANALYTICS_CATALOG.md](../ANALYTICS_CATALOG.md). None of these four is a new proof, and
 each says so in its own output. The transferable thing is not any single number -- it is that
