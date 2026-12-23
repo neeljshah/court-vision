@@ -58,7 +58,7 @@ export function JulySnapshotBox({ children }: { children?: ReactNode }) {
       </h2>
       <p className="mb-3 text-[12px] text-faint">
         The unit balance, closing-line and bankroll panels came from the July 2026 model snapshot (as of
-        2026-07-16). They are no longer published: the forward record is a count ledger with no unit ledger
+        2026-07-16). This page no longer shows them: the forward record is a count ledger with no unit ledger
         and no closing price per fill{children ? ", so each panel below shows the exporter's reason instead" : ""}.
       </p>
       {children}
