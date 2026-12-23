@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 const ScrollArea = React.forwardRef<
   React.ElementRef<typeof ScrollAreaPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root>
->(({ className, children, ...props }, ref) => (
+>(({ className, children, "aria-label": ariaLabel, ...props }, ref) => (
   <ScrollAreaPrimitive.Root
     ref={ref}
     className={cn("relative overflow-hidden", className)}
@@ -16,7 +16,7 @@ const ScrollArea = React.forwardRef<
   >
     {/* tabIndex: a scrollable viewport must be keyboard reachable (WCAG 2.1.1; axe
         scrollable-region-focusable). Focus ring comes from the global :focus-visible rule. */}
-    <ScrollAreaPrimitive.Viewport className="h-full w-full rounded-[inherit]" tabIndex={0}>
+    <ScrollAreaPrimitive.Viewport className="h-full w-full rounded-[inherit]" tabIndex={0} role="region" aria-label={ariaLabel ?? "Scrollable table"}>
       {children}
     </ScrollAreaPrimitive.Viewport>
     <ScrollBar />
