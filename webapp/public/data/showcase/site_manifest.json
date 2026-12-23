@@ -391,7 +391,7 @@
    "chart_path": "docs/img/micro_closing_decay.png",
    "status": "ok",
    "edge_claimed": false,
-   "as_of": "June to July 2026 (2026-06-19 to 2026-07-17)",
+   "as_of": "2026-06-19 to 2026-07-17",
    "evidence_page": "docs/evidence/true-intelligence.md"
   },
   {
@@ -677,7 +677,7 @@
    "chart_path": "docs/img/reject_graveyard.png",
    "status": "ok",
    "edge_claimed": false,
-   "as_of": "June to July 2026 (2026-06-09 to 2026-07-18)",
+   "as_of": "2026-06-09 to 2026-07-18",
    "evidence_page": "docs/evidence/agent-fleet-direction.md"
   },
   {

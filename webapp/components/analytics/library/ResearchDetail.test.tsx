@@ -220,10 +220,11 @@ describe("ResearchDetail investigation continuity", () => {
     window.history.replaceState(null, "", "?metric=rate&view=distribution&q=Alpha");
     render(<ResearchDetail analysis={analysis} related={[]} />);
     expect(screen.getByRole("button", { name: /^Distribution$/ })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("region", { name: "Measurement summary" })).toHaveTextContent("50%");
+    expect(screen.getByRole("region", { name: "Measurement summary" })).toHaveTextContent("1 / 1");
+    expect(screen.getByRole("region", { name: "Measurement summary" })).not.toHaveTextContent("Median");
     expect(screen.getByRole("region", { name: "Measurement distribution" })).toHaveTextContent("Every measured row has the same value: 50%");
     fireEvent.change(screen.getByRole("textbox", { name: "Search analysis rows" }), { target: { value: "Beta" } });
-    expect(screen.getByRole("region", { name: "Measurement summary" })).toHaveTextContent("25%");
+    expect(screen.getByRole("region", { name: "Measurement distribution" })).toHaveTextContent("Every measured row has the same value: 25%");
     expect(new URLSearchParams(window.location.search).get("view")).toBe("distribution");
   });
 
