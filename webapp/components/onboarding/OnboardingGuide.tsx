@@ -26,8 +26,8 @@ const PAGE_GUIDE: { href: string; label: string; purpose: string }[] = [
     href: "/",
     label: "Home",
     purpose:
-      "The front door: what CourtVision is, the DATA -> ... -> VALIDATION funnel, " +
-      "and the honest headline findings.",
+      "The front door: pregame results against the closing price, the status of the " +
+      "forward paper record, and the in-game scoreboard.",
   },
   {
     href: "/games",
@@ -47,15 +47,15 @@ const PAGE_GUIDE: { href: string; label: string; purpose: string }[] = [
     href: "/paper-trading",
     label: "Paper record",
     purpose:
-      "Every paper fill with its receipt, as counts and contracts. No closing-line " +
+      "Paper fills from the listed nights, as counts and contracts. No closing-line " +
       "reading exists yet. Calibration is the claim; there is no profit claim.",
   },
   {
     href: "/desk/health",
     label: "Desk health",
     purpose:
-      "The gate-verdict ledger (each tested signal's leak-free verdict), freshness, " +
-      "and the night's refusals. A REJECT is a SUCCESS, not a failure.",
+      "The paper desk's recorder heartbeats, host uptime, module self-checks, open issues " +
+      "and nightly steps.",
   },
   {
     href: "/how-it-works",
@@ -82,7 +82,7 @@ const RAILS: { term: string; line: string }[] = [
   },
   {
     term: "Real money: DENY",
-    line: "Paper mode only. Real-money placement is denied by default; vs_close is UNPROVEN where no in-play price exists.",
+    line: "Paper mode only. Real-money placement is denied by default; no signal has been shown to beat the closing price.",
   },
 ];
 

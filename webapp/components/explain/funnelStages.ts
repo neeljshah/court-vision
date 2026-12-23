@@ -46,8 +46,8 @@ export const FUNNEL_STAGE_DETAIL: FunnelStageDetail[] = [
     detail:
       "A signal generator proposes candidate features from the data. Every one is " +
       "run through the same leak-free, walk-forward, cross-corpus gate before it can " +
-      // 0 of 60 typed from docs/JOB_EVIDENCE_PACKET.md line 282.
-      "touch a prediction. 0 of 60 candidate signal classes survived the multiplicity correction -- markets are efficient.",
+      // 0 of 60 typed from the EVIDENCE.md row "Signal discovery".
+      "touch a prediction. 0 of 60 candidate signal classes shipped (verdicts only: per-signal statistics were not archived, so the family-wide test cannot be computed) -- markets are efficient.",
     discipline:
       "A rejected signal is kept as a research note and is not added to the model. " +
       "A recorded rejection is a result, not a failure.",

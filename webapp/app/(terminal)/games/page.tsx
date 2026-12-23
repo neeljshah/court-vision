@@ -16,7 +16,7 @@ import { readManifest } from "@/lib/manifest.server";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 
-const DESCRIPTION = "pregame probabilities, the market surface and in-game calibration per game. Paper units only.";
+const DESCRIPTION = "pregame probabilities and the market surface per game. Paper units only.";
 
 /** The day the published board was captured (demo-data manifest); null on a live build. */
 async function capturedDay(): Promise<string | null> {

@@ -102,7 +102,7 @@ export default function MethodologyPage() {
           the live Kalshi price on the same ticks for MLB and international soccer
           (measured before a join-integrity repair; the MLB verdict survived two
           repairs, the soccer verdict has not been re-established). A recorded null is a result, not a failure. To check a figure, open
-          its receipt chip (each links back here) or run the one-command harness below.
+          its receipt chip or run the one-command harness below.
         </p>
       </header>
 

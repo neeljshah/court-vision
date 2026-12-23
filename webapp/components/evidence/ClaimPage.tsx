@@ -236,11 +236,11 @@ export function ClaimPage(props: ClaimPageProps) {
           <div className="p-4">
             <ReproduceBlock
               command={props.reproduce}
-              title={privateCommands ? "commands used" : undefined}
+              title="commands used"
               note={
                 privateCommands
                   ? "Some or all of these commands need the private engine, which is not in the public repository. REPRODUCE.md lists the commands that run on a public clone."
-                  : undefined
+                  : "Rebuilding a result can also need private data that is not in the public repository. The committed JSON files are the recorded results; REPRODUCE.md lists the commands that run on a public clone."
               }
             />
           </div>
