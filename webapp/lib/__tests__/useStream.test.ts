@@ -38,6 +38,22 @@ describe("useStream -- honest disconnected state", () => {
     expect(result.current.data).toBeNull();
   });
 
+  it("reads the baked file once in a snapshot build and reports one failure as disconnected", async () => {
+    vi.stubEnv("NEXT_PUBLIC_DATA_MODE", "snapshot");
+    vi.resetModules();
+    try {
+      const { useStream: useSnapshotStream } = await import("../useStream");
+      const pollFn = vi.fn().mockResolvedValue({ status: "unavailable", reason: "not in the published snapshot" });
+      const { result } = renderHook(() => useSnapshotStream<{ status: string }>({ pollFn, pollMs: 10 }));
+      await waitFor(() => expect(result.current.mode).toBe("disconnected"), { timeout: 1000 });
+      await new Promise((resolve) => setTimeout(resolve, 60));
+      expect(pollFn).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
+  });
+
   it("recovers to 'poll' once the feed returns real data", async () => {
     let n = 0;
     const pollFn = vi.fn(async () => {

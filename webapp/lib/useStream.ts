@@ -37,7 +37,8 @@ export function useStream<T>(opts: {
     // Track consecutive poll failures so we can flip to an HONEST "disconnected"
     // mode instead of silently presenting a frozen/last-good frame as live.
     let consecutiveFailures = 0;
-    const DISCONNECT_AFTER = 2; // two failed polls in a row -> honest disconnect
+    // Two failed polls in a row -> honest disconnect. A snapshot is read once, so one failure is final.
+    const DISCONNECT_AFTER = isSnapshotMode ? 1 : 2;
 
     // A pollFn may either throw OR resolve to the honest Unavailable sentinel
     // ({status:"unavailable"}). Treat BOTH as a failed poll so a degraded backend
@@ -80,7 +81,8 @@ export function useStream<T>(opts: {
         if (consecutiveFailures >= DISCONNECT_AFTER) setMode("disconnected");
       };
       void tick();
-      pollTimer = setInterval(tick, pollMs);
+      // The baked file never changes: snapshot mode reads it once and sets no interval.
+      if (!isSnapshotMode) pollTimer = setInterval(tick, pollMs);
     };
 
     const startSse = () => {
