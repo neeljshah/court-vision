@@ -21,6 +21,13 @@ describe("validatePaper", () => {
     expect(validatePaper(sample(), artifacts)).toBeNull();
   });
 
+  it("accepts an optional revision date only when it is a date on or after the paper date", () => {
+    expect(validatePaper({ ...sample(), date: "2026-09-16", revised: "2026-09-29" }, artifacts)).toBeNull();
+    for (const revised of ["2026-09-01", "soon", 5]) {
+      expect(validatePaper({ ...sample(), date: "2026-09-16", revised }, artifacts)).toMatch(/revised must be/);
+    }
+  });
+
   it("rejects a paper that uses prohibited vocabulary", () => {
     const paper = sample();
     const sections = paper.sections as Array<{ blocks: unknown[] }>;
