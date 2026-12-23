@@ -49,7 +49,7 @@ export function ForecasterReport({ data }: { data: ForecasterArms }) {
       <header>
         <div style={eye}>The Forecaster</div>
         <h1 className="serif" style={{ color: "var(--ink)", fontSize: "clamp(2.6rem,5.5vw,4rem)", fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1.05 }}>
-          A calibrated engine, measured against itself.
+          In-game forecasts, measured against our own pregame forecast.
         </h1>
         <section aria-label="Reading trail" style={{ borderTop: "1px solid var(--rule)", color: "var(--ink-2)", fontSize: 14, margin: "18px 0 26px", paddingTop: 14 }}>
           <p className="overline">Reading trail</p>
@@ -57,14 +57,17 @@ export function ForecasterReport({ data }: { data: ForecasterArms }) {
           <p style={{ marginTop: 4 }}>Next: <Link href="/analytics/state-reliability/">State reliability</Link></p>
         </section>
         <p style={{ ...lede, fontSize: 18 }}>
-          Published calibration checks for pregame and in-game forecasts. The in-game comparison separates the recorded state contribution from the rating-prior contribution.
+          How much does knowing the score improve our win probability? This page compares three versions of our own forecast for NBA and MLB games. Static uses only the pregame team ratings. Score-only uses only the game state. Combined uses both. Each is graded by Brier score, the mean squared error of the probability, where lower is better.
+        </p>
+        <p style={lede}>
+          This is not a market comparison. Against live market prices the in-game win-probability models are behind on MLB and international soccer; on NBA they are behind at the end of the first quarter and unresolved at the later checkpoints. See the <Link href="/analytics/calibration/">calibration page</Link> and section B of <a href="https://github.com/neeljshah/court-vision/blob/master/EVIDENCE.md">EVIDENCE.md</a>.
         </p>
       </header>
 
       <section style={sec}>
         <div style={eye}>Published in-game calibration comparison</div>
         <h2 style={h2}>{data.measurement?.identity || "not published"}</h2>
-        <p style={lede}>Each result is read from one public artifact. Its original analysis paths are retained in that artifact as provenance text, not as reader links.</p>
+        <p style={lede}>Both results come from one public data file. The analysis scripts it names are not in the public repository. Most of the improvement comes from the score itself, as the method document explains: <a href="https://github.com/neeljshah/court-vision/blob/master/docs/INGAME_PROOF.md">docs/INGAME_PROOF.md</a>.</p>
         {data.arms.length ? (
           <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", marginTop: 24 }}>
             {data.arms.map((arm, index) => <ArmComparison arm={arm} index={index} key={arm.sport || index} />)}
@@ -74,14 +77,17 @@ export function ForecasterReport({ data }: { data: ForecasterArms }) {
 
       <section style={sec}>
         <div style={eye}>Three-arm measurement</div>
-        <h2 style={h2}>Published state-transition summary.</h2>
+        <h2 style={h2}>Where the improvement comes from</h2>
         <div aria-label="In-game conditioning measurements" data-scroll-region tabIndex={0} role="region" style={{ marginTop: 20, overflowX: "auto" }}>
           <table style={{ borderCollapse: "collapse", minWidth: 720, width: "100%" }}>
             <thead><tr><th scope="col" style={th}>Sport</th><th scope="col" style={th}>Static</th><th scope="col" style={th}>Score-only</th><th scope="col" style={th}>Combined</th><th scope="col" style={th}>Mechanical share</th><th scope="col" style={th}>Model-prior share</th><th scope="col" style={th}>Receipt</th></tr></thead>
             <tbody>{data.arms.map((arm, index) => <tr key={`${arm.sport}-${index}`}><th scope="row" style={{ ...td, color: "var(--ink)", fontWeight: 600 }}>{arm.sport || "not published"}</th><td style={td}>{display(arm.static_brier)}</td><td style={td}>{display(arm.score_only_brier)}</td><td style={td}>{display(arm.combined_brier)}</td><td style={td}>{display(arm.mechanical_share, 0)}</td><td style={td}>{display(arm.model_prior_share, 0)}</td><td style={td}><ReceiptLink path={`arms/${index}`} /></td></tr>)}</tbody>
           </table>
         </div>
-        <p className="mono" style={{ color: "var(--ink-3)", fontSize: 11.5, marginTop: 12 }}>As of {display(data.as_of, 0)}. Each displayed field links to the public artifact and its JSON field path.</p>
+        <p className="mono" style={{ color: "var(--ink-3)", fontSize: 11.5, marginTop: 12 }}>As of {display(data.as_of, 0)}. Mechanical share is the part of the improvement that comes from the score alone; model-prior share is what the pregame rating adds on top. A negative change means a lower, better Brier score. All figures are rounded, so subtracting the scores shown can differ from the recorded share by 0.001. Each row links to the public data file it comes from.</p>
+        <p style={lede}>
+          A stricter re-run on 2026-09-04 did not reproduce these exact values: NBA 0.219 / 0.172 / 0.163 on 1,313 games and MLB 0.249 / 0.128 / 0.128 on 23,279 games, in the same column order. The order is the same; the rating prior adds less than shown here. See <a href="https://github.com/neeljshah/court-vision/blob/master/docs/evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md">the re-run record</a>.
+        </p>
       </section>
     </div>
   );
