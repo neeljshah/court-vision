@@ -1,11 +1,11 @@
 {
  "id": "fwd_claim_scoreboard",
- "title": "Forward claim scoreboard: every hypothesis, kept on the books",
+ "title": "Claim scoreboard: 259 hypothesis families checked on past data, nulls kept",
  "headline_insight": "Across 259 claim families 121 are verified, 99 null, 7 retracted, 28 not testable and 4 provisional.",
- "what_it_means": "The system tracks every sport-by-hypothesis family it has ever tested and keeps the failures on the record. Of 259 distinct families, 121 currently sit verified, 99 came back null, 28 were not testable, and 7 were retracted. A grader that only ever confirmed would not be credible; this one lists 106 nulls and retractions beside the 121 verified.",
+ "what_it_means": "This scoreboard covers every sport-by-hypothesis family in the four sport validation ledgers and keeps the failures on the record. It does not include the separate 1,003-row interaction sweep, which the honesty exhibit counts. Of 259 distinct families, 121 currently sit verified, 99 came back null, 28 were not testable, and 7 were retracted. A grader that only ever confirmed would not be credible; this one lists 106 nulls and retractions beside the 121 verified.",
  "how_to_read": "Each row is one sport x hypothesis family, its status is the most recent verdict in the ledger, and 5 families flipped verdict across reruns (e.g. NBA three-in-four fatigue went NULL then CONFIRMED).",
  "why_it_matters": "Keeping nulls, not-testables, and retractions in the same ledger as the confirms is the credibility mechanism, it shows the self-grading is real rather than curated.",
- "caveat": "Current status is just the last ledger entry, and many rows predate run_ts stamping (run_ts is null), so ordering within a family can be undated.",
+ "caveat": "Current status is just the last ledger entry, and many rows predate run_ts stamping (run_ts is null), so ordering within a family can be undated (142 of the 287 ledger rows carry no run time). The tests ran on games already played; this is not a record of claims published first and graded later.",
  "cited": [
   {"path": "webapp/public/data/showcase/fwd_claim_scoreboard.json", "field": "summary.n_families", "value": 259},
   {"path": "webapp/public/data/showcase/fwd_claim_scoreboard.json", "field": "summary.by_status.verified", "value": 121},

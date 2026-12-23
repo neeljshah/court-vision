@@ -5,7 +5,7 @@
  "what_it_means": "Splitting the record by calendar month checks whether the model is stable or drifting. In MLB the model's error was lower in July (ECE 0.1265 to 0.075), but the market improved faster and kept its lead. Two months are not a durable trend. Soccer stayed poor in both months: the model's monthly Brier was 0.3273 in June and 0.3346 in July, against a market at 0.1955 and 0.195.",
  "how_to_read": "Each cell is one sport-month; lower Brier and ECE are better, and the honest comparison is the model row against the market row within the same month.",
  "why_it_matters": "A model whose numbers hold steady across months is trustworthy; one whose numbers sit far from the market in every month (soccer) needs more data before any monthly split can be believed.",
- "caveat": "The June MLB month rests on only n=5030 rows and July soccer on n=3052 rows after segmentation, so the monthly split is thin at both ends.",
+ "caveat": "The monthly split is thin: soccer has 1,213 rows in June and 3,052 in July, and MLB has 5,030 in June against 22,321 in July. Rows within one game are not independent.",
  "cited": [
   {"path": "webapp/public/data/showcase/calibration_over_time.json", "field": "mlb.2026-06.model_ece", "value": 0.1265},
   {"path": "webapp/public/data/showcase/calibration_over_time.json", "field": "mlb.2026-07.model_ece", "value": 0.075},
