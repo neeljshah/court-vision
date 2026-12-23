@@ -17,13 +17,13 @@ Reproduced** -- file the attestation issue template below to make it that.
 ## The four commands
 
 ```bash
-git clone https://github.com/neeljshah/court-vision.git
+git clone --depth 1 https://github.com/neeljshah/court-vision.git
 cd court-vision
 pip install "numpy>=1.24" "pandas>=2.0" "matplotlib>=3.8"
 python scripts/platformkit/analytics_showcase/check_all.py
 ```
 
-Expected output (final two lines; last recorded run as of 2026-09-17,
+Expected output (final two lines; last committed run 2026-10-20, re-run weekly by the proof-harness workflow,
 `scripts/platformkit/analytics_showcase/out/check_all_report.json`):
 
 ```

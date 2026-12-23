@@ -7,12 +7,19 @@ hand-typed. Each row carries its own Registration label: "Retrospective
 it (a historical benchmark run); "Pre-registered (forward)" means the
 checkpoint and verdict rule were declared before the outcome was known (the
 prospective scoreboard). Do not read "ledger" as "every row pre-registered"
--- check the column. This file claims calibration/sharpness only, never a
-dollar edge, ROI, or bankroll result; verdicts include losses
-(MARKET_SHARPER, UNDERPOWERED) exactly as measured. Immutable git history is
+-- check the column. As of the latest batch (2026-07-22) every row is
+retrospective; the forward record since then is in docs/JOB_EVIDENCE_PACKET.md
+section 5 and docs/evidence/forward/. This file claims calibration/sharpness
+only, never a dollar edge, ROI, or bankroll result; verdicts include losses
+(MARKET_SHARPER, UNDERPOWERED) exactly as measured. MODEL_SHARPER_PROVISIONAL
+marks a small-sample retrospective diagnostic, not evidence of market
+outperformance. The mlb and soccer_intl in-game rows use a tick corpus that
+later failed the project's join-integrity check (EVIDENCE.md, sections B and C)
+and have not been re-run on the segmented corpus. Immutable git history is
 the provenance trail: each dated section below is append-only and keyed to a
 content hash of the source artifacts, so re-running the generator never
-duplicates a section.
+duplicates a section. The generator is kept in the private tree; to check a row here, open the
+JSON file named in its last column, which is committed in this repository.
 
 **Navigate:** [Full doc map](docs/INDEX.md) - [Home](README.md) - [Evidence pages](docs/evidence/) - [Glossary](docs/GLOSSARY.md)
 
