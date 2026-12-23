@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
+import mlbSnapshot from "@/public/demo-data/api_predict_mlb.json";
 import nbaSnapshot from "@/public/demo-data/api_predict_nba.json";
 import soccerIntlSnapshot from "@/public/demo-data/api_predict_soccer_intl.json";
 
@@ -117,6 +118,23 @@ describe("Games snapshot labels", () => {
     expect(screen.getAllByTestId("slate-age").map((node) => node.textContent)).toContain(
       soccerIntlSnapshot.generated_at,
     );
+  });
+
+  it("withholds the archived MLB rows whose home and away are reversed, and says so", async () => {
+    getPredict.mockImplementation((sport: string) =>
+      Promise.resolve(sport === "mlb" ? mlbSnapshot : emptyEnvelope(sport)),
+    );
+    bestbets.mockResolvedValue({ status: "unavailable", reason: "no best bets" });
+    const { SlateCards } = await importGames(true);
+
+    render(<SlateCards />);
+    await waitFor(() =>
+      expect(screen.getByText(`${mlbSnapshot.predictions.length - 8} snapshot games`)).toBeInTheDocument(),
+    );
+    expect(screen.getByText(/^8 archived MLB games are not shown: the snapshot lists their home and away teams in reverse\.$/)).toBeInTheDocument();
+    // Ticker SDKC is San Diego at Kansas City; BALHOU is stored the right way round and stays.
+    expect(screen.queryByRole("article", { name: "Kansas City at San Diego" })).toBeNull();
+    expect(screen.getByRole("article", { name: "Baltimore at Houston" })).toBeInTheDocument();
   });
 
   it("renders a transport unavailable response as an error", async () => {

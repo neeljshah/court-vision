@@ -23,8 +23,17 @@ type SportState = {
   env: PredictEnvelope | null;
   edges: Record<string, GameEdge>;
   slate: Slate | null;
+  /** Rows left off the board because their home and away teams are reversed. */
+  withheld?: number;
   err?: string;
 };
+
+/** Archived MLB rows that list home and away in reverse: the ticker is away team then home team. */
+const REVERSED_MLB_IDS = new Set([
+  "KXMLBGAME-26JUL182008SFSEA", "KXMLBGAME-26JUL181610TEXATL", "KXMLBGAME-26JUL181610PITCLE",
+  "KXMLBGAME-26JUL181610SDKC", "KXMLBGAME-26JUL181610STLAZ", "KXMLBGAME-26JUL181610TBBOS",
+  "KXMLBGAME-26JUL181420MINCHC", "KXMLBGAME-26JUL172140WSHATH",
+]);
 
 type PublishedGame = { sport: string; game_id: string };
 
@@ -60,11 +69,13 @@ export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: Pub
         // Predict envelope (matchups + the coherent prediction).
         api.getPredict(sport, signal).then((d) => {
           if (cancelled) return;
+          const kept = isPredictEnvelope(d)
+            ? (d.predictions ?? []).filter((r) => !REVERSED_MLB_IDS.has(r.game_id)) : [];
           setStates((prev) =>
             prev.map((row) =>
               row.sport === sport
                 ? isPredictEnvelope(d)
-                  ? { ...row, env: d, err: undefined }
+                  ? { ...row, env: { ...d, predictions: kept }, withheld: (d.predictions ?? []).length - kept.length, err: undefined }
                   : isUnavailable(d)
                   ? { ...row, err: d.reason }
                   : { ...row, env: d as PredictEnvelope, err: undefined }
@@ -183,7 +194,7 @@ function SportSlate({
   state: SportState;
   publishedGames?: PublishedGame[];
 }) {
-  const { sport, env, edges, slate, err } = state;
+  const { sport, env, edges, slate, withheld, err } = state;
   const label = sportLabel(sport);
 
   let body: React.ReactNode;
@@ -257,6 +268,12 @@ function SportSlate({
           </>
         }
       />
+      {withheld ? (
+        <p role="note" className="border-b border-border px-3 py-2 text-xs text-muted-foreground">
+          {withheld} archived {label} {withheld === 1 ? "game is" : "games are"} not shown: the snapshot
+          lists {withheld === 1 ? "its" : "their"} home and away teams in reverse.
+        </p>
+      ) : null}
       {body}
     </Panel>
   );
