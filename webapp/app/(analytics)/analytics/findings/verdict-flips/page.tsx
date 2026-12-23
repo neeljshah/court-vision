@@ -78,7 +78,7 @@ export default function VerdictFlipsPage() {
         </div>
       ) : null}
       {summary ? (
-        <p style={{ ...lede, fontSize: 13.5, color: "var(--ink-3)", marginTop: 10 }}>{flips.length} published examples changed verdict. Verified means the claim held in our own latest test; most have not been replicated on other data.</p>
+        <p style={{ ...lede, fontSize: 13.5, color: "var(--ink-3)", marginTop: 10 }}>{flips.length} published examples changed verdict. Verified means our own latest test confirmed the claim; most have not been replicated on other data. One verified family is an exception: its verdict, ARTIFACT_CONFIRMED, records that the pattern was an artifact, not a finding.</p>
       ) : null}
 
       <VerdictFlipCases flips={flips} generatedAt={generated_at || undefined} upstreamArtifact={source_artifact || ""} undatedRunCount={undatedRunCount} />
