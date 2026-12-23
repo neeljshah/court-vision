@@ -34,9 +34,9 @@ STORY_SPECS = [
          "The 'serve first in the breaker' myth: no detectable advantage from serve order.",
          "NULL_LOCAL", 1281),
     ]),
-    ("altitude_travel", "Altitude and travel, confirmed", [
+    ("altitude_travel", "Altitude and travel, two gaps that held in our own tests", [
         ("altitude_effect_on_serve_ace_rate",
-         "Altitude lowers ace rate (thinner air behaves differently than folklore predicts).",
+         "The ace rate was lower at venues 500 m or higher (0.0722, n=2,522) than below 500 m (0.0805, n=24,941). This raw gap is not adjusted for court surface or for who played there, so it does not show that altitude is the cause.",
          "CONFIRMED_LOCAL", 27463),
         ("altitude_effect_on_serve_ace_rate__replication_years_2015_2020",
          "Replicates on the 2015-2020 year slice.",
@@ -45,7 +45,7 @@ STORY_SPECS = [
          "Also holds on the 2021-2025 year slice of the same corpus.",
          "REPLICATED", 13134),
         ("long_travel_effect_on_win_prob_partial",
-         "Long travel measurably lowers win probability.",
+         "Players who traveled farther than their opponent won less often, after controlling for ranking difference. The effect is a log-odds coefficient per extra 1,000 miles, not a change in win probability.",
          "CONFIRMED_LOCAL", 26950),
     ]),
 ]
@@ -57,8 +57,8 @@ STORY_SUMMARIES = {
     "tiebreak_myths": ("Two popular tiebreak beliefs -- that some players have a persistent "
                         "tiebreak-clutch skill, and that serving first in the breaker matters -- "
                         "both come back NULL."),
-    "altitude_travel": ("Altitude suppresses serve ace rate and long travel suppresses win "
-                         "probability, both CONFIRMED_LOCAL; the altitude effect carries the label "
+    "altitude_travel": ("The ace rate was lower at high-altitude venues, and players who traveled farther than their opponent "
+                         "won less often, both CONFIRMED_LOCAL; neither result shows a cause; the altitude effect carries the label "
                          "REPLICATED because it held in both year slices of the same corpus (2015-2020 and 2021-2025), not on an outside corpus."),
 }
 
@@ -122,7 +122,7 @@ def compose():
         "stories": stories,
         "confounds": [
             "effect signs are raw directional effects on the stated metric, not "
-            "opponent/surface-adjusted;",
+            "opponent/surface-adjusted (the travel row controls for ranking difference only);",
             "corpora differ (slam point-level 2011-2015 vs match-level 2015-2025); each claim "
             "shows its own corpus;",
             "CONFIRMED/NULL are OUR leak-free verdicts vs an internal baseline -- "

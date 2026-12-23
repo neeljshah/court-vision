@@ -282,7 +282,7 @@
         },
         {
           "type": "p",
-          "text": "Not everything in this file is null, and the two confirmations are not equally supported. Altitude suppresses serve ace rate (CONFIRMED_LOCAL, n=27463, effect -0.0083) and carries two further rows whose verdict field reads REPLICATED, on disjoint year slices (2015-2020: n=14329, effect -0.0078; 2021-2025: n=13134, effect -0.0089). Long travel lowers win probability (CONFIRMED_LOCAL, n=26950, effect -0.0699) and carries no replication row, so it is confirmed locally and nowhere else. The scoreboard that returned four nulls above does confirm elsewhere, and replicates in one of those two places."
+          "text": "Not everything in this file is null, and the two confirmations are not equally supported. The ace rate was lower at venues 500 m or higher, a raw gap not adjusted for court surface (CONFIRMED_LOCAL, n=27463, effect -0.0083) and carries two further rows whose verdict field reads REPLICATED, on disjoint year slices (2015-2020: n=14329, effect -0.0078; 2021-2025: n=13134, effect -0.0089). Players who traveled farther than their opponent won less often after controlling for ranking difference (CONFIRMED_LOCAL, n=26950, effect -0.0699, a log-odds coefficient per extra 1,000 miles) and carries no replication row, so it is confirmed locally and nowhere else. The scoreboard that returned four nulls above does confirm elsewhere, and replicates in one of those two places."
         }
       ]
     },

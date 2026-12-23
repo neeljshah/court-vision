@@ -99,7 +99,7 @@ export default function Home() {
 
       <p className="mt-8 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
         How to check: the headline figures are read from <a href={githubDoc(CANONICAL_PATH)} className="font-data underline underline-offset-2">{CANONICAL_PATH}</a> (recompute memo{" "}
-        <a href={githubDoc("docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md")} className="font-data underline underline-offset-2">docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md</a>). Reproduce the
+        <a href={githubDoc("docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md")} className="font-data underline underline-offset-2">docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md</a>). Run the self-checks behind the
         scoreboard with{" "}
         <span className="font-data">python scripts/platformkit/analytics_showcase/check_all.py</span>{" "}
         ({checks

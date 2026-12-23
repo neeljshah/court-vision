@@ -53,7 +53,7 @@ export function ForecasterReport({ data }: { data: ForecasterArms }) {
         </h1>
         <section aria-label="Reading trail" style={{ borderTop: "1px solid var(--rule)", color: "var(--ink-2)", fontSize: 14, margin: "18px 0 26px", paddingTop: 14 }}>
           <p className="overline">Reading trail</p>
-          <p style={{ marginTop: 6 }}>Read first: <Link href="/analytics/calibration/">Calibration reliability</Link></p>
+          <p style={{ marginTop: 6 }}>Start here: <Link href="/analytics/calibration/">Calibration reliability</Link></p>
           <p style={{ marginTop: 4 }}>Next: <Link href="/analytics/state-reliability/">State reliability</Link></p>
         </section>
         <p style={{ ...lede, fontSize: 18 }}>

@@ -144,8 +144,8 @@ export default function TennisFindingsPage() {
       </div>
 
       <p style={{ ...lede, marginTop: 32 }}>
-        CONFIRMED here means a leak-free accuracy/effect finding against our own
-        baseline. Nulls are published
+        CONFIRMED here means an effect passed a local test on past data; no forecast
+        is scored. Nulls are published
         with equal weight: a myth that fails to show an effect is as valid a
         result as one that confirms.
       </p>

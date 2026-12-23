@@ -92,11 +92,11 @@ def compose():
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "descriptive_only": True,
         "edge_claimed": False,
-        "headline": (f"{len(flipped_families)} claim families changed their verdict when "
-                      "re-tested; here is each mind-change, in sequence."),
-        "method": ("These are our own re-tests: verdict history per claim family "
+        "headline": (f"{len(flipped_families)} claim families have runs with "
+                      "different verdicts; here is each case, in sequence."),
+        "method": ("These are our own runs: verdict history per claim family "
                    "(sport x hypothesis) ordered by run_ts, current status = last entry. A verdict "
-                   "flip means the system re-tested and updated its own earlier claim, on a "
+                   "flip means another run gave a different verdict, on a "
                    "larger, equal or smaller sample -- that is the process working, not a bug."),
         "source_artifact": "scripts/platformkit/analytics_showcase/out/fwd_claim_scoreboard.json",
         "summary": {
@@ -119,7 +119,7 @@ def compose():
             "5 flips is a small, anecdotal set -- this is qualitative case study, not a rate.",
             "run_ts is missing on many history rows, so 'days-lived' is a lower bound and "
             "some flips are undated.",
-            "a flip reflects a re-test, on a larger, equal or smaller sample, NOT that the earlier verdict was "
+            "a flip reflects another run, on a larger, equal or smaller sample, NOT that the earlier verdict was "
             "careless. In the reliever fatigue case the confirmed 2025 result runs the other way: "
             "relievers used at least twice in the last three days (n=118) allowed less, 0.2522 against "
             "0.2964 xwOBA, which the ledger calls a likely selection confound.",

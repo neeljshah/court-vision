@@ -101,7 +101,7 @@ This is a SUCCESS: it means the gate works and the surviving claims can be trust
   through the production inference path by `scripts/verify_production_mae.py`,
   re-measured 2026-07-20; the script fail-closes on >0.02 drift)
 
-These are competitive with published prop-model benchmarks. The separate walk-forward
+These are not compared here with a published prop-model benchmark. The separate walk-forward
 OOF measurement (~51K rows/stat, `data/cache/pregame_oof.parquet`; OOF predictions
 byte-identical to the calibration frame, max abs diff 0.0 over 319,081 rows) reads
 PTS 4.58 / BLK 0.515 with a small consistent PTS under-bias (~-0.45) -- quote it only
@@ -197,7 +197,8 @@ Every item above is evidence of senior validation discipline, not a failure:
 - Found and removed a **Q4 lookahead leak** in the win-prob features; documented it.
 - Caught a **0.79-CV vs 0.06-holdout overfit**; hard-corrected it in
   `src/prediction/prop_cv_split.py`.
-- Ran a **full-season walk-forward + PBP replay** that produced two clean negative results
+- Ran a **full-season walk-forward + PBP replay** that produced two clean negative results (no
+  gain over the close in the first; a win-probability Brier worse than a coin flip, with no market comparison, in the second)
   and documented them.
 - Ran a **4-sport / 6-corpus edge hunt** that caught own full-sample lifts sign-flipping
   out-of-sample -- and published the REJECT table.

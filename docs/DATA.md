@@ -50,7 +50,7 @@ today, but that the cost barrier is dramatically lower.
 | Player court coordinates | (x, y) in feet via perspective homography |
 | Per-track behavioral fields | spacing, velocity, contested-shot proximity |
 | Event detections | shots, fouls, rebounds, turnovers from frame context |
-| Player identity | jersey color + re-ID resolution to real NBA player IDs |
+| Player identity | jersey color + re-ID assignment to NBA player IDs (about 4% accurate per player) |
 
 **Honest CV status (from `docs/KNOWN_LIMITATIONS.md`):**
 

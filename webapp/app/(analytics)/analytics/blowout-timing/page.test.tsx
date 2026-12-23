@@ -14,7 +14,7 @@ describe("BlowoutTimingPage", () => {
     render(<BlowoutTimingPage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "When was the final margin reached for good?" })).toBeInTheDocument();
-    expect(within(screen.getByRole("region", { name: "Reading trail" })).getByText(/Read first:/)).toBeInTheDocument();
+    expect(within(screen.getByRole("region", { name: "Reading trail" })).getByText(/Start here:/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Browse published modules" })).toHaveAttribute("href", expect.stringMatching(/\/analytics\/browse\/?$/));
   });
 

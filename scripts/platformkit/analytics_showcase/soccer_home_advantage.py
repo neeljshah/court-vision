@@ -115,7 +115,7 @@ def build() -> dict:
             "first_date": played["date"].min().strftime("%Y-%m-%d"),
             "last_date": played["date"].max().strftime("%Y-%m-%d"),
             "n_matches_played": int(len(played)),
-            "note": "the full committed international-results corpus (~150 years, 1872-2026), not a rolling cache",
+            "note": "the full stored international-results corpus (~150 years, 1872-2026), not a rolling cache",
         },
         "venue": {"true_home": true_home, "neutral": neutral},
         "hfa_effect": {"goal_diff": hfa_goal_diff, "home_win_rate": hfa_home_win_rate},

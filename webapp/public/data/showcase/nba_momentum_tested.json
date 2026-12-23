@@ -2,8 +2,8 @@
  "generated_at": "2026-07-25T11:13:25.348914+00:00",
  "descriptive_only": true,
  "edge_claimed": false,
- "headline": "Structural fatigue, rest, and clutch effects in the NBA held in our own tests (one, the timeout effect, also replicated) while the individual game-to-game hot/cold carryover shapes (a player's own B2B dip, teammates' shifts when a starter is in foul trouble, rest-differential margin) come back null.",
- "method": "Our own NBA tests, copied from the committed forward-claim scoreboard. This page links no pre-registration file for them, so read them as exploratory. A verdict is a leak-free accuracy/effect finding vs an internal baseline -- never a market-relative or money claim. A NULL is not 'streaks do not exist'; it is 'this shape carried no measurable signal past the baseline'.",
+ "headline": "Structural fatigue, rest, and clutch effects in the NBA held in our own tests (one, the timeout effect, also replicated) while five other tests (among them a player's own B2B dip, teammates' shifts when a starter is in foul trouble, rest-differential margin) come back null.",
+ "method": "Our own NBA tests, copied from the committed forward-claim scoreboard. This page links no pre-registration file for them, so read them as exploratory. A verdict says whether an effect passed a local test on past data; no forecast is scored. It is never a market-relative or money claim. A NULL is not 'streaks do not exist'; it is 'this shape carried no measurable signal past the baseline'.",
  "source_artifact": "scripts/platformkit/analytics_showcase/out/fwd_claim_scoreboard.json",
  "groups": [
   {
@@ -71,8 +71,8 @@
   },
   {
    "key": "null",
-   "title": "The hot/cold carryover shapes that came back null",
-   "summary": "The individual game-to-game 'streak' shapes -- a player's own B2B shooting efficiency, foul trouble shifting his teammates' efficiency or shot rate, rest differential, or B2B interacting with starter minutes -- carry no measurable signal past our baseline. NULL here means 'no signal past baseline,' not 'streaks are impossible.'",
+   "title": "Effects that came back null",
+   "summary": "The five null tests -- a player's own B2B shooting efficiency, foul trouble shifting his teammates' efficiency or shot rate, rest differential, or B2B interacting with starter minutes -- carry no measurable signal past our baseline. NULL here means 'no signal past baseline,' not 'streaks are impossible.'",
    "claims": [
     {
      "hypothesis": "player_b2b_scoring_dip",

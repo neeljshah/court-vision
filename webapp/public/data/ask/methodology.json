@@ -313,7 +313,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "By recorded reason category the largest is the as-of reclaim sweep at 510 rows -- signals killed when recomputed with strictly as-of information -- followed by prescreen delta 20, walk-forward ablation 18, seed stability 17, calibration-only-unproven 13, discovered transform 10, sealed holdout 8, conformal width 7 and cross-corpus adjudication 6.",
+    "answer": "By recorded reason category the largest is the as-of reclaim sweep at 510 rows -- repeated re-tests of the same candidates using only data available at the time -- followed by prescreen delta 20, walk-forward ablation 18, seed stability 17, calibration-only-unproven 13, discovered transform 10, sealed holdout 8, conformal width 7 and cross-corpus adjudication 6.",
     "source_artifact": "webapp/public/data/showcase/reject_graveyard.json",
     "as_of": "unknown"
    },

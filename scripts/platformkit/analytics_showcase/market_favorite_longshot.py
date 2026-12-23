@@ -127,7 +127,7 @@ def build() -> dict:
         "grades": "the closing price, not our model",
         "sports": {"tennis": tennis, "mlb": mlb},
         "observation_window": {
-            "note": "committed odds corpora (decade-plus per sport), not a rolling cache; pregame closing prices",
+            "note": "stored odds corpora (decade-plus per sport), not a rolling cache; pregame closing prices",
         },
         "confounds": CONFOUNDS,
         "receipt": {

@@ -199,7 +199,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Four modules and an explainer. /analytics/m/calibration_by_market_type splits it by market, /analytics/m/calibration_over_time and /analytics/m/calibration_stability cover drift, /analytics/m/state_conditioned_calibration conditions on game state, and /analytics/explainers/what-calibration-means explains why the market is the benchmark. Calibration checkpoints also have their own atlas pack at /analytics/players/#calibration.",
+    "answer": "Four modules and an explainer. /analytics/m/calibration_by_market_type splits it by market, /analytics/m/calibration_over_time compares two month groups, /analytics/m/calibration_stability puts game-resampled intervals on the reliability bins, /analytics/m/state_conditioned_calibration conditions on game state, and /analytics/explainers/what-calibration-means explains why the market is the benchmark. Calibration checkpoints also have their own atlas pack at /analytics/players/#calibration.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
     "as_of": "unknown"
    },
@@ -295,7 +295,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Two modules that disagree with each other, which is the interesting part: /analytics/m/cf_star_removal is the Elo on/off counterfactual and /analytics/m/ctx_lineup_proxy is the raw with/without split. Across 30 teams they name the same most-indispensable player only once, at an agree rate of 0.0333. /analytics/m/on_off_showcase covers the underlying on/off data.",
+    "answer": "Two modules that disagree with each other, which is the interesting part: /analytics/m/cf_star_removal is the Elo on/off counterfactual and /analytics/m/ctx_lineup_proxy is the raw with/without split. Across 30 teams they give the same player the largest gap only once, at an agree rate of 0.0333. /analytics/m/on_off_showcase covers the underlying on/off data.",
     "source_artifact": "webapp/public/data/showcase/novel_load_bearing_index.json",
     "as_of": "unknown"
    },
@@ -732,7 +732,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "On the module page itself. Each of the 77 entries in the manifest records its output path, chart path, status, descriptive flag and as-of, so /analytics/m/<id> can name the exact artifact a number came from. Modules whose computation does not stamp a date record a null as-of rather than inventing one.",
+    "answer": "On the module page itself. Each of the 77 entries in the manifest records its output path, chart path, status, edge_claimed flag and as-of, so /analytics/m/<id> can name the exact artifact a number came from. Modules whose computation does not stamp a date record a null as-of rather than inventing one.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },

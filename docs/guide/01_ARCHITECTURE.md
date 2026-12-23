@@ -336,9 +336,9 @@ The following calibration numbers are from `docs/PLATFORM.md` and
 | Sport | Result | Corpus |
 |---|---|---|
 | NBA (end Q1/Q2/Q3) | 0.209 -> 0.159 | real-corpus; VALIDATION_PENDING on fixture |
-| MLB (inning 3/5/7) | 0.241 -> 0.126 | reproduces on committed fixture |
-| Soccer 1X2 (half-time) | 0.626 -> 0.502 | reproduces on committed fixture |
-| Tennis (after set 1) | 0.219 -> 0.151 | reproduces on committed fixture |
+| MLB (inning 3/5/7) | 0.241 -> 0.126 | direction reproduces on the fixture |
+| Soccer 1X2 (half-time) | 0.626 -> 0.502 | direction reproduces on the fixture |
+| Tennis (after set 1) | 0.219 -> 0.151 | direction reproduces on the fixture |
 
 The thesis: pregame matches (NBA moneyline) or trails (MLB moneyline, soccer O/U 2.5) the efficient close.
 In-game conditioning is the one measured calibration gain, against a static pregame prior; against the live market price, measured on MLB and soccer, it is behind. It works by fusing

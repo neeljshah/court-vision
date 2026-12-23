@@ -28,7 +28,7 @@ All figures in this opening are from the audited
 | Check | What the record says | Why it matters |
 |---|---|---|
 | Same-night red-team hardening | 0/200 null ships; echo attackers blocked | A green-looking result is not accepted until adversarial controls fail to reproduce it. |
-| Multiplicity correction | 0 of 60 candidate signal classes survive (`scripts/platformkit/eval_gate/spa_catalog_report.txt`: `catalog_signals_on_disk=60`, `documented_retro_survivors=0`); the complete set is published as the honest graveyard | Discovery volume does not become evidence by repetition. |
+| Multiplicity correction | 0 of 60 candidate signal classes shipped; the family-wide test cannot be computed because the per-signal statistics were not archived (`scripts/platformkit/eval_gate/spa_catalog_report.txt`: `catalog_signals_on_disk=60`, `documented_retro_survivors=0`); the complete set is published as the honest graveyard | Discovery volume does not become evidence by repetition. |
 | Self-falsification | Two impossibility claims were falsified by our own adversarial checks | The evidence trail records both counterexamples and retractions rather than preserving a convenient theory. |
 
 ## Demos
@@ -306,7 +306,7 @@ decorative green.
 On top of the funnel sits an **answer-engine oracle**: a "what affects what" **effect
 graph** (555 nodes / 296 edges across NBA, MLB, soccer, and tennis; counted before a ledger
 repair that found 94 of the 296 edges were duplicates, and not recounted here) built entirely from
-rows the knowledge engine already adjudicated -- zero new statistics computed, only
+rows the knowledge engine already adjudicated (count taken before a ledger repair that found 94 of the 296 edges were duplicates; not recounted here) -- zero new statistics computed, only
 labeled and linked -- plus a **resolver registry** that maps every supported question
 type to exactly one deterministic source and REFUSES anything unregistered rather than
 improvising a plausible-sounding answer. The knowledge engine is drained across all 4 sports:
@@ -410,7 +410,7 @@ python -m scripts.platformkit.ingame_scoreboard        --corpus tests/fixtures/p
   retired a market-follow ROI artifact, a Q4 look-ahead leak, and an L5-proxy ceiling mislabeled
   as edge. Building the instrument that refutes your own claims is the strongest signal here.
 - **A units number is never shown without its gate.** The paper-execution stack's **greenlight
-  gate** evaluates every channel against seven pre-registered criteria (sample size in both
+  gate** evaluates every channel against seven fixed criteria (sample size in both
   independent halves, both-halves profitability, CLV significance, after-cost units, trust +
   eval-gate honesty, excess win rate) and writes a fail-closed RED/AMBER/GREEN verdict nightly --
   RED, never a bare pass, on any missing or stale input. Fills are priced against real captured
@@ -457,7 +457,7 @@ beating the close / a CV predictive moat (CV SHAP ~ 0 in production today).
 
 The platform grew out of **CourtVision**, an NBA broadcast-video CV pipeline (YOLOv8n detection ->
 SIFT homography -> Kalman + Hungarian tracking -> OSNet re-ID -> EasyOCR -> EventDetector) that
-turns a raw broadcast into court-coordinate data at ~$0.10-0.13 / full game on one consumer GPU.
+turns a raw broadcast into court-coordinate data at ~$0.10-0.13 / full game on one consumer GPU (an earlier estimate, not re-measured).
 It is where the validation machinery came from -- but it is lineage, not the product: the
 CV-derived features carry ~0 measured predictive value today (SHAP ~ 0), and are not sold as an
 edge. Full audited account: [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2;

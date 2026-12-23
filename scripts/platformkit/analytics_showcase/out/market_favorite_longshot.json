@@ -115,7 +115,7 @@
   }
  },
  "observation_window": {
-  "note": "committed odds corpora (decade-plus per sport), not a rolling cache; pregame closing prices"
+  "note": "stored odds corpora (decade-plus per sport), not a rolling cache; pregame closing prices"
  },
  "confounds": [
   "proportional devig shifts absolute probability levels vs. other devig methods",

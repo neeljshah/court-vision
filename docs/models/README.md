@@ -1,5 +1,7 @@
 # Models & Calibration
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 This folder documents the layer between raw signals and priced markets: how each sport's one
 calibrated win-probability anchor is built, how player-prop distributions are priced, how
 signals are catalogued, and the leak-avoidance/validation discipline every number inherits.

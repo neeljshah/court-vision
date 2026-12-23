@@ -134,7 +134,7 @@ suspension), a 6D constant-velocity **Kalman filter** for motion plus the **Hung
 algorithm** for globally-optimal frame-to-frame ID assignment, and an OSNet omni-scale
 re-ID network reimplemented in PyTorch.
 
-**The honest CV status (earlier basketball pipeline, paused since 2026-09-17; the newer football sample is in [FOOTBALL_TRACKING.md](../FOOTBALL_TRACKING.md)):** the detector finds all 10 players, but the tracker maintains
+**The honest CV status (earlier basketball pipeline, paused since 2026-09-17; the newer football sample is in [FOOTBALL_TRACKING.md](../FOOTBALL_TRACKING.md)):** how many of the 10 players the detector finds is not established, and the tracker maintains
 ~5-6 stable slots per frame on the calibration clip -- reliable 10-player broadcast
 tracking is *not yet demonstrated*. Re-ID resolves anonymous slots to **252 distinct
 real NBA player IDs across 241 games** (`data/nba_ai.db` `cv_features`, 17,254 rows),

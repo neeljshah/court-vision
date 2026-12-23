@@ -3,7 +3,7 @@ name: Reproduction attestation
 about: Report a pass or fail running REPRODUCE.md on your own machine
 ---
 
-Ran [REPRODUCE.md](../../REPRODUCE.md)'s three commands on a fresh clone.
+Ran the four commands in [REPRODUCE.md](https://github.com/neeljshah/court-vision/blob/master/REPRODUCE.md) on a fresh clone.
 Pass and fail reports are both welcome -- a fail gets fixed and thanked
 publicly.
 

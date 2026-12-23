@@ -178,8 +178,8 @@ gitignored (real prices and outcomes). The canonical numbers live in:
   all 4 sports / 6 markets (NBA moneyline + total, MLB moneyline + total, Soccer O/U-2.5,
   Tennis ATP match-win).
 - `vault/_Edge_Maps/_Ingame_Scoreboard.md` -- in-game conditional-vs-static quality,
-  all 4 sports (NBA, MLB, Soccer 1X2 + O/U-2.5, Tennis). MLB/Soccer/Tennis WIN rows
-  reproduce on the committed fixture. NBA in-game WIN (0.209->0.159 Brier) is
+  all 4 sports (NBA, MLB, Soccer 1X2 + O/U-2.5, Tennis). For the MLB/Soccer/Tennis WIN
+  rows the direction reproduces on the fixture. NBA in-game WIN (0.209->0.159 Brier) is
   real-corpus-only (VALIDATION_PENDING without the private corpus -- committed fixture prints
   no-improvement for NBA = SYNTHETIC ANCHOR ARTIFACT); edge_claimed = False.
 - `docs/JOB_EVIDENCE_PACKET.md` -- the SINGLE honesty truth-source. Every prediction

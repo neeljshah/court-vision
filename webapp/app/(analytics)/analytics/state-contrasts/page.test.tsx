@@ -10,7 +10,7 @@ describe("StateContrastsPage", () => {
     render(<StateContrastsPage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Compare published state buckets." })).toBeInTheDocument();
-    expect(within(screen.getByRole("region", { name: "Reading trail" })).getByText(/Read first:/)).toBeInTheDocument();
+    expect(within(screen.getByRole("region", { name: "Reading trail" })).getByText(/Start here:/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Browse published modules" })).toHaveAttribute("href", expect.stringMatching(/\/analytics\/browse\/?$/));
   });
 });

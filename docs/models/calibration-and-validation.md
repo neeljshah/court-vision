@@ -1,5 +1,7 @@
 # Calibration and Validation Methodology
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 **The product is a calibrated predictor, not a betting-edge system.** Every claim on this
 page is about calibration/sharpness (Brier, RMSE, ECE) versus the devigged market close —
 never a dollar edge or ROI. Pregame markets are efficient; the honest, defensible result is

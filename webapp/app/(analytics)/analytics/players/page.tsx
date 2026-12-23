@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
 import { atlasFieldDefinition } from "@/lib/analytics/atlasFieldDefinitions";
-import { SOCCER_WINDOW_NOTE } from "@/lib/analytics/entityObservationContext";
+import { CALIBRATION_ROWS_NOTE, SOCCER_WINDOW_NOTE } from "@/lib/analytics/entityObservationContext";
 import { getMlbPitchAtlasCohorts } from "@/lib/analytics/atlasResearchCohorts";
 import { getEntityMeasurementSchema } from "@/lib/analytics/entityMeasurementSchemas";
 import { asOfDate } from "@/lib/analytics/format";
@@ -136,7 +136,7 @@ function sportLabel(sport: string | undefined): string {
 }
 
 export const metadata: Metadata = pageMeta("/analytics/players/", {
-  title: "Entities",
+  title: "Players and teams",
   description: "1,549 descriptive cards across basketball, baseball, soccer, and tennis. Measured historical rates, each with its sample rule stated.",
 });
 
@@ -209,7 +209,7 @@ export default function EntitiesIndexPage() {
 
       <header style={{ padding: "34px 0 20px", borderBottom: "1px solid var(--rule-strong)", marginBottom: 30 }}>
         <div className="overline">The atlas</div>
-        <h1 className="serif" style={{ fontWeight: 500, fontSize: "clamp(2.4rem,5vw,3.4rem)", lineHeight: 1.05, letterSpacing: "-.02em", margin: "6px 0 10px" }}>Entities</h1>
+        <h1 className="serif" style={{ fontWeight: 500, fontSize: "clamp(2.4rem,5vw,3.4rem)", lineHeight: 1.05, letterSpacing: "-.02em", margin: "6px 0 10px" }}>Players and teams</h1>
         <p style={{ maxWidth: 680, color: "var(--ink-2)", fontSize: 18, lineHeight: 1.6 }}>
           {totalCards.toLocaleString()} descriptive cards across {new Set(PACKS.map((p) => p.sport)).size - 1} sports.
           Each profile includes observations meeting the stated sample requirements &mdash; per-36 rates, surface splits, pitch distributions &mdash;
@@ -266,6 +266,7 @@ export default function EntitiesIndexPage() {
           const asOf = asOfDate(manifest.entries.find((item) => item.card_type === cardType)?.as_of);
           return <section key={cardType} className="pl-fsec" aria-labelledby={`${id}-heading`} style={{ marginTop: 44 }}>
             <PackSectionHeading heading={title} headingId={`${id}-heading`} color={SPORT_COLOR[pack.sport]} count={count} asOf={asOf} manifest={pack.manifest} />
+            <p style={{ color: "var(--ink-2)", fontSize: 13, marginBottom: 8 }}>{CALIBRATION_ROWS_NOTE}</p>
             {Array.from(bySport.entries()).map(([sport, entries], index) => <CalibrationTableSection key={sport} entries={entries} heading={sportLabel(sport)} id={index === 0 ? id : `${id}-${sport}`} />)}
           </section>;
         });

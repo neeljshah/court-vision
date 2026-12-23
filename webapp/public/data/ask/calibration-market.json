@@ -619,7 +619,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It depends on the sport. After an in-game price move of 3 points or more, MLB prices land a few points above the eventual outcome rate (moved-to-minus-outcome +0.0642, +0.0473 and +0.0368 for 3-6, 6-10 and 10+ point moves, a small overshoot), while soccer prices sit well below it (-0.3127, -0.2823 and -0.3184, an undershoot). This is a documented structural description labeled INCREMENTAL, and some soccer buckets are tiny (n=11). Published snapshot dated 2026-09-16; the observation window is not published.",
+    "answer": "It depends on the sport. After an in-game price move of 3 points or more, MLB prices land a few points above the eventual outcome rate (moved-to-minus-outcome +0.0642, +0.0473 and +0.0368 for 3-6, 6-10 and 10+ point moves), while soccer prices sit well below it (-0.3127, -0.2823 and -0.3184). The gap is already there for moves under one point (+0.0302 in MLB, -0.2837 in soccer), so it is mostly a level difference and not evidence of a reaction. The module is labeled INCREMENTAL, and some soccer buckets are tiny (n=11). Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/market_overreaction.json",
     "as_of": "unknown"
    },
@@ -771,7 +771,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes, and they outnumber the wins. Across five validation ledgers there are 351 nulls versus 168 confirms, a 2.1x ratio: NBA 45 confirmed / 31 null, MLB 32 / 37, soccer 29 / 24, tennis 24 / 20, and the interaction factory 38 confirmed / 239 null / 709 not-testable. A system that only ever confirmed would not be credible. This is the research-ledger honesty exhibit's tally (four sport ledgers plus the 1,003-row interaction-factory sweep, as of 2026-07-22). It is a different population from the evidence packet's mechanism-gate tally (docs/JOB_EVIDENCE_PACKET.md line 138), which reads 89 confirmed, 74 null and 34 not-testable or other out of 197 validation-ledger rows as of 2026-07-10; the two counts are not comparable, and neither is a market result.",
+    "answer": "Yes, and they outnumber the wins. Across five validation ledgers there are 351 nulls versus 168 confirms, a 2.1x ratio: NBA 45 confirmed / 31 null, MLB 32 / 37, soccer 29 / 24, tennis 24 / 20, and the interaction factory 38 confirmed / 239 null / 709 not-testable. A system that only ever confirmed would not be credible. This is the research-ledger honesty exhibit's tally (four sport ledgers plus the 1,003-row interaction-factory sweep, as of 2026-07-22). It is a different population from the evidence packet's mechanism-gate tally (docs/JOB_EVIDENCE_PACKET.md line 138), which reads 47 confirmed, 40 null and 31 not-testable or other out of 118 distinct validation-ledger rows as of 2026-07-10; the two counts are not comparable, and neither is a market result.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },

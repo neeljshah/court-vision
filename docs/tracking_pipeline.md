@@ -1,5 +1,7 @@
 # Tracking Pipeline
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > Operational runbook for the per-frame tracking loop. For the stage-by-stage
 > deep dive with real algorithms + failure modes see
 > [`docs/CV_TRACKING.md`](CV_TRACKING.md) and
@@ -9,7 +11,7 @@
 ## Honest framing
 
 This pipeline outputs court coordinates, identities, and events from broadcast
-video at **~$0.10-0.13 per full game** on one consumer GPU. The downstream spatial
+video at **~$0.10-0.13 per full game** on one consumer GPU (an earlier estimate, not re-measured). The downstream spatial
 features it produces are wired into the prop models but carry **SHAP importance
 ~ 0.0** in production — real plumbing, not a demonstrated predictive edge. Position
 accuracy is **not** benchmarked against ground truth (no MOTA/IDF1); the active
@@ -215,7 +217,7 @@ Cache: raw API responses saved to `data/nba/` — not re-fetched on subsequent r
 | Homography | replay/graphic overlay or close panorama corrupts M | every court coord wrong; 2-frame confirm gate + EMA blend + drift re-anchor + last-valid fallback |
 | Ball | `ball_valid_pct = 0%` (`ball_track_suspended` stuck True, ~8% of games) | events fall back to last-known possessor coords; below 80% valid -> API-only features |
 | Tracking | ghost slots near stars; 10-slot ceiling | only ~5-6 stable slots; phantom eviction via `MAX_LOST=90`, speed/jump caps |
-| Identity | jersey-OCR noise wall (occlusion/rotation/overlay) | ~4% per-player attribution; aggregate team/position features ship-ready, per-player not |
+| Identity | jersey-OCR noise wall (occlusion/rotation/overlay) | ~4% per-player attribution; neither aggregate team/position nor per-player features are validated |
 | Scoreboard | per-quarter `scoreboard_period` NaN / percentile-filled | per-quarter signals defeated; last-known caching on skipped frames |
 
 ## Data Quality Gates

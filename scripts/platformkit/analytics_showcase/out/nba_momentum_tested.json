@@ -2,14 +2,14 @@
  "generated_at": "2026-07-25T11:13:25.348914+00:00",
  "descriptive_only": true,
  "edge_claimed": false,
- "headline": "Structural fatigue, rest, and clutch momentum effects in the NBA held in our own tests (one, the timeout effect, also replicated) while the individual game-to-game hot/cold carryover shapes (a player's own B2B dip, foul-trouble shifts, rest-differential margin) come back null.",
- "method": "Our own NBA tests, copied from the committed forward-claim scoreboard. This page links no pre-registration file for them, so read them as exploratory. A verdict is a leak-free accuracy/effect finding vs an internal baseline -- never a advantage. A NULL is not 'streaks do not exist'; it is 'this shape carried no measurable signal past the baseline'.",
+ "headline": "Structural fatigue, rest, and clutch effects in the NBA held in our own tests (one, the timeout effect, also replicated) while five other tests (among them a player's own B2B dip, teammates' shifts when a starter is in foul trouble, rest-differential margin) come back null.",
+ "method": "Our own NBA tests, copied from the committed forward-claim scoreboard. This page links no pre-registration file for them, so read them as exploratory. A verdict says whether an effect passed a local test on past data; no forecast is scored. It is never a market-relative or money claim. A NULL is not 'streaks do not exist'; it is 'this shape carried no measurable signal past the baseline'.",
  "source_artifact": "scripts/platformkit/analytics_showcase/out/fwd_claim_scoreboard.json",
  "groups": [
   {
    "key": "real",
    "title": "Fatigue, rest and clutch effects that held in our own tests",
-   "summary": "Structural fatigue, rest, and clutch effects held in our own tests; one, the timeout effect, also replicated on the 2022-23 season. None of them is the individual hot-hand kind.",
+   "summary": "Structural fatigue, rest, and clutch effects held in our own tests; one, the timeout effect, also replicated on the 2022-23 season. None of them is the individual hot-hand kind. Neither clutch row shows the effect it is named for.",
    "claims": [
     {
      "hypothesis": "b2b_rest_penalty",
@@ -25,7 +25,7 @@
      "n": 7222,
      "effect": -1.213,
      "corpus": "player_boxscores_2024_25_2025_26",
-     "reading": "Three games in four nights compounds the fatigue drag further. An earlier run of this claim came back NULL (n=4,762, effect -0.916)."
+     "reading": "Teams playing a third game in four nights had a lower average scoring margin than other teams (-0.90 against 0.31 points). This does not test whether it adds to a back-to-back. An earlier run of this claim came back NULL (n=4,762, effect -0.916)."
     },
     {
      "hypothesis": "clutch_lineup_shortening",
@@ -33,7 +33,7 @@
      "n": 1052,
      "effect": -6.3384,
      "corpus": "player_boxscores_2024_25_2025_26+stints_2024_25+zone_onoff_2024_25",
-     "reading": "Coaches measurably shorten rotations in clutch minutes."
+     "reading": "Fewer distinct players were counted in clutch minutes (3.05 on average) than in the full-game rotation (9.39). A short window always holds fewer players than a full game, so this does not show that coaches shorten rotations."
     },
     {
      "hypothesis": "clutch_usage_compression",
@@ -41,7 +41,7 @@
      "n": 8164,
      "effect": 0.5031,
      "corpus": "player_boxscores_2024_25_2025_26",
-     "reading": "Usage concentrates onto fewer players when the game is on the line."
+     "reading": "High-usage players took a larger share in clutch minutes (slope 1.5031, where a slope below 1 would mean compression). The result runs opposite to the row's name."
     },
     {
      "hypothesis": "timeout_interrupts_opponent_run__h1",
@@ -49,7 +49,7 @@
      "n": 1357,
      "effect": -0.7314,
      "corpus": "pbp_p1_json_timeout_windows (1289 games w/ timeout samples, split-half by date)",
-     "reading": "Calling a timeout measurably interrupts an opponent's scoring run."
+     "reading": "Opponents scored less per minute after a timeout than before it. The test has no comparison with similar runs that had no timeout, so part or all of the drop may be scoring returning to normal."
     },
     {
      "hypothesis": "timeout_interrupts_opponent_run_replication_2022_23",
@@ -57,7 +57,7 @@
      "n": 2544,
      "effect": null,
      "corpus": "replication_wave1_second_corpus",
-     "reading": "The timeout-breaks-a-run effect replicates independently on the 2022-23 corpus."
+     "reading": "The same before/after drop appeared in the 2022-23 season, in a test with the same design and the same missing comparison."
     },
     {
      "hypothesis": "lineup_continuity_streak_vs_point_diff__2024-25",
@@ -71,8 +71,8 @@
   },
   {
    "key": "null",
-   "title": "The hot/cold carryover shapes that came back null",
-   "summary": "The individual game-to-game 'streak' shapes -- a player's own B2B scoring, foul trouble shifting his efficiency or usage, rest differential, or B2B interacting with starter minutes -- carry no measurable signal past our baseline. NULL here means 'no signal past baseline,' not 'streaks are impossible.'",
+   "title": "Effects that came back null",
+   "summary": "The individual game-to-game 'streak' shapes -- a player's own B2B shooting efficiency, foul trouble shifting his teammates' efficiency or shot rate, rest differential, or B2B interacting with starter minutes -- carry no measurable signal past our baseline. NULL here means 'no signal past baseline,' not 'streaks are impossible.'",
    "claims": [
     {
      "hypothesis": "player_b2b_scoring_dip",
@@ -80,7 +80,7 @@
      "n": 65103,
      "effect": -0.0053,
      "corpus": "player_boxscores_2024_25_2025_26",
-     "reading": "A player's own scoring shows no detectable dip on a back-to-back beyond the team-level rest penalty already captured elsewhere."
+     "reading": "Players' shooting efficiency on zero days of rest was 0.5686 against 0.5739 with at least one day of rest. The gap was too small to pass this test; no team-level rest effect was removed first."
     },
     {
      "hypothesis": "rest_differential_margin__h1",
@@ -96,7 +96,7 @@
      "n": 5972,
      "effect": -0.09861,
      "corpus": "player_boxscores+pbp_p1_json (1289 games, split-half by date)",
-     "reading": "Being in foul trouble shows no detectable shift in a player's scoring efficiency."
+     "reading": "Teammates of a starter in foul trouble show no detectable shift in scoring efficiency."
     },
     {
      "hypothesis": "foul_trouble_usage_shift__h1",
@@ -104,7 +104,7 @@
      "n": 5972,
      "effect": 0.00712,
      "corpus": "player_boxscores+pbp_p1_json (1289 games, split-half by date)",
-     "reading": "Foul trouble likewise shows no detectable shift in a player's usage rate."
+     "reading": "Teammates of a starter in foul trouble likewise show no detectable shift in how often they shoot (field-goal-attempt rate)."
     },
     {
      "hypothesis": "b2b_x_margin_starter_minutes__h1",

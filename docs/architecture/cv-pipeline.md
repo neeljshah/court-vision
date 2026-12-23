@@ -163,7 +163,7 @@ accuracy number — none is reproduced.
 | Homography | Replay/graphic overlay or close panorama corrupts M | 2-frame confirm gate, EMA blend, replay suspension, drift re-anchor |
 | Ball | `ball_valid_pct = 0%` / `ball_track_suspended` stuck True (~8% of games) | last-known-possessor fallback; below-80% games fall back to API-only features |
 | Tracking | ghost slots near stars; 10-slot ceiling; ~5-6 stable slots | phantom eviction (`FREEZE_AGE=20`), validity caps |
-| Identity | jersey-OCR noise wall → ~4% per-player attribution | aggregate team/position features ship-ready; per-player not |
+| Identity | jersey-OCR noise wall → ~4% per-player attribution | neither aggregate team/position nor per-player features are validated |
 | Features | unit confusion / silent corruption when M wrong | `Bug 30/31/34/...` sentinel guards |
 
 ## Performance Characteristics

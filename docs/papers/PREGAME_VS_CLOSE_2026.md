@@ -358,8 +358,8 @@ paper, in prose:
   and then compared with it in a qualifying way
   ([`docs/CLV_AND_MARKOUT.md`](../CLV_AND_MARKOUT.md) section 3).
 - **No candidate signal survived.** All 60 candidate signal classes in the catalogue
-  (`scripts/platformkit/eval_gate/spa_catalog_report.txt`) were rejected after the multiplicity
-  correction (evidence packet, section 4). That is reported as a result, not hidden.
+  (`scripts/platformkit/eval_gate/spa_catalog_report.txt`) were rejected at the gate. The family-wide
+  test cannot be computed, because per-signal statistics were not archived (evidence packet, section 4). That is reported as a result, not hidden.
 - **No per-game NBA or MLB data is published**, for the licence reasons in section 2.
 
 ## 7. What comes next, prospectively

@@ -17240,7 +17240,7 @@
   },
   {
    "id": "module:fwd_claim_scoreboard",
-   "title": "Forward Claim Scoreboard",
+   "title": "Claim Scoreboard",
    "subtitle": "Analytic",
    "href": "/analytics/m/fwd_claim_scoreboard",
    "type": "module",

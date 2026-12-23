@@ -483,7 +483,7 @@ note: the fix is to *inflate the interval*, not to swap in a NegBinom.
 > STL ~0.71, BLK ~0.44, TOV ~0.89. The separate walk-forward OOF measurement (~51K
 > rows/stat, `data/cache/pregame_oof.parquet`) reads PTS 4.58 / BLK 0.515 with a small
 > consistent PTS under-bias (~-0.45) and is quoted only under that OOF label. These are
-> accuracy/sharpness numbers competitive with published prop benchmarks - **not** an
+> accuracy/sharpness numbers, not compared here with a published prop benchmark - **not** an
 > ROI or beat-the-close claim. Against real closing lines the prop book is roughly
 > break-even-minus-vig; no dollar/ROI edge is claimed (an earlier "durable assists
 > exception" is RETRACTED 2026-07-21 as regime-dependent).

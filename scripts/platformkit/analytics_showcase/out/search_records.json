@@ -17074,7 +17074,7 @@
     },
     {
       "id": "module:bookmaker_accuracy",
-      "title": "Bookmaker Accuracy",
+      "title": "Market Source Accuracy",
       "subtitle": "Analytic",
       "href": "/analytics/m/bookmaker_accuracy",
       "type": "module",

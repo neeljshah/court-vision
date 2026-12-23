@@ -19,7 +19,7 @@ vs 0.2067, 227 games; soccer 0.2279 vs 0.1427, 51 games; corpus caveats in
 has no public artifact. See [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).
 
 The method is walk-forward fitting plus truncation-invariance tests (a feature at time *T* is
-byte-identical with or without future events). Most candidate signals were rejected.
+equal in value with or without future events). Most candidate signals were rejected.
 
 > Honest limit: no real money has been placed and no in-play return is claimed.
 > In-game is reported as a **calibration** result against a static prior only.

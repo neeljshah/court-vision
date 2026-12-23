@@ -81,7 +81,7 @@ Source: `scripts/verify_production_mae.py`, re-measured 2026-07-20.
 | STL  | 0.71 | Near break-even -- filter hard |
 | BLK  | 0.44 | High variance |
 
-> Competitive with published prop-model benchmarks. **This is the honest core accuracy
+> Not compared here with a published prop-model benchmark. **This is the honest core accuracy
 > claim -- lead with it.** The separate walk-forward OOF measurement (~51K rows/stat,
 > `data/cache/pregame_oof.parquet`) reads PTS 4.58 / BLK 0.515 and carries the ~-0.45
 > PTS under-bias; quote it only under that OOF label. Do not quote the stale 4.62/1.36

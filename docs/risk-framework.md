@@ -4,6 +4,8 @@ design, not a description of what currently runs.
 
 # Risk Framework
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 This document specifies the position sizing constraints, circuit breakers, tail risk
 reporting, and factor hedging rules for CourtVision's betting portfolio. All thresholds
 cited here are specified in ROADMAP Phase 16 (automation and circuit breakers) and

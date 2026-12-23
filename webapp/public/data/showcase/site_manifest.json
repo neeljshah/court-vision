@@ -111,7 +111,7 @@
   {
    "id": "cf_pace_variance",
    "title": "Pace and Variance, Counterfactual",
-   "one_line": "Pace is a real but MODEST variance lever: across the observed NBA pace range (~92-104) the same matchup's upset prob shifts by only a few points -- fewer possessions favor the underdog (sqrt(N) scaling), but the effect is small because r...",
+   "one_line": "Pace is a real but MODEST variance lever: across a wide test grid of paces (92 to 104) the same matchup's upset prob shifts by only a few points -- fewer possessions favor the underdog (sqrt(N) scaling), but the effect is small because r...",
    "out_path": "scripts/platformkit/analytics_showcase/out/cf_pace_variance.json",
    "chart_path": "docs/img/cf_pace_variance.png",
    "status": "ok",
@@ -231,7 +231,7 @@
   },
   {
    "id": "fwd_claim_scoreboard",
-   "title": "Forward Claim Scoreboard",
+   "title": "Claim Scoreboard",
    "one_line": "Per claim family (sport x hypothesis) from the 4 validation ledgers: verdict history ordered by run_ts, current status = last entry. Families with >1 distinct status flagged flipped. Halves, seasons and replications of one idea are listed as separate families, so this is not a count of independent findings.",
    "out_path": "scripts/platformkit/analytics_showcase/out/fwd_claim_scoreboard.json",
    "chart_path": "docs/img/fwd_claim_scoreboard.png",
@@ -386,7 +386,7 @@
   {
    "id": "micro_closing_decay",
    "title": "Micro Closing Decay",
-   "one_line": "wnba: Brier sharpens toward the close -- T-6h=0.2454 -> close=0.2280 (delta=+0.0174, n_games=30). soccer_intl: Brier does NOT sharpen toward the close -- T-24h=0.1355 -> close=0.1374 (delta=-0.0019, n_games=13) (UNDERPOWERED).",
+   "one_line": "wnba: Brier is lower at the close than at T-6h, on different sets of games -- T-6h=0.2454 (26 games), close=0.2280 (29 games). soccer_intl: Brier is not lower at the close than at T-24h, also on different sets of games -- T-24h=0.1355 (7 games), close=0.1374 (13 games) (UNDERPOWERED).",
    "out_path": "scripts/platformkit/analytics_showcase/out/micro_closing_decay.json",
    "chart_path": "docs/img/micro_closing_decay.png",
    "status": "ok",
@@ -485,7 +485,7 @@
   {
    "id": "nba_momentum_tested",
    "title": "NBA Momentum, Tested",
-   "one_line": "Individual game-to-game hot/cold carryover shapes in the NBA came back null. Fatigue, rest and clutch effects held in our own local tests; only the timeout effect also replicated. Neither clutch row shows the effect it is named for.",
+   "one_line": "Five NBA tests came back null, among them rest-day difference and shooting efficiency on a back-to-back. Fatigue, rest and clutch effects held in our own local tests; only the timeout effect also replicated. Neither clutch row shows the effect it is named for.",
    "out_path": "scripts/platformkit/analytics_showcase/out/nba_momentum_tested.json",
    "chart_path": null,
    "status": "ok",
@@ -628,7 +628,7 @@
   {
    "id": "paper_execution_audit",
    "title": "Paper Execution Audit",
-   "one_line": "",
+   "one_line": "Status of 83 logged paper entries, none filled; closing-line value could not be measured.",
    "out_path": "scripts/platformkit/analytics_showcase/out/paper_execution_audit.json",
    "chart_path": null,
    "status": "ok",
@@ -771,7 +771,7 @@
   {
    "id": "state_conditioned_calibration",
    "title": "State Conditioned Calibration",
-   "one_line": "",
+   "one_line": "Gap between forecast and outcome rate by game phase and probability band, for MLB and international soccer.",
    "out_path": "scripts/platformkit/analytics_showcase/out/state_conditioned_calibration.json",
    "chart_path": null,
    "status": "partial",
@@ -826,7 +826,7 @@
   {
    "id": "verdict_flip_anatomy",
    "title": "Verdict Flip Anatomy",
-   "one_line": "5 claim families changed their verdict when re-tested; here is each mind-change, in sequence.",
+   "one_line": "5 claim families have runs with different verdicts; here is each case, in sequence.",
    "out_path": "scripts/platformkit/analytics_showcase/out/verdict_flip_anatomy.json",
    "chart_path": null,
    "status": "ok",

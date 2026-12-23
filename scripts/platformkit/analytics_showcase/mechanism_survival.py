@@ -78,8 +78,8 @@ def build():
     return {
         "source": "domains/*/knowledge/validation_ledger.jsonl (4 sports)",
         "note": (
-            "Survival rate = share of TESTABLE hypotheses whose latest recorded verdict is "
-            "CONFIRMED_LOCAL / CONFIRMED_LOCAL_incl_2026_OOS / REPLICATED. A NULL/REJECT is "
+            "Survival rate = share of testable ledger rows (repeat runs each count) whose recorded verdict is "
+            "replicated. Repeat runs of one mechanism each count. A NULL/REJECT is "
             'honest market-efficiency evidence, not a failure. No money/advantage/return claim.'
         ),
         "verdict_taxonomy": {

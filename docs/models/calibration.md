@@ -1,5 +1,7 @@
 # Probability Calibration — Making the Distributions Trustworthy
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 *Probability calibration — Platt scaling, isotonic regression, ECE targets, Shin devig.*
 
 ---

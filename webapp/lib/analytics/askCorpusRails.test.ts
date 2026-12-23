@@ -30,7 +30,7 @@ describe("Ask Scout corpus rails", () => {
       expect(answer).toMatch(/351/);
       expect(answer).toMatch(/honesty exhibit/);
       expect(answer).toMatch(/different population/);
-      expect(answer).toMatch(/89 confirmed, 74 null and 34 not-testable or other out of 197/);
+      expect(answer).toMatch(/47 confirmed, 40 null and 31 not-testable or other out of 118 distinct/);
       expect(answer).toContain("docs/JOB_EVIDENCE_PACKET.md line 138");
     }
   });

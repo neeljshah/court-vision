@@ -111,7 +111,7 @@
     {
       "id": "cf_pace_variance",
       "title": "Cf Pace Variance",
-      "one_line": "Pace is a real but MODEST variance lever: across the observed NBA pace range (~92-104) the same matchup's upset prob shifts by only a few points -- fewer possessions favor the underdog (sqrt(N) scaling), but the effect is small because r...",
+      "one_line": "Pace is a real but MODEST variance lever: across a wide test grid of paces (92 to 104) the same matchup's upset prob shifts by only a few points -- fewer possessions favor the underdog (sqrt(N) scaling), but the effect is small because r...",
       "out_path": "scripts/platformkit/analytics_showcase/out/cf_pace_variance.json",
       "chart_path": "docs/img/cf_pace_variance.png",
       "status": "ok",
@@ -364,7 +364,7 @@
     {
       "id": "mechanism_survival",
       "title": "Mechanism Survival",
-      "one_line": "Survival rate = share of TESTABLE hypotheses whose latest recorded verdict is CONFIRMED_LOCAL / CONFIRMED_LOCAL_incl_2026_OOS / REPLICATED. A NULL/REJECT is honest market-efficiency evidence, not a failure. No $/edge/ROI claim.",
+      "one_line": "Survival rate = share of testable ledger rows (repeat runs each count) whose recorded verdict is CONFIRMED_LOCAL / CONFIRMED_LOCAL_incl_2026_OOS / REPLICATED. A NULL/REJECT is honest market-efficiency evidence, not a failure. No $/edge/ROI claim.",
       "out_path": "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",
       "chart_path": "docs/img/mechanism_survival.png",
       "status": "ok",
@@ -485,7 +485,7 @@
     {
       "id": "nba_momentum_tested",
       "title": "NBA Momentum Tested",
-      "one_line": "Structural fatigue, rest, and clutch momentum effects in the NBA held in our own tests (one, the timeout effect, also replicated) while the individual game-to-game hot/cold carryover shapes (a player's own B2B dip, foul-trouble shifts, rest-differe...",
+      "one_line": "Structural fatigue, rest, and clutch effects in the NBA held in our own tests (one, the timeout effect, also replicated) while five other tests (among them a player's own B2B dip, foul-trouble shifts, rest-differe...",
       "out_path": "scripts/platformkit/analytics_showcase/out/nba_momentum_tested.json",
       "chart_path": null,
       "status": "ok",
@@ -518,7 +518,7 @@
     {
       "id": "novel_live_clock_fraction",
       "title": "Novel Live Clock Fraction",
-      "one_line": "mlb stays contested later (LCF 0.737) than soccer_intl (LCF 0.599). (nba comeback-rate cross-check 0.0146)",
+      "one_line": "Median share of the game clock gone when a lead was reached and then kept: MLB 0.737 at 3 or more runs (97 of 174 games), international soccer 0.599 at 1 or more goals (12 of 26 games). Lead sizes and clocks differ, so these do not rank the sports.",
       "out_path": "scripts/platformkit/analytics_showcase/out/novel_live_clock_fraction.json",
       "chart_path": "docs/img/novel_live_clock_fraction.png",
       "status": "ok",
@@ -628,7 +628,7 @@
     {
       "id": "paper_execution_audit",
       "title": "Paper Execution Audit",
-      "one_line": "",
+      "one_line": "Status of 83 logged paper entries, none filled; closing-line value could not be measured.",
       "out_path": "scripts/platformkit/analytics_showcase/out/paper_execution_audit.json",
       "chart_path": null,
       "status": "ok",
@@ -771,7 +771,7 @@
     {
       "id": "state_conditioned_calibration",
       "title": "State Conditioned Calibration",
-      "one_line": "",
+      "one_line": "Gap between forecast and outcome rate by game phase and probability band, for MLB and international soccer.",
       "out_path": "scripts/platformkit/analytics_showcase/out/state_conditioned_calibration.json",
       "chart_path": null,
       "status": "partial",
@@ -793,7 +793,7 @@
     {
       "id": "tennis_showcase",
       "title": "Tennis Showcase",
-      "one_line": "tennis has a served live model but no ingame_grade_joined corpus locally -- this showcase surfaces the two REAL preregistered gate receipts that ARE present (pregame cross-corpus + ingame surface-context detail layer), not a recomputed i...",
+      "one_line": "tennis has a served live model but no ingame_grade_joined corpus locally -- this showcase surfaces the two gate receipts that ARE present (pregame cross-corpus + ingame surface-context detail layer), not a recomputed i...",
       "out_path": "scripts/platformkit/analytics_showcase/out/tennis_showcase.json",
       "chart_path": "docs/img/tennis_showcase.png",
       "status": "ok",
@@ -826,7 +826,7 @@
     {
       "id": "verdict_flip_anatomy",
       "title": "Verdict Flip Anatomy",
-      "one_line": "5 claim families changed their verdict when re-tested; here is each mind-change, in sequence.",
+      "one_line": "5 claim families have runs with different verdicts; here is each case, in sequence.",
       "out_path": "scripts/platformkit/analytics_showcase/out/verdict_flip_anatomy.json",
       "chart_path": null,
       "status": "ok",
@@ -848,7 +848,7 @@
     {
       "id": "xsport_structure",
       "title": "Xsport Structure",
-      "one_line": "Same methodology, per-sport n honest. nba: market ECE=0.006 (n_games=1593), fav_gap=+0.005/dog_gap=-0.001 (favorite-longshot-consistent), comeback~0.015. Not buildable: mlb, soccer, tennis.",
+      "one_line": "One calibration method applied to each sport's market prices. Only the NBA had enough data: market ECE 0.006 over 1,593 games. About half of the source rows were recorded after the final buzzer, so this looks better than live prices alone would. MLB, soccer and tennis could not be computed.",
       "out_path": "scripts/platformkit/analytics_showcase/out/xsport_structure.json",
       "chart_path": "docs/img/xsport_structure.png",
       "status": "ok",

@@ -15,47 +15,47 @@ GROUP_SPECS = [
     ("real", "Fatigue, rest and clutch effects that held in our own tests",
      "Structural fatigue, rest, and clutch effects held in our own tests; one, the timeout "
      "effect, also replicated on the 2022-23 season. None of them is the individual "
-     "hot-hand kind.", [
+     "hot-hand kind. Neither clutch row shows the effect it is named for.", [
         ("b2b_rest_penalty",
          "Teams on zero days of rest had a lower average scoring margin than teams with at least one day of rest (-1.61 against 0.35 points).",
          "CONFIRMED_LOCAL", 7192, -1.955),
         ("three_in_four_fatigue",
-         "Three games in four nights compounds the fatigue drag further. An earlier run of this claim came back NULL (n=4,762, effect -0.916).",
+         "Teams playing a third game in four nights had a lower average scoring margin than other teams (-0.90 against 0.31 points). This does not test whether it adds to a back-to-back. An earlier run of this claim came back NULL (n=4,762, effect -0.916).",
          "CONFIRMED_LOCAL", 7222, -1.213),
         ("clutch_lineup_shortening",
-         "Coaches measurably shorten rotations in clutch minutes.",
+         "Fewer distinct players were counted in clutch minutes (3.05 on average) than in the full-game rotation (9.39). A short window always holds fewer players than a full game, so this does not show that coaches shorten rotations.",
          "CONFIRMED_LOCAL", 1052, -6.3384),
         ("clutch_usage_compression",
-         "Usage concentrates onto fewer players when the game is on the line.",
+         "High-usage players took a larger share in clutch minutes (slope 1.5031, where a slope below 1 would mean compression). The result runs opposite to the row's name.",
          "CONFIRMED_LOCAL", 8164, 0.5031),
         ("timeout_interrupts_opponent_run__h1",
-         "Calling a timeout measurably interrupts an opponent's scoring run.",
+         "Opponents scored less per minute after a timeout than before it. The test has no comparison with similar runs that had no timeout, so part or all of the drop may be scoring returning to normal.",
          "CONFIRMED_LOCAL", 1357, -0.7314),
         ("timeout_interrupts_opponent_run_replication_2022_23",
-         "The timeout-breaks-a-run effect replicates independently on the 2022-23 corpus.",
+         "The same before/after drop appeared in the 2022-23 season, in a test with the same design and the same missing comparison.",
          "REPLICATED", 2544, None),
         ("lineup_continuity_streak_vs_point_diff__2024-25",
          "How long a lineup has stayed together (continuity) measurably relates to point "
          "differential.",
          "CONFIRMED_LOCAL", 2460, 0.0788),
     ]),
-    ("null", "The hot/cold carryover shapes that came back null",
-     "The individual game-to-game 'streak' shapes -- a player's own B2B scoring, foul "
-     "trouble shifting his efficiency or usage, rest differential, or B2B interacting "
+    ("null", "Effects that came back null",
+     "The individual game-to-game 'streak' shapes -- a player's own B2B shooting efficiency, foul "
+     "trouble shifting his teammates' efficiency or shot rate, rest differential, or B2B interacting "
      "with starter minutes -- carry no measurable signal past our baseline. NULL here "
      "means 'no signal past baseline,' not 'streaks are impossible.'", [
         ("player_b2b_scoring_dip",
-         "A player's own scoring shows no detectable dip on a back-to-back beyond the "
-         "team-level rest penalty already captured elsewhere.",
+         "Players' shooting efficiency on zero days of rest was 0.5686 against 0.5739 with at "
+         "least one day of rest. The gap was too small to pass this test; no team-level rest effect was removed first.",
          "NULL_LOCAL", 65103, -0.0053),
         ("rest_differential_margin__h1",
          "The rest-day differential between two teams shows no detectable margin effect.",
          "NULL_LOCAL", 1798, -0.018),
         ("foul_trouble_efficiency_shift__h1",
-         "Being in foul trouble shows no detectable shift in a player's scoring efficiency.",
+         "Teammates of a starter in foul trouble show no detectable shift in scoring efficiency.",
          "NULL_LOCAL", 5972, -0.09861),
         ("foul_trouble_usage_shift__h1",
-         "Foul trouble likewise shows no detectable shift in a player's usage rate.",
+         "Teammates of a starter in foul trouble likewise show no detectable shift in how often they shoot (field-goal-attempt rate).",
          "NULL_LOCAL", 5972, 0.00712),
         ("b2b_x_margin_starter_minutes__h1",
          "The interaction of back-to-back rest with point margin shows no detectable "
@@ -117,13 +117,13 @@ def compose():
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "descriptive_only": True,
         "edge_claimed": False,
-        "headline": ("Structural fatigue, rest, and clutch momentum effects in the NBA held "
-                     "in our own tests (one, the timeout effect, also replicated) while the individual "
-                     "game-to-game hot/cold carryover shapes (a player's own B2B dip, foul-"
-                     "trouble shifts, rest-differential margin) come back null."),
+        "headline": ("Structural fatigue, rest, and clutch effects in the NBA held "
+                     "in our own tests (one, the timeout effect, also replicated) while five other "
+                     "game-to-game hot/cold carryover shapes (a player's own B2B dip, teammates' "
+                     "shifts when a starter is in foul trouble, rest-differential margin) come back null."),
         "method": ("Our own NBA tests, copied from the committed "
-                   "forward-claim scoreboard. This page links no pre-registration file for them, so read them as exploratory. A verdict is a leak-free accuracy/effect finding "
-                   "vs an internal baseline -- never a market-relative or money claim. A NULL is not 'streaks do "
+                   "forward-claim scoreboard. This page links no pre-registration file for them, so read them as exploratory. A verdict says whether an effect passed a local test on past data; no forecast is scored. "
+                   "It is never a market-relative or money claim. A NULL is not 'streaks do "
                    "not exist'; it is 'this shape carried no measurable signal past the "
                    "baseline'."),
         "source_artifact": "scripts/platformkit/analytics_showcase/out/fwd_claim_scoreboard.json",

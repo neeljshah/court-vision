@@ -157,7 +157,7 @@
   or one-sided), so the bet is recorded at its snapshot price without a fabricated fill. See
   [PAPER_TRADING_STACK](PAPER_TRADING_STACK.md).
 - **Greenlight gate (a-g criteria)** -- `scripts/platformkit/econ/edge_greenlight.py`; seven
-  pre-registered criteria (sample size in both independent halves, both-halves profitability, CLV
+  fixed criteria (sample size in both independent halves, both-halves profitability, CLV
   significance, after-cost units, trust + eval-gate honesty, excess win rate) a paper channel must
   clear before a units figure means anything. Read-only, RED / AMBER / GREEN, fail-closed on any
   missing input. See [PAPER_TRADING_STACK](PAPER_TRADING_STACK.md).

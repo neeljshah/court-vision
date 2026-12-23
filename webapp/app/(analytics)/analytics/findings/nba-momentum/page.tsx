@@ -136,8 +136,8 @@ export default function NbaMomentumFindingsPage() {
         <p style={{ ...callout, maxWidth: 760 }}>
           <strong style={{ color: "var(--ink)" }}>How to read this &mdash; </strong>
           structural fatigue holds up ({humanize(structuralClaim.hypothesis)}, {structuralClaim.verdict.replace("NULL_LOCAL", "NULL")} on n=
-          {structuralClaim.n.toLocaleString()}, effect {structuralClaim.effect}), but the individual
-          hot/cold carryover shape does not: even at n={biggestNull.n.toLocaleString()}, the largest
+          {structuralClaim.n.toLocaleString()}, effect {structuralClaim.effect}), but a large
+          sample does not guarantee a result: even at n={biggestNull.n.toLocaleString()}, the largest
           sample in this whole exhibit, {humanize(biggestNull.hypothesis).toLowerCase()} comes back{" "}
           {biggestNull.verdict.replace("NULL_LOCAL", "NULL")} &mdash; no signal past our baseline, not proof the shape never happens.
         </p>
@@ -156,9 +156,9 @@ export default function NbaMomentumFindingsPage() {
       </div>
 
       <p style={{ ...lede, marginTop: 32 }}>
-        CONFIRMED here means a leak-free accuracy/effect finding against our own
-        baseline. Nulls are published
-        with equal weight: a carryover shape that fails to show a signal is as
+        CONFIRMED here means an effect passed a local test on past data; no forecast
+        is scored. Nulls are published
+        with equal weight: a test that shows no signal is as
         valid a result as one that confirms.
       </p>
     </FindingTemplate>

@@ -131,6 +131,7 @@ describe("describeBet -- never renders an opaque 'prop away'", () => {
 describe("derivative composite markets + short team blobs (2026-07-19)", () => {
   it("decodes TOTAL-series tickers with an HHMM block", () => {
     expect(humanizeMatchup("KXMLBTOTAL-26JUL191335TEXATL")).toBe("TEX @ ATL");
+    expect(humanizeMatchup("KXNBAGAME-26OCT08ATLSAS-ATL")).toBe("ATL @ SAS");
   });
   it("shows the raw blob for ambiguous 5-letter team codes, never 'Kalshi market'", () => {
     expect(humanizeMatchup("KXWNBAGAME-26JUL19LADAL")).toBe("LADAL");

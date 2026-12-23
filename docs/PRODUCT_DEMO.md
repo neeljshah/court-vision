@@ -50,7 +50,7 @@ OVERALL: RED  (4 RED section(s), 0 PENDING-RESTART section(s))
 `data` names the exact census-count drifts instead of a vague "something's off";
 `ledgers` names the exact ledger files it could not clear, and `autonomy` names the
 exact file it could not read to enumerate the job registry, instead of a silent pass.
-The harness itself was fixed one commit before this doc (`2eedc37e`) specifically to
+The harness itself was fixed one commit before this doc (`27f1042fc`) specifically to
 stop reporting decorative green on drift/staleness/an empty registry -- the RED above
 is the harness working as intended, on a real box, right now.
 
@@ -113,7 +113,7 @@ or other), so many factual "does X matter" questions about NBA/MLB/soccer/tennis
 row to cite.
 
 Underneath the mechanism answers sits an **effect graph** (`data/frontend/ops/effect_graph.json`,
-555 nodes / 296 edges across all 4 sports) that links every mechanism, interaction,
+555 nodes / 296 edges across all 4 sports; count taken before a ledger repair that found 94 of the 296 edges were duplicates; not recounted here) that links every mechanism, interaction,
 attribute, and outcome the system has ever adjudicated -- built by labeling and linking
 existing ledger rows, computing zero new statistics. The count was taken before a ledger repair
 that found 94 of the 296 edges were duplicates; it has not been recounted here.

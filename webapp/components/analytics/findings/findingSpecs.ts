@@ -260,7 +260,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     inspector: { href: "/analytics/the-loop/", label: "forward-claim loop" },
     limitations: [
       "Sample and independence: points repeat within matches; the large point-level n is not n independent events. Stronger servers contribute more points after a win, so pooling players can produce the point-level gap without momentum.",
-      "Scope: the slam point corpora and match corpora named in each claim.",
+      "Scope: the slam point corpora and match corpora named in each claim. The altitude comparison is not adjusted for court surface.",
       "Does not establish a market-relative effect; a NULL means no measurable signal past the baseline.",
     ],
   },

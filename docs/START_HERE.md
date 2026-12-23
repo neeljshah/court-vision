@@ -113,7 +113,7 @@ Details and scope limits: [REPRODUCE.md](../REPRODUCE.md).
 | In-play endQ3 MAE lift vs pregame | ~46% pooled (~26% over naive carry-forward, WF) | leak-clean residual heads |
 | In-play endQ3 Brier (leak-free) | ~0.141 | after removing a Q4 feature leak (caught in self-audit) |
 | Betting vs **real** closing lines | break-even-minus-vig; AST edge RETRACTED 2026-07-21 (regime-dependent; no ROI edge claimed) — see JOB_EVIDENCE_PACKET | `scripts/run_gate1_full_analysis.py` → −2.00% unfiltered |
-| CV pipeline | 17,254 cv_features rows / 241 games / 252 players · ~$0.10–0.13/game | `data/nba_ai.db` |
+| CV pipeline | 17,254 cv_features rows / 241 games / 252 players · ~$0.10–0.13/game (earlier estimate, not re-measured) | `data/nba_ai.db` |
 | DNP predictor AUC | 0.979 | committed metrics |
 | In-play L5-proxy backtest (n=55,073) | RETRACTED as a result (JOB_EVIDENCE_PACKET section 4): graded against an L5 line proxy, a model-quality ceiling only; no figure is quoted here | ⚠️ L5 proxy; no closing-line-value reading exists as of 2026-10-19 |
 | Shots in training data | 221,866 | |

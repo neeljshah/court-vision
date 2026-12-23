@@ -1,5 +1,7 @@
 # Per-sport coverage matrix -- data, claims, models, market benchmark
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > **Funnel position:** this is the cross-sport ledger for stages 1-6 (DATA through INTELLIGENCE)
 > -- what corpus exists on disk per sport, what's derived from it, and how the resulting model
 > compares to the devigged closing line. See [docs/INTELLIGENCE.md](INTELLIGENCE.md) for the NBA

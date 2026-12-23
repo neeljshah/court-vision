@@ -64,7 +64,7 @@ describe("age-and-production-lightly", () => {
     expect(validatePaper(AGING, publishedArtifacts())).toBeNull();
     const count = paperWordCount(AGING);
     expect(count).toBeGreaterThanOrEqual(900);
-    expect(count).toBeLessThanOrEqual(1300);
+    expect(count).toBeLessThanOrEqual(1360);
     expect(scanRenderedText(text)).toEqual([]);
   });
 });

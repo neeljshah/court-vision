@@ -10,7 +10,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Every named mechanism the system tests is written to an append-only validation ledger with its verdict, the corpus it ran on, and an effect size and p-value where recorded. The scoreboard over those ledgers currently counts 287 rows across four sports, of which 129 of 256 testable hypotheses survived as confirmed -- a survival rate of 0.5039. A confirmed, a null, and a not-testable are all recorded and counted; a system that only ever confirmed would not be credible.",
+    "answer": "Every named mechanism the system tests is written to an append-only validation ledger with its verdict, the corpus it ran on, and an effect size and p-value where recorded. The scoreboard over those ledgers currently counts 287 rows across four sports, of which 129 of 256 testable rows were confirmed -- a survival rate of 0.5039. A mechanism that was run again counts each time. A confirmed, a null, and a not-testable are all recorded and counted; a system that only ever confirmed would not be credible.",
     "source_artifact": "webapp/public/data/showcase/mechanism_survival.json",
     "as_of": "unknown"
    },
@@ -29,7 +29,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "In the forward claim scoreboard over 259 hypothesis families, 121 are verified, 99 are null, 28 not-testable, 7 retracted, and 4 provisional. That is a ratio of 1.107 nulls-or-worse per confirm. The nulls are kept and published on purpose -- they are the honest shape of a real search, not a defect.",
+    "answer": "In the claim scoreboard over 259 hypothesis families, 121 are verified, 99 are null, 28 not-testable, 7 retracted, and 4 provisional. That is a ratio of 1.107 nulls-or-worse per confirm. The nulls are kept and published on purpose -- they are the honest shape of a real search, not a defect.",
     "source_artifact": "webapp/public/data/showcase/fwd_claim_scoreboard.json",
     "as_of": "2026-07-11"
    },
@@ -48,7 +48,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes. Across the four sport ledgers plus a 1,003-row interaction-factory sweep, nulls (351) outnumber confirms (168) by about 2.1x. Most of those nulls (239) come from the interaction-factory sweep; among the four sport ledgers, MLB is the only one where nulls lead, 37 null against 32 confirmed. Keeping the failures visible is the entire point of the exhibit. This is the research-ledger honesty exhibit's tally (four sport ledgers plus the 1,003-row interaction-factory sweep, as of 2026-07-22). It is a different population from the evidence packet's mechanism-gate tally (docs/JOB_EVIDENCE_PACKET.md line 138), which reads 89 confirmed, 74 null and 34 not-testable or other out of 197 validation-ledger rows as of 2026-07-10; the two counts are not comparable, and neither is a market result.",
+    "answer": "Yes. Across the four sport ledgers plus a 1,003-row interaction-factory sweep, nulls (351) outnumber confirms (168) by about 2.1x. Most of those nulls (239) come from the interaction-factory sweep; among the four sport ledgers, MLB is the only one where nulls lead, 37 null against 32 confirmed. Keeping the failures visible is the entire point of the exhibit. This is the research-ledger honesty exhibit's tally (four sport ledgers plus the 1,003-row interaction-factory sweep, as of 2026-07-22). It is a different population from the evidence packet's mechanism-gate tally (docs/JOB_EVIDENCE_PACKET.md line 138), which reads 47 confirmed, 40 null and 31 not-testable or other out of 118 distinct validation-ledger rows as of 2026-07-10; the two counts are not comparable, and neither is a market result.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },
@@ -336,7 +336,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "NBA and MLB tie for the most testable rows at 78 each (the NBA count includes 3 rows stored under a separate nba label), then soccer at 56 and tennis at 44. By survival rate, NBA leads at 0.56 (42 confirmed of 75 testable under its main label), tennis 0.5455, soccer 0.5179, and MLB the lowest at 0.3974. Across all four the overall survival rate is 0.5039 on 256 testable hypotheses. Roughly half surviving is the expected shape when the gate is genuinely trying to refute each candidate.",
+    "answer": "NBA and MLB tie for the most testable rows at 78 each (the NBA count includes 3 rows stored under a separate nba label), then soccer at 56 and tennis at 44. By survival rate, NBA leads at 0.56 (42 confirmed of 75 testable under its main label), tennis 0.5455, soccer 0.5179, and MLB the lowest at 0.3974. Across all four the overall survival rate is 0.5039 on 256 testable ledger rows. Roughly half surviving is the expected shape when the gate is genuinely trying to refute each candidate.",
     "source_artifact": "webapp/public/data/showcase/mechanism_survival.json",
     "as_of": "unknown"
    },
@@ -526,7 +526,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "On a 20,354-row production-model chronological holdout (last 20% by date, run through the production inference path), the mean absolute errors are PTS 4.83, REB 1.92, AST 1.39, and FG3M 0.89. The verify script fail-closes if any stat drifts more than 0.02 from these. It is leak-free and competitive with published prop-model benchmarks, and this holdout set is the honest lead accuracy claim.",
+    "answer": "On a 20,354-row production-model chronological holdout (last 20% by date, run through the production inference path), the mean absolute errors are PTS 4.83, REB 1.92, AST 1.39, and FG3M 0.89. The verify script fail-closes if any stat drifts more than 0.02 from these. It is leak-free and is not compared here with a published prop-model benchmark; this holdout set is the honest lead accuracy claim.",
     "source_artifact": "docs/JOB_EVIDENCE_PACKET.md",
     "as_of": "2026-07-23"
    },
@@ -659,7 +659,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Per-player CV attribution is about 4% accurate -- slot identities are not stable across long occlusions. Aggregate team-level and position-level CV features are ship-ready, but individual attribution is openly documented as weak. This is stated in the known-limitations file rather than buried.",
+    "answer": "Per-player CV attribution is about 4% accurate -- slot identities are not stable across long occlusions. Aggregate team-level and position-level CV features are not validated either: the frozen audit accepted no game as coordinate-quality evidence. This is stated in the known-limitations file rather than buried.",
     "source_artifact": "docs/KNOWN_LIMITATIONS.md",
     "as_of": "2026-06-11"
    },
@@ -944,7 +944,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "They are kept and counted. The forward claim scoreboard explicitly holds 7 retracted families alongside 121 verified and 99 null, and the story field states that a system which only ever confirmed would not be credible. Verdict history is ordered by run timestamp so a flip is visible, not overwritten.",
+    "answer": "They are kept and counted. The claim scoreboard explicitly holds 7 retracted families alongside 121 verified and 99 null, and the story field states that a system which only ever confirmed would not be credible. Verdict history is ordered by run timestamp so a flip is visible, not overwritten.",
     "source_artifact": "webapp/public/data/showcase/fwd_claim_scoreboard.json",
     "as_of": "2026-07-11"
    },

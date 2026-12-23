@@ -190,8 +190,8 @@ def _verdict(curves: List[Dict[str, Any]]) -> str:
             f"A {p}% favorite: upset prob {by[hi] * 100:.1f}% at pace {hi:.0f} vs "
             f"{by[lo] * 100:.1f}% at pace {lo:.0f} (slow-minus-fast swing {swing:+.1f} pts)."
         )
-    return ("Pace is a real but MODEST variance lever: across the observed NBA pace range "
-            "(~92-104) the same matchup's upset prob shifts by only a few points -- fewer "
+    return ("Pace is a real but MODEST variance lever: across a wide test grid of paces "
+            "(92 to 104) the same matchup's upset prob shifts by only a few points -- fewer "
             "possessions favor the underdog (sqrt(N) scaling), but the effect is small "
             "because real pace varies little. " + " ".join(parts))
 

@@ -112,8 +112,8 @@ def build_showcase() -> dict:
         "caveat": CALIBRATION_CAVEAT,
         "note": (
             "tennis has a served live model but no ingame_grade_joined corpus "
-            "locally -- this showcase surfaces the two REAL preregistered gate "
-            "receipts that ARE present (pregame cross-corpus + ingame surface-"
+            "locally -- this showcase surfaces the two gate "
+            "receipts that are present (pregame cross-corpus + ingame surface-"
             "context detail layer), not a recomputed ingame_grade summary."
         ),
         "pregame_prior_cross_corpus": pregame,

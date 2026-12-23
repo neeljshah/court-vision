@@ -85,6 +85,6 @@
       "n_games": null
     }
   ],
-  "verdict": "Same methodology, per-sport n honest. nba: market ECE=0.006 (n_games=1593), fav_gap=+0.005/dog_gap=-0.001 (favorite-longshot-consistent), comeback~0.015. Not buildable: mlb, soccer, tennis.",
+  "verdict": "Same methodology, per-sport n honest. nba: market ECE=0.006 (n_games=1593), fav_gap=+0.005/dog_gap=-0.001 (favorite-longshot-consistent), comeback~0.015. Not buildable: mlb, soccer, tennis. About half of the NBA source rows were recorded after the final buzzer, so these figures look better than live prices alone would.",
   "plot_written": true
 }

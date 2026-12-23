@@ -794,7 +794,7 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "The late-game per-36 shift is not built: the NBA boxscores are stored as full-game aggregates with no period or clutch grain, so a Q4/OT split cannot be computed without fabricating numbers. The period grain is discarded upstream at ingest, and recovering it is a data-layer re-ingest that is out of scope. The honest answer is a refusal, not a made-up split.",
+    "answer": "The late-game per-36 shift is not built: the NBA boxscores are stored as full-game aggregates with no period or clutch grain, so this module does not compute a Q4/OT split. A separate module built from per-quarter boxes does publish fourth-quarter per-36 shifts for the largest risers and fallers: see /analytics/findings/q4-shift.",
     "source_artifact": "webapp/public/data/insights/clutch_context.json",
     "as_of": "2026-07-23T03:21:53Z"
    },

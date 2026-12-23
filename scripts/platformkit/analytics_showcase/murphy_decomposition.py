@@ -148,6 +148,8 @@ def run():
                 sport_out[field] = dec
         result["sports"][sport] = sport_out
 
+    if not any(s["n_rows"] for s in result["sports"].values()):
+        raise SystemExit("no rows found: the private corpora are absent; the committed JSON was left unchanged")
     result["verdict"] = build_verdict(result)
 
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)

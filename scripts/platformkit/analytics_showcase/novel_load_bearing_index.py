@@ -89,7 +89,7 @@ def build():
         "abbrev": "LBI",
         "edge_claimed": False,
         "descriptive_only": True,
-        "metric_definition": "Per team, the win-prob dependence on its single most-indispensable player, under two independent estimators, with a cross-method agreement flag.",
+        "metric_definition": "Per team, the win-prob dependence on the player with the largest with/without gap, under two independent estimators, with a cross-method agreement flag.",
         "formula": "LBI_a = max_player (p_win_with - p_win_without) [Elo on/off]; LBI_b = max_player (win_rate_active - win_rate_missed) [raw]; agreement = same #1 player.",
         "source_artifacts": [
             os.path.relpath(IN_ELO, ROOT).replace("\\", "/"),

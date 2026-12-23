@@ -2,6 +2,8 @@ Status: current as of 2026-07-15.
 
 # Signal Inventory
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 Exhaustive catalog of features used by CourtVision's prop models. Features are
 grouped by data source tier. "Wired" means the feature is in the current training
 set for at least one prop model. Feature counts are approximate; exact column lists

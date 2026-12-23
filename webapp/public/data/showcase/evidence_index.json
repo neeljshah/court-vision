@@ -86,7 +86,7 @@
    "slug": "cross-corpus-replication",
    "bucket": "Self-refutation & honesty",
    "title": "Cross-Corpus Replication -- one corpus is an anecdote, two is a finding",
-   "claim": "A finding that shows up once, on one slice of one corpus, is indistinguishable from a lucky calendar window or an overfit grid search. The discipline in this repo is: a hypothesis is not \"confirmed\" until the same effect, at the same pre-declared bar, reproduces on a second corpus that is independent of the one it was discovered on -- a disjoint season, a disjoint competition group, a disjoint ...",
+   "claim": "A finding that shows up once, on one slice of one corpus, is indistinguishable from a lucky calendar window or an overfit grid search. The discipline in this repo is: a hypothesis is not \"replicated\" until the same effect, at the same pre-declared bar, reproduces on a second corpus that is independent of the one it was discovered on -- a disjoint season, a disjoint competition group, a disjoint ...",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",
     "label": "Survival rate = share of testable ledger rows recorded as confirmed or replicated. Repeat runs of one mechanism each count. A NULL/REJECT is honest market-efficiency evidence, not a failure. No money/advantage/return claim."
@@ -140,7 +140,7 @@
    "slug": "entity-atlas",
    "bucket": "Engineering depth",
    "title": "Entity Atlas -- Per-Entity Analytics Coverage at Scale, Every Count Auditable",
-   "claim": "The atlas family renders one small analytics card per entity, at scale, across every sport this system holds -- and every card is traceable to a manifest count you can re-derive. Six builder modules wrote seven manifests holding 1,549 cards total: 1,523 per-entity cards across six sport/entity-type manifests, plus 26 calibration-checkpoint cards built on the same machinery. Each count below is ...",
+   "claim": "The atlas family renders one small analytics card per entity, at scale, across every sport this system holds -- and every card is traceable to a manifest count you can re-derive. Six builder modules wrote seven manifests holding 1,549 cards total: 1,462 per-entity cards across five sport/entity-type manifests, plus 61 MLB pitch-population cards and 26 calibration-checkpoint cards built on the same machinery. Each count below is ...",
    "strongest_receipt": {
     "source": null,
     "label": "The atlas family renders one small analytics card per entity, at scale, across every sport this system holds -- and every card is traceable to a manifest count you can re-derive"
@@ -247,10 +247,10 @@
    "slug": "novel-analytics",
    "bucket": "Frontier measurements",
    "title": "Novel Analytics -- Uniquely Auditable Measurements",
-   "claim": "The honest claim on this page is not \"no one else can measure these.\" Every method below already exists in the literature, and each analytic ships with a prior-art receipt that says so -- two verdicts of INCREMENTAL, one ALREADY_DONE_ON_CORE_METHOD, and one N/A (an internal hygiene artifact that borrows no novelty). The word \"novel\" here means one thing only: uniquely auditable.",
+   "claim": "The honest claim on this page is not \"no one else can measure these.\" Every method below already exists in the literature, and each analytic ships with a prior-art receipt that says so -- three verdicts of INCREMENTAL, one ALREADY_DONE_ON_CORE_METHOD, and one N/A (an internal hygiene artifact that borrows no novelty). The word \"novel\" here means one thing only: uniquely auditable.",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/info_arrival_curve.json",
-    "label": "The honest claim on this page is not \"no one else can measure these.\" Every method below already exists in the literature, and each analytic ships with a prior-art receipt that says so -- two verdicts of INCREMENTAL, one ALREADY_DONE_ON_CORE_METHOD, and one N/A (an internal hygiene artifact that borrows no novelty)"
+    "label": "The honest claim on this page is not \"no one else can measure these.\" Every method below already exists in the literature, and each analytic ships with a prior-art receipt that says so -- three verdicts of INCREMENTAL, one ALREADY_DONE_ON_CORE_METHOD, and one N/A (an internal hygiene artifact that borrows no novelty)"
    },
    "cited_artifacts": [
     "scripts/platformkit/analytics_showcase/out/info_arrival_curve.json",

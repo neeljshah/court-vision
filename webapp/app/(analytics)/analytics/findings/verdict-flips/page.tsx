@@ -65,7 +65,7 @@ export default function VerdictFlipsPage() {
   return (
     <FindingTemplate slug="verdict-flips" artifact={data}>
       <p style={lede}>{headline}</p>
-      <p style={lede} data-role="prereg-caveat">Claims that moved from NULL to CONFIRMED were re-tested repeatedly and are not pre-registered unless a pre-registration file is shown.</p>
+      <p style={lede} data-role="prereg-caveat">Claims that moved from NULL to CONFIRMED were run more than once and are not pre-registered unless a pre-registration file is shown.</p>
 
       {summary ? (
         <div className="tnum" style={{ display: "flex", flexWrap: "wrap", gap: 28, marginTop: 28, maxWidth: 700 }}>
@@ -78,7 +78,7 @@ export default function VerdictFlipsPage() {
         </div>
       ) : null}
       {summary ? (
-        <p style={{ ...lede, fontSize: 13.5, color: "var(--ink-3)", marginTop: 10 }}>{flips.length} published examples changed verdict. Verified means our own latest test confirmed the claim; most have not been replicated on other data. One verified family is an exception: its verdict, ARTIFACT_CONFIRMED, records that the pattern was an artifact, not a finding.</p>
+        <p style={{ ...lede, fontSize: 13.5, color: "var(--ink-3)", marginTop: 10 }}>{flips.length} published examples have runs with different verdicts. Verified means our own latest test confirmed the claim; most have not been replicated on other data. One verified family is an exception: its verdict, ARTIFACT_CONFIRMED, records that the pattern was an artifact, not a finding.</p>
       ) : null}
 
       <VerdictFlipCases flips={flips} generatedAt={generated_at || undefined} upstreamArtifact={source_artifact || ""} undatedRunCount={undatedRunCount} />

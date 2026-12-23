@@ -108,7 +108,7 @@ python -m scripts.platformkit.intel_query.ask "What did the tennis surface gate 
 }
 ```
 
-The `REJECT` verdict is not a bug in the answer -- it *is* the answer. A pre-registered gate ran,
+The `REJECT` verdict is not a bug in the answer -- it *is* the answer. A recorded gate ran,
 the surface-specific prior did not beat the surface-blind base on the real arm, and `ask()` reports
 that outcome the same way it would report a `SHIP`. See the no-edge-claims rule
 (`.claude/rules/no-edge-claims.md`): an honest REJECT is a recorded success, not a failure to hide.

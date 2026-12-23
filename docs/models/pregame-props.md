@@ -1,5 +1,7 @@
 # Pregame Player-Prop Models — Cross-Sport Pricing Chain
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 Player-prop pricing follows the same shape in every sport: a **rate** (per-possession,
 per-plate-appearance, per-90-minutes) times an **exposure estimate** (minutes, batters
 faced, expected playing time) produces a mean, a **dispersion model** turns that mean into a

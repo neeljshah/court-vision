@@ -458,7 +458,7 @@
       "alt_phrasings": ["Are players context-sensitive shooters?", "Does defense tier move efficiency much?", "How streaky is shooting by context?"],
       "a": {
         "status": "ok",
-        "answer": "Very little. Of the 50 highest-minute players, the most context-sensitive shooter is Payton Pritchard, whose True Shooting percentage swings by only about 4.4 points on average across defense tier, venue, and rest, with his biggest single split being +6.0 TS points on the second night of a back-to-back. Most of the top 50 sit lower, so efficiency is far stickier across context than road-warrior narratives suggest. Cells below 10 player-games are dropped, and it is raw split dispersion, not a causal claim.",
+        "answer": "Very little. Of the 50 highest-minute player ids (Nikola Jokic and Luka Doncic are each split across two ids upstream, so neither is among them), the most context-sensitive shooter is Payton Pritchard, whose True Shooting percentage swings by only about 4.4 points on average across defense tier, venue, and rest, with his biggest single split being +6.0 TS points on the second night of a back-to-back. Most of the top 50 sit lower, so efficiency is far stickier across context than road-warrior narratives suggest. Cells below 10 player-games are dropped, and it is raw split dispersion, not a causal claim.",
         "source_artifact": "webapp/public/data/insights/ctx_player_splits.json",
         "as_of": "2023-24 to 2025-26"
       },
@@ -480,7 +480,7 @@
       "alt_phrasings": ["Does pace help the weaker team?", "How much does tempo change upset odds?", "Pace and variance for underdogs"],
       "a": {
         "status": "ok",
-        "answer": "It helps, but only a little. Across the NBA's observed pace range of about 92 to 104 possessions, an 80 percent favorite's upset probability rises only from 19.5 percent at the fastest pace to 20.9 percent at the slowest -- a 1.4-point swing. Fewer possessions mean fewer chances for the better team to separate, but real NBA pace barely moves game to game, so the mechanical effect on any single matchup is small. This isolates the variance mechanism only, holding per-possession scoring fixed.",
+        "answer": "It helps, but only a little. In this formula, across a wide pace grid of 92 to 104 possessions (the middle 90 percent of the pace data runs from 97.0 to 102.2), an 80 percent favorite's upset probability rises only from 19.5 percent at the fastest pace to 20.9 percent at the slowest -- a 1.4-point swing. Fewer possessions mean fewer chances for the better team to separate, but real NBA pace barely moves game to game, so the mechanical effect on any single matchup is small. This isolates the variance mechanism only, holding per-possession scoring fixed.",
         "source_artifact": "webapp/public/data/insights/cf_pace_variance.json",
         "as_of": "2026-07-23"
       },
@@ -535,7 +535,7 @@
       "alt_phrasings": ["Front-runner vs comeback teams", "Per-team halftime comeback profile", "Who holds leads and who rallies?"],
       "a": {
         "status": "no_data",
-        "answer": "A per-team front-runner-versus-comeback profile is not buildable from this slice: zero of 30 teams clear the floor of at least two games both leading and trailing at halftime in the 26-game corpus, so per-team labels would be 1-2 game noise. The only robust readout is league-level -- second-half margin regresses on halftime margin with a slope of 0.2885, and a team that led at half went on to a +1.346 second-half margin on average. The module declines to print per-team rankings rather than over-claim.",
+        "answer": "A per-team front-runner-versus-comeback profile is not buildable from this slice: zero of 30 teams clear the floor of at least two games both leading and trailing at halftime in the 26-game corpus, so per-team labels would be 1-2 game noise. The only number shown is league-level, from the same 26 games and with no interval -- second-half margin regresses on halftime margin with a slope of 0.2885, and a team that led at half went on to a +1.346 second-half margin on average. The module declines to print per-team rankings rather than over-claim.",
         "source_artifact": "webapp/public/data/insights/ctx_team_states.json",
         "as_of": "2026-05-21 16:05:11"
       },

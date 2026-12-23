@@ -81,7 +81,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [PROOFS](PROOFS.md) -- the provability index: every claim -> its runnable leak-free proof
 - [MARKET_EFFICIENCY_PROOF](MARKET_EFFICIENCY_PROOF.md) -- the full-season walk-forward showing mainlines are efficient
 - [INGAME_PROOF](INGAME_PROOF.md) -- the one measured calibration win: in-game conditioning sharpens the win-prob forecaster (calibration, not a dollar edge)
-- [CALIBRATION_DIAGRAM](CALIBRATION_DIAGRAM.md) -- reliability table + Murphy Brier decomposition (self-checked), worked on the pre-conditioning baseline
+- [CALIBRATION_DIAGRAM](CALIBRATION_DIAGRAM.md) -- reliability table + Murphy Brier decomposition (self-checked), worked on a withdrawn MLB in-game corpus
 - [EVAL_PLATFORM_MAPPING](EVAL_PLATFORM_MAPPING.md) -- the existing gates mapped to the eval primitives Braintrust/Galileo/Arize productize
 - [CEILING](CEILING.md) -- the realistic bounds on edge claims
 - [GO_LIVE_GATES](GO_LIVE_GATES.md) -- six pre-registered conditions before any real order; none is claimed as met
@@ -112,12 +112,12 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [evidence/data-layer](evidence/data-layer.md) -- keyless, leak-safe, self-auditing data platform (statcast 693k, claims corpus 103k, matchup matrix 291k)
 - [evidence/possession-simulator](evidence/possession-simulator.md) -- possession Monte Carlo whose teammate correlation emerges from mechanics, graded by state cell
 - [evidence/operations-reliability](evidence/operations-reliability.md) -- unattended systems that fail visibly: sentinels, watchdog, and the health readout that honestly reports RED
-- [evidence/knowledge-engine](evidence/knowledge-engine.md) -- sports folklore in, preregistered verdicts out: 50.4% survival over 256 testable mechanisms, nulls published
+- [evidence/knowledge-engine](evidence/knowledge-engine.md) -- sports folklore in, recorded verdicts out: 50.4% survival over 256 testable mechanisms, nulls published
 - [evidence/execution-honesty](evidence/execution-honesty.md) -- the paper-execution stack with no path to a real order, whose audit publishes its own nulls
-- [evidence/novel-analytics](evidence/novel-analytics.md) -- frontier measurements with adversarial prior-art checks attached: information-arrival, overreaction spectrum, mechanism survival, comeback atlas, kernel transfer -- honest prior-art verdicts included (two INCREMENTAL, one ALREADY_DONE_ON_CORE_METHOD, one N/A), and the market beating our in-game model stated in numbers
+- [evidence/novel-analytics](evidence/novel-analytics.md) -- frontier measurements with adversarial prior-art checks attached: information-arrival, overreaction spectrum, mechanism survival, comeback atlas, kernel transfer -- honest prior-art verdicts included (three INCREMENTAL, one ALREADY_DONE_ON_CORE_METHOD, one N/A), and the market beating our in-game model stated in numbers
 - [evidence/ai-engineering](evidence/ai-engineering.md) -- the five 2026 AI-eng hiring skills mapped to committed artifacts: evals, fail-closed answers, MCP, guardrails, cost-aware routing
-- [evidence/entity-atlas](evidence/entity-atlas.md) -- 1,549 per-entity analytics cards with declared floors and manifest-verified counts, served fail-closed by the atlas_card resolver
-- [evidence/true-intelligence](evidence/true-intelligence.md) -- the counterfactual/context/microstructure/forward-graded/cross-sport wave: what-if, why, when, who-grades-the-graders, with not_buildable verdicts shown beside the wins (fwd scoreboard 121 verified vs 134 null-or-worse)
+- [evidence/entity-atlas](evidence/entity-atlas.md) -- 1,549 analytics cards (1,462 per-entity) with declared floors and manifest-verified counts, served fail-closed by the atlas_card resolver
+- [evidence/true-intelligence](evidence/true-intelligence.md) -- the counterfactual/context/microstructure/claim-scoreboard/cross-sport wave: what-if, why, when, who-grades-the-graders, with not_buildable verdicts shown beside the wins (fwd scoreboard 121 verified vs 134 null-or-worse)
 - [evidence/analytical-depth](evidence/analytical-depth.md) -- the recorded-analytics inventory as evidence: 23 modules, the claims-corpus generated-vs-validated split, the Statcast base, tick microstructure, fail-closed QA coverage
 
 ### Product / platform

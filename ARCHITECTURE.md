@@ -40,7 +40,7 @@ the football broadcast tracking sample, December 2026 ([write-up](docs/FOOTBALL_
 
 The CV pipeline is the most structurally distinct component. It was designed to convert raw
 `.mp4` broadcast footage into per-frame player positions, ball location, and
-game events using only a consumer GPU (RTX 4060). Cost: **~$0.10–0.13/game**
+game events using only a consumer GPU (RTX 4060). Cost (earlier estimate, not re-measured): **~$0.10–0.13/game**
 vs six-figure commercial tracking systems.
 
 ```

@@ -65,9 +65,9 @@ Conditioning the SAME pregame intelligence prior on the realized mid-game state 
 | sport | checkpoint | static Brier | score-only Brier (rating-blind) | conditional Brier | gain (model-prior share) | source | corpus scope |
 |-------|-----------|--------------|--------------------------------|-------------------|--------------------------|--------|--------------|
 | NBA | end Q1/Q2/Q3 | 0.209 | 0.172 | 0.159 | -0.050 (prior adds -0.014, ~27%) | [model in-corpus, real-corpus] | real-corpus OOS = the win; committed fixture prints no-improvement (synthetic-anchor) |
-| MLB | after inning 3/5/7 | 0.241 | 0.128 | 0.126 | -0.115 (prior adds -0.001, ~1%) | [model in-corpus, real-corpus] | real-corpus OOS; reproduces on the committed fixture |
+| MLB | after inning 3/5/7 | 0.241 | 0.128 | 0.126 | -0.115 (prior adds -0.001, ~1%) | [model in-corpus, real-corpus] | real-corpus OOS; direction reproduces on the fixture |
 
-MLB/Soccer/Tennis in-game wins reproduce on the committed fixture; the NBA win is real-corpus-only (VALIDATION_PENDING on a fresh clone). Honest attribution: most of the lift is conditioning on the realized score itself -- a rating-blind score-only arm already reaches 0.172 (NBA) / 0.128 (MLB). In NBA the pregame rating prior still adds a measured -0.014 Brier over score-only; in MLB the prior is washed out by mid-game (-0.001) and the realized state carries essentially the whole gain. Full three-arm table: docs/INGAME_PROOF.md section 2a. No $ edge; edge_claimed = False.
+For the MLB/Soccer/Tennis in-game wins the direction reproduces on the fixture; the NBA win is real-corpus-only (VALIDATION_PENDING on a fresh clone). Honest attribution: most of the lift is conditioning on the realized score itself -- a rating-blind score-only arm already reaches 0.172 (NBA) / 0.128 (MLB). In NBA the pregame rating prior still adds a measured -0.014 Brier over score-only; in MLB the prior is washed out by mid-game (-0.001) and the realized state carries essentially the whole gain. Full three-arm table: docs/INGAME_PROOF.md section 2a. No $ edge; edge_claimed = False.
 
 ## 3a. Per-sport calibration record (consolidated, vs the devigged close)
 
@@ -90,18 +90,18 @@ only; edge_claimed=False.
 
 ### In-game conditioning gain, per sport (the measured calibration win)
 
-Static pregame -> conditional-on-state Brier (lower = sharper). FORECASTER QUALITY, not a $
-edge. MLB/Soccer/Tennis reproduce on the committed fixture; NBA is real-corpus OOS
+Static pregame -> conditional-on-state Brier (lower = more accurate). FORECASTER QUALITY, not a $
+edge. For MLB/Soccer/Tennis the direction reproduces on the fixture; NBA is real-corpus OOS
 (VALIDATION_PENDING on a fresh clone -- the fixture prints no-improvement, a synthetic-anchor
 artifact). Source: `proof_<sport>/ingame_accuracy.py` rolled up in `ingame_scoreboard.py`.
 
 | Sport | Checkpoint | static -> conditional | gain | corpus scope |
 |-------|-----------|------------------------|------|--------------|
 | NBA | end Q1/Q2/Q3 | 0.209 -> 0.159 | -0.050 | real-corpus OOS; fixture = no-improvement (synthetic-anchor) |
-| MLB | after inning 3/5/7 | 0.241 -> 0.126 | -0.115 | reproduces on committed fixture |
-| Soccer 1X2 | half-time | 0.626 -> 0.502 | -0.124 | reproduces on committed fixture |
-| Soccer O/U-2.5 | half-time | 0.264 -> 0.176 | -0.088 | reproduces on committed fixture |
-| Tennis | after set 1 | 0.219 -> 0.151 | -0.068 | reproduces on committed fixture |
+| MLB | after inning 3/5/7 | 0.241 -> 0.126 | -0.115 | direction reproduces on the fixture |
+| Soccer 1X2 | half-time | 0.626 -> 0.502 | -0.124 | direction reproduces on the fixture |
+| Soccer O/U-2.5 | half-time | 0.264 -> 0.176 | -0.088 | direction reproduces on the fixture |
+| Tennis | after set 1 | 0.219 -> 0.151 | -0.068 | direction reproduces on the fixture |
 
 ### How each verdict is computed (the labels are not editorial)
 

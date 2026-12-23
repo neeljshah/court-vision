@@ -57,7 +57,7 @@ numbers source).
 
 ## Headline results (CANONICAL NUMBERS; calibration/sharpness, never a $ edge)
 
-### Beat-the-close (PREGAME, leak-free OOS held-out 2nd half; lower = sharper)
+### Beat-the-close (PREGAME, leak-free OOS held-out 2nd half; lower = more accurate)
 Source: `vault/_Edge_Maps/_Beat_The_Close.md`. Lower Brier/RMSE wins.
 
 | Sport / market | Metric | Our model | Close | Verdict | Why |

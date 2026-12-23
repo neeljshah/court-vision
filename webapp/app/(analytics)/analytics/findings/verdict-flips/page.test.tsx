@@ -13,5 +13,5 @@ it("renders the published flip cases with ledger links", () => {
 
 it("carries the repeated-testing caveat", () => {
   const { container } = render(<VerdictFlipsPage />);
-  expect(container.querySelector('[data-role="prereg-caveat"]')!.textContent).toContain("re-tested repeatedly and are not pre-registered unless");
+  expect(container.querySelector('[data-role="prereg-caveat"]')!.textContent).toContain("run more than once and are not pre-registered unless");
 });

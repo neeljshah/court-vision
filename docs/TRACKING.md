@@ -1,5 +1,7 @@
 # Multi-sport broadcast tracking — status and evidence
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > **Notice:** the table below is the frozen September 2026 audit of the earlier generation of
 > tracking work. The December 2026 football broadcast sample
 > (https://neeljshah.github.io/court-vision/soccer-tracking/) is newer work that has not

@@ -14,7 +14,7 @@
     "retraction",
     "replication"
   ],
-  "abstract": "CourtVision keeps a validation ledger of candidate signals across basketball, baseball, soccer and tennis, and republishes that ledger rather than only the signals that held up. This note reads one dated snapshot of it -- fwd_claim_scoreboard.json as of 2026-07-11, holding 287 recorded test-run rows grouped into 259 claim families, one family per sport-and-hypothesis pair -- as a record of a process, not as a set of findings about any one signal. That snapshot is the scope, not a claim that the ledger holds each idea the project ever weighed. The family-level current status is verified for 121, null for 99, not_testable for 28, retracted for 7 and provisional for 4: 134 families are null, not testable or retracted, and four more are provisional, so 138 of the 259 are something other than verified. The 134 outnumber the 121 verified, a ratio the file states as 1.107 nulls-or-worse per confirmation. Five families changed verdict as they were re-tested, including one whose verdict flipped twice under a single shared timestamp and one whose two recorded steps carry the identical sample size and effect yet different verdicts. Seven families were retracted outright. A separate row-level count puts survival at 129 of 256 testable rows (50.39 percent); a companion export of the same 287 rows counts 130 confirmed, because it places one verdict label on the other side of its own bucket boundary. That one-row difference is this note's central point: a confirmed count depends on where the boundary is drawn.",
+  "abstract": "CourtVision keeps a validation ledger of candidate signals across basketball, baseball, soccer and tennis, and republishes that ledger rather than only the signals that held up. This note reads one dated snapshot of it -- fwd_claim_scoreboard.json as of 2026-07-11, holding 287 recorded test-run rows grouped into 259 claim families, one family per sport-and-hypothesis pair -- as a record of a process, not as a set of findings about any one signal. That snapshot is the scope, not a claim that the ledger holds each idea the project ever weighed. The family-level current status is verified for 121, null for 99, not_testable for 28, retracted for 7 and provisional for 4: 134 families are null, not testable or retracted, and four more are provisional, so 138 of the 259 are something other than verified. The 134 outnumber the 121 verified, a ratio the file states as 1.107 nulls-or-worse per confirmation. Five families have runs with different verdicts, including one whose verdict flipped twice under a single shared timestamp and one whose two recorded steps carry the identical sample size and effect yet different verdicts. Seven families were retracted outright. A separate row-level count puts survival at 129 of 256 testable rows (50.39 percent); a companion export of the same 287 rows counts 130 confirmed, because it places one verdict label on the other side of its own bucket boundary. That one-row difference is this note's central point: a confirmed count depends on where the boundary is drawn.",
   "sections": [
     {
       "id": "question",
@@ -26,7 +26,7 @@
         },
         {
           "type": "p",
-          "text": "Four artifacts are described here, all reading the same ledger. fwd_claim_scoreboard.json gives the current status of every claim family in the 2026-07-11 snapshot. verdict_flip_anatomy.json gives the five families whose verdict changed as they were re-tested, and the seven retracted outright. mechanism_survival.json gives the row-level survival rate of every recorded mechanism test, and mechanism_ledger_export.json is a companion export of the same rows that counts confirmations slightly differently. That last comparison is the point: two files built from the same test runs disagree on the confirmed count by exactly one row, because they draw the bucket boundary around one verdict label differently. A ledger that reports a single confirmation percentage without saying where that boundary sits is reporting a choice, not a fact."
+          "text": "Four artifacts are described here, all reading the same ledger. fwd_claim_scoreboard.json gives the current status of every claim family in the 2026-07-11 snapshot. verdict_flip_anatomy.json gives the five families that have runs with different verdicts, and the seven retracted outright. mechanism_survival.json gives the row-level survival rate of every recorded mechanism test, and mechanism_ledger_export.json is a companion export of the same rows that counts confirmations slightly differently. That last comparison is the point: two files built from the same test runs disagree on the confirmed count by exactly one row, because they draw the bucket boundary around one verdict label differently. A ledger that reports a single confirmation percentage without saying where that boundary sits is reporting a choice, not a fact."
         }
       ]
     },
@@ -137,7 +137,7 @@
         },
         {
           "type": "p",
-          "text": "Five of the 259 families changed verdict as they were re-tested (summary.n_flipped=5). Table 2 lists each one with its run count and full verdict sequence; verdict_flip_anatomy.json's own confounds field cautions that five is a small, anecdotal set to be read as case examples, not as a flip rate."
+          "text": "Five of the 259 families have runs with different verdicts (summary.n_flipped=5). Table 2 lists each one with its run count and full verdict sequence; verdict_flip_anatomy.json's own confounds field cautions that five is a small, anecdotal set to be read as case examples, not as a flip rate."
         },
         {
           "type": "table",
@@ -362,7 +362,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "verdict_flip_anatomy.json's own confounds field states plainly that five flips is 'a small, anecdotal set -- this is qualitative case study, not a rate,' and that a flip reflects a re-test, on a larger, equal or smaller sample, not that the earlier verdict was careless. This note treats the five flips the same way: as worked examples of what a verdict change looks like, not as an estimate of how often verdicts change across the wider ledger."
+          "text": "verdict_flip_anatomy.json's own confounds field states plainly that five flips is 'a small, anecdotal set -- this is qualitative case study, not a rate,' and that a flip reflects another run, on a larger, equal or smaller sample, not that the earlier verdict was careless. This note treats the five flips the same way: as worked examples of what a verdict change looks like, not as an estimate of how often verdicts change across the wider ledger."
         },
         {
           "type": "p",

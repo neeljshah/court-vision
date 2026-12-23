@@ -649,7 +649,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It depends on the sport. After an in-game price move of 3 points or more, MLB prices land a few points above the eventual outcome rate (moved-to-minus-outcome +0.0642, +0.0473 and +0.0368 for 3-6, 6-10 and 10+ point moves, a small overshoot), while soccer prices sit well below it (-0.3127, -0.2823 and -0.3184, an undershoot). This is a documented structural description labeled INCREMENTAL, and some soccer buckets are tiny (n=11). Published snapshot dated 2026-09-16; the observation window is not published.",
+    "answer": "It depends on the sport. After an in-game price move of 3 points or more, MLB prices land a few points above the eventual outcome rate (moved-to-minus-outcome +0.0642, +0.0473 and +0.0368 for 3-6, 6-10 and 10+ point moves), while soccer prices sit well below it (-0.3127, -0.2823 and -0.3184). The gap is already there for moves under one point (+0.0302 in MLB, -0.2837 in soccer), so it is mostly a level difference and not evidence of a reaction. The module is labeled INCREMENTAL, and some soccer buckets are tiny (n=11). Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/market_overreaction.json",
     "as_of": "unknown"
    },
@@ -809,7 +809,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes, and they outnumber the wins. Across five validation ledgers there are 351 nulls versus 168 confirms, a 2.1x ratio: NBA 45 confirmed / 31 null, MLB 32 / 37, soccer 29 / 24, tennis 24 / 20, and the interaction factory 38 confirmed / 239 null / 709 not-testable. A system that only ever confirmed would not be credible. This is the research-ledger honesty exhibit's tally (four sport ledgers plus the 1,003-row interaction-factory sweep, as of 2026-07-22). It is a different population from the evidence packet's mechanism-gate tally (docs/JOB_EVIDENCE_PACKET.md line 138), which reads 89 confirmed, 74 null and 34 not-testable or other out of 197 validation-ledger rows as of 2026-07-10; the two counts are not comparable, and neither is a market result.",
+    "answer": "Yes, and they outnumber the wins. Across five validation ledgers there are 351 nulls versus 168 confirms, a 2.1x ratio: NBA 45 confirmed / 31 null, MLB 32 / 37, soccer 29 / 24, tennis 24 / 20, and the interaction factory 38 confirmed / 239 null / 709 not-testable. A system that only ever confirmed would not be credible. This is the research-ledger honesty exhibit's tally (four sport ledgers plus the 1,003-row interaction-factory sweep, as of 2026-07-22). It is a different population from the evidence packet's mechanism-gate tally (docs/JOB_EVIDENCE_PACKET.md line 138), which reads 47 confirmed, 40 null and 31 not-testable or other out of 118 distinct validation-ledger rows as of 2026-07-10; the two counts are not comparable, and neither is a market result.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },
@@ -2714,7 +2714,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "By recorded reason category the largest is the as-of reclaim sweep at 510 rows -- signals killed when recomputed with strictly as-of information -- followed by prescreen delta 20, walk-forward ablation 18, seed stability 17, calibration-only-unproven 13, discovered transform 10, sealed holdout 8, conformal width 7 and cross-corpus adjudication 6.",
+    "answer": "By recorded reason category the largest is the as-of reclaim sweep at 510 rows -- repeated re-tests of the same candidates using only data available at the time -- followed by prescreen delta 20, walk-forward ablation 18, seed stability 17, calibration-only-unproven 13, discovered transform 10, sealed holdout 8, conformal width 7 and cross-corpus adjudication 6.",
     "source_artifact": "webapp/public/data/showcase/reject_graveyard.json",
     "as_of": "unknown"
    },
@@ -4479,7 +4479,7 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "The late-game per-36 shift is not built: the NBA boxscores are stored as full-game aggregates with no period or clutch grain, so a Q4/OT split cannot be computed without fabricating numbers. The period grain is discarded upstream at ingest, and recovering it is a data-layer re-ingest that is out of scope. The honest answer is a refusal, not a made-up split.",
+    "answer": "The late-game per-36 shift is not built: the NBA boxscores are stored as full-game aggregates with no period or clutch grain, so this module does not compute a Q4/OT split. A separate module built from per-quarter boxes does publish fourth-quarter per-36 shifts for the largest risers and fallers: see /analytics/findings/q4-shift.",
     "source_artifact": "webapp/public/data/insights/clutch_context.json",
     "as_of": "2026-07-23T03:21:53Z"
    },
@@ -4867,7 +4867,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Tennis and WNBA: both complete more than half their pre-game line motion before the 6-hour mark, so they are reported as '>6.0' rather than assigned a number. Of the three sports whose crossing can be pinned, NBA reaches half first, 4.76 hours before the start (half_life_hours 4.7567, n_move_pairs 182,054); MLB follows at 3.67h and soccer_intl is last at 2.75h.",
+    "answer": "Tennis and WNBA: both complete more than half their pre-game line motion before the 6-hour mark, so they are reported as '>6.0' rather than assigned a number. Of the three sports whose crossing can be pinned, NBA reaches half first, 4.76 hours before the start (half_life_hours 4.7567, n_move_pairs 182,054); MLB follows at 3.67h and soccer_intl is last at 2.75h. The NBA figures come from 160 price series in a 30-day window that starts after the regular season.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },
@@ -6964,7 +6964,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Very little. Of the 50 highest-minute players, the most context-sensitive shooter is Payton Pritchard, whose True Shooting percentage swings by only about 4.4 points on average across defense tier, venue, and rest, with his biggest single split being +6.0 TS points on the second night of a back-to-back. Most of the top 50 sit lower, so efficiency is far stickier across context than road-warrior narratives suggest. Cells below 10 player-games are dropped, and it is raw split dispersion, not a causal claim.",
+    "answer": "Very little. Of the 50 highest-minute player ids (Nikola Jokic and Luka Doncic are each split across two ids upstream, so neither is among them), the most context-sensitive shooter is Payton Pritchard, whose True Shooting percentage swings by only about 4.4 points on average across defense tier, venue, and rest, with his biggest single split being +6.0 TS points on the second night of a back-to-back. Most of the top 50 sit lower, so efficiency is far stickier across context than road-warrior narratives suggest. Cells below 10 player-games are dropped, and it is raw split dispersion, not a causal claim.",
     "source_artifact": "webapp/public/data/insights/ctx_player_splits.json",
     "as_of": "2023-24 to 2025-26"
    },
@@ -7008,7 +7008,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It helps, but only a little. Across the NBA's observed pace range of about 92 to 104 possessions, an 80 percent favorite's upset probability rises only from 19.5 percent at the fastest pace to 20.9 percent at the slowest -- a 1.4-point swing. Fewer possessions mean fewer chances for the better team to separate, but real NBA pace barely moves game to game, so the mechanical effect on any single matchup is small. This isolates the variance mechanism only, holding per-possession scoring fixed.",
+    "answer": "It helps, but only a little. In this formula, across a wide pace grid of 92 to 104 possessions (the middle 90 percent of the pace data runs from 97.0 to 102.2), an 80 percent favorite's upset probability rises only from 19.5 percent at the fastest pace to 20.9 percent at the slowest -- a 1.4-point swing. Fewer possessions mean fewer chances for the better team to separate, but real NBA pace barely moves game to game, so the mechanical effect on any single matchup is small. This isolates the variance mechanism only, holding per-possession scoring fixed.",
     "source_artifact": "webapp/public/data/insights/cf_pace_variance.json",
     "as_of": "2026-07-23"
    },
@@ -7117,7 +7117,7 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "A per-team front-runner-versus-comeback profile is not buildable from this slice: zero of 30 teams clear the floor of at least two games both leading and trailing at halftime in the 26-game corpus, so per-team labels would be 1-2 game noise. The only robust readout is league-level -- second-half margin regresses on halftime margin with a slope of 0.2885, and a team that led at half went on to a +1.346 second-half margin on average. The module declines to print per-team rankings rather than over-claim.",
+    "answer": "A per-team front-runner-versus-comeback profile is not buildable from this slice: zero of 30 teams clear the floor of at least two games both leading and trailing at halftime in the 26-game corpus, so per-team labels would be 1-2 game noise. The only number shown is league-level, from the same 26 games and with no interval -- second-half margin regresses on halftime margin with a slope of 0.2885, and a team that led at half went on to a +1.346 second-half margin on average. The module declines to print per-team rankings rather than over-claim.",
     "source_artifact": "webapp/public/data/insights/ctx_team_states.json",
     "as_of": "2026-05-21 16:05:11"
    },
@@ -7579,7 +7579,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Four modules and an explainer. /analytics/m/calibration_by_market_type splits it by market, /analytics/m/calibration_over_time and /analytics/m/calibration_stability cover drift, /analytics/m/state_conditioned_calibration conditions on game state, and /analytics/explainers/what-calibration-means explains why the market is the benchmark. Calibration checkpoints also have their own atlas pack at /analytics/players/#calibration.",
+    "answer": "Four modules and an explainer. /analytics/m/calibration_by_market_type splits it by market, /analytics/m/calibration_over_time compares two month groups, /analytics/m/calibration_stability puts game-resampled intervals on the reliability bins, /analytics/m/state_conditioned_calibration conditions on game state, and /analytics/explainers/what-calibration-means explains why the market is the benchmark. Calibration checkpoints also have their own atlas pack at /analytics/players/#calibration.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
     "as_of": "unknown"
    },
@@ -7680,7 +7680,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Two modules that disagree with each other, which is the interesting part: /analytics/m/cf_star_removal is the Elo on/off counterfactual and /analytics/m/ctx_lineup_proxy is the raw with/without split. Across 30 teams they name the same most-indispensable player only once, at an agree rate of 0.0333. /analytics/m/on_off_showcase covers the underlying on/off data.",
+    "answer": "Two modules that disagree with each other, which is the interesting part: /analytics/m/cf_star_removal is the Elo on/off counterfactual and /analytics/m/ctx_lineup_proxy is the raw with/without split. Across 30 teams they give the same player the largest gap only once, at an agree rate of 0.0333. /analytics/m/on_off_showcase covers the underlying on/off data.",
     "source_artifact": "webapp/public/data/showcase/novel_load_bearing_index.json",
     "as_of": "unknown"
    },
@@ -8140,7 +8140,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "On the module page itself. Each of the 77 entries in the manifest records its output path, chart path, status, descriptive flag and as-of, so /analytics/m/<id> can name the exact artifact a number came from. Modules whose computation does not stamp a date record a null as-of rather than inventing one.",
+    "answer": "On the module page itself. Each of the 77 entries in the manifest records its output path, chart path, status, edge_claimed flag and as-of, so /analytics/m/<id> can name the exact artifact a number came from. Modules whose computation does not stamp a date record a null as-of rather than inventing one.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -8220,7 +8220,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Every named mechanism the system tests is written to an append-only validation ledger with its verdict, the corpus it ran on, and an effect size and p-value where recorded. The scoreboard over those ledgers currently counts 287 rows across four sports, of which 129 of 256 testable hypotheses survived as confirmed -- a survival rate of 0.5039. A confirmed, a null, and a not-testable are all recorded and counted; a system that only ever confirmed would not be credible.",
+    "answer": "Every named mechanism the system tests is written to an append-only validation ledger with its verdict, the corpus it ran on, and an effect size and p-value where recorded. The scoreboard over those ledgers currently counts 287 rows across four sports, of which 129 of 256 testable rows were confirmed -- a survival rate of 0.5039. A mechanism that was run again counts each time. A confirmed, a null, and a not-testable are all recorded and counted; a system that only ever confirmed would not be credible.",
     "source_artifact": "webapp/public/data/showcase/mechanism_survival.json",
     "as_of": "unknown"
    },
@@ -8240,7 +8240,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "In the forward claim scoreboard over 259 hypothesis families, 121 are verified, 99 are null, 28 not-testable, 7 retracted, and 4 provisional. That is a ratio of 1.107 nulls-or-worse per confirm. The nulls are kept and published on purpose -- they are the honest shape of a real search, not a defect.",
+    "answer": "In the claim scoreboard over 259 hypothesis families, 121 are verified, 99 are null, 28 not-testable, 7 retracted, and 4 provisional. That is a ratio of 1.107 nulls-or-worse per confirm. The nulls are kept and published on purpose -- they are the honest shape of a real search, not a defect.",
     "source_artifact": "webapp/public/data/showcase/fwd_claim_scoreboard.json",
     "as_of": "2026-07-11"
    },
@@ -8260,7 +8260,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes. Across the four sport ledgers plus a 1,003-row interaction-factory sweep, nulls (351) outnumber confirms (168) by about 2.1x. Most of those nulls (239) come from the interaction-factory sweep; among the four sport ledgers, MLB is the only one where nulls lead, 37 null against 32 confirmed. Keeping the failures visible is the entire point of the exhibit. This is the research-ledger honesty exhibit's tally (four sport ledgers plus the 1,003-row interaction-factory sweep, as of 2026-07-22). It is a different population from the evidence packet's mechanism-gate tally (docs/JOB_EVIDENCE_PACKET.md line 138), which reads 89 confirmed, 74 null and 34 not-testable or other out of 197 validation-ledger rows as of 2026-07-10; the two counts are not comparable, and neither is a market result.",
+    "answer": "Yes. Across the four sport ledgers plus a 1,003-row interaction-factory sweep, nulls (351) outnumber confirms (168) by about 2.1x. Most of those nulls (239) come from the interaction-factory sweep; among the four sport ledgers, MLB is the only one where nulls lead, 37 null against 32 confirmed. Keeping the failures visible is the entire point of the exhibit. This is the research-ledger honesty exhibit's tally (four sport ledgers plus the 1,003-row interaction-factory sweep, as of 2026-07-22). It is a different population from the evidence packet's mechanism-gate tally (docs/JOB_EVIDENCE_PACKET.md line 138), which reads 47 confirmed, 40 null and 31 not-testable or other out of 118 distinct validation-ledger rows as of 2026-07-10; the two counts are not comparable, and neither is a market result.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },
@@ -8563,7 +8563,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "NBA and MLB tie for the most testable rows at 78 each (the NBA count includes 3 rows stored under a separate nba label), then soccer at 56 and tennis at 44. By survival rate, NBA leads at 0.56 (42 confirmed of 75 testable under its main label), tennis 0.5455, soccer 0.5179, and MLB the lowest at 0.3974. Across all four the overall survival rate is 0.5039 on 256 testable hypotheses. Roughly half surviving is the expected shape when the gate is genuinely trying to refute each candidate.",
+    "answer": "NBA and MLB tie for the most testable rows at 78 each (the NBA count includes 3 rows stored under a separate nba label), then soccer at 56 and tennis at 44. By survival rate, NBA leads at 0.56 (42 confirmed of 75 testable under its main label), tennis 0.5455, soccer 0.5179, and MLB the lowest at 0.3974. Across all four the overall survival rate is 0.5039 on 256 testable ledger rows. Roughly half surviving is the expected shape when the gate is genuinely trying to refute each candidate.",
     "source_artifact": "webapp/public/data/showcase/mechanism_survival.json",
     "as_of": "unknown"
    },
@@ -8763,7 +8763,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "On a 20,354-row production-model chronological holdout (last 20% by date, run through the production inference path), the mean absolute errors are PTS 4.83, REB 1.92, AST 1.39, and FG3M 0.89. The verify script fail-closes if any stat drifts more than 0.02 from these. It is leak-free and competitive with published prop-model benchmarks, and this holdout set is the honest lead accuracy claim.",
+    "answer": "On a 20,354-row production-model chronological holdout (last 20% by date, run through the production inference path), the mean absolute errors are PTS 4.83, REB 1.92, AST 1.39, and FG3M 0.89. The verify script fail-closes if any stat drifts more than 0.02 from these. It is leak-free and is not compared here with a published prop-model benchmark; this holdout set is the honest lead accuracy claim.",
     "source_artifact": "docs/JOB_EVIDENCE_PACKET.md",
     "as_of": "2026-07-23"
    },
@@ -8903,7 +8903,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Per-player CV attribution is about 4% accurate -- slot identities are not stable across long occlusions. Aggregate team-level and position-level CV features are ship-ready, but individual attribution is openly documented as weak. This is stated in the known-limitations file rather than buried.",
+    "answer": "Per-player CV attribution is about 4% accurate -- slot identities are not stable across long occlusions. Aggregate team-level and position-level CV features are not validated either: the frozen audit accepted no game as coordinate-quality evidence. This is stated in the known-limitations file rather than buried.",
     "source_artifact": "docs/KNOWN_LIMITATIONS.md",
     "as_of": "2026-06-11"
    },
@@ -9203,7 +9203,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "They are kept and counted. The forward claim scoreboard explicitly holds 7 retracted families alongside 121 verified and 99 null, and the story field states that a system which only ever confirmed would not be credible. Verdict history is ordered by run timestamp so a flip is visible, not overwritten.",
+    "answer": "They are kept and counted. The claim scoreboard explicitly holds 7 retracted families alongside 121 verified and 99 null, and the story field states that a system which only ever confirmed would not be credible. Verdict history is ordered by run timestamp so a flip is visible, not overwritten.",
     "source_artifact": "webapp/public/data/showcase/fwd_claim_scoreboard.json",
     "as_of": "2026-07-11"
    },

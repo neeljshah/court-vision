@@ -450,7 +450,7 @@
         },
         {
           "type": "p",
-          "text": "why_attribution.json reports winprob_delta = mean_y(to) - mean_y(from) over those transitions. On the segment-clean corpus its largest move is in MLB: mid(inn4-6)/.8-1 (mean_y=0.9651, n=1,462) to late(inn7+)/0-.2 (mean_y=0.0666, n=2,884), winprob_delta=-0.8985 at min_support_n=1,462. Revision 1 put the largest move in soccer at -0.7683; that ranking depended on the join defect. The soccer pair now reads 15-30/.4-.6 (mean_y=1.0, n=120) to 30-45/.2-.4 (mean_y=0.225, n=120), winprob_delta=-0.775."
+          "text": "why_attribution.json reports winprob_delta = mean_y(to) - mean_y(from) over those transitions. On the segment-clean corpus its largest drop is in MLB: mid(inn4-6)/.8-1 (mean_y=0.9651, n=1,462) to late(inn7+)/0-.2 (mean_y=0.0666, n=2,884), winprob_delta=-0.8985 at min_support_n=1,462. Revision 1 put the largest drop in soccer at -0.7683; that ranking depended on the join defect. The soccer pair now reads 15-30/.4-.6 (mean_y=1.0, n=120) to 30-45/.2-.4 (mean_y=0.225, n=120), winprob_delta=-0.775."
         },
         {
           "type": "p",

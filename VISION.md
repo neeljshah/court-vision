@@ -206,7 +206,7 @@ working:
 - Ship only what the gate approves.
 
 That methodology is rare and it's more durable than any single model's MAE. The prop MAE
-numbers are competitive with published benchmarks — that's the baseline. The self-caught
+numbers are the baseline; they are not compared here with a published benchmark. The self-caught
 leaks, the retracted headlines, the honest limitations file — those are the differentiator.
 
 A system that publishes a fake +18.38% ROI (a figure this project retracted; see docs/JOB_EVIDENCE_PACKET.md section 4) is easy to build. A system that catches the

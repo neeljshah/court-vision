@@ -34,7 +34,8 @@ Broadcast NBA video -> court coordinates -> behavioral features, on a single con
   model, blended IoU + appearance cost) written from scratch.
 - **OSNet omni-scale re-ID** reimplemented in PyTorch with a layered inference backend
   (TensorRT -> torchreid -> standalone -> MobileNetV2 -> HSV-histogram fallback chain).
-- Resolved anonymous tracker slots to real NBA player identities across 240+ games.
+- Built the step that assigns anonymous tracker slots to NBA player identities and ran it on 241 games
+  (per-player attribution is about 4% accurate; the count is volume, not accuracy).
 
 *(Honest scope: per-player CV attribution is ~4% in production and CV-feature SHAP ~0 today --
 documented, not hidden. CV is the engineering lineage, not a claimed predictive moat.)*
@@ -45,7 +46,7 @@ has not been scored: [write-up](FOOTBALL_TRACKING.md).
 ### ML modeling + a converged 4-sport predictor
 - Leak-free prop models on a 20,354-row chronological holdout (PTS MAE ~4.83, REB ~1.92, AST ~1.39, FG3M ~0.89,
   re-measured 2026-07-20 on the grown corpus; the separate walk-forward out-of-fold measurement reads
-  4.58/1.90/1.34/0.88), competitive with published benchmarks.
+  4.58/1.90/1.34/0.88).
 - A possession-level **Monte Carlo simulator** where teammate scoring competes for a shared pie
   -- the correct negative teammate correlation EMERGES from the mechanics instead of a
   hand-tuned matrix.
