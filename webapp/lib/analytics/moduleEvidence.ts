@@ -43,6 +43,6 @@ export function classifyModuleEvidence(
       .map(row => ({ ...row, status: row.status || "not recorded" })) : [];
   const headline = availability === "unavailable"
     ? `This measurement cannot be published from the committed inputs. ${reason || "The artifact records no buildable evidence."}`
-    : availability === "partial" ? reason || (coverage.length ? "The committed artifact is partial; only its published coverage is shown here." : "The committed artifact is marked partial and publishes no coverage counts by population.") : undefined;
+    : availability === "partial" ? reason || (coverage.length ? "The committed artifact is partial; only its published coverage is shown here." : "The committed artifact is marked partial; see the source file for what it covers.") : undefined;
   return { availability, headline, missingInputs, coverage, analyses: research.filter(a => a.source === id).map(a => ({ id: a.id, title: a.title })) };
 }

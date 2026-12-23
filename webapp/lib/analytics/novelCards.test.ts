@@ -32,7 +32,7 @@ describe("selectNovelMeasurement", () => {
     expect(foresight.result).toContain("last 0.411 (n=46)");
     expect(foresight.result).toContain("do not show a trend");
     const loadBearing = await load("novel_load_bearing_index");
-    expect(loadBearing.result).toContain("the same player for 1 of 30 teams");
+    expect(loadBearing.result).toContain("the same player for 1 of 30 teams. The two methods use different seasons.");
   });
 
   it("selects the rest-asymmetry contrast panel", () => {

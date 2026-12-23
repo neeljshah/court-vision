@@ -24,7 +24,7 @@ describe("module evidence", () => {
     ]);
     const empty = classifyModuleEvidence("why_attribution", "partial", { sports: { mlb: { n_transitions: 40 } } }, research);
     expect(empty.coverage).toEqual([]);
-    expect(empty.headline).toContain("no coverage counts");
+    expect(empty.headline).toContain("see the source file");
   });
   it("finds interactive analysis destinations by source module", () => {
     expect(classifyModuleEvidence("tennis_surface_transfer", "ok", {}, research).analyses).toEqual([{ id: "surface-support", title: "Surface support" }]);
