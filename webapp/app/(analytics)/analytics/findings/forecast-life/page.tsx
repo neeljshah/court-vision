@@ -130,7 +130,7 @@ export default function ForecastLifePage() {
         Fractions are cumulative share of total absolute line motion completed by that many hours before tip (0..1, not a percent).
       </p>
 
-      <p style={sectionH}>During the game: when the forecast sharpens</p>
+      <p style={sectionH}>During the game: how the Brier score changes</p>
       <p style={headlineBox}>
         In MLB the market&apos;s Brier score falls from 0.2382 in the 1st inning to 0.0610 in the 9th. In international soccer (27 games) it is higher late than early: 0.1177 at kickoff, 0.2640 at minute 85. In both sports it stays BELOW the
         model&apos;s the whole way -- market_minus_model_brier is negative at every checkpoint shown here. The market

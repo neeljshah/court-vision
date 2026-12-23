@@ -1,6 +1,6 @@
 // We graded the bookmakers -- proportional-devig Brier on each book's own
 // shared-game subset. Tennis match-winner: Pinnacle has the lowest Brier, by 0.0002.
-// Soccer over/under 2.5: the books are a statistical dead heat. The honest
+// Soccer over/under 2.5: the books are within 0.0001 of each other. The honest
 // headline is how CLOSE they all are, not who "wins". Server component,
 // static export, no client JS -- reads the staged exhibit via the shared
 // loadArtifact() reader and renders every number verbatim, never recomputed.
