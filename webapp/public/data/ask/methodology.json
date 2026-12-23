@@ -598,9 +598,9 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Every showcase module that has a self-check is re-executed in a single check run and its status recorded per module with a timestamp and a wall-clock duration -- for example brier_skill_scores.py PASS in 1.44s and aging_curve_lite.py PASS in 0.57s on the 2026-07-25 run. The site manifest carries the aggregate: 96 of 96 checks green.",
-    "source_artifact": "webapp/public/data/showcase/check_all_report.json",
-    "as_of": "2026-07-25"
+    "answer": "The showcase builder scripts are run in a single check and each status is recorded with a timestamp and a wall-clock duration -- for example brier_skill_scores.py PASS in 0.96s and aging_curve_lite.py PASS in 0.85s on the 2026-10-20 run. In that run 97 of 111 scripts pass and 14 have no self-check.",
+    "source_artifact": "scripts/platformkit/analytics_showcase/out/check_all_report.json",
+    "as_of": "2026-10-20"
    },
    "tags": [
     "ci",
@@ -617,7 +617,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "77 modules and 1,549 atlas entity cards, all built from the same output directory and all flagged descriptive-only. The site manifest records 96 of 96 checks green at build time.",
+    "answer": "77 modules and 1,549 atlas entity cards, all built from the same output directory and all flagged descriptive-only. The 2026-10-20 check report covers 111 builder scripts: 97 pass and 14 have no self-check.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },

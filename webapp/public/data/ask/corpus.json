@@ -3014,9 +3014,9 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Every showcase module that has a self-check is re-executed in a single check run and its status recorded per module with a timestamp and a wall-clock duration -- for example brier_skill_scores.py PASS in 1.44s and aging_curve_lite.py PASS in 0.57s on the 2026-07-25 run. The site manifest carries the aggregate: 96 of 96 checks green.",
-    "source_artifact": "webapp/public/data/showcase/check_all_report.json",
-    "as_of": "2026-07-25"
+    "answer": "The showcase builder scripts are run in a single check and each status is recorded with a timestamp and a wall-clock duration -- for example brier_skill_scores.py PASS in 0.96s and aging_curve_lite.py PASS in 0.85s on the 2026-10-20 run. In that run 97 of 111 scripts pass and 14 have no self-check.",
+    "source_artifact": "scripts/platformkit/analytics_showcase/out/check_all_report.json",
+    "as_of": "2026-10-20"
    },
    "tags": [
     "ci",
@@ -3034,7 +3034,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "77 modules and 1,549 atlas entity cards, all built from the same output directory and all flagged descriptive-only. The site manifest records 96 of 96 checks green at build time.",
+    "answer": "77 modules and 1,549 atlas entity cards, all built from the same output directory and all flagged descriptive-only. The 2026-10-20 check report covers 111 builder scripts: 97 pass and 14 have no self-check.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -4750,7 +4750,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Six descriptive modules were published: Line Half-Life (LHL), Live-Clock Fraction (LCF), Load-Bearing Index (LBI), Market Foresight Premium (MFP), Overreaction Harvest Gap (OHG), and Schedule Fatigue Tax (SFT). SFT is under review because its claimed points-per-100 offensive-rating unit is not supported by the cited rest receipt. OHG is an honest null.",
+    "answer": "Nine descriptive modules are published: Line Half-Life (LHL), Live-Clock Fraction (LCF), Load-Bearing Index (LBI), Market Foresight Premium (MFP), Overreaction Harvest Gap (OHG), Repeat-Pitch Excess (RPE), Rest Asymmetry (RA), Schedule Fatigue Tax (SFT), and Starter Rest Absorption (SRA). SFT is under review because its claimed points-per-100 offensive-rating unit is not supported by the cited rest receipt. OHG and SRA are honest nulls. The OHG figures are also under review, because they were composed from an earlier in-game corpus that failed the join-integrity check.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
     "as_of": "unknown"
    },
@@ -4769,7 +4769,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The prior-art labels describe how much of each module's packaging is new, not whether every measurement is valid. LHL is NOVEL_PACKAGING, LCF is INCREMENTAL_NOVEL, LBI / MFP / SFT are INCREMENTAL, and OHG is NOVEL_SELF_CRITICAL_CROSS. The SFT measurement is under review because its claimed offensive-rating unit is unsupported by the cited rest receipt.",
+    "answer": "The prior-art labels describe how much of each module's packaging is new, not whether every measurement is valid. LHL is NOVEL_PACKAGING, LCF is INCREMENTAL_NOVEL, LBI / MFP / RPE / RA / SFT / SRA are INCREMENTAL, and OHG is NOVEL_SELF_CRITICAL_CROSS. The SFT measurement is under review because its claimed offensive-rating unit is unsupported by the cited rest receipt.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
     "as_of": "unknown"
    },
@@ -4782,13 +4782,13 @@
   {
    "q": "Do any of the novel stats claim a market comparison advantage?",
    "alt_phrasings": [
-    "can I selection these novel stats",
+    "can I use these novel stats to make picks",
     "are the new metrics successful",
     "do these give an advantage"
    ],
    "a": {
     "status": "refused",
-    "answer": "No, and none of them is built to. All six cards are stamped descriptive_only=true, and the one that comes closest to a market angle -- the Overreaction Harvest Gap -- records that the model cannot identify the overshoot it measures in advance. These stats publish no financial outcome figure.",
+    "answer": "No, and none of them is built to. All nine cards are stamped descriptive_only=true, and the one that comes closest to a market angle -- the Overreaction Harvest Gap -- records that the model cannot identify the overshoot it measures in advance. These stats publish no financial outcome figure.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
     "as_of": "unknown"
    },
@@ -4807,7 +4807,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The Overreaction Harvest Gap, flagged is_honest_null=true in the index. It measures real market overshoot at large in-game moves and then measures how badly the model fails to convert it: at maximum disagreement the model is closer than the market only 21.52% of the time in soccer_intl and 37.73% in MLB. Publishing that is the point. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
+    "answer": "Two are flagged is_honest_null=true in the index. Starter Rest Absorption finds no rest bucket in which MLB win frequency separates from the closing reference forecast: every 95 percent interval includes zero, although the one for six or more days of rest only just reaches it. The other is the Overreaction Harvest Gap. It measures real market overshoot at large in-game moves and then measures how badly the model fails to convert it: at maximum disagreement the model is closer than the market only 21.52% of the time in soccer_intl and 37.73% in MLB. Publishing that is the point. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },
@@ -5911,7 +5911,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "None of them is a model. The index states the method plainly: composition only, each card copied from its own module's novel_*.json output, which in turn reads existing committed showcase artifacts. Nothing is refit, and every card names the source artifacts it composed.",
+    "answer": "None of them is a model. Six of the nine (LHL, LCF, LBI, MFP, OHG and SFT) are composed from other published showcase files. The other three (RPE, RA and SRA) are computed directly from pitch and game records that are not published. Nothing is refit, and every card names its source files.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
     "as_of": "unknown"
    },
@@ -5949,7 +5949,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Three of six: Line Half-Life (when the pre-game price gets made), Market Foresight Premium (how much the in-game market knows per bit of remaining uncertainty) and Overreaction Harvest Gap (overshoot we cannot harvest). Load-Bearing Index and Schedule Fatigue Tax are team-side; Live-Clock Fraction is game-structure only and reads the score path, not any price.",
+    "answer": "Three of the nine are mainly about the market: Line Half-Life (when the pre-game price gets made), Market Foresight Premium (how much the in-game market knows per bit of remaining uncertainty) and Overreaction Harvest Gap (overshoot we cannot harvest). Load-Bearing Index and Schedule Fatigue Tax are team-side; Live-Clock Fraction is game-structure only and reads the score path, not any price. Rest Asymmetry and Starter Rest Absorption are about schedule, but both also compare results with a recorded market forecast. Repeat-Pitch Excess reads pitch records only.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
     "as_of": "unknown"
    },
@@ -6057,7 +6057,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Each novel stat is composed from modules you can open directly in the browse surface: micro_absorption behind Line Half-Life, blowout_dynamics and xsport_structure behind Live-Clock Fraction, cf_star_removal and ctx_lineup_proxy behind Load-Bearing Index, info_arrival_curve and market_convergence behind Market Foresight Premium, market_overreaction and market_disagreement_profile behind the Overreaction Harvest Gap, and schedule_density behind the Schedule Fatigue Tax.",
+    "answer": "All nine cards are on /analytics/lab. Six are composed from modules you can open directly in the browse surface: micro_absorption behind Line Half-Life, blowout_dynamics and xsport_structure behind Live-Clock Fraction, cf_star_removal and ctx_lineup_proxy behind Load-Bearing Index, info_arrival_curve and market_convergence behind Market Foresight Premium, market_overreaction and market_disagreement_profile behind the Overreaction Harvest Gap, and schedule_density behind the Schedule Fatigue Tax. The other three, Repeat-Pitch Excess, Rest Asymmetry and Starter Rest Absorption, are computed from pitch and game records that are not published.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
     "as_of": "unknown"
    },
@@ -7519,7 +7519,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The deepest sport here. /analytics/m/mlb_count_leverage and /analytics/m/pitch_sequencing cover 693,037 pitches from the 2025 Statcast pull; /analytics/m/mlb_velo_bands and /analytics/m/statcast_showcase cover the pitch-level detail; and batters and pitch types have their own atlas packs at /analytics/players/mlb_batters and /analytics/players/mlb_pitch.",
+    "answer": "The deepest sport here. /analytics/m/mlb_count_leverage and /analytics/m/pitch_sequencing cover 693,037 pitches from the 2025 Statcast pull; /analytics/m/mlb_velo_bands and /analytics/m/statcast_showcase cover the pitch-level detail; and batters and pitch types have their own atlas packs at /analytics/players/#mlb_batters and /analytics/players/#mlb_pitch.",
     "source_artifact": "webapp/public/data/showcase/pitch_sequencing.json",
     "as_of": "2026-07-25"
    },
@@ -7539,7 +7539,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The public soccer modules include /analytics/m/soccer_calibration_pack and /analytics/m/soccer_form_stability; team profiles are at /analytics/players/soccer. The graded international soccer in-game Brier exhibit has 4,265 rows: model 0.332522 versus market 0.195157, with model-versus-market BSS -0.7039. It describes this published corpus, not a live forecast. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
+    "answer": "The public soccer modules include /analytics/m/soccer_calibration_pack and /analytics/m/soccer_form_stability; team profiles are at /analytics/players/#soccer. The graded international soccer in-game Brier exhibit has 4,265 rows: model 0.332522 versus market 0.195157, with model-versus-market BSS -0.7039. It describes this published corpus, not a live forecast. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
     "as_of": "unknown"
    },
@@ -7559,7 +7559,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/tennis_showcase and /analytics/m/tennis_surface_transfer, plus a tennis atlas pack at /analytics/players/tennis. Tennis is the thinnest sport on market structure: no reliability map, so /analytics/m/xsport_structure records it not_buildable rather than estimating.",
+    "answer": "/analytics/m/tennis_showcase and /analytics/m/tennis_surface_transfer, plus a tennis atlas pack at /analytics/players/#tennis. Tennis is the thinnest sport on market structure: no reliability map, so /analytics/m/xsport_structure records it not_buildable rather than estimating.",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -7579,7 +7579,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Four modules and an explainer. /analytics/m/calibration_by_market_type splits it by market, /analytics/m/calibration_over_time and /analytics/m/calibration_stability cover drift, /analytics/m/state_conditioned_calibration conditions on game state, and /analytics/explainers/what-calibration-means explains why the market is the benchmark. Calibration checkpoints also have their own atlas pack at /analytics/players/calibration.",
+    "answer": "Four modules and an explainer. /analytics/m/calibration_by_market_type splits it by market, /analytics/m/calibration_over_time and /analytics/m/calibration_stability cover drift, /analytics/m/state_conditioned_calibration conditions on game state, and /analytics/explainers/what-calibration-means explains why the market is the benchmark. Calibration checkpoints also have their own atlas pack at /analytics/players/#calibration.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
     "as_of": "unknown"
    },
@@ -7840,7 +7840,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Six, at /analytics/explainers: how a possession simulator thinks, what calibration means and why we grade against the market, the graveyard and why we publish what failed, how AI agents built this and what a human decided, reading an entity card without fooling yourself, and what the Ask AI can and cannot tell you.",
+    "answer": "Fifteen, at /analytics/explainers. The first six are: how a possession simulator thinks, what calibration means and why we grade against the market, the graveyard and why we publish what failed, how AI agents built this and what a human decided, reading an entity card without fooling yourself, and what the Ask AI can and cannot tell you. The rest cover how to read a reliability diagram, a Brier score, repeated ticks and the individual analysis pages.",
     "source_artifact": "webapp/public/data/explainers/explainers.json",
     "as_of": "unknown"
    },
@@ -8160,7 +8160,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The manifest flags them by status rather than hiding them -- blowout_dynamics, for instance, is marked partial. Aggregate health is published too: 96 of 96 checks green at build time, with per-module pass status and timing in the check report.",
+    "answer": "The manifest flags them by status rather than hiding them -- blowout_dynamics, for instance, is marked partial. Aggregate health is published too: the 2026-10-20 check report covers 111 builder scripts, of which 97 pass and 14 have no self-check, with status and timing for each.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -8743,9 +8743,9 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Every showcase builder module carries a self-check, and the latest check-all report shows all of them returning PASS. Separately, the repo's check_all self-check passes 52 of 52 on a bare clone and runs green in public CI, where the trail also preserves the first run that honestly failed 46 of 52 on a path-portability bug before it was fixed. Keeping the red run in the history is the discipline, not an embarrassment.",
-    "source_artifact": "webapp/public/data/showcase/check_all_report.json",
-    "as_of": "2026-07-25"
+    "answer": "Most showcase builder scripts carry a self-check: in the 2026-10-20 report 97 of 111 pass and 14 have no self-check. Separately, the repo's check_all self-check passes 52 of 52 on a bare clone and runs green in public CI, where the trail also preserves the first run that honestly failed 46 of 52 on a path-portability bug before it was fixed. Keeping the red run in the history is the discipline, not an embarrassment.",
+    "source_artifact": "scripts/platformkit/analytics_showcase/out/check_all_report.json",
+    "as_of": "2026-10-20"
    },
    "tags": [
     "reproducibility",

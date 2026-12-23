@@ -142,7 +142,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The deepest sport here. /analytics/m/mlb_count_leverage and /analytics/m/pitch_sequencing cover 693,037 pitches from the 2025 Statcast pull; /analytics/m/mlb_velo_bands and /analytics/m/statcast_showcase cover the pitch-level detail; and batters and pitch types have their own atlas packs at /analytics/players/mlb_batters and /analytics/players/mlb_pitch.",
+    "answer": "The deepest sport here. /analytics/m/mlb_count_leverage and /analytics/m/pitch_sequencing cover 693,037 pitches from the 2025 Statcast pull; /analytics/m/mlb_velo_bands and /analytics/m/statcast_showcase cover the pitch-level detail; and batters and pitch types have their own atlas packs at /analytics/players/#mlb_batters and /analytics/players/#mlb_pitch.",
     "source_artifact": "webapp/public/data/showcase/pitch_sequencing.json",
     "as_of": "2026-07-25"
    },
@@ -161,7 +161,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The public soccer modules include /analytics/m/soccer_calibration_pack and /analytics/m/soccer_form_stability; team profiles are at /analytics/players/soccer. The graded international soccer in-game Brier exhibit has 4,265 rows: model 0.332522 versus market 0.195157, with model-versus-market BSS -0.7039. It describes this published corpus, not a live forecast. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
+    "answer": "The public soccer modules include /analytics/m/soccer_calibration_pack and /analytics/m/soccer_form_stability; team profiles are at /analytics/players/#soccer. The graded international soccer in-game Brier exhibit has 4,265 rows: model 0.332522 versus market 0.195157, with model-versus-market BSS -0.7039. It describes this published corpus, not a live forecast. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
     "as_of": "unknown"
    },
@@ -180,7 +180,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/tennis_showcase and /analytics/m/tennis_surface_transfer, plus a tennis atlas pack at /analytics/players/tennis. Tennis is the thinnest sport on market structure: no reliability map, so /analytics/m/xsport_structure records it not_buildable rather than estimating.",
+    "answer": "/analytics/m/tennis_showcase and /analytics/m/tennis_surface_transfer, plus a tennis atlas pack at /analytics/players/#tennis. Tennis is the thinnest sport on market structure: no reliability map, so /analytics/m/xsport_structure records it not_buildable rather than estimating.",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -199,7 +199,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Four modules and an explainer. /analytics/m/calibration_by_market_type splits it by market, /analytics/m/calibration_over_time and /analytics/m/calibration_stability cover drift, /analytics/m/state_conditioned_calibration conditions on game state, and /analytics/explainers/what-calibration-means explains why the market is the benchmark. Calibration checkpoints also have their own atlas pack at /analytics/players/calibration.",
+    "answer": "Four modules and an explainer. /analytics/m/calibration_by_market_type splits it by market, /analytics/m/calibration_over_time and /analytics/m/calibration_stability cover drift, /analytics/m/state_conditioned_calibration conditions on game state, and /analytics/explainers/what-calibration-means explains why the market is the benchmark. Calibration checkpoints also have their own atlas pack at /analytics/players/#calibration.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
     "as_of": "unknown"
    },
@@ -447,7 +447,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Six, at /analytics/explainers: how a possession simulator thinks, what calibration means and why we grade against the market, the graveyard and why we publish what failed, how AI agents built this and what a human decided, reading an entity card without fooling yourself, and what the Ask AI can and cannot tell you.",
+    "answer": "Fifteen, at /analytics/explainers. The first six are: how a possession simulator thinks, what calibration means and why we grade against the market, the graveyard and why we publish what failed, how AI agents built this and what a human decided, reading an entity card without fooling yourself, and what the Ask AI can and cannot tell you. The rest cover how to read a reliability diagram, a Brier score, repeated ticks and the individual analysis pages.",
     "source_artifact": "webapp/public/data/explainers/explainers.json",
     "as_of": "unknown"
    },
@@ -751,7 +751,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The manifest flags them by status rather than hiding them -- blowout_dynamics, for instance, is marked partial. Aggregate health is published too: 96 of 96 checks green at build time, with per-module pass status and timing in the check report.",
+    "answer": "The manifest flags them by status rather than hiding them -- blowout_dynamics, for instance, is marked partial. Aggregate health is published too: the 2026-10-20 check report covers 111 builder scripts, of which 97 pass and 14 have no self-check, with status and timing for each.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },

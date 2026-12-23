@@ -507,9 +507,9 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Every showcase builder module carries a self-check, and the latest check-all report shows all of them returning PASS. Separately, the repo's check_all self-check passes 52 of 52 on a bare clone and runs green in public CI, where the trail also preserves the first run that honestly failed 46 of 52 on a path-portability bug before it was fixed. Keeping the red run in the history is the discipline, not an embarrassment.",
-    "source_artifact": "webapp/public/data/showcase/check_all_report.json",
-    "as_of": "2026-07-25"
+    "answer": "Most showcase builder scripts carry a self-check: in the 2026-10-20 report 97 of 111 pass and 14 have no self-check. Separately, the repo's check_all self-check passes 52 of 52 on a bare clone and runs green in public CI, where the trail also preserves the first run that honestly failed 46 of 52 on a path-portability bug before it was fixed. Keeping the red run in the history is the discipline, not an embarrassment.",
+    "source_artifact": "scripts/platformkit/analytics_showcase/out/check_all_report.json",
+    "as_of": "2026-10-20"
    },
    "tags": [
     "reproducibility",
