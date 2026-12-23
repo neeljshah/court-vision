@@ -137,7 +137,7 @@ function sportLabel(sport: string | undefined): string {
 
 export const metadata: Metadata = pageMeta("/analytics/players/", {
   title: "Entities",
-  description: "1,549 descriptive cards across basketball, baseball, soccer, and tennis. Measured historical rates held to conservative sample floors.",
+  description: "1,549 descriptive cards across basketball, baseball, soccer, and tennis. Measured historical rates, each with its sample rule stated.",
 });
 
 const STYLES = `
