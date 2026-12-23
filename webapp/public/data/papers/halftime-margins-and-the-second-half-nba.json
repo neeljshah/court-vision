@@ -32,6 +32,11 @@
         {
           "type": "p",
           "text": "A halftime margin, on its own, only reports the score; it says nothing about how many possessions produced that score, which five players were on the floor, or the pace of play in either half. That distinction is defined precisely in the next section, because it shapes what this paper can and cannot claim."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: the range of team margins quoted in the results was corrected to +26.0 to -24.0, and the verdict now says the association is not established on 26 games."
         }
       ]
     },
@@ -54,7 +59,7 @@
         },
         {
           "type": "p",
-          "text": "comeback_atlas.json was read in full as a possible cross-reference. Its 84 published cells (n_buckets_total) group NBA in-play ticks by lead-band and time-remaining band, each carrying a model probability, a market probability, and an outcome rate -- a different measurement with no halftime-margin or second-half-margin field, so it carries no rows this paper can use. For transparency: dataIntegrity.ts now lists comeback_atlas among the regenerated timing artifacts, its 2026-09-17 re-run on the segment-clean roots having reproduced every cell because its own rows are NBA-only; nothing it carries is under review. It is disclosed here only because the module id is shared across the site's integrity registry."
+          "text": "comeback_atlas.json was read in full as a possible cross-reference. Its 84 published cells (n_buckets_total) group NBA in-play ticks by lead-band and time-remaining band, each carrying a model probability, a market probability, and an outcome rate -- a different measurement with no halftime-margin or second-half-margin field, so it carries no rows this paper can use. For transparency: dataIntegrity.ts now lists comeback_atlas among the regenerated timing artifacts, its 2026-09-17 re-run on the segment-clean roots having reproduced every cell because its own rows are NBA-only; its final-two-minutes and overtime cells are separately under review because they include ticks recorded after the final buzzer. It is disclosed here only because the module id is shared across the site's integrity registry."
         },
         {
           "type": "p",
@@ -86,7 +91,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Read at the league level, the two halftime states do not reverse sign in the second half on average -- the team that led at half is still, on average, slightly ahead in the second half, and the team that trailed is still slightly behind. But the size of that continuation is small next to typical per-team halftime swings (the front-runner and comeback rows below range as wide as +25.5 to -17.5), and the linear fit's slope of 0.2885 with a Pearson r of 0.2266 means halftime margin explains only a small share of second-half margin's variance across these 52 team-games. Neither the artifact nor this paper publishes a standard deviation, confidence interval, or quartile spread around either of the two group means; the table below shows exactly what is published and no more."
+          "text": "Read at the league level, the two halftime states do not reverse sign in the second half on average -- the team that led at half is still, on average, slightly ahead in the second half, and the team that trailed is still slightly behind. But the size of that continuation is small next to typical per-team halftime swings (the front-runner and comeback rows below range as wide as +26.0 to -24.0), and the linear fit's slope of 0.2885 with a Pearson r of 0.2266 means halftime margin explains only a small share of second-half margin's variance across these 52 team-games. Neither the artifact nor this paper publishes a standard deviation, confidence interval, or quartile spread around either of the two group means; the table below shows exactly what is published and no more."
         },
         {
           "type": "table",
@@ -398,7 +403,7 @@
         {
           "type": "callout",
           "label": "Verdict",
-          "text": "At the league level, halftime margin and second-half margin are weakly, positively associated (the same sign persists on average, but the fit is loose: r = 0.2266) in this 26-game corpus. At the team level, the published corpus does not support a per-team reading at all -- 0 of 30 teams clear the floor in both splits. Both statements describe this snapshot; neither is a prediction for a specific upcoming game or team."
+          "text": "At the league level, halftime margin and second-half margin show a weak positive association in this 26-game corpus (r = 0.2266), but it is not established: the source publishes no interval, and the 52 rows are mirrored pairs from only 26 independent games. At the team level, the published corpus does not support a per-team reading at all -- 0 of 30 teams clear the floor in both splits. Both statements describe this snapshot; neither is a prediction for a specific upcoming game or team."
         },
         {
           "type": "p",

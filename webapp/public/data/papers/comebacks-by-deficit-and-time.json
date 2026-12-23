@@ -15,7 +15,7 @@
     "reliability map",
     "NBA"
   ],
-  "abstract": "This paper measures how often a side that is behind at a given moment in an NBA game goes on to win, broken out by how large the deficit is and by how much game time remained when that deficit was observed. The population is not one row per game; it is one row per recorded in-play tick, grouped into cells by deficit-magnitude band and time-remaining band, drawn from webapp/public/data/showcase/comeback_atlas.json, a reshaping of the NBA state-bucket calibration grid, as of 2026-09-17. Within a cell the reported win frequency is a tick-weighted mean of the eventual game outcome, not a game-weighted mean, so a game that lingers in a cell pulls that cell's rate toward its own result more than one that passes through briefly. The main table follows the source's own sign convention: the deficit side described is the home side while it trails. Across 46 published cells spanning a tied score plus six deficit bands (1-5 through 30-plus points) and up to seven time-remaining bands, the pattern is monotone in both directions at once: bigger deficits and less remaining time both push the come-back frequency toward zero, from 50.87% at a 1-5 point deficit with more than 36 minutes left (n=1,300 games) to 0.00% at a 30-plus point deficit inside the final two minutes (n=65 games). Four of the 46 cells sit below the source's 30-game floor and are reported with raw counts but flagged, never smoothed. This is a historical frequency table built from realized outcomes, not a live forecast, a model, or a price.",
+  "abstract": "This paper measures how often a side that is behind at a given moment in an NBA game goes on to win, broken out by how large the deficit is and by how much game time remained when that deficit was observed. The population is not one row per game; it is one row per recorded in-play tick, grouped into cells by deficit-magnitude band and time-remaining band, drawn from webapp/public/data/showcase/comeback_atlas.json, a reshaping of the NBA state-bucket calibration grid, as of 2026-09-17. Within a cell the reported win frequency is a tick-weighted mean of the eventual game outcome, not a game-weighted mean, so a game that lingers in a cell pulls that cell's rate toward its own result more than one that passes through briefly. The main table follows the source's own sign convention: the deficit side described is the home side while it trails. Across 46 published cells spanning a tied score plus six deficit bands (1-5 through 30-plus points) and up to seven time-remaining bands, the deficit rows fall in both directions during regulation: bigger deficits and less remaining time both push the come-back frequency toward zero, from 50.87% at a 1-5 point deficit with more than 36 minutes left (n=1,300 games) to 0.00% at a 30-plus point deficit with 12-24 minutes left (n=49 games). The final-two-minutes and overtime cells are under review: they include ticks recorded after the final buzzer, which pull their rates toward zero, so they should not be read as live come-back rates. Four of the 46 cells sit below the source's 30-game floor and are reported with raw counts but flagged, never smoothed. This is a historical frequency table built from realized outcomes, not a live forecast, a model, or a price.",
   "sections": [
     {
       "id": "question",
@@ -24,7 +24,7 @@
         {
           "type": "callout",
           "label": "Status",
-          "text": "Data integrity: this paper reads NBA in-play checkpoints only (comeback_atlas.json, a reshaping of the NBA reliability map: 84 deficit-by-time state buckets, as of 2026-09-17, source data/cache/calibration_grid/nba_reliability_map.json). It does not use the MLB and soccer in-game join that the data-integrity finding re-segmented, so that finding does not apply here. Revision 2 (2026-09-17) re-ran the atlas and reproduced all 84 buckets exactly; every cell below is unchanged and nothing here is under review (receipt mlb-ingame-timing-regeneration.json)."
+          "text": "Data integrity: this paper reads NBA in-play checkpoints only (comeback_atlas.json, a reshaping of the NBA reliability map: 84 deficit-by-time state buckets, as of 2026-09-17, source data/cache/calibration_grid/nba_reliability_map.json). It does not use the MLB and soccer in-game join that the data-integrity finding re-segmented, so that finding does not apply here. Revision 2 (2026-09-17) re-ran the atlas and reproduced all 84 buckets exactly; every cell below is unchanged (receipt mlb-ingame-timing-regeneration.json). Separately, the final-two-minutes and overtime cells are under review: they include ticks recorded after the final buzzer. Correction, 2026-12-22: an earlier version of this paper put the large tick counts in those cells down to stoppages. An audit of the source file (docs/evidence/harness/S148_live_requote_2026-09-03.md) counts 244,183 of its 465,249 rows at clock zero in the fourth quarter or overtime. A finished game always counts as a loss for the side that was behind, so those rows pull the rates toward zero. The table values are unchanged until the atlas is rebuilt on live ticks only."
         },
         {
           "type": "p",
@@ -50,7 +50,7 @@
         },
         {
           "type": "p",
-          "text": "The population behind every cell is recorded in-play ticks, not one row per game. The source's own honest note (source_honest_note) says it directly: aggregates in this file are tick-weighted, not game-weighted, so 'a bucket with more ticks from one game pulls its own average, stated here rather than hidden.' Each cell's n_games counts the distinct games that produced a tick in that deficit-and-time combination and n_ticks how many ticks did so; since a game's outcome is fixed, a game that lingers in one cell pulls that cell's rate further than one passing through. Recorded ticks per cell range from 10 (the smallest, masked cell) to 26,824 (the 5-10 point band in the final two minutes, where stoppages generate many ticks)."
+          "text": "The population behind every cell is recorded in-play ticks, not one row per game. The source's own honest note (source_honest_note) says it directly: aggregates in this file are tick-weighted, not game-weighted, so 'a bucket with more ticks from one game pulls its own average, stated here rather than hidden.' Each cell's n_games counts the distinct games that produced a tick in that deficit-and-time combination and n_ticks how many ticks did so; since a game's outcome is fixed, a game that lingers in one cell pulls that cell's rate further than one passing through. Recorded ticks per cell range from 10 (the smallest, masked cell) to 26,824 (the 5-10 point band in the final two minutes, where most recorded ticks come after the final buzzer, so the final-two-minutes and overtime rates are pulled toward zero and should not be read as live come-back rates)."
         },
         {
           "type": "p",
@@ -170,11 +170,11 @@
               "no ticks recorded"
             ]
           ],
-          "note": "Source: webapp/public/data/showcase/comeback_atlas.json, cells[] filtered to lead_band='lead_00' or lead_band starting 'lead_-'; rate = outcome_rate x 100, n = n_games. masked = masked_n_lt_30 true (n_games below the published 30-game floor); 'no ticks recorded' = no cell exists for that combination."
+          "note": "Source: webapp/public/data/showcase/comeback_atlas.json, cells[] filtered to lead_band='lead_00' or lead_band starting 'lead_-'; rate = outcome_rate x 100, n = n_games. masked = masked_n_lt_30 true (n_games below the published 30-game floor); 'no ticks recorded' = no cell exists for that combination. The 0-2 min left and Overtime columns are under review: they include ticks recorded after the final buzzer."
         },
         {
           "type": "p",
-          "text": "The pattern is monotone along both axes at once. Reading a row left to right, the frequency falls as less time remains: for a 5-10 point deficit it runs 39.89% (more than 36 minutes left, n=816) down to 0.07% (final two minutes, n=295). Reading a column top to bottom, it falls as the deficit grows: with 12-24 minutes left it runs 57.12% at a tied score down to 0.00% at 30-plus points (n=49). No deficit row exceeds the tied row in the same time column, and every deficit row's final-two-minutes cell is below 2% except the 1-5 point band, at 1.29%."
+          "text": "In the regulation columns, the deficit rows fall along both axes. Reading a deficit row left to right, the frequency falls as less time remains: for a 5-10 point deficit it runs 39.89% (more than 36 minutes left, n=816) down to 16.99% (2-5 minutes left, n=334). Reading a column top to bottom, it falls as the deficit grows: with 12-24 minutes left it runs 57.12% at a tied score down to 0.00% at 30-plus points (n=49). No deficit row exceeds the tied row in the same time column, and every deficit row's final-two-minutes cell is below 2%, the highest being the 1-5 point band at 1.29%. Those cells and the overtime cells include ticks recorded after the final buzzer, so they are not live come-back rates."
         },
         {
           "type": "list",
@@ -196,11 +196,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The source's grid also carries the mirror-image cells, where the home side holds the lead instead of trailing (the lead_+ bands). One minus that cell's outcome_rate is an independent estimate of the away side's come-back frequency in the same deficit-and-time combination, drawn from an entirely different set of games than the home-trailing cell above it. This paper does not fold that estimate into the main table -- it is shown here only as a check on whether two independent samples of the same deficit-and-time question roughly agree."
+          "text": "The source's grid also carries the mirror-image cells, where the home side holds the lead instead of trailing (the lead_+ bands). One minus that cell's outcome_rate is a second estimate of the away side's come-back frequency in the same deficit-and-time combination, drawn from different ticks, though the same game can contribute to both cells. This paper does not fold that estimate into the main table -- it is shown here only as a check on whether two separate samples of the same deficit-and-time question roughly agree."
         },
         {
           "type": "table",
-          "caption": "Two independent come-back estimates for the same deficit and time, home-trailing versus derived away-trailing",
+          "caption": "Two come-back estimates for the same deficit and time, home-trailing versus derived away-trailing",
           "columns": [
             "Deficit and time",
             "Home-trailing cell (direct)",
@@ -225,7 +225,7 @@
         },
         {
           "type": "p",
-          "text": "The two checked cells do not agree to the same degree. The final-two-minutes cell agrees closely (1.29% versus 1.35%), expected since with almost no time left the result is close to locked in regardless of which side is at home. The 12-24-minutes-left cell shows a wider gap (29.77% versus 25.01%) on comparable game counts (615 versus 736); this is consistent with, but does not prove, a genuine difference between a home and an away side's come-back chances at that same deficit and time -- separating a home-court effect from sampling variation would need a dedicated home-versus-away contrast, which neither this atlas nor this paper attempts."
+          "text": "The two checked cells do not agree to the same degree. The final-two-minutes cell agrees closely (1.29% versus 1.35%), which is not evidence of a stable live rate, because both cells include ticks recorded after the final buzzer. The 12-24-minutes-left cell shows a wider gap (29.77% versus 25.01%) on comparable game counts (615 versus 736); this is consistent with, but does not prove, a genuine difference between a home and an away side's come-back chances at that same deficit and time -- separating a home-court effect from sampling variation would need a dedicated home-versus-away contrast, which neither this atlas nor this paper attempts."
         },
         {
           "type": "p",
@@ -250,7 +250,7 @@
             "This is a historical frequency table built from realized outcomes across many different games sharing a deficit-and-time label; it is not a live forecast, a calibrated model, or a price for any specific ongoing game, and it applies no adjustment for team strength, opponent quality, or which teams are involved.",
             "Only one corpus snapshot is reported, as of 2026-09-17; there is no walk-forward or multi-season replication here showing these rates are stable across seasons.",
             "This paper covers the NBA only; the source module carries no MLB, soccer, or tennis cells, and the blowout_dynamics contrast referenced above measures a different question on different sports and is not a like-for-like comparison.",
-            "comeback_atlas.json's 2026-09-17 re-run on the segment-clean roots reproduced every cell here unchanged, because its corpus is the NBA reliability map rather than the re-segmented in-game join; neither it nor blowout_dynamics.json is under review."
+            "comeback_atlas.json's 2026-09-17 re-run on the segment-clean roots reproduced every cell here unchanged, because its corpus is the NBA reliability map rather than the re-segmented in-game join; that re-run did not remove ticks recorded after the final buzzer, so the final-two-minutes and overtime cells are under review. blowout_dynamics.json is not under review."
           ]
         }
       ]
@@ -354,7 +354,7 @@
     "This is a historical frequency table built from realized outcomes across many different games sharing a deficit-and-time label; it is not a live forecast, a calibrated model, or a price for any specific ongoing game, and it applies no adjustment for team strength, opponent quality, or which teams are involved.",
     "Only one corpus snapshot is reported, as of 2026-09-17; there is no walk-forward or multi-season replication here showing these rates are stable across seasons.",
     "This paper covers the NBA only; the source module carries no MLB, soccer, or tennis cells, and the blowout_dynamics contrast referenced above measures a different question on different sports and is not a like-for-like comparison.",
-    "comeback_atlas.json's 2026-09-17 re-run on the segment-clean roots reproduced every cell here unchanged, because its corpus is the NBA reliability map rather than the re-segmented in-game join; neither it nor blowout_dynamics.json is under review."
+    "comeback_atlas.json's 2026-09-17 re-run on the segment-clean roots reproduced every cell here unchanged, because its corpus is the NBA reliability map rather than the re-segmented in-game join; that re-run did not remove ticks recorded after the final buzzer, so the final-two-minutes and overtime cells are under review. blowout_dynamics.json is not under review."
   ],
   "related": [
     {
