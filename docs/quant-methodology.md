@@ -221,9 +221,9 @@ probability error on any reliability diagram segment.
 
 ---
 
-## Renaissance-Style Methodology (Signal-Based Architecture)
+## Signal Research Methodology (reference)
 
-CourtVision's signal architecture follows the Renaissance Technologies research model: 500-5000 signals, each tracked by information ratio (IR), birth date, and retirement date. The following techniques are required for rigorous signal research:
+CourtVision's gate has tested 60 candidate signal classes; 0 survived the multiplicity correction ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4). The techniques below are reference material for signal research, not a list of what is implemented:
 
 | Technique | Purpose | Reference |
 |-----------|---------|-----------|

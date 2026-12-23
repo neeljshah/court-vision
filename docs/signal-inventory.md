@@ -222,10 +222,10 @@ A candidate must clear, in order:
 - **Cross-sport platform signal catalogs (NBA / MLB / soccer / tennis):** the systematic sweeps
   through this gate are **REJECT-first — all REJECT across the four sports** (aggregated in the
   graph's `_Signals_Hub.md`). Markets are efficient; no edge is claimed.
-- **NBA prop-model signals (qualitative):** the durable findings are narrow and conditional, not a
-  broad edge. **AST** carries the one repeatedly-measured small model edge and it **breaks in the
-  playoffs** (size conservatively; do not bet AST in playoffs). A BLK over->under-only segment
-  filter survived as a narrow segment effect. Most point-feature additions **REJECT** (a long run
+- **NBA prop-model signals (qualitative):** no candidate edge is claimed.
+  The earlier **AST** (assists) edge claim was **RETRACTED 2026-07-21** as
+  regime-dependent: it broke in the playoffs (see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)).
+  An earlier BLK over->under-only segment filter is not claimed as an edge either. Most point-feature additions **REJECT** (a long run
   of feature-add reverts), and momentum-aligned signals performed **worse than random**. CV
   behavioral features sit at **SHAP ~= 0** in production (lift gated on the 80-game retrain).
 
@@ -247,7 +247,7 @@ The discipline: record honest rejects; never fabricate a dollar ROI.
 | Sentiment / NLP | ~5 | Partial |
 | **Total** | **~69** | |
 
-**Siblings:** [INTELLIGENCE.md](INTELLIGENCE.md) (80-artifact manifest + build mechanism) ·
+**Siblings:** [INTELLIGENCE.md](INTELLIGENCE.md) (151-file manifest + build mechanism) ·
 [PLAYER_INTELLIGENCE.md](PLAYER_INTELLIGENCE.md) (dossier showcase + scope) ·
 [MEMORY_GRAPH.md](MEMORY_GRAPH.md) (person-free knowledge graph) ·
 [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) · [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) ·

@@ -21,32 +21,32 @@ New to this project? Read this first.
 
 CourtVision is an end-to-end NBA analytics pipeline that:
 
-1. **Watches broadcast video** and tracks every player's position on the court in real time
-2. **Extracts spatial metrics** (defender distance, spacing, drive frequency) that don't exist in any public dataset
-3. **Feeds those metrics into 85 trained models** that predict game outcomes and player stats
-4. **Runs 10,000 Monte Carlo simulations** per game to find positive-EV edges against sportsbook lines
+1. **Processed broadcast video** (earlier basketball pipeline, paused since 2026-09-17) into estimated court positions; coordinate accuracy was never validated
+2. **Extracted spatial metrics** (defender distance, spacing, drive frequency) from those positions
+3. **Trains models** that predict game outcomes and player stats; the video-derived features carry about zero measured weight (SHAP ~0) in the prop models today
+4. **Runs 10,000 Monte Carlo simulations** per game to turn those predictions into probabilities (no market edge is claimed)
 
-The key moat: Second Spectrum sells spatial tracking to NBA teams at $1M+/yr. This pipeline replicates that on a single consumer GPU.
+The original goal was to approximate commercial spatial tracking on a single consumer GPU. That goal was not met for basketball: the frozen audit accepted no game as coordinate-quality evidence (see [HIRE_PACKAGE.md](HIRE_PACKAGE.md) and [TRACKING.md](TRACKING.md)).
 
 ---
 
 ## Current Stage (Important)
 
-CourtVision is in **post-Gate-1 validation** — pre-game stack shipped with real-closing-line proof; in-play stack live and walk-forward-validated; the forward paper series has run since 2026-10-06 and has no verdict and no closing-line-value reading as of 2026-10-19 ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5).
+CourtVision is in **post-Gate-1 validation** — the pre-game models were scored against real closing lines and none beats the close (NBA moneyline is indistinguishable at an underpowered n=372; MLB moneyline and soccer O/U 2.5 trail it); the in-play models are walk-forward-validated for calibration and trail the live market price where that was measured (MLB and soccer); the forward paper series has run since 2026-10-06 and has no verdict and no closing-line-value reading as of 2026-10-19 ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5).
 
 Where to skip the funnel:
 
 - **Just want the numbers + how to verify?** → [PUBLIC_EVIDENCE.md](PUBLIC_EVIDENCE.md) (60-second scan, all reproducible)
 - **Want to read the dense version?** → [README.md](../README.md)
-- **Want the intelligence layer manifest (80 derived signals)?** → [INTELLIGENCE.md](INTELLIGENCE.md)
+- **Want the intelligence layer manifest (151 artifact files)?** → [INTELLIGENCE.md](INTELLIGENCE.md)
 
-Current focus is intentionally narrow:
+The focus when this page was written (June 2026) was intentionally narrow:
 
 - maximize NBA prediction quality (games + props),
 - prove reliability with leakage/calibration/drift gates,
 - prove execution quality with CLV and risk controls.
 
-Not the focus yet:
+Not the focus at that time:
 
 - multi-sport expansion,
 - heavy frontend polish,
@@ -63,8 +63,8 @@ NBA broadcast video (.mp4)
     │
     ▼
 CV Tracker (YOLOv8 + Kalman filter + SIFT homography)
-    │   Detects and tracks all 10 players frame-by-frame
-    │   Maps pixel positions → real court coordinates (feet)
+    │   Detects players frame-by-frame (reliable 10-player tracking is not demonstrated)
+    │   Maps pixel positions → estimated court coordinates (feet; accuracy not validated)
     │   Identifies players via jersey OCR + deep re-ID
     ▼
 Spatial Features (defender_distance, spacing_index, drive_freq, fatigue_proxy)
@@ -73,81 +73,31 @@ Spatial Features (defender_distance, spacing_index, drive_freq, fatigue_proxy)
 NBA API Enrichment (shot charts, play-by-play, hustle stats, 3 seasons)
     │
     ▼
-60+ ML Features → 85 Trained Signals (XGBoost, Ridge, PyTorch)
+60+ ML Features → Trained Models (XGBoost, Ridge, PyTorch)
     │   Win probability, 7 player props, xFG, DNP predictor, matchups
     ▼
 10,000 Monte Carlo Simulations per game
     │
     ▼
-Kelly-sized bet recommendations + CLV tracking
-```
-
----
-
-## Repository Structure
-
-```
-nba-ai-system/
-├── src/
-│   ├── tracking/          # CV pipeline: player detection, tracking, re-ID, OCR
-│   ├── pipeline/          # Orchestrator: runs full game end-to-end
-│   ├── features/          # 60+ feature engineering functions
-│   ├── prediction/        # 85 trained ML artifacts across ~120 modules (win prob, props, xFG, DNP, residual heads, period heads, live quantile bands)
-│   ├── analytics/         # Betting edge, spacing, momentum, shot quality
-│   ├── data/              # NBA API scrapers, enrichment, database helpers
-│   └── simulation/        # Possession simulator (Monte Carlo)
-├── api/                   # FastAPI REST backend (~100 endpoints across 12 routers)
-├── scripts/               # Operational scripts (batch runs, training, backfills)
-├── tests/                 # 2,661 pass on RunPod / 1040+ on core suite locally
-├── database/              # PostgreSQL schema + migrations
-├── docs/                  # Documentation (you are here)
-└── .github/workflows/     # CI/CD (GitHub Actions)
+Probabilities compared with sportsbook lines (paper only; no edge claimed)
 ```
 
 ---
 
 ## Setup
 
-**Requirements:** Python 3.9, CUDA 11.8, GPU with 8GB+ VRAM (CPU works, but slowly)
+This page used to list setup and prediction commands for the full system. They need the engine,
+the requirements files and the data, which are in the private repository, so they do not run on a
+public clone. What does run here:
 
 ```bash
-# 1. Clone
-git clone https://github.com/neeljshah/nba-ai-system.git
-cd nba-ai-system
-
-# 2. Create environment
-conda create -n basketball_ai python=3.9 -y
-conda activate basketball_ai
-pip install -r requirements.txt
-
-# 3. Configure secrets
-cp .env.example .env
-# Edit .env — set DATABASE_URL, ODDS_API_KEY
-
-# 4. Run tests
-python -m pytest tests/ -q
-# Expected on RunPod: ~2,661 pass, ~26 fail (tracking + pyarrow-missing transients)
-# Expected locally: 1040 pass, 2 skip on the core prediction suite
-
-# 5. Start the API
-uvicorn api.main:app --reload --port 8000
-# Visit http://localhost:8000/docs
+git clone --depth 1 https://github.com/neeljshah/court-vision.git
+cd court-vision
+pip install "numpy>=1.24" "pandas>=2.0" "matplotlib>=3.8"
+python scripts/platformkit/analytics_showcase/check_all.py
 ```
 
----
-
-## Run a Prediction
-
-```bash
-# Predict a matchup
-python src/prediction/game_prediction.py --predict GSW BOS
-
-# Process a game clip (needs video file + GPU)
-python scripts/run_clip.py --video data/videos/game.mp4 --no-show
-
-# Run batch season processing
-python scripts/batch_season.py --season 2025-26
-```
+Details and scope limits: [REPRODUCE.md](../REPRODUCE.md).
 
 ---
 
@@ -176,7 +126,7 @@ python scripts/batch_season.py --season 2025-26
 
 | Phase | Description | Status |
 |-------|-------------|--------|
-| 1–13.5 | Data infra, CV tracker, NBA data, 85 ML models, possession simulator, betting infra, FastAPI | ✅ Done |
+| 1–13.5 | Data infra, CV tracker, NBA data, ML models, possession simulator, betting infra, FastAPI | ✅ Done |
 | G | Full-game CV data collection (target 80 CLEAN) | 🟡 85 tracked / 7 full-feature — blocked behind ISSUE-022 `defender_distance=200.0` sentinel-vs-NULL |
 | **Gate 1** | Real-Vegas re-grade vs DK/FD/MGM/BetRivers closes (8,360 bets) | ✅ **RUN** — market efficient: **break-even-minus-vig** (−2.00% unfiltered); the earlier "+18.38% filtered" was a market-follow grading artifact, retracted |
 | In-play stack | endQ1/endQ2/endQ3 LGB + iter-68 v6_hp + iter-71 meta_blend | ✅ Shipped 2026-05-27 (CHANGELOG 0.17.0) |
@@ -194,11 +144,11 @@ For the full phase log see [ROADMAP.md](ROADMAP.md); for the forward strategic r
 | Doc | What's In It |
 |-----|--------------|
 | **[PUBLIC_EVIDENCE.md](PUBLIC_EVIDENCE.md)** | **60-second scan: headline numbers + 30-sec verification commands** |
-| **[INTELLIGENCE.md](INTELLIGENCE.md)** | **80-artifact intelligence-layer manifest (signals between CV + models)** |
+| **[INTELLIGENCE.md](INTELLIGENCE.md)** | **151-file intelligence-layer manifest (signals between CV + models)** |
 | [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) | Explicit validation gaps + caveats |
 | [architecture.md](architecture.md) | System design, module dependencies, data flow |
 | [CV_TRACKING.md](CV_TRACKING.md) | Tracking pipeline deep-dive: homography, re-ID, OCR |
-| [ML_MODELS.md](ML_MODELS.md) | 85 trained signals: features, training, accuracy |
+| [ML_MODELS.md](ML_MODELS.md) | Trained models: features, training, accuracy |
 | [data_schema.md](data_schema.md) | PostgreSQL schema, CSV formats, API cache |
 | [API.md](API.md) | FastAPI endpoints, request/response examples |
 | [EXECUTION_GUIDE.md](EXECUTION_GUIDE.md) | Running batch jobs, training, deployment |
