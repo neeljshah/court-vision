@@ -51,7 +51,7 @@ failed on both of their corpora or on the null-shuffle / Benjamini-Hochberg test
 | Soccer home-win probability, minute 60 / 75 | Brier deltas -0.0931 / -0.1075 (market closer), n=22 / 17 | UNDERPOWERED |
 | Kalshi in-play paired ticks (Gate A-0), MLB win probability | Brier 0.2377 vs 0.2067, delta +0.0310 [0.0170, 0.0454], 227 games | BEHIND (measured on a corpus that later failed the join-integrity check; the per-game segmented revision, 178 games, keeps the verdict) |
 | Kalshi in-play paired ticks (Gate A-0), soccer | Brier 0.2279 vs 0.1427, 51 games | BEHIND (same corpus caveat: the soccer corpus also failed the join-integrity check, 27 of 51 files kept after segmentation) |
-| Against a STATIC pregame prior (not the market) | NBA Brier 0.209 to 0.159; MLB 0.241 to 0.126 | sharper than a static prior; not a market comparison |
+| Against a STATIC pregame prior (not the market) | NBA Brier 0.209 to 0.159; MLB 0.241 to 0.126; the score alone accounts for about 73% of the NBA gain and about 99% of the MLB gain | sharper than a static prior; not a market comparison |
 
 Sign convention follows each source artifact: in the NBA, MLB and soccer rows a negative delta
 means the market is closer; in the Gate A-0 rows a positive delta means the market is closer.
@@ -99,12 +99,12 @@ not started). All numbers come from
 - **Nights:** 13 receipts, 4 COMPLETE (10-12, 10-16, 10-21, 10-22) and 9 PARTIAL. 10-13 and 10-14 lost
   their scoreboard at the 900 s step deadline, because the sealed scorer's refit grows with the history.
   The deadline was raised to 3,600 s (S824, 10-15) and no scoreboard step has been killed since, but no
-  fitted arm was trained on those nights, so the refit cost is untested; the real fix (S825) is open.
-  Night 10-15 was not run. Night 10-20 has no scoreboard: the checkout was a shallow clone (repaired
-  10-22, S832) and its rerun is owed. Games that finished while the desk was dark (no ticks) are unsettled
+  fitted arm was trained on those nights, so those nights do not test the refit cost; the real fix (S825) landed on 2026-10-23, after the 10-20 rerun's scoreboard step took 2,783.9 s under the old scorer.
+  Night 10-15 was not run. Night 10-20 had no scoreboard at that count: the checkout was a shallow clone (repaired
+  10-22, S832); its rerun, later on 2026-10-23, is COMPLETE with every cell INSUFFICIENT. Games that finished while the desk was dark (no ticks) are unsettled
   and unscored (6 of 7 on 10-21, 3 of 3 on 10-22).
 - **Scoreboard:** every cell is INSUFFICIENT against the 30-game floor. Arm A is the venue mid, not
-  a devigged price. The fitted arms scored ticks on two nights only (10-06 and 10-09), none since.
+  a devigged price. The fitted arms scored ticks on two nights only (10-06 and 10-09), none since, before the 10-20 rerun added one MLB game.
   Pooled C-minus-A Brier for MLB (descriptive, no interval; positive means the model trails the mid):
   +0.2073 on 4 games, -0.0648 on 3 and +0.0283 on 1, across three seals, unchanged through 10-22.
   That is no verdict in either direction.
@@ -114,7 +114,7 @@ not started). All numbers come from
   floor, and changing the rule needs a dated re-seal); the other contributors were tape and state gaps, laptop sleeps and
   live shadow recorder outages (no heartbeat 04:58Z 10-21 to 19:55Z 10-23).
 - **Fill realism:** counts only, unqualified tape: 188 fills credited at a 5 s quote life and 732 at
-  30 s (10-08 to 10-22). There is no markout and no fee netting.
+  30 s (10-08 to 10-22). Every fee-netted markout cell in the receipts is INSUFFICIENT.
 - **NBA from 2026-10-20:** NBA is served and scored under the sealed 2026-10-07 pre-registration (arm A
   and B_lag cells so far, every cell INSUFFICIENT). Seven regular-season games were served 10-20 to
   10-22; one settled game has scored cells (10-21), which is not a result. The fitted arms B / C / D
@@ -122,7 +122,7 @@ not started). All numbers come from
   arm A only, and with the recorder down 04:58Z 10-21 to 19:55Z 10-23 the opening week has no recorded
   paper quotes in that interval. No NBA-specific pre-registration document exists.
 - **Gate G6** (eight weeks of fee-netted shadow markout) has not started as of 2026-10-19 (zero weeks collected): the
-  desk runs, but fill realism is counts-only and no markout series exists. No game has qualified in
+  desk runs, but fill realism is counts-only, every fee-netted markout cell in its receipts is INSUFFICIENT, and no qualifying series exists yet. No game has qualified in
   any sport.
 
 ## 3. What is not shown -- read before the call

@@ -10,7 +10,7 @@ See [ARCHITECTURE.md](../ARCHITECTURE.md) for the current system architecture.
 ## One-screen orientation
 
 CourtVision is a domain-agnostic, **calibrated** multi-sport forecasting engine.
-A sport-blind `kernel/` (the validated machinery: walk-forward gating,
+A sport-blind `kernel/` (the planned home of the shared code: walk-forward gating,
 calibration, the Monte-Carlo framework, the discovery loop, devig/shadow logging)
 is consumed by thin `domains/<sport>/` adapters. Four sports — NBA, MLB, soccer,
 tennis — share one kernel and one prediction surface; a fifth (`soccer_intl`) is a

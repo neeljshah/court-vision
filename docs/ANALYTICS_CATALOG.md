@@ -119,7 +119,7 @@ Who wrote the system, and at what cadence. Descriptive git facts, no performance
 
 | Analytic | What it measures | Artifact | Chart | Honest caveat |
 |---|---|---|---|---|
-| Agent-fleet history | Commit volume/cadence over the build; agent-authored and Claude-co-authored share | `analytics_showcase/out/agent_fleet_history.json` | `docs/img/agent_fleet_history.png` | 3,224 commits Mar-Jul 2026, 95.75% agent-authored, 67.9% Claude-co-authored. Volume metric only -- commit count is not a quality metric. |
+| Agent-fleet history | Commit volume/cadence over the build; agent-authored and Claude-co-authored share | `analytics_showcase/out/agent_fleet_history.json` | `docs/img/agent_fleet_history.png` | 3,224 commits Mar-Jul 2026, 95.75% agent-authored, 67.9% Claude-co-authored (counted 2026-07-22, before a history rewrite; no longer reproducible from git log). Volume metric only -- commit count is not a quality metric. |
 
 Evidence page: [agent-fleet-direction](evidence/agent-fleet-direction.md).
 

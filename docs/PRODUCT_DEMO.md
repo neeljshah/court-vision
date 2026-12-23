@@ -168,7 +168,7 @@ Pair it with the ranked, human-readable gap_ledger_2026-07-11.md *(private repos
 (31 ranked open items from the most recent full-system audit, each with its own verdict
 and evidence) and [JOB_EVIDENCE_PACKET.md section 4](JOB_EVIDENCE_PACKET.md#4-do-not-claim-list-never-put-these-in-front-of-a-recruiter),
 the do-not-claim list. **The negative-result count is meant to dwarf the positive one.**
-513 rejects and 151 mechanism verdicts with 51 honest NULLs are not a shortfall -- they
+513 reject or defer verdicts (an earlier count) and 151 mechanism verdicts with 51 honest NULLs are not a shortfall -- they
 are what an audit that is actually trying to find the truth looks like when it succeeds.
 
 ---
@@ -181,7 +181,7 @@ are what an audit that is actually trying to find the truth looks like when it s
 | Prediction | `python -m scripts.platformkit.predict_matchup --sport nba ...` | Live calibrated forecast, `edge_claimed: false` |
 | Oracle receipt | `python -m scripts.platformkit.answers.contract_client "..." --sport nba` | Mechanism answers cite verdict/n/p/source, never improvise |
 | Composed board | read `data/frontend/best_bets.json` | Units/CLV language, no dollar claims, per-card honest_note |
-| Honesty exhibit | `python -m scripts.platformkit.reject_ledger show` | 513 honest rejects; the graveyard is the proof of rigor |
+| Honesty exhibit | `python -m scripts.platformkit.reject_ledger show` | 513 reject or defer verdicts (an earlier count); the graveyard is the proof of rigor |
 
 No step above required a human decision, a market call, or a dollar figure. That is the
 product: a calibrated, self-auditing forecasting system that tells you plainly what it

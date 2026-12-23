@@ -47,7 +47,7 @@ flowchart LR
   end
   subgraph LOOP["Agentic discovery and validation loop"]
     O["Eval gate - walk-forward, permutation, ablation, FDR"]:::pub
-    P["Reject ledger - 513 verdicts"]:::pub
+    P["Reject ledger - 513 verdicts, earlier count"]:::pub
   end
   subgraph PUBLIC["Public evidence surface"]
     Q["Analytics site"]:::pub
@@ -134,10 +134,10 @@ sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 | Capability | Scale / measured result | Status | Verify publicly |
 |---|---|---|---|
 | Player-level possession Monte Carlo, with same-game pricing off its joint samples | teammate correlation about -0.10 emerges from a shared scoring pie sampled off real stint minutes, with no hand-tuned correlation matrix, correcting a prior simulator's +0.65; joint structure checked by a `validate_joint_calibration` harness | PRIVATE | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2F |
-| In-game conditioning against a static pregame prior | NBA Brier 0.209 to 0.159; MLB 0.241 to 0.126 -- sharpness against a static prior, not against the market | RESEARCH | [INGAME_PROOF.md](INGAME_PROOF.md), [ingame-conditioning.md](evidence/ingame-conditioning.md) |
+| In-game conditioning against a static pregame prior | NBA Brier 0.209 to 0.159; MLB 0.241 to 0.126; the score alone accounts for about 73% of the NBA gain and about 99% of the MLB gain -- sharpness against a static prior, not against the market | RESEARCH | [INGAME_PROOF.md](INGAME_PROOF.md), [ingame-conditioning.md](evidence/ingame-conditioning.md) |
 | The same models against the contemporaneous market price, paired ticks | MLB Brier 0.2377 vs 0.2067, delta +0.0310 [0.0170, 0.0454], 227 games; soccer 0.2279 vs 0.1427, 51 games -- `BEHIND`, the market reference is closer (measured on a corpus that later failed the join-integrity check; the per-game segmented revision, 178 MLB and 27 soccer games, keeps the verdict) | RESEARCH | [GATE_A0_2026-09-14.md](evidence/ingame/GATE_A0_2026-09-14.md) |
 | NBA in-game checkpoints vs market | end Q1 0.2006 vs 0.1922, delta -0.0084 [-0.0161, -0.0008], n=1,592 `MARKET_SHARPER_PROVISIONAL`; halftime, end Q3 and Q4-under-5:00 all have CIs including 0 | LIVE | [RECEIPTS.md](../RECEIPTS.md) |
-| MLB in-game total runs vs market | end of innings 6 / 7 / 8, CRPS deltas 0.6392 / 0.7327 / 1.4201, CIs exclude 0, n=49-55 `MODEL_SHARPER_PROVISIONAL` (a small-sample retrospective diagnostic; not treated here as evidence of market outperformance) | LIVE | [RECEIPTS.md](../RECEIPTS.md) |
+| MLB in-game total runs vs market | end of innings 6 / 7 / 8, CRPS deltas 0.6392 / 0.7327 / 1.4201, CIs exclude 0, n=49-55 `MODEL_SHARPER_PROVISIONAL` (a small-sample retrospective diagnostic; not treated here as evidence of market outperformance; checkpoint times come from the tick corpus that later failed the join-integrity check, and the row has not been re-run on the segmented corpus) | LIVE | [RECEIPTS.md](../RECEIPTS.md) |
 | Cross-sport simulator state-cell heatmap | per-state-bucket CRPS vs market plus a ranked worst-bucket list, four sports | RESEARCH | [build_heatmap.py](../scripts/platformkit/benchmarks/sim_heatmap/build_heatmap.py) |
 
 ### Signal discovery and validation gates
@@ -146,7 +146,7 @@ sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 |---|---|---|---|
 | Candidate signal catalog through the leak-free gate | 60 catalog classes -- NBA 16 / soccer 15 / tennis 15 / MLB 14 -- **0 shipped** | REJECT | [spa_catalog_report.txt](../scripts/platformkit/eval_gate/spa_catalog_report.txt) |
 | Retrospective multiplicity correction | every documented REJECT preserved after correction at `n_trials = 85`; no survivor inferred | REJECT | [retro_correction_report.txt](../scripts/platformkit/eval_gate/retro_correction_report.txt) |
-| Reject ledger as an honesty exhibit | 513 recorded REJECT / DEFER verdicts across NBA and MLB candidates, each with its reason and source | RESEARCH | [reject_ledger.py](../scripts/platformkit/reject_ledger.py) |
+| Reject ledger as an honesty exhibit | 513 recorded REJECT / DEFER verdicts across NBA and MLB candidates (an earlier count; the published ledger export holds 628 reject rows across reruns), each with its reason and source | RESEARCH | [reject_ledger.py](../scripts/platformkit/reject_ledger.py) |
 | Four-sport hypothesis ledgers, every verdict including nulls | 197 combined rows recorded as of 2026-07-10: 89 confirmed, 74 honest nulls, 34 not-testable or other. The committed ledgers keep growing under the live loop | RESEARCH | [validation_ledger.jsonl](../domains/basketball_nba/knowledge/validation_ledger.jsonl) |
 | Interaction factory composing confirmed mechanisms into two-way candidates | 146 rows adjudicated: 70 NULL, 47 NOT_TESTABLE, 12 provisional survivors, 6 failed replication, 5 replication-blocked, 4 killed, 2 REPLICATED | RESEARCH | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2G |
 | Ship-gate mechanics | expanding walk-forward where every fold must improve, null-shuffle permutation control at z >= 3, ablation against the full model, Benjamini-Hochberg FDR | PRIVATE engine, public gate modules | [eval_gate/](../scripts/platformkit/eval_gate/) |
@@ -170,7 +170,7 @@ sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 | Pre-registered thresholds | every constant carries its registration date, source measurement and sample size; a threshold moved after seeing its own result is treated as curve-fitting | PAPER | [thresholds.py](../scripts/platformkit/execution/thresholds.py) |
 | Venue fee model that fails closed | raises on a unit error rather than returning a zero fee, and names what it could not verify | PAPER | [venue_fees.py](../scripts/platformkit/execution/venue_fees.py) |
 | Circuit breaker on the median, not the flattering fat-tailed mean | pre-registered 2026-07-15 | PAPER | [circuit_breaker.py](../scripts/platformkit/execution/circuit_breaker.py) |
-| Paper maker that fills only on a through-trade, with fee-netted markout | markout at 30 s / 120 s / 300 s; no markout series collected as of 2026-10-19 (fill realism runs counts-only, [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5) | PAPER | [paper_maker.py](../scripts/platformkit/execution/paper_maker.py), [markout.py](../scripts/platformkit/execution/markout.py) |
+| Paper maker that fills only on a through-trade, with fee-netted markout | markout at 30 s / 120 s / 300 s; no qualifying markout series exists as of 2026-10-19 (fill realism runs counts-only and every fee-netted markout cell in its receipts is INSUFFICIENT, [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5) | PAPER | [paper_maker.py](../scripts/platformkit/execution/paper_maker.py), [markout.py](../scripts/platformkit/execution/markout.py) |
 | The paper audit publishes its own nulls | every logged paper position is `executed=False`; realized closing-line value is null wherever no independent close feed exists | PAPER | [execution-honesty.md](evidence/execution-honesty.md) |
 | A check-then-append race closed and proven | shared ledger lock plus `append_row_if_new`, proven by a test racing two real OS processes | PAPER | [test_clv_ledger_io.py](../scripts/platformkit/test_clv_ledger_io.py) |
 | Entry-timing study | 900 to 1,645 drift events per market across NBA and MLB moneyline, spread and total: no pre-close entry horizon improves on the contemporaneous price, so the policy is `last_pregame_tick` everywhere | RESEARCH, honest null | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2G |
@@ -205,7 +205,7 @@ sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 | Static export, no backend and no runtime fetch outside committed JSON | a page-count tripwire fails the build below 1,700 exported HTML pages | LIVE | [webapp-qa.yml](../.github/workflows/webapp-qa.yml) |
 | Showcase modules, paired human insight, and the entity atlas | 77 modules in the site manifest; 102 committed showcase JSON files; 241 insight files paired 1:1 with a module id; 1,549 entity cards | LIVE | [site_manifest.json](../webapp/public/data/showcase/site_manifest.json) |
 | Research papers, evidence-checked at build time | 29 authored papers; a paper citing an artifact that does not exist fails the deploy | LIVE | [papers/](../webapp/public/data/papers/), [check-paper-evidence.mjs](../webapp/scripts/check-paper-evidence.mjs) |
-| Module self-checks on the committed artifacts | 110 entries in the committed report: 96 PASS, 14 NO_CHECK, 0 FAIL, as of 2026-09-17 | LIVE | [check_all_report.json](../scripts/platformkit/analytics_showcase/out/check_all_report.json) |
+| Module self-checks on the committed artifacts | 111 entries in the committed report: 97 PASS, 14 NO_CHECK, 0 FAIL, as of 2026-10-20 | LIVE | [check_all_report.json](../scripts/platformkit/analytics_showcase/out/check_all_report.json) |
 | Claim history -- every forward claim with verdict and date, nulls included | an honest null is recorded as a success, not omitted | LIVE | [live: research loop](https://neeljshah.github.io/court-vision/analytics/the-loop/) |
 | Retraction page | six withdrawn headline figures, each with its measurement defect, withdrawal date and replacement where one exists | LIVE | [live: retraction](https://neeljshah.github.io/court-vision/analytics/findings/retraction/) |
 | Publish-time gates | eleven named gates from artifact shape validation to the honesty grep, listed with what each one blocks | LIVE | [ANALYTICS_SITE.md](ANALYTICS_SITE.md) section 4 |
@@ -235,7 +235,7 @@ screened against the devigged close rather than a naive baseline, and went throu
 expanding walk-forward where every fold must improve, a null-shuffle permutation control, an
 ablation against the full model, and a Benjamini-Hochberg correction. Raw verdict REJECT; corrected
 verdict REJECT, at `n_trials = 85`. It is one of 60 catalog classes, and **0 of the 60 shipped**;
-alongside them the reject ledger holds 513 recorded REJECT or DEFER verdicts. The per-signal table,
+alongside them the reject ledger holds 513 recorded REJECT or DEFER verdicts (an earlier count). The per-signal table,
 with the correction applied, is public in
 [retro_correction_report.txt](../scripts/platformkit/eval_gate/retro_correction_report.txt).
 
@@ -262,7 +262,7 @@ at [live: data-integrity finding](https://neeljshah.github.io/court-vision/analy
 - **No live trading.** CourtVision has never placed a real order and the order-lifecycle code has no
   reachable live path. Six gates are pre-registered ahead of their own measurement window in
   [GO_LIVE_GATES.md](GO_LIVE_GATES.md); as of 2026-10-19 G6 has not started (zero weeks collected): the paper desk has
-  run since 2026-10-06, but no fee-netted markout series exists yet (packet section 5). The expected year-end outcome is "G6 not met, N weeks collected", and publishing that
+  run since 2026-10-06, but every fee-netted markout cell in its receipts is INSUFFICIENT and no qualifying series exists yet (packet section 5). The expected year-end outcome is "G6 not met, N weeks collected", and publishing that
   verdict on schedule is the deliverable.
 - **No edge claim.** Nothing on this page, the site, or in any artifact cited here asserts a dollar
   edge, ROI or profit. Six earlier headline figures were withdrawn as measurement artifacts, named

@@ -128,7 +128,8 @@ updating the current game. This is the primary leak-prevention contract.
 
 ### 2. The Sport-Blind Kernel
 
-`kernel/` contains the validated machinery. An AST-level import guard
+`kernel/` is the planned home of the validated machinery; in the public tree several of its
+packages are still empty placeholders. An AST-level import guard
 (`scripts/platformkit/check_import_contract.py`) enforces two rules at
 static-analysis time:
 
@@ -338,7 +339,7 @@ The following calibration numbers are from `docs/PLATFORM.md` and
 | Tennis (after set 1) | 0.219 -> 0.151 | reproduces on committed fixture |
 
 The thesis: pregame matches (NBA moneyline) or trails (MLB moneyline, soccer O/U 2.5) the efficient close.
-In-game conditioning is the decisive measured, calibrated win -- fusing
+In-game conditioning is the one measured calibration gain, against a static pregame prior; against the live market price, measured on MLB and soccer, it is behind. It works by fusing
 the pregame intelligence prior with the realized score state.
 
 Retracted numbers (+18.38% pregame ROI, endQ3 Brier 0.119, +54% in-play)

@@ -60,7 +60,7 @@ kernel rewrite.
 
 | Document | Description |
 |----------|-------------|
-| [PLATFORM.md](PLATFORM.md) | The kernel/adapter split: `kernel/` (validated machinery) + `domains/<sport>/` adapters. |
+| [PLATFORM.md](PLATFORM.md) | The kernel/adapter split: `kernel/` (planned home of the shared code) + `domains/<sport>/` adapters. |
 | [PLATFORM_TOOLING.md](PLATFORM_TOOLING.md) | The platformkit CLI surface and proof-module tooling. |
 | [architecture/system-overview.md](architecture/system-overview.md) | The core systems and how they interconnect. |
 | [architecture/possession-simulator.md](architecture/possession-simulator.md) | Possession Monte Carlo engine design -- why distributions beat point estimates. |
@@ -72,7 +72,7 @@ kernel rewrite.
 | `scripts/platformkit/live_read.py` (`cv-live`) | The in-game repricer: conditions the same prior on the realized state. |
 | `scripts/platformkit/predict_matchup.py` (`cv-matchup`) | The unified CLI: pregame surface + in-game reprice in one JSON read, `edge_claimed: false` baked in. |
 | `scripts/platformkit/proof_*` | ~25 leak-free / OOS proof modules (`proof_nba`, `proof_mlb`, `proof_soccer`, `proof_tennis`, shared `proof_common`) that regenerate every scorecard number. |
-| `kernel/` | The sport-blind validated machinery shared by all adapters. |
+| `kernel/` | Sport-blind configuration schemas, conformance and golden-set kit, proof metrics; the other packages are empty placeholders. |
 
 ---
 
@@ -131,7 +131,7 @@ docs below document that CV pipeline as engineering evidence:
 |------|----------|
 | `domains/` | Per-sport predictor adapters (the product). |
 | `scripts/platformkit/` | Unified CLI + proof modules. |
-| `kernel/` | Sport-blind validated machinery. |
+| `kernel/` | Sport-blind configuration schemas, conformance and golden-set kit, proof metrics; the other packages are empty placeholders. |
 | `src/tracking/` | CV: YOLOv8 detection, re-ID (OSNet, color), homography, Kalman/Hungarian. |
 | `src/features/` | Feature engineering -- CV spatial + API-derived features. |
 | `src/prediction/` | NBA prop / win-prob models, calibration, devig, backtester (large research surface; small load-bearing graph). |

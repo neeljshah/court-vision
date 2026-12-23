@@ -22,7 +22,7 @@ level deeper into a specific layer of the system.
 | Subsystem | What it covers | Docs |
 |---|---|---|
 | **Architecture** | System overview, layer-by-layer data flow, directory map, design invariants | [docs/architecture/](architecture/) -- start at [system-overview.md](architecture/system-overview.md) |
-| **Kernel** | The sport-blind `kernel/` -- validated machinery every domain adapter shares | [docs/kernel/](kernel/) -- start at [README.md](kernel/README.md) |
+| **Kernel** | The sport-blind `kernel/` -- configuration schemas, conformance and golden-set kit, proof metrics; the other packages are empty placeholders | [docs/kernel/](kernel/) -- start at [README.md](kernel/README.md) |
 | **Platformkit** | The `scripts/platformkit/` toolkit -- CLIs, gates, ledgers, proof harnesses | [docs/platformkit/](platformkit/) -- start at [README.md](platformkit/README.md) |
 | **Domains** | Per-sport adapters (`domains/<sport>/`) -- NBA, MLB, soccer, tennis, WNBA, ... | [docs/domains/](domains/) -- start at [README.md](domains/README.md) |
 | **Models** | Model registry, calibration methodology, feature inventory, signal factory | [docs/models/](models/) -- start at [README.md](models/README.md) |

@@ -352,7 +352,7 @@ get rejected.
 ## The 5-sport architecture
 
 The validated machinery (walk-forward gating, calibration, the MC sim framework,
-the discovery loop, devig, shadow logging) lives in `kernel/`. Each sport implements
+the discovery loop, devig, shadow logging) is planned to live in `kernel/`; in the public tree several of its packages are still empty placeholders. Each sport implements
 a thin adapter under `domains/<sport>/predictor.py` that provides:
 
 - A `SportContext` (runtime interface validated by `kernel/testing/conformance.py`)

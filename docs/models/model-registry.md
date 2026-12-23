@@ -75,7 +75,7 @@ Trained but not yet generating standalone betting signal at volume. They filter 
 
 ## Tier 3 — 20+ CV Games (10 models, RETRAIN AT 80 GAMES)
 
-These models incorporate CV spatial features. Trained on the current CV corpus (7 full-feature / 85 tracked games; `docs/CLAUDE-state.md`); R² values below are on this limited sample. All will be retrained when the 80-CLEAN-game gate completes.
+These models incorporate CV spatial features. Trained on the current CV corpus (7 full-feature / 85 tracked games; `docs/CLAUDE-state.md`, private repository); R² values below are on this limited sample. All will be retrained when the 80-CLEAN-game gate completes.
 
 **Target after retrain:** pts R² ≥ 0.55.
 
@@ -92,7 +92,7 @@ These models incorporate CV spatial features. Trained on the current CV corpus (
 | catch_shoot_3p | C&S 3P% | — | — | catch_shoot_flag |
 | fatigue_decay | Performance vs legs_fatigue | — | — | legs_fatigue |
 
-*Reflects the current CV corpus (7 full-feature / 85 tracked games; `docs/CLAUDE-state.md`); upper bound of current CV contribution.
+*Reflects the current CV corpus (7 full-feature / 85 tracked games; `docs/CLAUDE-state.md`, private repository); upper bound of current CV contribution.
 
 **No Tier 3–4 model is added to live sizing until a CV A/B test confirms Δ R² ≥ +0.05 on holdout.**
 
@@ -176,7 +176,7 @@ metrics). The load-bearing artifacts the serving graph actually reads:
   and Kelly assumes a diagonal (independent-bet) covariance.
 - The `live_win_prob_lstm.pt` (Tier 6) is a **placeholder**, not a trained model.
 - Tier 3-5 R^2 values are on the current CV corpus (7 full-feature / 85 tracked
-  games; `docs/CLAUDE-state.md`) and CV features carry **SHAP ~= 0** in
+  games; `docs/CLAUDE-state.md`, private repository) and CV features carry **SHAP ~= 0** in
   production. They retrain at the 80-CLEAN gate;
   none enters live sizing until a CV A/B confirms delta R^2 >= +0.05 on holdout.
 

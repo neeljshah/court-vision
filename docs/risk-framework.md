@@ -204,7 +204,7 @@ decomposition).
 
 ## Live Capital Gate (Phase 19)
 
-The following conditions must all be met before `LIVE_BETTING=1` is set:
+**Superseded 2026-09-17.** The six pre-registered gates in [GO_LIVE_GATES](GO_LIVE_GATES.md) are the bar for live capital. The checklist below is the earlier, looser one and is not sufficient by itself. It lists these conditions for setting `LIVE_BETTING=1`:
 
 | Condition | Threshold |
 |-----------|-----------|
