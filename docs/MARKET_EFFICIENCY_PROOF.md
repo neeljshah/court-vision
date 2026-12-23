@@ -169,8 +169,8 @@ decimal places (NBA ML Brier 0.1735/0.1672 n=372, MLB ML 0.2429/0.2390 n=13,992,
 0.2465/0.2390 n=7,558, ATP 0.2177/0.2028 n=7,374; NBA/MLB totals RMSE unchanged). No drift since
 last verification — the table below stays current, not stale.
 
-**What would falsify the efficiency conclusion.** This is a preregistered, honest test, not a
-rhetorical shield: if a freshness feed (injury/lineup wire, starting-pitcher confirmation, live
+**What would falsify the efficiency conclusion.** This is a condition stated in advance, not a
+formal pre-registration: if a freshness feed (injury/lineup wire, starting-pitcher confirmation, live
 odds-panel scrape) moved our model's Brier or RMSE below the close's on a BEHIND row — measured
 leak-free, OOS, on the same real outcomes, with the feed timestamped strictly before the close —
 that would be evidence the market has NOT already priced that information, and the "freshness
@@ -178,7 +178,7 @@ gap, not a model defect" framing would be wrong for that row. The natural candid
 BEHIND rows in section 1 (NBA totals, MLB totals, ATP match-win), because those are the rows
 where we already know the direction of the gap; a MATCH row turning into a beat would be the
 stronger and more surprising result. No such feed has been built or tested yet — this is the
-falsification condition to watch, preregistered here so a future positive result cannot be
+falsification condition to watch, written down here so a future positive result cannot be
 read as inevitable in hindsight.
 
 ---

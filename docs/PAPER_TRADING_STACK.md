@@ -1,5 +1,10 @@
 # Paper execution: end to end -- CourtVision
 
+> **Repository layout note.** This page describes the paper stack as it stood in July 2026. Most of the
+> code and ledgers it names (`scripts/platformkit/pm_trading/`, `ingame/`, `econ/`, `data/`) are in the
+> private repository, so the commands here do not run on a public clone. The forward paper series that
+> has run since 2026-10-06 is recorded in [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5.
+
 > How a model probability becomes a paper ledger row, gets a realistic simulated
 > fill, receives a true closing line, settles against the realized final score,
 > and is graded -- with a fail-closed gate deciding what any of it is allowed to mean.
@@ -202,7 +207,7 @@ interval straddles zero.
 ## 6. The greenlight gate -- `scripts/platformkit/econ/edge_greenlight.py`
 
 The gate is the product's answer to "when would a units number ever mean
-anything?" -- seven pre-registered criteria per channel, evaluated nightly,
+anything?" -- seven fixed criteria per channel, evaluated nightly,
 written to `data/frontend/ops/edge_greenlight.json`. It is a READ-ONLY report:
 a GREEN verdict pages a human; it places no order and flips no flag.
 

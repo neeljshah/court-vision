@@ -189,7 +189,7 @@ and high paint dwell share (z=+0.73 vs league avg).
 | Team scheme cards | **30** |
 | Players with ≥3 real CV games (dense tier) | **62** (of 152 total in `cv_quality_per_game.parquet`) |
 | Statistical categories per dossier | up to 28 |
-| Intelligence artifacts feeding models | **80** (see [INTELLIGENCE.md](INTELLIGENCE.md)) |
+| Intelligence-layer artifact files on disk | **151** (see [INTELLIGENCE.md](INTELLIGENCE.md)) |
 | Archetype labels | 4 (Versatile Forward, Versatile Big, Off-Ball Forward, Perimeter Shooter (Contested)) |
 | Defensive scheme tags | 9 (Drop Coverage, Switch Heavy, Help Defense, Paint-First Defense, Pace Control, Balanced, Iso Force, Active Closeouts, Perimeter Denial) |
 

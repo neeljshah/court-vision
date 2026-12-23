@@ -106,14 +106,17 @@ Ask about a mechanism that was tested and found to hold NULL (`three_in_four_fat
 the oracle is required to state a null just as plainly as a confirmed effect. It cannot
 be talked into a plausible-sounding basketball belief that was never tested: an
 unregistered question type returns `NOT_SUPPORTED`, never an improvised answer. The
-knowledge behind it is fully drained across all 4 sports -- 197 mechanism hypotheses
-closed (89 confirmed, 74 honest nulls, 34 not locally testable/other) -- so most factual "does X matter" questions about
-NBA/MLB/soccer/tennis already have a row to cite.
+published hypothesis ledgers behind it hold 291 distinct rows across 4 sports (synced 2026-09-17;
+corrected 2026-12-22: this page earlier said 197 hypotheses closed as of 2026-07-10, but 79 of
+those 197 rows were exact duplicates, leaving 118 distinct: 47 confirmed, 40 null, 31 not-testable
+or other), so many factual "does X matter" questions about NBA/MLB/soccer/tennis already have a
+row to cite.
 
 Underneath the mechanism answers sits an **effect graph** (`data/frontend/ops/effect_graph.json`,
 555 nodes / 296 edges across all 4 sports) that links every mechanism, interaction,
 attribute, and outcome the system has ever adjudicated -- built by labeling and linking
-existing ledger rows, computing zero new statistics.
+existing ledger rows, computing zero new statistics. The count was taken before a ledger repair
+that found 94 of the 296 edges were duplicates; it has not been recounted here.
 
 ---
 
@@ -168,7 +171,7 @@ Pair it with the ranked, human-readable gap_ledger_2026-07-11.md *(private repos
 (31 ranked open items from the most recent full-system audit, each with its own verdict
 and evidence) and [JOB_EVIDENCE_PACKET.md section 4](JOB_EVIDENCE_PACKET.md#4-do-not-claim-list-never-put-these-in-front-of-a-recruiter),
 the do-not-claim list. **The negative-result count is meant to dwarf the positive one.**
-513 reject or defer verdicts (an earlier count) and 151 mechanism verdicts with 51 honest NULLs are not a shortfall -- they
+513 reject or defer verdicts (an earlier count) and 118 distinct mechanism verdicts with 40 honest NULLs (2026-07-10 count) are not a shortfall -- they
 are what an audit that is actually trying to find the truth looks like when it succeeds.
 
 ---

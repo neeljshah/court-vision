@@ -1,5 +1,7 @@
 # Memory Graph — Multi-Sport Obsidian Intelligence Graph
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > **What this is:** a sport-blind, reproducible, PERSON-FREE Obsidian knowledge
 > graph generated from real corpora. It models playstyles, archetypes, team
 > patterns, and tactical dimensions — NOT individual athletes. No edge or
@@ -11,8 +13,8 @@
 ## Overview
 
 The platform maintains a linked Obsidian note graph at `vault/Sports/` (local,
-gitignored). The generators that produce it are committed source code. The split
-is intentional: the vault is reproducible on demand; only the code travels.
+gitignored). The generators that produce it are source code in the private repository. The split
+is intentional: the vault is reproducible on demand; only the code is versioned.
 
 Four sports are currently wired:
 

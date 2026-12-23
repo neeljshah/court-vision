@@ -306,6 +306,7 @@ A second generation of this layer sits on top of the artifacts above: instead of
 parquet, `scripts/platformkit/intel_query/` answers questions live from **VERIFIED claims** --
 each claim independently recomputed and checked by a separate validator before it is allowed to
 answer anything. This is the "AI chat surface" (section 9 above) grown into a full query layer.
+`scripts/platformkit/intel_query/` is in the private repository.
 
 **Shooter trait VECTORS, never one re-weighted score.** `compose_profile.py` answers "what kind
 of shooter is X" (routed automatically by `ask()`, see `ask.py`'s `_try_shooter_profile`) with a

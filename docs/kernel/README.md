@@ -7,6 +7,9 @@ sports. The idea, laid out in full in **[../PLATFORM.md](../PLATFORM.md)**, is t
 directory holds the "hard, compounding" work once, and every sport (`domains/<sport>/`) reuses
 it instead of re-deriving it.
 
+> **Repository layout note.** All of `kernel/` is public. The `src/`, `domains/<sport>/` code and most
+> `scripts/platformkit/` files this page refers to, including `check_import_contract.py`, are in the private repository.
+
 This page is the honest, code-verified reference: what's actually implemented here today, file
 by file, versus what's a reserved namespace waiting to be filled. For the full new-sport
 contract narrative (the three seams, the parity matrix, the 9-step playbook) read

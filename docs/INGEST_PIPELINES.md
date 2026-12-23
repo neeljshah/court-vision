@@ -1,5 +1,7 @@
 # Ingest pipelines: how data gets in, at what cadence -- CourtVision
 
+> **Repository layout note.** This page describes the full private tree as it stood in July 2026. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > Every prediction, paper bet, and CLV number downstream of this page is only as
 > good as the capture that fed it. This doc walks each ingest pipeline: the
 > source, the cadence, the exact output path and row shape, and -- most

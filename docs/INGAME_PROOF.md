@@ -73,7 +73,10 @@ Read it plainly: most of the Brier lift is the scoreboard itself -- anyone watch
 game, including a live book, gets the mechanical share for free. The model's own pregame
 rating prior adds the last ~0.014 Brier in NBA -- a real, measured contribution over a
 score-only forecaster -- and is essentially washed out by mid-game in MLB (~0.001). The
-0.209 -> 0.159 / 0.241 -> 0.126 endpoints are true, but the full delta is never presented
+0.209 -> 0.159 / 0.241 -> 0.126 endpoints are the recorded values; a stricter re-run on 2026-09-04
+([S261](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md)) kept the order but did
+not reproduce them (static / score-only / combined: NBA 0.219 / 0.172 / 0.163 on 1,313 games, MLB
+0.249 / 0.128 / 0.128 on 23,279 games), so the prior adds less than shown here. The full delta is never presented
 as model skill: the model-prior column is the part that is ours. Calibration only;
 edge_claimed = False.
 

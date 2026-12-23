@@ -1,12 +1,14 @@
 # The Machine That Builds the Machine
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 `scripts/platform_harness/` is the autonomous build orchestrator: it turns a
 1,500-line task backlog into a running loop that probes state, plans a wave
 of parallel-safe work, spawns coding agents, runs gates, and merges -- with
 no human required to click "continue." This doc describes the loop, who
 decides what, the gate tiers that keep a bad diff from ever landing, and the
-program's current honest status (numbers pulled from a live run of
-`build_status.py`, not typed by hand).
+program's status on 2026-07-07 (numbers pulled from a run of
+`build_status.py` on that date, not typed by hand).
 
 Source: `scripts/platform_harness/{build_status,backlog,backlog_lint,waves,
 gates,harness_state,rollback,stop_window,game_day}.py`,
@@ -228,9 +230,10 @@ allowlisted around.
 
 ---
 
-## Current program status
+## Program status on 2026-07-07
 
-Live output of `python scripts/platform_harness/build_status.py`:
+Recorded output of `python scripts/platform_harness/build_status.py` from 2026-07-07. The script is
+private and this snapshot is not refreshed here; read "right now" below as that date:
 
 ```
 program=platform_v1  phase_cursor=0

@@ -57,7 +57,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 
 ### Front door / orientation
 - **[CourtVision site](https://neeljshah.github.io/court-vision/)** -- **the live product**: the calibration scoreboard, paper desk record, research, evidence and Ask Scout in one site; 77 measurement modules and 1,549 entity atlas cards, each number carrying its artifact path ([site guide](ANALYTICS_SITE.md))
-- [INDEX](INDEX.md) -- this exhaustive documentation map
+- [INDEX](INDEX.md) -- this documentation map
 - [docs/README](README.md) -- the shorter landing page GitHub shows for the docs directory
 - [README](../README.md) -- the funnel narrative end-to-end with honest numbers
 - [START_HERE](START_HERE.md) -- stale origin-era orientation retained with its supersession warning
@@ -206,6 +206,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 ### Guides and references
 - [guide/README](guide/README.md) -- the system end to end, in eleven short chapters
 - [kernel/README](kernel/README.md) - [platformkit/README](platformkit/README.md) - [domains/README](domains/README.md) - [models/README](models/README.md) -- per-subsystem references
+- [kernel/module-reference](kernel/module-reference.md) - [models/calibration-and-validation](models/calibration-and-validation.md) - [models/possession-simulators](models/possession-simulators.md) - [models/pregame-props](models/pregame-props.md) - [models/signal-factory-and-ratings](models/signal-factory-and-ratings.md) -- the longer pages behind them
 - [analytics/README](analytics/README.md) / [analytics/ANSWER_RULES](analytics/ANSWER_RULES.md) -- the analytics answer rules, sport by sport
 - [SECURITY](../SECURITY.md) -- how to report a vulnerability
 

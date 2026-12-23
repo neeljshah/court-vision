@@ -40,7 +40,7 @@ probability scale is reliable; it does not imply beating the market close.
 ## Research Harness
 
 `scripts/research_harness/`  -  the AUTONOMOUS_RESEARCHER surface for
-systematic, null-result-first signal research. All six modules are importable
+systematic, null-result-first signal research. All seven modules are importable
 and expose CLIs; no module starts a live gate run autonomously.
 
 | Module | Purpose | CLI | Honesty guarantee |
@@ -67,7 +67,7 @@ explicitly noted.
 | `recalibration.py` | Walk-forward isotonic recalibration (strictly expanding window  -  event i uses only events 0 ... i-1). Compares raw vs recal ECE per sport. | `python scripts/platformkit/recalibration.py` | Reports honestly; near-zero or negative delta is noted as expected for already well-calibrated models. Embeds `CALIBRATION_NOTE` constant in output. |
 | `hygiene_lint.py` | Scans every git-tracked file for (a) retracted numbers (+18.38%, 0.119/0.1191 endQ3 Brier, +54%/+54.57%) outside retraction-context lines, and (b) edge-claim phrases ("our edge", "profitable", "beats the market", "guaranteed", "+EV proven", "proven edge"). | `python scripts/platformkit/hygiene_lint.py` | Exit 0 = clean; exit 1 = violations found. Output format: `path:line:CATEGORY: matched_text`. Retraction-context exemption for retracted numbers; no exemption for edge-claim phrases. |
 | `validate_adapter.py` | Adapter bootstrap scorecard. Runs the Sec 7/Sec 8 conformance checklist against a domain adapter's `SportContext` via `kernel.testing.conformance`. Items not yet contractable print `NOT_YET_CONTRACTED`; corpus-gated items print `SKIP` with reason. | `python scripts/platformkit/validate_adapter.py --sport <sport_id>` or `--toy` | Never fakes PASS for unimplemented items. Exits non-zero on any FAIL. |
-| `check_no_public_push.py` | Pre-push tripwire. Blocks pushes to the public `origin` remote (`neeljshah/court-vision`) while any phase is open in `.planning/platform/build_state.json`. Read-only; never performs a push. | `python scripts/platformkit/check_no_public_push.py --check origin` (exit 1) / `--check private` (exit 0) | Wired as a git pre-push hook. Exit 0 = allowed; exit 1 = blocked; exit 2 = fatal. |
+| `check_no_public_push.py` | Pre-push tripwire. Blocks pushes to the public `origin` remote (`neeljshah/court-vision`) while any phase is open in `.planning/platform/build_state.json`. Read-only; never performs a push. | `python scripts/platformkit/check_no_public_push.py --check origin` (exit 1) / `--check private` (exit 0) | Designed as a git pre-push hook, but not installed as one ([PLATFORM_HARNESS.md](PLATFORM_HARNESS.md), Invariants); the pre-push guard in this repository is `scripts/hooks/prepush_guard.py`. Exit 0 = allowed; exit 1 = blocked; exit 2 = fatal. |
 | `check_import_contract.py` | AST-only import-direction guard. Enforces: (1) kernel purity  -  `kernel/` may not import `src.*`, `domains.*`, `api.*`, `scripts.*`; (2) cross-adapter ban  -  `domains/<a>/` may not import `domains/<b>/`. | `python scripts/platformkit/check_import_contract.py` | AST-only; never executes inspected files. Output: `<path>:<line>:KERNEL_IMPORT_VIOLATION` or `CROSS_ADAPTER_VIOLATION`. |
 | `gate_coverage_report.py` | Prediction-surface inventory vs ledger verdicts. Emits `.planning/platform/GATE_COVERAGE.md`. Descriptive only; no edge claims; no app boot; no torch; runtime < 5 s. | `python scripts/platformkit/gate_coverage_report.py` (run from `scripts/platformkit/`) | Output is labeled "descriptive only, no edge claims." |
 | `atlas/build_all.py` | Multi-sport atlas build driver. Rebuilds the entire Obsidian graph (per-sport notes + META generators) in one command. `--full` adds style-matchups, style-trends, scouting, scheme-transitions, home-environment, NBA trends. `--with-catalogs` runs signal catalogs through the real gate (slow). | `python scripts/platformkit/atlas/build_all.py [--sport all\|<sport>] [--out DIR] [--full] [--with-catalogs]` | Graph-integrity + person-free pass required; all generators DRY onto `obsidian_emit.py`. META dims: `world_model`, `base_rates`, `calibration_segments`  -  each emits an honest, person-free cross-sport note. |
@@ -141,7 +141,7 @@ summarizes above:
   orchestrator (`scripts/platform_harness/`) that turns the backlog into a
   running loop: probe state, plan a wave of disjoint-file tasks, spawn coding
   agents, run gate tiers, merge -- with no human required to click continue.
-  Current honest status, pulled live from `build_status.py`: **53/83 backlog
+  Status recorded on 2026-07-07 by `build_status.py`: **53/83 backlog
   tasks done (63.9%)**, zero blocked, zero rejected.
 - **[docs/DAEMONS.md](DAEMONS.md)** -- the always-on daemon fleet: 45
   long-lived `ProcSpec`s (`supervisor/stack_specs.py`) that capture lines,

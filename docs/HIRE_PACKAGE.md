@@ -55,8 +55,9 @@ has not been scored: [write-up](FOOTBALL_TRACKING.md).
 
 ### Full-stack + data platform
 - **FastAPI** serving layer (~99 endpoints across 12 routers; REST + WebSocket + SSE).
-- A fleet of long-running daemons with a watchdog/registry supervisor; production alerting with
-  rate limiting, dead-letter queue, and per-channel circuit breakers.
+- A fleet of long-running daemons with a watchdog/registry supervisor; a Slack/Discord alerting module
+  with rate limiting, dead-letter queue, and per-channel circuit breakers (written and unit-tested, not
+  part of the running system).
 - Dual-backend persistence (PostgreSQL-first, transparent SQLite fallback) with idempotent
   migrations; real CI/CD (GitHub Actions) and multi-target Docker packaging.
 

@@ -55,9 +55,9 @@ files were kept after segmentation.
 
 - The in-game model trails the live price (section 3), so no taker strategy built on it is justified;
   the only question the desk can study honestly is execution quality of resting quotes.
-- Forward record: to 2026-10-04 the paper desk has 0 qualified games in any sport, 136 TTL-30 credited
-  paper fills on unqualified tape, and every pooled cell is INSUFFICIENT
-  ([cumulative/2026-10-04.md](evidence/forward/cumulative/2026-10-04.md)).
+- Forward record: to 2026-10-22 the paper desk has 0 qualified games in any sport (some nights
+  unknown), 903 TTL-30 credited paper fills on unqualified tape (unknown on
+  7 nights), and every pooled cell is INSUFFICIENT ([cumulative/2026-10-22.md](evidence/forward/cumulative/2026-10-22.md)).
 - Six go-live gates were pre-registered on 2026-09-17 ([GO_LIVE_GATES.md](GO_LIVE_GATES.md)); gate G6
   needs at least eight consecutive weeks of shadow maker quoting with a fee-netted markout whose
   game-clustered 95% interval excludes zero, on at least two independent market families. It has not started as of 2026-10-19 (zero weeks collected; fill realism is counts-only, every fee-netted markout cell in its receipts is INSUFFICIENT, and no qualifying series exists yet), so the desk stays paper.
