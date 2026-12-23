@@ -10,6 +10,7 @@ const interval = (value: { median: number | null; p90: number | null; mean: numb
   value.median !== null && value.p90 !== null && value.mean !== null ? `median ${value.median.toFixed(3)}, p90 ${value.p90.toFixed(3)}, mean ${value.mean.toFixed(3)} min` : "Not published";
 
 function OverreactionTable({ evidence }: { evidence: OverreactionEvidence }) {
+  const soccerBucket = evidence.rows.find(row => row.sport === "International soccer" && row.bucket === "6-10pt");
   return <section className={styles.evidence} aria-label="Market overreaction operands">
     <p className="overline">Published operands</p><h2>Moved-to price and outcome rate</h2>
     <p className={styles.intro}>The signed difference is derived from the two preceding columns and shown beside the published field.</p>
@@ -17,7 +18,7 @@ function OverreactionTable({ evidence }: { evidence: OverreactionEvidence }) {
       <caption>Bucketed moved-to price versus outcome rate</caption><thead><tr><th>Sport</th><th className={styles.left}>Bucket</th><th>n</th><th>Moved-to price</th><th>Outcome rate</th><th>Price minus outcome</th></tr></thead>
       <tbody>{evidence.rows.map(row => <tr key={`${row.sport}-${row.bucket}`}><td>{row.sport}</td><td className={styles.left}>{row.bucket}</td><td>{count(row.n)}</td><td>{percent(row.movedToPrice)}</td><td>{percent(row.outcomeRate)}</td><td>{signedPoints(row.derivedDifference)} (published {signedPoints(row.statedDifference)})</td></tr>)}</tbody>
     </table></div>
-    <p className={styles.note}>Observation dates, snapshot intervals, and independent-game counts are not published in this artifact. International soccer&apos;s 6-10pt bucket has n=21 and should be read as limited support.</p>
+    <p className={styles.note}>Observation dates, snapshot intervals, and independent-game counts are not published in this artifact.{soccerBucket ? ` International soccer's 6-10pt bucket has n=${count(soccerBucket.n)} and should be read as limited support.` : ""}</p>
   </section>;
 }
 

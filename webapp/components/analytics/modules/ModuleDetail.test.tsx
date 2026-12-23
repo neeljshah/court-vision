@@ -42,8 +42,11 @@ describe("ModuleDetail", () => {
   });
 
   it("uses plain language when a published source has no chart", () => {
-    render(<ModuleDetail mod={{ ...mod, chart_path: undefined }} out={out} subtitle="When a lead becomes permanent." insight={null} />);
+    const { rerender } = render(<ModuleDetail mod={{ ...mod, id: "bookmaker_accuracy", chart_path: undefined }} out={out} subtitle="When a lead becomes permanent." insight={null} />);
+    expect(screen.getByText("This source has no chart or summary table on this page. Its measurements are in the source file linked under Receipts.")).toBeInTheDocument();
+    rerender(<ModuleDetail mod={{ ...mod, id: "bookmaker_accuracy", chart_path: undefined }} out={out} subtitle="When a lead becomes permanent." insight={{ cited: [{ field: "games", value: 0.09204799999999999, path: mod.out_path }] }} />);
     expect(screen.getByText("This source has no chart. Its cited measurements appear below.")).toBeInTheDocument();
+    expect(within(screen.getByRole("table", { name: "Published module receipts" })).getByText("0.092048")).toBeInTheDocument();
   });
 
   it("states when a module date is not published", () => {
@@ -75,6 +78,14 @@ describe("ModuleDetail", () => {
     expect(screen.getByTestId("published-data-figure")).toHaveTextContent("ATL");
     expect(screen.queryByRole("img", { name: "Team states chart" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "View full size" })).not.toBeInTheDocument();
+  });
+
+  it("shows the league row, not team rows, when every team is below the published floor", () => {
+    render(<ModuleDetail mod={{ ...mod, id: "ctx_team_states", title: "Team states", chart_path: "ctx_team_states.png" }} out={teamStates} subtitle="Published team measurements." insight={null} />);
+    const table = screen.getByTestId("published-data-figure");
+    expect(table).toHaveTextContent("Mean second-half margin when leading at half");
+    expect(table).toHaveTextContent(String(teamStates.league_mean_reversion.slope_2h_on_half));
+    expect(table).not.toHaveTextContent("ATL");
   });
 
   it("shows the published team states timestamp as a source date", () => {

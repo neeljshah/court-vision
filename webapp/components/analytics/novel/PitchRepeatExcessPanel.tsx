@@ -1,7 +1,7 @@
 // PitchRepeatExcessPanel -- renders the novel_pitch_repeat_excess artifact, which publishes
 // `panels` rather than the flat `results` list NovelStatPanel understands, so that generic
 // renderer shows nothing for it. Reads the committed artifact at build time and prints the
-// preregistered claims with their verdicts, the excess tables with their intervals, the
+// tested directions with their verdicts, the excess tables with their intervals, the
 // repeat-versus-switch outcome comparison and the full dropped-pair waterfall. Every row keeps
 // its n_pairs and a masked row keeps its count and says why. ASCII source only.
 import { readFileSync } from "node:fs";
@@ -101,9 +101,9 @@ export function PitchRepeatExcessPanel({ artifact = loadPitchRepeatExcess() }: {
 
       <Grid
         caption="1. The three directions tested, decided only by whether the interval excludes zero"
-        columns={["Claim", "Expected direction", "Measured value", "95 percent interval", "Verdict"]}
+        columns={["Claim", "Direction tested", "Measured value", "95 percent interval", "Verdict"]}
         rows={artifact.preregistered_claims.map(claim => [`${claim.id}. ${claim.claim}`, claim.expected_sign, signed(claim.value), span(claim.ci95), claim.verdict])}
-        note="A CONTRADICTED row is published at full size; it is the result, not a failure."
+        note="No registration file, date or hash is published for these directions. A CONTRADICTED row is published at full size; it is the result, not a failure."
       />
 
       <Grid
