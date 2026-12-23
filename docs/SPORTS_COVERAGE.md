@@ -44,7 +44,7 @@ sport with the deepest composer layer -- `compose_best`/`compose_profile`/`compo
 [docs/ASK_SURFACES.md](ASK_SURFACES.md) are all NBA-first.
 
 **Model + vs-close verdict:** moneyline **MATCH** (Brier 0.1735 vs close 0.1672, n=372, gap
-+0.0063 -- within sampling noise, MOV-aware Elo). Totals (O/U) **BEHIND on freshness** (RMSE
++0.0063 -- the 95% CI includes 0, but the test is underpowered; MOV-aware Elo). Totals (O/U) **BEHIND on freshness** (RMSE
 19.172 vs close 18.114, n=372, gap +1.058 -- the possessions/efficiency model cannot see injuries/
 lineups the market prices in).
 
@@ -75,8 +75,8 @@ that also seeds the KBO/NPB in-game push described below. Cross-sport market cap
 `catcher_framing_claims`, `umpire_zone_claims`, `platoon_split_claims`, `mlb_plate_discipline_claims`,
 `mlb_pitcher_claims`.
 
-**Model + vs-close verdict:** moneyline **MATCH** (Brier 0.2429 vs close 0.239, n=13,992, gap
-+0.0039 -- walk-forward MOV-Elo; the tiny deficit is pitcher-blindness, since the close prices the
+**Model + vs-close verdict:** moneyline **TRAILS** (Brier 0.2429 vs close 0.239, n=13,992, gap
++0.0039 -- walk-forward MOV-Elo, 95% CI [+0.0028, +0.0051]; the small deficit is pitcher-blindness, since the close prices the
 starting pitcher directly). Totals (O/U) **BEHIND on freshness** (RMSE 4.719 vs close 4.441,
 n=1,679, gap +0.2777 -- park/weather/SP/lineup information the run-rate model does not see).
 
@@ -102,8 +102,8 @@ capturing.
 across the 25,834-match corpus, as of 2026-07-10). Possession-value xG chains and formation/lineup
 effects remain `UNBUILT`.
 
-**Model + vs-close verdict:** O/U-2.5 **MATCH** (Brier 0.2465 vs close 0.239, n=7,558, gap
-+0.0076 -- EW-Poisson + finishing + pooled-Platt calibration vs the devigged Pinnacle close). 1X2
+**Model + vs-close verdict:** O/U-2.5 **TRAILS** (Brier 0.2465 vs close 0.239, n=7,558, gap
++0.0076, 95% CI [+0.0059, +0.0092] -- EW-Poisson + finishing + pooled-Platt calibration vs the devigged Pinnacle close). 1X2
 is **absent by design**: the football-data corpus carries O/U-2.5 prices only, no 1X2 closing odds
 exist locally to devig against.
 
@@ -246,15 +246,16 @@ see. Calibration/accuracy only -- NOT a $ edge."*):
 
 | Sport | Market | Metric | n | Our model | Close | Gap | Verdict |
 |---|---|---|---|---|---|---|---|
-| NBA | moneyline | Brier | 372 | 0.1735 | 0.1672 | +0.0063 | MATCH |
+| NBA | moneyline | Brier | 372 | 0.1735 | 0.1672 | +0.0063 | MATCHES_CLOSE (underpowered) |
 | NBA | total (O/U) | RMSE | 372 | 19.172 | 18.114 | +1.058 | BEHIND (freshness) |
-| MLB | moneyline | Brier | 13,992 | 0.2429 | 0.239 | +0.0039 | MATCH |
+| MLB | moneyline | Brier | 13,992 | 0.2429 | 0.239 | +0.0039 | TRAILS_CLOSE |
 | MLB | total (O/U) | RMSE | 1,679 | 4.719 | 4.441 | +0.2777 | BEHIND (freshness) |
-| Soccer | O/U-2.5 | Brier | 7,558 | 0.2465 | 0.239 | +0.0076 | MATCH |
+| Soccer | O/U-2.5 | Brier | 7,558 | 0.2465 | 0.239 | +0.0076 | TRAILS_CLOSE |
 | Tennis (ATP) | match-win | Brier | 7,374 | 0.2177 | 0.2028 | +0.0149 | BEHIND (freshness) |
 
-On team-strength win markets (NBA and MLB moneyline) the model MATCHES the devigged close within
-noise; MLB's small deficit is pitcher-blindness (the close prices the starting pitcher, the model
+Verdict column relabelled from the 2026-09-24 recompute ([DM_RECOMPUTE_2026-09-24.md](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)).
+
+The model is indistinguishable from the devigged close on NBA moneyline (underpowered, n=372) and TRAILS it on MLB moneyline and soccer O/U 2.5 (2026-09-24 recompute); MLB's small deficit is pitcher-blindness (the close prices the starting pitcher, the model
 does not, yet). On totals and derived markets (NBA totals, MLB totals, soccer O/U-2.5, ATP
 match-win) the gap is the market's freshness edge -- injuries, lineups, weather, park, starting
 pitcher -- information a public/box-score model does not see and a closing line does. Closing the

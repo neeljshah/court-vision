@@ -28,8 +28,8 @@ census-only international predictor.
   (`:8099`) + boards/UI + paper/line/in-game/self-improve daemons, behind a
   fail-closed governance preflight (real money is default-DENY).
 
-**Honest read:** pregame MATCHES the devigged close on team-strength markets and
-trails on totals/ATP only by freshness data a box model cannot see; in-game
+**Honest read:** pregame is indistinguishable from the devigged close on NBA moneyline (underpowered, n=372) and TRAILS it on MLB moneyline and soccer O/U 2.5 (2026-09-24 recompute), and
+also trails on totals/ATP by freshness data a box model cannot see; in-game
 conditioning is a *calibration* win (lower Brier), not a dollar edge. No $ edge /
 ROI is claimed for any sport.
 

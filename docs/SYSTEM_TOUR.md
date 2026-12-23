@@ -2,6 +2,8 @@
 
 # CourtVision -- quant-reader evidence for calibrated multi-sport forecasting
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, `domains/`, most of `scripts/` and `tests/`, `data/`) are not in the public repository, so its commands do not run on a public clone; reviewers can request read access. What does run here is in [REPRODUCE.md](../REPRODUCE.md).
+
 CourtVision is an NBA-origin computer-vision, forecasting, and decision-research system. The
 central result is deliberately unglamorous: against real closing lines, the market is efficient.
 The pregame model trails the devigged close on MLB moneyline (+0.0039 Brier, 95% CI [+0.0028, +0.0051]) and soccer O/U 2.5 (+0.0076, [+0.0059, +0.0092]) and is indistinguishable from it on NBA moneyline at an underpowered n=372 (corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24), across six
@@ -94,12 +96,12 @@ The proof harness is the first thing to run: every analytics module carries its 
 self-verification and `check_all.py` runs all of them on a bare clone -- **77/77 PASS** in the
 committed report, committed artifacts only, no private data.
 
-This repo also ships a working **MCP server** — clone it, connect it to Claude Code
+The private distribution also ships a working **MCP server** — clone it, connect it to Claude Code
 or Claude Desktop, and ask in plain English: scouting reports, comparables,
 matchup previews, atlas cards, verified-claim receipts. Every answer is a typed
 envelope (`ok` / `no_data` / `not_supported` / `refused`) with a `source_artifact`
 and `as_of` — it reads a committed artifact or **fails closed**; it never answers
-from model memory and never claims a dollar edge. A fresh clone ships the **9
+from model memory and never claims a dollar edge. A clone of the private repository ships the **9
 fail-closed tools + JSON manifests** (atlas cards, mechanism ledgers, refusal
 rules all work bare); the private `data/` lake is gitignored, so the data-backed
 tools honestly return `NO_DATA` until you build it — an honest `NO_DATA` is the
@@ -315,20 +317,23 @@ Full account: [docs/PRODUCT_DEMO.md](PRODUCT_DEMO.md).
 
 ### Pregame -- vs the devigged closing line, leak-free OOS
 
-Lower Brier / RMSE is sharper. MATCH = within sampling noise of the sharp close. BEHIND = the
+Lower Brier / RMSE is sharper. MATCHES_CLOSE = the 95% CI on the gap includes 0. TRAILS_CLOSE = the
+CI lies above 0, so the close is sharper. BEHIND = the
 market's injury / lineup / weather / park / starting-pitcher freshness a public + box-score model
-cannot see. Source: reproduced below verbatim from a live
+cannot see. Source: figures reproduced below from a live
 `scripts.platformkit.beat_the_close_scoreboard` run against the real corpora; full framing +
 the candidate-REJECT table in [docs/MARKET_EFFICIENCY_PROOF.md](MARKET_EFFICIENCY_PROOF.md).
 
 | Sport / market    | Our model     | Close   | Verdict                          |
 |-------------------|---------------|---------|----------------------------------|
-| NBA moneyline     | Brier 0.1735  | 0.1672  | MATCH (within noise)             |
+| NBA moneyline     | Brier 0.1735  | 0.1672  | MATCHES_CLOSE (underpowered, n=372) |
 | NBA total O/U     | RMSE  19.17   | 18.11   | BEHIND (injury/lineup freshness) |
-| MLB moneyline     | Brier 0.2429  | 0.2390  | MATCH (tiny pitcher-blindness)   |
+| MLB moneyline     | Brier 0.2429  | 0.2390  | TRAILS_CLOSE (95% CI [+0.0028, +0.0051]; recompute 2026-09-24) |
 | MLB total O/U     | RMSE  4.72    | 4.44    | BEHIND (park/weather/SP)         |
-| Soccer O/U-2.5    | Brier 0.2465  | 0.2390  | MATCH (pooled Platt)             |
+| Soccer O/U-2.5    | Brier 0.2465  | 0.2390  | TRAILS_CLOSE (95% CI [+0.0059, +0.0092]; recompute 2026-09-24) |
 | Tennis ATP ml     | Brier 0.2177  | 0.2028  | BEHIND (ATP closes very tight)   |
+
+Verdict column relabelled from the 2026-09-24 recompute ([DM_RECOMPUTE_2026-09-24.md](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)).
 
 ### In-game -- conditioning on the realized state beats the static pregame line. All 4 WIN.
 
@@ -342,8 +347,8 @@ Source: a live `scripts.platformkit.ingame_scoreboard` run against the real tick
 | Soccer | 1X2 0.626 -> 0.502; O/U 0.264 -> 0.176  | half-time                           |
 | Tennis | 0.219 -> 0.151                          | after set 1 (leak-free leader)      |
 
-**Reading it.** Pregame MATCHES the devigged close on team-strength win markets and is BEHIND on
-totals / ATP only by freshness data the market sees and we cannot -- a data-bound gap, not a model
+**Reading it.** Pregame is indistinguishable from the devigged close on NBA moneyline (underpowered, n=372) and TRAILS it on MLB moneyline and soccer O/U 2.5 (2026-09-24 recompute), and is also BEHIND on
+totals / ATP by freshness data the market sees and we cannot -- a data-bound gap, not a model
 defect. The sharpest forecaster FUSES the pregame intelligence prior with the realized state. We
 never claim a dollar edge, an ROI, or beating the close.
 
@@ -374,6 +379,9 @@ python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL 
   "ingame":  { "p_home_win": 0.5732, "pregame_p_home": 0.605, "proj_total": 211.3, "proj_margin_home": 4.4 }
 }
 ```
+
+The `framing` string is program output, quoted as printed. The 2026-09-24 recompute corrects it: only
+NBA moneyline matches the close (underpowered); MLB moneyline and soccer O/U 2.5 trail it.
 
 Swap `--sport` for `mlb`, `soccer`, `soccer_intl`, or `tennis`. Reproduce the leak-free scoreboards
 on committed fixtures in under 60s on a fresh clone:
@@ -419,7 +427,7 @@ beating the close / a CV predictive moat (CV SHAP ~ 0 in production today).
   verbatim from a machine-readable artifact on disk (path cited per row, nothing hand-typed),
   verdicts include the losses (`MARKET_SHARPER`, `UNDERPOWERED`) exactly as measured. The same
   ledger renders as a browsable page, live at
-  **[neeljshah.github.io/court-vision/receipts.html](https://neeljshah.github.io/court-vision/receipts.html)**
+  **[neeljshah.github.io/court-vision/receipts/](https://neeljshah.github.io/court-vision/receipts/)**
   (static snapshot, as-of date shown on the page).
 - **Evidence pages** -- one per claim family, each running claim -> receipt -> reproduce:
   [retraction-story](evidence/retraction-story.md) (the flagship: the instruments that
