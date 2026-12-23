@@ -116,7 +116,7 @@ export function DeskNotClaimed({ desk }: { desk: Desk | null }) {
           reached its 30-game floor and no game had qualified.
           {sb && cov ? ` This export scores one night, ${sb.date}: at most ${maxGames} games in a cell. Its coverage for ${cov.date} shows ${pass} games qualified.` : ""}</li>
         <li>Not an execution record: no order was placed; every fill is simulated on the recorded tape.</li>
-        <li>Not a return figure: these pages show fill and contract counts only. The raw ledger also holds simulated settlement
+        <li>Not a return figure: these pages show fill and contract counts, and markout diagnostics marked INSUFFICIENT. The raw ledger also holds simulated settlement
           sums in cents, labelled a paper result and not a verdict.</li>
         <li>Not a closing-line reading: the fill receipts carry no closing price.</li>
       </ul>
