@@ -365,8 +365,9 @@ paper, in prose:
 ## 7. What comes next, prospectively
 
 Everything in sections 4 and 5 is retrospective: the holdouts were scored after the games. The next
-step is a record fixed before the games are played. It is **planned, not done**: the seal and first-file dates below have passed,
-and the only registration file in this repository is still an unsealed draft (checked 2026-12-22). The spec is
+step is a record fixed before the games are played. It is **planned, not done**: the seal and
+first-file dates below have passed, and the only registration file for this log in this repository
+is still an unsealed draft (checked 2026-12-22). The spec is
 [`S782_FORWARD_FORECAST_LOG_SPEC_2026-10-06.md`](../evidence/harness/S782_FORWARD_FORECAST_LOG_SPEC_2026-10-06.md).
 
 - **What is logged.** Every in-scope NBA regular-season and playoff game gets one home-win
