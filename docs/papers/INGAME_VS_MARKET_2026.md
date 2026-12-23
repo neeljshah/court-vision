@@ -187,7 +187,7 @@ BOTH seasons the PROJ - STALE interval at L = 18 and the real-versus-placebo int
 bound < 0 -> status: accept (staleness backstop only); otherwise REJECT.
 
 Result ([`S542_anchor_projection_replay_2026-09-29.md`](../evidence/harness/S542_anchor_projection_replay_2026-09-29.md)
-and its `.json`, as of 2026-09-29): status: accept (staleness backstop only).
+and its `.json`, which is not in the public repository; as of 2026-09-29): status: accept (staleness backstop only).
 
 | Cell (NBA, L = 18 s, projected ticks) | Games | Ticks | PROJ - STALE | PROJ - FRESH | Placebo contrast |
 |---|---|---|---|---|---|
@@ -276,11 +276,12 @@ The tick corpora are private (`data/`), so the Gate A-0, S541 and S542 tables do
 | # | Command | Expected | Needs |
 |---|---|---|---|
 | 1 | `python -m scripts.platformkit.eval_gate.claim_consistency --repo-root . docs/papers/INGAME_VS_MARKET_2026.md` | `claim_consistency: 0 finding(s)` | repo only |
-| 2 | `python -m pytest tests/platformkit/ingame/test_gate_a0_rederive.py -q` | `10 passed` (S541 memo) | repo only |
-| 3 | `python -m pytest tests/platformkit/ingame/test_s542_replay.py -q` | `16 passed` (S542 memo) | repo only |
+| 2 | `python -m pytest tests/platformkit/ingame/test_gate_a0_rederive.py -q` | `10 passed` (S541 memo) | private tree (the test file is not in this repository) |
+| 3 | `python -m pytest tests/platformkit/ingame/test_s542_replay.py -q` | `16 passed` (S542 memo) | private tree (the test file is not in this repository) |
 | 4 | `python -m scripts.platformkit.ingame.gate_a0_rederive` / `...anchor_projection_replay` | the S541 table / the S542 replay | private corpus |
 
-Source files (sha256 of the committed blob at 4272dee34, via `git show HEAD:<path> | sha256sum`):
+Source files (sha256 of the committed blob at 4272dee34, via `git show HEAD:<path> | sha256sum`). `S542_prereg.json` and
+`S542_anchor_projection_replay_2026-09-29.json` are in the private tree only, so those two rows cannot be checked here:
 
 ```
 9eaffe5fe9a4c70165a9e5d3eff8dd5144232c957052ea947fefbdb55a2bd3f3 docs/evidence/ingame/GATE_A0_2026-09-14.md

@@ -177,7 +177,9 @@ From the repository root, with Python 3.10+ and numpy:
     python -m scripts.platformkit.eval_gate.inplay_latency_paper --repo-root . --check
 
 `UP_TO_DATE` (exit 0) means the tables and `docs/papers/out/inplay_latency_2026.json` match a fresh
-recompute from the files below. Drop `--check` to rewrite them. Only the generated blocks change.
+recompute from the files below. The tables were generated from the 20 ledgers in the appendix (through
+2026-10-16). Later nights have been committed since, so `--check` now prints `STALE` (exit 1) on the
+current tree. Drop `--check` to rewrite the tables over every committed ledger. Only the generated blocks change.
 Tests: `python -m pytest scripts/platformkit/eval_gate/test_inplay_latency_paper.py -q`.
 
 ## Appendix: input files and hashes

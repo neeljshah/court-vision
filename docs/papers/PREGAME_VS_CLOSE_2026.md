@@ -333,7 +333,9 @@ interval (2,000 resamples).
 Source: [CANONICAL_FIGURES.json](../evidence/CANONICAL_FIGURES.json) keys `mlb_ingame_vs_kalshi_mid`
 and `soccer_ingame_vs_kalshi_mid`. Both corpora later failed a join-integrity check. The 178-game
 segmented MLB revision keeps the verdict, and 27 of the 51 soccer files were kept after
-segmentation. In both sports the market is closer to the outcome than the model.
+segmentation. On MLB the market is closer to the outcome than the model, and it stays so after the later corpus clean-up
+(+0.0170, CI [0.0083, 0.0254], 177 games; [`INGAME_VS_MARKET_2026.md`](INGAME_VS_MARKET_2026.md) section 3.2).
+The soccer row was measured before the repair and has not been re-established after it.
 
 ## 6. What is not claimed
 
@@ -363,7 +365,8 @@ paper, in prose:
 ## 7. What comes next, prospectively
 
 Everything in sections 4 and 5 is retrospective: the holdouts were scored after the games. The next
-step is a record fixed before the games are played. It is **planned, not done**; the spec is
+step is a record fixed before the games are played. It is **planned, not done**: the seal and first-file dates below have passed,
+and the only registration file in this repository is still an unsealed draft (checked 2026-12-22). The spec is
 [`S782_FORWARD_FORECAST_LOG_SPEC_2026-10-06.md`](../evidence/harness/S782_FORWARD_FORECAST_LOG_SPEC_2026-10-06.md).
 
 - **What is logged.** Every in-scope NBA regular-season and playoff game gets one home-win
