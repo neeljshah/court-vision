@@ -62,7 +62,7 @@ export function paperBacklinks(kind: "module" | "inspector", id: string, entries
     .sort((left, right) => left.title.localeCompare(right.title) || left.id.localeCompare(right.id));
 }
 
-/** Chooses one explicit inspector return path by source overlap, then sport, then title. */
+/** Chooses one explicit inspector return path by source overlap, then a direct listing, then sport, then title. */
 export function bestPaperForInspector(id: string, entries: ReadingEntry[] = readingEntries()): RelatedLink | null {
   const inspector = entries.find((entry) => entry.kind === "inspector" && entry.id === id);
   if (!inspector) return null;
@@ -71,7 +71,8 @@ export function bestPaperForInspector(id: string, entries: ReadingEntry[] = read
     const leftEntry = entries.find((entry) => entry.kind === "paper" && entry.id === left.id)!;
     const rightEntry = entries.find((entry) => entry.kind === "paper" && entry.id === right.id)!;
     const sourceOverlap = (entry: ReadingEntry) => sourceIds(inspector).filter((source) => sourceIds(entry).includes(source)).length;
-    return sourceOverlap(rightEntry) - sourceOverlap(leftEntry) || Number(exactSport(inspector.sport, right.sport)) - Number(exactSport(inspector.sport, left.sport)) || left.title.localeCompare(right.title);
+    const listsInspector = (entry: ReadingEntry) => Number((entry as PaperEntry).targets?.some((target) => target.kind === "inspector" && target.id === id) ?? false);
+    return sourceOverlap(rightEntry) - sourceOverlap(leftEntry) || listsInspector(rightEntry) - listsInspector(leftEntry) || Number(exactSport(inspector.sport, right.sport)) - Number(exactSport(inspector.sport, left.sport)) || left.title.localeCompare(right.title);
   })[0] || null;
 }
 

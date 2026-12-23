@@ -46,4 +46,8 @@ describe("server reading entries", () => {
     const best = bestPaperForInspector("state-reliability", entries);
     expect(best?.id).toBe("how-to-read-a-courtvision-paper");
   });
+
+  it("prefers the paper that lists the inspector when source overlap ties", () => {
+    expect(bestPaperForInspector("count-context", entries)?.id).toBe("count-state-and-next-pitch-mlb");
+  });
 });

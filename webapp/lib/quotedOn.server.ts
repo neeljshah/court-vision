@@ -5,7 +5,8 @@
 // digits or hyphens: bookmaker_accuracy, DM_RECOMPUTE_2026-09-24). A bare-word stem such as "latest"
 // or a date-only stem counts only with its extension, so prose never produces a quote.
 // A route's text is its page.tsx plus the modules it imports directly through "@/". Both corpora
-// (routes, papers) are read once per build.
+// (routes, papers) are read once per build. lib/showcase.server.ts is left out of that text: its
+// fallback registry lists module ids, and a page that imports the loader does not quote them all.
 // ponytail: text match, one import level deep; the ceiling is a page that reaches the artifact
 // through two hops of helpers. Upgrade path: a manifest written by the loaders.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -16,6 +17,7 @@ export type QuotedOn = { label: string; href: string };
 const ROOT = process.cwd();
 const APP = join(ROOT, "app");
 const PAPERS_DIR = join(ROOT, "..", "docs", "papers");
+const REGISTRY = join(ROOT, "lib", "showcase.server.ts");
 const PAPERS_BLOB = "https://github.com/neeljshah/court-vision/blob/master/docs/papers/";
 
 function pages(dir = APP, out: string[] = []): string[] {
@@ -47,7 +49,7 @@ export function routeTexts(): RouteText[] {
   if (routeCorpus) return routeCorpus;
   routeCorpus = pages().map((file) => {
     const src = readFileSync(file, "utf-8");
-    const deps = [...src.matchAll(/from\s+"(@\/[^"]+)"/g)].map((m) => resolveImport(m[1])).filter((f): f is string => !!f);
+    const deps = [...src.matchAll(/from\s+"(@\/[^"]+)"/g)].map((m) => resolveImport(m[1])).filter((f): f is string => !!f && f !== REGISTRY);
     return { route: routeFor(file), text: [src, ...deps.map((d) => readFileSync(d, "utf-8"))].join("\n") };
   });
   return routeCorpus;

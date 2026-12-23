@@ -13,6 +13,8 @@ const ALIASES: Record<string, string> = {
   accurate: "accuracy",
   accuracy: "accuracy",
   basketball: "nba",
+  bet: "money",
+  bets: "money",
   calibrated: "calibration",
   calibrate: "calibration",
   calibration: "calibration",
@@ -20,6 +22,8 @@ const ALIASES: Record<string, string> = {
   compared: "compare",
   comparing: "compare",
   forecasts: "prediction",
+  gamble: "money",
+  gambling: "money",
   mlb: "mlb",
   models: "model",
   nba: "nba",
@@ -29,8 +33,14 @@ const ALIASES: Record<string, string> = {
   playmaker: "playmaking",
   predictions: "prediction",
   probabilities: "probability",
+  profit: "money",
+  profitable: "money",
+  profits: "money",
+  roi: "money",
   soccer: "soccer",
   stats: "stat",
+  wager: "money",
+  wagers: "money",
 };
 export const SPORT_TERMS = new Set(["nba", "mlb", "soccer", "tennis"]);
 

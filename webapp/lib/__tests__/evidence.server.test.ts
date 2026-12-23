@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildClaimIndex, buildClaimPage, readEvidenceIndex, type RawIndex } from "../evidence.server";
+import { buildClaimIndex, buildClaimPage, omittedHeadings, readEvidenceIndex, type RawIndex } from "../evidence.server";
 
 const idx: RawIndex = {
   claim_count: 2, bucket_order: ["b"], edge_claimed: false,
@@ -67,6 +67,15 @@ describe("edge_claimed", () => {
     for (const bucket of buildClaimIndex().buckets) {
       for (const c of bucket.claims) expect(c.verified, c.slug).toBe("edge_claimed:false");
     }
+  });
+});
+
+describe("omitted sections", () => {
+  it("names every heading the page does not render, in order", () => {
+    const md = "# A\n\n## The claim\n\nT.\n\n## Exchange 1\n\nT.\n\n## Receipts -- paths\n\nT.\n\n## Declared floors\n\nT.\n\n## How to reproduce\n\nT.\n";
+    expect(omittedHeadings(md)).toEqual(["Exchange 1", "Declared floors"]);
+    expect(buildClaimPage("mcp-live-demo")?.omittedSections?.length).toBeGreaterThan(0);
+    expect(buildClaimPage("answer-engine")?.omittedSections).toEqual([]);
   });
 });
 

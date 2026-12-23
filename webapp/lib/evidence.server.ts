@@ -77,6 +77,8 @@ export type ClaimPageProps = {
   receipts: ReceiptRow[];
   figures: ClaimFigure[];
   reproduce: string;
+  /** "## " headings of the document that this page does not render, in order. */
+  omittedSections?: string[];
   strongestReceipt: StrongestReceipt;
   citedArtifacts: string[];
   edgeClaimed: boolean;
@@ -236,6 +238,16 @@ function pendingPage(c: RawClaim): ClaimPageProps {
   };
 }
 
+// The headings buildClaimPage picks; each pattern takes the first heading it matches.
+const RENDERED = [/^the claim/, /^how it works/, /^why (this|it) matters/, /^receipts\b/, /reproduce/];
+
+/** The "## " headings no pattern picked, so the page can name what it leaves out. */
+export function omittedHeadings(body: string): string[] {
+  const heads = [...body.matchAll(/^## +(.+)$/gm)].map((m) => m[1].trim());
+  const picked = RENDERED.map((re) => heads.find((h) => re.test(h.toLowerCase())));
+  return heads.filter((h) => !picked.includes(h));
+}
+
 // Full page props for one claim: parse its .md, join the index receipt/bucket.
 // `src` overrides the staged index / docs/evidence directory (tests).
 export function buildClaimPage(
@@ -273,6 +285,7 @@ export function buildClaimPage(
     receipts: parseTable(pickSection(sec, /^receipts\b/, clean, "Receipts"), clean),
     figures: parseFigures(body, clean),
     reproduce: parseReproduce(pickSection(sec, /reproduce/, clean, "Reproduce"), clean),
+    omittedSections: omittedHeadings(body),
     strongestReceipt: toReceipt(raw?.strongest_receipt),
     citedArtifacts: raw?.cited_artifacts ?? [],
     edgeClaimed: raw?.edge_claimed === true,

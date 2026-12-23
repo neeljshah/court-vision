@@ -32,6 +32,8 @@ export type PaperReferences = {
 
 export type Paper = {
   slug: string; title: string; subtitle: string; authors: string[]; date: string;
+  /** Date of the latest correction or revision, when it is later than `date`. */
+  revised?: string;
   sport: PaperSport; keywords: string[]; abstract: string;
   sections: PaperSection[]; evidence: PaperEvidence[]; limitations: string[]; related: PaperRelated[];
 };
@@ -113,6 +115,7 @@ export function validatePaper(value: unknown, artifacts: ReadonlySet<string>, re
   for (const key of ["title", "subtitle", "abstract"]) if (!filled(item[key])) return `${key} is missing`;
   if (!strings(item.authors)) return "authors must be a non-empty list of names";
   if (!filled(item.date) || !ISO_DATE.test(item.date)) return "date must be YYYY-MM-DD";
+  if (item.revised !== undefined && (!filled(item.revised) || !ISO_DATE.test(item.revised) || item.revised < item.date)) return "revised must be a YYYY-MM-DD date on or after date";
   if (typeof item.sport !== "string" || !SPORTS.has(item.sport)) return `sport ${String(item.sport)} is not a known sport`;
   if (!strings(item.keywords)) return "keywords must be a non-empty list";
   if (!strings(item.limitations)) return "limitations must be a non-empty list";
@@ -189,7 +192,7 @@ export function excerpt(text: string, limit = 220): string {
  * a 719 KB document for a list of titles. The card keeps the printed fields plus
  * the two derived counts, and drops the body.
  */
-export type PaperCard = Pick<Paper, "slug" | "title" | "subtitle" | "date" | "sport" | "keywords" | "abstract"> & {
+export type PaperCard = Pick<Paper, "slug" | "title" | "subtitle" | "date" | "revised" | "sport" | "keywords" | "abstract"> & {
   minutes: number;
   artifacts: number;
 };
@@ -198,8 +201,8 @@ export type PaperCard = Pick<Paper, "slug" | "title" | "subtitle" | "date" | "sp
 export type PaperListItem = Paper | PaperCard;
 
 export function toPaperCard(paper: Paper): PaperCard {
-  const { slug, title, subtitle, date, sport, keywords, abstract } = paper;
-  return { slug, title, subtitle, date, sport, keywords, abstract, minutes: readingMinutes(paper), artifacts: paper.evidence.length };
+  const { slug, title, subtitle, date, revised, sport, keywords, abstract } = paper;
+  return { slug, title, subtitle, date, ...(revised ? { revised } : {}), sport, keywords, abstract, minutes: readingMinutes(paper), artifacts: paper.evidence.length };
 }
 
 export function cardMinutes(item: PaperListItem): number {

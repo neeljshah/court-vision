@@ -10,8 +10,8 @@ export type Redirect = { to: string; label: string };
 /** Exact retired routes -> new home. One stub page.tsx exists per key. */
 export const REDIRECTS: Record<string, Redirect> = {
   "/atlas/": { to: "/analytics/players/", label: "Research: entity library" },
-  "/live/": { to: "/games/", label: "Games (archived)" },
-  "/p6/": { to: "/games/", label: "Games (archived)" },
+  "/live/": { to: "/games/", label: "Games (July 2026 snapshot)" },
+  "/p6/": { to: "/games/", label: "Games (July 2026 snapshot)" },
   "/p6/system/": { to: "/desk/health/", label: "Desk: health" },
   "/p6/history/": { to: "/paper-trading/", label: "Desk: paper record" },
   "/bets/": { to: "/desk/", label: "Desk" },

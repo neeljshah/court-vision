@@ -150,8 +150,8 @@ export const analysisDestinations: readonly AnalysisDestination[] = [
     populationId: "cross_sport_reliability_rows",
     prerequisite: "Read each sport's calibration reliability before comparing components across sports.",
     prerequisiteId: "calibration",
-    nextQuestion: "How closely do published forecast bins align with observed outcomes?",
-    nextId: "calibration",
+    nextQuestion: "How much independent support remains when observations repeat within a game?",
+    nextId: "observation-dependence",
     sourceModuleIds: ["kernel_transfer"],
   },
 ];

@@ -57,6 +57,14 @@ describe("resolveQuestion", () => {
     expect(resolveQuestion("What's the play tonight for this game?", corpus)).toMatchObject({ kind: "direct", entry: scope });
   });
 
+  it.each(["should i bet on this", "what is your roi", "are you profitable", "is this gambling", "can i wager with this"])(
+    "offers the prepared money refusals for %s", (query) => {
+      const corpus = loadScoutCorpus();
+      const result = resolveQuestion(query, corpus)!;
+      expect(result.kind).toBe("related");
+      expect(result.closest.some((q) => corpus.find((entry) => entry.q === q)?.a.status === "refused")).toBe(true);
+    });
+
   it("resolves multiword paraphrases to the cited answer", () => {
     const result = resolveQuestion("what is Jokic's assist rate?", entries);
     expect(result).toMatchObject({ kind: "direct", entry: { q: entries[0].q } });

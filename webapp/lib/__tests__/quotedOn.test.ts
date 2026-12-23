@@ -55,6 +55,11 @@ describe("quotedOn(artifact)", () => {
     }
   });
 
+  it("does not count a page as quoting an artifact just because it imports the showcase loader", () => {
+    const hits = quotedOn("scripts/platformkit/analytics_showcase/out/murphy_decomposition.json").map((q) => q.href);
+    for (const slug of ["tennis", "q4-shift", "rim-deterrence"]) expect(hits).not.toContain(`/analytics/findings/${slug}/`);
+  });
+
   it("keeps the known quotes: the bookmaker finding page and the papers that name the DM memo", () => {
     expect(quotedOn(BOOKMAKER).map((q) => q.href)).toContain("/analytics/findings/bookmaker-accuracy/");
     expect(quotedOn("docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md").map((q) => q.label)).toContain("docs/papers/PREGAME_VS_CLOSE_2026.md");
