@@ -284,7 +284,7 @@
   {
    "slug": "reading-blowout-timing",
    "title": "Reading Blowout Timing",
-   "dek": "A permanent-margin table describes when a game's margin reached a given size and stayed there through the last recorded score, which may not be the final one.",
+   "dek": "A permanent-margin table shows when a margin reached a given size and stayed there through the last recorded score, which may not be the final one.",
    "inspector": {
     "href": "/analytics/blowout-timing/",
     "label": "Open blowout timing"
