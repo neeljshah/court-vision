@@ -18,11 +18,24 @@ const verdictLabel = (verdict: CardVerdict) => verdict === "mixed" ? "mixed resu
 
 const GATE = [
   ["Prior-art search", "The definition is searched against published literature and the public analytics canon before it is built. The verdict remains visible when someone reached most of the way there first."],
-  ["Buildability check", "The stat must be computable from committed artifacts. No new scrape, private feed, or number that cannot be recomputed from its cited source files."],
+  ["Buildability check", "The stat must be computable from data already in the project, with no new scrape. Some of those source files are not published; each card says which."],
   ["Adversarial re-derivation", "The result is rebuilt by a different route where one exists, specifically to try to break it. Disagreement between methods is printed rather than hidden."],
   ["Declared confounds", "Every stat publishes what could make it wrong: sparse tail buckets, excluded sports, absolute-move churn, or model misspecification. Confounds are part of the stat."],
   ["Descriptive scope", "These are measurements of observed structure and model behavior. Each artifact states its result and limits together."],
 ];
+
+// Plain wording of each artifact's metric_definition / formula field.
+const DEFINITION: Record<string, string> = {
+  novel_line_half_life: "How many hours before the start half of the recorded pre-game price movement has already happened, interpolated between time buckets.",
+  novel_live_clock_fraction: "Take the lead size that settles closest to half of all games. This is the median share of the game clock played when a lead that size is reached and then kept.",
+  novel_load_bearing_index: "The largest drop in a team's chance of winning when one player is absent, estimated in two ways: from on/off ratings, and from games played and missed.",
+  novel_market_foresight_premium: "The model's Brier score minus the market's, as a share of a scoreboard-only forecast's Brier score, divided by the uncertainty left in the game (in bits, never less than 0.15). Above zero means the market was closer.",
+  novel_overreaction_harvest_gap: "The average gap between the price after an in-game move of at least 3 points and how often the outcome happened, multiplied by how far the model falls short of being the closer forecast half the time when it disagrees most with the market.",
+  novel_pitch_repeat_excess: "How often a pitcher throws the same pitch type twice in a row, minus how often his own pitch mix at that count would produce a repeat.",
+  novel_rest_asymmetry: "How often the home team wins for each difference in rest days between the two teams. For games with a recorded price, also that frequency minus the market's pregame forecast.",
+  novel_schedule_fatigue_tax: "The share of a team's games played on back-to-back days, multiplied by a measured back-to-back effect.",
+  novel_starter_rest_absorption: "How often a team wins for each number of rest days its starting pitcher had, and that frequency minus the closing market forecast.",
+};
 
 export default function NovelStatsPage() {
   const cards = getNovelCards();
@@ -45,6 +58,7 @@ export default function NovelStatsPage() {
               <span className="mono nv-verdict"><span className={`dot ${verdictClass(card.verdict)}`} />{verdictLabel(card.verdict)}</span>
             </div>
             <h2 className="serif nv-name">{card.title} <span className="mono nv-abbrev">{card.abbrev}</span></h2>
+            {DEFINITION[card.id] ? <p className="nv-result">{DEFINITION[card.id]}</p> : null}
             <div className="nv-figure">
               <div className="nv-value tnum">{card.lead}</div>
               <div className="nv-unit">{card.leadLabel}</div>
@@ -62,7 +76,7 @@ export default function NovelStatsPage() {
                 {card.estimatorWindows.map(([label, value]) => <div className="nv-asof" key={label}>{label}: {value}</div>)}
                 {card.confoundCount ? <div className="nv-asof">{card.confoundCount} confounds declared</div> : null}
               </div>
-              <Link className="nv-link" href={`/analytics/m/${card.id}`}>Formula, results table and prior art</Link>
+              <Link className="nv-link" href={`/analytics/m/${card.id}`}>Open the measurement page</Link>
             </div>
           </article>
         ))}
@@ -74,7 +88,7 @@ export default function NovelStatsPage() {
         <ol className="nv-steps">
           {GATE.map(([title, body]) => <li key={title}><div><h3 className="nv-step-t">{title}</h3><p>{body}</p></div></li>)}
         </ol>
-        <p className="nv-close">These measurements are explicit about their own limits, and every one can be recomputed from the artifacts named on its card.</p>
+        <p className="nv-close">Each card states its limits and names its source files. Files marked (not published) are not in the public repository, so the cards that rely on them can be read here but not recomputed from it.</p>
       </section>
 
       <style>{`
