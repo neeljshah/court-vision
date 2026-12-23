@@ -105,18 +105,20 @@ evidence, not a failure, and no dollar/edge/ROI is claimed. Data:
 
 ---
 
-## Reproduce on a fresh clone
+## Reproduce (private tree only)
 
-Fresh-clone reproducibility was fixed 2026-07-20 (commit `eb95e13b8`). Before that,
+The scripts in this section are in the private repository, not in this public tree. Their
+reproducibility on a clone without `data/` was fixed 2026-07-20 (commit `eb95e13b8`). Before that,
 `verify_production_mae.py` crashed on an 85-vs-129 feature-shape mismatch and
 `verify_winprob.py` failed reading an uncommitted cache. Now:
 
 ```
+# private tree only: this script is not in the public repository
 # Production-model chronological holdout MAEs (exits nonzero on >0.02 drift)
 python scripts/verify_production_mae.py
 ```
 
-This scores each stat on its `_meta.json` train-time feature list and reproduces the public
+This scores each stat on its `_meta.json` train-time feature list and reproduces the
 lead numbers -- **chronological holdout** (last-20%-by-date, 20,354 player-game rows): PTS
 MAE **4.83**, REB 1.92, AST **1.39**, FG3M 0.89, STL 0.71, BLK 0.44, TOV 0.89. (Do not pair
 these with the internal walk-forward OOF numbers -- PTS 4.58, BLK 0.515 on ~51K rows/stat --
@@ -126,11 +128,11 @@ which are a different, gitignored measurement; label each to its source.)
 # Market-efficiency scoreboard (recorded canonical table; <60s)
 python -m scripts.platformkit.edge_hunt_scoreboard
 
-# Pregame MATCH baselines via the committed fixture (proves the pipeline end-to-end)
+# Pregame baselines vs the close via the proof fixture (proves the pipeline end-to-end)
 python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/proof
 ```
 
-On a fresh clone the private corpora are absent, so the live re-run prints
+In the private tree without the corpora, the live re-run prints
 `VALIDATION_PENDING` and falls back to the recorded canonical table -- it never fabricates a
 number. `verify_winprob.py` falls back to a committed metrics copy when `data/` is absent.
 

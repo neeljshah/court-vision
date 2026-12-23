@@ -4,13 +4,16 @@
 > p-value, a `source_artifact`, an `as_of` date, and `edge_claimed: false`. The AI cannot
 > improvise -- it can only relay what the engine returns or say `no_data`. The single
 > truth-source for any figure is [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md).
-> The three exchanges below were captured live on 2026-07-22 and are quoted verbatim.
+> The three exchanges below were captured live on 2026-07-22 and are quoted verbatim. The MCP
+> server and its installer are in the private repository, so the connection steps at the end do
+> not run on a public clone; reviewers can request read access.
 
 ---
 
 ## The claim
 
-Any Claude -- Claude Code, Claude Desktop, or an SDK agent -- can connect to this system's
+With access to the private repository, any Claude -- Claude Code, Claude Desktop, or an SDK
+agent -- can connect to this system's
 MCP server and get receipt-backed answers. The server does not hand the model a paragraph to
 paraphrase. It hands back a structured envelope: a `status` the model must honor verbatim
 (`ok` / `no_data` / `not_supported` / `refused` / `ambiguous`), a verdict, sample sizes,
@@ -77,9 +80,10 @@ one you can trust when it reports a win.
 
 ## How to reproduce
 
-Full instructions: [docs/USE_WITH_CLAUDE.md](../USE_WITH_CLAUDE.md). In short:
+Full instructions: [docs/USE_WITH_CLAUDE.md](../USE_WITH_CLAUDE.md). Steps 2 to 4 need the private
+repository. In short:
 
-1. **Clone** `git clone https://github.com/neeljshah/court-vision.git && cd court-vision`.
+1. **Clone** `git clone --depth 1 https://github.com/neeljshah/court-vision.git && cd court-vision`.
    A fresh clone ships with no `data/`.
 2. **Install the data-pack** (one command):
    `python scripts/platformkit/publish_pack/install_pack.py`. It downloads the latest

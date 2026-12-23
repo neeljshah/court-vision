@@ -102,6 +102,8 @@ regenerates them with `--refresh`.
 
 ## Receipts
 
+The `src/` paths are in the private repository; the heatmap builder is public.
+
 | Number / artifact | Path |
 |---|---|
 | Emergent teammate pts-pts rho ~ -0.10 vs realized (no imposed matrix); fixes prior +0.65 | `src/sim/basketball_sim.py` |

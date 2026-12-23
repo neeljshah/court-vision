@@ -2,7 +2,7 @@
 
 > I built a 7-stat player-projection stack (points, rebounds, assists, threes,
 > steals, blocks, turnovers) and published its accuracy under TWO explicitly-labeled
-> measurements -- a public, re-runnable production holdout and an internal
+> measurements -- a production holdout (its verify script is in the private repository) and an internal
 > walk-forward OOF frame -- with a hard rule that their numbers are NEVER mixed, and
 > a drift-guarded verify script that exits nonzero if the production numbers move.
 > The label discipline is the product. The single truth-source for every figure below is
@@ -34,7 +34,7 @@ labeled pair, each number bound to its own measurement basis, row count, and art
 | BLK  | 0.44 | 0.515 |
 | TOV  | 0.89 | 0.88 |
 
-- **Production holdout** (the public, re-runnable lead number): last-20%-by-date
+- **Production holdout** (the lead number; the script is in the private repository): last-20%-by-date
   chronological holdout, **20,354 player-game rows**, scored through the exact
   production inference path by `scripts/verify_production_mae.py`. Re-measured
   2026-07-20 on the grown corpus. Every public doc leads with this column.
@@ -87,9 +87,11 @@ Three guards keep the published numbers honest between retrains:
 
 ---
 
-## Receipts -- verified committed paths
+## Receipts -- paths
 
-| Claim | Artifact (committed) |
+The `src/` and `scripts/` paths and the commit are in the private repository; the packet is public.
+
+| Claim | Artifact |
 |---|---|
 | 7-stat projection stack + production inference path | `src/prediction/prop_pergame.py` |
 | Production-holdout verify script (0.02 drift-gated exit) | `scripts/verify_production_mae.py` |
@@ -103,14 +105,15 @@ Three guards keep the published numbers honest between retrains:
 ## Reproduce
 
 ```
+# private tree only: this script is not in the public repository
 # re-score the production holdout and drift-check it against the claimed MAEs
 python scripts/verify_production_mae.py
 ```
 
 Where the trained models and dataset are present (local / pod), the script prints a
 per-stat `claim / live / delta / verdict` table and exits `0` when all seven stats
-sit within 0.02 of the published production numbers. On a fresh clone the models are
-absent (`data/models/` is local-only and gitignored), so the script prints a
+sit within 0.02 of the published production numbers. Without the models
+(`data/models/` is local-only and gitignored) the script prints a
 documented "nothing to verify" note and exits `0` -- it never fabricates a number to
 fill the gap. The verify script was fixed to run cleanly in commit `eb95e13b8`
 (2026-07-20), which also re-measured the quickstart MAE table on the grown corpus.

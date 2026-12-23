@@ -134,7 +134,7 @@ python scripts/platformkit/analytics_showcase/mlb_pitch_atlas.py
 python scripts/platformkit/analytics_showcase/tennis_soccer_atlas.py
 python scripts/platformkit/analytics_showcase/calibration_atlas.py
 
-# resolver + registry-dispatch tests (fail-closed contract)
+# resolver + registry-dispatch tests (fail-closed contract; private tree only)
 python -m pytest tests/platformkit/answers/test_atlas_resolver.py -q
 
 # query one card through the answer engine (e.g. via the MCP `ask` tool)

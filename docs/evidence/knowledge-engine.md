@@ -88,7 +88,10 @@ logs and keeps its honest rejects instead of hiding them.
 
 ## Receipts
 
-| Stage / artifact | What it establishes | Committed path |
+The gate (`src/loop/gate.py`), the `answers/` modules and the `data/cache/` ledger are private; the
+sport ledgers and the two rollup JSON files are public.
+
+| Stage / artifact | What it establishes | Path |
 |---|---|---|
 | Seed: literature-to-verdict loop | 21 cited hypotheses seeded + closed same session | commits `e500a0d6`, `1bc7d622` (+ closer chain); rows in the sport ledgers |
 | Gate: leak-free ship gate | walk-forward + permutation z>=3 + ablation + FDR before any verdict | `src/loop/gate.py` |
@@ -104,10 +107,11 @@ logs and keeps its honest rejects instead of hiding them.
 
 ## Reproduce (per-file only)
 
-The four sport ledgers are committed, so these reproduce on a fresh clone:
+The four sport ledgers are committed, so the tallies and the recount run on a public clone. The
+first command needs the private repository:
 
 ```
-# Reproduce one verdict deterministically from the committed ledger
+# Reproduce one verdict deterministically from the committed ledger (private tree only)
 python -m scripts.platformkit.answers.contract_client "does b2b_rest_penalty hold up" --sport nba
 
 # Regenerate the honest tallies from the ledgers

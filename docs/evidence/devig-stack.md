@@ -43,7 +43,8 @@ and the code is covered by tests. The point is not that the code exists; it is w
 Once you can devig honestly, the devigged closing line is a strong public estimate of
 the true probability -- so it becomes the thing my forecaster is scored against, not
 something I claim to beat. No de-vig recovers the true probability exactly; each is a model
-of how the margin is spread, which is why a second method is reported as a sensitivity check. Two committed harnesses do exactly this:
+of how the margin is spread, which is why a second method is reported as a sensitivity check. Two harnesses in the private
+repository do exactly this:
 
 - `scripts/platformkit/beat_the_close_scoreboard.py` puts my leak-free out-of-sample
   forecaster head-to-head with the devigged close on the SAME real outcomes, per
@@ -62,9 +63,12 @@ correct, expected result, not a failure.
 
 ---
 
-## Receipts -- verified committed paths
+## Receipts -- paths
 
-| Claim | Artifact (committed) |
+The `src/`, `api/` and `tests/` paths and the two scoreboard scripts are in the private repository.
+The eval-gate files and the documents are public.
+
+| Claim | Artifact |
 |---|---|
 | Four devig methods from scratch; Shin via stable bisection on `z` | `src/prediction/devig.py` |
 | Production-wired, defaults to `shin` | `api/devig_router.py` (`POST /api/devig`, `method="shin"` default) |
@@ -73,7 +77,7 @@ correct, expected result, not a failure.
 | Consolidated candidate-REJECT scoreboard | `scripts/platformkit/edge_hunt_scoreboard.py` |
 | Recorded MATCH/TRAILS table + full write-up | `docs/MARKET_EFFICIENCY_PROOF.md` |
 | Leak-free gate the scoring rides on | `scripts/platformkit/eval_gate/walkforward.py`, `scripts/platformkit/eval_gate/dm_test.py` |
-| Committed end-to-end proof fixture (private corpora absent on clone) | `tests/fixtures/proof/` |
+| End-to-end proof fixture (runs without the private corpora) | `tests/fixtures/proof/` |
 | Honesty truth-source for every number | `docs/JOB_EVIDENCE_PACKET.md` (rows 81, 82, 87) |
 
 The recorded pregame baselines in `MARKET_EFFICIENCY_PROOF.md`: NBA moneyline Brier
@@ -85,20 +89,22 @@ These are calibration / sharpness numbers versus the devigged close, never a $ f
 
 ---
 
-## Reproduce on a fresh clone
+## Reproduce (private tree only)
 
 ```
-# devig math + router behaviour (runs on any clone)
+# private tree only: these scripts are not in the public repository
+
+# devig math + router behaviour
 python -m pytest tests/test_devig.py tests/test_devig_router.py -q
 
-# pregame baselines vs the close via the committed fixture (proves the pipeline end-to-end)
+# pregame baselines vs the close via the proof fixture (proves the pipeline end-to-end)
 python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/proof
 
 # consolidated market-efficiency / candidate-REJECT scoreboard (recorded table; <60s)
 python -m scripts.platformkit.edge_hunt_scoreboard
 ```
 
-On a fresh clone the private corpora are absent, so the live re-run prints
+In the private tree without the corpora, the live re-run prints
 `VALIDATION_PENDING` and falls back to the recorded canonical table -- it never fabricates
 a number.
 

@@ -92,14 +92,17 @@ story, not quoted here).
 | ~46% pooled / ~26% learned-head MAE lift | leak-clean 14-feature schema, two walk-forward harnesses; see [JOB_EVIDENCE_PACKET s3](../JOB_EVIDENCE_PACKET.md) |
 | Full receipts write-up | [`docs/INGAME_PROOF.md`](../INGAME_PROOF.md) |
 
-Every RECEIPTS.md row is read verbatim from a machine-readable artifact on disk -- no number
+The proof harnesses and the scoreboard script are in the private repository; the recorded JSON,
+RECEIPTS.md and the write-up are public. Every RECEIPTS.md row is read verbatim from a machine-readable artifact on disk -- no number
 is hand-typed -- and the ledger is append-only, keyed to a content hash of its sources.
 
 ---
 
-## Reproduce on a fresh clone
+## Reproduce (private tree only)
 
 ```
+# private tree only: these scripts are not in the public repository
+
 # NBA + MLB in-game calibration scoreboard (real corpus if present)
 python -m scripts.platformkit.ingame_scoreboard
 
@@ -107,11 +110,11 @@ python -m scripts.platformkit.ingame_scoreboard
 python -m scripts.platformkit.proof_nba.ingame_accuracy
 python -m scripts.platformkit.proof_mlb.ingame_accuracy
 
-# the leak property test (truncation invariance) -- runs on any clone
+# the leak property test (truncation invariance) -- private tree only, not in this repository
 python -m pytest tests/test_ingame_leak_free.py -q
 ```
 
-On a fresh clone the private corpora are absent, so the live re-run prints
+In the private tree without the corpora, the live re-run prints
 `VALIDATION_PENDING` and falls back to the recorded table -- it never fabricates a corpus it
 does not have. The committed synthetic NBA fixture prints **no improvement**; that is a
 synthetic-anchor artifact of the fixture, disclosed so a reviewer is not surprised, not a

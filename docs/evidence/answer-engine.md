@@ -50,7 +50,7 @@ dollar claim.
 
 ## Receipts
 
-| Guarantee | Proof artifact (committed) | The receipt |
+| Guarantee | Proof artifact | The receipt |
 |---|---|---|
 | One deterministic resolver per question; unregistered types refuse | `scripts/platformkit/answers/resolver_registry.py`; contract in `docs/AI_CONSUMER_CONTRACT.md` | `RESOLVERS` maps each category to one source; `classify()` picks it; anything unregistered -> `not_supported` (JOB_EVIDENCE_PACKET section G) |
 | Effect graph composed from zero new claims | `scripts/platformkit/answers/effect_graph.py` | 555 nodes / 296 edges across NBA/MLB/soccer/tennis, every edge a verbatim already-adjudicated ledger row (JOB_EVIDENCE_PACKET section G) |
@@ -72,6 +72,8 @@ should not answer is a design PASS, not counted against coverage. The `edge_lang
 ## Reproduce
 
 ```
+# private tree only, except the last command: the answers/ modules are not in the public repository
+
 # The executable contract -- one question, no model call, full envelope
 python -m scripts.platformkit.answers.contract_client "does b2b_rest_penalty hold up" --sport nba
 
@@ -87,8 +89,8 @@ python -m scripts.platformkit.analytics_showcase.qa_coverage_stats
 ```
 
 `qa_coverage_stats.json` is the published snapshot (with its own `as_of` dates); the two
-runners regenerate the underlying reports live. On a fresh clone the private corpora are
-absent, so the intel resolvers fail closed to `no_data` -- the same behavior the coverage
+runners regenerate the underlying reports live. In the private tree without the corpora,
+the intel resolvers fail closed to `no_data` -- the same behavior the coverage
 number already accounts for. Re-running against the current bank (which keeps growing under
 the live loop) will move the raw counts; the committed artifact is the dated snapshot.
 

@@ -94,7 +94,7 @@ the recompute degrades honestly rather than fabricating:
 # Regenerate the paper-execution audit from the rescued ledger (needs data/)
 python -m scripts.platformkit.analytics_showcase.paper_execution_audit
 
-# Recompute the entry-timing policy, writing nothing (needs the drift corpus under data/)
+# Recompute the entry-timing policy, writing nothing (private tree only; needs the drift corpus under data/)
 python -m scripts.platformkit.execution.entry_timing.cli --sport all --market all --dry-run
 ```
 

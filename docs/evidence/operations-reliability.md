@@ -82,7 +82,10 @@ watermark/cadence skips recorded as skips rather than dressed up as runs.
 
 ## Receipts
 
-| Reliability component | Failure it makes visible | Committed path |
+Only the ledger race test (`scripts/platformkit/test_clv_ledger_io.py`) is in the public repository;
+the other paths are private.
+
+| Reliability component | Failure it makes visible | Path |
 |---|---|---|
 | Watchdog-supervised 9-daemon fleet | Dead daemon left as a silent hole | `scripts/daemon_watchdog.py`, `scripts/daemon_registry.json` |
 | Alerting: token-bucket + dead-letter + circuit breaker | Alert self-DOS / dropped alert / one wedged webhook blocking others | `scripts/execute_loop/L22_alerting.py` |
@@ -99,6 +102,8 @@ watermark/cadence skips recorded as skips rather than dressed up as runs.
 Run the readout and the sentinel/subsystem tests individually -- never the full suite.
 
 ```
+# private tree only, except the last test, which runs on a public clone
+
 # One-command health readout: prints OVERALL RED/GREEN with the failing subsystems named
 python -m scripts.platformkit.proof_harness.system_proof
 
@@ -114,7 +119,7 @@ python -m pytest scripts/execute_loop/tests/test_L22_alerting.py -q
 python -m pytest scripts/platformkit/test_clv_ledger_io.py -q
 ```
 
-On a fresh clone the private runtime artifacts under `data/` are absent, so the harness reports
+In the private tree without the runtime artifacts under `data/`, the harness reports
 the sections it can compose and marks the rest pending rather than fabricating a green.
 
 ---

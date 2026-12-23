@@ -3,7 +3,8 @@
 > The AI-engineering job market has converged on a recognizable skill set: eval harnesses,
 > fail-closed LLM answer systems, MCP tooling, guardrail engineering, and cost-aware model
 > routing. This page claims the repo demonstrates each one -- not as a resume keyword but as a
-> committed artifact a reviewer can open and run. This is an engineering-parity claim, **not**
+> working artifact with a named file (most of the code is in the private repository; reviewers can
+> request read access). This is an engineering-parity claim, **not**
 > a performance or edge claim: it maps machinery, not results. It is the *skills* companion to
 > [agent-fleet-direction.md](agent-fleet-direction.md) (how the system was built); read that
 > for the orchestration mechanics this page does not repeat. Truth-source for any figure:
@@ -53,7 +54,7 @@ the only legal answer is `no_data`.
 (`scripts/platformkit/mcp_server/server.py`) exposing typed tools -- `ask`,
 `scouting_report`, `win_probability`, `matchup_preview`, `comparables`, `injury_report`,
 `system_health`, `analytics_receipts` -- each returning the identical fail-closed envelope.
-Connecting is one command, with no server and no account
+With access to the private repository, connecting is one command, with no server and no account
 ([USE_WITH_CLAUDE.md](../USE_WITH_CLAUDE.md)), and three real, captured exchanges are quoted
 verbatim in [mcp-live-demo.md](mcp-live-demo.md), including one where the engine discloses,
 unprompted, that the market's Brier is lower than the model's in that game-state bucket.
@@ -82,7 +83,10 @@ not* to put a model in the loop is the routing skill's sharper half.
 
 ## Receipts
 
-| Skill area | What it demonstrates | Committed artifact |
+The documents and `scripts/hooks/pretooluse_guard.py` are public; the other code paths are in the
+private repository.
+
+| Skill area | What it demonstrates | Artifact |
 |---|---|---|
 | Eval harnesses | Scorer + offline gate + online monitor + regression diff + leakage + drift, mapped to Braintrust/Galileo/Arize primitives | [EVAL_PLATFORM_MAPPING.md](../EVAL_PLATFORM_MAPPING.md); `scripts/platformkit/calibration_diagram.py`; `src/prediction/walk_forward_backtester.py`; `scripts/validate_calibration_multicorpus.py`; `tests/test_ingame_leak_free.py` |
 | Fail-closed answer system | Typed envelope, status honored verbatim, resolver-as-oracle, no model-memory numbers | [AI_CONSUMER_CONTRACT.md](../AI_CONSUMER_CONTRACT.md); `scripts/platformkit/answers/resolver_registry.py`; `scripts/platformkit/answers/contract_client.py` |
@@ -92,9 +96,11 @@ not* to put a model in the loop is the routing skill's sharper half.
 
 ---
 
-## Reproduce on a fresh clone
+## Reproduce (private tree only)
 
 ```
+# private tree only: these scripts are not in the public repository
+
 # Fail-closed answer envelope -- returns a typed status + source_artifact, or no_data
 python -m scripts.platformkit.answers.contract_client "does b2b_rest_penalty hold up" --sport nba
 
@@ -108,7 +114,7 @@ python scripts/platformkit/hygiene_lint.py
 python scripts/platformkit/publish_pack/install_pack.py
 ```
 
-On a fresh clone the private corpora are absent, so data-dependent commands fail closed to
+In the private tree without the corpora, data-dependent commands fail closed to
 `no_data` / `VALIDATION_PENDING` rather than fabricating a number -- which is itself the
 guardrail behavior this page is about.
 
@@ -117,8 +123,8 @@ guardrail behavior this page is about.
 ## Why this matters to an employer
 
 Every one of these five is a line on a 2026 AI-engineering job description, and every one is
-usually asserted rather than shown. Here each is a file you can open and a command you can
-run. An LLM system is only as good as the harness that measures it, the contract that stops
+usually asserted rather than shown. Here each is a named file and a command, most of them in the
+private repository. An LLM system is only as good as the harness that measures it, the contract that stops
 it lying, and the guardrails that hold when no human is watching. I built those first, and the
 numbers second.
 

@@ -36,7 +36,7 @@ planner decides *what* to build and *whether it ships*; cheaper executors implem
 parallel, each on an isolated branch so concurrent agents never clobber a shared working
 tree; state is written atomically so a crash resumes instead of corrupting. (The playbook
 document `.claude/commands/workday-loop.md`, ~297 lines, is kept local-only and gitignored --
-it references private ops paths -- so cite the committed machinery it drives:
+it references private ops paths -- so cite the machinery it drives, in the private repository:
 `src/loop/orchestrator.py` and `scripts/loop/run_loop.py`, which carry the checkpoint/resume,
 FDR-budget, and one-time-held-out logic; 166/168 of the loop tests pass.)
 
@@ -55,7 +55,7 @@ to the same honest gate. No LLM is required to generate candidates, so discovery
 out of hypotheses -- but the gate still decides, so volume never becomes noise.
 
 **Guardrails the agents cannot talk their way past.** Two constraints are enforced in
-committed code, not politeness. `scripts/bot_guards/pre_edit_check.py` marks the production
+code (in the private repository), not politeness. `scripts/bot_guards/pre_edit_check.py` marks the production
 trees (`src/`, `api/`, the engine internals) as protected: an agent that tries to edit them
 is denied and told to route the change through human review. `governance/honesty_linter.py`
 plus the no-edge rail ban dollar/ROI/edge language from any output, so an agent physically
@@ -66,7 +66,10 @@ overnight.
 
 ## Receipts
 
-| Claim | Committed artifact |
+The `src/`, `scripts/loop/`, `scripts/bot_guards/` and `governance/` paths are in the private
+repository; the reject-ledger script, its rollup JSON and the documents are public.
+
+| Claim | Artifact |
 |---|---|
 | The large majority of commits agent-authored; 6,556 commits (public history as of 2026-10-21) | JOB_EVIDENCE_PACKET s4; the trailer count below still recounts, the identity count no longer does (see the note at the top) |
 | Fail-closed 5-criterion ship gate (walk-forward all-folds, permutation z>=3, ablation-vs-full, BH-FDR, held-out-once) | `src/loop/gate.py` |
@@ -99,7 +102,8 @@ git log --format='%(trailers:key=Co-Authored-By)' | grep -ci Claude
 
 # The signal graveyard -- every candidate the gate rejected, with reason and source
 # (`show` prints the latest verdict per signal; the 513 figure is the full recorded
-# history of REJECT/DEFER verdicts, re-adjudications included)
+# history of REJECT/DEFER verdicts, re-adjudications included). The ledger it reads is private,
+# so on a public clone it prints an empty graveyard.
 python -m scripts.platformkit.reject_ledger show
 ```
 

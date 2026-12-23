@@ -71,11 +71,11 @@ The engineering is real; several tempting metrics are not, and the page says so 
 
 ## Receipts
 
-Every source and test path below is committed and was verified present this session. The
+Every source and test path below is in the private repository, not in this public tree. The
 database and trained weights are local-only (gitignored) and named for provenance, not as
 fresh-clone artifacts.
 
-| Capability | Committed proof artifact | Status |
+| Capability | Proof artifact (private repository) | Status |
 |---|---|---|
 | End-to-end pipeline orchestration | `src/pipeline/unified_pipeline.py` | committed |
 | Kalman + Hungarian tracker from primitives | `src/tracking/advanced_tracker.py` (`_make_kf()` / `_assign()`) | committed |
@@ -92,11 +92,12 @@ fresh-clone artifacts.
 
 ## Reproduce notes
 
-The source and tests are on a fresh clone; the trained weights, the video, and the
-`nba_ai.db` corpus are local-only, so a fresh clone reproduces the *code and the unit tests*,
+The source and tests are in the private repository; the trained weights, the video, and the
+`nba_ai.db` corpus are local-only, so a clone of the private repository reproduces the *code and the unit tests*,
 not the end-to-end run. The homography module is the cleanest standalone check:
 
 ```
+# private tree only: these tests are not in the public repository
 python -m pytest tests/test_court_detector.py -q
 python -m pytest tests/test_homography_thresholds.py -q
 ```

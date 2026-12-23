@@ -145,7 +145,7 @@ The rule in one line: **a single-fold positive is a hypothesis, not a result. Tw
 corpora at the pre-declared bar, or it stays an artifact and gets labelled as one.**
 
 ---
-**Sources (all committed):** `data/frontend/ingame/gate_tennis.json` ·
+**Sources (the two `data/` files are private, the rest are committed):** `data/frontend/ingame/gate_tennis.json` ·
 `scripts/platformkit/analytics_showcase/out/tennis_showcase.json` ·
 `domains/{basketball_nba,mlb,soccer,tennis}/knowledge/validation_ledger.jsonl` ·
 `data/cache/intel_claims/interaction_factory_ledger.jsonl` ·

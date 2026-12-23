@@ -14,7 +14,8 @@ In sports forecasting, a good-looking number is almost always a leak until prove
 a feature that peeks at the future, a grader that reads the market instead of the model, a
 grid search that memorizes its holdout, a single lucky calendar window. So the machinery that
 matters is not any metric -- it is the set of instruments that assume every result is wrong and
-try to break it. This page documents those instruments and the exact committed path for each.
+try to break it. This page documents those instruments and the path of each. The code
+is in the private repository; reviewers can request read access.
 What they caught is told in [retraction-story.md](retraction-story.md); this page is the how.
 
 ---
@@ -65,7 +66,7 @@ FDR correction for multiple comparisons. Most candidates correctly get rejected.
 
 ## Receipts
 
-| Instrument | Leak class it catches | Committed path |
+| Instrument | Leak class it catches | Path (private repository) |
 |---|---|---|
 | Walk-forward CV + per-fold assertion | Temporal leak across train/test boundary | `src/prediction/walk_forward_backtester.py` |
 | Overfit-gap CI gate | Train-beats-test overfit shipping silently | `scripts/run_walk_forward.py --gate` |
@@ -82,6 +83,8 @@ FDR correction for multiple comparisons. Most candidates correctly get rejected.
 Run individual test files -- never the full suite.
 
 ```
+# private tree only: these scripts are not in the public repository
+
 # Truncation-invariance leak test for streaming features
 python -m pytest tests/test_ingame_leak_free.py -q
 
@@ -92,7 +95,7 @@ python -m pytest scripts/validate_calibration_multicorpus.py -q
 python scripts/run_walk_forward.py --gate
 ```
 
-On a fresh clone the private corpora are absent, so the gated scripts print a pending state and
+In the private tree without the corpora, the gated scripts print a pending state and
 fall back to their recorded tables rather than fabricating a number.
 
 ---

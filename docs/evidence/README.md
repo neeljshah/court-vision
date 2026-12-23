@@ -8,8 +8,8 @@
 Each page below states one claim, traces every figure to a committed artifact, and shows how
 to reproduce it. **How to audit:** every number is copied verbatim from a committed JSON under
 [`scripts/platformkit/analytics_showcase/out/`](../../scripts/platformkit/analytics_showcase/out/)
-or a committed builder/test -- never re-derived from memory; each page carries a *Reproduce on a
-fresh clone* block; the single truth-source for any figure is
+or a builder/test -- never re-derived from memory; most pages carry a *Reproduce* block that
+says which commands need the private repository; the single truth-source for any figure is
 [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md); and the one command in the
 [proof section](#one-command-proof) re-runs every showcase module and reports pass/fail. Nothing
 here is a dollar/ROI/edge claim -- the artifacts carry `edge_claimed: false` in their own metadata.
@@ -52,11 +52,11 @@ Systems built from primitives -- CV, simulation, data, serving, and the AI-engin
 | [data-layer](data-layer.md) | Keyless, leak-safe, as-of-stamped multi-sport data platform that audits its own completeness. | 103,048 generated claims across 103 families; sidecar re-derived 101,864 of 101,865 sampled with 0 mismatches (98.85% covered) (`claims_corpus_meta.json`). |
 | [operations-reliability](operations-reliability.md) | Unattended systems that fail *visibly*: watchdog fleet, hardened alerting, sentinels, and a health readout that honestly reports RED. | `system_proof.py` returns `OVERALL: RED` naming the broken subsystems (1/45 heartbeats RED) after the fix (`2eedc37e`) that stopped a decorative green; restart verified all_ready 44/44. |
 | [answer-engine](answer-engine.md) | A fail-closed answer engine: one deterministic resolver per question, refusal by default, coverage published *including* the refusals. | `edge_language` category: n=125, 125/125 refused (0% answered); QA regression bank 87/87 pass, a correct `no_data`/`not_supported` counted as PASS (`qa_coverage_stats.json`). |
-| [ai-engineering](ai-engineering.md) | The five 2026 AI-engineering hiring skills mapped to committed, runnable artifacts: evals, fail-closed answers, MCP, guardrails, cost-aware routing. | Each of the five is an openable file plus a runnable command; the load-bearing routing decision is a zero-LLM runtime (XGBoost/LightGBM/NNLS/Monte-Carlo/isotonic), no model call in the prediction path. |
+| [ai-engineering](ai-engineering.md) | The five 2026 AI-engineering hiring skills mapped to working artifacts, most of them in the private repository: evals, fail-closed answers, MCP, guardrails, cost-aware routing. | Each of the five names a file and a command (the page says which are public); the load-bearing routing decision is a zero-LLM runtime (XGBoost/LightGBM/NNLS/Monte-Carlo/isotonic), no model call in the prediction path. |
 | [mcp-live-demo](mcp-live-demo.md) | Three real MCP envelopes captured live: receipt-backed answers, the caveat ladder, and the engine disclosing when the market is sharper. | Live in-game envelope discloses, unprompted, `model_brier 0.2328` > `market_brier 0.1985` over n=615 games in that state bucket, with `edge_claimed: false`. |
 | [agent-fleet-direction](agent-fleet-direction.md) | One human directing an agent fleet under fail-closed gates; the agent-identity split was recorded before a history rewrite and can no longer be recounted from `git`. | 95.75% of 3,224 commits on the `GSD Executor` identity and 67.9% carrying a `Co-Authored-By: Claude` trailer (`agent_fleet_history.json`; counted 2026-07-22, before a history rewrite; no longer reproducible from git log). |
 
-*Run the MCP demo yourself: [../MCP_QUICKSTART.md](../MCP_QUICKSTART.md) connects the 9 fail-closed tools to Claude in ~5 min; [../MCP_TOOLS.md](../MCP_TOOLS.md) is the per-tool reference.*
+*Run the MCP demo yourself: [../MCP_QUICKSTART.md](../MCP_QUICKSTART.md) connects the 9 fail-closed tools to Claude in ~5 min (the server is in the private repository); [../MCP_TOOLS.md](../MCP_TOOLS.md) is the per-tool reference.*
 
 ## Frontier measurements
 
@@ -104,13 +104,15 @@ discipline the [operations-reliability](operations-reliability.md) page is built
 ## Reproduce on a fresh clone
 
 A fresh clone ships with **no `data/`** (the private corpora, ledgers, and model artifacts are
-local-only and gitignored). So a live re-run of any data-backed page prints `VALIDATION_PENDING`
+local-only and gitignored). The engine
+(`src/`, `api/`, most of `scripts/` and `tests/`) is in a private repository, so many commands on
+these pages do not run here. In the private tree without the corpora, a live re-run prints `VALIDATION_PENDING`
 or fails closed to `no_data` and falls back to the recorded canonical table -- it never fabricates
-a number. The committed `out/*.json` artifacts, the four sport `validation_ledger.jsonl` files,
-the `tests/fixtures/proof/` corpus, and the per-page tests are the source of record on a bare
-clone: run `check_all.py` for the whole showcase, and follow each page's *Reproduce on a fresh
-clone* block for the specific commands (per-file tests only -- never the full suite). What a
-reviewer can verify without any private data is exactly the point: the code, the unit tests, the
+a number. The committed `out/*.json` artifacts, the four sport `validation_ledger.jsonl` files
+and the public tests are the source of record on a bare
+clone: run `check_all.py` for the whole showcase, and follow each page's *Reproduce*
+block for the specific commands (per-file tests only -- never the full suite). What a
+reviewer can verify without any private data is exactly the point: the public code and its tests, the
 committed JSON, and that every degraded path reports pending instead of inventing a result.
 
 ---
