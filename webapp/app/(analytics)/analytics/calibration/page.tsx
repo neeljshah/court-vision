@@ -125,7 +125,7 @@ export default function CalibrationPage() {
       <QuotedOnList artifact="calibration_stability.json" />
       <h3>Change log</h3>
       <p>2026-12-22: corrected the soccer baseline, the underpowered rule and the notes on scope and reproduction.</p>
-      <p>2026-10-20: rebuilt to the T2 template (verdict table, decomposition, sharpness, coverage; validated palette).</p>
+      <p>2026-10-20: rebuilt the page with a verdict table, the Brier decomposition, and sharpness and coverage sections.</p>
     </section>
     <div className="calibration-receipt"><Receipt sourceArtifact="public/data/showcase/calibration_stability.json" asOf={meta?.asOf || undefined} label="descriptive_only" verdict="descriptive_only" /></div>
   </div>;

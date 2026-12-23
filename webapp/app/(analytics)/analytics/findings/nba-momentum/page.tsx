@@ -90,6 +90,7 @@ export default function NbaMomentumFindingsPage() {
     <FindingTemplate slug="nba-momentum" artifact={data}>
       <p style={lede}>{headline}</p>
       {method ? <p style={{ ...lede, fontSize: 15, marginTop: 12 }}>{method}</p> : null}
+      <p style={{ ...lede, fontSize: 15, marginTop: 12 }}>Each effect is in its own unit, so rows cannot be compared by size.</p>
 
       {groups.map((group) => (
         <div key={group.key} style={section}>

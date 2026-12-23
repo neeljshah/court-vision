@@ -73,10 +73,12 @@ export default function VerdictFlipsPage() {
           <div><div style={statLabel}>Verified</div><div style={statValue}>{summary.verified}</div></div>
           <div><div style={statLabel}>Null</div><div style={statValue}>{summary.null}</div></div>
           <div><div style={statLabel}>Retracted</div><div style={statValue}>{summary.retracted}</div></div>
+          <div><div style={statLabel}>Not testable</div><div style={statValue}>{summary.not_testable}</div></div>
+          <div><div style={statLabel}>Provisional</div><div style={statValue}>{summary.provisional}</div></div>
         </div>
       ) : null}
       {summary ? (
-        <p style={{ ...lede, fontSize: 13.5, color: "var(--ink-3)", marginTop: 10 }}>{flips.length} published examples changed verdict.</p>
+        <p style={{ ...lede, fontSize: 13.5, color: "var(--ink-3)", marginTop: 10 }}>{flips.length} published examples changed verdict. Verified means the claim held in our own latest test; most have not been replicated on other data.</p>
       ) : null}
 
       <VerdictFlipCases flips={flips} generatedAt={generated_at || undefined} upstreamArtifact={source_artifact || ""} undatedRunCount={undatedRunCount} />

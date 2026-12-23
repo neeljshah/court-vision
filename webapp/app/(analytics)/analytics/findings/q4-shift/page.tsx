@@ -145,7 +145,7 @@ export default function Q4ShiftPage() {
 
       {un_refusal_note ? (
         <div style={unrefusalBox}>
-          <span style={unrefusalTag}>Un-refused</span>
+          <span style={unrefusalTag}>Why this page exists</span>
           <p style={unrefusalBody}><NoteWithRefusalLink note={un_refusal_note} /></p>
         </div>
       ) : null}

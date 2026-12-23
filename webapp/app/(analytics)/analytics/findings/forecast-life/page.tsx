@@ -32,6 +32,7 @@ type HalfLifeResult = {
 };
 type HalfLifeArtifact = Artifact & {
   headline?: string;
+  window_caption?: string;
   declared_confounds?: string[];
   results?: HalfLifeResult[];
 };
@@ -95,8 +96,11 @@ export default function ForecastLifePage() {
       <p style={sectionH}>Before tip: when the line stops moving</p>
       {halfLife.headline ? <p style={standfirst}>{halfLife.headline}</p> : null}
       <p style={windowChip}>
-        Move-pair counts are dense samples inside a ~{winDays}-day line-history window ({winStart} to {winEnd}), not a
-        season.
+        {halfLife.window_caption ||
+          `Move-pair counts are dense samples inside a ~${winDays}-day line-history window (${winStart} to ${winEnd}), not a season.`}
+      </p>
+      <p style={standfirst}>
+        Days covered by each row: {results.map((r) => `${sportLabel(r.sport)} ${r.observation_window.days}`).join(", ")}.
       </p>
 
       <FindingTableRegion label="Published measurements" style={tableWrap}>
@@ -187,6 +191,7 @@ export default function ForecastLifePage() {
         </p>
         <ul style={confoundList}>
           {(halfLife.declared_confounds || []).map((c, i) => <li key={i}>{c}</li>)}
+          <li>The excluded &quot;soccer&quot; feed is separate from the international soccer feed shown in the table.</li>
           <li>In-game checkpoints are per-inning (MLB) or per-5-minute-bucket (soccer) Brier on modest n in the late buckets -- e.g. MLB checkpoint 11 has n={checkpoints.mlb?.["11"]?.n ?? "not published"} -- so late-game values above are noisy, not a smooth trend.</li>
           <li>All results are descriptive Brier and line-movement measurements from the stated windows.</li>
         </ul>

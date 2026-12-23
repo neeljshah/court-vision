@@ -164,7 +164,7 @@ export default function MlbLeaderboardsPage() {
 
       {umpire_totals_gate ? (
         <>
-          <p style={sectionLabel}>Umpire-totals gate &mdash; the sharp angle we tested and failed</p>
+          <p style={sectionLabel}>Umpire signal for game totals &mdash; tested, and it failed</p>
           <div style={rejectBox}>
             <span style={rejectTag}>{umpire_totals_gate.verdict}</span>
             <p style={rowLabel}>Hypothesis</p><p style={rowBody}>{umpire_totals_gate.hypothesis}</p>

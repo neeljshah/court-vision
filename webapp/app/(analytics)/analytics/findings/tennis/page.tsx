@@ -83,6 +83,7 @@ export default function TennisFindingsPage() {
     <FindingTemplate slug="tennis" artifact={data}>
       <p style={lede}>{headline}</p>
       {method ? <p style={{ ...lede, fontSize: 15, marginTop: 12 }}>{method}</p> : null}
+      <p style={{ ...lede, fontSize: 15, marginTop: 12 }}>Each effect is in its own unit, so rows cannot be compared by size.</p>
 
       {stories.map((story, si) => (
         <div key={story.key} style={section}>
