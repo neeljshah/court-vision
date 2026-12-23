@@ -2,9 +2,13 @@
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
-One-page guide to driving the production betting system day-to-day. Open this
-when you sit down in the morning; you should not need any other doc to get
-through a normal slate.
+Guide to the earlier NBA betting-workflow tooling, as it stood in July 2026. It is kept as a
+record: no real money has been placed, and the forward paper series that has run since
+2026-10-06 is described in [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5.
+
+> **Paper only.** Every bet, stake and bankroll figure below is a paper record.
+> No real money has ever been placed and no real order has been sent.
+> What would have to be true before that changes is in [GO_LIVE_GATES.md](GO_LIVE_GATES.md).
 
 Maintained by R32_Y7. Last refresh: 2026-07-15.
 
@@ -18,7 +22,7 @@ Maintained by R32_Y7. Last refresh: 2026-07-15.
 3. **Dashboard**: `python scripts/mobile_html_server.py --port 8766`, then
    browse `http://localhost:8766/operator`.
 4. **Alerts**: tail `vault/Improvements/alerts.md` — everything urgent lands there.
-5. **Place bets**: `python scripts/place_bet.py --player ... --stat ... --line ... --side ... --book ... --odds ... --stake ...`.
+5. **Record paper entries**: `python scripts/place_bet.py --player ... --stat ... --line ... --side ... --book ... --odds ... --stake ...`.
 
 Everything below is detail you only need when something deviates from the happy
 path.
@@ -68,7 +72,7 @@ path.
 
 Daemons feed the prediction caches and lines. The orchestrator drives the
 recommendation engine and writes a daily snapshot. The operator reads
-`/operator` + `TONIGHT.md`, picks bets, runs `place_bet.py`, and the post-game
+`/operator` + `TONIGHT.md`, picks paper entries, records them with `place_bet.py`, and the post-game
 settle path closes the loop into CLV.
 
 ---
@@ -82,7 +86,7 @@ settle path closes the loop into CLV.
 | 7:00 pm   | `daily_workflow.py evening`                          | `vault/Improvements/daily_workflow.md` |
 | 7:00 pm   | live_rec_tracker `--snapshot` (today's recs)         | `data/cache/rec_tracker/rec_snapshot_<date>.json` |
 | 7:00 pm   | Dashboard cache refreshed                            | `data/cache/operator_dashboard_snapshot.html` |
-| Game time | Operator places bets via `place_bet.py`              | `data/pnl_ledger.csv` row appended  |
+| Game time | Operator records paper entries via `place_bet.py`    | `data/pnl_ledger.csv` row appended  |
 | Post game | `auto_settle_daemon` settles bets from quarter-box   | ledger row goes `pending` -> `won/lost/push` |
 | 2:00 am   | `nightly_cleanup.py --commit`                        | `data/cache/nightly_cleanup_<date>.json` |
 | 2:00 am   | `ledger_insurance.py --backup`                       | `data/backups/pnl_ledger.csv.<date>.gz` |
@@ -100,7 +104,7 @@ check Task Scheduler / cron logs first, then `vault/Improvements/alerts.md`.
 
 | Question | File to open |
 |----------|--------------|
-| "What should I bet today?" | `vault/TONIGHT.md` (top section: tonight's ranked recs) |
+| "What are today's paper selections?" | `vault/TONIGHT.md` (top section: tonight's ranked recs) |
 | "What does the system see right now?" | `http://localhost:8766/operator` |
 | "Did yesterday's recs win?" | `python scripts/live_rec_tracker.py --report --days 7` |
 | "Is anything broken?" | `vault/Improvements/alerts.md` (newest at top) |

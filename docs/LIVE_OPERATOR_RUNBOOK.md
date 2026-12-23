@@ -2,6 +2,11 @@
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
+> **Paper only.** This page describes a procedure that has never been run with real money. Every
+> "bet", stake and P&L below is a paper record with notional figures.
+> No real money has ever been placed and no real order has been sent.
+> What would have to be true before that changes is in [GO_LIVE_GATES.md](GO_LIVE_GATES.md).
+
 Single source of truth for game-day operations. Walk top-to-bottom on a slate day.
 
 Assumes `conda activate basketball_ai` and that the current directory is the repository root.
@@ -35,11 +40,11 @@ python scripts/update_inactives.py --date YYYY-MM-DD
 # 3. Start live line scraper as a background poller (10-min cadence)
 nohup python scripts/fetch_live_prop_lines.py --interval-min 10 &
 
-# 4. Generate the pre-game bet shortlist against DK
+# 4. Generate the pre-game paper shortlist against DK lines
 python scripts/compare_to_lines.py --date YYYY-MM-DD --book DK
 ```
 
-Place pre-game bets manually via the DK app, then record each in the ledger:
+Record each selection in the ledger as a paper entry (no real money has been placed; the stake below is a notional figure):
 
 ```bash
 python scripts/place_bet.py --strategy pregame --game GAME_ID --player PLAYER_ID \
@@ -58,14 +63,14 @@ python scripts/live_orchestrator.py --game-id GAME_ID --enable-dashboard
 # 2. (alt) Watch the live console dashboard standalone
 python scripts/live_dashboard.py
 
-# 3. Halftime bet window (~end of Q2)
+# 3. Halftime paper-entry window (~end of Q2)
 python scripts/recommend_endQ2_bets.py --date YYYY-MM-DD
 #   - Viable at halftime: REB, AST, FG3M, STL, BLK
-#   - Tag halftime bets with --strategy endQ2 in place_bet.py
+#   - Tag halftime paper entries with --strategy endQ2 in place_bet.py
 #   - PTS and TOV need end-of-Q3 info — rerun the same recommender after Q3
 ```
 
-If a line moves dramatically against an open bet, size a hedge:
+If a line moves sharply against an open paper entry, this calculator shows the notional hedge size:
 
 ```bash
 python scripts/live_hedge_calc.py --stake 25 --open-odds -110 --live-odds +145
@@ -113,10 +118,10 @@ Binding rules the loop enforces (do not work around them):
 pkill -f live_inplay_daemon
 pkill -f fetch_live_prop_lines
 
-# 2. Auto-settle every open bet for the date
+# 2. Auto-settle every open paper entry for the date
 python scripts/settle_bet.py --auto --date YYYY-MM-DD
 
-# 3. Rolling P&L by strategy
+# 3. Rolling paper P&L by strategy (notional stakes)
 python scripts/pnl_report.py --range 7d --by strategy
 
 # 4. Closing-line value report

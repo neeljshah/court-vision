@@ -2,8 +2,15 @@
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
+> **Paper only.** The bets this dashboard shows are paper recommendations.
+> No real money has ever been placed and no real order has been sent.
+> What would have to be true before that changes is in [GO_LIVE_GATES.md](GO_LIVE_GATES.md).
+
 Companion to `LIVE_ENGINE_V2.md`. Adds a **real-time browser dashboard**
-(OddsTrader-style) backed by a WebSocket bridge over the existing event bus.
+(OddsTrader-style) backed by a WebSocket bridge over the existing event bus. The `webapp/`
+folder in the public repository is a different app, the static analytics site: it has no
+`app/page.tsx`, `lib/ws.ts` or `lib/store.ts`, so the frontend steps and file map below do not
+apply to it.
 
 ```
    ┌─────────────────────────┐         ┌──────────────────────────────┐
@@ -128,9 +135,11 @@ for the blend and the per-layer held-out-Brier gate, and
 distribution being repriced.
 
 > **HONESTY RAIL:** the "Why" drawer explains forecaster QUALITY, not a betting edge.
-> A live book sees the same state. In-game conditioning is a measured CALIBRATION win
-> (NBA static->conditional Brier ~0.209 -> ~0.159; leak-free endQ3 Brier ~0.141);
-> "vs the close" is UNPROVEN (no in-play odds archive). The `edge_claimed` field on
+> A live book sees the same state. In-game conditioning is a measured CALIBRATION gain over a
+> static pregame prior (NBA Brier ~0.209 -> ~0.159; leak-free endQ3 Brier ~0.141); against the
+> live market price the in-game models are behind (MLB 0.2377 vs 0.2067, 227 games, on a corpus that
+> later failed a join-integrity check; the segmented 178-game revision is still behind;
+> [EVIDENCE.md](../EVIDENCE.md) section C). The `edge_claimed` field on
 > graded output is always `False`. Truth source for any number:
 > [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) / [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
@@ -192,8 +201,9 @@ and the WS handshake check `?token=...` against the env var.
 - Local dev: leave the env var unset and the API is fully open.
 - Production: generate `openssl rand -hex 32` and paste the same
   value into Vercel (`NEXT_PUBLIC_AUTH_TOKEN`) and Railway/Fly
-  (`LIVE_V2_AUTH_TOKEN`). Anyone with the URL but not the token
-  gets a 401 / WS close code 4401.
+  (`LIVE_V2_AUTH_TOKEN`). Requests without the token get a 401 / WS close code 4401.
+  Next.js puts `NEXT_PUBLIC_` values in the browser bundle, so anyone who can open the
+  dashboard can read this token: it stops casual access and is not a secret.
 
 This is intentionally bare-bones — for personal use it's enough.
 If you ever share access with others, upgrade to JWT (Clerk, Auth.js,

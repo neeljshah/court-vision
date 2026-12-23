@@ -2,6 +2,10 @@
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
+> **Paper only.** The bets, EV and Kelly figures this engine ranks are paper recommendations.
+> No real money has ever been placed and no real order has been sent.
+> What would have to be true before that changes is in [GO_LIVE_GATES.md](GO_LIVE_GATES.md).
+
 > **Web dashboard:** the always-on browser UI (Next.js + Tailwind) is
 > documented separately in [LIVE_ENGINE_V2_WEB.md](LIVE_ENGINE_V2_WEB.md).
 > Backend: `api/live_v2_app.py` (FastAPI WS bridge). Frontend: `webapp/`.
@@ -180,10 +184,12 @@ Discipline (hard-learned -- single-fold lifts are artifacts):
 
 **HONESTY RAIL (non-negotiable):** every number here is forecaster QUALITY
 (calibration / sharpness), NOT a dollar edge. A live book sees the same game state
-we do; in-game conditioning is a measured CALIBRATION win across all 4 sports
+we do; in-game conditioning is a measured CALIBRATION gain over a static pregame prior
 (NBA static->conditional Brier ~0.209 -> ~0.159; leak-free walk-forward endQ3 Brier
-~0.141), and the "vs the close" verdict is UNPROVEN -- there is no in-play odds
-archive to grade against. No `$` / ROI / edge is claimed anywhere in this engine.
+~0.141). Against the live market price the in-game models are behind: MLB Brier 0.2377 vs
+0.2067 over 227 games (Gate A-0), and NBA at the end of Q1 0.2006 vs 0.1922, n=1,592
+(provisional); corpus caveats and the later NBA checkpoints are in
+[EVIDENCE.md](../EVIDENCE.md) sections B and C. No `$` / ROI / edge is claimed anywhere in this engine.
 See the retraction list and proof artifacts in
 [../docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) and
 [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
