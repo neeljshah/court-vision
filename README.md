@@ -83,7 +83,7 @@ map is **[docs/CAPABILITIES.md](docs/CAPABILITIES.md)**.
 
 | Layer | Scale |
 |---|---|
-| Sports covered by one kernel + per-sport adapters | NBA, MLB, soccer, tennis |
+| Sports covered by per-sport adapters on one shared contract | NBA, MLB, soccer, tennis |
 | Analytics site (public, static, CI-gated) | 29 research papers, 77 measurement modules, 16 findings plus the retraction record (as of 2026-12-14), 10 interactive inspectors, 1,549 entity cards, 1,653 searchable records |
 | Intelligence layer between raw data and models | 151 files; a 291,625-pair player-vs-player matchup matrix; 1,249 player dossiers across 28 categories |
 | Signal discovery under a gate built to refute | 60 candidate signal classes, 0 shipped; 628 reject rows across reruns, 68 distinct signals currently rejected (last reject row 2026-07-18); 291 hypothesis-ledger rows in the published files (synced 2026-09-17) with every NULL kept ([the ledgers are public](domains/)) |
