@@ -28,7 +28,7 @@ export function CalibrationDecomposition({ series }: { series: ReliabilitySeries
   return (
     <div className="calibration-table-wrap" role="region" aria-label="Brier decomposition, scrollable" data-scroll-region tabIndex={0}>
       <table className="calibration-table">
-        <caption>Brier decomposition by sport and series (lower Brier is better; a constant 50% forecast scores 0.2500 on MLB and about 0.2156 on international soccer, where draws are graded 0.5)</caption>
+        <caption>Brier decomposition by sport and series (lower Brier is better; a constant 50% forecast scores 0.2500 on MLB and about 0.2156 on international soccer, where a draw is graded 0.5)</caption>
         <thead>
           <tr><th>Sport</th><th>Series</th><th>Reliability (lower is better)</th><th>Resolution (higher is better)</th>
             <th>Uncertainty</th><th>Binned total</th><th>Published Brier (lower is better)</th><th>n ticks</th></tr>
