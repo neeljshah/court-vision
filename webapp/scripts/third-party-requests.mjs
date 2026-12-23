@@ -58,7 +58,7 @@ async function inventory(browser, base, ownHost, page) {
   }
 }
 
-const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop());
+const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).pop());
 if (isMain) {
   const outDir = process.argv[2] || "out";
   const config = JSON.parse(readFileSync(process.argv[3] || "perf/keyboard-pages.json", "utf8"));

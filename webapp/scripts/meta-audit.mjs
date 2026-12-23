@@ -162,7 +162,7 @@ export function renderMarkdown(summary, pages, { verbose = false } = {}) {
   return out.join("\n");
 }
 
-const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop());
+const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).pop());
 if (isMain) {
   const flags = new Set(process.argv.slice(2).filter((a) => a.startsWith("--")));
   const outDir = resolve(process.argv.slice(2).find((a) => !a.startsWith("--")) || "out");

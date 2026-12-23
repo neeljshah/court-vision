@@ -36,7 +36,7 @@ export function formatViolation(page, theme, v) {
   return `${page} [${theme}] ${v.id} (${v.impact}) x${v.nodes}: ${v.help} -- ${v.targets.join(" | ")}`;
 }
 
-const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop());
+const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).pop());
 if (isMain) {
   const report = process.argv.includes("--report");
   const args = process.argv.slice(2).filter((a) => a !== "--report");

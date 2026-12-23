@@ -140,7 +140,7 @@ export function reportMarkdown({ pages, images }) {
   return lines.join("\n");
 }
 
-const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop());
+const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).pop());
 if (isMain) {
   const args = process.argv.slice(2).filter((a) => a !== "--report");
   const outDir = args[0] || "out";
