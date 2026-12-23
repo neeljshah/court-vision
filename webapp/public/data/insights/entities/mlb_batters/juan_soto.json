@@ -8,7 +8,7 @@
   "Hard contact on average -- 87.3 mph mean exit velocity over 738 rows with recorded exit velocity.",
   "Four-seam fastballs were only 25.2% of what he saw, and 49.7% of pitches landed in the rulebook zone."
  ],
- "context_note": "Descriptive only, from a single 2025 Statcast pull (>=300 pitches-faced floor). Exit-velocity figures use the 738 rows with recorded exit velocity from 2,940 pitches seen. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model -- it says nothing about walks or strikeouts, which are the core of Soto's game. No swing/miss or launch-angle column in this pull, so no whiff or chase rate here. Not park- or opponent-adjusted; not a prediction. Ranks are among all 485 batters in this pull.",
+ "context_note": "Descriptive only, from a single 2025 Statcast pull (>=300 pitches-faced floor). Exit-velocity figures use the 738 rows with recorded exit velocity from 2,940 pitches seen. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model -- it says nothing about walks or strikeouts, which are the core of Soto's game. No swing/miss or launch-angle column in this pull, so no whiff or chase rate here. Not park- or opponent-adjusted; not a prediction. Ranks are among the 485 batters in this pull with at least 300 pitches faced.",
  "cited": [
   {"path": "webapp/public/data/showcase/atlas_mlb_batters_manifest.json", "field": "entries[entity=Juan Soto].key_numbers.pitches_faced", "value": 2940},
   {"path": "webapp/public/data/showcase/atlas_mlb_batters_manifest.json", "field": "entries[entity=Juan Soto].key_numbers.avg_estimated_woba_on_contact", "value": 0.429},

@@ -8,7 +8,7 @@
   "A line-drive profile more than raw thump: 84.3 mph average exit velocity, 102.3 mph at the 90th percentile.",
   "Four-seam fastballs were 31.5% of the 2,372 pitches he saw; 49.0% landed in the rulebook zone."
  ],
- "context_note": "Descriptive only, from a single 2025 Statcast pull (>=300 pitches-faced floor). Exit-velocity figures use the 835 rows with recorded exit velocity from 2,372 pitches seen. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model that ignores walks and strikeouts. No swing/miss or launch-angle column in this pull, so no whiff rate or barrel profile. Not park- or opponent-adjusted; not a prediction. Ranks are among all 485 batters in this pull.",
+ "context_note": "Descriptive only, from a single 2025 Statcast pull (>=300 pitches-faced floor). Exit-velocity figures use the 835 rows with recorded exit velocity from 2,372 pitches seen. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model that ignores walks and strikeouts. No swing/miss or launch-angle column in this pull, so no whiff rate or barrel profile. Not park- or opponent-adjusted; not a prediction. Ranks are among the 485 batters in this pull with at least 300 pitches faced.",
  "cited": [
   {"path": "webapp/public/data/showcase/atlas_mlb_batters_manifest.json", "field": "entries[entity=Freddie Freeman].key_numbers.avg_estimated_woba_on_contact", "value": 0.346},
   {"path": "webapp/public/data/showcase/atlas_mlb_batters_manifest.json", "field": "entries[entity=Freddie Freeman].key_numbers.n_batted_balls", "value": 835},

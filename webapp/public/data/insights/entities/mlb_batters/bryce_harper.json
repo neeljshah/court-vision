@@ -8,7 +8,7 @@
   "Estimated wOBA on contact .367, average exit velocity 84.0 mph.",
   "Four-seam fastballs made up 27.9% of his 2,130-pitch diet."
  ],
- "context_note": "Descriptive only, from a single 2025 Statcast pull (>=300 pitches-faced floor). Zone rate here is the share of pitches in the rulebook strike zone -- it does not measure his swing decisions or chase. Exit-velocity figures use the 735 rows with recorded exit velocity from 2,130 pitches seen. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model that ignores walks and strikeouts. No swing/miss or launch-angle column in this pull. Not park- or opponent-adjusted; not a prediction. Ranks are among all 485 batters in this pull.",
+ "context_note": "Descriptive only, from a single 2025 Statcast pull (>=300 pitches-faced floor). Zone rate here is the share of pitches in the rulebook strike zone -- it does not measure his swing decisions or chase. Exit-velocity figures use the 735 rows with recorded exit velocity from 2,130 pitches seen. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model that ignores walks and strikeouts. No swing/miss or launch-angle column in this pull. Not park- or opponent-adjusted; not a prediction. Ranks are among the 485 batters in this pull with at least 300 pitches faced.",
  "cited": [
   {"path": "webapp/public/data/showcase/atlas_mlb_batters_manifest.json", "field": "entries[entity=Bryce Harper].key_numbers.pct_pitches_in_rulebook_zone", "value": 42.7},
   {"path": "webapp/public/data/showcase/atlas_mlb_batters_manifest.json", "field": "entries[entity=Bryce Harper].key_numbers.exit_velo_p90", "value": 104.9},

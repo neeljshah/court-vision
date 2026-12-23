@@ -5,7 +5,7 @@
  "what_it_means": "One rating object is scored out-of-sample against the market across sports and game states. Most rows are UNDERPOWERED or favor the market. Some underpowered rows have confidence intervals that exclude zero. The only rows with a MODEL_SHARPER verdict are MLB total-runs forecasts from the 6th inning on -- plausibly because a late-game run-total is a countable, low-news quantity the sim handles well.",
  "how_to_read": "Each row's paired_delta_mean is model-minus-market skill; positive favors the model, but trust it only when the verdict reads MODEL_SHARPER and the 95% interval clears zero.",
  "why_it_matters": "It is an honest scoreboard that identifies the few provisional model-sharper rows and the broader set that is underpowered or favors the market.",
- "caveat": "Even the three model-sharper rows rest on small samples (n=54, 55, 49) and are labeled PROVISIONAL; the NBA end_q1 winprob row shows the market sharper (paired_delta_mean -0.0084).",
+ "caveat": "Even the three model-sharper rows rest on small samples (n=54, 55, 49) and are labeled PROVISIONAL; the NBA end_q1 winprob row shows the market sharper (paired_delta_mean -0.0084). For the MLB in-game rows, the market point is the last in-play tick at or before the checkpoint and can be up to 10 minutes older than it.",
  "cited": [
   {"path": "webapp/public/data/showcase/cross_sport_scoreboard.json", "field": "n_rows", "value": 17},
   {"path": "webapp/public/data/showcase/cross_sport_scoreboard.json", "field": "rows[mlb_ingame total_runs|end_inning_6].paired_delta_mean", "value": 0.6392},
