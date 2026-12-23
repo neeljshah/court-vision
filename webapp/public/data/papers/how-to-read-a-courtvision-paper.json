@@ -30,7 +30,7 @@
         },
         {
           "type": "p",
-          "text": "The question this first paper answers is narrow on purpose: what can a reader assume when they open one of these papers? The answer is a contract with four clauses, and the rest of this note demonstrates each one against artifacts that are already committed to the repository, so that the demonstration is checkable rather than decorative."
+          "text": "What can a reader assume when they open one of these papers? The answer is a contract with five clauses, and the rest of this note demonstrates each one against artifacts that are already committed to the repository."
         },
         {
           "type": "list",
@@ -46,6 +46,11 @@
           "type": "callout",
           "label": "Definition",
           "text": "Calibration is the agreement between a forecast and the observed frequency of the event it forecasts. It is not accuracy, and it is not a statement about money. Nothing in this section is a claim about returns of any kind."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: the market reference was misnamed as the closing price. No number changed."
         }
       ]
     },
@@ -55,7 +60,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Two artifacts are read here. The first is calibration_stability.json, which carries as_of 2026-09-16. It holds ten-bin reliability curves for MLB and international soccer, computed for two sides: the model forecast and a market reference, where the market reference is the devigged closing price treated as a forecast like any other. The second is state_conditioned_calibration.json, which now also carries as_of 2026-09-16. In revision 1 that second artifact published no date and every reference to it was labelled 'date not published'; both files were stamped when they were rebuilt, so that label no longer applies to either."
+          "text": "Two artifacts are read here. The first is calibration_stability.json, which carries as_of 2026-09-16. It holds ten-bin reliability curves for MLB and international soccer, computed for two sides: the model forecast and a market reference, where the market reference is the venue's in-play price on the same tick, treated as a forecast like any other. The second is state_conditioned_calibration.json, which now also carries as_of 2026-09-16. In revision 1 that second artifact published no date and every reference to it was labelled 'date not published'; both files were stamped when they were rebuilt, so that label no longer applies to either."
         },
         {
           "type": "p",

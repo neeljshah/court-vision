@@ -23,11 +23,16 @@
       "blocks": [
         {
           "type": "p",
-          "text": "CourtVision's calibration papers usually grade a model against the devigged closing price as reference. This one turns the lens on the reference itself and asks three narrower questions, each answered from one published artifact. First, when more than one source publishes a closing price for the same games, how much do their devigged Brier scores actually differ, and can this site's own data say whether that difference is more than noise. Second, does the closing price show the textbook favorite-longshot pattern -- realized win rates running below the priced probability for heavy favorites and above it for longshots -- and in which sport. Third, does accuracy improve as a price gets closer to the event start, which is the practical justification for treating the close as the reference used everywhere else on the site."
+          "text": "CourtVision's pregame comparisons grade a model against the devigged closing price as reference. This one turns the lens on the reference itself and asks three narrower questions, each answered from one published artifact. First, when more than one source publishes a closing price for the same games, how much do their devigged Brier scores actually differ, and can this site's own data say whether that difference is more than noise. Second, does the closing price show the textbook favorite-longshot pattern -- realized win rates running above the priced probability for heavy favorites and below it for longshots -- and in which sport. Third, does accuracy improve as a price gets closer to the event start, which is the practical justification for treating the close as the reference in those pregame comparisons."
         },
         {
           "type": "p",
           "text": "This is a descriptive exercise in the reference forecast's own reliability, not a claim about the CourtVision model. Nothing here compares the model to these sources; that comparison lives in the calibration and state-reliability inspectors and their companion papers. No number in this paper is computed beyond a same-artifact difference of two cited figures."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: the favorite-longshot pattern was defined backwards in the Question section and is now stated the right way round. The closing reference described here applies to pregame comparisons only, not to the in-game papers. No number changed."
         }
       ]
     },
@@ -80,7 +85,7 @@
         {
           "type": "callout",
           "label": "Definition",
-          "text": "The 'closing reference' cited across CourtVision's calibration pages is the last available devigged price before an event starts: a single named source's closing quote in bookmaker_accuracy.json and market_favorite_longshot.json (Pinnacle, or the field literally labeled 'closing line'), or the 0-to-0.5-hour-before-start snapshot labeled 'close' in micro_closing_decay.json. It is the most complete price a source publishes because it is the last one taken before the outcome is known -- a statement about timing, not a claim that it is the most accurate snapshot in every sport measured here."
+          "text": "The 'closing reference' in this paper is the last available devigged price before an event starts: a single named source's closing quote in bookmaker_accuracy.json and market_favorite_longshot.json (Pinnacle, or the field literally labeled 'closing line'), or the 0-to-0.5-hour-before-start snapshot labeled 'close' in micro_closing_decay.json. The in-game calibration papers use a different reference, the venue's in-play price on the same tick. It is the most complete price a source publishes because it is the last one taken before the outcome is known -- a statement about timing, not a claim that it is the most accurate snapshot in every sport measured here."
         }
       ]
     },

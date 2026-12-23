@@ -14,7 +14,7 @@
     "calibration",
     "overreaction"
   ],
-  "abstract": "This paper measures four properties of the devigged closing price, the reference forecast used across the site, without attributing any of the movement to a cause. First, a market foresight premium (MFP) series shows how much resolving power the reference carries over a scoreboard-only model at successive in-game checkpoints, per bit of remaining uncertainty: reference skill is positive at all ten MLB checkpoints, model skill is negative at five of them, and MFP reads 0.051 at checkpoint 1 (n=3,589) and 0.0159 at checkpoint 9 (n=1,110), its lowest reading. That series was rebuilt on 2026-09-17 from the segment-clean corpus, and revision 1's climb to 0.5208 is withdrawn. Second, a half-life estimate shows how many hours before start half of a sport's measured pregame line motion has occurred: 2.75 hours for international soccer, 3.67 for MLB, 4.76 for NBA, with tennis and WNBA censored at the coarsest measured boundary (\">6.0\"). Third, a bucketed breakdown of that same pregame motion shows where it concentrates in time, sport by sport. Fourth, a moved-to-price-versus-outcome test, bucketed by move size and rebuilt on 2026-09-16 from the segment-clean tick corpus, shows the moved-to price sitting 0.03 to 0.0642 above the eventual outcome rate in MLB (n=555 to 19,044) and 0.2671 to 0.3184 below it in international soccer (n=11 to 3,564); revision 1 of that table, computed on the joined corpus, read 0.0518 to 0.0801 and -0.1945 to -0.3648 on roughly three times the rows. The four instruments do not share one observation window.",
+  "abstract": "This paper measures four properties of the market prices CourtVision uses as reference forecasts, without attributing any of the movement to a cause. Two are read in-game, where the reference is the venue's in-play price on the same tick, and two are read from devigged pregame prices. First, a market foresight premium (MFP) series shows how much resolving power the reference carries over a scoreboard-only model at successive in-game checkpoints, per bit of remaining uncertainty: reference skill is positive at all ten MLB checkpoints, model skill is negative at five of them, and MFP reads 0.051 at checkpoint 1 (n=3,589) and 0.0159 at checkpoint 9 (n=1,110), its lowest reading. That series was rebuilt on 2026-09-17 from the segment-clean corpus, and revision 1's climb to 0.5208 is withdrawn. Second, a half-life estimate shows how many hours before start half of a sport's measured pregame line motion has occurred: 2.75 hours for international soccer, 3.67 for MLB, 4.76 for NBA, with tennis and WNBA censored at the coarsest measured boundary (\">6.0\"). Third, a bucketed breakdown of that same pregame motion shows where it concentrates in time, sport by sport. Fourth, a moved-to-price-versus-outcome test, bucketed by move size and rebuilt on 2026-09-16 from the segment-clean tick corpus, shows the moved-to price sitting 0.03 to 0.0642 above the eventual outcome rate in MLB (n=555 to 19,044) and 0.2671 to 0.3184 below it in international soccer (n=11 to 3,564); revision 1 of that table, computed on the joined corpus, read 0.0518 to 0.0801 and -0.1945 to -0.3648 on roughly three times the rows. The four instruments do not share one observation window.",
   "sections": [
     {
       "id": "question",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The devigged closing price is CourtVision's reference forecast, and before it closes it moves. This paper asks four measurement-only questions about that movement: how much resolving power the reference carries over a scoreboard-only model at each in-game checkpoint; how many hours before start a sport's pregame price finishes half its measured motion; where in time that motion concentrates; and how a just-moved-to price compares with the outcome eventually realized, bucketed by move size."
+          "text": "CourtVision grades its forecasts against market prices: devigged pregame prices before a game, and the venue's in-play price on the same tick during one. Both move. This paper asks four measurement-only questions about that movement: how much resolving power the reference carries over a scoreboard-only model at each in-game checkpoint; how many hours before start a sport's pregame price finishes half its measured motion; where in time that motion concentrates; and how a just-moved-to price compares with the outcome eventually realized, bucketed by move size."
         },
         {
           "type": "p",
@@ -32,6 +32,11 @@
           "type": "callout",
           "label": "Status",
           "text": "Revision 1 of this paper quoted artifacts computed on the joined in-game corpus (78,986 MLB ticks, artifact as_of dates up to 2026-07-25), in which one stored tick file could hold ticks from more than one real game and carry another game's outcome label. Those values are withdrawn. Both in-game tables below now quote the segment-clean corpus -- 27,351 MLB ticks across 178 stored games and 4,265 soccer_intl ticks across 27, of which 26,677 MLB and 3,383 soccer ticks fall inside the published checkpoints -- the overreaction table as_of 2026-09-16 and the foresight-premium table as_of 2026-09-17, receipt mlb-ingame-timing-regeneration.json. Every number that moved is a population change, not forecaster improvement: no forecaster changed; the removed rows carried another game's label. Nothing quoted here is under review any longer. The half-life and absorption instruments read a separate scraped line-history feed and are untouched."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: earlier versions described all four measures as properties of the devigged closing price. The foresight premium and the moved-to-price test read the venue's in-play price on the same tick. No number changed."
         }
       ]
     },

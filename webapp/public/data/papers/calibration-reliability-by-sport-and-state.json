@@ -1,7 +1,7 @@
 {
   "slug": "calibration-reliability-by-sport-and-state",
   "title": "Where forecasts match outcomes",
-  "subtitle": "Reliability of CourtVision win forecasts against the closing reference, by sport and by game state",
+  "subtitle": "Reliability of CourtVision win forecasts against the in-play market price, by sport and by game state",
   "authors": [
     "CourtVision research"
   ],
@@ -16,7 +16,7 @@
     "MLB",
     "soccer"
   ],
-  "abstract": "We measured how closely CourtVision's model win probabilities and the devigged market close match observed outcomes, in aggregate and by game state, on two segment-clean in-game corpora: MLB (27,351 rows, 178 games) and international soccer (4,265 rows, 27 games). A game-cluster bootstrap (1000 resamples of game_id) on 10 probability bins leaves none of the ten MLB market bins with a gap interval excluding zero (0 of 10), against 3 of 10 for the MLB model, worst at 0.2-0.3: predicted 0.2449, observed 0.1065 (n=1,774 rows, 69 games, gap -0.1384, 95 percent CI -0.2157 to -0.0448). The model's top bin is no longer among them: at 0.9-1.0 it predicts 0.9516 against an observed 0.9798 (n=1,437, gap 0.0282, CI -0.0063 to 0.0488, not significant). Soccer has many significant bins on both sides (model 8 of 9 eligible, market 7 of 9) on only 27 games, so no sport-level verdict follows. The n-weighted expected calibration error the artifact publishes is all-state, not late-game: 0.0494 model against 0.0397 market, over the 26,683 MLB rows that carry a game-state field. Status: revision 1's two headline MLB misses were withdrawn on 2026-09-16 as artifacts of a corpus join defect, and every figure here is a population change on a smaller corpus, not a sharper model.",
+  "abstract": "We measured how closely CourtVision's model win probabilities and the in-play market price match observed outcomes, in aggregate and by game state, on two segment-clean in-game corpora: MLB (27,351 rows, 178 games) and international soccer (4,265 rows, 27 games). A game-cluster bootstrap (1000 resamples of game_id) on 10 probability bins leaves none of the ten MLB market bins with a gap interval excluding zero (0 of 10), against 3 of 10 for the MLB model, worst at 0.2-0.3: predicted 0.2449, observed 0.1065 (n=1,774 rows, 69 games, gap -0.1384, 95 percent CI -0.2157 to -0.0448). The model's top bin is no longer among them: at 0.9-1.0 it predicts 0.9516 against an observed 0.9798 (n=1,437, gap 0.0282, CI -0.0063 to 0.0488, not significant). Soccer has many significant bins on both sides (model 8 of 9 eligible, market 7 of 9) on only 27 games, so no sport-level verdict follows. The n-weighted expected calibration error the artifact publishes is all-state, not late-game: 0.0494 model against 0.0397 market, over the 26,683 MLB rows that carry a game-state field. Status: revision 1's two headline MLB misses were withdrawn on 2026-09-16 as artifacts of a corpus join defect, and every figure here is a population change on a smaller corpus, not a sharper model.",
   "sections": [
     {
       "id": "question",
@@ -34,6 +34,11 @@
         {
           "type": "p",
           "text": "This is a calibration and reliability exercise only: it reports whether a stated probability matches the observed frequency of the outcome, and not whether acting on either source's price would have produced a return."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: earlier versions named the in-game market reference as the devigged closing price. It is the venue's in-play price on the same tick. No number changed."
         }
       ]
     },
@@ -43,7 +48,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "calibration_stability.json holds a cluster-bootstrap reliability exhibit built from data/cache/ingame_grade_joined/{mlb_segmented,soccer_intl_segmented}, dated 2026-09-16. For MLB it covers 27,351 graded rows across 178 games; for soccer_intl, 4,265 rows across 27 games. Each sport carries two independently built sets of 10 probability bins, one for model_prob and one for market_prob (the devigged closing reference). Each bin records n, n_games, mean_p, mean_y, gap (mean_y minus mean_p, so a positive gap means the outcome landed above the forecast), a bootstrapped 95 percent CI on the gap, and whether that CI excludes 0."
+          "text": "calibration_stability.json holds a cluster-bootstrap reliability exhibit built from data/cache/ingame_grade_joined/{mlb_segmented,soccer_intl_segmented}, dated 2026-09-16. For MLB it covers 27,351 graded rows across 178 games; for soccer_intl, 4,265 rows across 27 games. Each sport carries two independently built sets of 10 probability bins, one for model_prob and one for market_prob (the in-play venue price on the same tick). Each bin records n, n_games, mean_p, mean_y, gap (mean_y minus mean_p, so a positive gap means the outcome landed above the forecast), a bootstrapped 95 percent CI on the gap, and whether that CI excludes 0."
         },
         {
           "type": "p",
@@ -335,7 +340,7 @@
         },
         {
           "type": "p",
-          "text": "The model's three significant MLB bins sit in the low and upper-middle of the range, not at the top. The largest is 0.2-0.3, predicting 0.2449 against an observed 0.1065 (n=1,774, 69 games, gap -0.1384, CI -0.2157 to -0.0448); next is 0.1-0.2, predicting 0.1557 against 0.0458 (n=1,900, 73 games, gap -0.1099); and 0.8-0.9 runs the other way, 0.8487 against 0.9414 (n=2,406, 81 games, gap 0.0927). The model is slightly too warm on longshot states and slightly too cool at 0.8-0.9."
+          "text": "The model's three significant MLB bins sit in the low and upper-middle of the range, not at the top. The largest is 0.2-0.3, predicting 0.2449 against an observed 0.1065 (n=1,774, 69 games, gap -0.1384, CI -0.2157 to -0.0448); next is 0.1-0.2, predicting 0.1557 against 0.0458 (n=1,900, 73 games, gap -0.1099); and 0.8-0.9 runs the other way, 0.8487 against 0.9414 (n=2,406, 81 games, gap 0.0927). The model is too high in the 0.1-0.3 bins, by 11 to 14 points, and too low at 0.8-0.9, by about 9 points."
         },
         {
           "type": "p",

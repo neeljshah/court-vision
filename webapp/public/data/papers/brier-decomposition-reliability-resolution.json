@@ -1,7 +1,7 @@
 {
   "slug": "brier-decomposition-reliability-resolution",
   "title": "What the Brier score is made of",
-  "subtitle": "Reliability, resolution and uncertainty in CourtVision's MLB and international-soccer forecasts, checked against the closing market",
+  "subtitle": "Reliability, resolution and uncertainty in CourtVision's MLB and international-soccer forecasts, checked against the in-play market price",
   "authors": [
     "CourtVision research"
   ],
@@ -29,11 +29,16 @@
         },
         {
           "type": "p",
-          "text": "CourtVision's in-game win-probability model returns a worse Brier score than the closing market in every sport where both sides are scored on the same resolved games. The Murphy decomposition splits that score into three terms that add back to it: reliability (a penalty for a forecast curve that departs from the 45-degree line), resolution (a bonus for separating winners from losers) and uncertainty (the outcome's own base-rate variance). It says which term carries a difference arithmetically, not what causes it. murphy_decomposition.json carries that split for MLB moneyline (27,351 rows) and international soccer moneyline (4,265 rows), and no others."
+          "text": "CourtVision's in-game win-probability model returns a worse Brier score than the in-play market price in every sport where both sides are scored on the same resolved games. The Murphy decomposition splits that score into three terms that add back to it: reliability (a penalty for a forecast curve that departs from the 45-degree line), resolution (a bonus for separating winners from losers) and uncertainty (the outcome's own base-rate variance). It says which term carries a difference arithmetically, not what causes it. murphy_decomposition.json carries that split for MLB moneyline (27,351 rows) and international soccer moneyline (4,265 rows), and no others."
         },
         {
           "type": "p",
           "text": "First this paper checks whether its own arithmetic closes: does reliability minus resolution plus uncertainty reproduce the directly computed Brier beside it. Only then does it read which component each sport's difference against the market sits in, and it separately reads brier_skill_scores.json to see whether the market's advantage is steady across the game or concentrated in one part of it. That second question is the one the corpus correction changed most."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: earlier versions named the in-game market reference as the devigged closing price. It is the venue's in-play price on the same tick. No number changed."
         }
       ]
     },
