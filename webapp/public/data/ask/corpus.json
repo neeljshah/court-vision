@@ -1411,7 +1411,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "soccer_intl, at an overreaction magnitude of 0.2856 against MLB's 0.0721 -- roughly four times larger. Neither is harvestable: at maximum disagreement the model is closer than the market only 21.52% of the time in soccer and 37.73% in MLB, and the soccer buckets are thin (n=21 to 103), so its magnitude is flagged noisy. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
+    "answer": "No soccer overshoot stands. The older card prints an overreaction magnitude of 0.2856 for soccer_intl against 0.0721 for MLB, but those are absolute gaps from inputs that were later withdrawn. In the current price-move table (/analytics/m/market_overreaction, 2026-09-16) soccer prices land below the later outcome rate, while MLB prices land 0.03 to 0.0642 above it. Neither is harvestable: at maximum disagreement the model is closer than the market only 21.52% of the time in soccer and 37.73% in MLB, and the soccer buckets are thin (n=21 to 103), so its magnitude is flagged noisy. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },

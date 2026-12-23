@@ -69,7 +69,8 @@ edge a verbatim ledger row -- no new statistics invented at answer time.
 ## The honest tallies
 
 **Truth-source (packet HEAD, 2026-07-10):** 197 combined ledger rows across the four sports --
-89 confirmed, 74 honest NULLs, and 34 not-testable/other. A large NULL share is the expected
+89 confirmed, 74 honest NULLs, and 34 not-testable/other. Corrected 2026-12-22: 79 of those 197 rows were
+exact duplicates, leaving 118 distinct: 47 confirmed, 40 null, 31 not-testable or other. A large NULL share is the expected
 shape of a real audit, not a shortfall.
 
 **Later recount (working tree, 2026-07-22 -- the ledger grows under the live autoloop, so this
@@ -100,7 +101,7 @@ sport ledgers and the two rollup JSON files are public.
 | Seed: literature-to-verdict loop | 21 cited hypotheses seeded + closed same session | commits `28fbd6944`, `bfcf023f6` (+ closer chain); rows in the sport ledgers |
 | Gate: leak-free ship gate | walk-forward + permutation z>=3 + ablation + FDR for signals proposed to the models; the ledger verdicts are local tests | `src/loop/gate.py` |
 | Gate at scale: interaction factory | 146 composed two-way candidates, all adjudicated | `data/cache/intel_claims/interaction_factory_ledger.jsonl` |
-| Ledger: append-only verdicts, 4 sports | 197 rows (packet HEAD); 287 later recount | `domains/{basketball_nba,mlb,soccer,tennis}/knowledge/validation_ledger.jsonl` |
+| Ledger: append-only verdicts, 4 sports | 197 rows on 2026-07-10 (118 distinct after exact duplicates are removed); 287 later recount | `domains/{basketball_nba,mlb,soccer,tennis}/knowledge/validation_ledger.jsonl` |
 | Ledger integrity: dedupe audit + repair | 42% duplicate rows found, guard added at shared writer + squash w/ backups | commit `7c28b021f` (writeup local-only under `docs/research/`) |
 | Resolver receipt: anti-folklore client | reproduces verdict + n + p + source byte-for-byte, refuses unregistered questions | `scripts/platformkit/answers/contract_client.py`, `resolver_registry.py` |
 | Effect graph | queryable what-affects-what, edges copied verbatim from ledgers | `scripts/platformkit/answers/effect_graph.py` |

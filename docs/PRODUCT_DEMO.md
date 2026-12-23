@@ -113,7 +113,7 @@ or other), so many factual "does X matter" questions about NBA/MLB/soccer/tennis
 row to cite.
 
 Underneath the mechanism answers sits an **effect graph** (`data/frontend/ops/effect_graph.json`,
-555 nodes / 296 edges across all 4 sports; count taken before a ledger repair that found 94 of the 296 edges were duplicates; not recounted here) that links every mechanism, interaction,
+555 nodes / 296 edges across all 4 sports) that links every mechanism, interaction,
 attribute, and outcome the system has ever adjudicated -- built by labeling and linking
 existing ledger rows, computing zero new statistics. The count was taken before a ledger repair
 that found 94 of the 296 edges were duplicates; it has not been recounted here.

@@ -93,7 +93,7 @@ edge hunt:
    time-ordered data. Code: `src/prediction/walk_forward_backtester.py`.
 2. **Truncation invariance (the leak property test).** A streaming feature at time T must
    be byte-identical whether or not future events exist. The test re-featurizes a
-   truncated event stream and asserts every past row is unchanged. If a feature could peek
+   truncated event stream and asserts that the rows at one mid-game cut of one game are unchanged. If a feature could peek
    at the future, this fails. Code: `tests/test_ingame_leak_free.py` (passes).
 3. **Multi-corpus acceptance.** A single-window lift is treated as an artifact. A gain has
    to hold on >=2 independent corpora before it counts (the pregame edge hunt shows the

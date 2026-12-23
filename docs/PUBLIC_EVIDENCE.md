@@ -179,7 +179,7 @@ produce.
 - **A 4-sport answer-engine oracle**, built from claims already on the books: a "what
   affects what" **effect graph** (555 nodes / 296 edges, NBA+MLB+soccer+tennis;
   counted before a ledger repair that found 94 of the 296 edges were duplicates, not recounted here) computed
-  entirely by labeling and linking existing ledger rows (count taken before a ledger repair that found 94 of the 296 edges were duplicates; not recounted here) — zero new statistics — plus a
+  entirely by labeling and linking existing ledger rows — zero new statistics — plus a
   resolver registry that REFUSES any unregistered question type instead of improvising.
   The published hypothesis ledgers behind it hold **291 distinct rows across 4 sports** (synced
   2026-09-17; corrected 2026-12-22: this page earlier said 197 hypotheses closed as of 2026-07-10, but

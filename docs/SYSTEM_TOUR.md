@@ -306,7 +306,7 @@ decorative green.
 On top of the funnel sits an **answer-engine oracle**: a "what affects what" **effect
 graph** (555 nodes / 296 edges across NBA, MLB, soccer, and tennis; counted before a ledger
 repair that found 94 of the 296 edges were duplicates, and not recounted here) built entirely from
-rows the knowledge engine already adjudicated (count taken before a ledger repair that found 94 of the 296 edges were duplicates; not recounted here) -- zero new statistics computed, only
+rows the knowledge engine already adjudicated -- zero new statistics computed, only
 labeled and linked -- plus a **resolver registry** that maps every supported question
 type to exactly one deterministic source and REFUSES anything unregistered rather than
 improvising a plausible-sounding answer. The knowledge engine is drained across all 4 sports:

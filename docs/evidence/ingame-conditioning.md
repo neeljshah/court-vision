@@ -42,7 +42,9 @@ from forecast quality. As of 2026-09-14, model_prob changes on 8.3 pct of MLB ti
 
 The packet records these as calibration findings against a static prior (JOB_EVIDENCE_PACKET
 section 2, ML / validation table); the sizes are from
-[INGAME_PROOF.md](../INGAME_PROOF.md).
+[INGAME_PROOF.md](../INGAME_PROOF.md). A stricter re-run on 2026-09-04 kept the order but did not reproduce
+these values: NBA 0.219 to 0.163 on 1,313 games, MLB 0.249 to 0.128 on 23,279 games
+([S261](harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md)).
 
 Most of that lift is *mechanical* -- the scoreboard itself, which anyone watching the game
 (including a live book) gets for free. A three-arm decomposition attributes most of the NBA

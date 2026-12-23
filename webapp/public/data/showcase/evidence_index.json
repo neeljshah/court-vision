@@ -193,7 +193,7 @@
    "slug": "knowledge-engine",
    "bucket": "Engineering depth",
    "title": "The Hypothesis-to-Verdict Knowledge Engine -- folklore in, recorded verdicts out",
-   "claim": "\"Teams on a back-to-back shoot worse.\" \"Momentum is real.\" \"Home dogs cover.\" Sports is drowning in folklore, and almost none of it is tested against leak-free data. This system turns each belief into a named hypothesis, runs it through the same refutation gate every signal faces, and records the verdict -- CONFIRMED, NULL, REJECT, or NOT_TESTABLE -- in an append-only ledger, one per s...",
+   "claim": "\"Teams on a back-to-back shoot worse.\" \"Momentum is real.\" \"Home dogs cover.\" Sports is drowning in folklore, and almost none of it is tested against leak-free data. This system turns each belief into a written hypothesis, tests it on local data, and records the verdict -- CONFIRMED, NULL, REJECT, or NOT_TESTABLE -- in an append-only ledger, one per s...",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",
     "label": "Survival rate = share of testable ledger rows recorded as confirmed or replicated. Repeat runs of one mechanism each count. A NULL/REJECT is honest market-efficiency evidence, not a failure. No money/advantage/return claim."
