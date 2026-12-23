@@ -115,7 +115,8 @@
                                            5.2:1 on --surface-2 (44% read 4.47 on card) */
 
     --s-model:            37 86% 36%;   /* #A96C0D                         */
-    --s-market:          207 69% 44%;   /* #2278BD                         */
+    --s-market:          207 69% 37%;   /* #1D659F -- tracks --info; also used as small
+                                           text (44% read 4.14 on page, 4.48 on card) */
     --stale:              38 80% 28%;   /* tracks --warning                */
     --faint:             219 10% 40%;   /* #5C6370 -- 5.4:1 on page, 4.7:1 on
                                            the warning tint (44% read 4.07:1) */

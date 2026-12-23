@@ -70,7 +70,7 @@ export function ScoreDecomposition({ sports, asOf = null }: { sports: Decomposit
         </tr>))}</tbody>
       </table>
     </div>
-    <p className="sd-note">Reconstructed Brier = reliability - resolution + uncertainty. The reconstruction is computed from ten probability bins. A binned reconstruction can differ from the published Brier; this table reports that signed remainder without assigning a cause to it.</p>
+    <p className="sd-note">Reconstructed Brier = reliability - resolution + uncertainty. The reconstruction is computed from ten probability bins. A binned reconstruction can differ from the published Brier: the three terms add up exactly only when every forecast in a bin has the same value. Here forecasts vary inside each bin, and that within-bin spread produces the signed remainder in this table.</p>
     <p className="sd-source-fields">Source fields: murphy_decomposition.json -&gt; sports[sport].n_rows; model_prob and market_prob: n, brier, reliability, resolution, uncertainty, reconstructed_brier. Reconstructed Brier and signed remainder are shown as derived values; remainder = reconstructed_brier - brier.</p>
   </section>;
 }
