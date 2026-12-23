@@ -12,11 +12,18 @@ honest reader for it.
 > exists. The UI never fabricates a game or a number; missing data degrades to an
 > explicit EMPTY / Stale / Degraded / Unavailable state, **never green-on-missing**.
 
+> **Status: this file describes the local product build of June 2026.** The public
+> site is now a static export on GitHub Pages; its map is
+> [docs/ANALYTICS_SITE.md](../docs/ANALYTICS_SITE.md). `/risk`, `/progress`, `/system`
+> and `/p6` are now redirects, and the panels listed for them below were removed,
+> as were `AppShell`, `Nav`, `ProductStatusBadges` and `lib/config.ts`.
+> `scripts\view_local.ps1` and the Python services are not in the public repository.
+
 ---
 
 ## 1. Run it locally
 
-Everything is **local only** -- no deploy, no push.
+These commands run the full stack locally and need the private repository.
 
 ```powershell
 # From the repo root (PowerShell). Starts the FastAPI predict_service on :8099
@@ -104,8 +111,9 @@ The product is honest by construction. Three gates are human-gated and remain
 3. **`vs_close` grading** -- **UNPROVEN** wherever no liquid in-play closing price
    exists. We never print a beat-the-close claim there.
 
-The only gate survivor that ships is **soccer corners**, and it ships as a
-**CALIBRATION** improvement, not a market edge. A REJECT is recorded as a
+No signal ships: 0 of 60 candidate classes. **Soccer corners** is kept as an
+unshipped **CALIBRATION** proposal, not a market edge, and it is not counted as
+surviving the multiplicity correction. A REJECT is recorded as a
 SUCCESS (markets are efficient). The retracted artifact numbers
 (+18.38% / 0.119 / +54% / 78.11) are never printed as current.
 
@@ -188,5 +196,4 @@ A front-end dev can pick up DETAILS here with confidence. Map:
 ---
 
 *Calibrated decision-support only. Markets are efficient; no dollar edge claimed.
-CLV (better-number-than-close) is the only honest yardstick. Paper mode only.
-Local only.*
+CLV (better-number-than-close) is the only honest yardstick. Paper mode only.*
