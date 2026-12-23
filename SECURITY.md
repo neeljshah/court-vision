@@ -21,7 +21,7 @@ You can expect an acknowledgement within 72 hours.
   (`scripts/hooks/prepush_guard.py`) refuses any push that touches a private tree or adds a
   credential pattern, and refuses non-fast-forward updates.
 - Secrets belong in environment variables only; the private repository's `.env.example` lists names, never values. GitHub secret scanning and push protection are on. This describes current practice, not every older commit.
-- The order-lifecycle code has no reachable live path by default: it is double-gated and
-  tested against a mock exchange (`scripts/platformkit/execution/executor/`).
+- The order-lifecycle code has no reachable live path by default: it sits behind two gates plus
+  a hard refusal in the code, and is tested against a mock exchange (`scripts/platformkit/execution/executor/`).
 - Public JSON published to the site passes a scrub and receipt check in CI before deploy
   (`webapp/scripts/verify-public-json.mjs`).

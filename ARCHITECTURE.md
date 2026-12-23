@@ -23,7 +23,7 @@ broken upstream stage — the system is deliberately auditable at each boundary.
 
 | Stage | What it does | Key modules |
 |-------|--------------|-------------|
-| **DATA** | Broadcast video → court coords; NBA Stats API; live lines from 6 books | `src/pipeline/unified_pipeline.py`, `src/data/` |
+| **DATA** | Broadcast video → court coords; NBA Stats API; sportsbook lines (per-book status in docs/KNOWN_LIMITATIONS.md) | `src/pipeline/unified_pipeline.py`, `src/data/` |
 | **SIGNALS** | 60+ spatial/temporal CV features + 49-module intelligence layer + discovery loop | `src/features/feature_engineering.py`, `src/loop/` |
 | **MODELS** | 7 prop heads, win-prob NNLS stack, in-play residual heads, calibration layers | `src/prediction/` |
 | **ENGINES** | Possession simulator, de-vig, Kelly sizing, shadow log, decision engine | `src/prediction/betting_portfolio.py`, `src/prediction/decision_engine.py` |
@@ -336,7 +336,9 @@ discover intel/*.py AtlasSection modules
 
 ### The Ship Gate (`src/loop/gate.py`)
 
-The gate evaluates all five criteria jointly. All must pass for `SHIP`;
+The gate evaluates five per-signal criteria jointly (the first five rows), under two
+ledger-wide controls (the last two). The CLV criterion does not block while no close is
+captured, and no Pinnacle-close reading exists as of 2026-10-19. All must pass for `SHIP`;
 a point-fail with interval-pass yields `VARIANCE_ONLY`.
 
 | Criterion | Implementation | Threshold |
@@ -357,8 +359,8 @@ a point-fail with interval-pass yields `VARIANCE_ONLY`.
 
 Approximately 38% of the codebase is already sport-agnostic: the gate logic,
 the walk-forward harness, the Kelly/devig engine, the conformal calibrator, the
-shadow logger, and the alerting/daemon layer have no NBA-specific imports. The
-remaining 62% couples to NBA API structures.
+shadow logger, and the alerting/daemon layer have no NBA-specific imports. Most
+of the rest couples to NBA API structures.
 
 The planned architecture separates this into:
 
@@ -438,7 +440,7 @@ graph TD
     C & D & E & F & G & H --> I[tracking_data.csv\nevents.json]
     I --> J[feature_engineering.py\n60+ features]
     K[NBA Stats API\n3 seasons] --> J
-    L[Live odds\n6 books] --> J
+    L[Live odds\nsportsbook feeds] --> J
     J --> M[prop models\n7 stats]
     J --> N[win_probability.py\nXGBoost NNLS]
     J --> O[live_engine.py\nresidual heads]
@@ -486,7 +488,7 @@ graph TD
 | System | Module | State |
 |--------|--------|-------|
 | NBA Stats API | `src/data/nba_api_collector.py` | Live (569 gamelogs, 221K shots) |
-| The Odds API | `src/data/odds_collector.py` | Live (6 books) |
+| The Odds API | `src/data/odds_collector.py` | Retired 2026-07-22 (the system uses its own odds feeds; per-book status in docs/KNOWN_LIMITATIONS.md) |
 | Pinnacle CLV | `src/prediction/betting_portfolio.py` | Scaffolded — no Pinnacle-close reading exists as of 2026-10-19 (docs/KNOWN_LIMITATIONS.md) |
 | Injury feeds | `src/data/injury_collector.py` | Live (ESPN + NBA official) |
 | RunPod GPU | `scripts/launch_multigpu.sh` | Operational |

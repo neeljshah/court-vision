@@ -122,8 +122,8 @@ A June 2026 audit of the 430-module codebase showed that approximately **38% of 
 is already sport-agnostic**: the honest validation gate, the walk-forward CV harness,
 calibration machinery, Kelly/CLV/devig math, the Monte Carlo simulation framework (minus
 basketball rules), the self-improving loop orchestration, the brain/flags registry, the
-fusion/reconciliation layer, and the serving scaffolds. That code runs on any sport. The
-remaining ~53% is NBA-specific (possession rules, prop models, PBP parsers, the basketball
+fusion/reconciliation layer, and the serving scaffolds. That code runs on any sport. Most
+of the rest is NBA-specific (possession rules, prop models, PBP parsers, the basketball
 CV pipeline, ratings, team-system builders, NBA API connectors) and moves cleanly to
 `domains/nba/`.
 
