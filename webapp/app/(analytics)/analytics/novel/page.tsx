@@ -26,9 +26,9 @@ const GATE = [
 
 // Plain wording of each artifact's metric_definition / formula field.
 const DEFINITION: Record<string, string> = {
-  novel_line_half_life: "How many hours before the start half of the recorded pre-game price movement has already happened, interpolated between time buckets.",
+  novel_line_half_life: "How many hours before the start half of all recorded pre-game price movement, counting moves in both directions, has already happened, interpolated between time buckets.",
   novel_live_clock_fraction: "Take the lead size that settles closest to half of all games. This is the median share of the game clock played when a lead that size is reached and then kept.",
-  novel_load_bearing_index: "The largest drop in a team's chance of winning when one player is absent, estimated in two ways: from on/off ratings, and from games played and missed.",
+  novel_load_bearing_index: "The largest gap in a team's chance of winning with and without one player, estimated in two ways: from on/off ratings, and from games played and missed.",
   novel_market_foresight_premium: "The model's Brier score minus the market's, as a share of a scoreboard-only forecast's Brier score, divided by the uncertainty left in the game (in bits, never less than 0.15). Above zero means the market was closer.",
   novel_overreaction_harvest_gap: "The average gap between the price after an in-game move of at least 3 points and how often the outcome happened, multiplied by how far the model falls short of being the closer forecast half the time when it disagrees most with the market.",
   novel_pitch_repeat_excess: "How often a pitcher throws the same pitch type twice in a row, minus how often his own pitch mix at that count would produce a repeat.",

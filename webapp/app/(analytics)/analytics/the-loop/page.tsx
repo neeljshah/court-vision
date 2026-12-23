@@ -123,7 +123,7 @@ export default function TheLoopPage() {
     status: "ok",
     prose:
       `The ledger retains confirmed, null, untestable and retracted claims. Of ${families} tracked families, ` +
-      `**${verified}** are verified and **${graveyard}** sit in the graveyard as nulls, not-testables, or ` +
+      `**${verified}** are verified and **${graveyard}** are recorded as nulls, not-testables, or ` +
       `retractions, kept in the same ledger they are confirmed from. ` +
         `**${repeated}** families have multiple recorded runs. Of those, **${stats.flips}** changed verdict.`,
     chips: [
