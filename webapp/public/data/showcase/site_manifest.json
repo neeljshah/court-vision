@@ -485,7 +485,7 @@
   {
    "id": "nba_momentum_tested",
    "title": "NBA Momentum, Tested",
-   "one_line": "Individual game-to-game hot/cold carryover shapes in the NBA came back null. Fatigue, rest and clutch effects held in our own local tests; only the timeout effect also replicated.",
+   "one_line": "Individual game-to-game hot/cold carryover shapes in the NBA came back null. Fatigue, rest and clutch effects held in our own local tests; only the timeout effect also replicated. Neither clutch row shows the effect it is named for.",
    "out_path": "scripts/platformkit/analytics_showcase/out/nba_momentum_tested.json",
    "chart_path": null,
    "status": "ok",
