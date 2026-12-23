@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/seo/meta";
 
 export const metadata: Metadata = pageMeta("/analytics/ask/", {
   title: "Ask Scout",
-  description: "Search CourtVision's prepared answers about player profiles, metrics, and research results. Every result is shown verbatim with its source and as-of date; nothing is generated.",
+  description: "Search CourtVision's prepared answers about player profiles, metrics, and research results. Every result is shown verbatim with its source, and with its as-of date where the source publishes one; nothing is generated.",
 });
 const BUCKETS = [
   { key: "calibration-market", label: "Calibration & the market" },
@@ -45,7 +45,7 @@ export default function AskPage() {
     <header className="cv-masthead"><div>
       <p className="cv-eyebrow"><span className="cv-square" /> Search over prepared answers / Published evidence</p>
       <h1>Start with a question.<br />Follow the evidence.</h1>
-      <p>Ask Scout is a search over prepared answers: each result is a committed corpus entry shown verbatim with its source and as-of date. Nothing is generated and nothing is live. A question with no prepared answer says so and offers the closest prepared topics.</p>
+      <p>Ask Scout is a search over prepared answers: each result is a committed corpus entry shown verbatim with its source, and with its as-of date where the source publishes one. Nothing is generated and nothing is live. A question with no prepared answer says so and offers the closest prepared topics.</p>
     </div></header>
     <div className={styles.coverage} aria-label="Search coverage">
       <span><b>{entries.length.toLocaleString("en-US")}</b> searchable entries</span>
@@ -61,12 +61,12 @@ export default function AskPage() {
       </div>
     </section>
     <details className={styles.connect}>
-      <summary>Developer integration: connect a local CourtVision MCP server</summary>
+      <summary>Developer integration: how the CourtVision MCP server connects (private distribution)</summary>
       <div className={styles.connectBody}>
-        <div><p className="cv-eyebrow">Documented integration / Requires setup</p>
+        <div><p className="cv-eyebrow">Documented integration / Requires private access</p>
           <h2>Use CourtVision tools from Claude.</h2>
-          <p>The repository documents a set of typed MCP tools for scouting, comparisons, matchup previews, and source receipts. Tool availability depends on the artifacts in your local installation. Missing data returns an explicit status.</p>
-          <ol><li>Clone the repository and follow the Python setup in the quickstart.</li><li>Replace <code>&lt;REPO_ROOT&gt;</code> with your clone's absolute path in the Desktop configuration.</li><li>Restart Claude and verify the tool connection.</li></ol>
+          <p>The repository documents a set of typed MCP tools for scouting, comparisons, matchup previews, and source receipts. Tool availability depends on the artifacts in the installed copy. Missing data returns an explicit status.</p>
+          <p>The server is not in the public repository. It ships with the private distribution, and reviewers can request read access. With that copy installed:</p><ol><li>Follow the Python setup in the quickstart.</li><li>Replace <code>&lt;REPO_ROOT&gt;</code> with that copy's absolute path in the Desktop configuration.</li><li>Restart Claude and verify the tool connection.</li></ol>
           <p>This public page searches committed snapshots. It does not connect to your Claude session or run the MCP backend. A hosted connector requires a separately available endpoint.</p>
           <a href={DOC} target="_blank" rel="noopener noreferrer">Read the full MCP quickstart on GitHub</a>
         </div><pre>{MCP_CONFIG}</pre>
