@@ -36,7 +36,7 @@ Grouped by what they do (each verified against real code):
 | Area | Subdirectory / files | One-line purpose |
 |---|---|---|
 | Cost / economics | `econ/`, `cost_ledger.py` | Per-venue transaction-cost model (fees as probability thresholds) + after-cost scoreboards |
-| Edge greenlight gate | `econ/edge_greenlight.py`, `greenlight_criteria.py`, `greenlight_trust_honesty.py` | Read-only nightly report; a channel is GREEN only if 7 pre-registered criteria pass on both halves of a date-parity split. A GREEN pages a human — it never places a bet or flips a flag |
+| Edge greenlight gate | `econ/edge_greenlight.py`, `greenlight_criteria.py`, `greenlight_trust_honesty.py` | Read-only nightly report; a channel is GREEN only if 7 fixed criteria pass on both halves of a date-parity split. A GREEN pages a human — it never places a bet or flips a flag |
 | Paper grading | `grade_paper*.py`, `paper/` | Settles paper bets, resolves closing lines with an honest fallback ladder, computes units-only scoreboards |
 | CLV ledger | `clv_ledger.py` + 13 `clv_ledger_*.py` | Append-only, status-keyed dedup, fail-closed honesty checks, units-only write rail |
 | Venue history | `venue_history/` | Historical Kalshi/Polymarket price-series backfill + coverage census |
