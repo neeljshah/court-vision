@@ -12,7 +12,8 @@ abstract: >-
   An NBA-origin, multi-sport forecasting and decision-research system. The documented
   result is market efficiency: the pregame model is indistinguishable from the Shin-devigged
   closing line on NBA moneyline (underpowered, n=372) and trails it on MLB moneyline and
-  soccer over/under 2.5, and every candidate signal is recorded with its verdict, including rejects and retractions. Calibration evidence only; no edge claim.
+  soccer over/under 2.5, and every candidate signal is recorded with its verdict, including
+  rejects and retractions. Calibration evidence only; no edge claim.
 keywords:
   - forecasting
   - probability calibration
