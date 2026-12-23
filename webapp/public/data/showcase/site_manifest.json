@@ -56,7 +56,7 @@
   {
    "id": "box_value_index",
    "title": "Box Value Index",
-   "one_line": "NBA players ranked by a linear box-score index per 36 minutes, pooled over 2023-24 to 2025-26. It is not BPM, RAPM or EPM.",
+   "one_line": "NBA players ranked by a linear box-score index per 36 minutes, pooled over 2023-24 to 2025-26. It is not BPM, RAPM or EPM. At least three players are listed twice, under two spellings of their names.",
    "out_path": "scripts/platformkit/analytics_showcase/out/box_value_index.json",
    "chart_path": "docs/img/box_value_index.png",
    "status": "ok",
@@ -204,7 +204,7 @@
    "chart_path": "docs/img/cv_tracking_stats.png",
    "status": "ok",
    "edge_claimed": false,
-   "as_of": "2026-05-29 02:36:41",
+   "as_of": null,
    "evidence_page": null
   },
   {
@@ -292,7 +292,7 @@
    "chart_path": "docs/img/league_parity_index.png",
    "status": "ok",
    "edge_claimed": false,
-   "as_of": "2026-04-12",
+   "as_of": "2023-24 to 2025-26 (through 2026-04-12)",
    "evidence_page": null
   },
   {
@@ -391,7 +391,7 @@
    "chart_path": "docs/img/micro_closing_decay.png",
    "status": "ok",
    "edge_claimed": false,
-   "as_of": "2026-07-17",
+   "as_of": "June to July 2026 (2026-06-19 to 2026-07-17)",
    "evidence_page": "docs/evidence/true-intelligence.md"
   },
   {
@@ -479,7 +479,7 @@
    "chart_path": "docs/img/nba_matchup_grid.png",
    "status": "ok",
    "edge_claimed": false,
-   "as_of": "2026-04-12",
+   "as_of": "2023-24 to 2025-26 (through 2026-04-12)",
    "evidence_page": null
   },
   {
@@ -677,7 +677,7 @@
    "chart_path": "docs/img/reject_graveyard.png",
    "status": "ok",
    "edge_claimed": false,
-   "as_of": "2026-07-18",
+   "as_of": "June to July 2026 (2026-06-09 to 2026-07-18)",
    "evidence_page": "docs/evidence/agent-fleet-direction.md"
   },
   {
