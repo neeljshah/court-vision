@@ -89,6 +89,7 @@ describe("BetDetailPage (server) first render", () => {
     expect(screen.getByTestId("detail-line")).toHaveTextContent((first.taken_decimal as number).toFixed(2));
     expect(screen.getByTestId("detail-result")).toHaveTextContent(first.status === "open" || !first.graded ? "pending" : /win|loss|void/);
     expect(screen.getByTestId("detail-selection")).toBeInTheDocument();
+    expect(screen.getByTestId("detail-market-ticker").textContent).toBe(first.matchup);
     expect(screen.getByTestId("fill-title").textContent).toBe(fillTitle(first));
     expect(screen.getByTestId("fill-raw-key").textContent).toContain(`${first.sport}|${first.game_id}|`);
     const banner = screen.getByTestId("real-money-deny-banner");
@@ -121,6 +122,11 @@ describe("fill title", () => {
   it("derives Paper fill: <sport> <game> <side> <date> <time> UTC, <units> units from the row, for metadata and header alike", () => {
     expect(fillTitle({ sport: "nba", game_id: "KXNBAGAME-26OCT08ATLSAS", matchup: "", side: "no", ts: "2026-10-09T00:51:29Z", stake_units: 0.23 }))
       .toBe("Paper fill: NBA ATL @ SAS NO 2026-10-09 00:51:29 UTC, 0.23 units");
+    // A numeric game id gives way to the game its ticker names; a contract other than the winner is named.
+    expect(fillTitle({ sport: "nba", game_id: "401898392", matchup: "KXNBAGAME-26OCT08BOSCLE-CLE", side: "yes", ts: "2026-10-08T23:53:09Z", stake_units: 1 }))
+      .toBe("Paper fill: NBA BOS @ CLE YES 2026-10-08 23:53:09 UTC, 1 units");
+    expect(fillTitle({ sport: "nba", game_id: "KXNBASPREAD-26OCT07MININD", matchup: "KXNBASPREAD-26OCT07MININD-MIN4", side: "yes", ts: "2026-10-08T01:12:52Z", stake_units: 1 }))
+      .toBe("Paper fill: NBA MIN @ IND spread YES 2026-10-08 01:12:52 UTC, 1 units");
     const titles = baked.trail.map(fillTitle);
     expect(new Set(titles).size).toBe(titles.length);
     expect(generateMetadata({ params: { betId: fillParam(first) } }).title).toBe(fillTitle(first));

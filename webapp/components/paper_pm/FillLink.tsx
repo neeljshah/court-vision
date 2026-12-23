@@ -1,5 +1,6 @@
 // FillLink -- the matchup label of a paper row; a forward fill (channel paper_ingame,
 // one exported /paper/<id>/ page each) links to its detail page via the shared id chain.
+// Several fills share one game, so the link's accessible name adds the side, time and units.
 import Link from "next/link";
 import type { PaperTrailRow } from "@/lib/p5api";
 import { humanizeMatchup } from "@/lib/betdesc";
@@ -12,6 +13,7 @@ export function FillLink({ row }: { row: PaperTrailRow }) {
   return (
     <Link href={paperDetailHref(fillParam(row))} prefetch={false} className="font-medium underline">
       {label}
+      <span className="sr-only">{`, ${row.side || "side not published"}, ${row.ts ? row.ts.slice(0, 19).replace("T", " ") + " UTC" : "time not published"}${row.stake_units != null ? `, ${row.stake_units} units` : ""}`}</span>
     </Link>
   );
 }

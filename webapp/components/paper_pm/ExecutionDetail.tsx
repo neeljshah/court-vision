@@ -125,6 +125,12 @@ export function ExecutionDetail({ row, loading, error }: Props) {
         </DetailRow>
         <DetailRow label="Market">{row.market_type || EMPTY_CELL}</DetailRow>
         <DetailRow label="Side">{row.side || EMPTY_CELL}</DetailRow>
+        {/* A yes/no side only means something next to the contract it was taken on (-CWS vs -CLE). */}
+        {row.matchup?.startsWith("KX") ? (
+          <DetailRow label="Market ticker">
+            <span data-testid="detail-market-ticker" className="break-all font-mono text-[12px]">{row.matchup}</span>
+          </DetailRow>
+        ) : null}
 
         {/* Tier / confidence */}
         <DetailRow label="Tier">
