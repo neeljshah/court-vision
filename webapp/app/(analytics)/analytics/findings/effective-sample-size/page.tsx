@@ -142,13 +142,13 @@ export default function EffectiveSampleSizePage() {
         <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 620 }}>
           <thead>
             <tr>
-              <th style={th}>Corpus</th>
-              <th style={th}>Rows</th>
-              <th style={th}>Stored series</th>
-              <th style={th}>Residual autocorr (rho)</th>
-              <th style={th}>Effective sample (AR1 proxy)</th>
-              <th style={th}>Published anchor (proxy)</th>
-              <th style={th}>Implied interval-width factor</th>
+              <th scope="col" style={th}>Corpus</th>
+              <th scope="col" style={th}>Rows</th>
+              <th scope="col" style={th}>Stored series</th>
+              <th scope="col" style={th}>Residual autocorr (rho)</th>
+              <th scope="col" style={th}>Effective sample (AR1 proxy)</th>
+              <th scope="col" style={th}>Published anchor (proxy)</th>
+              <th scope="col" style={th}>Implied interval-width factor</th>
             </tr>
           </thead>
           <tbody>

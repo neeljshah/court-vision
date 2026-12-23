@@ -97,12 +97,12 @@ function BucketTable({ sport, block }: { sport: string; block: SportBlock }) {
         <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 620 }}>
           <thead>
             <tr>
-              <th style={th}>Implied bucket</th>
-              <th style={th}>n</th>
-              <th style={th}>Mean implied</th>
-              <th style={th}>Realized fav win</th>
-              <th style={th}>Gap</th>
-              <th style={th}>Nominal 95% Wilson</th>
+              <th scope="col" style={th}>Implied bucket</th>
+              <th scope="col" style={th}>n</th>
+              <th scope="col" style={th}>Mean implied</th>
+              <th scope="col" style={th}>Realized fav win</th>
+              <th scope="col" style={th}>Gap</th>
+              <th scope="col" style={th}>Nominal 95% Wilson</th>
             </tr>
           </thead>
           <tbody>

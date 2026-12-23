@@ -145,13 +145,13 @@ export default function LeagueParityPage() {
         <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 760 }}>
           <thead>
             <tr>
-              <th style={th}>Season</th>
-              <th style={th}>Games</th>
-              <th style={th}>Teams</th>
-              <th style={th}>Win-share Gini</th>
-              <th style={th}>Win% stdev</th>
-              <th style={th}>Mean abs margin</th>
-              <th style={th}>% close (&le;5)</th>
+              <th scope="col" style={th}>Season</th>
+              <th scope="col" style={th}>Games</th>
+              <th scope="col" style={th}>Teams</th>
+              <th scope="col" style={th}>Win-share Gini</th>
+              <th scope="col" style={th}>Win% stdev</th>
+              <th scope="col" style={th}>Mean abs margin</th>
+              <th scope="col" style={th}>% close (&le;5)</th>
             </tr>
           </thead>
           <tbody>

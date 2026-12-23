@@ -1,5 +1,5 @@
 // We graded the bookmakers -- proportional-devig Brier on each book's own
-// shared-game subset. Tennis match-winner: Pinnacle is barely sharpest.
+// shared-game subset. Tennis match-winner: Pinnacle has the lowest Brier, by 0.0002.
 // Soccer over/under 2.5: the books are a statistical dead heat. The honest
 // headline is how CLOSE they all are, not who "wins". Server component,
 // static export, no client JS -- reads the staged exhibit via the shared
@@ -93,9 +93,9 @@ function LeaderboardTable({ sport, block, verdict }: { sport: string; block: Spo
         <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 420 }}>
           <thead>
             <tr>
-              <th style={th}>Book</th>
-              <th style={th}>Brier</th>
-              <th style={th}>n</th>
+              <th scope="col" style={th}>Book</th>
+              <th scope="col" style={th}>Brier</th>
+              <th scope="col" style={th}>n</th>
             </tr>
           </thead>
           <tbody>
@@ -103,9 +103,9 @@ function LeaderboardTable({ sport, block, verdict }: { sport: string; block: Spo
               <tr key={b.book}>
                 <th scope="row" style={{ ...td, fontWeight: 600 }}>
                   {b.book}
-                  {i === 0 ? (
+                  {i === 0 && b.brier < (block.books[1]?.brier ?? Infinity) ? (
                     <span style={{ marginLeft: 8, fontSize: 11, fontWeight: 700, color: "var(--accent)", textTransform: "uppercase", letterSpacing: "0.04em" }}>
-                      sharpest
+                      lowest Brier
                     </span>
                   ) : null}
                 </th>
@@ -140,7 +140,10 @@ export default function BookmakerAccuracyPage() {
     <FindingTemplate slug="bookmaker-accuracy" artifact={data}>
       <p style={lede}>{data.method}</p>
 
-      <p style={headline}>{data.headline}</p>
+      <p style={headline}>
+        Pinnacle has the lowest Brier on tennis match-winner (0.1975 against 0.1980 for Bet365). On soccer over/under
+        the three sources are within 0.0001 of each other. No significance test was run.
+      </p>
 
       <LeaderboardTable
         sport="Tennis -- match winner"
@@ -151,7 +154,7 @@ export default function BookmakerAccuracyPage() {
       <LeaderboardTable
         sport="Soccer -- over/under 2.5 goals"
         block={soccer}
-        verdict="Pinnacle and the market average are both 0.2395. Bet365 is 0.0001 higher. On this market the books are statistically indistinguishable."
+        verdict="Pinnacle and the market average are both 0.2395. Bet365 is 0.0001 higher. No interval was computed, so this table does not say whether that difference is more than noise."
       />
 
       <div style={{ marginTop: 32, maxWidth: 700 }}>

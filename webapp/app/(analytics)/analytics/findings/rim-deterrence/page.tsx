@@ -1,8 +1,6 @@
 // Rim-deterrence leaderboard -- a transparent on/off metric: does the share
-// of opponent shots at the rim drop when this player is on the floor? The
-// list is face-valid (Wembanyama, Gobert, Jaren Jackson Jr. top it, matching
-// the eye test), but on/off bundles teammates and scheme into the delta --
-// this is descriptive on-court association, not isolated individual
+// of opponent shots at the rim drop when this player is on the floor?
+// On/off bundles teammates and scheme into the delta -- this is descriptive on-court association, not isolated individual
 // causation. Server component, static export, no client JS, verbatim numbers.
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
@@ -101,12 +99,12 @@ function SeasonTable({ block }: { block: SeasonBlock }) {
         <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 620 }}>
           <thead>
             <tr>
-              <th style={th}>Rank</th>
-              <th style={th}>Player</th>
-              <th style={th}>Min</th>
-              <th style={th}>Rim share on</th>
-              <th style={th}>Rim share off</th>
-              <th style={th}>Delta</th>
+              <th scope="col" style={th}>Rank</th>
+              <th scope="col" style={th}>Player</th>
+              <th scope="col" style={th}>Min</th>
+              <th scope="col" style={th}>Rim share on</th>
+              <th scope="col" style={th}>Rim share off</th>
+              <th scope="col" style={th}>Delta</th>
             </tr>
           </thead>
           <tbody>
@@ -155,11 +153,10 @@ export default function RimDeterrencePage() {
       ))}
 
       <div style={{ marginTop: 32, maxWidth: 700 }}>
-        <p style={sectionH}>The eye test agrees</p>
+        <p style={sectionH}>What this list is not</p>
         <p style={lede}>
-          Wembanyama, Gobert, Jaren Jackson Jr. -- the names at the top of this list are the names scouts already
-          point to. That is the point of a transparent on/off number: it recovers what the eye test already knows,
-          in public, from the shot-mix data itself.
+          We did not compare this list with any outside ranking of defenders. The order reflects who else was on
+          the court as well as the player named, and it includes players with little more than the 500-minute minimum.
         </p>
       </div>
 

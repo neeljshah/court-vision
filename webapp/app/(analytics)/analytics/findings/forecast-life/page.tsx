@@ -88,7 +88,7 @@ export default function ForecastLifePage() {
     <FindingTemplate slug="forecast-life" artifact={halfLife}>
       <p style={lede}>
         A published price reference absorbs information continuously, not all at once. This traces that process twice: how the
-        pre-game line finishes moving before tip, and how in-game accuracy sharpens as the game resolves toward its
+        pre-game line finishes moving before tip, and how in-game Brier scores change as the game resolves toward its
         outcome. The page reports the published line-movement and Brier measurements.
       </p>
 
@@ -103,13 +103,13 @@ export default function ForecastLifePage() {
         <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 640 }}>
           <thead>
             <tr>
-              <th style={th}>Sport</th>
-              <th style={th}>Half-life (h)</th>
-              <th style={th}>Frac. by 6h</th>
-              <th style={th}>by 3h</th>
-              <th style={th}>by 1h</th>
-              <th style={th}>Final-hour share</th>
-              <th style={th}>Move-pairs</th>
+              <th scope="col" style={th}>Sport</th>
+              <th scope="col" style={th}>Half-life (h)</th>
+              <th scope="col" style={th}>Frac. by 6h</th>
+              <th scope="col" style={th}>by 3h</th>
+              <th scope="col" style={th}>by 1h</th>
+              <th scope="col" style={th}>Final-hour share</th>
+              <th scope="col" style={th}>Move-pairs</th>
             </tr>
           </thead>
           <tbody>
@@ -132,13 +132,21 @@ export default function ForecastLifePage() {
 
       <p style={sectionH}>During the game: when the forecast sharpens</p>
       <p style={headlineBox}>
-        The honest headline: the market&apos;s Brier score falls steadily as each game resolves, and stays BELOW the
+        In MLB the market&apos;s Brier score falls from 0.2382 in the 1st inning to 0.0610 in the 9th. In international soccer (27 games) it is higher late than early: 0.1177 at kickoff, 0.2640 at minute 85. In both sports it stays BELOW the
         model&apos;s the whole way -- market_minus_model_brier is negative at every checkpoint shown here. The market
         is ahead of us throughout the game, not just at the opening line. See{" "}
         <Link href="/analytics/findings/reliability" style={{ color: "var(--accent)", fontWeight: 600 }}>
           reliability
         </Link>{" "}
-        for the same story pregame.
+        for the overall in-game scores on the same two sports.
+      </p>
+      <p style={lede}>
+        The model also has a higher (worse) Brier score than the naive baseline at{" "}
+        {inGameSports.map((s) => {
+          const cs = Object.values(checkpoints[s]);
+          return `${cs.filter((c) => c.model_brier > c.naive_brier).length} of the ${cs.length} ${sportLabel(s)} checkpoints`;
+        }).join(" and ")}
+        . The naive baseline is a fixed curve on the score difference, with no clock.
       </p>
 
       {inGameSports.map((sport) => (
@@ -148,12 +156,12 @@ export default function ForecastLifePage() {
             <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 560 }}>
               <thead>
                 <tr>
-                  <th style={th}>Checkpoint</th>
-                  <th style={th}>n</th>
-                  <th style={th}>Market Brier</th>
-                  <th style={th}>Model Brier</th>
-                  <th style={th}>Naive Brier</th>
-                  <th style={th}>Market - Model</th>
+                  <th scope="col" style={th}>Checkpoint</th>
+                  <th scope="col" style={th}>n</th>
+                  <th scope="col" style={th}>Market Brier</th>
+                  <th scope="col" style={th}>Model Brier</th>
+                  <th scope="col" style={th}>Naive Brier</th>
+                  <th scope="col" style={th}>Market - Model</th>
                 </tr>
               </thead>
               <tbody>
@@ -179,7 +187,7 @@ export default function ForecastLifePage() {
         </p>
         <ul style={confoundList}>
           {(halfLife.declared_confounds || []).map((c, i) => <li key={i}>{c}</li>)}
-          <li>In-game checkpoints are per-inning (MLB) or per-5-minute-bucket (soccer) Brier on modest n in the late buckets -- e.g. MLB checkpoint 11 has n=18 -- so late-game values above are noisy, not a smooth trend.</li>
+          <li>In-game checkpoints are per-inning (MLB) or per-5-minute-bucket (soccer) Brier on modest n in the late buckets -- e.g. MLB checkpoint 11 has n={checkpoints.mlb?.["11"]?.n ?? "not published"} -- so late-game values above are noisy, not a smooth trend.</li>
           <li>All results are descriptive Brier and line-movement measurements from the stated windows.</li>
         </ul>
       </div>

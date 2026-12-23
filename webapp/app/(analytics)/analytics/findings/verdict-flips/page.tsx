@@ -1,7 +1,6 @@
 // Verdict Flip Anatomy -- a flagship honesty exhibit, sibling to
 // findings/effective-sample-size (DESIGN Sec. 1 + 4 + 11). Narrates the claim
-// families that changed their verdict as more data arrived -- the
-// preregistered process working, not a failure -- plus the retracted-claim
+// families that changed their verdict when they were re-run, plus the retracted-claim
 // latency list. Server component, static export, no client JS -- reads the
 // staged exhibit via loadArtifact() and renders every number verbatim.
 import type { CSSProperties } from "react";
@@ -66,7 +65,7 @@ export default function VerdictFlipsPage() {
   return (
     <FindingTemplate slug="verdict-flips" artifact={data}>
       <p style={lede}>{headline}</p>
-      <p style={lede} data-role="prereg-caveat">Claims that moved from NULL to CONFIRMED as samples grew were re-tested repeatedly and are not pre-registered unless a pre-registration file is shown.</p>
+      <p style={lede} data-role="prereg-caveat">Claims that moved from NULL to CONFIRMED were re-tested repeatedly and are not pre-registered unless a pre-registration file is shown.</p>
 
       {summary ? (
         <div className="tnum" style={{ display: "flex", flexWrap: "wrap", gap: 28, marginTop: 28, maxWidth: 700 }}>
@@ -92,10 +91,10 @@ export default function VerdictFlipsPage() {
             <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 640 }}>
               <thead>
                 <tr>
-                  <th style={th}>Claim</th>
-                  <th style={th}>Sport</th>
-                  <th style={th}>Days lived</th>
-                  <th style={th}>What killed it</th>
+                  <th scope="col" style={th}>Claim</th>
+                  <th scope="col" style={th}>Sport</th>
+                  <th scope="col" style={th}>Days lived</th>
+                  <th scope="col" style={th}>What killed it</th>
                 </tr>
               </thead>
               <tbody>
@@ -104,7 +103,7 @@ export default function VerdictFlipsPage() {
                     <th scope="row" style={{ ...td, fontWeight: 600 }}>{humanize(r.hypothesis)}</th>
                     <td style={td}>{sportLabel(r.sport)}</td>
                     <td style={td}>{r.days_lived == null ? "undated" : r.days_lived}</td>
-                    <td style={{ ...td, whiteSpace: "normal" }}>{r.what_killed_it}</td>
+                    <td style={{ ...td, whiteSpace: "normal" }}>{r.what_killed_it.replace("effect=None", "effect not recorded")}</td>
                   </tr>
                 ))}
               </tbody>

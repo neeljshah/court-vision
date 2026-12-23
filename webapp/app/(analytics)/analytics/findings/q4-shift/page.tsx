@@ -100,11 +100,11 @@ function ShiftTable({ rows, statKey, headLabel }: { rows: ShiftRow[]; statKey: "
         <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 480 }}>
           <thead>
             <tr>
-              <th style={th}>Player</th>
-              <th style={th}>Q4 /36</th>
-              <th style={th}>Q1-3 /36</th>
-              <th style={th}>Shift</th>
-              <th style={th}>Q4 games</th>
+              <th scope="col" style={th}>Player</th>
+              <th scope="col" style={th}>Q4 /36</th>
+              <th scope="col" style={th}>Q1-3 /36</th>
+              <th scope="col" style={th}>Shift</th>
+              <th scope="col" style={th}>Q4 games</th>
             </tr>
           </thead>
           <tbody>

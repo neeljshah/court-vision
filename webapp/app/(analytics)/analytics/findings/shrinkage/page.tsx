@@ -68,11 +68,11 @@ function RegressorTable({ rows, label }: { rows: RegressorRow[]; label: string }
       <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 560 }}>
         <thead>
           <tr>
-            <th style={th}>Name</th>
-            <th style={th}>n</th>
-            <th style={th}>Raw rate</th>
-            <th style={th}>Shrunk rate</th>
-            <th style={th}>Raw minus shrunk</th>
+            <th scope="col" style={th}>Name</th>
+            <th scope="col" style={th}>n</th>
+            <th scope="col" style={th}>Raw rate</th>
+            <th scope="col" style={th}>Shrunk rate</th>
+            <th scope="col" style={th}>Raw minus shrunk</th>
           </tr>
         </thead>
         <tbody>
@@ -96,10 +96,10 @@ function ShrunkTable({ rows, label }: { rows: Row[]; label: string }) {
       <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 480 }}>
         <thead>
           <tr>
-            <th style={th}>Name</th>
-            <th style={th}>n</th>
-            <th style={th}>Raw rate</th>
-            <th style={th}>Shrunk rate</th>
+            <th scope="col" style={th}>Name</th>
+            <th scope="col" style={th}>n</th>
+            <th scope="col" style={th}>Raw rate</th>
+            <th scope="col" style={th}>Shrunk rate</th>
           </tr>
         </thead>
         <tbody>

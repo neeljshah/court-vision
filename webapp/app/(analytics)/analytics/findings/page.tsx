@@ -46,15 +46,18 @@ const card: CSSProperties = {
   boxShadow: "var(--shadow-card)",
 };
 
+// Findings with their own page here; the retraction entry links to /evidence/retractions/ and is not counted.
+const pageCount = findingsIndex.filter((f) => findingHref(f.slug) === `/analytics/findings/${f.slug}/`).length;
+
 export default function FindingsIndexPage() {
   return (
     <div className="wrap" style={{ paddingTop: 48, paddingBottom: 64 }}>
       <p className="overline">Findings</p>
       <h1 style={h1}>Findings and revisions</h1>
       <p style={lede}>
-        {findingsIndex.length} findings document how measurements hold up under review. Each exhibit
-        either takes a number apart, deflates its own sample, or publishes a
-        failed result alongside the dated source artifact.
+        {pageCount} findings document how measurements hold up under review. Some take apart a number we
+        published, some report a test that failed, and some are descriptive tables with their limits stated.
+        The Retractions card opens the retraction record, which is kept with the evidence pages.
       </p>
       <p style={lede} data-role="exploratory">{EXPLORATORY_NOTE}</p>
 
@@ -68,7 +71,7 @@ export default function FindingsIndexPage() {
             </div>
             <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--ink-2)" }}>{f.dek}</p>
             <p className="mono" style={{ marginTop: 12, fontSize: 12, color: "var(--ink-3)" }}>
-              as of {f.asOf || "date not published"} / {f.sport}
+              {f.asOf ? `as of ${f.asOf.slice(0, 10)}` : "date not published"} / {f.sport}
             </p>
             <p className="mono" style={{ marginTop: 4, fontSize: 12, color: "var(--ink-3)" }}>{f.artifactStatus}</p>
           </Link>

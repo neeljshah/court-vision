@@ -135,12 +135,12 @@ export default function SoccerHomeAdvantagePage() {
           <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 520 }}>
             <thead>
               <tr>
-                <th style={th}>Venue</th>
-                <th style={th}>n</th>
-                <th style={th}>Home win</th>
-                <th style={th}>Draw</th>
-                <th style={th}>Away win</th>
-                <th style={th}>Goal diff</th>
+                <th scope="col" style={th}>Venue</th>
+                <th scope="col" style={th}>n</th>
+                <th scope="col" style={th}>Home win</th>
+                <th scope="col" style={th}>Draw</th>
+                <th scope="col" style={th}>Away win</th>
+                <th scope="col" style={th}>Goal diff</th>
               </tr>
             </thead>
             <tbody>
@@ -178,10 +178,10 @@ export default function SoccerHomeAdvantagePage() {
             <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 520 }}>
               <thead>
                 <tr>
-                  <th style={th}>Era</th>
-                  <th style={th}>True-home gd</th>
-                  <th style={th}>Neutral gd</th>
-                  <th style={th}>Effect</th>
+                  <th scope="col" style={th}>Era</th>
+                  <th scope="col" style={th}>True-home gd</th>
+                  <th scope="col" style={th}>Neutral gd</th>
+                  <th scope="col" style={th}>Effect</th>
                 </tr>
               </thead>
               <tbody>
@@ -198,8 +198,8 @@ export default function SoccerHomeAdvantagePage() {
               </tbody>
             </table></FindingTableRegion>
           <p style={{ ...noteBox, marginTop: 16 }}>
-            The effect grew because the neutral-venue difference collapsed, not because true-home advantage rose -- true-
-            home goal diff is flat across both eras (0.6743 to 0.6745), while the neutral-venue goal diff fell from
+            The effect grew because the neutral-venue difference collapsed, not because true-home advantage rose: true-home
+            goal difference is flat across both eras (0.6743 to 0.6745), while the neutral-venue goal diff fell from
             0.4556 to 0.1760.
           </p>
         </section>
@@ -212,11 +212,11 @@ export default function SoccerHomeAdvantagePage() {
             <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 520 }}>
               <thead>
                 <tr>
-                  <th style={th}>Bucket</th>
-                  <th style={th}>n</th>
-                  <th style={th}>True-home gd</th>
-                  <th style={th}>Neutral gd</th>
-                  <th style={th}>Effect</th>
+                  <th scope="col" style={th}>Bucket</th>
+                  <th scope="col" style={th}>n</th>
+                  <th scope="col" style={th}>True-home gd</th>
+                  <th scope="col" style={th}>Neutral gd</th>
+                  <th scope="col" style={th}>Effect</th>
                 </tr>
               </thead>
               <tbody>

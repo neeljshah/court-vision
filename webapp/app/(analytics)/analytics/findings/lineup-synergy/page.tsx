@@ -92,12 +92,12 @@ function LineupTable({ title, rows, note }: { title: string; rows: LineupRow[]; 
         <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 760 }}>
           <thead>
             <tr>
-              <th style={th}>Rank</th>
-              <th style={th}>Five-man lineup</th>
-              <th style={th}>Min</th>
-              <th style={th}>Net per 48</th>
-              <th style={th}>Expected</th>
-              <th style={th}>Synergy</th>
+              <th scope="col" style={th}>Rank</th>
+              <th scope="col" style={th}>Five-man lineup</th>
+              <th scope="col" style={th}>Min</th>
+              <th scope="col" style={th}>Net per 48</th>
+              <th scope="col" style={th}>Expected</th>
+              <th scope="col" style={th}>Synergy</th>
             </tr>
           </thead>
           <tbody>

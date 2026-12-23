@@ -93,11 +93,11 @@ export default function TennisFindingsPage() {
             <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 620 }}>
               <thead>
                 <tr>
-                  <th style={th}>Claim</th>
-                  <th style={th}>Verdict</th>
-                  <th style={th}>n</th>
-                  <th style={th}>Effect</th>
-                  <th style={th}>Corpus</th>
+                  <th scope="col" style={th}>Claim</th>
+                  <th scope="col" style={th}>Verdict</th>
+                  <th scope="col" style={th}>n</th>
+                  <th scope="col" style={th}>Effect</th>
+                  <th scope="col" style={th}>Corpus</th>
                 </tr>
               </thead>
               <tbody>

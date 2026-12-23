@@ -64,7 +64,7 @@ function OozTable({ rows, headLabel }: { rows: NamedRate[]; headLabel: string })
       <p style={boardHead}>{headLabel}</p>
       <FindingTableRegion label="Published measurements" style={tableWrap}>
         <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 280 }}>
-          <thead><tr><th style={th}>Name</th><th style={th}>OOZ strike rate</th><th style={th}>n</th></tr></thead>
+          <thead><tr><th scope="col" style={th}>Name</th><th scope="col" style={th}>OOZ strike rate</th><th scope="col" style={th}>n</th></tr></thead>
           <tbody>
             {rows.map((r, i) => (
               <tr key={`${r.name}-${i}`}>
@@ -124,7 +124,7 @@ export default function MlbLeaderboardsPage() {
           {platoon_splits.floor ? <p style={floorNote}>floor: {platoon_splits.floor} &middot; n_qualified {platoon_splits.n_qualified.toLocaleString()}</p> : null}
           <FindingTableRegion label="Published split measurements" style={{ ...tableWrap, marginTop: 12 }}>
             <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 600 }}>
-              <thead><tr><th style={th}>Batter</th><th style={th}>vs LHP</th><th style={th}>vs RHP</th><th style={th}>Delta</th><th style={th}>PA (L/R)</th></tr></thead>
+              <thead><tr><th scope="col" style={th}>Batter</th><th scope="col" style={th}>vs LHP</th><th scope="col" style={th}>vs RHP</th><th scope="col" style={th}>Delta</th><th scope="col" style={th}>PA (L/R)</th></tr></thead>
               <tbody>
                 {platoon_splits.top.map((r, i) => (
                   <tr key={`${r.name}-${i}`}>
