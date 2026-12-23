@@ -1,7 +1,7 @@
 {
   "as_of": "2026-07-23",
   "measurement": {
-    "identity": "Out-of-sample in-game win-probability calibration, split into static, score-only, and combined arms."
+    "identity": "Out-of-sample in-game win-probability calibration against a static pregame prior, not the market, split into static, score-only, and combined arms."
   },
   "arms": [
     {

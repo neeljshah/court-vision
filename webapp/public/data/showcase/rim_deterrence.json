@@ -3,7 +3,7 @@
  "generated_at": "2026-07-25T04:12:47.517923+00:00",
  "descriptive_only": true,
  "edge_claimed": false,
- "headline": "Who makes opponents stop attacking the rim: a transparent on/off rim-deterrence leaderboard -- and the eye test agrees.",
+ "headline": "Opponents' share of shots at the rim with each player on and off the court, for players with at least 500 on-court minutes. Teammates and scheme are part of every number.",
  "method": "On/off split from the real NBA zone shot-mix cache: for each player, compare the opponent's share of field-goal attempts taken at the rim while the player is on court vs off court, floored at 500 on-court minutes, ranked ascending by the on-minus-off delta.",
  "metric_definition": "rim frequency deterrence delta = rim_share_allowed_on - rim_share_allowed_off; negative means the opponent attacks the rim less often with the player on the floor.",
  "seasons": [

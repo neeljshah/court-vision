@@ -5,7 +5,7 @@
   "floors": "n>=30 rows/grain for a BSS; climatology=const sport base rate; edge_claimed=False",
   "source_artifact": "data/cache/ingame_grade_joined/{mlb,soccer_intl}/*.jsonl (mlb_clean dup excluded)",
   "generated_at": "2026-09-16T22:17:01.245611+00:00",
-  "honest_note": "BSS vs market is near or below 0 across sports and checkpoints -- the model does not beat the closing reference forecast's Brier. That null result is the POINT of this exhibit, not a defect. BSS vs climatology is positive in MLB (model 0.3327, market 0.3957), which is expected for in-game win probability and is NOT an advantage; in the small soccer corpus it is negative (model -0.8569, market -0.0898). Truth source: docs/JOB_EVIDENCE_PACKET.md.",
+  "honest_note": "BSS vs market is near or below 0 across sports and checkpoints -- the model does not beat the live market price's Brier. That null result is the POINT of this exhibit, not a defect. BSS vs climatology is positive in MLB (model 0.3327, market 0.3957), which is expected for in-game win probability and is NOT an advantage; in the small soccer corpus it is negative (model -0.8569, market -0.0898). Truth source: docs/JOB_EVIDENCE_PACKET.md.",
   "sports": {
     "mlb": {
       "n_rows": 27351,
@@ -143,7 +143,7 @@
       }
     }
   },
-  "verdict": "mlb: BSS(model vs market) in [-0.113, -0.092] -- model does not beat the closing reference forecast; BSS(model vs climatology) in [+0.081, +0.621] (BSS>0 means it beats that baseline). soccer_intl: BSS(model vs market) in [-1.171, -0.469] -- model does not beat the closing reference forecast; BSS(model vs climatology) in [-1.088, -0.342] (BSS>0 means it beats that baseline).",
+  "verdict": "mlb: BSS(model vs market) in [-0.113, -0.092] -- model does not beat the live market price; BSS(model vs climatology) in [+0.081, +0.621] (BSS>0 means it beats that baseline). soccer_intl: BSS(model vs market) in [-1.171, -0.469] -- model does not beat the live market price; BSS(model vs climatology) in [-1.088, -0.342] (BSS>0 means it beats that baseline).",
   "plot_written": true,
   "as_of": "2026-09-16",
   "corpus": "data/cache/ingame_grade_joined/{mlb_segmented,soccer_intl_segmented}"

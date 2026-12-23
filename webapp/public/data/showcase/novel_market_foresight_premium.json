@@ -298,14 +298,14 @@
    "mfp_delta_last_minus_first": 0.8082
   }
  },
- "headline": "mlb: MFP rises from 0.05 to 0.41 over the game (mean 0.15); soccer_intl: MFP rises from 0.68 to 1.49 over the game (mean 0.92)",
+ "headline": "MLB: MFP is 0.05 in the 1st inning and 0.02 in the 9th, with no steady rise (mean 0.15 over ten checkpoints). International soccer: 0.68 at kickoff and 1.49 at minute 90, on 27 games (mean 0.92)",
  "index_card": {
   "stat_name": "Market Foresight Premium",
   "abbrev": "MFP",
   "module": "novel_market_foresight_premium",
   "formula": "MFP(t) = ((naive-market)/naive - (naive-model)/naive) / max(entropy_market_bits, 0.15)",
   "prior_art_verdict": "INCREMENTAL",
-  "headline": "mlb: MFP rises from 0.05 to 0.41 over the game (mean 0.15); soccer_intl: MFP rises from 0.68 to 1.49 over the game (mean 0.92)",
+  "headline": "MLB: MFP is 0.05 in the 1st inning and 0.02 in the 9th, with no steady rise (mean 0.15 over ten checkpoints). International soccer: 0.68 at kickoff and 1.49 at minute 90, on 27 games (mean 0.92)",
   "edge_claimed": false,
   "source_artifacts": [
    "scripts/platformkit/analytics_showcase/out/info_arrival_curve.json",

@@ -69,7 +69,7 @@
     },
     "note": "Span of daily line_history files actually consumed. Counts (n_move_pairs, snapshots) are dense sampling INSIDE this window, not a long history."
    },
-   "window_caption": "Measured over 2026-06-18 to 2026-07-17 (30 days of scraped line history, 175 daily files) -- a short window, not a season. The move-pair counts are dense snapshots inside it.",
+   "window_caption": "Measured over 2026-06-18 to 2026-07-17 (30 days of scraped line history, 175 daily files) -- a short window, not a season. The move-pair counts are dense snapshots inside it, taken from far fewer price series: 5,794 for MLB and 160 for the NBA, whose window starts after the regular season.",
    "source_artifacts": [
     "scripts/platformkit/analytics_showcase/out/micro_absorption.json"
    ],
@@ -84,7 +84,7 @@
    "module": "novel_live_clock_fraction",
    "formula": "LCF = decided_clockfrac_median at the non-masked threshold whose decided_frac_of_games is closest to 0.50 (higher = contested later).",
    "prior_art_verdict": "INCREMENTAL_NOVEL",
-   "headline": "mlb stays contested later (LCF 0.833) than soccer_intl (LCF 0.748). (nba comeback-rate cross-check 0.0146)",
+   "headline": "mlb stays contested later (LCF 0.737) than soccer_intl (LCF 0.599). (nba comeback-rate cross-check 0.0146)",
    "edge_claimed": false,
    "source_artifacts": [
     "scripts/platformkit/analytics_showcase/out/blowout_dynamics.json",
@@ -118,7 +118,7 @@
    "module": "novel_market_foresight_premium",
    "formula": "MFP(t) = ((naive-market)/naive - (naive-model)/naive) / max(entropy_market_bits, 0.15)",
    "prior_art_verdict": "INCREMENTAL",
-   "headline": "mlb: MFP rises from 0.06 to 0.24 over the game (mean 0.25); soccer_intl: MFP rises from 0.64 to 1.71 over the game (mean 0.92)",
+   "headline": "MLB: MFP is 0.05 in the 1st inning and 0.02 in the 9th, with no steady rise (mean 0.15 over ten checkpoints). International soccer: 0.68 at kickoff and 1.49 at minute 90, on 27 games (mean 0.92)",
    "edge_claimed": false,
    "source_artifacts": [
     "scripts/platformkit/analytics_showcase/out/info_arrival_curve.json",
@@ -135,7 +135,7 @@
    "module": "novel_overreaction_harvest_gap",
    "formula": "OHG = (n-weighted mean |moved_to - outcome| over {3-6pt,6-10pt,10pt+}) * (0.5 - model_closer_rate at >=.10 disagreement).",
    "prior_art_verdict": "NOVEL_SELF_CRITICAL_CROSS",
-   "headline": "soccer_intl: overshoot 0.286 but model matches or improves on the reference only 22% of the time at max disagreement -> OHG 0.081 (a failure to harvest, not an advantage); mlb: overshoot 0.072 but model matches or improves on the reference only 38% of the time at max disagreement -> OHG 0.009 (a failure to harvest, not an advantage)",
+   "headline": "Under review: composed from revision 1 inputs that are now withdrawn, and not yet recomposed. soccer_intl: overshoot 0.286 but model matches or improves on the reference only 22% of the time at max disagreement -> OHG 0.081 (a failure to harvest, not an advantage); mlb: overshoot 0.072 but model matches or improves on the reference only 38% of the time at max disagreement -> OHG 0.009 (a failure to harvest, not an advantage)",
    "edge_claimed": false,
    "is_honest_null": true,
    "source_artifacts": [
@@ -152,7 +152,7 @@
    "module": "novel_pitch_repeat_excess",
    "formula": "excess = mean over adjacent pairs of 1{type == previous type} minus (n(pitcher, count, previous type) - 1{type == previous type}) / (n(pitcher, count) - 1), by count class, raw count, previous pitch family, pitcher.",
    "prior_art_verdict": "INCREMENTAL",
-   "prior_art_citation": "Pitch-to-pitch sequencing is well travelled: transition matrices of P(next type | previous type) are standard, and this repository already publishes one per count-leverage class in pitch_sequencing. What is added here is the baseline. A league transition matrix cannot say whether a repeat is frequent because the pitcher throws that pitch often or because he repeats it; the excess measured here subtracts that pitcher's own mix at that count with the destination pitch left out, so the two are separated. The outcome half is then measured on the same pairs with game-cluster intervals, and two of the three preregistered directions are contradicted and published anyway.",
+   "prior_art_citation": "Pitch-to-pitch sequencing is well travelled: transition matrices of P(next type | previous type) are standard, and this repository already publishes one per count-leverage class in pitch_sequencing. What is added here is the baseline. A league transition matrix cannot say whether a repeat is frequent because the pitcher throws that pitch often or because he repeats it; the excess measured here subtracts that pitcher's own mix at that count with the destination pitch left out, so the two are separated. The outcome half is then measured on the same pairs with game-cluster intervals, and two of the three directions tested are contradicted and published anyway.",
    "source_artifacts": [
     "data/cache/statcast/statcast_fuller__2025.parquet",
     "data/cache/statcast/savant_full__2025.parquet"

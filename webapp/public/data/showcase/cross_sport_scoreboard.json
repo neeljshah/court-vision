@@ -229,7 +229,7 @@
  "skipped": [
   {
    "source": "scripts/platformkit/analytics_showcase/out/murphy_decomposition.json",
-   "reason": "murphy decomposition: full-season reliability/resolution gap per sport, no per-checkpoint CI -- not the same shape as the paired-delta scoreboard. verdict copied verbatim: mlb: model Brier 0.2377 is worse than market 0.2067 (gap=+0.0310); driven mainly by resolution (information, not fixable by recalibration) (reliability_gap=+0.0066, resolution_gap=-0.0235). soccer_intl: model Brier 0.2279 is worse than market 0.1427 (gap=+0.0852); driven mainly by resolution (information, not fixable by recalibration) (reliability_gap=+0.0394, resolution_gap=-0.0446)."
+   "reason": "murphy decomposition: full-season reliability/resolution gap per sport, no per-checkpoint CI -- not the same shape as the paired-delta scoreboard. verdict copied verbatim from its revision 2 (as of 2026-09-16; revision 1 is withdrawn): mlb: model Brier 0.1668 is worse than market 0.1510 (gap=+0.0158); driven mainly by resolution (information, not fixable by recalibration) (reliability_gap=+0.0022, resolution_gap=-0.0149). soccer_intl: model Brier 0.3325 is worse than market 0.1952 (gap=+0.1374); driven mainly by reliability (calibration, fixable) (reliability_gap=+0.1039, resolution_gap=-0.0325)."
   },
   {
    "source": "results/winprob_walk_forward_results.json",

@@ -198,7 +198,7 @@
   }
  ],
  "headline": "NBA completes half its pre-game line motion by 4.8h before the start; international soccer not until 2.7h before. Tennis and WNBA complete half more than 6h before the start.",
- "window_caption": "Measured over 2026-06-18 to 2026-07-17 (30 days of scraped line history, 175 daily files) -- a short window, not a season. The move-pair counts are dense snapshots inside it.",
+ "window_caption": "Measured over 2026-06-18 to 2026-07-17 (30 days of scraped line history, 175 daily files) -- a short window, not a season. The move-pair counts are dense snapshots inside it, taken from far fewer price series: 5,794 for MLB and 160 for the NBA, whose window starts after the regular season.",
  "index_card": {
   "stat_name": "Line Half-Life",
   "abbrev": "LHL",
@@ -264,7 +264,7 @@
    },
    "note": "Span of daily line_history files actually consumed. Counts (n_move_pairs, snapshots) are dense sampling INSIDE this window, not a long history."
   },
-  "window_caption": "Measured over 2026-06-18 to 2026-07-17 (30 days of scraped line history, 175 daily files) -- a short window, not a season. The move-pair counts are dense snapshots inside it.",
+  "window_caption": "Measured over 2026-06-18 to 2026-07-17 (30 days of scraped line history, 175 daily files) -- a short window, not a season. The move-pair counts are dense snapshots inside it, taken from far fewer price series: 5,794 for MLB and 160 for the NBA, whose window starts after the regular season.",
   "source_artifacts": [
    "scripts/platformkit/analytics_showcase/out/micro_absorption.json"
   ],
