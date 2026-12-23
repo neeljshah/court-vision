@@ -42,3 +42,4 @@
 .cc-anchor, .cc-class-section { scroll-margin-top: 100px; }
 .cc-class-section { margin-top: 52px; padding-top: 32px; border-top: 1px solid var(--rule-strong); }
 .cc-class-section > h2 { font-family: var(--font-display); font-size: clamp(26px, 4vw, 36px); color: var(--ink); font-weight: 500; }
+@media (pointer: coarse) { .cc-selector button { min-height: 44px; } }
