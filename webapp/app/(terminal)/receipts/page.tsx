@@ -15,6 +15,7 @@ import { join } from "node:path";
 import Link from "next/link";
 import { PRODUCT_NAME } from "@/lib/api";
 import { Panel, PanelHead, Num } from "@/components/ui/terminal";
+import { githubDoc } from "@/components/shell/nav";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 import { DELTA_HEADER, CELL_FLOOR, modelMinusMarketCell, underFloor } from "./ledger";
@@ -60,9 +61,10 @@ function loadReceipts(): ReceiptsJson | null {
 // Verdict -> ink. Honesty is the feature: losses (MARKET_SHARPER*) render
 // red, not hidden or softened; UNDERPOWERED (most rows) is neutral amber,
 // not green -- an underpowered result is not a win.
-// A MODEL_SHARPER read under the cell floor is neutral, not green.
+// A MODEL_SHARPER read under the cell floor, or a provisional one, is neutral, not green.
 function verdictClass(verdict: string, n: number | string): string {
   if (underFloor(verdict, n)) return "text-stale";
+  if (verdict === "MODEL_SHARPER_PROVISIONAL") return "text-muted-foreground";
   if (verdict.startsWith("MODEL_SHARPER")) return "text-up";
   if (verdict.startsWith("MARKET_SHARPER")) return "text-down";
   if (verdict === "UNDERPOWERED") return "text-stale";
@@ -73,7 +75,7 @@ export default function ReceiptsPage() {
   const data = loadReceipts();
 
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
       <header>
         <p className="microlabel">receipts / scoreboard</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
@@ -84,13 +86,15 @@ export default function ReceiptsPage() {
           (path cited per row) -- no number here is hand-typed. This ledger claims
           calibration/sharpness only, never a dollar edge, ROI, or bankroll result;
           verdicts include losses (MARKET_SHARPER_PROVISIONAL, UNDERPOWERED) exactly
-          as measured. Full history:{" "}
-          <span className="font-data text-foreground">RECEIPTS.md</span> in the repo
+          as measured. Every row is retrospective. MODEL_SHARPER_PROVISIONAL is a small-sample
+          diagnostic, not evidence of market outperformance; in the MLB in-game rows the market
+          price can be up to 10 minutes old. Full history:{" "}
+          <a className="font-data text-foreground underline" href={githubDoc("RECEIPTS.md")}>RECEIPTS.md</a> in the repo
           root.
         </p>
         <p className="mt-3 text-[11px] font-mono uppercase tracking-wide text-stale">
-          The live forward-measurement pod was stopped 2026-07-20 -- this is a static
-          snapshot, not a live feed. Batch date and generation time are shown below.
+          Archived ledger from July 2026, not updated since. The forward paper series that
+          started 2026-10-06 is a separate record, on the Desk page.
         </p>
       </header>
 
@@ -131,18 +135,18 @@ export default function ReceiptsPage() {
 
           <Panel>
             <PanelHead title="calibration ledger" asOf={data.generated_at} />
-            <div className="overflow-x-auto">
+            <div role="region" aria-label="Calibration ledger" tabIndex={0} className="overflow-x-auto">
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-border text-left">
-                    <th className="microlabel px-3 py-1.5">sport/market</th>
-                    <th className="microlabel px-3 py-1.5">checkpoint</th>
-                    <th className="microlabel px-3 py-1.5">model</th>
-                    <th className="microlabel px-3 py-1.5">market</th>
-                    <th className="microlabel px-3 py-1.5">{DELTA_HEADER}</th>
-                    <th className="microlabel px-3 py-1.5 text-right">n</th>
-                    <th className="microlabel px-3 py-1.5">verdict</th>
-                    <th className="microlabel px-3 py-1.5">source</th>
+                    <th scope="col" className="microlabel px-3 py-1.5">sport/market</th>
+                    <th scope="col" className="microlabel px-3 py-1.5">checkpoint</th>
+                    <th scope="col" className="microlabel px-3 py-1.5">model</th>
+                    <th scope="col" className="microlabel px-3 py-1.5">market</th>
+                    <th scope="col" className="microlabel px-3 py-1.5">{DELTA_HEADER}</th>
+                    <th scope="col" className="microlabel px-3 py-1.5 text-right">n</th>
+                    <th scope="col" className="microlabel px-3 py-1.5">verdict</th>
+                    <th scope="col" className="microlabel px-3 py-1.5">source</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -168,7 +172,7 @@ export default function ReceiptsPage() {
                           <span data-role="qualifier" title={r.verdict}>cannot tell (n below the {CELL_FLOOR}-game floor)</span>
                         ) : r.verdict}
                       </td>
-                      <td className="px-3 py-1.5 font-data text-[11px] text-faint">{r.src}</td>
+                      <td className="px-3 py-1.5 font-data text-[11px] text-faint"><a className="underline" href={githubDoc(r.src)}>{r.src}</a></td>
                     </tr>
                   ))}
                 </tbody>
@@ -182,6 +186,6 @@ export default function ReceiptsPage() {
           </Panel>
         </>
       )}
-    </main>
+    </div>
   );
 }

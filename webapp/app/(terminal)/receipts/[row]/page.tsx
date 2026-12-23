@@ -18,6 +18,8 @@ import { MurphyBars } from "@/components/charts/MurphyBars";
 import { ReliabilityBins } from "@/components/charts/ReliabilityBins";
 import { loadArtifact, receiptChip, type Artifact } from "@/lib/showcase.server";
 import { receiptMeta } from "@/lib/seo/families";
+import { githubDoc } from "@/components/shell/nav";
+import { DELTA_HEADER, modelMinusMarketCell } from "../ledger";
 
 type ReceiptRow = {
   sport_market: string;
@@ -141,11 +143,11 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
         <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 font-data text-[12px] sm:grid-cols-4">
           <div><dt className="microlabel">model</dt><dd className="tabular">{r.model}</dd></div>
           <div><dt className="microlabel">market</dt><dd className="tabular">{r.market}</dd></div>
-          <div><dt className="microlabel">delta (95% ci)</dt><dd className="tabular">{r.delta_ci}</dd></div>
+          <div><dt className="microlabel">{DELTA_HEADER}</dt><dd className="tabular">{modelMinusMarketCell(r.delta_ci)}</dd></div>
           <div><dt className="microlabel">n</dt><dd className="tabular"><Num>{r.n}</Num></dd></div>
         </dl>
         <p className="mt-2 break-words text-[11px] font-mono uppercase tracking-wide text-stale">
-          verdict {r.verdict} -- source {r.src}
+          verdict {r.verdict} -- source <a className="underline" href={githubDoc(r.src)}>{r.src}</a>
         </p>
       </header>
 
@@ -191,7 +193,7 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
               <ReliabilityBins bins={bins} />
               <p className="text-[11px] leading-snug text-faint">
                 Predicted probability (x) vs observed frequency (y) against the
-                perfect-calibration ideal (dashed). Amber = model, blue = market.
+                perfect-calibration ideal (thin grey dashed). Amber solid = model, blue dashed = market.
                 Hover a point for its bin count. Source: calibration_stability.json.
               </p>
             </div>
@@ -212,11 +214,11 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-border text-left">
-                    <th className="microlabel px-3 py-1.5">bin</th>
-                    <th className="microlabel px-3 py-1.5 text-right">n</th>
-                    <th className="microlabel px-3 py-1.5 text-right">gap</th>
-                    <th className="microlabel px-3 py-1.5">gap 95% ci</th>
-                    <th className="microlabel px-3 py-1.5">excludes 0?</th>
+                    <th scope="col" className="microlabel px-3 py-1.5">bin</th>
+                    <th scope="col" className="microlabel px-3 py-1.5 text-right">n</th>
+                    <th scope="col" className="microlabel px-3 py-1.5 text-right">gap</th>
+                    <th scope="col" className="microlabel px-3 py-1.5">gap 95% ci</th>
+                    <th scope="col" className="microlabel px-3 py-1.5">excludes 0?</th>
                   </tr>
                 </thead>
                 <tbody>
