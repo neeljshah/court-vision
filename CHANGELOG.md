@@ -10,7 +10,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 > break-even-minus-vig vs real closes (no dollar/ROI edge is claimed; the "assists
 > ~+4–5% durable edge" cited in historical entries below was itself RETRACTED
 > 2026-07-21 as regime-dependent), leak-free endQ3 Brier ~0.141, and the +54% is an
-> L5-proxy ceiling — not realized edge. These historical entries are kept as an honest
+> L5-proxy ceiling — not realized edge. No other ROI, beat-rate or CLV figure in the entries below
+> is a current result or an expectation, whether it was graded on proxy lines, measured on one
+> window of real closes, or projected. These historical entries are kept as an honest
 > record of what was claimed when. Full account: [docs/JOB_EVIDENCE_PACKET.md](docs/JOB_EVIDENCE_PACKET.md).
 
 ## [0.20.0] - 2026-12-14 -- Football tracking work sample
@@ -55,14 +57,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - **LLM-free signal-discovery loop** (`src/loop/discovery.py`): enumerates feature transforms → cheap screen → honest walk-forward gate decides ship/reject without LLM involvement. Wired into orchestrator behind `CV_LOOP_DISCOVERY` flag (default OFF). On current point-feature surface, correctly REJECTs (ceiling confirmed). Real value is joint/in-game/freshness frontier.
 - **LLM scheme-prior layer** (`src/sim/scheme_prior.py`, flag `CV_LLM_SCHEME`, default OFF): LLM emits bounded multipliers on existing sim knobs; sim computes all numbers. REJECTED for the betting number (leak-free scheme signal redundant with sim: corr-with-residual +0.005, p=0.87). Ships as scouting-only.
 - **Full-market intelligence stack** (`scripts/team_system/market_intelligence.py`): one sim → 372 markets (every stat/combo/DD/TD/longshot). `CV_MIN_VAR` layer validated (rank-remap fixes median shift; cross-season data confirms).
-- **Full-season walk-forward backtest** (`project_season_backtest_2026-06-10`): truncation-invariance proven; well-calibrated (Brier 0.208 vs close 0.198) but does not beat the close. Spread/total pregame CLV ≈ 0. Cleanest market-efficiency proof to date.
+- **Full-season walk-forward backtest** (`project_season_backtest_2026-06-10`): truncation-invariance proven; well-calibrated (Brier 0.208 vs close 0.198; corrected 2026-09-14: no artifact, the pair did not reproduce) but does not beat the close. Spread/total pregame CLV ≈ 0. Cleanest market-efficiency proof to date.
 - **PBP replay validation harness** (`scripts/team_system/pbp_replay.py`): replays any game's play-by-play through the in-game projector; RMSE+bias scored per player and pooled. 257 brain tests green.
 
 ### Validated (honest discipline)
 - Markets are efficient: pregame spread/total CLV explains 0.13%/0.29% of line movement; correlation with outcome 0.001.
 - Every candidate edge was ultimately rejected or retracted by the gates; the strongest (assists ~+4-5% ROI) was RETRACTED 2026-07-21 as regime-dependent. No ROI/dollar edge is claimed anywhere.
 - In-game win-prob Brier 0.34–0.40 (Q1–Q3): coin-flip territory — no in-game edge on current architecture.
-- Zero real money placed; first real CLV reading October 2026.
+- Zero real money placed; first real CLV reading October 2026 (update: no reading exists as of 2026-10-23, [packet section 5](docs/JOB_EVIDENCE_PACKET.md)).
 
 ### Retracted (documented, not buried)
 - +18.38% pre-game ROI: market-follow grading artifact
@@ -70,7 +72,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - +54% in-play ROI: L5-proxy ceiling, not realized edge
 - assists ~+4-5% ROI "durable edge": regime-dependent (broke in playoffs); retracted 2026-07-21
 
-## [Unreleased]
+## [Untagged] - 2026-06 to 2026-07 -- Proof Room and claims engine
 
 ### Shipped
 - **Proof Room snapshot exporter** (`scripts/platformkit/showcase/`, commit `f390b5a1`): 8 receipt-backed rooms driven off a `SPEC.md` contract, fail-closed honesty lint. Bundle verified 11/11 lint-clean on real data (45/45 fleet, 29.2M odds ticks, 21,201 cards, 102,847 fact claims with a 715-sample/689-verified split; in-game hero cites `docs/JOB_EVIDENCE_PACKET.md` numbers, not new ones).
@@ -105,7 +107,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - **Calibration honesty check**: predicted-EV deciles map ±5% to realized return (decile 1: −0.890 pred / −0.884 real; decile 9: +0.799 pred / +0.794 real).
 
 ### Caveats
-- The +54.57% ROI uses an **L5 line proxy**, not real Pinnacle closing lines. It is a model-quality ceiling, not a deployment forecast, and no realized-ROI estimate is quoted — nothing counts until it is graded against real closing lines. First real closing-line CLV reading begins October 2026.
+- The +54.57% ROI uses an **L5 line proxy**, not real Pinnacle closing lines. It is a model-quality ceiling, not a deployment forecast, and no realized-ROI estimate is quoted — nothing counts until it is graded against real closing lines. First real closing-line CLV reading begins October 2026 (update: no reading exists as of 2026-10-23).
 
 ### Verified
 - 63/63 in-play tests pass (shadow logger, settlement, snapshot replay, calibration, daily ROI, decision engine gates).
@@ -119,7 +121,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## [0.16.0] - 2026-05-26 — Gate 1 real-Vegas validation (multi-season)
 
 ### Added
-- **Real-Vegas Gate 1 — 2024 playoffs** (4,337 bets, +4.19% ROI on L10 baseline vs DK/FD/MGM/BetRivers closing lines from reisneriv/NBA_Player_Props). Script: `scripts/run_gate1_playoffs2024.py`.
+- **Real-Vegas Gate 1 — 2024 playoffs** (4,337 bets, +4.19% ROI on L10 baseline vs DK/FD/MGM/BetRivers closing lines from reisneriv/NBA_Player_Props; superseded: one window, not a current result, see the note at the top of this file). Script: `scripts/run_gate1_playoffs2024.py`.
 - **Real-Vegas Gate 1 — 2025-26 regular season** (4,210 bets vs DK/FD/MGM closes from benashkar/nba_gambling, walk-forward prod-stack OOF predictor). Beat rate 54.37%, AST +7.22% ROI (60.25% beat) and FG3M +0.34% ROI (58.37% beat) were read as edges at the time (RETRACTED 2026-07-21 as regime-dependent; see the retraction note at the top of this file); PTS/REB lose to vig at sharp closes. Scripts: `scripts/run_gate1_2025_26_prod.py` (prod-stack) + `scripts/run_gate1_2025_26.py` (L10 baseline for comparison).
 - **NBA Stats game_id → date lookup** in `scripts/run_gate1.py` via `season_games_*.json` (NBA Stats format games can now join to date-keyed residuals).
 - **Synthetic CLV mode** in `scripts/run_gate1.py` (`--mode ledger --audit-only`) reads `pnl_ledger_clv_synthetic.csv` directly.
@@ -172,7 +174,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ### Measured (in-play system, 550-game retro)
 - **endQ3 MAE vs pre-game**: PTS 2.46 (-47%) | REB 1.00 (-47%) | AST 0.68 (-50%) | FG3M 0.42 (-53%) | STL 0.32 (-55%) | BLK 0.20 (-55%) | TOV 0.45 (-50%) — 7/7 stats win.
-- **In-play betting ROI vs L5 proxy**: 7/7 stats win at threshold 1.0, ROI 0.70-0.89.
+- **In-play betting ROI vs L5 proxy**: 7/7 stats win at threshold 1.0, ROI 0.70-0.89 (superseded: proxy line, not real closes; not a current result, see the note at the top of this file).
 - RunPod RERUN (2026-05-25) confirms retro_inplay_mae_v2 5/5 win on 46 dated-model games (`2bad1fca`).
 - RunPod pytest: 2,661 passed, ~26 failed (failures are tracking-suite + transient pyarrow-missing — not prediction-critical).
 
@@ -191,7 +193,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
   - `scripts/predict_player.py` — single player vs single opponent, 7 stats with q10..q90 intervals + L5/L10 baselines + bet recommendation when |edge| > 0.5.
   - `scripts/predict_slate.py` — every rostered player in every game on a given date, sorted by predicted PTS. Works around `scoreboardv2` nba_api bug (raw HTTP + manual GameHeader parsing).
   - `scripts/compare_to_lines.py` — paste sportsbook lines CSV, get ranked EV + Kelly stakes using calibrated quantile probabilities.
-- **Backtest harness**: `scripts/betting_backtest.py` (vs L5 line proxy) and `scripts/betting_backtest_smart_line.py` (vs L5 × opp_def × home_adj). Model wins 25-32% ROI on selective bets vs smart line. Real sportsbook closes are sharper; realistic expected ROI is ~10-20% post-vig.
+- **Backtest harness**: `scripts/betting_backtest.py` (vs L5 line proxy) and `scripts/betting_backtest_smart_line.py` (vs L5 × opp_def × home_adj). Model wins 25-32% ROI on selective bets vs smart line. Real sportsbook closes are sharper; ~~realistic expected ROI is ~10-20% post-vig~~ (WITHDRAWN: graded on proxy lines; it did not hold against real closing lines).
 - **5-way NNLS WinProb stack** (XGB + LGB + LR + 5-seed MLP + GaussianNB) replacing single XGBClassifier. NNLS weights interpretable per-fold.
 - Walk-forward harnesses (`scripts/prop_pergame_walk_forward.py`) — every shipped change must clear 4/4 WF folds AND production single-split MAE strictly down.
 - Dormant infra: synergy/hustle parquets, prior-season tracking, officials crew features, advanced boxscore v3, rest/travel parquet. All wired and tested; none shipped to production because walk-forward regressed.
@@ -223,7 +225,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ### Measured (cycle-40 production, walk-forward + production single-split)
 - 99,818 player-game rows (gamelog_full converter pulled in 4× more rows than the trainer was previously reading).
 - Coverage_80 on calibrated intervals: 0.74-0.78 across stats (target 0.80).
-- Betting backtest vs smart-line proxy: every stat +15-32% ROI at +0.5 edge threshold.
+- Betting backtest vs smart-line proxy: every stat +15-32% ROI at +0.5 edge threshold (superseded: proxy line, not real closes; not a current result, see the note at the top of this file).
 
 ## [0.13.5] - 2026-04-21
 
@@ -250,12 +252,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - CV games ingested: 29 usable (9 CLEAN + 20 PARTIAL) of 75 attempted (target: 80 CLEAN)
 
 ### Projected (gated on paper-trading gate ≥50 settled bets — _not yet measured_)
-- CLV +14 bps/bet vs Pinnacle Shin-devigged close — backtested edge model
-- Realized ROI +3.8% on 1u-Kelly-fractional — dependent on fill prices and book limits
+- ~~CLV +14 bps/bet vs Pinnacle Shin-devigged close~~ (an April 2026 projection, not a result; withdrawn, see [docs/JOB_EVIDENCE_PACKET.md](docs/JOB_EVIDENCE_PACKET.md))
+- ~~ROI +3.8% on 1u-Kelly-fractional~~ (an April 2026 projection, not a result; withdrawn, same reference)
 - No live bets placed; paper-trading harness in flight (Phase 3)
 
-[0.15.0]: https://github.com/neeljshah/court-vision/releases/tag/v0.15.0
-[0.14.0]: https://github.com/neeljshah/court-vision/releases/tag/v0.14.0
+[0.20.0]: https://github.com/neeljshah/court-vision/releases/tag/v0.20.0
+[0.19.0]: https://github.com/neeljshah/court-vision/releases/tag/v0.19.0
 [0.13.5]: https://github.com/neeljshah/court-vision/releases/tag/v0.13.5
 
 ---
