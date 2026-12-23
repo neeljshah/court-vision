@@ -35,7 +35,9 @@ function isKxTicker(s: string): boolean {
 // KX<LEAGUE>GAME-<YY><MON><DD><HHMM><AWAY3><HOME3>
 //   KXMLBGAME-26JUL181510CINCOL -> "CIN @ COL"   (26 JUL 18, 15:10, CIN@COL)
 // After "GAME-": YY(2) + MON(3 letters) + DDHHMM(6 digits) + AWAY3 + HOME3.
-function decodeKx(t: string): string {
+function decodeKx(ticker: string): string {
+  // A market ticker is the event ticker plus "-<side>" (KXNBAGAME-26OCT08ATLSAS-ATL): drop the side.
+  const t = ticker.replace(/^([^-]+-[^-]+)-[^-]+$/, "$1");
   // GAME/TOTAL/SPREAD series all share <date><HHMM?><teamblob> tails; time is
   // optional (some tickers omit it) and team codes are 2-3 letters each, so
   // the blob is 4-6 letters. 6 letters -> unambiguous 3+3; other lengths are

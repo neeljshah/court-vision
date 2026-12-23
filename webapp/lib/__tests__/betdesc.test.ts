@@ -11,6 +11,11 @@ describe("humanizeMatchup -- KX tickers never leak", () => {
     expect(humanizeMatchup("KXMLBGAME-26JUL181510CINCOL")).toBe("CIN @ COL");
   });
 
+  it("drops the trailing side of a market ticker and names the game", () => {
+    expect(humanizeMatchup("KXNBAGAME-26OCT08ATLSAS-ATL")).toBe("ATL @ SAS");
+    expect(humanizeMatchup("KXMLBGAME-26OCT072000TBNYY-NYY")).toBe("TBNYY");
+  });
+
   it("decodes a KXWCGAME ticker the same way", () => {
     // KX<LEAGUE>GAME-<YY><MON><DD><HHMM><AWAY3><HOME3>
     expect(humanizeMatchup("KXWCGAME-26JUL181000ARGFRA")).toBe("ARG @ FRA");
