@@ -1149,7 +1149,7 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "No data. The measured corpora are NBA, MLB, soccer and tennis; neither NFL nor NHL has a graded calibration or market-comparison result to report.",
+    "answer": "No data. The measured corpora are NBA, MLB, soccer and tennis; NHL is not covered, and the few NFL games scored on the paper desk are below its 30-game floor, so there is no calibration or market-comparison result to report for either.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
     "as_of": "unknown"
    },
