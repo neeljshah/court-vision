@@ -27,11 +27,11 @@
         },
         {
           "type": "p",
-          "text": "The site publishes charts, module pages, inspectors and findings. Each of those answers a narrow question well and none of them explains, at length, how a measurement was taken and what it does not cover. A paper is the place for that. It is a short method note, between about 1,500 and 2,500 words, with a fixed shape: question, data, method, results, robustness, limitations, and how to read the result on the rest of the site."
+          "text": "The site publishes charts, module pages, inspectors and findings. Each of those answers a narrow question well and none of them explains how a measurement was taken and what it does not cover. A paper is the place for that. It is a short method note, between about 1,500 and 2,500 words, with a fixed shape: question, data, method, results, robustness, limitations, and how to read the result on the rest of the site."
         },
         {
           "type": "p",
-          "text": "What can a reader assume when they open one of these papers? The answer is a contract with five clauses, and the rest of this note demonstrates each one against artifacts that are already committed to the repository."
+          "text": "What can a reader assume when opening one of these papers? The answer is a contract with five clauses, and the rest of this note demonstrates each one against artifacts already committed to the repository."
         },
         {
           "type": "list",
@@ -51,7 +51,7 @@
         {
           "type": "callout",
           "label": "Correction",
-          "text": "2026-12-22: the market reference was misnamed as the closing price. No number changed."
+          "text": "2026-12-22: the market reference was misnamed as the closing price. Three miscounted lists are fixed. No number changed."
         }
       ]
     },
@@ -69,7 +69,7 @@
         },
         {
           "type": "p",
-          "text": "One definition is worth stating before any figure is read. A tick is one forecast observation inside a game, and a game contributes many ticks. State_conditioned_calibration.json records n_records of 27,351 for MLB across n_files of 178, with n_skipped_no_state_field of 668 records that carried no usable state field and were dropped. Ticks inside one game are not independent observations, which is why the interval method described below resamples games rather than ticks."
+          "text": "A tick is one forecast observation inside a game, and a game contributes many ticks. State_conditioned_calibration.json records n_records of 27,351 for MLB across n_files of 178, with n_skipped_no_state_field of 668 records that carried no usable state field and were dropped. Ticks inside one game are not independent observations, which is why the interval method below resamples games rather than ticks."
         },
         {
           "type": "p",
@@ -166,7 +166,7 @@
               "-0.1475 to 0.1340"
             ]
           ],
-          "note": "Source: calibration_stability.json, sports.mlb.sides.model_prob.bins. The first row excludes zero; the other three do not."
+          "note": "Source: calibration_stability.json, sports.mlb.sides.model_prob.bins. Four of ten eligible bins are shown. The first excludes zero; the other three do not. Bins 0.1 to 0.2 and 0.8 to 0.9, not shown, also exclude zero."
         },
         {
           "type": "p",
@@ -200,8 +200,7 @@
           "items": [
             "A rerun of calibration_stability.json on a later corpus that records an MLB model Brier at or below the market-reference Brier, with the same cluster-bootstrap settings, would overturn the direction.",
             "An interval published for state_conditioned_calibration.json that covered zero for the difference between the two n-weighted calibration errors would remove the second artifact from the argument entirely.",
-            "A grouping in which the model's significant-bin count fell to zero while the reference's rose would reverse the bin-count reading, which is currently 3 of 10 against 0 of 10 for MLB.",
-            "The 2026-09-16 rebuild is a worked example of that third clause: individual bins moved enough to change which ones excluded zero, while the direction of the whole-curve reading held."
+            "A grouping in which the model's significant-bin count fell to zero while the reference's rose would reverse the bin-count reading, which is currently 3 of 10 against 0 of 10 for MLB. The 2026-09-16 rebuild is a worked example: individual bins moved enough to change which ones excluded zero, while the direction of the whole-curve reading held."
           ]
         },
         {
@@ -216,7 +215,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The evidence here is weaker than the two artifacts might suggest at first reading, in four specific ways."
+          "text": "The evidence here is weaker than the two artifacts might suggest at first reading, in five specific ways."
         },
         {
           "type": "list",
@@ -245,7 +244,7 @@
         },
         {
           "type": "p",
-          "text": "Two habits make the section useful. First, read the denominator before the rate: a calibration error of 0.0291 over 820 records is a different object from one over 5,754 records, and the papers always print both. Second, read the limitations section before quoting a paper elsewhere, because that is where each paper records the comparison it is not entitled to make. Third, check the revision callout before quoting a number, because a figure withdrawn in revision 1 may still be circulating elsewhere."
+          "text": "Three habits make the section useful. First, read the denominator before the rate: a calibration error of 0.0291 over 820 records is a different object from one over 5,754 records, and the papers always print both. Second, read the limitations section before quoting a paper elsewhere, because that is where each paper records the comparison it is not entitled to make. Third, check the revision callout before quoting a number, because a figure withdrawn in revision 1 may still be circulating elsewhere."
         },
         {
           "type": "p",

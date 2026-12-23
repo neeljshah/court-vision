@@ -39,7 +39,7 @@
         {
           "type": "callout",
           "label": "Correction",
-          "text": "2026-12-22: earlier versions named the in-game market reference as the devigged closing price. It is the venue's in-play price on the same tick. They also called a strongly positive skill score against climatology the expected result for any in-game forecast; on soccer_intl that score is negative. They also said the cause of the soccer remainders could not be identified; most of each comes from scoring draws as 0.5. No published number changed."
+          "text": "2026-12-22: earlier versions named the in-game market reference as the devigged closing price. It is the venue's in-play price on the same tick. They also called a strongly positive skill score against climatology the expected result for any in-game forecast; on soccer_intl that score is negative. They also said the cause of the soccer remainders could not be identified; most of each comes from scoring draws as 0.5. The halving of those remainders between revisions was put down to a smaller population; it follows the fall in the draw share. No published number changed."
         }
       ]
     },
@@ -49,7 +49,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "murphy_decomposition.json stores one object per sport under sports.<sport>, each with a model_prob block and a market_prob block. Each block carries n (rows scored), brier (the directly computed mean squared error against the 0/1 outcome), reliability, resolution, uncertainty, and reconstructed_brier -- the file's own reconstruction of the Brier from its 10 probability bins. Its method field states the identity as 'Brier = reliability - resolution + uncertainty'. Its corpus field now names the re-segmented tick paths, data/cache/ingame_grade_joined/{mlb_segmented,soccer_intl_segmented}."
+          "text": "murphy_decomposition.json stores one object per sport under sports.<sport>, each with a model_prob block and a market_prob block. Each block carries n (rows scored), brier (the directly computed mean squared error against the outcome, which is 0 or 1 except that a drawn soccer game is scored as 0.5), reliability, resolution, uncertainty, and reconstructed_brier -- the file's own reconstruction of the Brier from its 10 probability bins. Its method field states the identity as 'Brier = reliability - resolution + uncertainty'. Its corpus field now names the re-segmented tick paths, data/cache/ingame_grade_joined/{mlb_segmented,soccer_intl_segmented}."
         },
         {
           "type": "callout",
@@ -174,7 +174,7 @@
         },
         {
           "type": "p",
-          "text": "What revision 1 reported here, for the record: on the joined corpus the MLB remainders were +0.000518 (model) and -0.000377 (market), and the soccer remainders were -0.065642 (model) and -0.066812 (market). Those four figures are withdrawn. The MLB model remainder has changed sign and the soccer pair has roughly halved, which is what a large reduction in the scored population does to a bin-level reconstruction, not evidence that the identity was repaired."
+          "text": "What revision 1 reported here, for the record: on the joined corpus the MLB remainders were +0.000518 (model) and -0.000377 (market), and the soccer remainders were -0.065642 (model) and -0.066812 (market). Those four figures are withdrawn. The MLB model remainder has changed sign. The soccer pair has roughly halved because the draw share of scored soccer ticks fell from 0.2615 to 0.1376 (mlb-ingame-regeneration.json), and draws scored as 0.5 are what most of that remainder is made of. Neither move is evidence that the identity was repaired."
         }
       ]
     },
@@ -276,7 +276,7 @@
           "type": "list",
           "items": [
             "If a wider MLB corpus (more than the current 27,351 rows) produced a materially larger remainder than the current -0.001568 (model) and -0.000250 (market), that would undercut trust in the 10-bin identity generally.",
-            "If a finer bin scheme closed soccer's roughly -0.035 remainders on both curves, the remainders would be a property of the binning; this file carries one bin count (10), so that test cannot be run here.",
+            "The draw explanation of soccer's roughly -0.035 remainders would fail if the remainders stayed that large after drawn games were left out. A finer bin scheme could only close the small part that does not come from draws; this file carries one bin count (10) and no draw-free split, so neither test can be run here.",
             "If the soccer model's reliability-above-resolution ordering (0.191982 against 0.038714) reversed once the corpus grew well past 4,265 rows, the current ordering would be a small-n artifact rather than a stable feature.",
             "The near-flat MLB BSS-vs-market profile would be falsified as a stable pattern if a later pull on an independently segmented corpus put one grain well clear of the others. The revision-1 profile was monotonic and steep, and that ordering did not survive segmentation."
           ]
