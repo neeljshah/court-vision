@@ -125,7 +125,7 @@ export function LiveExample() {
         <UncertaintyBar prob={prob} label="P(home win)" />
         <MarketSurfaceTable
           markets={markets}
-          caption="Market reference probabilities for this match, separate from the source forecast."
+          caption="Market figures here cover home and away only: the source carried no draw price, so they are normalised without the draw and cannot be compared with the three-way forecast above."
         />
         <p className="text-[11px] leading-relaxed text-muted-foreground">
           Forecasts and market references come from separate source fields. No dollar figure, no

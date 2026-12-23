@@ -1,9 +1,9 @@
 // HonestFindings.tsx -- the recorded honest findings from the deep-data gates.
 //
 // Surfaces the on-disk verdict snapshot (gateVerdicts.ts, transcribed from
-// data/frontend/funnel/*.json): the depth plateau (deeper data rejects for the
-// close across every sport/tier), the ONE confirmed soccer corners CALIBRATION
-// survivor (passed all controls; vs_close UNPROVEN), and the parity-green frame.
+// data/frontend/funnel/*.json): the depth plateau (deeper data mostly did not
+// improve on the base model), the ONE confirmed soccer corners CALIBRATION
+// survivor (not counted as passing the multiplicity correction; vs_close UNPROVEN), and the parity-green frame.
 //
 // HONESTY RAILS: exactly one SHIP and it is CALIBRATION not edge; every other
 // layer is a recorded REJECT/BLOCKED (a success). NO $ field; no edge claimed.
@@ -28,14 +28,14 @@ function PlateauHeadline() {
     <Panel>
       <PanelHead title="the depth plateau (the honest finding)" />
       <p className="p-4 text-xs leading-relaxed text-muted-foreground">
-        Adding deeper data does not beat the devigged close. Across every sport and
-        tier, the next layer of depth rejects under the gate:{" "}
+        Adding deeper data mostly did not improve on the base model. These gates score
+        against the base model, not the devigged close. Across the nine layers listed below:{" "}
         <span className="font-semibold text-foreground font-data">{rejects} recorded REJECTs</span>{" "}
         and <span className="font-semibold text-foreground font-data">{blocked} TIER-3 BLOCKED</span>{" "}
-        (data off-disk), against{" "}
-        <span className="font-semibold text-tier-a font-data">1 CALIBRATION survivor</span>. The
-        cross-sport meta-finding -- coarse in-game micro-state rejects vs (margin, time)
-        -- is confirmed in NBA, MLB and soccer. Recording these rejects IS the deliverable.
+        (the project does not have the data), against{" "}
+        <span className="font-semibold text-tier-a font-data">1 CALIBRATION survivor</span>. In NBA,
+        MLB and soccer, extra detail about the state of play did not improve the forecast once the
+        margin and the time left were known.
       </p>
     </Panel>
   );
@@ -55,13 +55,14 @@ function SurvivorCard() {
       />
       <div className="p-4">
         <p className="text-xs leading-relaxed text-muted-foreground">
-          One signal cleared every control listed above: the as-of corners differential
+          One signal passed the two-corpus, base-skill and planted-null checks, but is not counted
+          as passing the multiple-testing control: the as-of corners differential
           (<span className="font-data text-foreground/80">diff_corners_asof</span>) improved
-          held-out home-win Brier in BOTH disjoint league pairs (E0/E1 and SP1/I1),
-          the base was skillful, and the planted-null rejected. No published artifact on this site
+          held-out home-win Brier in both separate league pairs (E0/E1, the top two English
+          leagues, and SP1/I1, the top Spanish and Italian leagues), the base was skillful, and the planted-null rejected. No published artifact on this site
           carries its p-value, so none is printed. This is versus the base model, not the market;
           exploratory; not counted as surviving the multiplicity correction.
-          It is kept as a PROPOSAL / scouting prior and is never force-fed into a prediction.
+          It is kept as a proposal and is not added to any prediction.
         </p>
         <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[
@@ -88,13 +89,13 @@ function VerdictTable() {
   return (
     <Panel>
       <PanelHead title="gate verdicts by sport" />
-      <div className="overflow-x-auto">
+      <div role="region" aria-label="Gate verdicts table, scrolls sideways" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         <table className="w-full text-left text-[11px]">
           <thead>
             <tr className="whitespace-nowrap">
-              <th className="microlabel px-3 py-1.5">sport</th>
-              <th className="microlabel px-3 py-1.5">deep-data layer gated</th>
-              <th className="microlabel px-3 py-1.5">verdict</th>
+              <th scope="col" className="microlabel px-3 py-1.5">sport</th>
+              <th scope="col" className="microlabel px-3 py-1.5">deep-data layer gated</th>
+              <th scope="col" className="microlabel px-3 py-1.5">verdict</th>
             </tr>
           </thead>
           <tbody>

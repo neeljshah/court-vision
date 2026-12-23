@@ -4,7 +4,7 @@
 //
 // The 8 controls every candidate signal must clear, framed as "why most signals
 // honestly REJECT and that's success". Each control carries a one-line plain-
-// language "why it matters", and the three subtlest ideas (planted-null, FWER,
+// language "guards against", and the three subtlest ideas (planted-null, FWER,
 // nested-CV) get a simple analogy via an InfoTip. No numbers, no $.
 // Each control is one defense against fooling ourselves.
 
@@ -21,11 +21,11 @@ interface Control {
 const CONTROLS: Control[] = [
   {
     name: "Leak-free features",
-    guards: "no future information (e.g. season-final aggregates) reaching a per-game feature.",
+    guards: "future information (e.g. season-final aggregates) reaching a per-game feature.",
   },
   {
     name: "Walk-forward",
-    guards: "training only on the past, scoring only on the held-out future -- never in-sample.",
+    guards: "scoring a model on games it was trained on. Training uses only the past, scoring only the held-out future.",
   },
   {
     name: "Cross-corpus (>= 2)",
@@ -92,7 +92,7 @@ export function ValidationDiscipline() {
                   )}
                 </div>
                 <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
-                  <span className="text-foreground/70">why it matters --</span> {c.guards}
+                  <span className="text-foreground/70">guards against:</span> {c.guards}
                 </p>
               </div>
             </li>

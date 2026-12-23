@@ -23,9 +23,8 @@ import { FIGURES, FIGURES_AS_OF } from "@/lib/figures";
 export const metadata: Metadata = pageMeta("/methodology/", {
   title: "Methodology",
   description:
-    "The discipline behind every number: leak-free, walk-forward, " +
-    "truncation-invariant, two or more corpora -- plus the one-command proof " +
-    "harness and the do-not-claim rail.",
+    "How every number is checked: leak-free, walk-forward, two or more corpora, " +
+    "one proof command, and a list of what is not claimed.",
 });
 
 const VERIFIED_ROWS: { badge: string; tone: string; meaning: string }[] = [
@@ -88,7 +87,7 @@ export default function MethodologyPage() {
   const checks = loadChecks();
 
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
       <header className="prose-console">
         <p className="microlabel">methodology</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
@@ -122,8 +121,8 @@ export default function MethodologyPage() {
         />
         <div className="flex flex-col gap-3 p-4">
           <p className="prose-console m-0 text-sm leading-relaxed text-muted-foreground">
-            Every showcase module ships a self-check. One command runs them all and
-            prints a pass ledger. On the report committed with this build:{" "}
+            Most showcase modules ship a self-check. One command runs them all, names
+            the modules without one, and prints a pass ledger. On the report committed with this build:{" "}
             <span data-testid="self-check" className="font-data font-semibold text-foreground">
               {checks
                 ? `${selfCheckSentence(checks)} (report as of ${checks.asOf})`
@@ -134,6 +133,8 @@ export default function MethodologyPage() {
           <ReproduceBlock
             command="python -m scripts.platformkit.analytics_showcase.check_all"
             note={
+              "First install the packages: pip install -r " +
+              "scripts/platformkit/analytics_showcase/requirements.txt. " +
               "Fresh clone: data-dependent modules fall back to a recorded artifact " +
               "so the harness stays green on a bare checkout. CI runs the same " +
               "command on pushes that touch the showcase or the evidence, and " +
@@ -238,6 +239,6 @@ export default function MethodologyPage() {
           </p>
         </div>
       </Panel>
-    </main>
+    </div>
   );
 }

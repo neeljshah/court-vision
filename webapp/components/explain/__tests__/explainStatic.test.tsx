@@ -45,6 +45,7 @@ describe("how-it-works on the static build", () => {
     expect(all).toContain("Candidate signals from 60 classes, each gated leak-free; none has shipped.");
     expect(all).not.toMatch(/only honest yardstick|Hundreds of per-player/);
     const { container } = render(<m.HonestFindings />);
-    expect(container.textContent).toContain("cleared every control listed above");
+    expect(container.textContent).toMatch(/passed the two-corpus, base-skill and planted-null checks, but is not counted\s+as passing the multiple-testing control/);
+    expect(container.textContent).not.toMatch(/p ~?= ?0\.\d/); // no p-value: no published artifact carries it
   });
 });

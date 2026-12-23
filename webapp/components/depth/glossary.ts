@@ -81,8 +81,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     label: "tier",
     definition:
       "A confidence band (S/A/B/C) gating how a pick is treated. tier = null " +
-      "means no_bet: the model matches the efficient close, which is a SUCCESS, " +
-      "not a failure.",
+      "means no_bet: no pick is made.",
   },
   inert: {
     term: "inert",
@@ -96,8 +95,9 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     term: "vs_close",
     label: "vs_close",
     definition:
-      "Whether a signal beats the market's closing line. It is UNPROVEN " +
-      "everywhere here because no liquid in-play closing price is available. A " +
+      "Whether a signal beats the market's closing line. No signal here has been " +
+      "shown to, which is what the label UNPROVEN means; the pregame model itself " +
+      "trails the close on MLB moneyline and soccer O/U 2.5. A " +
       "calibration survivor is NOT a vs_close winner.",
   },
   probability: {

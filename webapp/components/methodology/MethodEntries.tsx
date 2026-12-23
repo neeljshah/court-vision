@@ -45,9 +45,12 @@ export const METHOD_ENTRIES: MethodEntry[] = [
         The close is the last pregame price each public archive records: the closing moneyline in
         the sportsbookreviewsonline MLB archive, Pinnacle&apos;s closing over/under 2.5 via
         football-data.co.uk, and for NBA the ESPN odds endpoint, whose cached price carries no
-        snapshot timestamp, so it is not established that it is the closing price. Primary rows use
-        proportional de-vig; Shin&apos;s insider-share model is the sensitivity check and changes no
-        verdict.
+        snapshot timestamp, so it is not established that it is the closing price. The MLB
+        and soccer rows use proportional de-vig. The headline NBA row uses Shin&apos;s insider-share
+        model (close Brier <FigureValue asOf={false} k="nba_ml_pregame_vs_close_shin" field="close" />);
+        with proportional de-vig the NBA close
+        is <FigureValue asOf={false} k="nba_ml_pregame_vs_close_proportional" field="close" /> and the
+        verdict is the same. Shin changes no MLB or soccer verdict either.
       </>
     ),
     links: [
@@ -66,7 +69,7 @@ export const METHOD_ENTRIES: MethodEntry[] = [
         expanding window: each test game is predicted only from strictly earlier games, after
         dropping same-team games within <FigureValue asOf={false} k="walkforward_purge_hours" /> hours
         of it and the same matchup within <FigureValue asOf={false} k="walkforward_embargo_days" /> days
-        of the fold boundary, and a feature whose availability time is not strictly before the
+        of it, and a feature whose availability time is not strictly before the
         prediction time raises a LEAK error that fails the run. The private engine adds a per-fold
         assertion that the last training date precedes the first test date, published as a verbatim
         excerpt.
@@ -100,7 +103,8 @@ export const METHOD_ENTRIES: MethodEntry[] = [
       <>
         A calibration is enabled, and a candidate signal is shipped, only if it scores better than
         the uncalibrated baseline out of sample on at least two independent corpora that each meet a
-        sample floor; a one-corpus lift stays provisional. The rule covers calibrations and signals
+        sample floor; a one-corpus lift stays provisional. For calibrations, the comparison uses
+        the script&apos;s own ranking measure, which is not a Brier score. The rule covers calibrations and signals
         only: the model-versus-market verdicts on this site are each measured on a single corpus per
         sport and say so.
       </>
@@ -153,10 +157,12 @@ export const METHOD_ENTRIES: MethodEntry[] = [
     body: (
       <>
         Paper only; no order has been placed. Games are named on a schedule written before they
-        start, and each night is scored under a sealed preregistration (sha256 recorded) whose scoring
+        start, and each night that has a scoreboard is scored under a sealed preregistration (sha256 recorded) whose scoring
         identity stays frozen until a cell reaches{" "}
         <FigureValue asOf={false} k="forward_cell_floor_games" /> games; below that floor a cell reads
-        INSUFFICIENT, as every pooled cell did through the latest counted window. It reports counts
+        INSUFFICIENT, as every pooled cell did through the latest counted window. Some
+        nights have no scoreboard, and none of the games judged through {FIGURES.forward_window_end.value}{" "}
+        passed the data-quality check. It reports counts
         only: an operations and calibration record, not a verdict on the model.
       </>
     ),
@@ -166,7 +172,7 @@ export const METHOD_ENTRIES: MethodEntry[] = [
       { label: "packet section 5", path: "docs/JOB_EVIDENCE_PACKET.md" },
       { label: "the record", route: "/desk/" },
     ],
-    asOf: <AsOfBadge asOf={FIGURES.forward_window_counts.as_of} />,
+    asOf: <AsOfBadge asOf={FIGURES.forward_window_end.as_of} />,
   },
 ];
 

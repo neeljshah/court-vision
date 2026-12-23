@@ -83,12 +83,7 @@ export function WhatAmILookingAt() {
             units
             <InfoTip term="units" />
           </span>{" "}
-          or probability -- there is no dollar figure anywhere, and{" "}
-          <span className="inline-flex items-center gap-1">
-            vs_close
-            <InfoTip term="vs_close" />
-          </span>{" "}
-          stays UNPROVEN.
+          or probability -- there is no dollar figure anywhere.
         </p>
         <Legend
           title="key terms in this walkthrough"

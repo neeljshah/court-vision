@@ -17,7 +17,7 @@ import { Panel, PanelHead } from "@/components/ui/terminal";
 const STEPS = [
   "Replay live games to grade each served prediction (CALIBRATION, not $).",
   "Run the candidate recalibration through the SAME leak-free eval gate.",
-  "Only a gate PASS would ratchet the calibration forward -- a REJECT changes nothing.",
+  "Only a gate PASS could change the calibration -- a REJECT changes nothing.",
   "A human gate must be flipped ON for any change to take effect.",
 ];
 
@@ -53,14 +53,13 @@ export function SelfImproveExplainer() {
   return (
     <section aria-label="self-improve ratchet">
     <Panel>
-      <PanelHead title="the self-improve ratchet -- ready, not enabled" right={isSnapshotMode ? undefined : <ModePill status={status} />} />
+      <PanelHead title="the self-improvement loop -- built, switched off" right={isSnapshotMode ? undefined : <ModePill status={status} />} />
       <div className="p-4">
         <p className="text-xs leading-relaxed text-muted-foreground">
-          The system can grade its own predictions and propose a recalibration -- but the
-          loop is a <span className="font-semibold text-foreground">measurement-only</span>{" "}
-          ratchet that is built and READY yet INERT (the human gate is OFF). It can only
-          ever move calibration forward through the same gate that rejects everything else,
-          and a human must enable it. Nothing changes the served prediction until then.
+          The system can grade its own predictions and propose a recalibration, but the
+          loop is <span className="font-semibold text-foreground">measurement-only</span>:{" "}
+          it is built and switched off. A change to calibration would have to pass the same
+          gate that rejects most signals, and a person must enable it. Nothing changes the served prediction until then.
         </p>
         <ol className="mt-3 flex flex-col gap-2">
           {STEPS.map((s, i) => (
@@ -71,7 +70,7 @@ export function SelfImproveExplainer() {
           ))}
         </ol>
         <p className="mt-3 border border-warning/40 bg-warning/5 px-2.5 py-1.5 text-[11px] leading-relaxed text-muted-foreground">
-          Real-money execution is default-DENY (paper mode only). The ratchet only ever
+          Real-money execution is default-DENY (paper mode only). The loop only ever
           improves CALIBRATION -- it can never manufacture a market edge.
         </p>
       </div>

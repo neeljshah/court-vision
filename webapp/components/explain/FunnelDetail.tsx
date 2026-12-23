@@ -10,7 +10,7 @@
 // funnelStages.ts plus the depth primitives. No numbers, no $ field, no edge.
 
 import { FUNNEL_STAGE_DETAIL } from "./funnelStages";
-import { InfoTip } from "@/components/depth";
+import { InfoTip, lookupTerm } from "@/components/depth";
 import { LiveExample } from "./LiveExample";
 import { Panel, PanelHead } from "@/components/ui/terminal";
 
@@ -40,7 +40,7 @@ export function FunnelDetail() {
                   <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="microlabel text-muted-foreground/70">terms:</span>
                     {s.tips.map((t) => (
-                      <InfoTip key={t} term={t} />
+                      <InfoTip key={t} term={t} label={lookupTerm(t)?.label ?? t} />
                     ))}
                   </div>
                 )}

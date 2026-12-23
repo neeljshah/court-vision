@@ -4,7 +4,8 @@
 // data/frontend/funnel/*.json (the deep-data gate runs). These are NOT live API
 // numbers and are NOT recomputed in the browser -- they are the recorded honest
 // verdicts, surfaced so the page can show WHY most signals reject and which one
-// survived. Every field below is copied verbatim from the corresponding JSON.
+// survived. Verdicts and layer ids are copied from the corresponding JSON; the reasons
+// are plain-language wordings of the recorded ones.
 //
 // HONESTY RAILS: exactly ONE survivor (soccer corners) and it is CALIBRATION,
 // NOT a market edge -- vs_close is UNPROVEN. Every other deep-data layer is a
@@ -33,9 +34,9 @@ export const GATE_VERDICTS: GateVerdict[] = [
     verdict: "SHIP",
     vsClose: "UNPROVEN -- CALIBRATION only (held-out home-win Brier), not edge",
     reason:
-      "The ONLY survivor: feat_better in BOTH disjoint league pairs (E0/E1 and " +
-      "SP1/I1), clustered-DM p ~= 0.0015, base skillful, planted-null rejects. " +
-      "Kept as a PROPOSAL / scouting prior -- never force-fed.",
+      "The only survivor: it improved the base model in both separate league pairs (E0/E1, the " +
+      "top two English leagues, and SP1/I1, the top Spanish and Italian leagues), the base model " +
+      "was skillful, and the planted null was rejected. Kept as a proposal; not added to the model.",
   },
   {
     sport: "soccer",
@@ -59,7 +60,7 @@ export const GATE_VERDICTS: GateVerdict[] = [
     what: "in-game possession / pace / run-diff micro-state repricer prior",
     verdict: "REJECT",
     vsClose: "n/a -- in-game micro-state rejects vs (margin, time)",
-    reason: "Confirms the cross-sport meta-finding: coarse in-game micro-state rejects.",
+    reason: "Possession, pace and recent runs added nothing once the margin and the time left were known.",
   },
   {
     sport: "nba",
@@ -67,15 +68,15 @@ export const GATE_VERDICTS: GateVerdict[] = [
     what: "pre-game travel_home / travel_away feature",
     verdict: "REJECT",
     vsClose: "n/a -- team strength already prices rest/travel",
-    reason: "Recorded REJECT-scouting; team strength already absorbs the schedule.",
+    reason: "Team strength already absorbs the schedule.",
   },
   {
     sport: "mlb",
     layer: "mlb_atbat_re24_leverage",
-    what: "per-at-bat RE24 + leverage-bucket in-game state",
+    what: "per-at-bat run expectancy (RE24) and leverage as in-game state",
     verdict: "REJECT",
     vsClose: "n/a -- in-game micro-state rejects vs (margin, time)",
-    reason: "Coarse base-out / leverage state rejects against the score-and-clock base.",
+    reason: "Runners, outs and leverage added nothing beyond the score and the inning.",
   },
   {
     sport: "mlb",
@@ -83,7 +84,7 @@ export const GATE_VERDICTS: GateVerdict[] = [
     what: "as-of Statcast spin + estimated_woba + release_speed win-prob",
     verdict: "REJECT",
     vsClose: "n/a -- did not beat base calibration",
-    reason: "Pitch-quality aggregates are re-expressed by the run-rate Elo already served.",
+    reason: "Pitch-quality averages repeat what the served team run ratings already hold.",
   },
   {
     sport: "tennis",
@@ -91,7 +92,7 @@ export const GATE_VERDICTS: GateVerdict[] = [
     what: "per-set tiebreak_win_pct / close_set_rate trailing as-of",
     verdict: "REJECT",
     vsClose: "n/a -- collinear with serve/return as-of strength",
-    reason: "Per-set perf re-expresses serve+return already captured by asof_hold / Elo.",
+    reason: "Per-set results repeat the serve and return strength the ratings already hold.",
   },
   {
     sport: "tennis",
@@ -99,7 +100,7 @@ export const GATE_VERDICTS: GateVerdict[] = [
     what: "point-by-point / rally / pressure-point signal class",
     verdict: "BLOCKED",
     vsClose: "n/a -- INSUFFICIENT_DATA (Tier-3 acquisition, not on disk)",
-    reason: "The genuinely-new signal class is off-disk; recorded as TIER3_BLOCKED, not green.",
+    reason: "The project does not have the data for this signal class, so it was not tested.",
   },
 ];
 

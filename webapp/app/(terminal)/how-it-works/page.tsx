@@ -29,17 +29,16 @@ import { isSnapshotMode } from "@/lib/fetchHonest";
 export const metadata: Metadata = pageMeta("/how-it-works/", {
   title: "How it works",
   description:
-    "How CourtVision works, honestly: the full data-to-intelligence funnel, the " +
-    "validation discipline that makes most signals reject, the recorded findings, " +
-    "and the ready-but-inert self-improve ratchet. Calibration, not a market edge.",
+    "How CourtVision works: from data to forecasts, and the validation that rejects " +
+    "most candidate signals. Calibration, not a market edge.",
 });
 
 export default function HowItWorksPage() {
   return (
-    <main className="mx-auto flex max-w-4xl flex-col gap-10 p-6">
+    <div className="mx-auto flex max-w-4xl flex-col gap-10 p-6">
       <header>
         <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
-          how the AI works -- in depth
+          how it works
         </p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
           How {PRODUCT_NAME} works
@@ -47,10 +46,14 @@ export default function HowItWorksPage() {
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           One pipeline turns raw game data into a single calibrated prediction per
           market, then re-validates every stage. Markets are efficient: pregame, the model
-          trails the devigged close on MLB moneyline and soccer O/U 2.5 and matches it only on
-          the underpowered NBA sample; in-game conditioning improves calibration against a
+          trails the devigged close on MLB moneyline and soccer O/U 2.5, and the NBA sample is
+          too small to tell; in-game conditioning improves calibration against a
           static pregame prior, not against the live market.{" "}
           <span className="text-foreground">No dollar edge is claimed.</span>
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          The forecasting engine, its API server and its MCP server are private and are not in the public
+          repository, which holds this site, the documentation, the evidence and the evaluation code.
         </p>
       </header>
 
@@ -81,6 +84,6 @@ export default function HowItWorksPage() {
           Inspect Desk health
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

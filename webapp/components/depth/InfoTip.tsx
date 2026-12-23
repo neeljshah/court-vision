@@ -4,8 +4,8 @@
 //
 // Wraps the shared ui/tooltip with a plain-language definition pulled from the
 // GLOSSARY (or an explicit `text` prop). Accessible: the trigger is a real
-// <button> with aria-label, keyboard-focusable, and the tooltip works on tap
-// (Radix opens on focus/touch). Renders an inline "(i)" marker so a reader can
+// <button> with aria-label, keyboard-focusable, and the tooltip works on tap: Radix
+// ignores touch, so the click opens it (a tap elsewhere closes it). Renders an inline "(i)" marker so a reader can
 // always ask what a number means.
 //
 // No numbers, no $ field; purely an explanatory affordance.
@@ -43,14 +43,20 @@ export function InfoTip({ term, text, label, ariaLabel, className }: InfoTipProp
     text ?? entry?.definition ?? "No definition available for this term.";
   const shownLabel = label ?? entry?.label ?? term ?? "info";
   const aria = ariaLabel ?? `what is ${shownLabel}?`;
+  const [open, setOpen] = React.useState(false);
 
   return (
     <TooltipProvider delayDuration={150}>
-      <Tooltip>
+      <Tooltip open={open} onOpenChange={setOpen}>
         <TooltipTrigger asChild>
           <button
             type="button"
             aria-label={aria}
+            // preventDefault stops Radix closing the tip on the same click.
+            onClick={(e) => {
+              e.preventDefault();
+              setOpen(true);
+            }}
             className={cn(
               "inline-flex min-h-6 min-w-6 items-center justify-center gap-1 text-faint " +
                 "hover:text-foreground focus:outline-none focus-visible:ring-2 " +
