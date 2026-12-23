@@ -37,7 +37,7 @@ model's checkpoint snapshots cannot see, and no recalibration fixes that.
 (`edge_claimed: false`; method: `"10-bin Murphy decomposition (Brier = reliability -
 resolution + uncertainty)"`). Plot: `docs/img/reliability_model_vs_market.png`.
 
-**Revision 2, segment-clean corpus** (rebuilt 2026-09-16 from the 178-game segmented MLB corpus; see the [join-integrity finding](/analytics/findings/ingame-join-integrity/)). Revision 1 was withdrawn: its 227-game MLB corpus failed the join-integrity check (126 of 227 stored files mixed ticks from consecutive-day games under one outcome label), so its figures are not republished here.
+**Revision 2, segment-clean corpus** (rebuilt 2026-09-16 from the 178-game segmented MLB corpus; see the [join-integrity finding](https://neeljshah.github.io/court-vision/analytics/findings/ingame-join-integrity/)). Revision 1 was withdrawn: its 227-game MLB corpus failed the join-integrity check (126 of 227 stored files mixed ticks from consecutive-day games under one outcome label), so its figures are not republished here.
 
 | sport | n | model Brier | market Brier | model reliability | model resolution | market reliability | market resolution |
 |---|---|---|---|---|---|---|---|

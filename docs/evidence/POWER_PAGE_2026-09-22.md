@@ -1,5 +1,7 @@
 # Power page: the minimum detectable effect behind every market-relative row
 
+> **Dated page (2026-09-22).** `EVIDENCE.md` line numbers below refer to that day's version, and the NBA pregame verdict `TRAILS_CLOSE` was superseded on 2026-09-24 by `MATCHES_CLOSE` (CI includes 0; n=372 scored, MDE 0.0152, see [the recompute](pregame/DM_RECOMPUTE_2026-09-24.md)); current statements are in [EVIDENCE.md](../../EVIDENCE.md).
+
 An interval that spans zero is a non-result, never a tie. This page states, for each of my own
 market-relative rows, the smallest effect that row's design could have detected at conventional
 power -- its minimum detectable effect (MDE) -- so a reader knows which rows carry information

@@ -27,7 +27,7 @@ where we happen to look good.
 
 ## 1. Who is right when we disagree? (market_disagreement_profile)
 
-**Revision 2, segment-clean corpus** (rebuilt 2026-09-16 from the 178-game segmented MLB corpus; see the [join-integrity finding](/analytics/findings/ingame-join-integrity/)). Revision 1 was withdrawn: its 227-game MLB corpus failed the join-integrity check (126 of 227 stored files mixed ticks from consecutive-day games under one outcome label), so its figures are not republished here.
+**Revision 2, segment-clean corpus** (rebuilt 2026-09-16 from the 178-game segmented MLB corpus; see the [join-integrity finding](https://neeljshah.github.io/court-vision/analytics/findings/ingame-join-integrity/)). Revision 1 was withdrawn: its 227-game MLB corpus failed the join-integrity check (126 of 227 stored files mixed ticks from consecutive-day games under one outcome label), so its figures are not republished here.
 
 Every graded in-game row is bucketed by `|model_prob - market_prob|` into four bands
 (`<.02`, `.02-.05`, `.05-.10`, `>=.10`). Per bucket we report the row count, the model's
