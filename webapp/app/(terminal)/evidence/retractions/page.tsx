@@ -54,7 +54,7 @@ export default function RetractionsPage() {
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">Retraction record</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Every figure this project withdrew or could not verify, copied from section 4 of
-          the evidence packet (interview-coaching sentences and return figures are left out of the
+          the evidence packet (notes on how to phrase an answer, and return figures, are left out of the
           replacement wording; the long tracking row is shortened to three sentences). Each row names the figure, why it fails, the wording that replaces it
           and a date. The largest withdrawal is the former headline return figure: it was a
           market-follow artifact, and the honest replacement is calibration: the pregame model trails the

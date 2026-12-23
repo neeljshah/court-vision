@@ -114,7 +114,7 @@ export default function AboutPage() {
         <h2 id="next" className={H2}>What is next</h2>
         <p className={`mt-2 ${P}`}>
           The published forward paper record ends {FIGURES.forward_window_end.value}. No verdict is given until each cell reaches its {FIGURES.forward_cell_floor_games.value}-game
-          floor; the NBA fitted arms need a new dated seal. The
+          floor. The in-game models fitted to NBA data also need a new dated pre-registration before they can be scored. The
           earlier basketball tracking pipeline stays paused; a new one, built on my own models, was started in
           December 2026 and has no public result yet. Football tracking is the active work.
         </p>

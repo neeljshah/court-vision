@@ -32,9 +32,9 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     label: "CLV",
     definition:
       "Closing Line Value -- whether the price we recorded was better than the " +
-      "market's final (closing) line. It is the honest yardstick for prediction " +
-      "quality, not a profit figure. Here vs_close is UNPROVEN where no liquid " +
-      "closing price exists.",
+      "market's final (closing) line. It compares prices, not forecasts, and is " +
+      "not a profit figure. This project has no measured closing-line value yet; the " +
+      "pregame yardstick is the Brier score against the devigged close.",
   },
   calibration: {
     term: "calibration",

@@ -6,7 +6,7 @@ export const GLOSSARY_PATH = "docs/GLOSSARY.md";
 export const GLOSSARY = {
   "brier": {
     term: "Brier score",
-    text: "mean squared error of probabilistic forecasts (lower = sharper).",
+    text: "mean squared error of probabilistic forecasts (lower = more accurate).",
   },
   "devigged-close": {
     term: "Devigged close",
