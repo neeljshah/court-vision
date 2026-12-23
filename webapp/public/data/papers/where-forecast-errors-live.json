@@ -13,7 +13,7 @@
     "forecast error",
     "game state",
     "MLB",
-    "soccer_intl"
+    "soccer"
   ],
   "abstract": "We decompose forecast error for two segment-clean in-game corpora -- MLB (27,351 rows, 178 files) and international soccer (4,265 rows, 27 files) -- into cells crossing a game-state time bucket with a five-band forecast-probability split, using residual_anatomy.json's mean_abs_residual (the average |forecast - outcome| per row, a rate) and total_abs_residual_mass (that rate times the cell's row count, a sum). After dropping rows with no game-state field (668 of 27,351 for MLB; 882 of 4,265 for soccer), MLB's 13 populated cells hold 26,683 rows and 9,430.39 total residual mass; soccer's 25 cells hold 3,383 rows and 1,579.85. In both sports the largest-mass cell is also the largest-n cell: MLB's early-innings .4-.6 band (n=5,754, mean_abs_residual 0.4888, 29.8 percent of MLB's mass) and soccer's minute-45-60 0-.2 band (n=410, mean_abs_residual 0.5693, 14.8 percent) -- a count effect, since mass scales with n at a fixed per-row rate. The two still differ in why their rate is high: MLB's carries a small aggregate bias (calibration_error 0.0215), consistent with binary-outcome noise near an even-money forecast; soccer's carries a calibration_error of 0.4894, close to its residual, consistent with a real, biased miss. The MLB cell revision 1 used as its bias example no longer qualifies and is withdrawn here. This is a calibration and error-decomposition exercise; it does not measure whether acting on either forecast would have produced a return.",
   "sections": [
@@ -223,7 +223,7 @@
         },
         {
           "type": "p",
-          "text": "Revision 1 drew its contrast against MLB's late(inn7+)/.8-1 cell, which then held n=5,037 at a mean_abs_residual of 0.3493 and a calibration_error of 0.2357, read as a confident, systematic miss. On the segment-clean corpus that cell holds n=2,369 at 0.1276 and 0.0397, among the smallest biases in the grid. A near-certain late forecast attached to another game's outcome is the most expensive kind of mislabelled row, so that cell absorbed the defect. The example is withdrawn, not restated at reduced size."
+          "text": "Revision 1 drew its contrast against MLB's late(inn7+)/.8-1 cell, which then held n=5,037 at a mean_abs_residual of 0.3493 and a calibration_error of 0.2357, read as a confident, systematic miss. On the segment-clean corpus that cell holds n=2,369 at 0.1276 and 0.0397, the sixth-smallest bias of the grid's 13 cells. A near-certain late forecast attached to another game's outcome is the most expensive kind of mislabelled row, so that cell absorbed the defect. The example is withdrawn, not restated at reduced size."
         },
         {
           "type": "p",
@@ -465,7 +465,7 @@
           "type": "list",
           "items": [
             "If a later MLB corpus shifted more graded rows into mid or late innings, the mass ranking could reorder with no change in any cell's mean_abs_residual -- the clean test of how much of the ranking is a count effect.",
-            "The corpus correction already ran that test on one cell and the reading failed: MLB's late(inn7+)/.8-1 cell went from this paper's example of systematic bias (calibration_error 0.2357) to one of its smallest (0.0397) with no change to the forecaster. Every cell-level reading here is exposed to the same failure.",
+            "The corpus correction already ran that test on one cell and the reading failed: MLB's late(inn7+)/.8-1 cell went from this paper's example of systematic bias (calibration_error 0.2357) to the middle of the grid (0.0397, sixth-smallest of 13) with no change to the forecaster. Every cell-level reading here is exposed to the same failure.",
             "If MLB's early(inn1-3)/.4-.6 calibration_error grew materially above 0.0215 while its mean_abs_residual stayed near 0.49, the noise-dominated reading of that cell would no longer hold.",
             "soccer_intl's thinnest cells (several under n=50, one at n=7) would either persist or wash out with more games.",
             "why_attribution.json's cross-sectional deltas would become evidence about actual in-game transitions only if paired with a game_id-linked panel; the rebuild did not add one."
@@ -485,6 +485,7 @@
             "mean_abs_residual and total_abs_residual_mass carry no confidence interval; the mass rankings are point-estimate rankings, and the smaller corpus makes that absence matter more.",
             "668 of 27,351 MLB rows and 882 of 4,265 soccer_intl rows are dropped for carrying no game-state field.",
             "why_attribution.json's winprob_delta is an unpaired difference between two bucket-level group means, not an observed within-game transition, and it drops any bucket with n below 30.",
+            "Every n here counts rows, not games. Rows inside one game are strongly dependent, and the soccer corpus is 27 files, so a cell with several hundred rows can rest on a handful of games; no per-cell game count is published.",
             "soccer_intl's cells run as low as n=7, where single-cell numbers are noise-dominated. This is a calibration and error-decomposition exercise and does not measure whether acting on either forecast would have produced a return."
           ]
         }
@@ -560,6 +561,7 @@
     "mean_abs_residual and total_abs_residual_mass carry no confidence interval; the mass rankings in Tables 1 and 3 are point-estimate rankings, not tested for statistical significance the way a bootstrapped reliability bin would be, and the smaller corpus makes that absence matter more than it did in revision 1.",
     "668 of 27,351 MLB rows and 882 of 4,265 soccer_intl rows are dropped for carrying no game-state field; that dropped share may not be a random sample, so the state-conditioned view still covers a subset of each corpus.",
     "why_attribution.json's winprob_delta is an unpaired difference between two bucket-level group means, not an observed within-game transition, and it drops any bucket with n below 30.",
+    "Every n here counts rows, not games. Rows inside one game are strongly dependent, and the soccer corpus is 27 files, so a cell with several hundred rows can rest on a handful of games; no per-cell game count is published.",
     "soccer_intl's populated cells run as low as n=7 (75-90+/.2-.4, not shown in Table 3); single-cell numbers at that size are noise-dominated and should not be read as settled findings on their own."
   ],
   "related": [
@@ -590,6 +592,10 @@
     {
       "kind": "finding",
       "id": "ingame-join-integrity"
+    },
+    {
+      "kind": "paper",
+      "id": "repeated-observations-and-effective-support"
     }
   ]
 }

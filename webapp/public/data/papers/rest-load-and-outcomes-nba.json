@@ -31,6 +31,11 @@
         {
           "type": "p",
           "text": "Both measures are pre-tip-off conditioning variables. Rest days are fixed once the league schedule is released; which player is or is not available is known, with injury reports, before a game starts. Neither measure is presented here as a forecast, and neither is tested here as a live input to a probability model."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: the comparison of the two load-bearing estimators wrongly put LAC and MIL outside the estimator A top five. Both are inside it, with a different player named."
         }
       ]
     },
@@ -48,7 +53,7 @@
         },
         {
           "type": "p",
-          "text": "The public mechanism ledger records two b2b_rest_penalty runs on the same corpus tag. The n=4732 run reports average scoring margin -1.41 on zero rest (n=856) versus +0.32 after at least one rest day (n=3876), giving zero-rest-minus-rested -1.73 (p=0.005645490426098632). The n=7192 run reports -1.61 versus +0.35, giving approximately -1.955 (p=0.0001174325580081608). These are scoring-margin associations, not offensive ratings or points per 100 possessions. Neither ledger row has an as_of timestamp, and the overlap of their two samples is unrecorded."
+          "text": "The public mechanism ledger records two b2b_rest_penalty runs on the same corpus tag. The n=4732 run reports average scoring margin -1.41 on zero rest (n=856) versus +0.32 after at least one rest day (n=3876), giving zero-rest-minus-rested -1.73 (p=0.0056). The n=7192 run reports -1.61 versus +0.35, giving approximately -1.955 (p=0.00012). These are scoring-margin associations, not offensive ratings or points per 100 possessions. Neither ledger row has an as_of timestamp, and the overlap of their two samples is unrecorded."
         },
         {
           "type": "p",
@@ -410,7 +415,7 @@
         },
         {
           "type": "p",
-          "text": "CHA, LAC, MIL and DET each appear in the estimator B top five while sitting outside the estimator A top five for the same team, which illustrates that the two estimators frequently disagree on magnitude as well as on which player is named."
+          "text": "CHA, POR and DET each appear in the estimator B top five while sitting outside the estimator A top five, and LAC and MIL appear in both top fives with a different player named, which illustrates that the two estimators frequently disagree on magnitude as well as on which player is named."
         }
       ]
     },
@@ -420,7 +425,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The validation ledger records two negative zero-rest-minus-rested average scoring-margin differences, -1.73 (n=4732, p=0.005645490426098632) and -1.955 (n=7192, p=0.0001174325580081608). Both share one corpus tag, and their row overlap is unrecorded, so the second is not an independent out-of-sample replication. They do not measure offensive rating. The published SFT offensive-rating variant is under review; a fresh possession-based receipt would be needed to support that unit."
+          "text": "The validation ledger records two negative zero-rest-minus-rested average scoring-margin differences, -1.73 (n=4732, p=0.0056) and -1.955 (n=7192, p=0.00012). Both share one corpus tag, and their row overlap is unrecorded, so the second is not an independent out-of-sample replication. They do not measure offensive rating. The published SFT offensive-rating variant is under review; a fresh possession-based receipt would be needed to support that unit."
         },
         {
           "type": "p",

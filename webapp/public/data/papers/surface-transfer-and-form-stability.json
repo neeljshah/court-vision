@@ -1,7 +1,7 @@
 {
  "slug": "surface-transfer-and-form-stability",
  "title": "How Much History Carries Over",
- "subtitle": "Tennis surface transfer and international-soccer form stability, measured with their support",
+ "subtitle": "Tennis surface transfer, and agreement between recent form and a longer-history strength rating in international soccer, with their support",
  "authors": [
   "CourtVision research"
  ],
@@ -15,7 +15,7 @@
   "rank concordance",
   "descriptive"
  ],
- "abstract": "How much of a tennis player's surface-specific record, or a national soccer team's recent run, carries into a different slice of its own history? We answer this with two descriptive-only snapshots. tennis_surface_transfer.json holds a clay-minus-hard win-rate gap and a grass-minus-overall adaptability gap for four tour-by-window cohorts (ATP career, ATP recent form, WTA career, WTA recent form), each gated by its own minimum-match floor (clay_n>=25 and hard_n>=25 for the clay-hard gap; grass_n>=15 for grass adaptability). Of the ATP career snapshot's 1261 players, 184 (14.59 percent) clear the clay-hard floor and 153 (12.13 percent) clear the grass floor; in the smaller ATP recent-form snapshot (663 players) the shares fall to 69 (10.41 percent) and 44 (6.64 percent). Neither WTA cohort (219 players each) produces a single qualifying player under either floor. soccer_form_stability.json compares each of 153 shared national teams' trailing-10 form win rate against its net-xG strength rating, both independently clearing an inherited n_matches>=200 floor upstream: the two lenses correlate at Spearman rho 0.6419 and Pearson r 0.6369, a moderate but far from perfect rank agreement, over a shared population of 153 teams (179 teams rank on form, 153 on strength, 26 rank on form only). Both stores are marked descriptive_only. No temporal split-half exists in the soccer store, so the concordance is a same-period, cross-lens comparison, not a persistence test; the tennis gaps are within-player, same-history comparisons with no opponent-strength control. Neither number is a forecast of any specific future match. This paper lays out who clears each support floor, what the gaps and the concordance look like at their extremes, and why the underlying data cannot yet answer a predictive version of either question.",
+ "abstract": "How much of a tennis player's surface-specific record, or a national soccer team's recent run, carries into a different slice of its own history? Two descriptive-only snapshots bear on this, and neither tests persistence. tennis_surface_transfer.json holds a clay-minus-hard win-rate gap and a grass-minus-overall adaptability gap for four tour-by-window cohorts (ATP career, ATP recent form, WTA career, WTA recent form), each gated by its own minimum-match floor (clay_n>=25 and hard_n>=25 for the clay-hard gap; grass_n>=15 for grass adaptability). Of the ATP career snapshot's 1261 players, 184 (14.59 percent) clear the clay-hard floor and 153 (12.13 percent) clear the grass floor; in the smaller ATP recent-form snapshot (663 players) the shares fall to 69 (10.41 percent) and 44 (6.64 percent). Neither WTA cohort (219 players each) produces a single qualifying player under either floor. soccer_form_stability.json compares each of 153 shared national teams' trailing-10 form win rate against its net-xG strength rating, both independently clearing an inherited n_matches>=200 floor upstream: the two lenses correlate at Spearman rho 0.6419 and Pearson r 0.6369, a moderate but far from perfect rank agreement, over a shared population of 153 teams (179 teams rank on form, 153 on strength, 26 rank on form only). Both stores are marked descriptive_only. No temporal split-half exists in the soccer store, so the concordance is a same-period, cross-lens comparison, not a persistence test; the tennis gaps are within-player, same-history comparisons with no opponent-strength control. Neither number is a forecast of any specific future match. This paper lays out who clears each support floor, what the gaps and the concordance look like at their extremes, and why the underlying data cannot yet answer a predictive version of either question.",
  "sections": [
   {
    "id": "question",
@@ -28,6 +28,11 @@
     {
      "type": "p",
      "text": "This is a descriptive exercise only. tennis_surface_transfer.json and soccer_form_stability.json are both explicitly labelled DESCRIPTIVE_ONLY by their own producers, and neither result is treated here as a forecast of a specific future match, a causal claim, or anything beyond a same-period comparison of already-played matches."
+    },
+    {
+     "type": "callout",
+     "label": "Correction",
+     "text": "2026-12-22: earlier versions read tie_fraction_form (0.9346) as the share of tied team pairs. It is one minus the number of distinct form values divided by the number of teams."
     }
    ]
   },
@@ -46,7 +51,7 @@
     {
      "type": "callout",
      "label": "Definition",
-     "text": "clay_minus_hard = clay_wr - hard_wr for one player; positive means that player wins more of its own matches on clay than on hard, holding nothing else constant. grass_adapt = grass_wr - ov_wr for one player; positive means grass results run better than that player's own all-surface average, not that the player is strong on grass in an absolute sense. Spearman rho and Pearson r describe how closely two teams' rankings on two different measures agree across the shared population: 1.0 is perfect agreement, 0 is no relationship, negative values mean the two measures disagree in direction. The reported soccer rho is tie-corrected (average-rank), which matters because the form win rate is quantized to one decimal and ties in 93.46 percent of team pairs (tie_fraction_form=0.9346), against 0 percent for the continuous strength rating (tie_fraction_strength=0.0)."
+     "text": "clay_minus_hard = clay_wr - hard_wr for one player; positive means that player wins more of its own matches on clay than on hard, holding nothing else constant. grass_adapt = grass_wr - ov_wr for one player; positive means grass results run better than that player's own all-surface average, not that the player is strong on grass in an absolute sense. Spearman rho and Pearson r describe how closely two teams' rankings on two different measures agree across the shared population: 1.0 is perfect agreement, 0 is no relationship, negative values mean the two measures disagree in direction. The reported soccer rho is tie-corrected (average-rank), which matters because the form win rate is quantized to one decimal and takes only 10 distinct values across the 153 teams (tie_fraction_form=0.9346, one minus distinct values over teams), while every team has its own value on the continuous strength rating (tie_fraction_strength=0.0)."
     }
    ]
   },
@@ -265,7 +270,7 @@
       "Both WTA cohorts (219 players each) return zero qualifying players under the stated floors for both metrics; this is an absence of evidence, not evidence that WTA players lack surface leans.",
       "soccer_form_stability.json has no temporal split-half in its store, so the reported concordance is a same-period, cross-lens comparison, not a test of persistence or a predictor of a future match.",
       "The soccer store exposes each team's pass or fail against the n_matches>=200 floor, not each team's exact match count, so no per-team match total is shown beyond that shared floor.",
-      "Form is quantized to one decimal, producing ties in 93.46 percent of team pairs; the source notes this attenuates the reported correlation toward zero even after tie correction.",
+      "Form is quantized to one decimal, so the 153 teams share only 10 distinct form values (tie_fraction_form=0.9346); the source notes this attenuates the reported correlation toward zero even after tie correction.",
       "tennis_surface_transfer.json carries no as_of or generated_at date, so its numbers are dated only as date not published."
      ]
     }
@@ -351,7 +356,7 @@
   "Both WTA cohorts (219 players each) return zero qualifying players under the stated floors for both metrics; this is an absence of evidence, not evidence that WTA players lack surface leans.",
   "soccer_form_stability.json has no temporal split-half in its store, so the reported concordance is a same-period, cross-lens comparison, not a test of persistence or a predictor of a future match.",
   "The soccer store exposes each team's pass or fail against the n_matches>=200 floor, not each team's exact match count, so no per-team match total is shown beyond that shared floor.",
-  "Form is quantized to one decimal, producing ties in 93.46 percent of team pairs; the source notes this attenuates the reported correlation toward zero even after tie correction.",
+  "Form is quantized to one decimal, so the 153 teams share only 10 distinct form values (tie_fraction_form=0.9346); the source notes this attenuates the reported correlation toward zero even after tie correction.",
   "tennis_surface_transfer.json carries no as_of or generated_at date, so its numbers are dated only as date not published."
  ],
  "related": [

@@ -15,7 +15,7 @@
     "regression to the mean",
     "descriptive"
   ],
-  "abstract": "This note examines three MLB rate leaderboards from a fixed 2022-2023 Statcast corpus slice (observation_window.corpus_id statcast_fuller_v1, observation_window.as_of 2026-07-05, module mlb_shrinkage, as_of 2026-07-24) after each entity's raw rate is passed through a Beta-binomial empirical-Bayes shrinkage: catcher out-of-zone strike rate (113 entities, pooled_mean 0.2813, kappa 834.93), umpire out-of-zone strike rate (102 entities, pooled_mean 0.2813, kappa 2830.5), and on-base rate against left-handed pitching, floored at pa_vs_l>=20 (394 entities, pooled_mean 0.3238, kappa 226.3). Because each entity's rate is a proportion over a fixed number of events n, a low-n entity is pulled further toward its group's pooled mean than a high-n entity is. Sandy Leon's raw catcher out-of-zone rate of 0.3015 (n=2537) is the group's fifth-highest raw rate but falls to eighth once shrunk to 0.2965, passed by catchers with far larger n: Travis d'Arnaud (n=11281), Cal Raleigh (n=14504), and Jacob Stallings (n=12090). Mitch Garver's raw on-base rate vs left-handed pitching, 0.4527 at n=148, is the group's highest raw rate but drops to fifth once shrunk to 0.3748, a movement of 0.0779, the single largest regression recorded across all three groups' published biggest-regressor lists. This is a description of how one published prior moves 36 listed entities inside a closed window; it is not a forecast of any future rate, the window is not extended, and the prior is estimated from the same 2022-2023 population it shrinks.",
+  "abstract": "This note examines three MLB rate leaderboards from a fixed 2022-2023 Statcast corpus slice (observation_window.corpus_id statcast_fuller_v1, observation_window.as_of 2026-07-05, module mlb_shrinkage, as_of 2026-07-24) after each entity's raw rate is passed through a Beta-binomial empirical-Bayes shrinkage: catcher out-of-zone strike rate (113 entities, pooled_mean 0.2813, kappa 834.93), umpire out-of-zone strike rate (102 entities, pooled_mean 0.2813, kappa 2830.5), and on-base rate against left-handed pitching, floored at pa_vs_l>=20 (394 entities, pooled_mean 0.3238, kappa 226.3). Because each entity's rate is a proportion over a fixed number of events n, a low-n entity is pulled further toward its group's pooled mean than a high-n entity is. Sandy Leon's raw catcher out-of-zone rate of 0.3015 (n=2537) is the group's fifth-highest raw rate but falls to eighth once shrunk to 0.2965, passed by catchers with far larger n: Travis d'Arnaud (n=11281), Cal Raleigh (n=14504), and Jacob Stallings (n=12090). Mitch Garver's raw on-base rate vs left-handed pitching, 0.4527 at n=148, is the highest raw rate in the group's published top list but drops to fifth once shrunk to 0.3748, a movement of 0.0779, the largest downward regression in the three groups' published biggest-regressor lists. This is a description of how one published prior moves 36 listed entities inside a closed window; it is not a forecast of any future rate, the window is not extended, and the prior is estimated from the same 2022-2023 population it shrinks.",
   "sections": [
     {
       "id": "question",
@@ -28,6 +28,11 @@
         {
           "type": "p",
           "text": "Three groups are covered: catcher out-of-zone strike rate (113 entities), umpire out-of-zone strike rate (102 entities), and on-base rate against left-handed pitching, restricted to hitters with at least 20 plate appearances against lefties (394 entities, groups[].floor = 'pa_vs_l>=20'). All three groups are marked descriptive_only=true in the artifact. The out-of-zone groups carry an added caution in their own labels: 'NOT a framing/called-strike rate; descriptive' (groups[].label, catcher_ooz and umpire_ooz). Nothing here is a skill claim, a park- or umpire-quality ranking, or an input to any forecast."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: Mitch Garver's 0.0779 was called the largest movement in either direction. It is the largest downward movement; four hitters move further upward, as Table 4 already showed."
         }
       ]
     },
@@ -338,7 +343,7 @@
         },
         {
           "type": "p",
-          "text": "Table 4 lists the platoon group's 12 published biggest_regressors. Mitch Garver's raw on-base rate against lefties is 0.4527 at n=148, the highest raw_rate in the group's own top_by_shrunk list, but his shrunk_rate of 0.3748 ranks fifth once every entity is shrunk, behind Paul Goldschmidt (n=308, shrunk_rate 0.3898), William Contreras (n=293, shrunk_rate 0.3876), Robbie Grossman (n=286, shrunk_rate 0.3812), and Yandy Diaz (n=284, shrunk_rate 0.3749) -- four hitters whose raw rates were all lower than Garver's but whose sample sizes were roughly double his, so shrinkage cost them less (groups[key=platoon_vs_lhp].top_by_shrunk). Garver's own regression of 0.0779 is the largest movement, in either direction, across all three groups' published biggest_regressors lists."
+          "text": "Table 4 lists the platoon group's 12 published biggest_regressors. Mitch Garver's raw on-base rate against lefties is 0.4527 at n=148, the highest raw_rate in the group's own top_by_shrunk list, but his shrunk_rate of 0.3748 ranks fifth once every entity is shrunk, behind Paul Goldschmidt (n=308, shrunk_rate 0.3898), William Contreras (n=293, shrunk_rate 0.3876), Robbie Grossman (n=286, shrunk_rate 0.3812), and Yandy Diaz (n=284, shrunk_rate 0.3749) -- four hitters whose raw rates were all lower than Garver's but whose sample sizes were roughly double his, so shrinkage cost them less (groups[key=platoon_vs_lhp].top_by_shrunk). Garver's own regression of 0.0779 is the largest downward movement across all three groups' published biggest_regressors lists; four hitters with low raw rates move further upward, led by Jesus Sanchez at 0.0911."
         },
         {
           "type": "table",
@@ -455,7 +460,7 @@
         },
         {
           "type": "p",
-          "text": "A second check: the published biggest_regressors are already ordered by the size of |regression|, and that ordering tracks n inversely once distance from the pooled mean is similar -- Drew Millas (n=585, the smallest n in the catcher list) has the largest catcher regression, and Chris Conroy (n=4251, near the largest n in the umpire list) has one of the smaller umpire regressions. This is what the prior-weight formula predicts, not an independent confirmation beyond the arithmetic."
+          "text": "A second check: the published biggest_regressors are already ordered by the size of |regression|, and that ordering tracks n inversely once distance from the pooled mean is similar -- Drew Millas (n=585, the second-smallest n in the catcher list, and far from the pooled mean) has the largest catcher regression, and Chris Conroy (n=4251, near the largest n in the umpire list) has one of the smaller umpire regressions. This is what the prior-weight formula predicts, not an independent confirmation beyond the arithmetic."
         },
         {
           "type": "list",
