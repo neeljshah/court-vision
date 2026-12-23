@@ -50,10 +50,11 @@ const LABELS: Record<string, string> = {
   "how-it-works": "How it works",
   "model-cards": "Model cards",
   ingame: "In-game",
+  "ingame-conditioning": "In-game conditioning",
   retractions: "Retraction record",
-  novel: "Experimental metrics",
+  novel: "Experimental measurements",
   lab: "Measurement lab",
-  players: "Entity library",
+  players: "Players and teams",
   browse: "Library",
   m: "Modules",
   "the-loop": "Research loop",
@@ -67,7 +68,7 @@ const LABELS: Record<string, string> = {
   ctx_team_states: "Team halftime states",
   cv_tracking_stats: "Computer-vision tracking stats",
   ess_ledger: "Effective sample size ledger",
-  fwd_claim_scoreboard: "Forward claim scoreboard",
+  fwd_claim_scoreboard: "Claim scoreboard",
   qa_coverage_stats: "Answer coverage stats",
   xsport_structure: "Cross-sport market structure",
 };
@@ -82,7 +83,7 @@ export function humanize(seg: string): string {
   if (LABELS[seg]) return LABELS[seg];
   let s = seg;
   try { s = decodeURIComponent(seg); } catch { /* keep raw */ }
-  s = s.replace(/[-_]+/g, " ").trim().replace(/\b(nba|wnba|mlb|atp|wta)\b/gi, (a) => a.toUpperCase());
+  s = s.replace(/[-_]+/g, " ").trim().replace(/\b(nba|wnba|mlb|atp|wta|ai|cv|mcp)\b/gi, (a) => a.toUpperCase());
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
@@ -101,7 +102,9 @@ export function crumbsFor(raw: string | null | undefined): Crumb[] {
     const path = `/${segs.slice(0, i + 1).join("/")}`;
     if (path === "/analytics" || path === "/analytics/research" || path === sectionPath) return;
     const last = i === segs.length - 1;
-    out.push({ label: segs[0] === "paper" && i === 1 && last ? "Fill" : humanize(seg), href: !last && INDEXES.has(path) ? `${path}/` : null });
+    // A card slug drops accents and team-code capitals; the page prints the real name itself.
+    const fixed = segs[0] === "paper" && i === 1 && last ? "Fill" : segs[1] === "players" && i === 3 ? "Card" : null;
+    out.push({ label: fixed ?? humanize(seg), href: !last && INDEXES.has(path) ? `${path}/` : null });
   });
   return out;
 }

@@ -29,6 +29,8 @@ describe("Breadcrumbs", () => {
     expect(crumbsFor("/evidence/retractions/").map((c) => c.label)).toEqual(["Home", "Evidence", "Retraction record"]);
     expect(crumbsFor("/analytics/research/nba-on-off-net-rating-by-player/").map((c) => c.label)).toEqual(["Home", "Research", "NBA on off net rating by player"]);
     expect(crumbsFor("/analytics/m/ctx_team_states/").pop()!.label).toBe("Team halftime states");
+    expect(crumbsFor("/analytics/players/mlb_batters/mart_n_maldonado/").map((c) => c.label)).toEqual(["Home", "Research", "Players and teams", "MLB batters", "Card"]);
+    expect(crumbsFor("/evidence/ai-engineering/").pop()!.label).toBe("AI engineering");
   });
 });
 
