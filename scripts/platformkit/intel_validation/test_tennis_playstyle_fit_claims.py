@@ -1,7 +1,7 @@
 """Per-file tests for tennis_playstyle_fit_claims (depth-wave-1, lane 3).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_tennis_playstyle_fit_claims.py -q
 
 Acceptance criteria:

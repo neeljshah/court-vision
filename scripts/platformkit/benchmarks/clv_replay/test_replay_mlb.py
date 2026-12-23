@@ -4,7 +4,7 @@ devig reuse / degenerate exclusion, same-book discipline, post-commence
 exclusion, and time-bucket math. See replay_mlb.py's module docstring for the
 DEVIG REUSE + SAME-BOOK DISCIPLINE framing.
 
-Run: cd /c/Users/neelj/nba-ai-system && python -m pytest \
+Run: python -m pytest \
     scripts/platformkit/benchmarks/clv_replay/test_replay_mlb.py -q
 """
 from __future__ import annotations

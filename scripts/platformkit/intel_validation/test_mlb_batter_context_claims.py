@@ -1,6 +1,6 @@
 """Per-file tests for mlb_batter_context_claims -- SYNTHETIC pitch frames
 only (this worktree has no data/ dir). Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_mlb_batter_context_claims.py -q
 """
 from __future__ import annotations

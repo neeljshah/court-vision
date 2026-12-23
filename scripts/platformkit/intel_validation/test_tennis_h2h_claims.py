@@ -2,7 +2,7 @@
 tennis-h2h-fullpairs).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_tennis_h2h_claims.py -q
 
 Acceptance criteria:

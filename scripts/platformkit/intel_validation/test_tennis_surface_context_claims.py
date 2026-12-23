@@ -3,7 +3,7 @@
 monkeypatched _load_matches, not the real corpus).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_tennis_surface_context_claims.py -q
 """
 from __future__ import annotations

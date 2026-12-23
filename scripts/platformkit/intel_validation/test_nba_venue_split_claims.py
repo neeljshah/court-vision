@@ -1,7 +1,7 @@
 """Per-file tests for nba_venue_split_claims (Depth-wave-2 Lane D).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_nba_venue_split_claims.py -q
 
 Acceptance:

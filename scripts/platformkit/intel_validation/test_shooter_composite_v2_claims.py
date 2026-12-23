@@ -2,7 +2,7 @@
 "best shooter" composite family).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_shooter_composite_v2_claims.py -q
 
 Acceptance:

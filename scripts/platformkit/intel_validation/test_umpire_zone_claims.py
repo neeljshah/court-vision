@@ -1,6 +1,6 @@
 """Per-file tests for umpire_zone_claims (arm 2 of 2, mirrors
 test_catcher_framing_claims.py exactly). Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_umpire_zone_claims.py -q
 
 Acceptance criteria:

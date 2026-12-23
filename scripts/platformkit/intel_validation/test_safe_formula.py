@@ -4,7 +4,7 @@ results to the row-wise `evaluate_formula` -- same whitelist grammar, same
 AST allowlist, only the binding (Series vs per-row dict) differs.
 
 Run ONLY this file:
-    cd /c/Users/neelj/nba-ai-system && python -m pytest \
+    python -m pytest \
       scripts/platformkit/intel_validation/test_safe_formula.py -q
 """
 from __future__ import annotations

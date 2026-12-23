@@ -23,7 +23,7 @@ are the LAST TICK STRICTLY BEFORE first pitch.
 
 Calibration evidence only.  Read-only: nothing under data/ is written.
 Per-file test:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
       scripts/platformkit/eval_gate/test_close_join_mlb.py -q
 """
 from __future__ import annotations

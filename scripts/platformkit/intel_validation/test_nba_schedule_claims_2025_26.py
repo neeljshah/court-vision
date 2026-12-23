@@ -3,7 +3,7 @@ sibling of nba_schedule_claims.py). Synthetic fixture only -- this worktree
 has no data/ on disk.
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_nba_schedule_claims_2025_26.py -q
 """
 from __future__ import annotations

@@ -5,7 +5,7 @@ REPO_ROOT (no try/except fallback, unlike claims_factory's _to_source_ref),
 so fixtures are written to a scratch file under data/cache/ and removed in a
 finally block -- never left on disk, never touching the real atlas output.
 
-Run: cd /c/Users/neelj/nba-ai-system && python -m pytest scripts/platformkit/intel_validation/test_wnba_lineup_exposure_claims.py -q
+Run: python -m pytest scripts/platformkit/intel_validation/test_wnba_lineup_exposure_claims.py -q
 """
 from __future__ import annotations
 

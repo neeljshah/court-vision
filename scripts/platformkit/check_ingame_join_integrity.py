@@ -22,7 +22,7 @@ Exits 1 when any label disagreement exists, else 0.
 
 INVARIANTS: read-only on data/; platformkit-only; ASCII; no edge/ROI language.
 Per-file test:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
       scripts/platformkit/test_check_ingame_join_integrity.py -q
 """
 from __future__ import annotations

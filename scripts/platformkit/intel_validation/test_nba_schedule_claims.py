@@ -2,7 +2,7 @@
 nba-travel-descriptive).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_nba_schedule_claims.py -q
 
 Acceptance criteria:

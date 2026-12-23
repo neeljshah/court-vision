@@ -1,7 +1,7 @@
 """Per-file tests for nba_shooter_profile_claims (shooter trait-profile family).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_nba_shooter_profile_claims.py -q
 
 Acceptance:

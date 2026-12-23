@@ -3,7 +3,7 @@
 pair-keyed contract path).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_claims_validator_pairkey.py -q
 
 Acceptance criteria:

@@ -2,7 +2,7 @@
 (nba_lineup_context_claims.py + nba_lineup_context_spacing.py).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_nba_lineup_context_claims.py -q
 
 Acceptance: floor-skip (no empty ranking ever emitted), delta math, roster-

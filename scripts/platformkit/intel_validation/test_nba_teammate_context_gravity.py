@@ -1,7 +1,7 @@
 """Per-file tests for nba_teammate_context_gravity.py.
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_nba_teammate_context_gravity.py -q
 
 Acceptance criteria: gravity quartile assignment, with/without seconds

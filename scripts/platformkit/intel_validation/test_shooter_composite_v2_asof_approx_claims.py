@@ -2,7 +2,7 @@
 atlas-degraded, boxscore-only sibling of shooter_composite_v2_claims.py).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_shooter_composite_v2_asof_approx_claims.py -q
 """
 from __future__ import annotations

@@ -2,7 +2,7 @@
 extraction only -- no gate, per the ratified power audit).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_wnba_claims.py -q
 
 Acceptance criteria:

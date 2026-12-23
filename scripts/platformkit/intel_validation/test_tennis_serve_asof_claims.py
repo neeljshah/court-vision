@@ -15,7 +15,7 @@ Acceptance criteria:
      synthetic on-disk snapshot, not the producer's own in-memory frame).
 
 Run:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_tennis_serve_asof_claims.py -q
 """
 from __future__ import annotations

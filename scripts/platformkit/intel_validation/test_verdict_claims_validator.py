@@ -1,7 +1,7 @@
 """Per-file tests for verdict_claims_validator (claim_kind=verdict sibling).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_verdict_claims_validator.py -q
 
 Acceptance criteria:

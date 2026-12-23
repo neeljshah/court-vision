@@ -1,4 +1,4 @@
-"""Per-file: cd /c/Users/neelj/nba-ai-system && python -m pytest scripts/platformkit/benchmarks/sim_heatmap/test_build_heatmap.py -q
+"""Per-file: python -m pytest scripts/platformkit/benchmarks/sim_heatmap/test_build_heatmap.py -q
 
 Fast: drives the read-cached path against the real ops JSON already on disk
 (no re-fit, matches this repo's heavy-IO-is-CLI-only convention)."""

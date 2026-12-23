@@ -10,7 +10,7 @@ left `<stem>_validation.json` stale forever (the .jsonl kept refreshing from
 its own producer, but the paired validation never re-wrote).
 
 Run ONLY this file:
-    cd /c/Users/neelj/nba-ai-system && python -m pytest \
+    python -m pytest \
       scripts/platformkit/intel_validation/test_validate_store.py -q
 """
 from __future__ import annotations

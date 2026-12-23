@@ -12,7 +12,7 @@ Acceptance criteria (seed D4 / LEAD 9 -- clv_ledger concurrent-write race):
      -> exactly ONE settled row lands (the double-settled-row race).
 
 Run with:
-    cd /c/Users/neelj/nba-ai-system && python -m pytest \
+    python -m pytest \
       scripts/platformkit/test_clv_ledger_io.py -q
 """
 from __future__ import annotations

@@ -1,7 +1,7 @@
 """Per-file tests for nba_fit_sweep_claims (PROGRAM v3, lane fit-sweep).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_nba_fit_sweep_claims.py -q
 
 Acceptance criteria:

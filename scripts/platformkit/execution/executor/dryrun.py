@@ -40,7 +40,7 @@ no local resolver covers them.
 INVARIANTS: <=300 LOC; ASCII; stdlib only; order-time features only (the
 freshest snapshot AT run time, never a later one); never writes
 data/registry/; never flips a flag; price/probability language only.
-Test: cd /c/Users/neelj/nba-ai-system && python -m pytest scripts/platformkit/execution/executor/test_dryrun_reconcile.py -q
+Test: python -m pytest scripts/platformkit/execution/executor/test_dryrun_reconcile.py -q
 """
 from __future__ import annotations
 

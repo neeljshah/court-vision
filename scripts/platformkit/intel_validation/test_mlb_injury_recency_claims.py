@@ -1,7 +1,7 @@
 """Per-file tests for mlb_injury_recency_claims (depth-wave-1, lane 2).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_mlb_injury_recency_claims.py -q
 
 Acceptance criteria:

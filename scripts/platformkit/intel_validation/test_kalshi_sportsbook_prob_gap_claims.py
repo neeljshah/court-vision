@@ -1,7 +1,7 @@
 """Per-file tests for kalshi_sportsbook_prob_gap_claims.
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_kalshi_sportsbook_prob_gap_claims.py -q
 
 Acceptance:

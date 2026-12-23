@@ -2,7 +2,7 @@
 test_nba_venue_split_claims.py).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_nba_rest_adjusted_form_claims.py -q
 
 Acceptance:

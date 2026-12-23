@@ -1,6 +1,6 @@
 """Per-file tests: order lifecycle state machine, retries/idempotency, and the
 double-gated (unreachable) live path.
-Run: cd /c/Users/neelj/nba-ai-system && python -m pytest scripts/platformkit/execution/executor/test_lifecycle.py -q
+Run: python -m pytest scripts/platformkit/execution/executor/test_lifecycle.py -q
 """
 from __future__ import annotations
 

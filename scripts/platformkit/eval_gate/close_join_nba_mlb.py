@@ -26,7 +26,7 @@ CLOSE RULES, stated per sport:
 
 Calibration evidence only.  No charge, no seal, no ledger read or write.
 Per-file test:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
       tests/platformkit/eval_gate/test_close_join_nba_mlb.py -q
 """
 from __future__ import annotations

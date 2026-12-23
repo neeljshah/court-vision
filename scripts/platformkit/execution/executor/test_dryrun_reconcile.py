@@ -1,6 +1,6 @@
 """Per-file tests: dry-run pass (composed intents -> as-of-stamped simulated
 fills, idempotent re-runs, honest input-missing) + tape reconciliation.
-Run: cd /c/Users/neelj/nba-ai-system && python -m pytest scripts/platformkit/execution/executor/test_dryrun_reconcile.py -q
+Run: python -m pytest scripts/platformkit/execution/executor/test_dryrun_reconcile.py -q
 """
 from __future__ import annotations
 

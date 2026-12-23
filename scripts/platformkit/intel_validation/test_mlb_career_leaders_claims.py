@@ -2,7 +2,7 @@
 Family 2). Synthetic gamelogs frame (no data/ corpus needed in this
 worktree) -- hand-computed career sums, floor exclusion, active-only
 variant, and an independent claims_validator round-trip.
-Run: cd /c/Users/neelj/nba-ai-system && python -m pytest \
+Run: python -m pytest \
     scripts/platformkit/intel_validation/test_mlb_career_leaders_claims.py -q
 """
 from __future__ import annotations

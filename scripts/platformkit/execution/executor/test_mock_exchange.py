@@ -1,6 +1,6 @@
 """Per-file tests: MockKalshiExchange deterministic fills from captured
 book_depth snapshots (depth-capped), partial fills, book advance, settlement.
-Run: cd /c/Users/neelj/nba-ai-system && python -m pytest scripts/platformkit/execution/executor/test_mock_exchange.py -q
+Run: python -m pytest scripts/platformkit/execution/executor/test_mock_exchange.py -q
 """
 from __future__ import annotations
 

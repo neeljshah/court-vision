@@ -2,7 +2,7 @@
 Synthetic gamelogs + synthetic game-map frames (no data/ corpus needed) --
 hand-computed home/away resolution (incl. the OAK->ATH alias), rest-bucket
 math, floor exclusion, and an independent claims_validator round-trip.
-Run: cd /c/Users/neelj/nba-ai-system && python -m pytest \
+Run: python -m pytest \
     scripts/platformkit/intel_validation/test_mlb_batter_splits_claims.py -q
 """
 from __future__ import annotations

@@ -2,7 +2,7 @@
 soccer-wnba-fullpop -- widened from top-50 to FULL population above floor).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_soccer_intl_strength_claims.py -q
 
 Acceptance criteria:

@@ -5,7 +5,7 @@ enters the aggregate), cut-ranking floor exclusion + two-direction symmetry,
 seed_hold_rate hand-computed, and player last-seen-rank snapshot ordering.
 
 Run:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_tennis_ranking_claims.py -q
 """
 from __future__ import annotations

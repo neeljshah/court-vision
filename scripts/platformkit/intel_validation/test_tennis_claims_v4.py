@@ -1,7 +1,7 @@
 """Per-file tests for tennis_claims_v4 (lane tennis-persist, program v3).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_tennis_claims_v4.py -q
 
 Acceptance criteria:

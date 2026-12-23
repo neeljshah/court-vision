@@ -2,7 +2,7 @@
 npb-kbo-strength-claims.
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_npb_kbo_claims.py -q
 
 Acceptance criteria:

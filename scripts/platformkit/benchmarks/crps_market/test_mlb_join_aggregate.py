@@ -13,7 +13,7 @@ has scripts/platformkit/ingame/test_ingame_id_resolver_mlb_aggregate.py (dated
 2026-07-11, real Kalshi ticker corpus, 0.90 floor). Re-verified fresh before
 writing this file; not duplicated.
 
-Run: cd /c/Users/neelj/nba-ai-system && python -m pytest \
+Run: python -m pytest \
     scripts/platformkit/benchmarks/crps_market/test_mlb_join_aggregate.py -q
 """
 from __future__ import annotations

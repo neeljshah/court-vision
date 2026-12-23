@@ -1,7 +1,7 @@
 """Per-file tests for nba_context_scheme_claims (axis 2) and
 nba_context_margin_claims (axis 3) -- SYNTHETIC atlas parquet fixtures only.
 
-Run: cd /c/Users/neelj/nba-ai-system && python -m pytest \
+Run: python -m pytest \
     scripts/platformkit/intel_validation/test_nba_context_atlas_claims.py -q
 
 Acceptance:

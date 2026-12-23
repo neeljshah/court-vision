@@ -1,7 +1,7 @@
 """Per-file tests for nba_referee_crew_ft_claims.
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_nba_referee_crew_ft_claims.py -q
 
 Acceptance:

@@ -1,6 +1,6 @@
 """Per-file tests for claims_factory (LANE L-A, CLAIMS_FACTORY_SPEC_2026-07-06.md
 sec 6). Run ONLY this file:
-    cd /c/Users/neelj/nba-ai-system && python -m pytest \
+    python -m pytest \
       scripts/platformkit/intel_validation/test_claims_factory.py -q
 
 Acceptance criteria (per spec sec 6, scoped to LANE L-A's ownership --

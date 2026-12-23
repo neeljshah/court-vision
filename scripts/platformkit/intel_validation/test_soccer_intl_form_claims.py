@@ -2,7 +2,7 @@
 soccer-widen).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_soccer_intl_form_claims.py -q
 
 Acceptance criteria:

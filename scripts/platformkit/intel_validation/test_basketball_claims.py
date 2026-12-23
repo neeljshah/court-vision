@@ -1,5 +1,5 @@
 """Per-file tests for basketball_claims (LANE nba-fullpop). Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_basketball_claims.py -q
 
 Acceptance criteria:

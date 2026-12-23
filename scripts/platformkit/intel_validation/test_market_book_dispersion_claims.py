@@ -1,7 +1,7 @@
 """Per-file tests for market_book_dispersion_claims (Depth-wave-2 Lane C).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_market_book_dispersion_claims.py -q
 
 Acceptance:

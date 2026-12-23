@@ -2,7 +2,7 @@
 player splits), synthetic boxscore frame only (this worktree has no data/).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_nba_rest_context_claims.py -q
 
 Acceptance:

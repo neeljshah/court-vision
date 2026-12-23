@@ -1,7 +1,7 @@
 """Per-file tests for tennis_claims_v3 (lane tennis-fullpop, program v3).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_tennis_claims_v3.py -q
 
 Acceptance criteria:

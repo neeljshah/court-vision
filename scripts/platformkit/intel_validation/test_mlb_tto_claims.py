@@ -1,5 +1,5 @@
 """Per-file tests for mlb_tto_claims (lane mlb-tto). Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_mlb_tto_claims.py -q
 
 Acceptance criteria:

@@ -12,7 +12,7 @@ dry-run vs Kalshi tape) -- cross-venue comparisons are basis, not edge.
 
 INVARIANTS: <=300 LOC; ASCII; stdlib only; never writes data/registry/;
 never flips a flag.
-Test: cd /c/Users/neelj/nba-ai-system && python -m pytest scripts/platformkit/execution/executor/test_dryrun_reconcile.py -q
+Test: python -m pytest scripts/platformkit/execution/executor/test_dryrun_reconcile.py -q
 """
 from __future__ import annotations
 

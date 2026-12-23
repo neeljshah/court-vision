@@ -28,7 +28,7 @@ across books at each snapshot) still grades the taken book's own close, never
 a blended/cross-book close (the known cross-venue-CLV-is-basis landmine).
 
 Per-file test:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
       scripts/platformkit/benchmarks/clv_replay/test_replay_mlb.py -q
 CLI: python -m scripts.platformkit.benchmarks.clv_replay.replay_mlb
 """

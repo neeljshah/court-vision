@@ -1,7 +1,7 @@
 """Per-file tests for nba_context_shooting_defadj_claims -- SYNTHETIC 2-season
 boxscore frame only (this worktree has no data/ dir).
 
-Run: cd /c/Users/neelj/nba-ai-system && python -m pytest \
+Run: python -m pytest \
     scripts/platformkit/intel_validation/test_nba_context_shooting_defadj_claims.py -q
 
 Acceptance:

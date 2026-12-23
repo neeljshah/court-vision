@@ -28,7 +28,7 @@ entry point to each engine's match_sim.py (a real build, not this lane).
 Also note: neither MLB harness computes CRPS per bucket today (only pooled
 game-level CRPS) -- flagged per-sport as crps_per_bucket:false, not faked.
 
-CLI: cd /c/Users/neelj/nba-ai-system && python -m scripts.platformkit.benchmarks.sim_heatmap.build_heatmap [--refresh]
+CLI: python -m scripts.platformkit.benchmarks.sim_heatmap.build_heatmap [--refresh]
 Test: python -m pytest scripts/platformkit/benchmarks/sim_heatmap/test_build_heatmap.py -q
 """
 from __future__ import annotations

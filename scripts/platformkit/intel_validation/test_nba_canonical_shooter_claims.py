@@ -1,7 +1,7 @@
 """Per-file tests for nba_canonical_shooter_claims (one-conclusion-composer wave).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_nba_canonical_shooter_claims.py -q
 
 Acceptance criteria:

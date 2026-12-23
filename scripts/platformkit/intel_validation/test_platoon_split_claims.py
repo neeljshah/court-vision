@@ -1,6 +1,6 @@
 """Per-file tests for platoon_split_claims (LANE platoon-caveat-fix).
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_platoon_split_claims.py -q
 
 Acceptance criteria:

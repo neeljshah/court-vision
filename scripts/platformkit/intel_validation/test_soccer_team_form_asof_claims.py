@@ -1,7 +1,7 @@
 """Per-file tests for soccer_team_form_asof_claims.
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_soccer_team_form_asof_claims.py -q
 
 Acceptance:

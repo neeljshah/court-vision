@@ -1,6 +1,6 @@
 """Per-file tests for mlb_plate_discipline_claims (lane
 mlb-plate-discipline). Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_mlb_plate_discipline_claims.py -q
 
 Acceptance criteria:

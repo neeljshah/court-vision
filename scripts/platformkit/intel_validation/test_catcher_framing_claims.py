@@ -1,6 +1,6 @@
 """Per-file tests for catcher_framing_claims (program v2 build rank 1, catcher
 arm). Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_catcher_framing_claims.py -q
 
 Acceptance criteria:

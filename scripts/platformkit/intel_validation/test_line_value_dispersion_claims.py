@@ -1,7 +1,7 @@
 """Per-file tests for line_value_dispersion_claims.
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_line_value_dispersion_claims.py -q
 
 Acceptance:

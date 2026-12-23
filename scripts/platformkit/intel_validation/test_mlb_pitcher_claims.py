@@ -1,7 +1,7 @@
 """Per-file tests for mlb_pitcher_claims (mission spine 5, lane claims-breadth-2).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_mlb_pitcher_claims.py -q
 
 Acceptance criteria:

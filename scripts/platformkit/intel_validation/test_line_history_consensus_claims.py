@@ -1,7 +1,7 @@
 """Per-file tests for line_history_consensus_claims (Depth-wave-3 final lane).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_line_history_consensus_claims.py -q
 
 Acceptance:

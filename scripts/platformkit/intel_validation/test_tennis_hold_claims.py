@@ -1,7 +1,7 @@
 """Per-file tests for tennis_hold_claims (mission spine 5, lane claims-breadth).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_tennis_hold_claims.py -q
 
 Acceptance criteria:

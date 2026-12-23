@@ -4,7 +4,7 @@ wnba_claims.py's acceptance criteria for this sibling module's 2 claims
 (one player-grain, one team-grain).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_wnba_claims_ext2.py -q
 
 Acceptance criteria:

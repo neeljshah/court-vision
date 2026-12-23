@@ -13,7 +13,7 @@ size per side.  # ponytail: per-side size = book_thinness; split per-level when 
 
 INVARIANTS: <=300 LOC; ASCII; stdlib only; never writes data/registry/;
 never flips a flag; no $/ROI/edge language.
-Test: cd /c/Users/neelj/nba-ai-system && python -m pytest scripts/platformkit/execution/executor/test_mock_exchange.py -q
+Test: python -m pytest scripts/platformkit/execution/executor/test_mock_exchange.py -q
 """
 from __future__ import annotations
 

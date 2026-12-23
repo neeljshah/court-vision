@@ -1,5 +1,5 @@
 """Per-file tests for mlb_pitcher_putaway_claims (matchup lane). Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_mlb_pitcher_putaway_claims.py -q
 
 Acceptance criteria:

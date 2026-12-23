@@ -3,7 +3,7 @@ extraction only -- no gate, per the ratified power audit). Mirrors test_
 wnba_claims.py's acceptance criteria for this sibling module's 3 claims.
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_wnba_claims_ext.py -q
 
 Acceptance criteria:

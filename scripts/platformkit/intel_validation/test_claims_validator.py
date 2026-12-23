@@ -8,7 +8,7 @@ persisting it. Fixed via a numpy-safe default= encoder at the json.dump site
 only -- no verdict-logic change.
 
 Run ONLY this file:
-    cd /c/Users/neelj/nba-ai-system && python -m pytest \
+    python -m pytest \
       scripts/platformkit/intel_validation/test_claims_validator.py -q
 """
 from __future__ import annotations

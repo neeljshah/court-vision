@@ -2,7 +2,7 @@
 top/bottom + orchestration + never-empty write_claims skip idiom).
 
 Run with:
-  cd /c/Users/neelj/nba-ai-system && python -m pytest \
+  python -m pytest \
     scripts/platformkit/intel_validation/test_nba_teammate_context_claims.py -q
 """
 from __future__ import annotations
