@@ -21,17 +21,29 @@
     "docs/evidence/calibration-decomposition.md",
     "webapp/public/data/ask/calibration-market.json",
     "webapp/public/data/ask/system-honesty.json"
+   ],
+   "next": [
+    {
+     "href": "/methodology/",
+     "label": "Methodology: how the tests work"
+    }
    ]
   },
   {
    "slug": "the-graveyard",
    "title": "The Graveyard: Why We Publish What Failed",
-   "dek": "A search that only ever confirms is not a search. Across four sport ledgers and one interaction factory, nulls outnumber confirms by about two to one, and every one is kept.",
+   "dek": "A search that only ever confirms is not a search. Across five ledgers, nulls outnumber confirms by about two to one, and every one is kept.",
    "body_md": "The most persuasive thing in this system is not a winning number. It is the pile of losing ones, kept on purpose. Across the four sport validation ledgers and one interaction factory, nulls (351) outnumber confirms (168) by about 2.1 times. The factory drives that ratio. It composes confirmed single findings into two-way candidates, adjudicated 1,003 of them, and landed 38 confirmed, 239 null, 709 not testable, and 17 that failed replication. In the four sport ledgers alone, confirms (130) outnumber nulls (112): NBA is 45 confirmed against 31 null, soccer 29 against 24, and tennis 24 against 20, while MLB runs the other way, 32 confirmed against 37 null. Confirmed here means a finding held in its own local corpus; none has shipped as a market-beating signal. A system that only ever confirmed would not be credible; this one publishes the shape of a real search.\n\nThe reject ledger is the graveyard at scale: 804 recorded verdict rows, 627 of them explicit REJECTs, which resolve to 68 distinct sport-signal pairs still sitting on a reject verdict at their latest test. The gap between 804 and 68 is disclosed openly -- the same dead ideas get re-tested by repeated as-of reclaim sweeps (510 of the reject rows), not 804 separate failures. A REJECT is market-efficiency evidence, not an embarrassment.\n\nFour headline numbers deserve their own tombstones, because the same person who published them also built the instruments that took them apart.\n\nThe pregame return headline was a market-follow artifact. An early grader chose its direction from the market's own devigged favorite and never actually read the model -- the evaluation file had no prediction column -- while using a flat line real market sources do not offer, with filters tuned in-sample on the same data. It followed the market's favorite while calling the result a model measurement. Priced at real odds, the model's own unfiltered selections lose to the vig.\n\nThe end-of-third-quarter win-probability headline had a fourth-quarter feature leak. A leak means the model saw information that would not have existed at prediction time: here two features were computed from Q4 data, so a model that predicts Q4 was peeking at it. After removing them, the honest leak-free walk-forward Brier (train only on games before the one being predicted, then step forward in time) is about 0.141, and it is framed as a leak caught in the pipeline, not a competitive number.\n\nA steals-and-blocks prop model reported a training R-squared of about 0.79 that collapsed to about 0.06 on a leak-free holdout -- textbook leakage. The corrective regularization is now hard-coded so it takes precedence over the stale tuned parameters and the mistake cannot silently return.\n\nAnd the strongest surviving candidate, an apparent assists signal, was retracted on 2026-07-21 as regime-dependent: it broke in the playoffs, confirmed by an in-series replay. No return is claimed from it; the old measurement stays in the gate artifacts only as a record of the method.\n\nThe through-line is the honest, correct result for an efficient market: against real closes the model's own selections lose to the vig, every candidate was rejected or retracted by its own gates, and the negative results were written down instead of quietly deleted. That is the transferable skill on display -- not building an ambitious system, but building the harnesses that disprove your own best claims, and keeping the tombstones where anyone can read them.",
    "cited": [
     "docs/evidence/retraction-story.md",
     "webapp/public/data/ask/system-honesty.json",
     "webapp/public/data/ask/calibration-market.json"
+   ],
+   "next": [
+    {
+     "href": "/methodology/",
+     "label": "Methodology: how the tests work"
+    }
    ]
   },
   {
@@ -43,6 +55,12 @@
     "docs/evidence/agent-fleet-direction.md",
     "docs/evidence/CANONICAL_FIGURES.json",
     "webapp/public/data/ask/system-honesty.json"
+   ],
+   "next": [
+    {
+     "href": "/methodology/",
+     "label": "Methodology: how the tests work"
+    }
    ]
   },
   {
@@ -128,7 +146,7 @@
      "label": "Observation dependence"
     }
    ],
-   "as_of": "published snapshot"
+   "as_of": "2026-09-16"
   },
   {
    "slug": "why-repeated-ticks-are-not-repeated-evidence",
@@ -159,7 +177,7 @@
      "label": "Effective sample size finding"
     }
    ],
-   "as_of": "published snapshot"
+   "as_of": "2026-09-16"
   },
   {
    "slug": "reading-an-atlas-analysis",
