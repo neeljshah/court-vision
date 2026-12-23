@@ -3,16 +3,16 @@
  "module_count": 77,
  "atlas_card_count": 1549,
  "checks_green": {
-  "green": true,
-  "pass": 96,
-  "total": 96
+  "green": false,
+  "pass": 97,
+  "total": 111
  },
  "edge_claimed": false,
  "modules": [
   {
    "id": "agent_fleet_history",
    "title": "Agent Fleet History",
-   "one_line": "",
+   "one_line": "Commits per day and the weekly agent-authored share, from a git log count made on 2026-07-22. The history was rewritten later, so the shares no longer reproduce.",
    "out_path": "scripts/platformkit/analytics_showcase/out/agent_fleet_history.json",
    "chart_path": "docs/img/agent_fleet_history.png",
    "status": "ok",
@@ -45,7 +45,7 @@
   {
    "id": "bookmaker_accuracy",
    "title": "Market Source Accuracy",
-   "one_line": "We compared published market sources by devigged accuracy: Pinnacle is narrowly sharpest on tennis match-winner (0.1975 vs Bet365's 0.1980), while soccer over/under sources are statistically indistinguishable.",
+   "one_line": "We compared published market sources by devigged accuracy: Pinnacle has the lowest Brier score on tennis match-winner (0.1975 vs Bet365's 0.1980), and the soccer over/under sources are within 0.0001 of each other. No interval was computed for either gap.",
    "out_path": "scripts/platformkit/analytics_showcase/out/bookmaker_accuracy.json",
    "chart_path": null,
    "status": "ok",
@@ -56,7 +56,7 @@
   {
    "id": "box_value_index",
    "title": "Box Value Index",
-   "one_line": "Descriptive only",
+   "one_line": "NBA players ranked by a linear box-score index per 36 minutes, pooled over 2023-24 to 2025-26. It is not BPM, RAPM or EPM.",
    "out_path": "scripts/platformkit/analytics_showcase/out/box_value_index.json",
    "chart_path": "docs/img/box_value_index.png",
    "status": "ok",
@@ -67,7 +67,7 @@
   {
    "id": "brier_skill_scores",
    "title": "Brier Skill Scores",
-   "one_line": "mlb: BSS(model vs market) in [-0.113, -0.092] -- model does not beat the closing reference forecast; BSS(model vs climatology) in [+0.081, +0.621] (BSS>0 means it beats that baseline). soccer_intl: BSS(model vs market) in [-1.171, -0.469...",
+   "one_line": "mlb: BSS(model vs market) in [-0.113, -0.092] -- model does not beat the live market price; BSS(model vs climatology) in [+0.081, +0.621]. soccer_intl: BSS(model vs market) in [-1.171, -0.469] -- model does not beat the live market price; BSS(model vs climatology) in [-1.088, -0.342].",
    "out_path": "scripts/platformkit/analytics_showcase/out/brier_skill_scores.json",
    "chart_path": "docs/img/brier_skill_scores.png",
    "status": "ok",
@@ -89,7 +89,7 @@
   {
    "id": "calibration_over_time",
    "title": "Calibration Over Time",
-   "one_line": "",
+   "one_line": "Model and market Brier score and calibration error by calendar month, for MLB and international soccer in-game forecasts.",
    "out_path": "scripts/platformkit/analytics_showcase/out/calibration_over_time.json",
    "chart_path": "docs/img/calibration_over_time.png",
    "status": "ok",
@@ -110,7 +110,7 @@
   },
   {
    "id": "cf_pace_variance",
-   "title": "Cf Pace Variance",
+   "title": "Pace and Variance, Counterfactual",
    "one_line": "Pace is a real but MODEST variance lever: across the observed NBA pace range (~92-104) the same matchup's upset prob shifts by only a few points -- fewer possessions favor the underdog (sqrt(N) scaling), but the effect is small because r...",
    "out_path": "scripts/platformkit/analytics_showcase/out/cf_pace_variance.json",
    "chart_path": "docs/img/cf_pace_variance.png",
@@ -121,8 +121,8 @@
   },
   {
    "id": "cf_star_removal",
-   "title": "Cf Star Removal",
-   "one_line": "Descriptive only",
+   "title": "Star Removal, Counterfactual",
+   "one_line": "Each NBA team's win probability against a league-average opponent with and without its largest on/off player, 2024-25. Teammates and opponents are not controlled for.",
    "out_path": "scripts/platformkit/analytics_showcase/out/cf_star_removal.json",
    "chart_path": "docs/img/cf_star_removal.png",
    "status": "ok",
@@ -144,7 +144,7 @@
   {
    "id": "comeback_atlas",
    "title": "Comeback Atlas",
-   "one_line": "",
+   "one_line": "NBA in-game model probability, market probability and observed win rate for each margin and time bucket.",
    "out_path": "scripts/platformkit/analytics_showcase/out/comeback_atlas.json",
    "chart_path": "docs/img/comeback_atlas.png",
    "status": "ok",
@@ -165,7 +165,7 @@
   },
   {
    "id": "ctx_lineup_proxy",
-   "title": "Ctx Lineup Proxy",
+   "title": "Lineup Proxy",
    "one_line": "team win rate with player ACTIVE vs MISSED, inside the player's own tenure window; Wald 95% CI on the win-rate difference. RAPM-free proxy.",
    "out_path": "scripts/platformkit/analytics_showcase/out/ctx_lineup_proxy.json",
    "chart_path": "docs/img/ctx_lineup_proxy.png",
@@ -176,8 +176,8 @@
   },
   {
    "id": "ctx_player_splits",
-   "title": "Ctx Player Splits",
-   "one_line": "Descriptive only",
+   "title": "Player Context Splits",
+   "one_line": "True shooting splits by opponent defense, venue and rest, for the 50 NBA players with the most minutes.",
    "out_path": "scripts/platformkit/analytics_showcase/out/ctx_player_splits.json",
    "chart_path": "docs/img/ctx_player_splits.png",
    "status": "ok",
@@ -187,7 +187,7 @@
   },
   {
    "id": "ctx_team_states",
-   "title": "Ctx Team States",
+   "title": "Team Halftime States",
    "one_line": "halftime margin & second-half margin per team-game from running pbp scores; split each team's games by led/trailed at half",
    "out_path": "scripts/platformkit/analytics_showcase/out/ctx_team_states.json",
    "chart_path": "docs/img/ctx_team_states.png",
@@ -204,13 +204,13 @@
    "chart_path": "docs/img/cv_tracking_stats.png",
    "status": "ok",
    "edge_claimed": false,
-   "as_of": null,
+   "as_of": "2026-05-29 02:36:41",
    "evidence_page": null
   },
   {
    "id": "dossier_completeness",
    "title": "Dossier Completeness",
-   "one_line": "",
+   "one_line": "Share of 1,249 NBA player dossiers that have each of 28 data categories filled in.",
    "out_path": "scripts/platformkit/analytics_showcase/out/dossier_completeness.json",
    "chart_path": "docs/img/dossier_completeness.png",
    "status": "ok",
@@ -220,19 +220,19 @@
   },
   {
    "id": "ess_ledger",
-   "title": "ESS Ledger",
-   "one_line": "mlb: 78,986 residual rows carry the independent information of at most ~227 games.",
+   "title": "Effective Sample Size Ledger",
+   "one_line": "Under review: composed from revision 1 inputs that are now withdrawn, and not yet recomposed. The withdrawn MLB corpus had 78,986 residual rows from 227 games.",
    "out_path": "scripts/platformkit/analytics_showcase/out/ess_ledger.json",
    "chart_path": null,
-   "status": "ok",
+   "status": "under-review",
    "edge_claimed": false,
    "as_of": "2026-07-25T04:34:49.614869+00:00",
    "evidence_page": null
   },
   {
    "id": "fwd_claim_scoreboard",
-   "title": "Fwd Claim Scoreboard",
-   "one_line": "Per claim family (sport x hypothesis) from the 4 validation ledgers: verdict history ordered by run_ts, current status = last entry. Families with >1 distinct status flagged flipped.",
+   "title": "Forward Claim Scoreboard",
+   "one_line": "Per claim family (sport x hypothesis) from the 4 validation ledgers: verdict history ordered by run_ts, current status = last entry. Families with >1 distinct status flagged flipped. Halves, seasons and replications of one idea are listed as separate families, so this is not a count of independent findings.",
    "out_path": "scripts/platformkit/analytics_showcase/out/fwd_claim_scoreboard.json",
    "chart_path": "docs/img/fwd_claim_scoreboard.png",
    "status": "ok",
@@ -243,7 +243,7 @@
   {
    "id": "home_away_anatomy",
    "title": "Home Away Anatomy",
-   "one_line": "Descriptive only",
+   "one_line": "NBA player-game averages at home and away, 2023-24 to 2025-26, and how the scoring gap is spread across players.",
    "out_path": "scripts/platformkit/analytics_showcase/out/home_away_anatomy.json",
    "chart_path": "docs/img/home_away_anatomy.png",
    "status": "ok",
@@ -265,7 +265,7 @@
   {
    "id": "info_arrival_curve",
    "title": "Info Arrival Curve",
-   "one_line": "",
+   "one_line": "Market Brier score minus model Brier score at each in-game checkpoint, for MLB and international soccer. Below zero means the market was closer.",
    "out_path": "scripts/platformkit/analytics_showcase/out/info_arrival_curve.json",
    "chart_path": "docs/img/info_arrival_curve.png",
    "status": "ok",
@@ -287,12 +287,12 @@
   {
    "id": "league_parity_index",
    "title": "League Parity Index",
-   "one_line": "Descriptive only",
+   "one_line": "How evenly wins were spread across NBA teams in each season from 2023-24 to 2025-26, measured by the Gini coefficient of win shares.",
    "out_path": "scripts/platformkit/analytics_showcase/out/league_parity_index.json",
    "chart_path": "docs/img/league_parity_index.png",
    "status": "ok",
    "edge_claimed": false,
-   "as_of": null,
+   "as_of": "2026-04-12",
    "evidence_page": null
   },
   {
@@ -309,7 +309,7 @@
   {
    "id": "market_convergence",
    "title": "Market Convergence",
-   "one_line": "",
+   "one_line": "Gap between model and market probability, and the uncertainty left in each, at every in-game checkpoint.",
    "out_path": "scripts/platformkit/analytics_showcase/out/market_convergence.json",
    "chart_path": "docs/img/market_convergence.png",
    "status": "ok",
@@ -342,7 +342,7 @@
   {
    "id": "market_overreaction",
    "title": "Market Overreaction",
-   "one_line": "",
+   "one_line": "Price after an in-game move minus the observed outcome rate, by size of move. A gap that is similar at every move size is a level difference, not a reaction to the move.",
    "out_path": "scripts/platformkit/analytics_showcase/out/market_overreaction.json",
    "chart_path": "docs/img/market_overreaction.png",
    "status": "ok",
@@ -353,7 +353,7 @@
   {
    "id": "mechanism_ledger_export",
    "title": "Mechanism Ledger Export",
-   "one_line": "Every named mechanism tested, with its recorded verdict and evidence pointer. NULL, REJECT, and NOT_TESTABLE are market-efficiency evidence. This is a descriptive measurement artifact.",
+   "one_line": "Every named mechanism tested, with its recorded verdict and evidence pointer. The name is the idea tested; a confirmed effect can run the other way. NULL, REJECT, and NOT_TESTABLE are market-efficiency evidence. This is a descriptive measurement artifact.",
    "out_path": "scripts/platformkit/analytics_showcase/out/mechanism_ledger_export.json",
    "chart_path": "docs/img/mechanism_ledger_export.png",
    "status": "ok",
@@ -391,13 +391,13 @@
    "chart_path": "docs/img/micro_closing_decay.png",
    "status": "ok",
    "edge_claimed": false,
-   "as_of": null,
+   "as_of": "2026-07-17",
    "evidence_page": "docs/evidence/true-intelligence.md"
   },
   {
    "id": "mlb_count_leverage",
    "title": "MLB Count Leverage",
-   "one_line": "Descriptive only",
+   "one_line": "Pitch-type mix by ball-strike count leverage in the 2025 Statcast pull.",
    "out_path": "scripts/platformkit/analytics_showcase/out/mlb_count_leverage.json",
    "chart_path": "docs/img/mlb_count_leverage.png",
    "status": "ok",
@@ -429,8 +429,8 @@
   },
   {
    "id": "mlb_velo_bands",
-   "title": "MLB Velo Bands",
-   "one_line": "",
+   "title": "MLB Velocity Bands",
+   "one_line": "Share of each pitch type in each velocity band, and median velocity by month, in the 2025 Statcast pull.",
    "out_path": "scripts/platformkit/analytics_showcase/out/mlb_velo_bands.json",
    "chart_path": "docs/img/mlb_velo_bands.png",
    "status": "ok",
@@ -452,7 +452,7 @@
   {
    "id": "nba_consistency_profiles",
    "title": "NBA Consistency Profiles",
-   "one_line": "Descriptive only",
+   "one_line": "NBA players ranked by how much their box-score output varies from game to game, after shrinkage. Lower is steadier.",
    "out_path": "scripts/platformkit/analytics_showcase/out/nba_consistency_profiles.json",
    "chart_path": "docs/img/nba_consistency_profiles.png",
    "status": "ok",
@@ -463,7 +463,7 @@
   {
    "id": "nba_form_curves",
    "title": "NBA Form Curves",
-   "one_line": "Descriptive only",
+   "one_line": "Largest changes between a player's first and last 10-game form window, 2023-24 to 2025-26.",
    "out_path": "scripts/platformkit/analytics_showcase/out/nba_form_curves.json",
    "chart_path": "docs/img/nba_form_curves.png",
    "status": "ok",
@@ -474,18 +474,18 @@
   {
    "id": "nba_matchup_grid",
    "title": "NBA Matchup Grid",
-   "one_line": "Descriptive only",
+   "one_line": "Average combined points and point margin for each pair of NBA teams with at least two meetings, 2023-24 to 2025-26.",
    "out_path": "scripts/platformkit/analytics_showcase/out/nba_matchup_grid.json",
    "chart_path": "docs/img/nba_matchup_grid.png",
    "status": "ok",
    "edge_claimed": false,
-   "as_of": null,
+   "as_of": "2026-04-12",
    "evidence_page": null
   },
   {
    "id": "nba_momentum_tested",
-   "title": "NBA Momentum Tested",
-   "one_line": "Structural fatigue, rest, and clutch momentum effects in the NBA held in our own tests (one, the timeout effect, also replicated) while the individual game-to-game hot/cold carryover shapes (a player's own B2B dip, foul-trouble shifts, rest-differe...",
+   "title": "NBA Momentum, Tested",
+   "one_line": "Individual game-to-game hot/cold carryover shapes in the NBA came back null. Fatigue, rest and clutch effects held in our own local tests; only the timeout effect also replicated.",
    "out_path": "scripts/platformkit/analytics_showcase/out/nba_momentum_tested.json",
    "chart_path": null,
    "status": "ok",
@@ -495,7 +495,7 @@
   },
   {
    "id": "nba_q4_shift",
-   "title": "NBA Q4 Shift",
+   "title": "NBA Fourth-Quarter Shift",
    "one_line": "Descriptive Q4-vs-Q1-Q3 per-36 scoring, rebounding, and assist rate shift per player, from local per-quarter boxes -- not a late-game-skill or predictive claim.",
    "out_path": "scripts/platformkit/analytics_showcase/out/nba_q4_shift.json",
    "chart_path": null,
@@ -506,7 +506,7 @@
   },
   {
    "id": "novel_line_half_life",
-   "title": "Novel Line Half Life",
+   "title": "Line Half-Life",
    "one_line": "NBA completes half its pre-game line motion by 4.8h before the start; international soccer not until 2.7h before. Tennis and WNBA complete half more than 6h before the start.",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_line_half_life.json",
    "chart_path": "docs/img/novel_line_half_life.png",
@@ -528,7 +528,7 @@
   },
   {
    "id": "novel_load_bearing_index",
-   "title": "Novel Load Bearing Index",
+   "title": "Load-Bearing Index",
    "one_line": "Most one-star-fragile: DEN (Nikola Jokić, delta_winprob 0.5822). Two estimators name the same #1 player for 1/30 teams (directional cross-check, different seasons).",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
    "chart_path": "docs/img/novel_load_bearing_index.png",
@@ -540,7 +540,7 @@
   {
    "id": "novel_market_foresight_premium",
    "title": "Novel Market Foresight Premium",
-   "one_line": "mlb: MFP rises from 0.05 to 0.41 over the game (mean 0.15); soccer_intl: MFP rises from 0.68 to 1.49 over the game (mean 0.92)",
+   "one_line": "MLB: MFP is 0.05 in the 1st inning and 0.02 in the 9th, with no steady rise (mean 0.15 over ten checkpoints). International soccer: 0.68 at kickoff and 1.49 at minute 90, on 27 games (mean 0.92)",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_market_foresight_premium.json",
    "chart_path": "docs/img/novel_market_foresight_premium.png",
    "status": "ok",
@@ -550,11 +550,11 @@
   },
   {
    "id": "novel_overreaction_harvest_gap",
-   "title": "Novel Overreaction Harvest Gap",
-   "one_line": "soccer_intl: overshoot 0.286 and model is closer only 22% of the time at maximum disagreement, yielding OHG 0.081 as a measured failure to harvest; mlb: overshoot 0.072 and model is closer 38% of the time at maximum disagreement.",
+   "title": "Overreaction Harvest Gap",
+   "one_line": "Under review: composed from revision 1 inputs that are now withdrawn, and not yet recomposed. The figures in this artifact and its chart are the old ones.",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_overreaction_harvest_gap.json",
    "chart_path": "docs/img/novel_overreaction_harvest_gap.png",
-   "status": "ok",
+   "status": "under-review",
    "edge_claimed": false,
    "as_of": null,
    "evidence_page": null
@@ -583,7 +583,7 @@
   },
   {
    "id": "novel_schedule_fatigue_tax",
-   "title": "Novel Schedule Fatigue Tax",
+   "title": "Schedule Fatigue Tax",
    "one_line": "Under review: the published points-per-100 offensive-rating tax uses a scoring-margin receipt. Back-to-back counts and frequencies remain descriptive across 90 team-seasons.",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_schedule_fatigue_tax.json",
    "chart_path": "docs/img/novel_schedule_fatigue_tax.png",
@@ -605,7 +605,7 @@
   },
   {
    "id": "novel_stats_index",
-   "title": "Novel Stats Index",
+   "title": "Experimental Measurements Index",
    "one_line": "composition only -- each card copied from its module's own novel_*.json output",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_stats_index.json",
    "chart_path": null,
@@ -617,7 +617,7 @@
   {
    "id": "on_off_showcase",
    "title": "On Off Showcase",
-   "one_line": "",
+   "one_line": "Team net rating per 48 minutes with each NBA player on the floor minus off it. Teammates and opponents are not controlled for.",
    "out_path": "scripts/platformkit/analytics_showcase/out/on_off_showcase.json",
    "chart_path": "docs/img/on_off_showcase.png",
    "status": "ok",
@@ -639,7 +639,7 @@
   {
    "id": "pitch_sequencing",
    "title": "Pitch Sequencing",
-   "one_line": "Descriptive only",
+   "one_line": "How often each pitch type follows each other pitch type within a plate appearance, by count leverage, in the 2025 Statcast pull.",
    "out_path": "scripts/platformkit/analytics_showcase/out/pitch_sequencing.json",
    "chart_path": "docs/img/pitch_sequencing.png",
    "status": "ok",
@@ -677,13 +677,13 @@
    "chart_path": "docs/img/reject_graveyard.png",
    "status": "ok",
    "edge_claimed": false,
-   "as_of": null,
+   "as_of": "2026-07-18",
    "evidence_page": "docs/evidence/agent-fleet-direction.md"
   },
   {
    "id": "residual_anatomy",
    "title": "Residual Anatomy",
-   "one_line": "",
+   "one_line": "Game-state segments ranked by total absolute forecast error, for MLB and international soccer in-game forecasts.",
    "out_path": "scripts/platformkit/analytics_showcase/out/residual_anatomy.json",
    "chart_path": "docs/img/residual_anatomy.png",
    "status": "partial",
@@ -694,7 +694,7 @@
   {
    "id": "residual_autocorrelation",
    "title": "Residual Autocorrelation",
-   "one_line": "mlb: median within-game lag-1 residual autocorr = model 0.971 (n=173 games), market 0.965 (n=173); share>=0.9 model 0.90 vs market 0.86. soccer_intl: median within-game lag-1 residual autocorr = model 0.966 (n=26 games), market 0.952 (n=...",
+   "one_line": "mlb: median within-game lag-1 residual autocorr = model 0.971 (n=173 games), market 0.965 (n=173); share>=0.9 model 0.90 vs market 0.86. soccer_intl: median within-game lag-1 residual autocorr = model 0.966 (n=26 games), market 0.952 (n=26); share>=0.9 model 0.85 vs market 0.77.",
    "out_path": "scripts/platformkit/analytics_showcase/out/residual_autocorrelation.json",
    "chart_path": "docs/img/residual_autocorrelation.png",
    "status": "partial",
@@ -705,7 +705,7 @@
   {
    "id": "rim_deterrence",
    "title": "Rim Deterrence",
-   "one_line": "Who makes opponents stop attacking the rim: a transparent on/off rim-deterrence leaderboard -- and the eye test agrees.",
+   "one_line": "Opponents' share of shots at the rim with each player on and off the court, for players with at least 500 on-court minutes. Teammates and scheme are part of every number.",
    "out_path": "scripts/platformkit/analytics_showcase/out/rim_deterrence.json",
    "chart_path": null,
    "status": "ok",
@@ -716,7 +716,7 @@
   {
    "id": "schedule_density",
    "title": "Schedule Density",
-   "one_line": "Descriptive only",
+   "one_line": "Player box-score rates per 36 minutes by schedule density class, against games with at least two days of rest. Not adjusted for roster or opponent.",
    "out_path": "scripts/platformkit/analytics_showcase/out/schedule_density.json",
    "chart_path": "docs/img/schedule_density.png",
    "status": "ok",
@@ -760,7 +760,7 @@
   {
    "id": "statcast_showcase",
    "title": "Statcast Showcase",
-   "one_line": "",
+   "one_line": "Pitch-type mix, velocity percentiles and column completeness for the 693,037 pitches in the 2025 Statcast pull.",
    "out_path": "scripts/platformkit/analytics_showcase/out/statcast_showcase.json",
    "chart_path": "docs/img/statcast_showcase.png",
    "status": "ok",
@@ -782,7 +782,7 @@
   {
    "id": "tennis_grain_and_myths",
    "title": "Tennis Grain And Myths",
-   "one_line": "Tennis momentum is real point-to-point but dies at the game grain; two tiebreak myths are null; altitude and travel effects are confirmed (altitude replicated across two disjoint year slices).",
+   "one_line": "Servers win slightly more points right after winning one, a raw gap not adjusted for server strength; at the game grain no effect shows. Two tiebreak myths are null. Altitude and travel effects held in our own tests, altitude in both year slices of the same corpus.",
    "out_path": "scripts/platformkit/analytics_showcase/out/tennis_grain_and_myths.json",
    "chart_path": null,
    "status": "ok",
@@ -804,7 +804,7 @@
   {
    "id": "tennis_surface_transfer",
    "title": "Tennis Surface Transfer",
-   "one_line": "Descriptive only",
+   "one_line": "Each tennis player's clay win rate minus hard-court win rate, for players with at least 25 matches on each surface. Opponent strength is not controlled for.",
    "out_path": "scripts/platformkit/analytics_showcase/out/tennis_surface_transfer.json",
    "chart_path": "docs/img/tennis_surface_transfer.png",
    "status": "ok",
@@ -826,7 +826,7 @@
   {
    "id": "verdict_flip_anatomy",
    "title": "Verdict Flip Anatomy",
-   "one_line": "5 claim families changed their verdict as more data arrived; here is each mind-change, in sequence.",
+   "one_line": "5 claim families changed their verdict when re-tested; here is each mind-change, in sequence.",
    "out_path": "scripts/platformkit/analytics_showcase/out/verdict_flip_anatomy.json",
    "chart_path": null,
    "status": "ok",
@@ -847,7 +847,7 @@
   },
   {
    "id": "xsport_structure",
-   "title": "Xsport Structure",
+   "title": "Cross-Sport Market Structure",
    "one_line": "Same methodology, per-sport n honest. nba: market ECE=0.006 (n_games=1593), fav_gap=+0.005/dog_gap=-0.001 (favorite-longshot-consistent), comeback~0.015. Not buildable: mlb, soccer, tennis.",
    "out_path": "scripts/platformkit/analytics_showcase/out/xsport_structure.json",
    "chart_path": "docs/img/xsport_structure.png",

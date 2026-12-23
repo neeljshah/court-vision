@@ -10978,7 +10978,7 @@
   },
   {
    "id": "entity:mlb_pitch:ch",
-   "title": "pitch type CH",
+   "title": "Pitch type CH",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/ch",
    "type": "entity",
@@ -10989,7 +10989,7 @@
   },
   {
    "id": "entity:mlb_pitch:cs",
-   "title": "pitch type CS",
+   "title": "Pitch type CS",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/cs",
    "type": "entity",
@@ -11000,7 +11000,7 @@
   },
   {
    "id": "entity:mlb_pitch:cu",
-   "title": "pitch type CU",
+   "title": "Pitch type CU",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/cu",
    "type": "entity",
@@ -11011,7 +11011,7 @@
   },
   {
    "id": "entity:mlb_pitch:ep",
-   "title": "pitch type EP",
+   "title": "Pitch type EP",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/ep",
    "type": "entity",
@@ -11022,7 +11022,7 @@
   },
   {
    "id": "entity:mlb_pitch:fa",
-   "title": "pitch type FA",
+   "title": "Pitch type FA",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/fa",
    "type": "entity",
@@ -11033,7 +11033,7 @@
   },
   {
    "id": "entity:mlb_pitch:fc",
-   "title": "pitch type FC",
+   "title": "Pitch type FC",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/fc",
    "type": "entity",
@@ -11044,7 +11044,7 @@
   },
   {
    "id": "entity:mlb_pitch:ff",
-   "title": "pitch type FF",
+   "title": "Pitch type FF",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/ff",
    "type": "entity",
@@ -11055,7 +11055,7 @@
   },
   {
    "id": "entity:mlb_pitch:fo",
-   "title": "pitch type FO",
+   "title": "Pitch type FO",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/fo",
    "type": "entity",
@@ -11066,7 +11066,7 @@
   },
   {
    "id": "entity:mlb_pitch:fs",
-   "title": "pitch type FS",
+   "title": "Pitch type FS",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/fs",
    "type": "entity",
@@ -11077,7 +11077,7 @@
   },
   {
    "id": "entity:mlb_pitch:kc",
-   "title": "pitch type KC",
+   "title": "Pitch type KC",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/kc",
    "type": "entity",
@@ -11088,7 +11088,7 @@
   },
   {
    "id": "entity:mlb_pitch:kn",
-   "title": "pitch type KN",
+   "title": "Pitch type KN",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/kn",
    "type": "entity",
@@ -11099,7 +11099,7 @@
   },
   {
    "id": "entity:mlb_pitch:po",
-   "title": "pitch type PO",
+   "title": "Pitch type PO",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/po",
    "type": "entity",
@@ -11110,7 +11110,7 @@
   },
   {
    "id": "entity:mlb_pitch:sc",
-   "title": "pitch type SC",
+   "title": "Pitch type SC",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/sc",
    "type": "entity",
@@ -11121,7 +11121,7 @@
   },
   {
    "id": "entity:mlb_pitch:si",
-   "title": "pitch type SI",
+   "title": "Pitch type SI",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/si",
    "type": "entity",
@@ -11132,7 +11132,7 @@
   },
   {
    "id": "entity:mlb_pitch:sl",
-   "title": "pitch type SL",
+   "title": "Pitch type SL",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/sl",
    "type": "entity",
@@ -11143,7 +11143,7 @@
   },
   {
    "id": "entity:mlb_pitch:st",
-   "title": "pitch type ST",
+   "title": "Pitch type ST",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/st",
    "type": "entity",
@@ -11154,7 +11154,7 @@
   },
   {
    "id": "entity:mlb_pitch:sv",
-   "title": "pitch type SV",
+   "title": "Pitch type SV",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/sv",
    "type": "entity",
@@ -11165,7 +11165,7 @@
   },
   {
    "id": "entity:mlb_pitch:un",
-   "title": "pitch type UN",
+   "title": "Pitch type UN",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/un",
    "type": "entity",
@@ -11176,7 +11176,7 @@
   },
   {
    "id": "entity:mlb_pitch:unk",
-   "title": "pitch type UNK",
+   "title": "Pitch type UNK",
    "subtitle": "MLB pitch types",
    "href": "/analytics/players/mlb_pitch/unk",
    "type": "entity",
@@ -11187,338 +11187,368 @@
   },
   {
    "id": "entity:mlb_pitch:ath",
-   "title": "team ATH",
-   "subtitle": "MLB pitch types",
+   "title": "Team ATH",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/ath",
    "type": "entity",
    "keywords": [
+    "Athletics",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:atl",
-   "title": "team ATL",
-   "subtitle": "MLB pitch types",
+   "title": "Team ATL",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/atl",
    "type": "entity",
    "keywords": [
+    "Atlanta Braves",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:az",
-   "title": "team AZ",
-   "subtitle": "MLB pitch types",
+   "title": "Team AZ",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/az",
    "type": "entity",
    "keywords": [
+    "Arizona Diamondbacks",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:bal",
-   "title": "team BAL",
-   "subtitle": "MLB pitch types",
+   "title": "Team BAL",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/bal",
    "type": "entity",
    "keywords": [
+    "Baltimore Orioles",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:bos",
-   "title": "team BOS",
-   "subtitle": "MLB pitch types",
+   "title": "Team BOS",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/bos",
    "type": "entity",
    "keywords": [
+    "Boston Red Sox",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:chc",
-   "title": "team CHC",
-   "subtitle": "MLB pitch types",
+   "title": "Team CHC",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/chc",
    "type": "entity",
    "keywords": [
+    "Chicago Cubs",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:cin",
-   "title": "team CIN",
-   "subtitle": "MLB pitch types",
+   "title": "Team CIN",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/cin",
    "type": "entity",
    "keywords": [
+    "Cincinnati Reds",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:cle",
-   "title": "team CLE",
-   "subtitle": "MLB pitch types",
+   "title": "Team CLE",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/cle",
    "type": "entity",
    "keywords": [
+    "Cleveland Guardians",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:col",
-   "title": "team COL",
-   "subtitle": "MLB pitch types",
+   "title": "Team COL",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/col",
    "type": "entity",
    "keywords": [
+    "Colorado Rockies",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:cws",
-   "title": "team CWS",
-   "subtitle": "MLB pitch types",
+   "title": "Team CWS",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/cws",
    "type": "entity",
    "keywords": [
+    "Chicago White Sox",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:det",
-   "title": "team DET",
-   "subtitle": "MLB pitch types",
+   "title": "Team DET",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/det",
    "type": "entity",
    "keywords": [
+    "Detroit Tigers",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:hou",
-   "title": "team HOU",
-   "subtitle": "MLB pitch types",
+   "title": "Team HOU",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/hou",
    "type": "entity",
    "keywords": [
+    "Houston Astros",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:team_kc",
-   "title": "team KC",
-   "subtitle": "MLB pitch types",
+   "title": "Team KC",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/team_kc",
    "type": "entity",
    "keywords": [
+    "Kansas City Royals",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:laa",
-   "title": "team LAA",
-   "subtitle": "MLB pitch types",
+   "title": "Team LAA",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/laa",
    "type": "entity",
    "keywords": [
+    "Los Angeles Angels",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:lad",
-   "title": "team LAD",
-   "subtitle": "MLB pitch types",
+   "title": "Team LAD",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/lad",
    "type": "entity",
    "keywords": [
+    "Los Angeles Dodgers",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:mia",
-   "title": "team MIA",
-   "subtitle": "MLB pitch types",
+   "title": "Team MIA",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/mia",
    "type": "entity",
    "keywords": [
+    "Miami Marlins",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:mil",
-   "title": "team MIL",
-   "subtitle": "MLB pitch types",
+   "title": "Team MIL",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/mil",
    "type": "entity",
    "keywords": [
+    "Milwaukee Brewers",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:min",
-   "title": "team MIN",
-   "subtitle": "MLB pitch types",
+   "title": "Team MIN",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/min",
    "type": "entity",
    "keywords": [
+    "Minnesota Twins",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:nym",
-   "title": "team NYM",
-   "subtitle": "MLB pitch types",
+   "title": "Team NYM",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/nym",
    "type": "entity",
    "keywords": [
+    "New York Mets",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:nyy",
-   "title": "team NYY",
-   "subtitle": "MLB pitch types",
+   "title": "Team NYY",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/nyy",
    "type": "entity",
    "keywords": [
+    "New York Yankees",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:phi",
-   "title": "team PHI",
-   "subtitle": "MLB pitch types",
+   "title": "Team PHI",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/phi",
    "type": "entity",
    "keywords": [
+    "Philadelphia Phillies",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:pit",
-   "title": "team PIT",
-   "subtitle": "MLB pitch types",
+   "title": "Team PIT",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/pit",
    "type": "entity",
    "keywords": [
+    "Pittsburgh Pirates",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:sd",
-   "title": "team SD",
-   "subtitle": "MLB pitch types",
+   "title": "Team SD",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/sd",
    "type": "entity",
    "keywords": [
+    "San Diego Padres",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:sea",
-   "title": "team SEA",
-   "subtitle": "MLB pitch types",
+   "title": "Team SEA",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/sea",
    "type": "entity",
    "keywords": [
+    "Seattle Mariners",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:sf",
-   "title": "team SF",
-   "subtitle": "MLB pitch types",
+   "title": "Team SF",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/sf",
    "type": "entity",
    "keywords": [
+    "San Francisco Giants",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:stl",
-   "title": "team STL",
-   "subtitle": "MLB pitch types",
+   "title": "Team STL",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/stl",
    "type": "entity",
    "keywords": [
+    "St. Louis Cardinals",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:tb",
-   "title": "team TB",
-   "subtitle": "MLB pitch types",
+   "title": "Team TB",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/tb",
    "type": "entity",
    "keywords": [
+    "Tampa Bay Rays",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:tex",
-   "title": "team TEX",
-   "subtitle": "MLB pitch types",
+   "title": "Team TEX",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/tex",
    "type": "entity",
    "keywords": [
+    "Texas Rangers",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:tor",
-   "title": "team TOR",
-   "subtitle": "MLB pitch types",
+   "title": "Team TOR",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/tor",
    "type": "entity",
    "keywords": [
+    "Toronto Blue Jays",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:wsh",
-   "title": "team WSH",
-   "subtitle": "MLB pitch types",
+   "title": "Team WSH",
+   "subtitle": "MLB teams",
    "href": "/analytics/players/mlb_pitch/wsh",
    "type": "entity",
    "keywords": [
+    "Washington Nationals",
     "mlb",
     "MLB pitch types"
    ]
   },
   {
    "id": "entity:mlb_pitch:0_0",
-   "title": "count:0-0",
-   "subtitle": "MLB pitch types",
+   "title": "Count 0-0",
+   "subtitle": "MLB counts",
    "href": "/analytics/players/mlb_pitch/0_0",
    "type": "entity",
    "keywords": [
@@ -11528,8 +11558,8 @@
   },
   {
    "id": "entity:mlb_pitch:0_1",
-   "title": "count:0-1",
-   "subtitle": "MLB pitch types",
+   "title": "Count 0-1",
+   "subtitle": "MLB counts",
    "href": "/analytics/players/mlb_pitch/0_1",
    "type": "entity",
    "keywords": [
@@ -11539,8 +11569,8 @@
   },
   {
    "id": "entity:mlb_pitch:0_2",
-   "title": "count:0-2",
-   "subtitle": "MLB pitch types",
+   "title": "Count 0-2",
+   "subtitle": "MLB counts",
    "href": "/analytics/players/mlb_pitch/0_2",
    "type": "entity",
    "keywords": [
@@ -11550,8 +11580,8 @@
   },
   {
    "id": "entity:mlb_pitch:1_0",
-   "title": "count:1-0",
-   "subtitle": "MLB pitch types",
+   "title": "Count 1-0",
+   "subtitle": "MLB counts",
    "href": "/analytics/players/mlb_pitch/1_0",
    "type": "entity",
    "keywords": [
@@ -11561,8 +11591,8 @@
   },
   {
    "id": "entity:mlb_pitch:1_1",
-   "title": "count:1-1",
-   "subtitle": "MLB pitch types",
+   "title": "Count 1-1",
+   "subtitle": "MLB counts",
    "href": "/analytics/players/mlb_pitch/1_1",
    "type": "entity",
    "keywords": [
@@ -11572,8 +11602,8 @@
   },
   {
    "id": "entity:mlb_pitch:1_2",
-   "title": "count:1-2",
-   "subtitle": "MLB pitch types",
+   "title": "Count 1-2",
+   "subtitle": "MLB counts",
    "href": "/analytics/players/mlb_pitch/1_2",
    "type": "entity",
    "keywords": [
@@ -11583,8 +11613,8 @@
   },
   {
    "id": "entity:mlb_pitch:2_0",
-   "title": "count:2-0",
-   "subtitle": "MLB pitch types",
+   "title": "Count 2-0",
+   "subtitle": "MLB counts",
    "href": "/analytics/players/mlb_pitch/2_0",
    "type": "entity",
    "keywords": [
@@ -11594,8 +11624,8 @@
   },
   {
    "id": "entity:mlb_pitch:2_1",
-   "title": "count:2-1",
-   "subtitle": "MLB pitch types",
+   "title": "Count 2-1",
+   "subtitle": "MLB counts",
    "href": "/analytics/players/mlb_pitch/2_1",
    "type": "entity",
    "keywords": [
@@ -11605,8 +11635,8 @@
   },
   {
    "id": "entity:mlb_pitch:2_2",
-   "title": "count:2-2",
-   "subtitle": "MLB pitch types",
+   "title": "Count 2-2",
+   "subtitle": "MLB counts",
    "href": "/analytics/players/mlb_pitch/2_2",
    "type": "entity",
    "keywords": [
@@ -11616,8 +11646,8 @@
   },
   {
    "id": "entity:mlb_pitch:3_0",
-   "title": "count:3-0",
-   "subtitle": "MLB pitch types",
+   "title": "Count 3-0",
+   "subtitle": "MLB counts",
    "href": "/analytics/players/mlb_pitch/3_0",
    "type": "entity",
    "keywords": [
@@ -11627,8 +11657,8 @@
   },
   {
    "id": "entity:mlb_pitch:3_1",
-   "title": "count:3-1",
-   "subtitle": "MLB pitch types",
+   "title": "Count 3-1",
+   "subtitle": "MLB counts",
    "href": "/analytics/players/mlb_pitch/3_1",
    "type": "entity",
    "keywords": [
@@ -11638,8 +11668,8 @@
   },
   {
    "id": "entity:mlb_pitch:3_2",
-   "title": "count:3-2",
-   "subtitle": "MLB pitch types",
+   "title": "Count 3-2",
+   "subtitle": "MLB counts",
    "href": "/analytics/players/mlb_pitch/3_2",
    "type": "entity",
    "keywords": [
@@ -17122,7 +17152,7 @@
   },
   {
    "id": "module:cf_pace_variance",
-   "title": "Cf Pace Variance",
+   "title": "Pace and Variance, Counterfactual",
    "subtitle": "Analytic",
    "href": "/analytics/m/cf_pace_variance",
    "type": "module",
@@ -17130,7 +17160,7 @@
   },
   {
    "id": "module:cf_star_removal",
-   "title": "Cf Star Removal",
+   "title": "Star Removal, Counterfactual",
    "subtitle": "Analytic",
    "href": "/analytics/m/cf_star_removal",
    "type": "module",
@@ -17162,7 +17192,7 @@
   },
   {
    "id": "module:ctx_lineup_proxy",
-   "title": "Ctx Lineup Proxy",
+   "title": "Lineup Proxy",
    "subtitle": "Analytic",
    "href": "/analytics/m/ctx_lineup_proxy",
    "type": "module",
@@ -17170,7 +17200,7 @@
   },
   {
    "id": "module:ctx_player_splits",
-   "title": "Ctx Player Splits",
+   "title": "Player Context Splits",
    "subtitle": "Analytic",
    "href": "/analytics/m/ctx_player_splits",
    "type": "module",
@@ -17178,7 +17208,7 @@
   },
   {
    "id": "module:ctx_team_states",
-   "title": "Ctx Team States",
+   "title": "Team Halftime States",
    "subtitle": "Analytic",
    "href": "/analytics/m/ctx_team_states",
    "type": "module",
@@ -17202,7 +17232,7 @@
   },
   {
    "id": "module:ess_ledger",
-   "title": "ESS Ledger",
+   "title": "Effective Sample Size Ledger",
    "subtitle": "Analytic",
    "href": "/analytics/m/ess_ledger",
    "type": "module",
@@ -17210,7 +17240,7 @@
   },
   {
    "id": "module:fwd_claim_scoreboard",
-   "title": "Fwd Claim Scoreboard",
+   "title": "Forward Claim Scoreboard",
    "subtitle": "Analytic",
    "href": "/analytics/m/fwd_claim_scoreboard",
    "type": "module",
@@ -17354,7 +17384,7 @@
   },
   {
    "id": "module:mlb_velo_bands",
-   "title": "MLB Velo Bands",
+   "title": "MLB Velocity Bands",
    "subtitle": "Analytic",
    "href": "/analytics/m/mlb_velo_bands",
    "type": "module",
@@ -17394,7 +17424,7 @@
   },
   {
    "id": "module:nba_momentum_tested",
-   "title": "NBA Momentum Tested",
+   "title": "NBA Momentum, Tested",
    "subtitle": "Analytic",
    "href": "/analytics/m/nba_momentum_tested",
    "type": "module",
@@ -17402,7 +17432,7 @@
   },
   {
    "id": "module:nba_q4_shift",
-   "title": "NBA Q4 Shift",
+   "title": "NBA Fourth-Quarter Shift",
    "subtitle": "Analytic",
    "href": "/analytics/m/nba_q4_shift",
    "type": "module",
@@ -17410,7 +17440,7 @@
   },
   {
    "id": "module:novel_line_half_life",
-   "title": "Novel Line Half Life",
+   "title": "Line Half-Life",
    "subtitle": "Analytic",
    "href": "/analytics/m/novel_line_half_life",
    "type": "module",
@@ -17426,7 +17456,7 @@
   },
   {
    "id": "module:novel_load_bearing_index",
-   "title": "Novel Load Bearing Index",
+   "title": "Load-Bearing Index",
    "subtitle": "Analytic",
    "href": "/analytics/m/novel_load_bearing_index",
    "type": "module",
@@ -17442,7 +17472,7 @@
   },
   {
    "id": "module:novel_overreaction_harvest_gap",
-   "title": "Novel Overreaction Harvest Gap",
+   "title": "Overreaction Harvest Gap",
    "subtitle": "Analytic",
    "href": "/analytics/m/novel_overreaction_harvest_gap",
    "type": "module",
@@ -17466,7 +17496,7 @@
   },
   {
    "id": "module:novel_schedule_fatigue_tax",
-   "title": "Novel Schedule Fatigue Tax",
+   "title": "Schedule Fatigue Tax",
    "subtitle": "Analytic",
    "href": "/analytics/m/novel_schedule_fatigue_tax",
    "type": "module",
@@ -17482,7 +17512,7 @@
   },
   {
    "id": "module:novel_stats_index",
-   "title": "Novel Stats Index",
+   "title": "Experimental Measurements Index",
    "subtitle": "Analytic",
    "href": "/analytics/m/novel_stats_index",
    "type": "module",
@@ -17658,7 +17688,7 @@
   },
   {
    "id": "module:xsport_structure",
-   "title": "Xsport Structure",
+   "title": "Cross-Sport Market Structure",
    "subtitle": "Analytic",
    "href": "/analytics/m/xsport_structure",
    "type": "module",
@@ -17818,67 +17848,92 @@
   },
   {
    "id": "page:forecaster",
-   "title": "Forecaster",
-   "subtitle": "Page",
+   "title": "The Forecaster",
+   "subtitle": "In-game calibration: static, score-only and combined",
    "href": "/analytics/forecaster",
    "type": "page",
-   "keywords": []
+   "keywords": [
+    "calibration",
+    "brier"
+   ]
   },
   {
    "id": "page:the_loop",
    "title": "The Loop",
-   "subtitle": "Page",
+   "subtitle": "Claim ledger, nulls and verdict history",
    "href": "/analytics/the-loop",
    "type": "page",
-   "keywords": []
+   "keywords": [
+    "claims",
+    "ledger"
+   ]
   },
   {
    "id": "page:novel_stats",
-   "title": "Novel Stats",
-   "subtitle": "Page",
+   "title": "Experimental measurements",
+   "subtitle": "Descriptive statistics defined on this site",
    "href": "/analytics/novel",
    "type": "page",
-   "keywords": []
+   "keywords": [
+    "novel stats"
+   ]
   },
   {
    "id": "page:explore",
-   "title": "Explore",
-   "subtitle": "Page",
+   "title": "Analytics library",
+   "subtitle": "Search every module, analysis, finding and paper",
    "href": "/analytics/browse",
    "type": "page",
-   "keywords": []
+   "keywords": [
+    "library",
+    "explore",
+    "browse",
+    "modules"
+   ]
   },
   {
    "id": "page:entities",
-   "title": "Entities",
-   "subtitle": "Page",
+   "title": "Players and teams",
+   "subtitle": "Descriptive cards for players, teams and pitch types",
    "href": "/analytics/players",
    "type": "page",
-   "keywords": []
+   "keywords": [
+    "entities",
+    "players",
+    "teams"
+   ]
   },
   {
    "id": "page:ask_scout",
    "title": "Ask Scout",
-   "subtitle": "Page",
+   "subtitle": "Questions answered from published files",
    "href": "/analytics/ask",
    "type": "page",
-   "keywords": []
+   "keywords": [
+    "ask",
+    "questions"
+   ]
   },
   {
    "id": "page:about",
-   "title": "About",
-   "subtitle": "Page",
+   "title": "About the analytics",
+   "subtitle": "What this section covers and what it does not claim",
    "href": "/analytics/about",
    "type": "page",
-   "keywords": []
+   "keywords": [
+    "analytics"
+   ]
   },
   {
    "id": "page:explainers",
    "title": "Explainers",
-   "subtitle": "Page",
+   "subtitle": "Short essays on the methods",
    "href": "/analytics/explainers",
    "type": "page",
-   "keywords": []
+   "keywords": [
+    "essays",
+    "methods"
+   ]
   }
  ]
 }
