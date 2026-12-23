@@ -5,6 +5,8 @@
 > [docs/INTELLIGENCE.md](INTELLIGENCE.md) and the claims-factory pipeline. See
 > [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) for what "VERIFIED" is allowed to mean.
 
+> **Repository layout note.** The modules and data stores this page names are in the private repository, so its commands do not run on a public clone; reviewers can request read access. The public counterpart is [Ask Scout](https://neeljshah.github.io/court-vision/analytics/ask/).
+
 Most "ask the AI a question" surfaces work by handing the question to an LLM and trusting
 whatever comes back. This one does the opposite. The router is deterministic keyword/regex
 matching, not a model call, and every answer is a direct read of a claim row an **independent

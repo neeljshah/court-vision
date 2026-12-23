@@ -147,7 +147,7 @@ sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 | Candidate signal catalog through the leak-free gate | 60 catalog classes -- NBA 16 / soccer 15 / tennis 15 / MLB 14 -- **0 shipped** | REJECT | [spa_catalog_report.txt](../scripts/platformkit/eval_gate/spa_catalog_report.txt) |
 | Retrospective multiplicity correction | every documented REJECT preserved after correction at `n_trials = 85`; no survivor inferred | REJECT | [retro_correction_report.txt](../scripts/platformkit/eval_gate/retro_correction_report.txt) |
 | Reject ledger as an honesty exhibit | 513 recorded REJECT / DEFER verdicts across NBA and MLB candidates (an earlier count; the published ledger export holds 628 reject rows across reruns), each with its reason and source | RESEARCH | [reject_ledger.py](../scripts/platformkit/reject_ledger.py) |
-| Four-sport hypothesis ledgers, every verdict including nulls | 197 combined rows recorded as of 2026-07-10: 89 confirmed, 74 honest nulls, 34 not-testable or other. The committed ledgers keep growing under the live loop | RESEARCH | [validation_ledger.jsonl](../domains/basketball_nba/knowledge/validation_ledger.jsonl) |
+| Four-sport hypothesis ledgers, every verdict including nulls | 291 distinct rows in the four published ledgers (synced 2026-09-17). Corrected 2026-12-22: this row earlier gave 197 rows as of 2026-07-10, but 79 of those were exact duplicates, leaving 118 distinct: 47 confirmed, 40 null, 31 not-testable or other | RESEARCH | [validation_ledger.jsonl](../domains/basketball_nba/knowledge/validation_ledger.jsonl) |
 | Interaction factory composing confirmed mechanisms into two-way candidates | 146 rows adjudicated: 70 NULL, 47 NOT_TESTABLE, 12 provisional survivors, 6 failed replication, 5 replication-blocked, 4 killed, 2 REPLICATED | RESEARCH | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2G |
 | Ship-gate mechanics | expanding walk-forward where every fold must improve, null-shuffle permutation control at z >= 3, ablation against the full model, Benjamini-Hochberg FDR | PRIVATE engine, public gate modules | [eval_gate/](../scripts/platformkit/eval_gate/) |
 | Leak instruments | per-fold `max_train_date < min_test_date` assertion, truncation-invariance property test, staged-path leak guard | LIVE test | [leak-instruments.md](evidence/leak-instruments.md), [test_no_leak_paths_staged.py](../tests/platform/test_no_leak_paths_staged.py) |
@@ -159,7 +159,7 @@ sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 | Capability | Scale / measured result | Status | Verify publicly |
 |---|---|---|---|
 | Deterministic resolver registry with an anti-folklore answer contract | every supported question type maps to exactly one source and an unregistered one is refused rather than improvised; every answer carries verdict, sample size, p-value, source artifact and as-of date, and edge, ROI or retracted-number phrasing is refused outright | PRIVATE | [AI_CONSUMER_CONTRACT.md](AI_CONSUMER_CONTRACT.md) |
-| Effect graph assembled from zero new claims | 555 nodes / 296 edges across NBA, MLB, soccer and tennis -- every edge a verbatim row copied from an already-adjudicated ledger, no new statistics computed | PRIVATE | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2G |
+| Effect graph assembled from zero new claims | 555 nodes / 296 edges across NBA, MLB, soccer and tennis -- every edge a verbatim row copied from an already-adjudicated ledger, no new statistics computed (count taken before a ledger repair that found 94 of the 296 edges were duplicates; not recounted here) | PRIVATE | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2G |
 | Public counterpart: search over the published corpus | 1,653 indexed records -- 1,549 entity, 77 module, 18 finding, 9 page | LIVE | [live: Ask](https://neeljshah.github.io/court-vision/analytics/ask/), [search_records.json](../webapp/public/data/showcase/search_records.json) |
 
 ### Execution -- paper only
@@ -203,12 +203,12 @@ sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 | Capability | Scale / measured result | Status | Verify publicly |
 |---|---|---|---|
 | Static export, no backend and no runtime fetch outside committed JSON | a page-count tripwire fails the build below 1,700 exported HTML pages | LIVE | [webapp-qa.yml](../.github/workflows/webapp-qa.yml) |
-| Showcase modules, paired human insight, and the entity atlas | 77 modules in the site manifest; 102 committed showcase JSON files; 241 insight files paired 1:1 with a module id; 1,549 entity cards | LIVE | [site_manifest.json](../webapp/public/data/showcase/site_manifest.json) |
+| Showcase modules, written insight, and the entity atlas | 77 modules in the site manifest; 102 committed showcase JSON files; 241 insight files (59 for modules, 182 for atlas entities); 1,549 entity cards | LIVE | [site_manifest.json](../webapp/public/data/showcase/site_manifest.json) |
 | Research papers, evidence-checked at build time | 29 authored papers; a paper citing an artifact that does not exist fails the deploy | LIVE | [papers/](../webapp/public/data/papers/), [check-paper-evidence.mjs](../webapp/scripts/check-paper-evidence.mjs) |
 | Module self-checks on the committed artifacts | 111 entries in the committed report: 97 PASS, 14 NO_CHECK, 0 FAIL, as of 2026-10-20 | LIVE | [check_all_report.json](../scripts/platformkit/analytics_showcase/out/check_all_report.json) |
 | Claim history -- every forward claim with verdict and date, nulls included | an honest null is recorded as a success, not omitted | LIVE | [live: research loop](https://neeljshah.github.io/court-vision/analytics/the-loop/) |
 | Retraction page | six withdrawn headline figures, each with its measurement defect, withdrawal date and replacement where one exists | LIVE | [live: retraction](https://neeljshah.github.io/court-vision/analytics/findings/retraction/) |
-| Publish-time gates | eleven named gates from artifact shape validation to the honesty grep, listed with what each one blocks | LIVE | [ANALYTICS_SITE.md](ANALYTICS_SITE.md) section 4 |
+| Publish-time gates | the gates from artifact shape validation to the honesty grep, listed with what each one blocks | LIVE | [ANALYTICS_SITE.md](ANALYTICS_SITE.md) section 4 |
 
 ---
 

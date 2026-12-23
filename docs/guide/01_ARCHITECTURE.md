@@ -1,5 +1,7 @@
 # Architecture Guide
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 This document describes the system's structural layout: how data flows in,
 how it is transformed into calibrated predictions, and what runs in production.
 Every claim is verified against the repo.
@@ -15,7 +17,7 @@ profit is claimed anywhere in this document or the codebase. See
 
 ## The Core Thesis
 
-The NBA engine took ~3,206 commits to reach production quality. The key insight
+The NBA engine took months of work to reach production quality. The key insight
 was that the hard, compounding machinery is sport-agnostic:
 
 - Walk-forward validation with assertion-level leak guards
@@ -27,7 +29,7 @@ None of that belongs to basketball. It belongs to the infrastructure layer.
 The sport-specific pieces (data connectors, event taxonomy, stat definitions)
 are thin adapters.
 
-**Result: four sports share one kernel, proven by a fail-closed parity matrix.**
+**Result: four sports follow one adapter contract, checked by a fail-closed parity matrix.**
 
 ---
 
@@ -205,9 +207,9 @@ wrong.
   `GameSimResult`; `src/sim/sgp_from_sim.py` prices same-game parlays
   off the joint samples from the same simulation paths
 
-The kernel's `kernel/sim_framework/` provides the sport-blind path runner
-and `JointDistribution` type; the basketball sim implements the NBA-specific
-transition mechanics on top of it.
+The plan is for `kernel/sim_framework/` to hold the sport-blind path runner
+and `JointDistribution` type. In the public tree it is a reserved name with no
+code, and the basketball sim runs on its own.
 
 ### 5. The predict_service Store
 
@@ -242,7 +244,7 @@ than crashing the app.
 **Legacy boards API (:8098)** -- `scripts/platformkit/frontend/serve.py`
 serves the UI board data.
 
-**The legacy FastAPI app** at `api/main.py` provides ~100 routes across
+**The legacy FastAPI app** at `api/main.py` provides ~99 routes across
 16 tag groups (analytics, backtest, betting, clv, courtvision, dashboard,
 devig, health, lines, lineup, live, predictions, props, risk, simulation,
 stitch) plus 4 WebSocket/SSE endpoints. This is the full research surface
@@ -365,7 +367,7 @@ retraction context in `docs/JOB_EVIDENCE_PACKET.md` and
 | Canonical predict store | `predict_service/{contracts,store,scheduler,app}.py` |
 | Auto-API (:8099) | `predict_service/app.py` |
 | Boards API (:8098) | `scripts/platformkit/frontend/serve.py` |
-| Legacy full FastAPI surface | `api/main.py` (100 routes, 16 tag groups) |
+| Legacy full FastAPI surface | `api/main.py` (~99 routes, 16 tag groups) |
 | Supervisor process manifest | `supervisor/manifest.py` |
 | Full boot sequence | `boot.ps1` |
 | Calibration / honesty numbers | `docs/JOB_EVIDENCE_PACKET.md` (truth source) |

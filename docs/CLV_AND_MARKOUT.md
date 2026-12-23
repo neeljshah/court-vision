@@ -69,7 +69,9 @@ How each receipt is produced: the nightly paper run writes one fill-realism rece
 `docs/evidence/forward/cumulative/<date>.md`. A missing or unreadable receipt is counted as unknown,
 never as zero.
 
-**Measured today** (source: [cumulative/2026-10-04.md](evidence/forward/cumulative/2026-10-04.md)):
+**Latest roll-up, to 2026-10-22** ([cumulative/2026-10-22.md](evidence/forward/cumulative/2026-10-22.md)): 24 nights with any receipt (7 COMPLETE), 0 qualified games in any sport, 903 TTL-30 and 247 TTL-5 credited paper fills on unqualified tape (each unknown on 7 nights).
+
+**Earlier snapshot, to 2026-10-04** ([cumulative/2026-10-04.md](evidence/forward/cumulative/2026-10-04.md)):
 10 nights with any receipt (2 COMPLETE), 0 qualified games in any sport, 136 TTL-30 and 48 TTL-5
 credited paper fills on unqualified tape (unknown on 4 nights). Fills are reported as counts only.
 Every pooled cell is INSUFFICIENT. **A per-fill markout table with game-clustered intervals is not yet

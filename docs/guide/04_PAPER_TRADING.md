@@ -1,5 +1,7 @@
 # 04 -- The Paper-Trading System
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 > FRAMING FIRST. This system is a calibrated prediction engine, not a
 > money-making tool. No real bets are placed. Every prediction record
 > carries `executed=False`, `edge_claimed=False`, and `real_money_enabled=False`.
@@ -32,7 +34,8 @@ anchor.
 **File:** `data/frontend/paper_predictions.jsonl`
 
 Every row is a real-time model prediction logged at decision time. As of the
-most recent audit the file contains 22,640 rows across three sports:
+most recent audit the file contains 22,640 rows across three sports (the
+three counts below add to 22,584; the other 56 are not broken down here):
 
 - MLB: 15,444 rows
 - Soccer (international): 5,800 rows
@@ -43,12 +46,14 @@ Each row captures what the model actually believed at prediction time:
 `fair_odds`, `event_id`, `commence_time`, and a `close_proxy` block that stores
 the devigged closing line when one was captured.
 
-**CLV is computed as:**
+**The `clv` field is computed as:**
 `clv = model_prob - fair_close_prob`
 where `fair_close_prob` is the Shin-devigged consensus from the closing
-snapshot. Positive CLV means the model logged a better probability than
-where the market closed. When no closing snapshot was captured, CLV reads
-`null` (status = `no_close`) -- this is honest, never imputed.
+snapshot. Despite the field name, this is the gap between the model and the
+close, not closing-line value: no taken price enters it, and a positive value
+does not mean a better price was obtained. The project's CLV definition is in
+[CLV_AND_MARKOUT.md](../CLV_AND_MARKOUT.md). When no closing snapshot was
+captured, the field reads `null` (status = `no_close`) -- this is honest, never imputed.
 
 Settled games carry a real graded result (`win`/`loss`/`push`) looked up
 from ESPN final scores. Pending or unresolved games carry `pending` or `null`.
@@ -136,8 +141,8 @@ P&L - fees. Source: `scripts/platformkit/pm_trading/pnl.py`.
 ## In-game / live paper trading
 
 The in-game conditioning layer is the one measured calibration win in the
-system (NBA Brier 0.209 -> 0.159, MLB 0.241 -> 0.126 at end-of-Q3 / end-of-
-inning; scoped to real-corpus OOS, calibration not $). The paper loop
+system (NBA Brier 0.209 -> 0.159, MLB 0.241 -> 0.126 pooled over end of Q1/Q2/Q3 and
+after innings 3/5/7; scoped to real-corpus OOS, calibration not $). The paper loop
 exercises it on live games:
 
 `scripts/platformkit/pm_trading/live_ingame.py` ingests the MLB live linescore

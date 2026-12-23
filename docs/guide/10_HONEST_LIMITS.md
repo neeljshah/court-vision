@@ -1,5 +1,7 @@
 # 10 - Honest Limits: What May and May Not Be Claimed
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 > **Single truth source.** Every claim in this guide traces back to
 > [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md), the adversarially-audited
 > record. Read it first. When in doubt, defer to it.

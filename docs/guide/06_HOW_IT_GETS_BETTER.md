@@ -1,5 +1,7 @@
 # 06 - How the AI Gets Better
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 This is the honest story of how the predictor improves over time. The short
 version: it learns from **real, settled game outcomes**, proposes a recalibrated
 forecaster, and ships it **only** when a panel of strict validation gates agrees
@@ -154,7 +156,7 @@ the candidate is genuinely better on held-out calibration; `HOLD` and
 
 ## How to monitor improvement on the /models page
 
-The `/models` page (`webapp/app/models/page.tsx`, titled "how the AI is getting
+The `/models` page (`webapp/app/(terminal)/models/page.tsx`, titled "how the AI is getting
 better") is the dashboard for all of this. It reads the append-only ledgers; it
 never recomputes. Panels to watch:
 
@@ -170,12 +172,9 @@ never recomputes. Panels to watch:
 - **CLV second-corpus panel** -- shows `REPLICATION_PENDING` / `UNPROVEN` until
   real closing lines populate.
 
-The page's rails banner (`webapp/app/models/page.tsx`) still reads `n_promoted = 0`
-/ "Currently 0 ships" -- text written before the ledger grew its 504 `SHIP`
-verdicts and not yet refreshed to match. Until that copy is updated, treat the
-ledger file itself as the source of truth for ship counts, not the banner text.
-The rest of the banner's framing still holds: measurement-only, paper-only, and
-**no `$` field anywhere**.
+A `SHIP` verdict and a promotion are different counts. `SHIP` is a gate verdict in the
+ledger; `n_promoted` counts only real version promotions. The loop is measurement-only
+and paper-only, with **no `$` field anywhere**.
 
 To run a cycle yourself and watch the ledger grow:
 
@@ -202,7 +201,7 @@ python -m scripts.platformkit.self_improve
   series powering the trend panel.
 - `scripts/platformkit/eval_gate/` -- the eval-gate reference core (walkforward,
   scoring, dm_test, ledger) the ratchet reuses.
-- `webapp/app/models/page.tsx` + `webapp/components/models/` -- the `/models`
+- `webapp/app/(terminal)/models/page.tsx` -- the `/models`
   monitoring dashboard.
 - `data/frontend/improve_ledger.jsonl` -- the append-only verdict ledger (local).
 - `docs/JOB_EVIDENCE_PACKET.md` -- the truth source for any claim in this doc.

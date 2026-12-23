@@ -43,7 +43,7 @@ All URLs verified `200` on 2026-09-17 with
 | [Evidence & Platform](https://neeljshah.github.io/court-vision/analytics/evidence/) | Chart gallery + pipeline ledger + links to `JOB_EVIDENCE_PACKET.md` / `PLATFORM.md` / `KNOWN_LIMITATIONS.md` | `webapp/public/img/showcase/*.png` + [`site_manifest.json`](../webapp/public/data/showcase/site_manifest.json) | `scripts/platformkit/analytics_showcase/build_site_manifest.py` |
 | [Explainers](https://neeljshah.github.io/court-vision/analytics/explainers/) | Plain-language essays explaining methodology (Brier, ECE, walk-forward, etc.) | [`explainers.json`](../webapp/public/data/explainers/explainers.json) | authored |
 | [Research loop / claim history](https://neeljshah.github.io/court-vision/analytics/the-loop/) | The full ledger of every forward claim made, with verdict and date | [`fwd_claim_scoreboard.json`](../webapp/public/data/showcase/fwd_claim_scoreboard.json) | `scripts/platformkit/analytics_showcase/fwd_claim_scoreboard.py` |
-| Inspector: module detail (dynamic, e.g. [`/analytics/m/agent_fleet_history/`](https://neeljshah.github.io/court-vision/analytics/m/agent_fleet_history/)) | Raw output + human-written insight for one showcase module (one static page per module) | `webapp/public/data/showcase/<id>.json` + `webapp/public/data/insights/<id>.json` | the module's own generator; enumerated from `site_manifest.json` |
+| Inspector: module detail (dynamic, e.g. [`/analytics/m/agent_fleet_history/`](https://neeljshah.github.io/court-vision/analytics/m/agent_fleet_history/)) | Raw output + written insight for one showcase module (one static page per module) | `webapp/public/data/showcase/<id>.json` + `webapp/public/data/insights/<id>.json` | the module's own generator; enumerated from `site_manifest.json` |
 
 Additional footer-only inspectors not repeated above (same showcase/insights
 pattern): `pitch-sequencing`, `count-context`, `score-decomposition`,
@@ -59,7 +59,7 @@ following the same loader pattern documented in Section 3.
 | Folder | File count | Contents |
 |---|---|---|
 | [`webapp/public/data/showcase/`](../webapp/public/data/showcase) | 102 | Raw module output JSON -- one file per analytics module, machine-generated |
-| [`webapp/public/data/insights/`](../webapp/public/data/insights) | 241 | Human-written headline/verdict/caveat text paired 1:1 with a showcase module id |
+| [`webapp/public/data/insights/`](../webapp/public/data/insights) | 241 | Headline, verdict and caveat text: 59 files for showcase modules and 182 for individual atlas entities (not every module has one) |
 | [`webapp/public/data/papers/`](../webapp/public/data/papers) | 29 | Authored long-form papers with an `evidence[]` array citing showcase/insights artifacts |
 | [`webapp/public/data/ask/`](../webapp/public/data/ask) | 9 | Ask Scout's search corpus and answer index |
 | [`webapp/public/data/audits/`](../webapp/public/data/audits) | 4 | Incident receipts (the in-game join-integrity finding, plus the NBA schedule-fatigue units audit) |

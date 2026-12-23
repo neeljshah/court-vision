@@ -1,5 +1,7 @@
 # System Overview
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 *Reference document -- the architecture in one picture, then each piece explained.*
 
 > **Supersedes the earlier "6 Core Systems" framing of this file**, which described a
@@ -84,8 +86,8 @@ flowchart TD
 
 ## The kernel / domain split
 
-The layers above are implemented twice: once, sport-blind, in `kernel/`; and once per sport, as
-a thin adapter in `domains/<sport>/`. This is the core architectural decision of the platform --
+The design splits the layers above in two: shared, sport-blind code in `kernel/`, and one
+thin adapter per sport in `domains/<sport>/`. This is the core architectural decision of the platform --
 full rationale, the three frozen "seams" a new sport must implement, and the fail-closed parity
 matrix that keeps every sport honest are documented in **[../PLATFORM.md](../PLATFORM.md)** and,
 at the module level, in **[../kernel/README.md](../kernel/README.md)**.

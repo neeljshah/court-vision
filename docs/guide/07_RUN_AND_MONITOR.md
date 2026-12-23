@@ -1,6 +1,10 @@
 # 07 - Run and Monitor Without Claude
 
-This is the operator runbook. It assumes you have already cloned the repo and
+> **Repository layout note.** The scripts, supervisor and services on this page are in the private
+> repository, so none of these commands run on a public clone. What does run is in
+> [REPRODUCE.md](../../REPRODUCE.md).
+
+This is the operator runbook. It assumes you have already cloned the private repo and
 installed the `basketball_ai` conda environment. Once those are done, you do not
 need Claude -- you need two PowerShell commands.
 
@@ -118,7 +122,7 @@ The UI is a Next.js app (`webapp/`). It reads the canonical files in
 
 ### /system -- is the stack healthy and learning?
 
-`webapp/app/system/page.tsx`
+`webapp/app/(terminal)/system/page.tsx`
 
 This is the first page to open when you want to know what is happening.
 
@@ -135,7 +139,7 @@ This is the first page to open when you want to know what is happening.
   (the `PIPELINE_ENABLED` sentinel controls this; see section 4).
 - **SelfImprovePanel + RatchetPanel** -- cycle timeline (cold-start /
   hold / ship verdicts from `data\frontend\improve_ledger.jsonl`), the FSM state,
-  and n_promoted (currently 0, shown honestly).
+  and n_promoted (real version promotions only, a different count from ship verdicts).
 - **ParityGrid** -- 4-sport cross-sport completeness grid (GREEN = the honest,
   proven finding that the kernel adapts correctly across NBA/MLB/soccer/tennis).
 - **GateMatrix** -- per-sport, per-direction, in-game calibration gate verdicts.
@@ -148,7 +152,7 @@ This is the first page to open when you want to know what is happening.
 
 ### /models -- how is the predictor getting better?
 
-`webapp/app/models/page.tsx`
+`webapp/app/(terminal)/models/page.tsx`
 
 This page tells the improvement story:
 
@@ -377,8 +381,8 @@ To preview the full dependency plan without starting anything:
 | `data\frontend\improve_ledger.jsonl` | Append-only self-improve verdict log (local) |
 | `logs\m9_supervisor.out` | Supervisor stdout log |
 | `logs\watchdog_autostart.log` | Watchdog restart history |
-| `webapp/app/system/page.tsx` | /system page: LiveIndicator, OpsPanel, GateMatrix, ratchet |
-| `webapp/app/models/page.tsx` | /models page: BssDeltaChart, ShipTimeline, CLV corpus status |
+| `webapp/app/(terminal)/system/page.tsx` | /system page: LiveIndicator, OpsPanel, GateMatrix, ratchet |
+| `webapp/app/(terminal)/models/page.tsx` | /models page: BssDeltaChart, ShipTimeline, CLV corpus status |
 
 ---
 <!-- nav-footer -->

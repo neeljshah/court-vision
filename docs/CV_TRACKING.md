@@ -26,7 +26,7 @@ special camera hardware. Everything ran on a single consumer RTX 4060 GPU.
 
 | Solution | Cost per game | Notes |
 |---|---|---|
-| **This system** | **~$0.10–0.13** | RTX 4060, ~$0.08/hr compute |
+| **This system** | **not re-measured** | An earlier estimate of ~$0.10–0.13 assumed ~$0.08/hr of compute; at the ~6 hours per full game listed below, that rate gives about $0.48 |
 | Sportradar / Second Spectrum | ~$10,000–$100,000+ | Commercial tracking systems |
 
 The gap exists because commercial systems use dedicated arena camera rigs and

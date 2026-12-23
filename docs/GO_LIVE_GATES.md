@@ -43,4 +43,7 @@ desk has run since 2026-10-06 ([JOB_EVIDENCE_PACKET.md section 5](JOB_EVIDENCE_P
 step runs in counts-only mode with no markout series, so G3 is still partial and G6 has still not started
 (zero weeks collected). No gate status has changed.
 
+**Correction (appended 2026-12-22):** the fill-realism receipts do carry fee-netted markout cells, and every
+one is INSUFFICIENT ([JOB_EVIDENCE_PACKET.md section 4](JOB_EVIDENCE_PACKET.md)). No gate status has changed.
+
 **Navigate:** [Evidence index](../EVIDENCE.md) - [README](../README.md) - [Doc map](INDEX.md)

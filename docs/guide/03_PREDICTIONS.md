@@ -1,5 +1,7 @@
 # 03 - How To See Predictions
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 This guide shows where the system's predictions actually surface -- the web pages, the
 JSON APIs behind them, and the one-shot CLI -- and explains **every number you will see**
 on screen.
@@ -39,14 +41,17 @@ The five sports served are `nba`, `mlb`, `soccer`, `soccer_intl`, `tennis`
 
 ## The pages
 
+On the public site `/bets` now redirects to `/desk/` and `/p6` to `/games/`
+(`webapp/lib/redirects.ts`); the descriptions below are of the original terminal pages.
+
 ### `/bets` -- Best Bets card board
 
-The flagship view (`webapp/app/bets/page.tsx`). Cards are grouped into **Live / Pregame /
+The flagship view (`webapp/app/(terminal)/bets/page.tsx`). Cards are grouped into **Live / Pregame /
 Done** sections and ranked by **calibrated model-vs-market divergence + confidence + CLV**.
 A "no bet" result (model matches the efficient close) is rendered as a **calibration
 success**, not a failure. Backed by `GET /api/bestbets/board`.
 
-Each card (`webapp/components/bets/BetCard.tsx`) shows:
+Each card (its component is no longer in the tree) shows:
 
 | On the card | Field | What it means |
 |---|---|---|
@@ -67,7 +72,7 @@ never sign (a negative divergence is never red).
 
 ### `/games` -- the slate
 
-Per-sport list of game cards (`webapp/app/games/page.tsx`). Each card is one matchup +
+Per-sport list of game cards (`webapp/app/(terminal)/games/page.tsx`). Each card is one matchup +
 the **one coherent prediction** (probability) + a few key markets + a best-bet chip
 (units + tier, or an honest **NO BET**; the published snapshot shows no chip). Click through to `/games/[sport]/[gameId]`.
 
@@ -78,7 +83,7 @@ expanded with the multi-book line comparison and per-prop line-move history.
 
 ### `/p6` -- the dashboard
 
-The operator dashboard (`webapp/app/p6/page.tsx`), read-only over the Auto-API. Panels
+The operator dashboard (`webapp/app/(terminal)/p6/page.tsx`), read-only over the Auto-API. Panels
 include the slate browser, a live CLV scoreboard, the parity grid (cross-sport
 coverage/loop health -- a broken cell goes **red** and fails the gate), the self-improve
 ratchet (shipped **READY but INERT**, human-gated OFF), the in-game panel, ops/health, and
@@ -127,7 +132,8 @@ python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL 
 
 It prints `p_home_win` for the pregame block, and -- when a complete live state is supplied
 -- an `ingame` block with the re-priced `p_home_win` plus a `pregame_p_home` field so you
-can see the conditioning move. On a fresh clone with no local corpus it prints an
+can see the conditioning move. The CLI is in the private repository, so it does not run on a
+public clone. On a private clone with no local corpus it prints an
 "unavailable" note and **exits 0** -- it never fabricates a number.
 
 ---
@@ -174,10 +180,9 @@ market is efficient, and that honest finding is the point.
 
 ## Where to look in the repo
 
-- `webapp/app/bets/page.tsx` -- the `/bets` Best Bets board page.
-- `webapp/components/bets/BetCard.tsx` + `BetCardHelpers.tsx` -- every field on a card, with its honesty tooltips.
-- `webapp/app/games/page.tsx` -- the `/games` slate.
-- `webapp/app/p6/page.tsx` -- the `/p6` dashboard and its panels.
+- `webapp/app/(terminal)/bets/page.tsx` -- the `/bets` Best Bets board page.
+- `webapp/app/(terminal)/games/page.tsx` -- the `/games` slate.
+- `webapp/app/(terminal)/p6/page.tsx` -- the `/p6` dashboard and its panels.
 - `webapp/lib/p5api.ts` -- the typed API client: every endpoint path, `P5_BASE`, `SPORTS`, the Unavailable sentinel.
 - `webapp/lib/api.ts` -- product-status / honest-findings layer on top of `p5api`.
 - `webapp/lib/types.ts` -- the wire types (`model_prob`, `line`, `tier`, CLV fields).

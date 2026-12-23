@@ -1,5 +1,7 @@
 # 08 -- The Live, Independent Stack
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 > **Summary:** The stack runs unattended. One command (`boot.ps1`) starts 45
 > supervised processes in dependency order, gates each one on a readiness probe
 > before unblocking its dependents, then auto-restarts any process that dies or

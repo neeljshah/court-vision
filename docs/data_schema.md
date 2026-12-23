@@ -1,5 +1,7 @@
 # Data Schema — NBA AI Basketball System
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 This document describes every data point tracked or collected by the system, what it means, and how it is used in models and analytics.
 
 ---

@@ -2,6 +2,11 @@
 
 Entry point for any Claude a downloader points at this repo: what the numbers
 mean, where they come from, what you may and may not say about them.
+
+> **Repository layout note.** The `ask` CLI, the attribute registries, `data/` and `.claude/rules/` named on
+> this page and on the per-sport pages are in the private repository, so the commands do not run on a
+> public clone. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 Per-sport detail: [nba.md](nba.md), [mlb.md](mlb.md), [tennis.md](tennis.md),
 [soccer.md](soccer.md), [wnba.md](wnba.md).
 

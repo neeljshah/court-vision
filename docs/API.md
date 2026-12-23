@@ -262,6 +262,8 @@ exclusively -- any new composer over VERIFIED claims must do the same.
 
 ## Quick Start
 
+Response values on this page are illustrative, not measurements.
+
 ```bash
 conda activate basketball_ai
 uvicorn api.main:app --reload --port 8000
@@ -292,7 +294,7 @@ static assets and Jinja dashboard templates)
 | `api/analytics_router.py` | `/analytics` | analytics | Shot chart, tracking coords, lineup stats |
 | `api/stitch_router.py` | `/stitch` | stitch | Stitch surface (mounted; see prefix-doubling note in Known Issues) |
 | `api/dashboard_router.py` | `/` | dashboard | AI chat, CLV summary, today's edges |
-| `api/devig_router.py` | `/` | devig | Shin + 4 de-vig methods |
+| `api/devig_router.py` | `/` | devig | Shin and other de-vig methods |
 | `api/clv_router.py` | `/` | clv | CLV dashboard page + data |
 | `api/live_game_router.py` | `/` | live | Per-game live projection panel |
 | `api/lines_router.py` | `/` | lines | Multi-book line scanner (guarded import) |
@@ -713,10 +715,10 @@ Default: `"shin"` (Shin 1992 insider-trading model, numerically-stable bisection
 ```json
 {
   "method": "shin",
-  "vigged": [0.535, 0.488],
-  "fair_probs": [0.523, 0.477],
-  "fair_odds": [-109, +109],
-  "overround": 0.023
+  "vigged": [0.535, 0.512],
+  "fair_probs": [0.511, 0.489],
+  "fair_odds": [-105, +105],
+  "overround": 0.047
 }
 ```
 

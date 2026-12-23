@@ -1,5 +1,7 @@
 # 05 - Execution + Line Shopping
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 > **Honesty framing:** all outputs here are **paper / units only** -- no real money has
 > been placed. The execution layer ships with a drawdown-triggered kill-switch and a
 > **default-DENY real-money gate** that requires a separate, explicit human flip before
@@ -149,8 +151,9 @@ edge_rows (from slate)
   allow both directions. This is the only current directional filter.
 
 - **AST playoff guard (Gate 4).** AST bets on playoff game IDs (prefix `004`) are
-  blocked unless `CV_ALLOW_PLAYOFF_AST=1`. Data showed AST edge breaks in the playoffs
-  (gated result: -2.78%).
+  blocked unless `CV_ALLOW_PLAYOFF_AST=1`. The earlier assists edge claim broke in the
+  playoffs and was retracted on 2026-07-21; no assists edge is claimed
+  ([JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md) section 3).
 
 - **CLV gate (Gate 5).** A trained predictor (`src/prediction/clv_predictor.py`) must
   estimate CLV > 1.5% before the bet advances. If the model file is absent (no
@@ -245,7 +248,7 @@ results and NOT an edge or profit claim (real money is default-DENY; see
 
 **The real-money gate (`scripts/platformkit/pm_trading/realmoney_gate.py`).**
 This module is DECISION-ONLY -- it never moves money or authorizes placement. It reads
-the paper CLV ledger and checks five pre-registered criteria (fixed before the data):
+the paper CLV ledger and checks four pre-registered criteria (fixed before the data):
 
 | Criterion | Threshold |
 |---|---|
@@ -255,7 +258,7 @@ the paper CLV ledger and checks five pre-registered criteria (fixed before the d
 | Fraction of record on TRUE (not proxy) closes | >= 90% |
 | ROI | NOT a criterion -- CLV is the honest yardstick |
 
-These five are what this module checks. They are not the full bar: the six pre-registered
+These four are what this module checks. They are not the full bar: the six pre-registered
 gates in [GO_LIVE_GATES.md](../GO_LIVE_GATES.md) (2026-09-17) must also all pass.
 
 Even when all five pass, the gate returns `eligible=True` as advice only. A human

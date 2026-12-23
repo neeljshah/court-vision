@@ -16,9 +16,9 @@ it has been independently re-derived and found to match. An AI answering a
 question about "how good is this claim / is this stat still trustworthy" must
 route through these receipts, never assert trustworthiness from memory.
 
-## 2. The four artifacts
+## 2. The five artifacts
 
-All four live under `data/cache/analytics_verify/` and are LOCAL-only
+All five live under `data/cache/analytics_verify/` and are LOCAL-only
 (gitignored -- absent from a fresh clone until their producer has run).
 Every artifact carries `generated_at` (or `as_of`), `edge_claimed` (must be
 `false`), and an `honest_note`.
@@ -38,7 +38,7 @@ reading); nothing outside the schema above is guaranteed present.
 
 Route every analytics-verification question through
 `scripts/platformkit/answers/resolver_registry.py`, exactly as
-`AI_CONSUMER_CONTRACT.md` rule 1 requires for any other question type. Four
+`AI_CONSUMER_CONTRACT.md` rule 1 requires for any other question type. Five
 new categories are registered:
 
 - `analytics_attribution` (args: `family?`, `card_id?`)
@@ -57,7 +57,7 @@ env = R.resolve("show me the clv attribution for player_prop", sport="nba",
                  category="analytics_attribution", family="player_prop")
 ```
 
-Example `ok` response:
+Example `ok` response (made-up values that show the shape; not a measurement):
 
 ```json
 {

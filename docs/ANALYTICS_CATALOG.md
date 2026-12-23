@@ -21,12 +21,11 @@ unverifiable. That is **sidecar sample coverage** (per-family self-check at gene
 
 **Withdrawn revision 1 figures.** The MLB and soccer in-game corpus was found to mix games and was
 re-segmented in 2026-09 (MLB 78,986 ticks to 27,351; soccer 9,003 to 4,265). The cross-sport
-calibration-transfer and blowout rows below carry the current revision 2 values. These other rows
+calibration-transfer, calibration-atlas and blowout rows below carry the current revision 2 values. These other rows
 were written from revision 1 and may still print its withdrawn figures: calibration over time,
 market-disagreement profile, soccer calibration pack, Brier Skill Score, reliability-bin CIs, market
 convergence, calibration by market type, Murphy decomposition, state-conditioned calibration,
-residual anatomy, residual autocorrelation, information arrival, over/underreaction and the
-calibration atlas. Read their current values in the artifact each row names, or in the before/after
+residual anatomy, residual autocorrelation, information arrival and over/underreaction. Read their current values in the artifact each row names, or in the before/after
 tables of [mlb-ingame-regeneration.json](../webapp/public/data/audits/mlb-ingame-regeneration.json)
 and [mlb-ingame-timing-regeneration.json](../webapp/public/data/audits/mlb-ingame-timing-regeneration.json).
 

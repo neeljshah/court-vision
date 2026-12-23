@@ -1,5 +1,7 @@
 # Execution Engine — Multi-Book Routing and Account Health
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 *Architecture design. Dry-run (`LIVE_BETTING=0`) gate enforced until paper trading passes.*
 
 ---

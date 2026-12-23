@@ -1,5 +1,7 @@
 # CV Pipeline — YOLO to Court-Coordinate Features
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 *Full CV layer — YOLO detection through court-coordinate feature extraction.*
 
 ---
@@ -12,7 +14,7 @@
 
 Status 2026-12-14: this is the earlier basketball pipeline, paused since 2026-09-17; the newer football
 sample is in [FOOTBALL_TRACKING.md](../FOOTBALL_TRACKING.md). The CV layer was **real plumbing that ran** at **~$0.10-0.13 per full game on one
-consumer GPU** (vs ~$10k-$100k+ for Sportradar / Second Spectrum). But the
+consumer GPU** (an earlier estimate, not re-measured; vs ~$10k-$100k+ for Sportradar / Second Spectrum). But the
 CV-derived features carry **SHAP importance ~ 0.0** in the production prop models
 today (`cv_lift_report.json: has_cv_data: false`). They are wired end-to-end; the
 predictive lift is unproven. Treat the spatial features below as **lineage, not a

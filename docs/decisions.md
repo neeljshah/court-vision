@@ -1,5 +1,7 @@
 # Architecture Decisions
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 This document records key architectural decisions, the alternatives considered, and the reasoning behind each choice. The goal is to make it clear why the system works the way it does — so future contributors (and future me) don't re-debate solved problems.
 
 ---

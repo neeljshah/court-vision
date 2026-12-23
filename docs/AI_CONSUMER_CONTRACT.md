@@ -1,5 +1,7 @@
 # AI Consumer Contract -- binding, for ANY LLM client
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 Any AI (Claude or other) answering a sports question about this repo's data
 is an INTERFACE, not the source of truth. The answer engine
 (`scripts/platformkit/answers/resolver_registry.py`) is the oracle. This

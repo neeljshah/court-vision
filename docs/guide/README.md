@@ -14,7 +14,8 @@ within noise** (measured: NBA moneyline only, underpowered at n=372; MLB moneyli
 soccer O/U 2.5 trail it) -- markets are efficient pregame, and we never claim to beat them.
 The one independently **measured** win is **in-game conditioning** (fusing the
 pregame prior with the realized score sharpens the live win-prob forecast -- a
-calibration gain, not a dollar edge). Everything is **units, never dollars**; real
+calibration gain against a static prior, not a dollar edge; where it has been compared
+with the live market price, the model is behind). Everything is **units, never dollars**; real
 money is **default-DENY**.
 
 > **Honesty rail.** Every number in this guide traces back to the adversarially
@@ -27,7 +28,7 @@ money is **default-DENY**.
 ## Run it in 30 seconds
 
 ```powershell
-.\go.ps1          # arms the box, boots the 17-service supervised stack, opens the UI
+.\go.ps1          # arms the box, boots the 45-service supervised stack (private repository only), opens the UI
 ```
 
 Then open two pages:
@@ -35,7 +36,7 @@ Then open two pages:
 - **http://localhost:3000/system** -- is the stack healthy and learning?
 - **http://localhost:3000/models** -- how is the predictor getting better over time?
 
-Stop everything with `.\go.ps1 -Stop`. No Claude, no dollars, no manual babysitting --
+Stop everything with `.\stop.ps1`. No Claude, no dollars, no manual babysitting --
 the supervisor restarts anything that dies and the self-improve loop runs in
 measurement-only mode until a human deliberately flips it on. Full operator runbook:
 [07_RUN_AND_MONITOR.md](07_RUN_AND_MONITOR.md).
@@ -73,7 +74,7 @@ then go deep on whatever you care about:
 | 05 | **[Execution + Line Shopping](05_EXECUTION_AND_LINES.md)** | The layer between calibrated probabilities and any action: line shopping, kill-switch, default-DENY real-money gate. |
 | 06 | **[How the AI Gets Better](06_HOW_IT_GETS_BETTER.md)** | The self-improve ratchet: learn from settled outcomes, propose a recalibration, ship only if strict gates agree -- most cycles ship nothing. |
 | 07 | **[Run and Monitor](07_RUN_AND_MONITOR.md)** | Operator runbook: two PowerShell commands to start/stop, plus the `/system` and `/models` dashboards. |
-| 08 | **[The Live, Independent Stack](08_LIVE_STACK_INDEPENDENCE.md)** | How `boot.ps1` runs 17 supervised processes in dependency order, gated on readiness probes, auto-restarting on failure -- no Claude at runtime. |
+| 08 | **[The Live, Independent Stack](08_LIVE_STACK_INDEPENDENCE.md)** | How `boot.ps1` runs 45 supervised processes in dependency order, gated on readiness probes, auto-restarting on failure -- no Claude at runtime. |
 | 09 | **[Data, Signals & Intelligence](09_DATA_AND_SIGNALS.md)** | The input stack: 4-sport ingestion, the signal factory, the person-free concept graph, and the broadcast-CV pipeline. |
 | 10 | **[Honest Limits](10_HONEST_LIMITS.md)** | The claim ledger: what is defensible, the retracted measurement artifacts, and why a REJECT is a success. |
 
@@ -104,6 +105,6 @@ hunt correctly REJECTED every candidate pregame edge.
 - `docs/JOB_EVIDENCE_PACKET.md` -- truth source for every claim + the do-not-claim list.
 - `.claude/rules/no-edge-claims.md` -- the calibration-not-edge honesty rule.
 - `go.ps1`, `boot.ps1` -- one-command start/stop for the whole supervised stack.
-- `webapp/app/system/page.tsx`, `webapp/app/models/page.tsx` -- the `/system` and `/models` dashboards.
+- `webapp/app/(terminal)/system/page.tsx`, `webapp/app/(terminal)/models/page.tsx` -- the old `/system` and `/models` routes, which now redirect to `/desk/health/` and `/desk/model-cards/`.
 - `kernel/` + `domains/<sport>/` -- sport-blind machinery + per-sport adapters.
 - `api/main.py` -- the FastAPI surface that serves the live page.

@@ -8,6 +8,10 @@ Each `domains/<sport>/` package is a thin adapter over the sport-blind `kernel/`
 Obsidian intelligence atlas. The full adapter contract and the 9-step "add a sport" playbook are
 in [../PLATFORM.md](../PLATFORM.md).
 
+> **Repository layout note.** The adapter code described on this page is in the private repository. The
+> public `domains/` folder holds one file per sport, `knowledge/validation_ledger.jsonl`, for NBA, MLB,
+> soccer and tennis (291 rows in total). Reviewers can request read access.
+>
 > Every number a domain produces is calibration/sharpness, never a dollar edge. Honest REJECTs
 > are recorded as successes. Truth-source: [../JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md).
 

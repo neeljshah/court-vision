@@ -1,5 +1,7 @@
 # I independently built the eval loop that LLM/ML eval platforms sell
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > **Framing.** Braintrust, Galileo, and Arize productize a small set of primitives:
 > scorers, offline golden-set regression gates, online production monitoring,
 > experiment/regression diffing, eval-set hygiene / leakage detection, and drift

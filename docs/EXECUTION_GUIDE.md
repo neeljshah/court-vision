@@ -2,7 +2,7 @@
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
-## Current State
+## State at the time (historical; basketball tracking has been paused since 2026-09-17)
 - **8 complete games** (all 4 processing stages done)
 - **16 partial games** (missing shot_log.csv)
 - **Total 24 games** in data/games/
@@ -178,11 +178,11 @@ cat vault/Sessions/Reprocessing_*.md
 | 3 | ~24 min | Reprocess all 8 games |
 | 4 | 5 min | Post-processing validation |
 | 5 | 10 min | Audit sample games |
-| **Total** | **~2 hours** | Get 20+ complete games |
+| **Total** | **~46 min** | Get 20+ complete games |
 
 ## After Reprocessing
 
-Your data will be ready for:
+The intended uses were (none was validated; tracking quality was later measured as poor, see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4):
 - ✅ Model training (player_name enables roster matching)
 - ✅ Spatial feature analysis (nearest_opponent, spacing)
 - ✅ Possession simulator (clean shot + possession data)
