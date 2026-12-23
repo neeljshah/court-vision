@@ -34,8 +34,8 @@ Full proof artifacts and source-code root causes: **[JOB_EVIDENCE_PACKET.md](JOB
 
 No historical Pinnacle closing-line archive exists publicly. The Pinnacle scraper daemon
 (`scripts/pinnacle_scraper.py`) was built to accumulate closes from Oct 2026; no Pinnacle-close reading exists as of 2026-10-19. The forward paper series
-has run since 2026-10-06 and, as of 2026-10-19, computes no closing-line value and no fee-netted
-markout ([JOB_EVIDENCE_PACKET.md section 5](JOB_EVIDENCE_PACKET.md)). Until that reading exists, no
+has run since 2026-10-06 and, as of 2026-10-19, computes no closing-line value, and every fee-netted
+markout cell in its receipts is INSUFFICIENT ([JOB_EVIDENCE_PACKET.md section 5](JOB_EVIDENCE_PACKET.md)). Until that reading exists, no
 real-money execution is justified.
 
 What exists at real closes (partial-season, DK/FD/MGM/BetRivers archives via public repos):
@@ -52,7 +52,7 @@ nothing counts until it is graded against real closing lines (no such reading ex
 ### Market efficiency (the honest finding)
 
 The full-season walk-forward backtest proves the system is **well-calibrated but does not beat
-the close** (season Brier 0.208 vs close Brier 0.198; CORRECTION 2026-09-14: that pair has no artifact and did not reproduce -- the reproducible artifact gives Brier 0.1735 model vs 0.1666 Shin-devigged close, n=743, 95% CI of the gap includes 0, TRAILS_CLOSE; see JOB_EVIDENCE_PACKET section 3). Spread/total pregame CLV ≈ 0; the model
+the close** (season Brier 0.208 vs close Brier 0.198; CORRECTION 2026-09-14: that pair has no artifact and did not reproduce -- the reproducible artifact gives Brier 0.1735 model vs 0.1666 Shin-devigged close, n=372 scored, 95% CI [-0.0038, +0.0175] includes 0, MATCHES_CLOSE under the written rule but underpowered (MDE 0.0152); see JOB_EVIDENCE_PACKET section 3). Spread/total pregame CLV ≈ 0; the model
 explains 0.13%/0.29% of the line move. Freshness (betting openers before news) reaches ~58%
 ATS but the model captures none of that — it is a speed edge, not a model edge.
 
@@ -165,11 +165,11 @@ on small-N stats (BLK/STL) where the q10 floors at zero.
 
 ### Fresh-clone verify drift
 
-- `verify_production_mae.py` crashes with an 85-vs-129 feature mismatch.
-- `verify_winprob.py` reads an uncommitted cache file and fails from a fresh clone.
+- `verify_production_mae.py` and `verify_winprob.py` failed on a fresh clone until they were fixed on
+  2026-07-20 (packet section 4). Both live in the private repository and need private data.
+- What a public clone can run is `python scripts/platformkit/analytics_showcase/check_all.py`; see
+  [REPRODUCE.md](../REPRODUCE.md). It re-checks committed artifacts, not the private corpora.
 - Training data is gitignored.
-
-Do not invite a live repro from a fresh clone until these are patched.
 
 ### Kelly correlation matrix unpopulated
 
@@ -228,7 +228,7 @@ When discussing CourtVision publicly:
 
 ---
 
-*Last verified: 2026-06-11 (header, retraction table and Sharp-book CLV section re-dated 2026-10-20). Audit trail: [`../CHANGELOG.md`](../CHANGELOG.md).*
+*Last verified: 2026-06-11 (header, retraction table and Sharp-book CLV section re-dated 2026-10-20; NBA close comparison, markout and fresh-clone entries corrected 2026-12-22). Audit trail: [`../CHANGELOG.md`](../CHANGELOG.md).*
 
 
 ---

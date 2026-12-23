@@ -5,6 +5,13 @@
 > (see [INDEX.md](INDEX.md)) trustworthy end to end. Honesty rail: this doc claims no edge -- it
 > documents the machinery that stops an edge claim from surviving unproven. Truth-source for any
 > number: [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).
+>
+> **Scope note (2026-12-22).** This page describes the whole system. Much of the code it names is in the
+> private repository, including `hygiene_lint.py`, `honesty_mw.py` and `greenlight_criteria.py`, so those
+> paths do not resolve on the public clone. The checks you can read here are
+> [claim_consistency.py](../scripts/platformkit/eval_gate/claim_consistency.py), which scans the Markdown
+> pages, and [check-analytics-copy.mjs](../webapp/scripts/check-analytics-copy.mjs), which scans the
+> analytics site's source and published data.
 
 ## Why this exists
 
@@ -54,13 +61,13 @@ Two lints run at two different times, because a bad string can enter the system 
 ways: written by hand into a doc, or fabricated at runtime into an API response.
 
 **Static repo lint** (`scripts/platformkit/hygiene_lint.py`) scans every `git ls-files`-tracked
-file for two violation classes: a short list of retracted numeric artifacts (the same five figures
+file for two violation classes: a short list of retracted numeric artifacts (such as the figures
 tabled above) appearing *outside* an explicit retraction-context line (the line must contain a
 keyword like `retracted`, `artifact`, `do-not-claim`, `superseded`, `quarantine`), and a short list
 of edge-claim phrases -- unqualified assertions of profitability or of beating the market -- which
 are always flagged, no exemption, since there is no honest context in which this codebase should
 say one of those out loud. Exit code 1 on any hit -- this is what keeps this very document honest:
-any of the five retracted figures above would trip the lint if it appeared without the
+a listed retracted figure would trip the lint if it appeared without the
 retraction-keyword sentence around it.
 
 **Runtime response lint** (`predict_service/honesty_mw.py`, `HonestyLinterMiddleware`) closes a
@@ -227,12 +234,13 @@ should still see the honesty rail.
 
 ### 10. Git guards -- the layer that wraps the whole loop
 
-`scripts/hooks/pretooluse_guard.py` runs as a live `PreToolUse:Bash` hook and blocks three classes
+`scripts/hooks/pretooluse_guard.py` runs as a live `PreToolUse:Bash` hook and blocks several classes
 of command outright (exit code 2, the reason on stderr) regardless of what any agent believes it
-should do: a bare `git push` or `git push origin` (origin is the public repo -- local commits
-only, pushed only after explicit human review on a private remote), any command containing
-`--force`, and a full `pytest tests/` (a bare directory target or no target at all -- this box
-freezes on the full suite; a single test file is always allowed). It also emits non-blocking
+should do: staging private paths, sweeping `git add -A` / `git add .`, extracting an archive over the
+working tree, any command containing `--force`, and a full `pytest tests/` (a bare directory target or no target at all -- this box
+freezes on the full suite; a single test file is always allowed). It does not block a push: pushes are
+checked separately by `scripts/hooks/prepush_guard.py`, which refuses private paths, credentials,
+forced updates and, for the public repository, any path outside the allowlist. The first hook also emits non-blocking
 guidance when a bash command is missing the required cwd prefix, because a flaky working directory
 is a silent-failure risk of its own kind. This is a structural guard, not a request the agent can
 talk itself out of -- it runs on every Bash tool call, independent of what the calling agent's
