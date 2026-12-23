@@ -35,7 +35,7 @@ export default function DeskModelsPage() {
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">live paper quote arms</span>
               {c.ingame_live_arms ? (
                 <ul className="list-disc pl-5 text-muted-foreground">
-                  {c.ingame_live_arms.map((a) => <li key={a.arm}><span className="font-data">{a.arm}</span>: {a.what ?? "-"}</li>)}
+                  {c.ingame_live_arms.map((a) => <li key={a.arm}><span className="font-data">{a.arm}</span>: {a.what?.replace(/ \(S\d+\)/g, "") ?? "-"}</li>)}
                 </ul>
               ) : <NotAvailable refusals={refusalsFor(desk, "ingame.sport_arms")} />}
             </div>

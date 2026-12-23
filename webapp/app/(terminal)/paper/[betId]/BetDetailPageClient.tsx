@@ -221,7 +221,7 @@ export default function BetDetailPageClient({ initial }: { initial?: FillSeed })
           href="/paper-trading/"
           className="inline-flex min-h-6 items-center font-mono text-[12px] text-muted-foreground hover:text-foreground"
         >
-          &larr; back to PM trail
+          &larr; back to the paper record
         </Link>
       </div>
     </div>

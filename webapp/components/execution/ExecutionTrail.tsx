@@ -12,7 +12,7 @@
 //   - Devig shown as probability ratio (Shin-implied), never as $ edge.
 //   - CLV may be INSUFFICIENT_DATA -- shown honestly, never fabricated.
 //   - Empty / no book data -> honest unavailable state (never a guessed line).
-//   - Best line = highest decimal odds (lowest vig) at last capture.
+//   - Best line = highest decimal odds among the venues listed, at last capture.
 //   - Decision: no_bet / units / tier label only.
 
 import * as React from "react";
@@ -299,7 +299,7 @@ export function ExecutionTrail({
         </p>
         <BookLinesTable bookLines={bookLines} bestBook={bestBook} />
         <p className="mt-1 font-data text-[10px] text-faint">
-          Best line (highest decimal odds = lowest vig) at last capture.
+          Best line = the highest decimal odds among the venues listed, at last capture.
         </p>
       </section>
       <DevigSection devig={devig} />
