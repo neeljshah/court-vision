@@ -64,7 +64,7 @@ def build_output(ranked: pd.DataFrame, df: pd.DataFrame) -> dict:
     top10_names = top30.head(10)["player_name"].tolist()
     return {
         "label": "DESCRIPTIVE_ONLY",
-        "source": "jobsearch/research/INDUSTRY_ANALYTICS_NBA.md (Rank 1) + docs/JOB_EVIDENCE_PACKET.md",
+        "source": "docs/JOB_EVIDENCE_PACKET.md",
         "methodology": {
             "convention": "BPM-family-style linear box index (Win-Score/Berri 2006 convention), "
                            "NOT a reproduction of Basketball-Reference BPM (needs team pace/position/"

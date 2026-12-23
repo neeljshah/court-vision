@@ -17,7 +17,7 @@ import { TimingModulePanel, TimingModuleReceipts } from "./TimingModulePanel";
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const sentinel = /^(not_buildable|not_available|not_testable|unavailable|no_data)$/i;
 const fact = (value: unknown) => value != null && (Array.isArray(value) ? value.length > 0 : typeof value !== "string" || (!!value.trim() && !sentinel.test(value.trim())));
-const text = (value: unknown) => value == null ? "" : String(value);
+const text = (value: unknown) => value == null ? "" : typeof value === "number" && !Number.isInteger(value) ? String(Number(value.toPrecision(6))) : String(value);
 const name = (path?: string) => path?.split(/[\\/]/).pop() || "";
 type FigureData = { headers: string[]; rows: Array<Record<string, unknown>> };
 
@@ -28,7 +28,7 @@ function fallbackData(out: Out, moduleId: string): FigureData {
   }
   const teams = out.teams;
   if (Array.isArray(teams) && teams.every(team => team && typeof team === "object" && !Array.isArray(team))) {
-    return { headers: ["team", "n_games", "front_runner_2h_margin", "comeback_2h_margin"], rows: teams.slice(0, 6) as Array<Record<string, unknown>> };
+    return { headers: ["team", "n_games", "front_runner_2h_margin", "comeback_2h_margin", "masked_below_floor"], rows: teams.slice(0, 6) as Array<Record<string, unknown>> };
   }
   const sports = out.sports;
   if (sports && typeof sports === "object" && !Array.isArray(sports)) {

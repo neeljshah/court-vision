@@ -31,7 +31,7 @@ CHECKPOINT_ORDER = {
 
 HONEST_NOTE = (
     "BSS vs market is near or below 0 across sports and checkpoints -- the model does not "
-    "beat the closing reference forecast's Brier. That null result is the POINT of this exhibit, not a defect. "
+    "beat the live market price's Brier. That null result is the POINT of this exhibit, not a defect. "
     "BSS vs climatology is positive in MLB (model 0.3327, market 0.3957), which is expected for in-game win "
     "probability and is NOT an advantage; in the small soccer corpus it is negative (model -0.8569, market -0.0898). "
     "Truth source: docs/JOB_EVIDENCE_PACKET.md."
@@ -179,7 +179,7 @@ def build_verdict(result):
         vc = [g["bss_model_vs_clim"] for g in grains.values() if g.get("bss_model_vs_clim") is not None]
         if not vm:
             continue
-        mkt = ('model does not beat the closing reference forecast' if max(vm) <= 0.01
+        mkt = ('model does not beat the live market price' if max(vm) <= 0.01
                else f"max {max(vm):+.3f} is within single-fold noise, not a validated edge (see JOB_EVIDENCE_PACKET)")
         lines.append(
             f"{sport}: BSS(model vs market) in [{min(vm):+.3f}, {max(vm):+.3f}] -- {mkt}; "

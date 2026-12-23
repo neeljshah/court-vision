@@ -109,8 +109,8 @@ def build() -> dict:
         "headline": (
             "We graded the bookmakers on their own devigged accuracy: Pinnacle is barely "
             "sharpest on tennis match-winner (0.1975 vs Bet365's 0.1980), but on soccer "
-            "over/under the books are a statistical dead heat -- no public book is "
-            "meaningfully beatable by another on these markets."
+            "over/under the three sources are within 0.0001 of each other. "
+            "No interval was computed for either gap."
         ),
         "method": METHOD,
         "sports": {

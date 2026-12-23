@@ -97,7 +97,7 @@ function Node({ k, h, sub, stat, unit }: { k: string; h: string; sub: string; st
 export function LoopDiagram({ stats }: { stats: LoopStats }) {
   const n = (v: number) => v.toLocaleString("en-US");
   return (
-    <div className="lp" role="img" aria-label={`Self-grading pipeline: ${stats.families} candidate families proposed, run through a leak-free gate, ${stats.verified} verified and ${stats.graveyard} kept in the graveyard`}>
+    <div className="lp" role="img" aria-label={`Self-grading pipeline: ${stats.families} candidate families proposed, run through a leak-free gate, ${stats.verified} verified and ${stats.graveyard} not confirmed`}>
       <div className="lp-row">
         <Node k="01 / Propose" h="Discovery" sub="candidate signals, no LLM" stat={n(stats.families)} unit="families" />
         <span className="lp-rail" aria-hidden>
@@ -133,7 +133,7 @@ export function LoopDiagram({ stats }: { stats: LoopStats }) {
             <span className="lp-outsub">confirmed families</span>
           </div>
           <div className="lp-outbox g">
-            <span className="lp-outlbl">Graveyard</span>
+            <span className="lp-outlbl">Not confirmed</span>
             <div className="lp-outnum">{n(stats.graveyard)}</div>
             <span className="lp-outsub">null, not-testable, retracted &mdash; kept, not hidden</span>
           </div>

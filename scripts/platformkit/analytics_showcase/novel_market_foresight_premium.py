@@ -29,8 +29,8 @@ PRIOR_ART_CITATION = (
     "PER-BIT normalization (the unpublished cross of the two separate literatures) is claimed."
 )
 DECLARED_CONFOUNDS = [
-    "'model' is one specific state-only forecaster, so MFP conflates genuine news the closing reference forecast "
-    "prices (lineups, momentum) with plain model misspecification.",
+    "'model' is one specific state-only forecaster, so MFP conflates genuine news the in-play market price "
+    "reflects (lineups, momentum) with plain model misspecification.",
     "Entropy -> 0 late in a game would explode the ratio; the 0.15-bit floor caps that.",
     "mlb (inning) and soccer_intl (5-min bucket) only; different clock units, not equated.",
 ]
@@ -86,7 +86,7 @@ def compose():
         "abbrev": "MFP",
         "edge_claimed": False,
         "descriptive_only": True,
-        "metric_definition": "The closing reference forecast's excess resolving power over a scoreboard-only model, per bit of uncertainty still left in the game, by checkpoint.",
+        "metric_definition": "The in-game market price's excess resolving power over a scoreboard-only model, per bit of uncertainty still left in the game, by checkpoint.",
         "formula": "MFP(t) = ((naive-market)/naive - (naive-model)/naive) / max(entropy_market_bits, 0.15)",
         "source_artifacts": [
             os.path.relpath(IN_BRIER, ROOT).replace("\\", "/"),

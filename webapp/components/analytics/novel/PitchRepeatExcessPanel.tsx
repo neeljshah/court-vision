@@ -100,17 +100,17 @@ export function PitchRepeatExcessPanel({ artifact = loadPitchRepeatExcess() }: {
       <p className="rp-pop rp-flow">Coverage: {waterfall}</p>
 
       <Grid
-        caption="1. The three preregistered claims, decided only by whether the interval excludes zero"
-        columns={["Claim", "Preregistered direction", "Measured value", "95 percent interval", "Verdict"]}
+        caption="1. The three directions tested, decided only by whether the interval excludes zero"
+        columns={["Claim", "Expected direction", "Measured value", "95 percent interval", "Verdict"]}
         rows={artifact.preregistered_claims.map(claim => [`${claim.id}. ${claim.claim}`, claim.expected_sign, signed(claim.value), span(claim.ci95), claim.verdict])}
-        note="Written into the producer before the first number was computed. A CONTRADICTED row is published at full size; it is the result, not a failure."
+        note="A CONTRADICTED row is published at full size; it is the result, not a failure."
       />
 
       <Grid
         caption={`2. Repeat-pitch excess by count class -- ${count(by_count_class.n_pairs)} pairs`}
         columns={EXCESS_COLUMNS}
         rows={[...by_count_class.cells.map(excessRow), excessRow({ ...overall.cells[0], cell: "all pairs" })]}
-        note={`Pitcher-ahead minus pitcher-behind is ${signed(by_count_class.contrast_ahead_minus_behind.difference)} with interval ${span(by_count_class.contrast_ahead_minus_behind.ci95)}, taken inside the same resample, which is the second preregistered claim.`}
+        note={`Pitcher-ahead minus pitcher-behind is ${signed(by_count_class.contrast_ahead_minus_behind.difference)} with interval ${span(by_count_class.contrast_ahead_minus_behind.ci95)}, taken inside the same resample, which is the second direction tested.`}
       />
 
       <Grid

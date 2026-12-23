@@ -72,7 +72,7 @@ describe("ResearchProvenance", () => {
   ])("uses the exact home-win operand for comeback cell %s", (lead, label, homeWin) => {
     const analysis = buildComebackAtlasResearch({ cells: [{ lead_band: lead, time_band: "rem_00_02", outcome_rate: homeWin, n_games: 40, n_ticks: 200, masked_n_lt_30: false }] })[0];
     render(<ResearchProvenance analysis={analysis} fields={analysis.fields} resultField={analysis.fields[0]} row={analysis.rows[0]} />);
-    expect(screen.getByText("Time band").parentElement).toHaveTextContent("0-2 remaining");
+    expect(screen.getByText("Time band").parentElement).toHaveTextContent("0-2 min remaining");
     expect(screen.getByText("Home margin band").parentElement).toHaveTextContent(label);
     expect(screen.getByText("Published home-win rate (fraction)").parentElement).toHaveTextContent(String(homeWin));
     expect(screen.getByText(/is the published home-win fraction/)).toHaveTextContent(`outcome_rate (${homeWin})`);

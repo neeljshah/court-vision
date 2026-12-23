@@ -6,7 +6,7 @@
  "descriptive_only": true,
  "headline": "Across 511,807 adjacent pitch pairs in the 2025 Statcast season a pitcher throws the same pitch type twice in a row 0.3533 of the time against the 0.3166 his own count-conditioned mix implies, an excess of 0.0367 (95 percent interval 0.0348 to 0.0385). The excess is largest when he is behind (0.0476, n=180,871) and smallest at an even count (0.0165, n=127,054), and at the same count the repeated pitch draws MORE swings and misses than the switched pitch (+0.0098, interval 0.0079 to 0.0120).",
  "headline_insight": "Across 511,807 adjacent pitch pairs in the 2025 Statcast season a pitcher throws the same pitch type twice in a row 0.3533 of the time against the 0.3166 his own count-conditioned mix implies, an excess of 0.0367 (95 percent interval 0.0348 to 0.0385). The excess is largest when he is behind (0.0476, n=180,871) and smallest at an even count (0.0165, n=127,054), and at the same count the repeated pitch draws MORE swings and misses than the switched pitch (+0.0098, interval 0.0079 to 0.0120).",
- "verdict": "Preregistered directions that survive the interval test: 1 of 3. (1) The repeat excess is 0.0367 overall, interval [0.0348, 0.0385] -- CONFIRMED. (2) Pitcher-ahead minus pitcher-behind is -0.0081, interval [-0.0113, -0.0049], so the excess is smaller in ahead counts than behind -- CONTRADICTED. (3) The count-class-standardized swing-and-miss difference is +0.0098, interval [0.0079, 0.012], so the repeated pitch draws more swings and misses -- CONTRADICTED; inside destination pitch family the same difference is +0.0172 (interval [0.0152, 0.0193]), so it is not only a type-mix artifact. Truncation check: on the first half of the season the overall excess is 0.0360 and the standardized swing-and-miss difference is +0.0091, both the same sign as the full season. Dropped from 514,630 adjacent pairs: 61 where the pitcher changed mid plate appearance, 2,384 carrying a null or non-pitch type code (a null code or one of PO, IN, UN), and 378 where the pitcher threw only one pitch at that count all season so no leave-one-out baseline exists, leaving 511,807 measured pairs.",
+ "verdict": "Directions tested that survive the interval test: 1 of 3. (1) The repeat excess is 0.0367 overall, interval [0.0348, 0.0385] -- CONFIRMED. (2) Pitcher-ahead minus pitcher-behind is -0.0081, interval [-0.0113, -0.0049], so the excess is smaller in ahead counts than behind -- CONTRADICTED. (3) The count-class-standardized swing-and-miss difference is +0.0098, interval [0.0079, 0.012], so the repeated pitch draws more swings and misses -- CONTRADICTED; inside destination pitch family the same difference is +0.0172 (interval [0.0152, 0.0193]), so it is not only a type-mix artifact. Truncation check: on the first half of the season the overall excess is 0.0360 and the standardized swing-and-miss difference is +0.0091, both the same sign as the full season. Dropped from 514,630 adjacent pairs: 61 where the pitcher changed mid plate appearance, 2,384 carrying a null or non-pitch type code (a null code or one of PO, IN, UN), and 378 where the pitcher threw only one pitch at that count all season so no leave-one-out baseline exists, leaving 511,807 measured pairs.",
  "is_honest_null": false,
  "population": "Every pitch recorded in data/cache/statcast/statcast_fuller__2025.parquet (693,037 pitches), reduced to the 511,807 adjacent within-plate-appearance pairs thrown by one pitcher with a known pitch type on both halves and a leave-one-out baseline available, across 2,364 games and 864 pitchers.",
  "unit_of_observation": "one adjacent pitch pair, that is pitch k and pitch k+1 inside the same plate appearance thrown by the same pitcher, labelled by the destination pitch; a plate appearance of m pitches contributes at most m-1 pairs",
@@ -24,7 +24,7 @@
     0.0385
    ],
    "excludes_zero": true,
-   "decision_rule": "CONFIRMED when the 95 percent interval excludes zero on the preregistered side, CONTRADICTED when it excludes zero on the other side, UNDECIDED when it contains zero",
+   "decision_rule": "CONFIRMED when the 95 percent interval excludes zero on the expected side, CONTRADICTED when it excludes zero on the other side, UNDECIDED when it contains zero",
    "verdict": "CONFIRMED"
   },
   {
@@ -38,7 +38,7 @@
     -0.0049
    ],
    "excludes_zero": true,
-   "decision_rule": "CONFIRMED when the 95 percent interval excludes zero on the preregistered side, CONTRADICTED when it excludes zero on the other side, UNDECIDED when it contains zero",
+   "decision_rule": "CONFIRMED when the 95 percent interval excludes zero on the expected side, CONTRADICTED when it excludes zero on the other side, UNDECIDED when it contains zero",
    "verdict": "CONTRADICTED"
   },
   {
@@ -52,7 +52,7 @@
     0.012
    ],
    "excludes_zero": true,
-   "decision_rule": "CONFIRMED when the 95 percent interval excludes zero on the preregistered side, CONTRADICTED when it excludes zero on the other side, UNDECIDED when it contains zero",
+   "decision_rule": "CONFIRMED when the 95 percent interval excludes zero on the expected side, CONTRADICTED when it excludes zero on the other side, UNDECIDED when it contains zero",
    "verdict": "CONTRADICTED"
   }
  ],
@@ -113,7 +113,7 @@
   "module": "novel_pitch_repeat_excess",
   "formula": "excess = mean over adjacent pairs of 1{type == previous type} minus (n(pitcher, count, previous type) - 1{type == previous type}) / (n(pitcher, count) - 1), by count class, raw count, previous pitch family, pitcher.",
   "prior_art_verdict": "INCREMENTAL",
-  "prior_art_citation": "Pitch-to-pitch sequencing is well travelled: transition matrices of P(next type | previous type) are standard, and this repository already publishes one per count-leverage class in pitch_sequencing. What is added here is the baseline. A league transition matrix cannot say whether a repeat is frequent because the pitcher throws that pitch often or because he repeats it; the excess measured here subtracts that pitcher's own mix at that count with the destination pitch left out, so the two are separated. The outcome half is then measured on the same pairs with game-cluster intervals, and two of the three preregistered directions are contradicted and published anyway.",
+  "prior_art_citation": "Pitch-to-pitch sequencing is well travelled: transition matrices of P(next type | previous type) are standard, and this repository already publishes one per count-leverage class in pitch_sequencing. What is added here is the baseline. A league transition matrix cannot say whether a repeat is frequent because the pitcher throws that pitch often or because he repeats it; the excess measured here subtracts that pitcher's own mix at that count with the destination pitch left out, so the two are separated. The outcome half is then measured on the same pairs with game-cluster intervals, and two of the three directions tested are contradicted and published anyway.",
   "source_artifacts": [
    "data/cache/statcast/statcast_fuller__2025.parquet",
    "data/cache/statcast/savant_full__2025.parquet"

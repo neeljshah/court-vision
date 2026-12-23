@@ -50,17 +50,16 @@ def build_verdict(box_seasons: list, age_source: str | None) -> dict:
             "No birthdate/age column exists in any table under "
             "data/domains/basketball_nba/ (scanned all parquets). Only "
             f"{len(box_seasons)} season snapshots of box scores exist "
-            f"({', '.join(box_seasons)}). Both the codebase's own prior audit "
-            "(player_metric_landscape.py) and jobsearch/research/"
-            "INDUSTRY_ANALYTICS_NBA.md independently reach the same verdict: "
+            f"({', '.join(box_seasons)}). The codebase's own prior audit "
+            "(player_metric_landscape.py) "
+            "reaches the same verdict: "
             "aging curves need age-labeled player-seasons across MANY seasons "
             "(delta/GAM methods want thousands of paired seasons); 3 seasons "
-            "with no age field is not honestly buildable -- the doc explicitly "
-            "leans DEFER ('the honest move is to not pretend we have a curve')."
+            "with no age field is not honestly buildable."
             if not buildable else
             "Age source and >=3 seasons found -- see per-age deltas."
         ),
-        "source": "docs/JOB_EVIDENCE_PACKET.md, jobsearch/research/INDUSTRY_ANALYTICS_NBA.md",
+        "source": "docs/JOB_EVIDENCE_PACKET.md",
     }
 
 

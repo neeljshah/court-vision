@@ -4,7 +4,7 @@ import { useState } from "react";
 import { stateReliabilityMetricValue, stateReliabilityRow, type StateReliabilityMetric, type StateReliabilitySource, type StateReliabilitySport } from "@/lib/analytics/stateReliability";
 import { StateReliabilityRows } from "./StateReliabilityRows";
 
-const sources: Array<{ id: StateReliabilitySource; label: string }> = [{ id: "model", label: "Model source" }, { id: "market", label: "Reference source" }];
+const sources: Array<{ id: StateReliabilitySource; label: string }> = [{ id: "model", label: "Model source" }, { id: "market", label: "Market source" }];
 const metrics: Array<{ id: StateReliabilityMetric; label: string }> = [
   { id: "signed-gap", label: "Signed gap (pp)" },
   { id: "absolute-gap", label: "Absolute gap (pp)" },
@@ -73,7 +73,7 @@ export function StateReliability({ sports }: { sports: StateReliabilitySport[] }
       <div className="sr-toggle" aria-label="State reliability metric">{metrics.map(item => <button key={item.id} type="button" aria-pressed={metric === item.id} onClick={() => setMetric(item.id)}>{item.label}</button>)}</div>
     </div>
     <p className="sr-scope"><strong>{sportLabel(selected.sport)}</strong>: {number(selected.nForecastObservations)} forecast observations across {number(selected.nCells)} cells; {number(selected.nSkippedNoStateField)} skipped without a state field.</p>
-    <p className="sr-pairing">Matching time and probability labels do not establish paired membership. Model and reference support are shown in aligned source grids; their populations can differ.</p>
+    <p className="sr-pairing">Matching time and probability labels do not establish paired membership. Model and market support are shown in aligned source grids; their populations can differ.</p>
     <p className="sr-metric" aria-live="polite">Showing <strong>{metricLabel}</strong> for {sportLabel(selected.sport)}. Signed gap is mean_y minus mean_p; absolute gap is the published calibration_error.</p>
     <div className="sr-legend" aria-label="Grid scales"><span className="sr-legend-gap">Signed gap scale: observed minus forecast</span><span className="sr-legend-support">Support scale: published observation count</span><span className="sr-legend-missing">not published</span></div>
     <div className="sr-grid-layout">{sources.map(source => <SourceGrid key={source.id} sport={selected} source={source.id} metric={metric} />)}</div>

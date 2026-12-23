@@ -33,10 +33,10 @@ export function StateReliabilityRows({ sport, label }: { sport: StateReliability
 
   return <section className="sr-row-inspector" aria-label="Published row explorer">
     <h2>Inspect published rows</h2>
-    <p className="sr-pairing">Filter or sort the detail table. The grids above retain all published cells. Support counts forecast observations, not independent games; matching labels do not pair model and reference populations.</p>
+    <p className="sr-pairing">Filter or sort the detail table. The grids above retain all published cells. Support counts forecast observations, not independent games; matching labels do not pair model and market populations.</p>
     <div className="sr-controls">
       <label>Source<select aria-label="Row source" value={source} onChange={event => setSource(event.target.value)}>
-        <option value="all">Both sources</option><option value="model">Model</option><option value="market">Reference</option>
+        <option value="all">Both sources</option><option value="model">Model</option><option value="market">Market</option>
       </select></label>
       <label>Time bucket<select aria-label="Row time bucket" value={phase} onChange={event => setPhase(event.target.value)}>
         <option value="all">All time buckets</option>{sport.timeBuckets.map(bucket => <option key={bucket}>{bucket}</option>)}
@@ -51,7 +51,7 @@ export function StateReliabilityRows({ sport, label }: { sport: StateReliability
       <button className="sr-reset" type="button" onClick={() => exportStateReliabilityCSV(sport, rows)} disabled={!rows.length}>Download visible rows (CSV)</button>
     </div>
     <p className="sr-metric" role="status">Showing {rows.length} of {sport.rows.length} published rows for {label}.</p>
-    <p className="sr-pairing">CSV keeps this row order, raw probabilities, percentage-point gaps, and source context. The artifact date is included; observation dates are not published. Missing cells are omitted, not exported as zero.</p>
+    <p className="sr-pairing">CSV keeps this row order, raw probabilities, percentage-point gaps, and source context. The artifact date is included; observation dates are not published. Missing cells are omitted, not exported as zero. The two gap columns can differ by 0.01 because the source rounds them separately.</p>
     {rows.length ? <div className="sr-table-wrap" role="region" aria-label={`${label} state-conditioned rows`} tabIndex={0} data-scroll-region>
       <table className="sr-table">
         <caption>{filtered ? "Filtered published" : "All published"} state-conditioned rows for {label}</caption>
@@ -61,7 +61,7 @@ export function StateReliabilityRows({ sport, label }: { sport: StateReliability
           <th scope="col" aria-sort={order.startsWith("gap") ? direction : undefined}>Absolute gap (pp)</th>
         </tr></thead>
         <tbody>{rows.map(row => <tr key={`${row.source}-${row.timeBucket}-${row.probabilityBucket}`}>
-          <td>{row.source === "market" ? "Reference" : "Model"}</td><td>{row.timeBucket}</td><td>{row.probabilityBucket}</td>
+          <td>{row.source === "market" ? "Market" : "Model"}</td><td>{row.timeBucket}</td><td>{row.probabilityBucket}</td>
           <td>{row.n.toLocaleString("en-US")}</td><td>{(row.meanP * 100).toFixed(2)}%</td><td>{(row.meanY * 100).toFixed(2)}%</td>
           <td>{gap(row, "signed-gap")}</td><td>{gap(row, "absolute-gap")}</td>
         </tr>)}</tbody>

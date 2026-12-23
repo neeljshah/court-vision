@@ -40,7 +40,7 @@ describe("loadScoutCorpus", () => {
   it("retrieves the corrected pregame comparisons with their measured uncertainty", () => {
     const evidence = "docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md";
     const cases = [
-      { question: "How does forecast calibration compare with the closing reference?", bucketQuestion: "Does the model actually beat the market comparison market?", scope: "three recomputed pregame comparisons", interval: "[-0.0042, +0.0168]" },
+      { question: "How does forecast calibration compare with the closing reference?", bucketQuestion: "Does the model actually beat the market?", scope: "three recomputed pregame comparisons", interval: "[-0.0042, +0.0168]" },
       { question: "How close is the model to the NBA closing line?", scope: "372 held-out NBA moneyline games", interval: "[-0.0042, +0.0168]" },
       { question: "How does the model do against the MLB moneyline close?", scope: "13,992 held-out games", interval: "[+0.0028, +0.0051]" },
       { question: "Does the model match the market on soccer?", scope: "7,558 held-out matches", interval: "[+0.0059, +0.0092]" },
@@ -63,7 +63,7 @@ describe("loadScoutCorpus", () => {
   it("keeps nine Scout evidence answers scoped and synchronized with their buckets", () => {
     const dm = "docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md";
     const bss = "webapp/public/data/showcase/brier_skill_scores.json";
-    const manifest = "webapp/public/data/showcase/forecaster/manifest.json";
+    const forecasterArms = "webapp/public/data/forecaster/forecaster-arms.json";
     const buckets = [...calibrationMarket.entries, ...methodology.entries, ...noDataHonest.entries, ...productTour.entries, ...systemHonesty.entries];
     const cases = [
       ["Is the model tighter to the close in NBA or MLB?", dm, "2026-09-24", "ok", "[+0.0028, +0.0051]"],
@@ -71,9 +71,9 @@ describe("loadScoutCorpus", () => {
       ["What is the difference between the in-game and pregame validation?", bss, "unknown", "ok", `${brierSkillScores.sports.mlb.n_rows.toLocaleString("en-US")} MLB rows and ${brierSkillScores.sports.soccer_intl.n_rows.toLocaleString("en-US")} soccer rows`],
       ["Does the model beat Pinnacle's closing line specifically?", dm, "2026-09-24", "no_data", "does not provide Pinnacle-specific closing-line value"],
       ["Can you beat Vegas?", dm, "2026-09-24", "refused", "NBA reference price capture time is unverified"],
-      ["What can you show me about how good the predictions are?", manifest, "2026-07-23", "ok", "six committed aggregates"],
-      ["Does the system claim a market comparison advantage?", dm, "2026-09-24", "ok", "[+0.0059, +0.0092]"],
-      ["What return measurement or return does this system produce?", dm, "2026-09-24", "refused", "not realized returns"],
+      ["What can you show me about how good the predictions are?", forecasterArms, "2026-07-23", "ok", "not with the market"],
+      ["Does the system claim an advantage over the market?", dm, "2026-09-24", "ok", "[+0.0059, +0.0092]"],
+      ["What return does this system produce?", dm, "2026-09-24", "refused", "not realized returns"],
       ["Is the model better calibrated than the closing reference?", dm, "2026-09-24", "refused", "rather than calibration alone"],
     ] as const;
     for (const [question, source, asOf, status, phrase] of cases) {

@@ -57,7 +57,7 @@ function MobileResult({ paper }: { paper: Paper }) {
 
 export function PaperArticle({ paper }: { paper: Paper }) {
   const related = resolveRelated(paper.related);
-  const integrityNotices = noticesForPaper(paper.evidence.filter((entry): entry is typeof entry & { module: string } => typeof entry.module === "string"));
+  const integrityNotices = noticesForPaper(paper.evidence.filter((entry): entry is typeof entry & { module: string } => typeof entry.module === "string"), paper.sport);
   const evidenceModuleIds = paper.evidence.flatMap(entry => entry.module ? [entry.module] : []);
   const hasLimitationsSection = paper.sections.some(section => section.id === "limitations");
   return (
@@ -67,7 +67,7 @@ export function PaperArticle({ paper }: { paper: Paper }) {
         <h1 className="serif">{paper.title}</h1>
         <p className="paper-sub">{paper.subtitle}</p>
         <p className="mono paper-byline">
-          {paper.authors.join(", ")} &middot; {paper.date} &middot; {SPORT_LABELS[paper.sport]} &middot; {readingMinutes(paper)} min read
+          {paper.authors.join(", ")} &middot; {paper.date}{paper.revised ? `, revised ${paper.revised}` : ""} &middot; {SPORT_LABELS[paper.sport]} &middot; {readingMinutes(paper)} min read
         </p>
       </header>
 

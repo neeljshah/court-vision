@@ -247,7 +247,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
   },
   "verdict-flips": {
     title: "Verdict flips: when a claim changed status",
-    claim: "Several claim families changed verdict as more data arrived. Each change is listed in sequence from the forward-claim scoreboard, and the current status is the last entry.",
+    claim: "Five claim families changed verdict when they were re-run. Only one of the five was re-run on a clearly larger sample; two used the same n. Each change is listed in sequence from the forward-claim scoreboard, and the current status is the last entry.",
     artifactId: "verdict_flip_anatomy",
     n: (a) => `${fmt(a.summary?.n_families)} claim families, ${fmt(a.dating_coverage?.n_history_rows_total)} history rows`,
     test: { gate: "descriptive: verdict history per claim family ordered by run time", corpora: "forward-claim scoreboard", folds: "none" },

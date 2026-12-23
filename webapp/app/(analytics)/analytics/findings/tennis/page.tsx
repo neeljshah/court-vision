@@ -121,8 +121,8 @@ export default function TennisFindingsPage() {
           {si === 0 && pointClaim && gameClaim ? (
             <p style={callout}>
               <strong style={{ color: "var(--ink)" }}>How to read this &mdash; </strong>
-              momentum is real point-to-point ({pointClaim.verdict.replace("NULL_LOCAL", "NULL")} on n=
-              {pointClaim.n.toLocaleString()}) but goes null the moment you zoom out to the
+              the raw point-to-point gap is positive but not adjusted for server strength ({pointClaim.verdict.replace("NULL_LOCAL", "NULL")} on n=
+              {pointClaim.n.toLocaleString()}). It goes null when you zoom out to the
               game grain (post-break hold rate, {gameClaim.verdict.replace("NULL_LOCAL", "NULL")} on n=
               {gameClaim.n.toLocaleString()}). Same idea, different grain, opposite verdict.
             </p>

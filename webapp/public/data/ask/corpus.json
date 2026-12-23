@@ -589,7 +589,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Slightly, on this measure: win-share Gini rises from 0.177 in 2023-24 to 0.2004 in 2025-26. Three seasons is far too short to call a trend, and the index is opponent-raw -- not strength-of-schedule adjusted -- so treat it as description of seasons already played, not a projection.",
+    "answer": "Slightly, on this measure: win-share Gini rises from 0.177 in 2023-24 to 0.2004 in 2025-26. Three seasons is far too short to call a trend, and the index is opponent-raw -- not strength-of-schedule adjusted -- and pools any playoff games, which inflate win concentration, so treat it as description of seasons already played, not a projection.",
     "source_artifact": "webapp/public/data/showcase/league_parity_index.json",
     "as_of": "2026-04-12"
    },

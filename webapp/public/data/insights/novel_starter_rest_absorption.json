@@ -1,6 +1,6 @@
 {
  "id": "novel_starter_rest_absorption",
- "title": "Starter rest absorption: the rotation day is flat, and the reference forecast already carries it",
+ "title": "Starter rest absorption: the rotation day is flat, and no rest bucket separates from the reference forecast",
  "as_of": "2026-09-16",
  "sport": "mlb",
  "descriptive_only": true,
@@ -938,7 +938,7 @@
  "what_it_means": "A starting pitcher's rotation day, on its own, does not separate winners from losers in this corpus. Four days rest, five days and six or more all win close to half their starts, and the residual against the recorded closing reference forecast stays inside its interval in every bucket. The same holds inside narrow reference-forecast bands, where two teams carry almost the same forecast and differ mainly in rotation day.",
  "how_to_read": "Each cell reports n_starts first, then the observed win frequency and its game-cluster bootstrap interval, then the mean reference forecast and the gap between them with its own interval. The contrast panel subtracts the four-days bucket on the same resample, so its interval is paired. A gap whose interval contains zero means the recorded closing forecast and the observed frequency agree within noise for that cell.",
  "why_it_matters": "It records a schedule state a forecaster might reach for and shows it adds nothing measurable here, which is the kind of negative result that keeps a feature list honest. It also shows the shape of the corpus: the short-rest bucket is rare enough that a real effect of a few points could hide inside its interval.",
- "caveat": "Descriptive conditional frequencies, not a forecast and not a causal estimate. The pitcher recorded is the one who actually started, so a rare late scratch would not have been known before the game; rest is confounded with rotation role, injury returns and the all-star break; and the reference forecast comes from a single archived source.",
+ "caveat": "Descriptive conditional frequencies, not a forecast and not a causal estimate. The pitcher recorded is the one who actually started, so a rare late scratch would not have been known before the game; rest is confounded with rotation role, injury returns and the all-star break; and the reference forecast comes from a single archived source. The interval for six or more days of rest only just reaches zero ([0.0000, 0.0163], 9,014 starts).",
  "cited": [
   {
    "path": "webapp/public/data/insights/novel_starter_rest_absorption.json",

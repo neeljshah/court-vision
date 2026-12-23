@@ -42,6 +42,6 @@ describe("NovelStatsPage", () => {
     const card = screen.getByTestId("novel-card-novel_pitch_repeat_excess");
 
     expect(card).toHaveTextContent("mixed results");
-    expect(card).toHaveTextContent("Published preregistered claims: 1 confirmed; 2 contradicted");
+    expect(card).toHaveTextContent("Directions tested: 1 confirmed; 2 contradicted");
   });
 });

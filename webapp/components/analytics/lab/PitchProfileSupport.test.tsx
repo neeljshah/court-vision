@@ -17,7 +17,7 @@ describe("pitch-profile velocity support", () => {
     const measurements = screen.getByRole("table");
     expect(within(measurements).getByRole("cell", { name: "6.4 mph" })).toBeInTheDocument();
     expect(within(measurements).getByRole("cell", { name: "99.999%" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Inspect FF" }));
+    fireEvent.click(screen.getByRole("button", { name: "Inspect FF (four-seam fastball)" }));
     const details = screen.getByRole("region", { name: "Selected measurement" });
     expect(details).toHaveTextContent("pitch_type_distribution[0]");
     expect(details).toHaveTextContent("velo_percentiles_by_pitch_type[0]");
@@ -35,7 +35,7 @@ describe("pitch-profile velocity support", () => {
     fireEvent.click(screen.getByRole("button", { name: "Export rows" }));
     const rows = exportCSV.mock.calls[0][1];
     expect(rows).toHaveLength(19);
-    const ff = rows.find(row => row.label === "FF")!;
+    const ff = rows.find(row => row.label === "FF (four-seam fastball)")!;
     expect(ff.values.velocity_span).toBeCloseTo(6.4);
     expect(ff.values.velocity_coverage).toBe(220233 / 220235);
     expect(ff.values.mix_n).toBe(220235);

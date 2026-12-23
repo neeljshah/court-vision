@@ -41,7 +41,7 @@ describe("cross-sport scoreboard Scout answer", () => {
     const answer = result?.entry?.a.answer || "";
     expect(answer).not.toContain("underpowered (confidence interval spans zero)");
     expect(answer).toContain(clarification);
-    expect(answer).toContain("paired delta of -0.0084");
+    expect(answer).toContain("model-minus-market delta of +0.0084");
     expect(answer).toContain("provisional pending more data");
   });
 

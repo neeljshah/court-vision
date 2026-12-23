@@ -17,7 +17,7 @@ export interface AskTour {
 }
 
 export const LOADING_HELP = "Loading the prepared answers...";
-export const READY_HELP = "Press Enter to search. Escape clears the question. Every result is a prepared answer shown verbatim with its source and as-of date; nothing is generated.";
+export const READY_HELP = "Press Enter to search. Escape clears the question. Every result is a prepared answer shown verbatim with its source, and with its as-of date where the source publishes one; nothing is generated.";
 
 const bar: CSSProperties = {
   display: "flex", alignItems: "center", gap: 10, background: "var(--paper-raised)",

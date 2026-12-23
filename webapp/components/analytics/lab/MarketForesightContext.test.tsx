@@ -20,7 +20,7 @@ describe("market foresight source context", () => {
     expect(screen.getByText(dataset.scope)).toHaveTextContent("2026-09-17");
     expect(screen.getByRole("status")).toHaveTextContent("29 rows");
     expect(screen.getByRole("columnheader", { name: "Game-clock checkpoint" })).toBeInTheDocument();
-    expect(screen.getByRole("columnheader", { name: "Closing reference skill vs. naive" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "In-play market price skill vs. naive" })).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Measurement summary" })).not.toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Rank order" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Inspect MLB / 1" }));

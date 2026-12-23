@@ -93,8 +93,8 @@ def build() -> dict:
         "descriptive_only": True,
         "edge_claimed": False,
         "headline": (
-            "Who makes opponents stop attacking the rim: a transparent "
-            "on/off rim-deterrence leaderboard -- and the eye test agrees."
+            "Opponents' share of shots at the rim with each player on and off the court, for players with at least 500 on-court minutes. "
+            "Teammates and scheme are part of every number."
         ),
         "method": METHOD,
         "metric_definition": METRIC_DEFINITION,

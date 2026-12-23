@@ -192,7 +192,7 @@ export default function GraveyardPage() {
               <Num>{survival?.overall?.n_confirmed ?? "--"}</Num> confirmed of <Num>{survival?.overall?.n_testable ?? "--"}</Num> testable, <Num>{survival?.overall?.n ?? "--"}</Num> total hypotheses
             </div>
             <p className="mt-2 text-[11px] leading-relaxed text-faint">
-              The research loop page counts one more, because it includes one claim confirmed only from a stored artifact.
+              The research loop page counts one more, because it still files one ARTIFACT_CONFIRMED row as confirmed; that verdict means the pattern was shown to be an artifact.
             </p>
             {survival?.note && <p className="mt-2 text-[11px] leading-relaxed text-faint">{survival.note}</p>}
           </div>

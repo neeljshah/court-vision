@@ -105,7 +105,7 @@ export default function PapersIndex({ papers }: { papers: PaperListItem[] }) {
               {visible.map(paper => (
                 <Link key={paper.slug} href={paperHref(paper.slug)} className="paper-card" prefetch={false}>
                   <span className="mono paper-card-meta">
-                    {paper.date} &middot; {SPORT_LABELS[paper.sport]} &middot; {cardMinutes(paper)} min &middot;{" "}
+                    {paper.date}{paper.revised ? `, revised ${paper.revised}` : ""} &middot; {SPORT_LABELS[paper.sport]} &middot; {cardMinutes(paper)} min &middot;{" "}
                     {cardArtifacts(paper)} {cardArtifacts(paper) === 1 ? "artifact" : "artifacts"}
                   </span>
                   <h2 className="serif">{paper.title}</h2>

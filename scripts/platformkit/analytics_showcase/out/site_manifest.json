@@ -45,7 +45,7 @@
     {
       "id": "bookmaker_accuracy",
       "title": "Bookmaker Accuracy",
-      "one_line": "We graded the bookmakers on their own devigged accuracy: Pinnacle is barely sharpest on tennis match-winner (0.1975 vs Bet365's 0.1980), but on soccer over/under the books are a statistical dead heat -- no public book is meaningfully bea...",
+      "one_line": "We graded the bookmakers on their own devigged accuracy: Pinnacle is barely sharpest on tennis match-winner (0.1975 vs Bet365's 0.1980), but on soccer over/under the three sources are within 0.0001 of each other. No interval was computed for either gap.",
       "out_path": "scripts/platformkit/analytics_showcase/out/bookmaker_accuracy.json",
       "chart_path": null,
       "status": "ok",
@@ -67,7 +67,7 @@
     {
       "id": "brier_skill_scores",
       "title": "Brier Skill Scores",
-      "one_line": "mlb: BSS(model vs market) in [-0.113, -0.092] -- model does not beat the closing reference forecast; BSS(model vs climatology) in [+0.081, +0.621] (BSS>0 means it beats that baseline). soccer_intl: BSS(model vs market) in [-1.171, -0.469...",
+      "one_line": "mlb: BSS(model vs market) in [-0.113, -0.092] -- model does not beat the live market price; BSS(model vs climatology) in [+0.081, +0.621] (BSS>0 means it beats that baseline). soccer_intl: BSS(model vs market) in [-1.171, -0.469...",
       "out_path": "scripts/platformkit/analytics_showcase/out/brier_skill_scores.json",
       "chart_path": "docs/img/brier_skill_scores.png",
       "status": "ok",
@@ -232,7 +232,7 @@
     {
       "id": "fwd_claim_scoreboard",
       "title": "Fwd Claim Scoreboard",
-      "one_line": "Per claim family (sport x hypothesis) from the 4 validation ledgers: verdict history ordered by run_ts, current status = last entry. Families with >1 distinct status flagged flipped.",
+      "one_line": "Per claim family (sport x hypothesis) from the 4 validation ledgers: verdict history ordered by run_ts, current status = last entry. Families with >1 distinct status flagged flipped. Halves, seasons and replications of one idea are listed as separate families, so this is not a count of independent findings.",
       "out_path": "scripts/platformkit/analytics_showcase/out/fwd_claim_scoreboard.json",
       "chart_path": "docs/img/fwd_claim_scoreboard.png",
       "status": "ok",
@@ -540,7 +540,7 @@
     {
       "id": "novel_market_foresight_premium",
       "title": "Novel Market Foresight Premium",
-      "one_line": "mlb: MFP rises from 0.05 to 0.41 over the game (mean 0.15); soccer_intl: MFP rises from 0.68 to 1.49 over the game (mean 0.92)",
+      "one_line": "MLB: MFP is 0.05 in the 1st inning and 0.02 in the 9th, with no steady rise (mean 0.15 over ten checkpoints). International soccer: 0.68 at kickoff and 1.49 at minute 90, on 27 games (mean 0.92)",
       "out_path": "scripts/platformkit/analytics_showcase/out/novel_market_foresight_premium.json",
       "chart_path": "docs/img/novel_market_foresight_premium.png",
       "status": "ok",
@@ -694,7 +694,7 @@
     {
       "id": "residual_autocorrelation",
       "title": "Residual Autocorrelation",
-      "one_line": "mlb: median within-game lag-1 residual autocorr = model 0.971 (n=173 games), market 0.965 (n=173); share>=0.9 model 0.90 vs market 0.86. soccer_intl: median within-game lag-1 residual autocorr = model 0.966 (n=26 games), market 0.952 (n=...",
+      "one_line": "mlb: median within-game lag-1 residual autocorr = model 0.971 (n=173 games), market 0.965 (n=173); share>=0.9 model 0.90 vs market 0.86. soccer_intl: median within-game lag-1 residual autocorr = model 0.966 (n=26 games), market 0.952 (n=26); share>=0.9 model 0.85 vs market 0.77.",
       "out_path": "scripts/platformkit/analytics_showcase/out/residual_autocorrelation.json",
       "chart_path": "docs/img/residual_autocorrelation.png",
       "status": "partial",
@@ -705,7 +705,7 @@
     {
       "id": "rim_deterrence",
       "title": "Rim Deterrence",
-      "one_line": "Who makes opponents stop attacking the rim: a transparent on/off rim-deterrence leaderboard -- and the eye test agrees.",
+      "one_line": "Opponents' share of shots at the rim with each player on and off the court, for players with at least 500 on-court minutes. Teammates and scheme are part of every number.",
       "out_path": "scripts/platformkit/analytics_showcase/out/rim_deterrence.json",
       "chart_path": null,
       "status": "ok",
@@ -782,7 +782,7 @@
     {
       "id": "tennis_grain_and_myths",
       "title": "Tennis Grain And Myths",
-      "one_line": "Tennis momentum is real point-to-point but dies at the game grain; two tiebreak myths are null; altitude and travel effects are confirmed (altitude replicated across two disjoint year slices).",
+      "one_line": "Servers win slightly more points right after winning one, a raw gap not adjusted for server strength; at the game grain no effect shows. Two tiebreak myths are null. Altitude and travel effects held in our own tests, altitude in both year slices of the same corpus.",
       "out_path": "scripts/platformkit/analytics_showcase/out/tennis_grain_and_myths.json",
       "chart_path": null,
       "status": "ok",
@@ -826,7 +826,7 @@
     {
       "id": "verdict_flip_anatomy",
       "title": "Verdict Flip Anatomy",
-      "one_line": "5 claim families changed their verdict as more data arrived; here is each mind-change, in sequence.",
+      "one_line": "5 claim families changed their verdict when re-tested; here is each mind-change, in sequence.",
       "out_path": "scripts/platformkit/analytics_showcase/out/verdict_flip_anatomy.json",
       "chart_path": null,
       "status": "ok",

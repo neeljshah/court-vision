@@ -84,7 +84,7 @@
       "module": "novel_live_clock_fraction",
       "formula": "LCF = decided_clockfrac_median at the non-masked threshold whose decided_frac_of_games is closest to 0.50 (higher = contested later).",
       "prior_art_verdict": "INCREMENTAL_NOVEL",
-      "headline": "mlb stays contested later (LCF 0.833) than soccer_intl (LCF 0.748). (nba comeback-rate cross-check 0.0146)",
+      "headline": "mlb stays contested later (LCF 0.737) than soccer_intl (LCF 0.599). (nba comeback-rate cross-check 0.0146)",
       "edge_claimed": false,
       "source_artifacts": [
         "scripts/platformkit/analytics_showcase/out/blowout_dynamics.json",
@@ -118,7 +118,7 @@
       "module": "novel_market_foresight_premium",
       "formula": "MFP(t) = ((naive-market)/naive - (naive-model)/naive) / max(entropy_market_bits, 0.15)",
       "prior_art_verdict": "INCREMENTAL",
-      "headline": "mlb: MFP rises from 0.06 to 0.24 over the game (mean 0.25); soccer_intl: MFP rises from 0.64 to 1.71 over the game (mean 0.92)",
+      "headline": "MLB: MFP is 0.05 in the 1st inning and 0.02 in the 9th, with no steady rise (mean 0.15 over ten checkpoints). International soccer: 0.68 at kickoff and 1.49 at minute 90, on 27 games (mean 0.92)",
       "edge_claimed": false,
       "source_artifacts": [
         "scripts/platformkit/analytics_showcase/out/info_arrival_curve.json",

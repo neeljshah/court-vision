@@ -125,7 +125,7 @@ export default function TheLoopPage() {
       `The ledger retains confirmed, null, untestable and retracted claims. Of ${families} tracked families, ` +
       `**${verified}** are verified and **${graveyard}** are recorded as nulls, not-testables, or ` +
       `retractions, kept in the same ledger they are confirmed from. ` +
-        `**${repeated}** families have multiple recorded runs. Of those, **${stats.flips}** changed verdict.`,
+        `**${repeated}** families have multiple recorded runs. Of those, **${stats.flips}** changed verdict. Halves, seasons and replications of one idea are listed as separate families, so this is not a count of independent findings. The name of a claim is the idea tested; a confirmed effect can run the other way.`,
     chips: [
       fwdChip({ value: String(verified), label: "verified families", verdict: "confirmed" }),
       fwdChip({ value: String(graveyard), label: "kept in the ledger (null / not-testable / retracted)", verdict: "null" }),

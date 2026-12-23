@@ -91,7 +91,7 @@ describe("MLB leaderboard paper evidence", () => {
   });
 
   it("copies Table 3 from the manifest entries", () => {
-    const rows = table("Batter contact quality").rows;
+    const rows = table("Batter exit-velocity spread").rows;
     expect(rows).toHaveLength(16);
     const expected = [...ranked.slice(0, 8), ...ranked.slice(-8)];
     rows.forEach((row, index) => {

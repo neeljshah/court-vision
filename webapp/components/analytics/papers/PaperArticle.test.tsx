@@ -95,7 +95,7 @@ describe("PaperArticle", () => {
     };
     render(<PaperArticle paper={paper} />);
     expect(screen.getByTestId("published-data-figure")).toBeInTheDocument();
-    expect(screen.queryByRole("img", { name: /Ctx Team States chart/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /Team Halftime States chart/ })).not.toBeInTheDocument();
   });
 
   it("builds a table of contents that points at every section", () => {

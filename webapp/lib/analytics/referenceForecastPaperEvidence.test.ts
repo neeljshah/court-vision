@@ -114,8 +114,8 @@ describe("reference-forecast paper evidence", () => {
     expect(paragraph("close_vs_t24h_paired.n is 0")).toContain("no paired test exists for wnba at all");
   });
 
-  it("quotes the source headline's dead heat without adopting it as a result", () => {
-    expect(accuracy.headline).toContain("statistical dead heat");
+  it("reports similar point estimates without calling the sources tied", () => {
+    expect(accuracy.headline).toContain("within 0.0001 of each other");
     const rows = table("Source comparison by sport and market").rows;
     const published = Object.entries(accuracy.sports).flatMap(([sport, block]) =>
       block.books.map(book => [sport, book.book, book.brier.toFixed(4), block.n_shared.toLocaleString("en-US")]));

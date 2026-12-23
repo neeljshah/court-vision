@@ -148,7 +148,7 @@ describe("tennis paper evidence", () => {
   });
 
   it("copies every momentum and tiebreak verdict from its claim object", () => {
-    const rows = table("Preregistered momentum and tiebreak tests").rows;
+    const rows = table("Momentum and tiebreak tests").rows;
     for (const [hypothesis, verdict, n, effect, corpus] of rows) {
       const source = claim(hypothesis);
       expect([verdict, n, effect, corpus]).toEqual([source.verdict, String(source.n), String(source.effect), source.corpus]);

@@ -13,7 +13,7 @@
    "slug": "agent-fleet-direction",
    "bucket": "Engineering depth",
    "title": "Solo Human Architect, Directing an Agent Fleet -- how this system was actually built",
-   "claim": "One person -- Neel Shah -- directed a fleet of Claude agents to build and validate a production sports-forecasting system across 3,200+ commits (Mar-Jul 2026). He did not hand-type those commits, and he does not claim to have. The role is architect and director: a planner model orchestrates cheaper executor models under hard, automated ship gates that the agents cannot override. The load-bearin...",
+   "claim": "One person -- Neel Shah -- directed a fleet of Claude agents to build and validate a production sports-forecasting system across 6,556 commits (public history as of 2026-10-21). He did not hand-type those commits, and he does not claim to have. The role is architect and director: a planner model orchestrates cheaper executor models under hard, automated ship gates that the agents cannot override. The load-bearin...",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/reject_graveyard.json",
     "label": "A REJECT/DEFER is honest market-efficiency evidence, not a failure. No money/advantage/return claim."
@@ -70,8 +70,8 @@
   {
    "slug": "calibration-decomposition",
    "bucket": "Calibration & market",
-   "title": "Decomposing my own Brier gap vs the closing reference forecast -- and publishing where the model is weakest",
-   "claim": "I don't just report that the closing reference forecast beats my in-game model -- I take my own Brier gap apart into its named components and publish the ranked list of exactly which game states my model handles worst. Two instruments do this:",
+   "title": "Decomposing my own Brier gap vs the market -- and publishing where the model is weakest",
+   "claim": "I don't just report that the market beats my in-game model -- I take my own Brier gap apart into its named components and publish the ranked list of exactly which game states my model handles worst. Two instruments do this:",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/murphy_decomposition.json",
     "label": "mlb: model Brier 0.1668 is worse than market 0.1510 (gap=+0.0158); driven mainly by resolution (information, not fixable by recalibration) (reliability_gap=+0.0022, resolution_gap=-0.0149). soccer_intl: model Brier 0.3325 is worse than m..."
@@ -128,7 +128,7 @@
    "slug": "devig-stack",
    "bucket": "Calibration & market",
    "title": "The Devig Stack -- market math from scratch, used as the yardstick I grade against",
-   "claim": "A vigged sportsbook price is not a probability -- it carries the book's margin (the overround). To grade a forecaster against \"what the closing reference forecast really thinks\" you first have to strip that vig honestly, and the naive retail method (proportional / additive) is biased on favourite-longshot lines. So src/prediction/devig.py implements four methods from scratch and dispatches between them:",
+   "claim": "A vigged sportsbook price is not a probability -- it carries the book's margin (the overround). To grade a forecaster against \"what the market really thinks\" you first have to strip that vig honestly, and the naive retail method (proportional / additive) is biased on favourite-longshot lines. So src/prediction/devig.py implements four methods from scratch and dispatches between them:",
    "strongest_receipt": {
     "source": null,
     "label": "A vigged sportsbook price is not a probability -- it carries the book's margin (the overround)"
@@ -208,10 +208,10 @@
    "slug": "leak-instruments",
    "bucket": "Self-refutation & honesty",
    "title": "Leakage-Catching Instruments -- the harnesses built to refute my own results",
-   "claim": "In sports forecasting, a good-looking number is almost always a leak until proven otherwise: a feature that peeks at the future, a grader that reads the closing reference forecast instead of the model, a grid search that memorizes its holdout, a single lucky calendar window. So the machinery that matters is not any metric -- it is the set of instruments that assume every result is wrong and try to break it. This p...",
+   "claim": "In sports forecasting, a good-looking number is almost always a leak until proven otherwise: a feature that peeks at the future, a grader that reads the market instead of the model, a grid search that memorizes its holdout, a single lucky calendar window. So the machinery that matters is not any metric -- it is the set of instruments that assume every result is wrong and try to break it. This p...",
    "strongest_receipt": {
     "source": null,
-    "label": "In sports forecasting, a good-looking number is almost always a leak until proven otherwise: a feature that peeks at the future, a grader that reads the closing reference forecast instead of the model, a grid search that memorizes its holdout, a single lucky calendar window"
+    "label": "In sports forecasting, a good-looking number is almost always a leak until proven otherwise: a feature that peeks at the future, a grader that reads the market instead of the model, a grid search that memorizes its holdout, a single lucky calendar window"
    },
    "cited_artifacts": [],
    "edge_claimed": false
@@ -219,8 +219,8 @@
   {
    "slug": "market-disagreement",
    "bucket": "Self-refutation & honesty",
-   "title": "When the closing reference forecast out-forecasts us -- measured, bucketed, and published",
-   "claim": "We do not hide the cases where the closing reference forecast beats us. We instrument them. Two published analytics answer two honest questions:",
+   "title": "When the market out-forecasts us -- measured, bucketed, and published",
+   "claim": "We do not hide the cases where the market beats us. We instrument them. Two published analytics answer two honest questions:",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/market_disagreement_profile.json",
     "label": "mlb: at largest disagreement (>=.10, n=8530), market usually right (model_closer_rate=0.199, model_brier=0.1778 vs market_brier=0.1298). soccer_intl: at largest disagreement (>=.10, n=2291), market usually right (model_closer_rate=0.105,..."

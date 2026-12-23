@@ -159,8 +159,8 @@ def stage_forecaster():
         "note": ("docs/INGAME_PROOF.md cites source scripts (proof_nba/proof_mlb "
                  "ingame_accuracy.py, ticker_settlement_join.py) and the raw "
                  "settlement-join cache, not a committed JSON receipt for the "
-                 "0.209->0.159 headline; the files above are the committed, "
-                 "already-verified aggregates over the same real corpus."),
+                 "0.209->0.159 headline; the calibration aggregates above are "
+                 "revision 2 on the segment-clean corpus and are not the run behind that headline."),
     }
     manifest_text = json.dumps(
         manifest, indent=1, ensure_ascii=True, allow_nan=False)

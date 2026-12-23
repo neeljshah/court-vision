@@ -1,5 +1,5 @@
 // WorkingPapers -- the three repository readouts (docs/papers/*.md) on the papers hub, each with
-// its abstract (first three summary sentences), date and a link to the full text. Server-only.
+// its abstract (first five summary sentences), date and a link to the full text. Server-only.
 import { githubDoc } from "@/components/shell/nav";
 import type { WorkingPaper } from "@/lib/analytics/workingPapers.server";
 

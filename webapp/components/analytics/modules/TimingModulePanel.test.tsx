@@ -46,8 +46,8 @@ describe("timing module evidence", () => {
         expect(rows[index]).toHaveTextContent(String(point.mfp));
       });
     }
-    expect(within(mlb).getByRole("columnheader", { name: /closing reference skill/i })).toBeInTheDocument();
-    expect(screen.getByLabelText("Timing measurement evidence").textContent?.toLowerCase()).toContain("closing reference");
+    expect(within(mlb).getByRole("columnheader", { name: /in-play market price skill/i })).toBeInTheDocument();
+    expect(screen.getByLabelText("Timing measurement evidence").textContent?.toLowerCase()).toContain("in-play market price");
     expect(screen.queryByText(/rises from/)).not.toBeInTheDocument();
   });
 
@@ -90,6 +90,6 @@ describe("timing module evidence", () => {
     expect(foresight.title).toBe("Market Foresight Premium");
     expect(liveClock.description).not.toMatch(/stays contested later|cross.sport ranking/i);
     expect(foresight.description).not.toMatch(/rises from|over the game/i);
-    expect(foresight.description?.toLowerCase()).toContain("closing reference");
+    expect(foresight.description?.toLowerCase()).toContain("in-play market price");
   });
 });

@@ -14,7 +14,7 @@ const trails = [
   ["residual-anatomy", "/analytics/observation-dependence", "/analytics/score-decomposition"],
   ["blowout-timing", "/analytics/research/comeback-rates-deficit-time/", "/analytics/state-contrasts"],
   ["state-contrasts", "/analytics/blowout-timing", "/analytics/observation-dependence"],
-  ["cross-sport-comparability", "/analytics/calibration", "/analytics/calibration"],
+  ["cross-sport-comparability", "/analytics/calibration", "/analytics/observation-dependence"],
 ] as const;
 
 describe("InspectorReadingTrail", () => {

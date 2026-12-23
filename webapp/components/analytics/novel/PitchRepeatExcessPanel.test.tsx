@@ -11,7 +11,7 @@ const rowOf = (caption: RegExp, label: string | RegExp) => within(figure(caption
 describe("PitchRepeatExcessPanel", () => {
   it("renders all seven published tables", () => {
     render(<PitchRepeatExcessPanel />);
-    for (const caption of [/preregistered claims/, /excess by count class/, /by the raw pre-pitch count/, /by the family of the previous pitch/, /Swings and misses, repeat against switch/, /Called strikes plus swings and misses/, /7. The same swing-and-miss difference/]) {
+    for (const caption of [/three directions tested/, /excess by count class/, /by the raw pre-pitch count/, /by the family of the previous pitch/, /Swings and misses, repeat against switch/, /Called strikes plus swings and misses/, /7. The same swing-and-miss difference/]) {
       expect(screen.getByText(caption)).toBeInTheDocument();
     }
   });
@@ -31,12 +31,12 @@ describe("PitchRepeatExcessPanel", () => {
     expect(screen.getByText(/693,037 pitches in the source table, 514,630 adjacent pairs, 61 dropped for a pitcher change mid plate appearance, 2,384 dropped for a null or non-pitch type code, 378 dropped for having no leave-one-out baseline, 511,807 measured, of which 5,023 carry no per-pitch outcome code/)).toBeInTheDocument();
   });
 
-  it("prints every preregistered claim with the verdict the interval forced", () => {
+  it("prints every direction tested with the verdict the interval forced", () => {
     render(<PitchRepeatExcessPanel />);
     expect(artifact.preregistered_claims).toHaveLength(3);
-    expect(rowOf(/preregistered claims/, /repeat excess is positive overall/)).toHaveTextContent("CONFIRMED");
-    expect(rowOf(/preregistered claims/, /larger in pitcher-ahead counts/)).toHaveTextContent("CONTRADICTED");
-    expect(rowOf(/preregistered claims/, /lower rate of swings and misses/)).toHaveTextContent("CONTRADICTED");
+    expect(rowOf(/three directions tested/, /repeat excess is positive overall/)).toHaveTextContent("CONFIRMED");
+    expect(rowOf(/three directions tested/, /larger in pitcher-ahead counts/)).toHaveTextContent("CONTRADICTED");
+    expect(rowOf(/three directions tested/, /lower rate of swings and misses/)).toHaveTextContent("CONTRADICTED");
   });
 
   it("gives every count class its n, its own-mix baseline and its interval", () => {

@@ -63,7 +63,7 @@ export function buildComebackAtlasResearch(source: ComebackAtlasSource): Researc
     source: "comeback_atlas",
     description: "Published home-lead and home-deficit cells show the trailing side's observed win share, alongside game and tick support. Tied cells retain support without a comeback share.",
     scope: `${analysisRows.length} published NBA home-margin/time cells, including tied states and small-support cells that the source flags.`,
-    caveat: `${maskRule} Source aggregates are tick-weighted rather than game-weighted, so a game with more recorded ticks has more influence. Comeback share uses the home-win rate when home trails and its complement when home leads. Tied states have no trailing side. These are historical measurements, not a live game or forecast.`,
+    caveat: `${maskRule} Source aggregates are tick-weighted rather than game-weighted, so a game with more recorded ticks has more influence. Comeback share uses the home-win rate when home trails and its complement when home leads. Tied states have no trailing side. The 0-2 minute and overtime cells are under review: they include ticks recorded after the final buzzer, which pull the trailing side's share toward zero. These are historical measurements, not a live game or forecast.`,
     status: "Descriptive game-state subset",
     fields: [f("comeback_share", "Observed comeback share", "percent", 2), f("games", "Games", "number", 0), f("ticks", "Recorded ticks", "number", 0), f("leading_side_outcome_share", "Leading-side outcome share", "percent", 2)],
     rows: analysisRows,

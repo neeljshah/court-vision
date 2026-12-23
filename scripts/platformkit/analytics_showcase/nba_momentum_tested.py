@@ -20,7 +20,7 @@ GROUP_SPECS = [
          "Playing on a back-to-back measurably drags down scoring output.",
          "CONFIRMED_LOCAL", 7192, -1.955),
         ("three_in_four_fatigue",
-         "Three games in four nights compounds the fatigue drag further.",
+         "Three games in four nights compounds the fatigue drag further. An earlier run of this claim came back NULL (n=4,762, effect -0.916).",
          "CONFIRMED_LOCAL", 7222, -1.213),
         ("clutch_lineup_shortening",
          "Coaches measurably shorten rotations in clutch minutes.",
@@ -121,8 +121,8 @@ def compose():
                      "in our own tests (one, the timeout effect, also replicated) while the individual "
                      "game-to-game hot/cold carryover shapes (a player's own B2B dip, foul-"
                      "trouble shifts, rest-differential margin) come back null."),
-        "method": ("Our own preregistered NBA tests, surfaced verbatim from the committed "
-                   "forward-claim scoreboard. A verdict is a leak-free accuracy/effect finding "
+        "method": ("Our own NBA tests, copied from the committed "
+                   "forward-claim scoreboard. This page links no pre-registration file for them, so read them as exploratory. A verdict is a leak-free accuracy/effect finding "
                    "vs an internal baseline -- never a market-relative or money claim. A NULL is not 'streaks do "
                    "not exist'; it is 'this shape carried no measurable signal past the "
                    "baseline'."),

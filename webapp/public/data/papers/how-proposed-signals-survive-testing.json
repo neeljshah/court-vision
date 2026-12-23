@@ -362,7 +362,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "verdict_flip_anatomy.json's own confounds field states plainly that five flips is 'a small, anecdotal set -- this is qualitative case study, not a rate,' and that a flip reflects more or re-cleaned data arriving, not that the earlier verdict was careless. This note treats the five flips the same way: as worked examples of what a verdict change looks like, not as an estimate of how often verdicts change across the wider ledger."
+          "text": "verdict_flip_anatomy.json's own confounds field states plainly that five flips is 'a small, anecdotal set -- this is qualitative case study, not a rate,' and that a flip reflects a re-test, on a larger, equal or smaller sample, not that the earlier verdict was careless. This note treats the five flips the same way: as worked examples of what a verdict change looks like, not as an estimate of how often verdicts change across the wider ledger."
         },
         {
           "type": "p",

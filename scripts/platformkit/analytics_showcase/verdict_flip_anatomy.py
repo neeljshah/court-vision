@@ -92,12 +92,12 @@ def compose():
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "descriptive_only": True,
         "edge_claimed": False,
-        "headline": (f"{len(flipped_families)} claim families changed their verdict as more "
-                      "data arrived; here is each mind-change, in sequence."),
-        "method": ("These are our own preregistered re-tests: verdict history per claim family "
+        "headline": (f"{len(flipped_families)} claim families changed their verdict when "
+                      "re-tested; here is each mind-change, in sequence."),
+        "method": ("These are our own re-tests: verdict history per claim family "
                    "(sport x hypothesis) ordered by run_ts, current status = last entry. A verdict "
-                   "flip means the system re-tested and updated its own earlier claim as more or "
-                   "re-cleaned data arrived -- that is the process working, not a bug."),
+                   "flip means the system re-tested and updated its own earlier claim, on a "
+                   "larger, equal or smaller sample -- that is the process working, not a bug."),
         "source_artifact": "scripts/platformkit/analytics_showcase/out/fwd_claim_scoreboard.json",
         "summary": {
             "n_families": source["summary"]["n_families"],
@@ -119,7 +119,7 @@ def compose():
             "5 flips is a small, anecdotal set -- this is qualitative case study, not a rate.",
             "run_ts is missing on many history rows, so 'days-lived' is a lower bound and "
             "some flips are undated.",
-            "a flip reflects more/re-cleaned data arriving, NOT that the earlier verdict was "
+            "a flip reflects a re-test, on a larger, equal or smaller sample, NOT that the earlier verdict was "
             "careless.",
         ],
     }

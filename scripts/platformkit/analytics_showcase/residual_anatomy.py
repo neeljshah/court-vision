@@ -75,8 +75,8 @@ def compose():
         "edge_claimed": False,
         "story": (
             "Ranks (sport x game-state time bucket x model_prob band) segments by "
-            "total absolute residual mass -- where fixing the model removes the "
-            "most cumulative error, i.e. the improvement backlog."
+            "total absolute residual mass -- where the recorded error sits, not "
+            "how much of it a better model could remove."
         ),
         "sports": {},
         "skipped": [

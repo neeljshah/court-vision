@@ -213,6 +213,23 @@ export function ClaimPage(props: ClaimPageProps) {
 
       <Section title="why this matters" md={props.whyMatters} />
 
+      {props.omittedSections?.length ? (
+        <Panel>
+          <PanelHead title="sections not shown on this page" />
+          <div className="prose-console p-4 text-sm text-muted-foreground">
+            <p>This page leaves out these sections of the source document:</p>
+            <ul>
+              {props.omittedSections.map((heading) => <li key={heading}>{inline(heading)}</li>)}
+            </ul>
+            <p>
+              <a href={`https://github.com/neeljshah/court-vision/blob/master/docs/evidence/${props.slug}.md`}>
+                Read the full document on GitHub
+              </a>
+            </p>
+          </div>
+        </Panel>
+      ) : null}
+
       {props.reproduce && (
         <Panel>
           <PanelHead title="reproduce" />

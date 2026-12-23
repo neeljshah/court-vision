@@ -96,7 +96,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Source comparison. Table 1 lists all six source-sport-market rows in bookmaker_accuracy.json. On tennis match winner (n=33,664 for every source), Pinnacle's Brier (0.1975) sits marginally below MarketAvg's (0.1977) and Bet365's (0.1980); on soccer over/under 2.5 goals (n=15,112), all three sit within 0.0001 of each other (0.2395, 0.2395, 0.2396). The artifact's own headline grades the tennis gap 'barely sharpest' and calls the soccer result a dead heat. This paper reports similar point estimates instead: no confidence interval on any pairwise gap is published, so a dead heat is not established here."
+          "text": "Source comparison. Table 1 lists all six source-sport-market rows in bookmaker_accuracy.json. On tennis match winner (n=33,664 for every source), Pinnacle's Brier (0.1975) sits marginally below MarketAvg's (0.1977) and Bet365's (0.1980); on soccer over/under 2.5 goals (n=15,112), all three sit within 0.0001 of each other (0.2395, 0.2395, 0.2396). The artifact's own headline grades the tennis gap 'barely sharpest'. This paper reports similar point estimates instead: no confidence interval on any pairwise gap is published, so a dead heat is not established here."
         },
         {
           "type": "table",

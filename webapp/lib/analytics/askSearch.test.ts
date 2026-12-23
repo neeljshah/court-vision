@@ -46,7 +46,7 @@ describe("resolveQuestion", () => {
 
   it("returns exact published advice refusals before the live-data scope answer", () => {
     const corpus = loadScoutCorpus();
-    const refused = corpus.find(entry => entry.q === "What should I selection on tonight?");
+    const refused = corpus.find(entry => entry.q === "What should I pick tonight?");
     const scope = corpus.find(entry => entry.q === "Is any of this a live system?");
     expect(refused?.a.status).toBe("refused");
     expect(scope?.a.status).toBe("no_data");

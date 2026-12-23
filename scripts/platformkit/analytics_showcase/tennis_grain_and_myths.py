@@ -14,7 +14,7 @@ OUT_JSON = os.path.join(SHOWCASE, "out", "tennis_grain_and_myths.json")
 STORY_SPECS = [
     ("momentum_grain", "Momentum has a grain limit", [
         ("point_to_point_momentum",
-         "Real, small effect: winning the last point raises win probability on the very next point.",
+         "Small raw gap: the server wins slightly more points right after winning one. Not adjusted for server strength.",
          "CONFIRMED_LOCAL", 456383),
         ("post_break_hold_rate",
          "Dead at game grain: no detectable effect on whether a player holds serve after breaking.",
@@ -42,7 +42,7 @@ STORY_SPECS = [
          "Replicates on the 2015-2020 year slice.",
          "REPLICATED", 14329),
         ("altitude_effect_on_serve_ace_rate__replication_years_2021_2025",
-         "Replicates independently on the 2021-2025 year slice too.",
+         "Also holds on the 2021-2025 year slice of the same corpus.",
          "REPLICATED", 13134),
         ("long_travel_effect_on_win_prob_partial",
          "Long travel measurably lowers win probability.",
@@ -51,15 +51,15 @@ STORY_SPECS = [
 ]
 
 STORY_SUMMARIES = {
-    "momentum_grain": ("Momentum is real at the point grain (CONFIRMED_LOCAL, n=456383) but the "
-                        "same idea dies once you zoom out to game grain: whether a player holds "
-                        "serve after breaking is NULL, confirmed null on both split halves."),
+    "momentum_grain": ("At the point grain (CONFIRMED_LOCAL, n=456383) the server won 0.6173 of points after winning the previous point (n=267014) and 0.5958 after losing it (n=189369). This raw comparison does not adjust for server strength, so it does not establish momentum. "
+                        "At the game grain, whether a player holds "
+                        "serve after breaking is NULL, and null on both split halves."),
     "tiebreak_myths": ("Two popular tiebreak beliefs -- that some players have a persistent "
                         "tiebreak-clutch skill, and that serving first in the breaker matters -- "
                         "both come back NULL."),
     "altitude_travel": ("Altitude suppresses serve ace rate and long travel suppresses win "
-                         "probability, both CONFIRMED_LOCAL; the altitude effect was independently "
-                         "REPLICATED on two disjoint year slices (2015-2020 and 2021-2025)."),
+                         "probability, both CONFIRMED_LOCAL; the altitude effect carries the label "
+                         "REPLICATED because it held in both year slices of the same corpus (2015-2020 and 2021-2025), not on an outside corpus."),
 }
 
 
@@ -112,10 +112,10 @@ def compose():
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "descriptive_only": True,
         "edge_claimed": False,
-        "headline": ("Tennis momentum is real point-to-point but dies at the game grain; two "
-                     "tiebreak myths are null; altitude and travel effects are confirmed "
-                     "(altitude replicated across two disjoint year slices)."),
-        "method": ("These are our own preregistered tennis tests, surfaced verbatim from the "
+        "headline": ("Servers win slightly more points right after winning one, a raw gap not adjusted for server strength; at the game grain no effect shows. Two "
+                     "tiebreak myths are null. Altitude and travel effects held in our own tests, "
+                     "altitude in both year slices of the same corpus."),
+        "method": ("These are our own tennis tests, surfaced verbatim from the "
                    "committed forward-claim scoreboard. A CONFIRMED_LOCAL/REPLICATED/NULL_LOCAL "
                    'verdict is an accuracy/effect finding, not a market-relative or money claim.'),
         "source_artifact": "scripts/platformkit/analytics_showcase/out/fwd_claim_scoreboard.json",
@@ -125,7 +125,7 @@ def compose():
             "opponent/surface-adjusted;",
             "corpora differ (slam point-level 2011-2015 vs match-level 2015-2025); each claim "
             "shows its own corpus;",
-            "CONFIRMED/NULL are OUR preregistered leak-free verdicts vs an internal baseline -- "
+            "CONFIRMED/NULL are OUR leak-free verdicts vs an internal baseline -- "
             'descriptive accuracy findings, never a money-advantage claim.',
         ],
     }

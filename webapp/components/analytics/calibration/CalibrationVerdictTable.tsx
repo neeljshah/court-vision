@@ -29,7 +29,7 @@ export function verdictRows(figs: CanonicalFigure[]): CanonicalFigure[] {
 }
 
 function underpowered(f: CanonicalFigure): boolean {
-  return f.verdict === "MATCHES_CLOSE" && f.mde != null && f.ci95 != null && f.ci95[1] - f.ci95[0] > f.mde;
+  return f.verdict === "MATCHES_CLOSE" && f.mde != null && f.gap != null && Math.abs(f.gap) < f.mde;
 }
 
 export function CalibrationVerdictTable({ figures }: { figures: CanonicalFigure[] }) {
@@ -62,7 +62,7 @@ export function CalibrationVerdictTable({ figures }: { figures: CanonicalFigure[
                 <td>{ingame ? "not published" : `${f.n?.toLocaleString("en-US")} (one per game)`}</td>
                 <td>{f4(f.model)} <small>(lower is better)</small></td>
                 <td>{f4(f.close)}</td>
-                <td>0.2500</td>
+                <td>{f.key.startsWith("soccer_ingame") ? "0.1846" : "0.2500"}</td>
                 <td data-role="interval">
                   {f.gap != null ? s4(f.gap) : "--"}{" "}
                   {f.ci95 ? `[${s4(f.ci95[0])}, ${s4(f.ci95[1])}]` : "no interval"}

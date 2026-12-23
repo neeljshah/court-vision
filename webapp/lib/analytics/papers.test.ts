@@ -84,7 +84,7 @@ describe("loadPapers", () => {
   it("labels the momentum paper's back-to-back row as scoring margin", () => {
     const paper = loadPapers().find(entry => entry.slug === "pace-star-removal-and-momentum-nba");
     const blocks = paper?.sections.flatMap(section => section.blocks) || [];
-    const table = blocks.find(block => block.type === "table" && block.caption.startsWith("Preregistered NBA momentum"));
+    const table = blocks.find(block => block.type === "table" && block.caption.startsWith("NBA momentum"));
     expect(table?.type).toBe("table");
     if (table?.type !== "table") throw new Error("Missing momentum table");
     expect(table.rows.find(row => row[0] === "b2b_rest_penalty")).toEqual(["b2b_rest_penalty", "CONFIRMED_LOCAL", "7192", "-1.955", "Zero-rest minus at-least-one-day-rest average team scoring margin"]);

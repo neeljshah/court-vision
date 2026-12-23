@@ -3,7 +3,7 @@
   "generated_at": "2026-07-25T04:01:46.909067+00:00",
   "descriptive_only": true,
   "edge_claimed": false,
-  "headline": "We graded the bookmakers on their own devigged accuracy: Pinnacle is barely sharpest on tennis match-winner (0.1975 vs Bet365's 0.1980), but on soccer over/under the books are a statistical dead heat -- no public book is meaningfully beatable by another on these markets.",
+  "headline": "We graded the bookmakers on their own devigged accuracy: Pinnacle is barely sharpest on tennis match-winner (0.1975 vs Bet365's 0.1980), but on soccer over/under the three sources are within 0.0001 of each other. No interval was computed for either gap.",
   "method": "Proportional devig (implied prob of side A = (1/a)/((1/a)+(1/b)) for decimal odds a,b), scored by Brier score against the realized outcome, on the shared-game subset every compared book quoted.",
   "sports": {
     "tennis": {

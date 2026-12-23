@@ -3,7 +3,7 @@
  "descriptive_only": true,
  "edge_claimed": false,
  "headline": "Structural fatigue, rest, and clutch momentum effects in the NBA held in our own tests (one, the timeout effect, also replicated) while the individual game-to-game hot/cold carryover shapes (a player's own B2B dip, foul-trouble shifts, rest-differential margin) come back null.",
- "method": "Our own preregistered NBA tests, surfaced verbatim from the committed forward-claim scoreboard. A verdict is a leak-free accuracy/effect finding vs an internal baseline -- never a advantage. A NULL is not 'streaks do not exist'; it is 'this shape carried no measurable signal past the baseline'.",
+ "method": "Our own NBA tests, copied from the committed forward-claim scoreboard. This page links no pre-registration file for them, so read them as exploratory. A verdict is a leak-free accuracy/effect finding vs an internal baseline -- never a advantage. A NULL is not 'streaks do not exist'; it is 'this shape carried no measurable signal past the baseline'.",
  "source_artifact": "scripts/platformkit/analytics_showcase/out/fwd_claim_scoreboard.json",
  "groups": [
   {
@@ -25,7 +25,7 @@
      "n": 7222,
      "effect": -1.213,
      "corpus": "player_boxscores_2024_25_2025_26",
-     "reading": "Three games in four nights compounds the fatigue drag further."
+     "reading": "Three games in four nights compounds the fatigue drag further. An earlier run of this claim came back NULL (n=4,762, effect -0.916)."
     },
     {
      "hypothesis": "clutch_lineup_shortening",
