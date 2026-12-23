@@ -111,7 +111,7 @@ function OpenPositionRow({ row }: { row: PaperTrailRow }) {
           <span
             className="ml-1.5 font-mono text-[12px] text-warning"
             data-testid="quarter-kelly-clarifier"
-            title="Quarter-Kelly sizing -- stake exceeds 1.0 unit. Units are not dollars."
+            title="This stake is above 1.0 unit. One unit is one contract, not a dollar amount."
           >
             qK
           </span>

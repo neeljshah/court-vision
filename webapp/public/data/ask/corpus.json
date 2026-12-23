@@ -409,7 +409,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes, this is the one measured calibration win. Fusing the pregame rating prior with the realized mid-game state improves win-probability Brier from 0.209 to 0.159 in NBA and 0.241 to 0.126 in MLB on real out-of-sample corpora. That gain is measured against a static pregame prior, not against the market: on the same in-game ticks, the MLB and soccer models trail the market price.",
+    "answer": "Yes, this is the one measured calibration win. Fusing the pregame rating prior with the realized mid-game state improves win-probability Brier from 0.209 to 0.159 in NBA and 0.241 to 0.126 in MLB on real out-of-sample corpora. That gain is measured against a static pregame prior, not against the market: on paired in-game ticks, the MLB and soccer models trail the market price.",
     "source_artifact": "docs/INGAME_PROOF.md",
     "as_of": "unknown"
    },

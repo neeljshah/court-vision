@@ -8,6 +8,6 @@ describe("CountContextPage", () => {
     expect(screen.getByRole("heading", { name: "Pitch profiles for every count." })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Exact MLB count explorer" })).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: /^Use count / })).toHaveLength(12);
-    expect(screen.getByRole("region", { name: "behind pitch mix table" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Pitcher behind pitch mix table" })).toBeInTheDocument();
   });
 });

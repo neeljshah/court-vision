@@ -26,7 +26,7 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   const insight = readJson<Insight>(join(data, "insights", `${mod.id}.json`));
   const out = readJson<Out>(join(data, "showcase", `${mod.id}.json`)) || {};
   const timing = getTimingModuleEvidence(mod.id, out);
-  return moduleMeta({ id: mod.id, title: timing?.title || insight?.title || mod.title, summary: timing?.summary || subtitle(mod, insight),
+  return moduleMeta({ id: mod.id, title: timing?.title || insight?.title || (typeof out.stat_name === "string" && out.stat_name) || mod.title, summary: timing?.summary || subtitle(mod, insight),
     status: mod.status, asOf: mod.as_of, descriptive: out.descriptive_only === true });
 }
 export default function ModulePage({ params }: { params: { id: string } }) {

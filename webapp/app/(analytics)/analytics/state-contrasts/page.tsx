@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Receipt } from "@/components/analytics/Receipt";
 import { StateContrasts } from "@/components/analytics/state-contrasts/StateContrasts";
+import { snapshot } from "@/lib/analytics/labHelpers";
 import { InspectorReadingTrail } from "@/components/analytics/InspectorReadingTrail";
 import { loadStateContrasts } from "@/lib/analytics/stateContrasts.server";
 import "./state-contrasts.css";
@@ -24,7 +25,7 @@ export default function StateContrastsPage() {
     </> : <>
     <p className="sc-lede">Each state is a phase of the game plus the range the model's forecast fell in, such as innings 1-3 with a forecast of 60 to 80 percent. For two neighbouring phases, this page compares how often the forecast outcome actually happened. It uses the model's forecasts only and leaves out states with fewer than 30 observations.</p>
     <InspectorReadingTrail id="state-contrasts" />
-    <StateContrasts sports={sports} />
+    <StateContrasts sports={sports} asOf={snapshot<{ as_of?: string }>("why_attribution").as_of} />
     <div className="sc-receipt"><Receipt sourceArtifact="public/data/showcase/why_attribution.json" label="descriptive_only" verdict="descriptive_only" /></div>
     </>}
   </div>;
