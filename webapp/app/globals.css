@@ -111,7 +111,8 @@
                                            over the page (32% read 4.07:1)   */
     --danger:              4 58% 42%;   /* #A9352D -- 5.4:1 on its /10 tint
                                            (48% read 4.4:1)                 */
-    --info:              207 69% 44%;   /* #2278BD                         */
+    --info:              207 69% 37%;   /* #1D659F -- 5.4:1 on page, 5.9:1 on card,
+                                           5.2:1 on --surface-2 (44% read 4.47 on card) */
 
     --s-model:            37 86% 36%;   /* #A96C0D                         */
     --s-market:          207 69% 44%;   /* #2278BD                         */
@@ -239,8 +240,8 @@
 
   /* Micro-label: uppercase, letterspaced panel/section titles */
   .microlabel {
-    font-size: 10px;
-    letter-spacing: 0.12em;
+    font-size: 12px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     font-weight: 600;
     color: hsl(var(--muted-foreground));
@@ -393,6 +394,9 @@
 :root:not(.dark) [class*="border-slate-"] { border-color: hsl(var(--border)); }
 :root:not(.dark) [class*="border-amber-"] { border-color: hsl(var(--warning) / 0.5); }
 :root:not(.dark) [class*="border-red-"] { border-color: hsl(var(--danger) / 0.5); }
+
+/* Long file paths and ids wrap instead of widening the page on a phone. */
+main { overflow-wrap: break-word; }
 
 /* Command palette backdrop on site-group pages (the analytics group styles it in
    analytics.css; the two stylesheets never coexist, so the rule lives in both). */

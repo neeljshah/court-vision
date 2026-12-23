@@ -54,7 +54,7 @@ body {
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   min-height: 100vh; display: flex; flex-direction: column;
 }
-main { flex: 1 0 auto; max-width: 100%; overflow-x: clip; }
+main { flex: 1 0 auto; max-width: 100%; overflow-x: clip; overflow-wrap: break-word; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 2px; }
 p a, li a, td a, dd a, figcaption a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
@@ -216,6 +216,9 @@ main table { max-width: none; }
 main a:where(:not([class])), main a:where(.mono) { padding-top: 5px; padding-bottom: 5px; }
 main summary { padding-top: 5px; padding-bottom: 5px; }
 main input:where([type="search"], [type="text"], :not([type])) { min-height: 24px; }
+/* iOS Safari zooms the page when a focused control is under 16px. The per-page sheets load
+   later with smaller sizes, hence !important. */
+@media (max-width: 740px) { main input, main select { font-size: 16px !important; } }
 
 /* The showcase ReceiptChip glyph (components/showcase/ReceiptChip.tsx) is styled with
    Tailwind utilities that never load in this group; without this it rendered as a bare
