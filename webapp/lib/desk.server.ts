@@ -125,6 +125,12 @@ export function refusalsFor(desk: Desk | null, prefix: string): Refusal[] {
   return desk.refusals.filter((r) => r.section === prefix || r.section.startsWith(prefix + "."));
 }
 
+/** A count map in words: "no 27, yes 12"; a nested map goes in brackets. */
+export function counts(o: Record<string, unknown> | null | undefined): string {
+  return Object.entries(o ?? {}).map(([k, v]) =>
+    `${k} ${v && typeof v === "object" ? `(${counts(v as Record<string, unknown>)})` : v}`).join(", ") || "none";
+}
+
 /** Format a nullable number; null renders as an em-free ASCII dash. */
 export function fmt(v: Num | undefined, dp = 4): string {
   return v == null ? "-" : v.toFixed(dp);

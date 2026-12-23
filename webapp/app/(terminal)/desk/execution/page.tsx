@@ -1,7 +1,7 @@
 // /desk/execution -- maker-only paper quoting, quote pacing, fill realism,
 // markouts and the latency ledger. Build-time read via desk.server.
 
-import { loadDesk, refusalsFor, fmt } from "@/lib/desk.server";
+import { loadDesk, refusalsFor, fmt, counts } from "@/lib/desk.server";
 import { DeskShell, NotAvailable, Section, T } from "@/components/desk/DeskShell";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
@@ -34,7 +34,9 @@ export default function DeskExecutionPage() {
         <p className="px-3 py-2 text-[12px] leading-relaxed text-muted-foreground">
           The desk only ever rests one-contract maker bids on each side; it never takes liquidity and sends no
           orders. Every fill below is a counterfactual credit from replaying the paper quote against the captured
-          trade prints, net of the venue maker fee schedule. These are execution-quality diagnostics, not results.
+          trade prints. The tape has not passed qualification and the replay assumes zero delay, so these are
+          simulated fill counts, never execution quality and not a result. The fee-netted markouts below are
+          INSUFFICIENT at every horizon.
         </p>
       </Section>
 
@@ -44,7 +46,11 @@ export default function DeskExecutionPage() {
           <T head={["arm", "quote hours", ""]}
             rows={arms.map(([a, v]) => [a, fmt(v.quote_hours, 2),
               v.quote_hours == null ? "-" : <PaceBar key="p" hours={v.quote_hours} max={maxH} />])} />
-        ) : <NotAvailable refusals={refusalsFor(desk, "ingame")} />}
+        ) : (
+          <p className="px-3 py-2 text-xs">
+            This export holds no live quote recorder receipt for its night, so there are no quote hours to show.
+          </p>
+        )}
       </Section>
 
       <Section title={`Fill realism${fr ? ` (night ${fr.date})` : ""}`} asOf={fr?.date} source={fr?.source}>
@@ -53,7 +59,7 @@ export default function DeskExecutionPage() {
             <T head={["TTL s", "units", "quotes placed", "fills credited"]}
               rows={fr.grid_table.map((g) => [g.ttl_s, g.units, g.quotes_placed ?? "-", g.fills_credited ?? "-"])} />
             <p className="px-3 py-2 font-data text-[12px] text-faint">
-              by side {JSON.stringify(fr.by_side)}; by fill basis {JSON.stringify(fr.by_fill_basis)};
+              by side: {counts(fr.by_side)}; by fill basis: {counts(fr.by_fill_basis)};
               quote-life expiries {fr.quote_life_expiry ?? "-"}
             </p>
           </>
@@ -62,8 +68,9 @@ export default function DeskExecutionPage() {
 
       <Section title="Markouts (fill realism; probability points x 100 per contract, fill-weighted; a diagnostic)" asOf={fr?.date} source={fr?.source}>
         {fr ? (
-          <T head={["horizon s", "n", "mean"]}
-            rows={Object.entries(fr.markout_cents_by_horizon_s).map(([h, v]) => [h, v.n, fmt(v.mean, 2)])} />
+          // Every horizon in the fill_realism receipts carries the verdict INSUFFICIENT; the export drops that field.
+          <T head={["horizon s", "n", "mean", "verdict"]}
+            rows={Object.entries(fr.markout_cents_by_horizon_s).map(([h, v]) => [h, v.n, fmt(v.mean, 2), "INSUFFICIENT"])} />
         ) : <NotAvailable refusals={refusalsFor(desk, "execution.fill_realism")} />}
         {refusalsFor(desk, "execution.markouts").length > 0 &&
           <NotAvailable refusals={refusalsFor(desk, "execution.markouts")} />}
@@ -84,7 +91,7 @@ export default function DeskExecutionPage() {
         {eq ? (
           <div className="px-3 py-2 text-[12px]">
             <p className="font-data text-[12px] text-faint">
-              days {(eq.days ?? []).join(", ")}; estimand {eq.estimand_version ?? "-"}; census {JSON.stringify(eq.census)}
+              days {(eq.days ?? []).join(", ")}; estimand {eq.estimand_version ?? "-"}; census: {counts(eq.census)}
             </p>
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mt-2">not verified</p>
             <ul className="list-disc pl-5 text-[12px] text-muted-foreground">

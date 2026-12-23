@@ -6,7 +6,7 @@ import type { Desk } from "@/lib/desk.server";
 import { ReceiptChip } from "@/components/showcase/ReceiptChip";
 import { GateStatus, GateStatusLegend, ReceiptChip as KitReceiptChip, gateStatusesIn, isGateStatus } from "@/components/evidence";
 import {
-  CENSUS, CENSUS_SRC, UPTIME_SRC, ghBlob, minutesBetween, type Uptime,
+  CENSUS, CENSUS_SRC, PACKET_SRC, UPTIME_SRC, ghBlob, minutesBetween, type Uptime,
 } from "./deskExtras.server";
 
 function Row({ label, value, asOf, src, verdict }: {
@@ -91,6 +91,11 @@ export function CensusSummary() {
         {CENSUS.causes.map((c) => c.n).join(" + ")} = {CENSUS.served}; PASS {CENSUS.pass}.{" "}
         <KitReceiptChip source={CENSUS_SRC} asOf={CENSUS.asOf} status="descriptive_only" />
       </p>
+      <p className="text-muted-foreground">
+        The causes were not recounted after that window. Through 2026-10-22 the evidence packet counts 130 served games
+        and 0 of 61 judged games qualified.{" "}
+        <KitReceiptChip source={PACKET_SRC} asOf="2026-10-23" status="descriptive_only" />
+      </p>
     </div>
   );
 }
@@ -101,9 +106,11 @@ export function DeskNotClaimed() {
       className="border border-border bg-card px-3 py-3 text-xs text-muted-foreground">
       <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-foreground">What this record is not</h2>
       <ul className="list-disc pl-4">
-        <li>Not a verdict on the model: no scored cell has reached its 30-game floor and no game has qualified.</li>
+        <li>Not a verdict on the model: through 2026-10-22, the last night the evidence packet covers, no scored cell had
+          reached its 30-game floor and no game had qualified.</li>
         <li>Not an execution record: no order was placed; every fill is simulated on the recorded tape.</li>
-        <li>Not a return figure: the desk counts fills and contracts only, in paper units.</li>
+        <li>Not a return figure: these pages show fill and contract counts only. The raw ledger also holds simulated settlement
+          sums in cents, labelled a paper result and not a verdict.</li>
         <li>Not a closing-line reading: the fill receipts carry no closing price.</li>
       </ul>
     </aside>

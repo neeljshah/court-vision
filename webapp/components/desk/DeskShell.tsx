@@ -36,7 +36,8 @@ export function NotAvailable({ refusals }: { refusals: Refusal[] }) {
 /** Small table helper used by every desk page. */
 export function T({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
-    <div className="overflow-x-auto">
+    // Focusable, so a keyboard can scroll a table wider than the screen; a group, not one landmark per table.
+    <div role="group" aria-label={`Table: ${head.filter(Boolean).join(", ")}`} tabIndex={0} className="overflow-x-auto">
       <table className="w-full font-data text-xs">
         <thead>
           <tr className="whitespace-nowrap border-b border-border text-left text-faint">
@@ -72,7 +73,7 @@ export function Section({ title, asOf, source, verdict, children, id }: {
         <div className="ml-auto flex flex-wrap items-baseline gap-3 font-data text-xs text-faint">
           {source ? <ReceiptChip sourceArtifact={source} asOf={asOf ?? null} verified="descriptive_only"
             verdict={verdict ?? null} href={source.includes("/") ? ghBlob(source) : null} /> : null}
-          <span data-testid="section-asof">{asOf ? `as of ${asOf.slice(0, 10)}` : "as of: not stated in the receipt"}</span>
+          {asOf || source ? <span data-testid="section-asof">{asOf ? `as of ${asOf.slice(0, 10)}` : "as of: not stated in the receipt"}</span> : null}
         </div>
       </div>
       {children}
@@ -105,7 +106,7 @@ export function DeskShell({ desk, title, active, children }: {
           {TABS.map((t) => (
             <Link key={t.href} href={t.href}
               aria-current={t.href === activeHref ? "page" : undefined}
-              className={"inline-flex min-h-6 items-center border px-2 py-0.5 text-xs " +
+              className={"inline-flex min-h-[44px] items-center border px-3 py-0.5 text-xs sm:min-h-6 sm:px-2 " +
                 (t.href === activeHref ? "border-foreground font-semibold underline text-foreground" : "border-border text-muted-foreground")}>
               {t.label}
             </Link>

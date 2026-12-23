@@ -4,7 +4,7 @@
 // steps, and the sources read. Build-time reads only; every age is measured
 // against the export's own stamp, never the viewer clock. PAPER ONLY.
 
-import { loadDesk, refusalsFor, fmt } from "@/lib/desk.server";
+import { loadDesk, refusalsFor, fmt, counts } from "@/lib/desk.server";
 import { DeskShell, NotAvailable, Section, T } from "@/components/desk/DeskShell";
 import { heartbeats } from "@/components/desk/DeskStatus";
 import type { Metadata } from "next";
@@ -19,8 +19,6 @@ export const metadata: Metadata = pageMeta("/desk/health/", {
 });
 
 const EXPORT = "webapp/public/data/desk/latest.json";
-const counts = (o: Record<string, number> | null | undefined) =>
-  Object.entries(o ?? {}).map(([k, v]) => `${k} ${v}`).join(", ") || "none";
 
 function Reason({ children }: { children: string }) {
   return <p className="px-3 py-2 text-xs text-stale">{children}</p>;
@@ -46,6 +44,11 @@ export default function DeskHealthPage() {
           <T head={["process", "decision", "reason", "at (UTC)", "minutes before the export"]}
             rows={beats.map((b) => [b.key, b.decision, b.reason, b.ts ?? "not stated", b.ageMin ?? "-"])} />
         ) : <Reason>The desk export carries no capture status, so no heartbeat can be shown.</Reason>}
+        {beats.some((b) => b.decision === "degraded") && (
+          <p className="px-3 pt-2 text-xs text-muted-foreground">
+            Degraded means the watchdog reported a problem with the recorder at its last check.
+          </p>
+        )}
         <p className="px-3 py-2 text-xs text-muted-foreground">
           Live shadow recorder:{" "}
           {recorderRefusal

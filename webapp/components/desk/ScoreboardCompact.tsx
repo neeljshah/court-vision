@@ -37,10 +37,11 @@ export function groupScoreboard(sb: Sb): ArmGroup[] {
   return [...map.values()].sort((a, b) => a.sport.localeCompare(b.sport) || rank(a.arm) - rank(b.arm) || a.arm.localeCompare(b.arm));
 }
 
-/** One summary row per sport: the cell holding the most games, with that cell's verdict. */
+/** One summary row per sport: the outcome cell holding the most games, with that cell's verdict. */
 export function sportSummary(groups: ArmGroup[]): { sport: string; games: number; verdict: string }[] {
   const m = new Map<string, { games: number; verdict: string }>();
   for (const g of groups) for (const r of g.rows) {
+    if (r.target !== "outcome") continue; // target=mid is a plumbing check, not progress to a verdict
     const games = r.n_games ?? 0;
     if (!m.has(g.sport) || games > m.get(g.sport)!.games) m.set(g.sport, { games, verdict: r.verdict ?? "no verdict" });
   }
@@ -55,7 +56,7 @@ function ArmRows({ groups, arms }: { groups: ArmGroup[]; arms: Record<string, st
       <thead>
         <tr className="whitespace-nowrap border-b border-border text-left text-faint">
           {["sport", "arm", "cells", "cells with ticks", "most games in a cell", "verdicts", "detail"].map((h) =>
-            <th key={h} className="px-3 py-1 font-normal">{h}</th>)}
+            <th key={h} scope="col" className="px-3 py-1 font-normal">{h}</th>)}
         </tr>
       </thead>
       <tbody>
@@ -89,6 +90,9 @@ export function ScoreboardCompact({ sb, arms }: { sb: Sb; arms: Record<string, s
   const empty = groups.filter((g) => g.scored === 0);
   return (
     <div className="flex flex-col gap-3 py-2">
+      <p className="px-3 text-xs text-muted-foreground">
+        Games scored on the night of {sb.date} only; nights are not pooled here.
+      </p>
       <ul className="px-3 font-data text-xs" data-testid="scoreboard-sport-summary">
         {sportSummary(groups).map((s) => (
           <li key={s.sport}>{s.games < FLOOR
@@ -106,15 +110,15 @@ export function ScoreboardCompact({ sb, arms }: { sb: Sb; arms: Record<string, s
           Sealed pre-registration PREREG_2026-10-07. Each cell is one sport, segment, target and arm, scored on Brier
           and log loss; arm A is the venue YES mid (the reference), not a devigged price. A cell reads INSUFFICIENT
           until it holds {FLOOR} games. This export: {sb.games} games, {sb.ticks} ticks, {sb.rows.length} cells.
-          Lower loss is better.
+          Lower loss is better. The column for most games in a cell counts target=mid cells too.
         </p>
-        <div className="overflow-x-auto">
+        <div role="group" aria-label="Scoreboard by sport and arm" tabIndex={0} className="overflow-x-auto">
           <table className="w-full font-data text-xs" data-testid="scoreboard-compact"><ArmRows groups={live} arms={arms} /></table>
         </div>
         {empty.length > 0 && (
           <details className="py-2" data-testid="scoreboard-empty-arms">
             <summary className="cursor-pointer py-1 underline">show {empty.length} empty arms</summary>
-            <div className="overflow-x-auto">
+            <div role="group" aria-label="Empty arms by sport" tabIndex={0} className="overflow-x-auto">
               <table className="w-full font-data text-xs"><ArmRows groups={empty} arms={arms} /></table>
             </div>
           </details>

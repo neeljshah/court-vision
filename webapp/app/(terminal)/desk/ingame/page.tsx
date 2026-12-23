@@ -57,6 +57,7 @@ export default function DeskIngamePage() {
         </ol>
       </Section>
 
+      {ig ? <>
       <Section title="Arms by sport (live recorder)" asOf={ig?.date} source={src}>
         {ig?.sport_arms ? (
           <T head={["sport", "arms"]} rows={Object.entries(ig.sport_arms).map(([s, a]) => [s, a.join(", ")])} />
@@ -97,6 +98,13 @@ export default function DeskIngamePage() {
               fmt(ig.receipt_lag_s.max, 1), fmt(ig.gap_s, 1)]]} />
         ) : <NotAvailable refusals={refusalsFor(desk, "ingame")} />}
       </Section>
+      </> : (
+        <Section title="Live quote recorder">
+          <p className="px-3 py-2 text-xs">
+            This export holds no live quote recorder receipt for its night, so there are no per-arm counts to show.
+          </p>
+        </Section>
+      )}
     </DeskShell>
   );
 }
