@@ -86,7 +86,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Because each fold refits the blend on its own validation slice, and with n_val=491 per fold the meta-learner has limited data to separate similar base models. Fold 2 puts 0.382 on XGBoost and 0.0 on logistic regression; fold 3 flips to 0.686 on logistic regression and 0.108 on XGBoost. The base-model Briers are close enough that the blend is nearly indifferent, which is itself a caution against reading any single fold's weights as a finding.",
+    "answer": "Because each fold refits the blend on its own validation slice, and with n_val=491 per fold the meta-learner has limited data to separate similar base models. Fold 2 puts 0.382 on XGBoost and 0.0 on logistic regression; fold 3 flips to 0.686 on logistic regression and 0.108 on XGBoost. In fold 3 the four stronger base models are close, with Briers from 0.2131 to 0.2176. In fold 2 they are not: logistic regression scored 0.2342 against 0.1883 for LightGBM. Shifts this large across three folds are a caution against reading any single fold's weights as a finding.",
     "source_artifact": "webapp/public/data/showcase/forecaster/winprob_walk_forward_results.json",
     "as_of": "unknown"
    },
@@ -351,7 +351,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "A re-test of existing signals using only information available at the moment of prediction rather than the season-complete tables they were first computed from. It is the single largest killer in the reject ledger, accounting for 510 of the recorded reject rows -- most apparent signal was subtle hindsight.",
+    "answer": "A re-test of existing signals using only information available at the moment of prediction rather than the season-complete tables they were first computed from. It is the largest reason category in the reject ledger, with 510 of the 628 reject rows. Those are rows, not distinct signals: signals were retested, and 68 distinct signals currently sit on a reject verdict.",
     "source_artifact": "webapp/public/data/showcase/reject_graveyard.json",
     "as_of": "unknown"
    },
@@ -883,7 +883,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "NBA leads at 85 tested mechanisms (45 confirmed, 33 null, 7 not-testable), with MLB at 86, soccer at 64 and tennis at 52 in the honesty exhibit's count. The four ledgers total 287 rows in the mechanism export.",
+    "answer": "MLB has the most at 86 tested mechanisms, then NBA at 85 (45 confirmed, 33 null, 7 not-testable), soccer at 64 and tennis at 52. The four ledgers total 287 rows in the mechanism export.",
     "source_artifact": "webapp/public/data/showcase/mechanism_ledger_export.json",
     "as_of": "unknown"
    },
@@ -921,7 +921,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Failed replications are counted per ledger: 7 in MLB, 1 in soccer and 17 in the interaction factory, with none recorded in NBA or tennis. A failed replication is kept as its own category rather than folded back into the null bucket.",
+    "answer": "Failed replications are counted per ledger: 7 in MLB, 1 in soccer and 17 in the interaction factory, with none recorded in NBA or tennis. The exhibit keeps this category separate from its nulls, but it also counts REJECT verdicts there: the mechanism export lists 4 FAILED_REPLICATION and 3 REJECT rows for MLB.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },

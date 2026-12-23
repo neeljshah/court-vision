@@ -1349,7 +1349,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "MLB by a wide margin: 1,307,128 pre-game move pairs, against 809,986 for tennis, 333,540 for WNBA, 182,054 for NBA and 164,072 for soccer_intl. Sample depth and result quality are not the same thing -- NBA has the thinnest odds sample of the five yet the cleanest reliability map.",
+    "answer": "MLB by a wide margin: 1,307,128 pre-game move pairs, against 809,986 for tennis, 333,540 for WNBA, 182,054 for NBA and 164,072 for soccer_intl. These counts are dense snapshots from a 30-day window, 2026-06-18 to 2026-07-17, taken from far fewer price series: 5,794 for MLB and 160 for the NBA.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },
@@ -1992,7 +1992,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "NBA and tennis lead: NBA confirms 45 of 85 tested mechanisms and tennis 24 of 52, against MLB's 32 of 86 and soccer's 29 of 64. MLB is also the only sport carrying failed replications in that count, at 7.",
+    "answer": "NBA and tennis lead: NBA confirms 45 of 85 tested mechanisms and tennis 24 of 52, against MLB's 32 of 86 and soccer's 29 of 64. In that exhibit's failed-replication category, which also counts REJECT verdicts, MLB has 7 rows, soccer has 1, and NBA and tennis have none.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },
@@ -2295,7 +2295,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The atlas holds 1,549 cards across seven packs. NBA players is the largest single pack at 482 entries, gated by a floor of at least 800 career minutes, which admits 482 of 807 eligible players. Cards are descriptive summaries, not projections.",
+    "answer": "The atlas holds 1,549 cards across seven packs: MLB batters 485, NBA players 482, tennis 278, soccer 187, MLB pitch 61, NBA teams 30 and calibration 26. The NBA player pack has a floor of at least 800 career minutes, which admits 482 of 807 players. Cards are descriptive summaries, not projections.",
     "source_artifact": "webapp/public/data/showcase/atlas_nba_manifest.json",
     "as_of": "2026-04-12"
    },
@@ -2475,7 +2475,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Because each fold refits the blend on its own validation slice, and with n_val=491 per fold the meta-learner has limited data to separate similar base models. Fold 2 puts 0.382 on XGBoost and 0.0 on logistic regression; fold 3 flips to 0.686 on logistic regression and 0.108 on XGBoost. The base-model Briers are close enough that the blend is nearly indifferent, which is itself a caution against reading any single fold's weights as a finding.",
+    "answer": "Because each fold refits the blend on its own validation slice, and with n_val=491 per fold the meta-learner has limited data to separate similar base models. Fold 2 puts 0.382 on XGBoost and 0.0 on logistic regression; fold 3 flips to 0.686 on logistic regression and 0.108 on XGBoost. In fold 3 the four stronger base models are close, with Briers from 0.2131 to 0.2176. In fold 2 they are not: logistic regression scored 0.2342 against 0.1883 for LightGBM. Shifts this large across three folds are a caution against reading any single fold's weights as a finding.",
     "source_artifact": "webapp/public/data/showcase/forecaster/winprob_walk_forward_results.json",
     "as_of": "unknown"
    },
@@ -2754,7 +2754,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "A re-test of existing signals using only information available at the moment of prediction rather than the season-complete tables they were first computed from. It is the single largest killer in the reject ledger, accounting for 510 of the recorded reject rows -- most apparent signal was subtle hindsight.",
+    "answer": "A re-test of existing signals using only information available at the moment of prediction rather than the season-complete tables they were first computed from. It is the largest reason category in the reject ledger, with 510 of the 628 reject rows. Those are rows, not distinct signals: signals were retested, and 68 distinct signals currently sit on a reject verdict.",
     "source_artifact": "webapp/public/data/showcase/reject_graveyard.json",
     "as_of": "unknown"
    },
@@ -3314,7 +3314,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "NBA leads at 85 tested mechanisms (45 confirmed, 33 null, 7 not-testable), with MLB at 86, soccer at 64 and tennis at 52 in the honesty exhibit's count. The four ledgers total 287 rows in the mechanism export.",
+    "answer": "MLB has the most at 86 tested mechanisms, then NBA at 85 (45 confirmed, 33 null, 7 not-testable), soccer at 64 and tennis at 52. The four ledgers total 287 rows in the mechanism export.",
     "source_artifact": "webapp/public/data/showcase/mechanism_ledger_export.json",
     "as_of": "unknown"
    },
@@ -3354,7 +3354,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Failed replications are counted per ledger: 7 in MLB, 1 in soccer and 17 in the interaction factory, with none recorded in NBA or tennis. A failed replication is kept as its own category rather than folded back into the null bucket.",
+    "answer": "Failed replications are counted per ledger: 7 in MLB, 1 in soccer and 17 in the interaction factory, with none recorded in NBA or tennis. The exhibit keeps this category separate from its nulls, but it also counts REJECT verdicts there: the mechanism export lists 4 FAILED_REPLICATION and 3 REJECT rows for MLB.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },
