@@ -71,7 +71,7 @@ repository; the reject-ledger script, its rollup JSON and the documents are publ
 
 | Claim | Artifact |
 |---|---|
-| The large majority of commits agent-authored; 6,556 commits (public history as of 2026-10-21) | JOB_EVIDENCE_PACKET s4; the trailer count below still recounts, the identity count no longer does (see the note at the top) |
+| The large majority of commits agent-authored; 6,556 commits (public history as of 2026-10-21) | JOB_EVIDENCE_PACKET s4; [CANONICAL_FIGURES.json](CANONICAL_FIGURES.json) for the commit count; the trailer count below still recounts, the identity count no longer does (see the note at the top) |
 | Fail-closed 5-criterion ship gate (walk-forward all-folds, permutation z>=3, ablation-vs-full, BH-FDR, held-out-once) | `src/loop/gate.py` |
 | LLM-free signal proposer | `src/loop/discovery.py` |
 | Orchestration / checkpoint-resume loop driver | `src/loop/orchestrator.py`, `scripts/loop/run_loop.py` |

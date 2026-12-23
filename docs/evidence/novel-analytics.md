@@ -1,7 +1,7 @@
 # Novel Analytics -- Uniquely Auditable Measurements
 
 > Every number below is copied verbatim from a JSON artifact written by a showcase module
-> that ran once against local data on disk. Nothing here is re-derived from memory. The single
+> that ran against local data on disk. Nothing here is re-derived from memory. The single
 > truth-source for any figure is [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md). The
 > product is a **calibrated** predictor, not an edge product -- an honest REJECT or null is a
 > success, and where a live market matches or beats us that is stated plainly, in numbers.
@@ -102,11 +102,11 @@ mean moved-to price is compared against the mean subsequent outcome rate. Positi
 
 **Prior-art receipt -- verdict: INCREMENTAL** (verbatim from the artifact's `novelty` block):
 
-> Closest prior work: Moskowitz (2021, Journal of Finance), 'Asset Pricing and Sports Betting'
-> -- cross-sport (NBA/NFL/MLB/NHL/soccer) magnitude-bucketed price-move-vs-outcome test, ~50%
-> open-to-close reversion. Choi & Hui (2014, JEBO) run the in-play soccer version, event-
-> triggered by goals, finding underreaction to moderate surprises and overreaction to extreme
-> ones.
+> Closest prior work: Moskowitz (2021, Journal of Finance), a cross-sport study of pricing in
+> sports markets -- cross-sport (NBA/NFL/MLB/NHL/soccer) magnitude-bucketed
+> price-move-vs-outcome test, ~50% open-to-close reversion. Choi & Hui (2014, JEBO) run the
+> in-play soccer version, event-triggered by goals, finding underreaction to moderate surprises
+> and overreaction to extreme ones.
 >
 > How ours differs: Same bucketed-move-vs-outcome instrument, applied at consecutive-row (not
 > event-triggered) grain in-game, to MLB + soccer_intl corpora we hold. Not a new method -- do
