@@ -47,7 +47,7 @@ flowchart LR
   end
   subgraph LOOP["Agentic discovery and validation loop"]
     O["Eval gate - walk-forward, permutation, ablation, FDR"]:::pub
-    P["Reject ledger - 513 verdicts, earlier count, earlier count"]:::pub
+    P["Reject ledger - 513 verdicts, earlier count"]:::pub
   end
   subgraph PUBLIC["Public evidence surface"]
     Q["Analytics site"]:::pub
@@ -146,7 +146,7 @@ sample is current work: [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md).
 |---|---|---|---|
 | Candidate signal catalog through the leak-free gate | 60 catalog classes -- NBA 16 / soccer 15 / tennis 15 / MLB 14 -- **0 shipped** | REJECT | [spa_catalog_report.txt](../scripts/platformkit/eval_gate/spa_catalog_report.txt) |
 | Retrospective multiplicity correction | every documented REJECT preserved after correction at `n_trials = 85`; no survivor inferred | REJECT | [retro_correction_report.txt](../scripts/platformkit/eval_gate/retro_correction_report.txt) |
-| Reject ledger as an honesty exhibit | 513 recorded REJECT / DEFER verdicts across NBA and MLB candidates (an earlier count; the published ledger export holds 628 reject rows across reruns) (an earlier count; the published ledger export holds 628 reject rows across reruns), each with its reason and source | RESEARCH | [reject_ledger.py](../scripts/platformkit/reject_ledger.py) |
+| Reject ledger as an honesty exhibit | 513 recorded REJECT / DEFER verdicts across NBA and MLB candidates (an earlier count; the published ledger export holds 628 reject rows across reruns), each with its reason and source | RESEARCH | [reject_ledger.py](../scripts/platformkit/reject_ledger.py) |
 | Four-sport hypothesis ledgers, every verdict including nulls | 197 combined rows recorded as of 2026-07-10: 89 confirmed, 74 honest nulls, 34 not-testable or other. The committed ledgers keep growing under the live loop | RESEARCH | [validation_ledger.jsonl](../domains/basketball_nba/knowledge/validation_ledger.jsonl) |
 | Interaction factory composing confirmed mechanisms into two-way candidates | 146 rows adjudicated: 70 NULL, 47 NOT_TESTABLE, 12 provisional survivors, 6 failed replication, 5 replication-blocked, 4 killed, 2 REPLICATED | RESEARCH | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2G |
 | Ship-gate mechanics | expanding walk-forward where every fold must improve, null-shuffle permutation control at z >= 3, ablation against the full model, Benjamini-Hochberg FDR | PRIVATE engine, public gate modules | [eval_gate/](../scripts/platformkit/eval_gate/) |
