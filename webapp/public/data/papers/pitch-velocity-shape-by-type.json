@@ -6,6 +6,7 @@
     "CourtVision research"
   ],
   "date": "2026-09-16",
+  "revised": "2026-12-22",
   "sport": "mlb",
   "keywords": [
     "pitch velocity",
@@ -14,7 +15,7 @@
     "distribution",
     "descriptive"
   ],
-  "abstract": "This note describes the shape of pitch velocity by pitch-type code in a local 2025 Statcast pull (source data/cache/statcast/statcast_fuller__2025.parquet), not just its average. statcast_showcase.json publishes 19 pitch-type codes covering 693,037 pitches (n_pitches, pitch_type_distribution); the four-seam fastball (FF) alone accounts for 220,235 of them, 31.78 percent. Sixteen of those 19 codes also carry a published 10th, 50th, and 90th percentile of release speed (velo_percentiles_by_pitch_type); the other three -- UNK, UN, and SC -- appear in the raw count but have no published percentile row. For the two most common shapes, the picture differs by more than the median: the four-seam fastball's middle 80 percent of readings spans 91.3 to 97.7 mph, a 6.4 mph derived spread, while the curveball (CU) spans 75.1 to 83.9 mph, an 8.8 mph spread, around a lower median. mlb_velo_bands.json's fixed-width mph bands make the same point a different way: 89.78 percent of four-seam fastballs land in the three consecutive 89-98 mph bands, while 97.42 percent of curveballs land at or below 86 mph. A percentile or share is only meaningful within the row set it was computed over: the same 693,037 pitches partition into 19 rows by pitch type and, separately, into 12 rows by exact ball-strike count (mlb_count_leverage.json), and pitch_sequencing.json restricts pitch type itself to a further 8-row, 512,289-transition axis with its own floor. None of these row sets are interchangeable, and this paper does not rank pitchers, forecast a next pitch, or make any predictive claim beyond description.",
+  "abstract": "This note describes the shape of pitch velocity by pitch-type code in a local 2025 Statcast pull (source data/cache/statcast/statcast_fuller__2025.parquet), not just its average. statcast_showcase.json publishes 19 pitch-type codes covering 693,037 pitches (n_pitches, pitch_type_distribution); the four-seam fastball (FF) alone accounts for 220,235 of them, 31.78 percent. Sixteen of those 19 codes also carry a published 10th, 50th, and 90th percentile of release speed (velo_percentiles_by_pitch_type); the other three -- UNK, UN, and SC -- appear in the raw count but have no published percentile row. For two contrasting pitch types, the picture differs by more than the median: the four-seam fastball's middle 80 percent of readings spans 91.3 to 97.7 mph, a 6.4 mph derived spread, while the curveball (CU) spans 75.1 to 83.9 mph, an 8.8 mph spread, around a lower median. mlb_velo_bands.json's fixed-width mph bands make the same point a different way: 89.78 percent of four-seam fastballs land in the three consecutive 89-98 mph bands, while 97.42 percent of curveballs land at or below 86 mph. A percentile or share is only meaningful within the row set it was computed over: the same 693,037 pitches partition into 19 rows by pitch type and, separately, into 12 rows by exact ball-strike count (mlb_count_leverage.json), and pitch_sequencing.json restricts pitch type itself to a further 8-row, 512,289-transition axis with its own floor. None of these row sets are interchangeable, and this paper does not rank pitchers, forecast a next pitch, or make any predictive claim beyond description.",
   "sections": [
     {
       "id": "question",
@@ -27,6 +28,11 @@
         {
           "type": "p",
           "text": "The two published arrays do not line up row for row. pitch_type_distribution lists 19 codes; velo_percentiles_by_pitch_type lists 16. The three missing codes -- UNK (2,544 pitches), UN (13 pitches), and SC (7 pitches) -- are counted in the raw distribution but carry no p10/p50/p90 row, so this paper describes velocity shape for 16 of the 19 published codes and says so plainly rather than filling in the gap."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: earlier versions called the curveball one of the two largest pitch-type codes. It is the seventh largest."
         }
       ]
     },
@@ -272,7 +278,7 @@
         },
         {
           "type": "p",
-          "text": "Reading percentiles alone can hide how much of a type's mass sits where. mlb_velo_bands.json's band table for the two largest, most differently shaped codes -- FF and the curveball (CU) -- makes the shape concrete (Table 2). FF's mass concentrates in three consecutive bands: 89-92 (13.06 percent), 92-95 (41.94 percent), and 95-98 (34.78 percent) sum to 89.78 percent of its 220,233 typed pitches, a derived sum of three published shares. CU's mass sits almost entirely at or below 86 mph: <80 (50.41 percent), 80-83 (33.65 percent), and 83-86 (13.36 percent) sum to 97.42 percent of its 46,489 typed pitches."
+          "text": "Reading percentiles alone can hide how much of a type's mass sits where. mlb_velo_bands.json's band table for two differently shaped codes -- FF, the largest, and the curveball (CU), the seventh largest -- makes the shape concrete (Table 2). FF's mass concentrates in three consecutive bands: 89-92 (13.06 percent), 92-95 (41.94 percent), and 95-98 (34.78 percent) sum to 89.78 percent of its 220,233 typed pitches, a derived sum of three published shares. CU's mass sits almost entirely at or below 86 mph: <80 (50.41 percent), 80-83 (33.65 percent), and 83-86 (13.36 percent) sum to 97.42 percent of its 46,489 typed pitches."
         },
         {
           "type": "table",

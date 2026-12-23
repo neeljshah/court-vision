@@ -6,6 +6,7 @@
     "CourtVision research"
   ],
   "date": "2026-09-16",
+  "revised": "2026-12-22",
   "sport": "tennis",
   "keywords": [
     "tennis",
@@ -15,7 +16,7 @@
     "null result",
     "calibration"
   ],
-  "abstract": "CourtVision publishes two tennis calibration receipts and one myth scoreboard, and this paper reads all three straight -- including one correction the title itself needs. Neither tennis_showcase.json block used here compares a forecast to the devigged market close: both pregame_prior_cross_corpus and ingame_surface_context mark vs_close as UNPROVEN. So what follows is a held-out Brier comparison between two of CourtVision's own model variants, tested with a cluster-robust Diebold-Mariano loss-differential test, never a market claim. In the pregame cross-corpus test, a state-time prior fit on one tour and held out on the other beats a plain state-diff baseline in both directions: base Brier 0.1698 falls to prior Brier 0.1597 on 40516 held-out states (brier_delta 0.01005, published as base minus prior, dm_p 0.0), and base Brier 0.1550 falls to prior Brier 0.1432 on 14559 held-out states (brier_delta 0.01184, dm_p 0.0). In the in-game test the opposite happens: a surface-specific hold prior does not beat a surface-blind baseline on either tour across three folds each (pooled ATP delta +0.000121, pooled WTA delta +0.002492), and the artifact's own verdict is REJECT. Separately, tennis_grain_and_myths.json confirms point-to-point momentum (n=456383, effect 0.0216) but returns NULL_LOCAL for post-break hold rate at the game grain (n=21208, corroborated on two split halves) and for two tiebreak beliefs (skill persistence, n=206; serve order, n=1281). In the same file altitude is CONFIRMED_LOCAL with two further rows whose verdict reads REPLICATED; long travel is CONFIRMED_LOCAL with no replication row. Every null below is reported as a result, not a gap.",
+  "abstract": "CourtVision publishes two tennis calibration receipts and one myth scoreboard, and this paper reads all three straight -- including one correction the title itself needs. Neither tennis_showcase.json block used here compares a forecast to the devigged market close: both pregame_prior_cross_corpus and ingame_surface_context mark vs_close as UNPROVEN. So what follows is a held-out Brier comparison between two of CourtVision's own model variants, tested with a cluster-robust Diebold-Mariano loss-differential test, never a market claim. In the pregame cross-corpus test, a state-time prior fit on one tour and held out on the other beats a plain state-diff baseline in both directions: base Brier 0.1698 falls to prior Brier 0.1597 on 40516 held-out states (brier_delta 0.01005, published as base minus prior, dm_p 0.0), and base Brier 0.1550 falls to prior Brier 0.1432 on 14559 held-out states (brier_delta 0.01184, dm_p 0.0). In the in-game test the opposite happens: a surface-specific hold prior does not beat a surface-blind baseline on either tour across three folds each (pooled ATP delta +0.000121, pooled WTA delta +0.002492), and the artifact's own verdict is REJECT. Separately, tennis_grain_and_myths.json records a small raw gap in points won on serve right after winning a point (n=456383, effect 0.0216, labelled CONFIRMED_LOCAL but not adjusted for server strength, so it does not establish momentum) but returns NULL_LOCAL for post-break hold rate at the game grain (n=21208, corroborated on two split halves) and for two tiebreak beliefs (skill persistence, n=206; serve order, n=1281). In the same file altitude is CONFIRMED_LOCAL with two further rows whose verdict reads REPLICATED; long travel is CONFIRMED_LOCAL with no replication row. Every null below is reported as a result, not a gap.",
   "sections": [
     {
       "id": "question",
@@ -28,6 +29,11 @@
         {
           "type": "p",
           "text": "Before any number: neither tennis_showcase.json block compares its model to the devigged closing market price. pregame_prior_cross_corpus's own vs_close field reads UNPROVEN -- CALIBRATION only (held-out Brier), not a market advantage, and ingame_surface_context repeats the identical line. So reference in this paper means the simpler baseline model the artifact itself defines, not the market close: the BASE state-time sigmoid in the pregame test, the surface-blind hold prior in the in-game test. Held to that reference, one comparison favors the more complex model and the other favors the simpler one; both outcomes are reported plainly below."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: earlier versions said point-to-point momentum was confirmed. The gap is raw and not adjusted for server strength, so it does not establish momentum. They also called the 1281 tiebreaks in the serve-order test points, and said the source file calls its tests preregistered."
         }
       ]
     },
@@ -212,7 +218,7 @@
         },
         {
           "type": "p",
-          "text": "tennis_grain_and_myths.json runs three story lines through the same discipline: state a hypothesis, test it against a leak-free local baseline, and record CONFIRMED_LOCAL, NULL_LOCAL or REPLICATED without editing the verdict afterward. The source file calls these tests preregistered, but this page links no pre-registration file for them, so read them as exploratory. Momentum survives at the smallest grain and dies at a larger one. Point-to-point momentum is CONFIRMED_LOCAL on 456383 point-level observations (effect 0.0216, corpus slam_points_2011_2015), but whether a player holds serve after breaking, the same idea one game-state larger, is NULL_LOCAL on 21208 states (effect 0.0051), and stays NULL_LOCAL on both halves of a split-half check (10522 states, effect 0.0067; 10686 states, effect 0.0036). Two tiebreak beliefs are tested the same way and both come back null: persistent tiebreak-clutch skill is NULL_LOCAL on 206 players (effect 0.0745), and a serve-order advantage in the breaker is NULL_LOCAL on 1281 points (effect 0.0035)."
+          "text": "tennis_grain_and_myths.json runs three story lines through the same discipline: state a hypothesis, test it against a leak-free local baseline, and record CONFIRMED_LOCAL, NULL_LOCAL or REPLICATED without editing the verdict afterward. This page links no pre-registration file for them, so read them as exploratory. A small raw gap shows at the point grain and nothing shows at a larger one. The test named point_to_point_momentum is CONFIRMED_LOCAL on 456383 point-level observations (effect 0.0216, corpus slam_points_2011_2015): servers win slightly more points right after winning one. That comparison is not adjusted for server strength, so it does not establish momentum. By contrast, whether a player holds serve after breaking, the same idea one game-state larger, is NULL_LOCAL on 21208 states (effect 0.0051), and stays NULL_LOCAL on both halves of a split-half check (10522 states, effect 0.0067; 10686 states, effect 0.0036). Two tiebreak beliefs are tested the same way and both come back null: persistent tiebreak-clutch skill is NULL_LOCAL on 206 players (effect 0.0745), and a serve-order advantage in the breaker is NULL_LOCAL on 1281 tiebreaks (effect 0.0035)."
         },
         {
           "type": "table",

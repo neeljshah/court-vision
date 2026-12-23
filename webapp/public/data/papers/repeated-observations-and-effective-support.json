@@ -6,6 +6,7 @@
     "CourtVision research"
   ],
   "date": "2026-09-16",
+  "revised": "2026-12-22",
   "sport": "all",
   "keywords": [
     "effective sample size",
@@ -34,6 +35,11 @@
         {
           "type": "p",
           "text": "This is a read of three already-published artifacts, not a new measurement: residual_autocorrelation.json, the effective-sample-size ledger it feeds (ess_ledger.json), and the game-cluster bootstrap under calibration_stability.json. No new number is computed beyond simple ratios each artifact already reports. The 2026-09-16 correction rebuilt the first and third and left the second alone, which makes the question of which corpus a figure describes part of the answer."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: earlier versions said every MLB bin interval is wider after segmentation. On the model side four of the ten are wider and six are narrower."
         }
       ]
     },
@@ -328,7 +334,7 @@
         {
           "type": "callout",
           "label": "Caution",
-          "text": "A bin's n counts rows, not evidence. Read n_games next to it, and treat the gap_ci -- built from a bootstrap that resamples whole games -- as the number that reflects how many independent chances the data had to come out differently. After segmentation there are fewer games behind every MLB bin, so those intervals are wider than revision 1 implied."
+          "text": "A bin's n counts rows, not evidence. Read n_games next to it, and treat the gap_ci -- built from a bootstrap that resamples whole games -- as the number that reflects how many independent chances the data had to come out differently. After segmentation there are fewer games behind every MLB bin, but the intervals did not all widen: on the model side four of the ten are wider than in revision 1 and six are narrower."
         }
       ]
     }
