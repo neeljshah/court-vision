@@ -7,8 +7,9 @@ validation and paper-only execution controls. This page says, in desk terms, whe
 prices within noise of the market, where it trails, and what has not been measured. Every number is
 transcribed from [EVIDENCE.md](../EVIDENCE.md), [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md),
 [MARKET_EFFICIENCY_PROOF.md](MARKET_EFFICIENCY_PROOF.md), [GO_LIVE_GATES.md](GO_LIVE_GATES.md) or a memo
-linked beside the number. Nothing here is a betting-edge, ROI or dollar claim, and the CI fails a build on edge
-language or a retracted figure outside retraction framing.
+linked beside the number. Nothing here is a betting-edge, ROI or dollar claim, and the site's CI checks its pages
+for edge language and for five of the six retracted figures outside retraction framing (Markdown pages like this one are
+checked by command 1 in section 6, not by CI).
 
 ## 1. Pricing quality against the market
 
@@ -49,7 +50,7 @@ failed on both of their corpora or on the null-shuffle / Benjamini-Hochberg test
 | NBA halftime / end Q3 / Q4 under 5:00 | deltas -0.0040 / +0.0011 / +0.0019, all CIs include 0, n=1,593 | UNDERPOWERED |
 | MLB total runs, end of innings 6 / 7 / 8, CRPS | deltas 0.6392 / 0.7327 / 1.4201, CIs exclude 0, n=49-55 | MODEL_SHARPER_PROVISIONAL (a small-sample retrospective diagnostic, transcribed from EVIDENCE.md; not treated here as evidence of market outperformance) |
 | Soccer home-win probability, minute 60 / 75 | Brier deltas -0.0931 / -0.1075 (market closer), n=22 / 17 | UNDERPOWERED |
-| Kalshi in-play paired ticks (Gate A-0), MLB win probability | Brier 0.2377 vs 0.2067, delta +0.0310 [0.0170, 0.0454], 227 games | BEHIND (measured on a corpus that later failed the join-integrity check; the per-game segmented revision, 178 games, keeps the verdict) |
+| Kalshi in-play paired ticks (Gate A-0), MLB win probability | Brier 0.2377 vs 0.2067, delta +0.0310 [0.0170, 0.0454], 227 games | BEHIND (measured on a corpus that later failed the join-integrity check; the per-game segmented revision, 178 games, keeps the verdict; a later check found this segmentation drops about 14 percent of legitimate ticks, which does not change the verdict) |
 | Kalshi in-play paired ticks (Gate A-0), soccer | Brier 0.2279 vs 0.1427, 51 games | BEHIND (same corpus caveat: the soccer corpus also failed the join-integrity check, 27 of 51 files kept after segmentation) |
 | Against a STATIC pregame prior (not the market) | NBA Brier 0.209 to 0.159; MLB 0.241 to 0.126; the score alone accounts for about 73% of the NBA gain and about 99% of the MLB gain | sharper than a static prior; not a market comparison |
 
@@ -83,12 +84,13 @@ REB 1.92, AST 1.39, FG3M 0.89. Accuracy only; no market comparison exists for th
   mutating the record and whose writer is proven race-safe across two OS processes
   ([EVIDENCE.md section G](../EVIDENCE.md)); the API kill switch that fails closed is in the
   private engine, status in [GO_LIVE_GATES.md](GO_LIVE_GATES.md) G4.
-- **An honesty CI:** the build fails when a retracted figure appears outside retraction framing
+- **An honesty CI:** the site QA run fails when one of five retracted figures appears outside retraction
+  framing in the exported pages; it does not cover Markdown or block the deploy
   ([HONESTY_SYSTEM.md](HONESTY_SYSTEM.md)).
 
 ## Forward record update (2026-10-23)
 
-The forward paper series has run daily since 2026-10-06 (the 2026-10-05 version of this page said it had
+The forward paper series has run since 2026-10-06, with a schedule on 14 of the 17 days to 2026-10-22 (the 2026-10-05 version of this page said it had
 not started). All numbers come from
 [JOB_EVIDENCE_PACKET.md section 5](JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23), which carries the receipt paths under
 `docs/evidence/forward/`. PAPER ONLY.
@@ -106,7 +108,8 @@ not started). All numbers come from
 - **Scoreboard:** every cell is INSUFFICIENT against the 30-game floor. Arm A is the venue mid, not
   a devigged price. The fitted arms scored ticks on two nights only (10-06 and 10-09), none since, before the 10-20 rerun added one MLB game.
   Pooled C-minus-A Brier for MLB (descriptive, no interval; positive means the model trails the mid):
-  +0.2073 on 4 games, -0.0648 on 3 and +0.0283 on 1, across three seals, unchanged through 10-22.
+  +0.2073 on 4 games, -0.0648 on 3 and +0.0283 on 1, across three seals, before the 10-20 rerun; with it, the 10-22 roll-up
+  ([cumulative/2026-10-22.md](evidence/forward/cumulative/2026-10-22.md)) reads +0.0989 on 2 games for the third seal.
   That is no verdict in either direction.
 - **Qualification:** 0 of 61 judged games passed (through 2026-10-22). Every one failed the coverage and
   linkage checks. A replay of one game traced part of the coverage failure to the replay's own
@@ -115,8 +118,8 @@ not started). All numbers come from
   live shadow recorder outages (no heartbeat 04:58Z 10-21 to 19:55Z 10-23).
 - **Fill realism:** counts only, unqualified tape: 188 fills credited at a 5 s quote life and 732 at
   30 s (10-08 to 10-22). Every fee-netted markout cell in the receipts is INSUFFICIENT.
-- **NBA from 2026-10-20:** NBA is served and scored under the sealed 2026-10-07 pre-registration (arm A
-  and B_lag cells so far, every cell INSUFFICIENT). Seven regular-season games were served 10-20 to
+- **NBA from 2026-10-20:** through night 2026-10-22 NBA was served and scored under the sealed 2026-10-07
+  pre-registration (arm A and B_lag cells so far, every cell INSUFFICIENT); later nights fall under its successor, `PREREG_2026-10-23.json`. Seven regular-season games were served 10-20 to
   10-22; one settled game has scored cells (10-21), which is not a result. The fitted arms B / C / D
   are in warmup until about 20 regular-season games settle, so opening-week quotes are the mid and
   arm A only, and with the recorder down 04:58Z 10-21 to 19:55Z 10-23 the opening week has no recorded
@@ -132,12 +135,12 @@ not started). All numbers come from
   diagnostic recorded in EVIDENCE.md; it is not treated here as evidence of market outperformance. No dollar,
   ROI or return figure is claimed; retracted figures appear only inside retraction framing. Six
   earlier headline figures were retracted after the project's own instruments traced each one to
-  a leak, a grading artifact, an overfit or regime dependence
-  ([the retraction record](evidence/retraction-story.md)).
+  a leak or a grading artifact; an overfit and a regime-dependent assists claim were withdrawn as well
+  ([the six figures, packet section 4](JOB_EVIDENCE_PACKET.md), [the retraction record](evidence/retraction-story.md)).
 - **Forward record: running since 2026-10-06, no verdict yet.** 130 prospective games served through
   2026-10-22, every scored cell below its 30-game floor (details in the update above). The consolidated
   scoreboard pre-registration, `PREREG_2026-10-07.json`, was sealed 2026-10-07 and covers every served
-  sport, NBA included. Six go-live gates were pre-registered on 2026-09-17
+  sport, NBA included; `PREREG_2026-10-23.json` replaced it from 2026-10-23. Six go-live gates were pre-registered on 2026-09-17
   ([GO_LIVE_GATES.md](GO_LIVE_GATES.md)). Gate G6 requires at least eight consecutive weeks of
   shadow maker quoting, fee-netted markout positive with a game-clustered 95 percent interval
   excluding zero, on at least two independent market families, with a pre-registered single-game and single-week
@@ -152,7 +155,8 @@ not started). All numbers come from
 - In-game capture (Kalshi order books plus game state) is scheduled under prospective, committed
   schedule files; the earliest records its selection at 2026-09-22T03:03Z
   ([schedules](evidence/forward/schedules/)).
-- NBA in-game scoring runs under the consolidated scoreboard pre-registration `PREREG_2026-10-07.json`,
+- NBA in-game scoring through night 2026-10-22 ran under the consolidated scoreboard pre-registration
+  (later nights fall under its successor, `PREREG_2026-10-23.json`): `PREREG_2026-10-07.json`,
   sealed 2026-10-07, which covers every served sport (arm A and B_lag cells so far; every cell below
   the 30-game floor). The NBA-specific draft ([S382 draft r1](evidence/ingame/S382_NBA_PREREG_DRAFT_r1_2026-09-21.md))
   was not sealed on its own.
@@ -165,8 +169,8 @@ not started). All numbers come from
 
 [EVIDENCE.md](../EVIDENCE.md) is the claim-to-artifact index. [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)
 is the adversarially audited narrative with the retired-figures list. [RECEIPTS.md](../RECEIPTS.md) holds
-every generated number verbatim, and [REPRODUCE.md](../REPRODUCE.md) lists the commands that re-check
-them on a fresh clone.
+the benchmark rows, each checked by opening the committed JSON it names, and [REPRODUCE.md](../REPRODUCE.md) lists the
+commands that re-check the showcase artifacts on a fresh clone.
 
 ## 6. Five-minute verification (public clone, no private data)
 
@@ -184,8 +188,8 @@ re-run on 2026-10-20 on a fresh public clone (and on 2026-10-06 against a copy o
 
 Not runnable on the public subset: the markout, paper-maker and CLV-ledger modules are published as
 readable source but import private-tree modules; their definitions are on
-[CLV_AND_MARKOUT.md](CLV_AND_MARKOUT.md). `scripts/platformkit/test_clv_ledger_io.py` is in the
-allowlist but fails to import there for the same reason.
+[CLV_AND_MARKOUT.md](CLV_AND_MARKOUT.md). `scripts/platformkit/test_clv_ledger_io.py` does run
+there: it covers the ledger writer's race fix and needs pytest.
 
 ---
 **Navigate:** [README](../README.md) - [Evidence index](../EVIDENCE.md) - [Job Evidence Packet](JOB_EVIDENCE_PACKET.md) - [Doc map](INDEX.md)
