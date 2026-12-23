@@ -1,10 +1,13 @@
-# Direction A "Amber Console" -- binding design spec for every webapp page
+# Direction A "Amber Console" -- design spec for the pages under app/(terminal)
+
+The analytics pages under `app/(analytics)/` have their own styles in
+`analytics.css` and do not follow this spec.
 
 The user picked this direction (2026-07-15). Reference mockup: amber terminal
 on cool near-black. Tokens are LIVE in `app/globals.css`; primitives in
 `components/ui/terminal.tsx` (Panel, PanelHead, AsOf, TrustPill, Num, Delta, Dot).
 
-## Rules (apply to every page/component)
+## Rules (apply to every page/component under app/(terminal))
 
 1. ONE container: `<Panel>` (flat, 1px border, bg-card, square corners).
    No Card-with-shadow, no rounded-lg, no gradients, no glow.
