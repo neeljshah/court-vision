@@ -120,7 +120,6 @@ export function ExecutionDetail({ row, loading, error }: Props) {
           <span data-testid="detail-selection" className="font-mono text-base text-foreground">{selection}</span>
         </DetailRow>
         <DetailRow label="Matchup">{humanizeMatchup(row.matchup || row.game_id)}</DetailRow>
-        {row.matchup?.startsWith("KX") ? <DetailRow label="Venue contract"><span className="font-mono">{row.matchup}</span></DetailRow> : null}
         <DetailRow label="Sport">
           <span className="font-mono uppercase">{row.sport || EMPTY_CELL}</span>
         </DetailRow>

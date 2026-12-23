@@ -163,7 +163,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
   },
   "nba-momentum": {
     title: "NBA momentum, tested",
-    claim: "Some effects held in our own tests and five came back null. Back-to-back and three-in-four scoring margins, clutch rotation and usage, timeouts and lineup continuity passed a local test. Rest-day difference, shooting efficiency on a back-to-back, teammates of a starter in foul trouble and starter minutes did not. No row here tests a hot-hand streak.",
+    claim: "Some effects held in our own tests and five came back null. Back-to-back and three-in-four scoring margins, clutch rotation and usage, timeouts and lineup continuity passed a local test. Rest-day difference, shooting efficiency on a back-to-back, teammates of a starter in foul trouble and starter minutes did not. Neither clutch row shows the effect it is named for. No row here tests a hot-hand streak.",
     artifactId: "nba_momentum_tested",
     verdicts: (a) => claims(a).map((c) => c.verdict),
     n: (a) => `${fmt(claims(a).length)} tested claims; per-claim n in the tables`,

@@ -364,7 +364,7 @@
     {
       "id": "mechanism_survival",
       "title": "Mechanism Survival",
-      "one_line": "Survival rate = share of testable ledger rows (repeat runs each count) whose recorded verdict is CONFIRMED_LOCAL / CONFIRMED_LOCAL_incl_2026_OOS / REPLICATED. A NULL/REJECT is honest market-efficiency evidence, not a failure. No $/edge/ROI claim.",
+      "one_line": "Survival rate = share of testable ledger rows recorded as confirmed or replicated. Repeat runs of one mechanism each count. A NULL/REJECT is honest market-efficiency evidence, not a failure. No $/edge/ROI claim.",
       "out_path": "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",
       "chart_path": "docs/img/mechanism_survival.png",
       "status": "ok",
@@ -793,7 +793,7 @@
     {
       "id": "tennis_showcase",
       "title": "Tennis Showcase",
-      "one_line": "tennis has a served live model but no ingame_grade_joined corpus locally -- this showcase surfaces the two gate receipts that ARE present (pregame cross-corpus + ingame surface-context detail layer), not a recomputed i...",
+      "one_line": "tennis has a served live model but no ingame_grade_joined corpus locally -- this showcase shows the two gate receipts that are present (pregame cross-corpus + ingame surface-context detail layer), not a recomputed i...",
       "out_path": "scripts/platformkit/analytics_showcase/out/tennis_showcase.json",
       "chart_path": "docs/img/tennis_showcase.png",
       "status": "ok",
@@ -837,7 +837,7 @@
     {
       "id": "why_attribution",
       "title": "Why Attribution",
-      "one_line": "How often the outcome happened in one group of in-game forecasts compared with a group from the next phase of the game. Largest gap: MLB forecasts of 80 to 100 percent in innings 4-6 came true 96.5 percent of the time (n=1,462), forecasts of 0 to 20 percent from the 7th on 6.7 percent (n=2,884). These are different groups, not a change followed within games.",
+      "one_line": "Difference in observed win rate between probability bands in adjacent game-time buckets, for MLB and international soccer. Each side is its own group of observations, so a difference is not a change measured within one game.",
       "out_path": "scripts/platformkit/analytics_showcase/out/why_attribution.json",
       "chart_path": "docs/img/why_attribution.png",
       "status": "partial",

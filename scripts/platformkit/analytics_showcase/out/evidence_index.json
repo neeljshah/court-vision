@@ -89,7 +89,7 @@
    "claim": "A finding that shows up once, on one slice of one corpus, is indistinguishable from a lucky calendar window or an overfit grid search. The discipline in this repo is: a hypothesis is not \"replicated\" until the same effect, at the same pre-declared bar, reproduces on a second corpus that is independent of the one it was discovered on -- a disjoint season, a disjoint competition group, a disjoint ...",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",
-    "label": "Survival rate = share of testable ledger rows (repeat runs each count) whose recorded verdict is CONFIRMED_LOCAL / CONFIRMED_LOCAL_incl_2026_OOS / REPLICATED. A NULL/REJECT is honest market-efficiency evidence, not a failure. No money/advantage/return claim."
+    "label": "Survival rate = share of testable ledger rows recorded as confirmed or replicated. Repeat runs of one mechanism each count. A NULL/REJECT is honest market-efficiency evidence, not a failure. No money/advantage/return claim."
    },
    "cited_artifacts": [
     "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",
@@ -196,7 +196,7 @@
    "claim": "\"Teams on a back-to-back shoot worse.\" \"Momentum is real.\" \"Home dogs cover.\" Sports is drowning in folklore, and almost none of it is tested against leak-free data. This system turns each belief into a written hypothesis, tests it on local data, and records the verdict -- CONFIRMED, NULL, REJECT, or NOT_TESTABLE -- in an append-only ledger, one per s...",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",
-    "label": "Survival rate = share of testable ledger rows (repeat runs each count) whose recorded verdict is CONFIRMED_LOCAL / CONFIRMED_LOCAL_incl_2026_OOS / REPLICATED. A NULL/REJECT is honest market-efficiency evidence, not a failure. No money/advantage/return claim."
+    "label": "Survival rate = share of testable ledger rows recorded as confirmed or replicated. Repeat runs of one mechanism each count. A NULL/REJECT is honest market-efficiency evidence, not a failure. No money/advantage/return claim."
    },
    "cited_artifacts": [
     "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",

@@ -17,7 +17,6 @@ import { DataIntegrityNotice } from "@/components/analytics/DataIntegrityNotice"
 
 /** Composed artifacts whose rebuilt inputs have not been recomposed: their figures stay under review. */
 const recompositionPending = new Set(integrityRegistrySummary.derivedArtifactsUnderReview.map(entry => entry.artifact));
-const awaitingRecomposition = (module: string) => integrityRegistrySummary.derivedArtifactsUnderReview.some(entry => entry.artifact === module);
 const sportGroup = (sport: Sport) => sport === "soccer" ? "INTERNATIONAL SOCCER" : sport.toUpperCase();
 const rowLabel = (count: number) => `${count} published ${count === 1 ? "row" : "rows"}`;
 const rowsForSport = (dataset: LabData["datasets"][number], sport: Sport) =>
