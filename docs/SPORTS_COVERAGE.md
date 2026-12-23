@@ -254,10 +254,12 @@ see. Calibration/accuracy only -- NOT a $ edge."*):
 | Tennis (ATP) | match-win | Brier | 7,374 | 0.2177 | 0.2028 | +0.0149 | BEHIND (freshness) |
 
 Verdict column relabelled from the 2026-09-24 recompute ([DM_RECOMPUTE_2026-09-24.md](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)).
+TRAILS_CLOSE = the 95% CI on the gap lies above 0; MATCHES_CLOSE = it includes 0.
 
-The model is indistinguishable from the devigged close on NBA moneyline (underpowered, n=372) and TRAILS it on MLB moneyline and soccer O/U 2.5 (2026-09-24 recompute); MLB's small deficit is pitcher-blindness (the close prices the starting pitcher, the model
-does not, yet). On totals and derived markets (NBA totals, MLB totals, soccer O/U-2.5, ATP
-match-win) the gap is the market's freshness edge -- injuries, lineups, weather, park, starting
+The model is indistinguishable from the devigged close on NBA moneyline (underpowered, n=372)
+and TRAILS it on MLB moneyline and soccer O/U 2.5 (2026-09-24 recompute); MLB's small deficit is
+pitcher-blindness (the close prices the starting pitcher, the model does not, yet). On totals and derived
+markets (NBA totals, MLB totals, soccer O/U-2.5, ATP match-win) the gap is the market's freshness edge -- injuries, lineups, weather, park, starting
 pitcher -- information a public/box-score model does not see and a closing line does. Closing the
 remaining gaps needs either a freshness feed (forward-looking build) or deeper in-game
 conditioning, not a cleverer pregame model.

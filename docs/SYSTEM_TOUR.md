@@ -2,7 +2,7 @@
 
 # CourtVision -- quant-reader evidence for calibrated multi-sport forecasting
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, `domains/`, most of `scripts/` and `tests/`, `data/`) are not in the public repository, so its commands do not run on a public clone; reviewers can request read access. What does run here is in [REPRODUCE.md](../REPRODUCE.md).
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, `domains/`, most of `scripts/` and `tests/`, `data/`) are not in the public repository, so most of its commands do not run on a public clone; reviewers can request read access. What does run here is in [REPRODUCE.md](../REPRODUCE.md).
 
 CourtVision is an NBA-origin computer-vision, forecasting, and decision-research system. The
 central result is deliberately unglamorous: against real closing lines, the market is efficient.
@@ -384,7 +384,7 @@ The `framing` string is program output, quoted as printed. The 2026-09-24 recomp
 NBA moneyline matches the close (underpowered); MLB moneyline and soccer O/U 2.5 trail it.
 
 Swap `--sport` for `mlb`, `soccer`, `soccer_intl`, or `tennis`. Reproduce the leak-free scoreboards
-on committed fixtures in under 60s on a fresh clone:
+on committed fixtures in under 60s on a clone of the private repository:
 
 ```bash
 python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/proof

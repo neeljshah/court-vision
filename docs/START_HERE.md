@@ -5,7 +5,7 @@
 > headline product. The current product is the converged 4-sport calibrated
 > predictor, and no $ edge is claimed. Start with the buyer docs instead:
 > - [PREDICTOR_PLATFORM.md](PREDICTOR_PLATFORM.md) — the product
-> - [PREDICTOR_QUICKSTART.md](PREDICTOR_QUICKSTART.md) — run a prediction in minutes
+> - [PREDICTOR_QUICKSTART.md](PREDICTOR_QUICKSTART.md) — run a prediction in minutes (needs the private repository)
 > - [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) — the honesty truth-source
 
 New to this project? Read this first.
