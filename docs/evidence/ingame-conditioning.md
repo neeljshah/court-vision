@@ -53,7 +53,7 @@ as larger.
 
 **The honest market comparison (1593-game ALLGAMES_v3 run).** When I put the conditional
 forecaster head-to-head against the market's own in-game win probability, the result is a
-loss where it is powered and a tie everywhere else -- reported exactly as measured:
+loss where it is powered and underpowered everywhere else -- reported exactly as measured:
 
 | Checkpoint | Model (Brier) | Market (Brier) | Delta (95% CI) | n | Verdict |
 |---|---|---|---|---|---|
@@ -87,7 +87,7 @@ story, not quoted here).
 | NBA static->conditional Brier improvement (calibration) | `scripts/platformkit/proof_nba/ingame_accuracy.py` |
 | MLB static->conditional Brier improvement (calibration) | `scripts/platformkit/proof_mlb/ingame_accuracy.py` |
 | Cross-sport roll-up | `scripts/platformkit/ingame_scoreboard.py` |
-| end_q1 MARKET_SHARPER delta +0.0084 (model minus market; positive = model worse), halftime/end_q3/q4 UNDERPOWERED, n~1593 | `scripts/platformkit/benchmarks/crps_market/last_run_ingame_nba_winprob_ALLGAMES_v3.json` |
+| end_q1 MARKET_SHARPER delta -0.0084 (market minus model, as in the table above; negative = market sharper), halftime/end_q3/q4 UNDERPOWERED, n~1593 | `scripts/platformkit/benchmarks/crps_market/last_run_ingame_nba_winprob_ALLGAMES_v3.json` |
 | Same, retrospective ledger row | [`RECEIPTS.md`](../../RECEIPTS.md) (batch 6eba592d3a77, nba end_q1 row) |
 | ~46% pooled / ~26% learned-head MAE lift | leak-clean 14-feature schema, two walk-forward harnesses; see [JOB_EVIDENCE_PACKET s3](../JOB_EVIDENCE_PACKET.md) |
 | Full receipts write-up | [`docs/INGAME_PROOF.md`](../INGAME_PROOF.md) |
