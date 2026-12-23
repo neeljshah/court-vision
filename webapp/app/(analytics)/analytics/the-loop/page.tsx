@@ -1,7 +1,5 @@
-// /analytics/the-loop -- "The Loop": the self-improving AI as a living system
-// (NIGHT_PLAN elevated goal, page 2). Discovery -> leak-free gate -> verdict ->
-// graveyard-or-verified, fed by committed artifacts. The pitch a company reads: an
-// AI that proposes, tests, retracts, and keeps score on itself. Build-time server
+// /analytics/the-loop -- "The Loop": the research loop. Discovery -> leak-free
+// gate -> verdict -> verified or not confirmed, fed by committed artifacts. Build-time server
 // component; readFileSync from public/data/showcase only, no live data, no dollar claim.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -23,7 +21,7 @@ import { pageMeta } from "@/lib/seo/meta";
 export const metadata: Metadata = pageMeta("/analytics/the-loop/", {
   title: "The Loop",
   description:
-    "The self-improving system: an AI that proposes signals, tests them leak-free, keeps its nulls and retractions in the same ledger it confirms from, and grades itself.",
+    "How CourtVision tests proposed signals on past data, and a searchable record of claim families with each recorded verdict, including nulls and retractions.",
 });
 
 // Clone-safe: process.cwd() is the webapp root at build; join keeps it repo-
@@ -50,7 +48,7 @@ interface Graveyard {
   rejects_by_reason_category?: Record<string, number>;
   cumulative_rejects_over_time?: Array<{ date: string; cumulative_rejects: number }>;
 }
-interface Honesty { headline?: string; generated_at?: string }
+interface Honesty { headline?: string; generated_at?: string; sports?: Array<{ sport: string; total: number; not_testable: number }> }
 
 const SPORT: Record<string, string> = { basketball_nba: "NBA", mlb: "MLB", soccer: "Soccer", tennis: "Tennis" };
 function verdictOf(s: string): Verdict {
@@ -60,6 +58,12 @@ function verdictOf(s: string): Verdict {
   if (u.includes("PROVISIONAL")) return "pending";
   return "null";
 }
+// Plain names for the test-stage keys of reject_graveyard.py; an unlisted key prints as is.
+const STAGE_NAME: Record<string, string> = {
+  asof_reclaim_sweep: "repeated re-tests using only data available at the time",
+  prescreen_delta: "held-out pre-screen",
+  wf_ablation: "walk-forward folds or ablation",
+};
 function shortVerdict(s: string): string {
   return s.replace(/_/g, " ");
 }
@@ -93,6 +97,11 @@ export default function TheLoopPage() {
   const verified = by.verified ?? 0;
   const provisional = by.provisional ?? 0;
   const graveyard = (by.null ?? 0) + (by.not_testable ?? 0) + (by.retracted ?? 0);
+  // ARTIFACT_CONFIRMED means a pattern was shown to be an artifact, yet the producers file it under verified.
+  const artifactOnly = claimLedger.families.filter(
+    family => family.currentStatus === "verified" && family.history[family.history.length - 1]?.verdict === "ARTIFACT_CONFIRMED",
+  );
+  const factory = hx?.sports?.find(row => row.sport === "interaction_factory");
   const flips = flipDestinations(claimLedger);
   const repeated = claimLedger.families.filter(family => family.history.length > 1).length;
   const stats: LoopStats = { families, verified, graveyard, provisional, flips: flips.length };
@@ -135,14 +144,14 @@ export default function TheLoopPage() {
   return (
     <div style={{ ...wrap, paddingTop: 56, paddingBottom: 24 }}>
       <header style={{ maxWidth: 720, marginBottom: 40 }}>
-        <div className="overline" style={{ marginBottom: 12 }}>The self-improving system</div>
+        <div className="overline" style={{ marginBottom: 12 }}>The research loop</div>
         <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(2.4rem,5.5vw,3.8rem)", lineHeight: 1.05, letterSpacing: "-.02em", color: "var(--ink)", marginBottom: 16 }}>
           How proposed signals survive testing.
         </h1>
         <p style={{ ...lede, fontSize: 18, maxWidth: 620 }}>
-          It proposes signals, tests them under a leak-free gate, and keeps every null, not-testable, and
-          retraction in the same ledger it confirms from. A system that only ever confirmed would not be
-          credible &mdash; so it counts what it could not prove, and changes its own mind on new evidence.
+          CourtVision proposes signals, tests them under a leak-free gate, and keeps every null, not-testable, and
+          retraction in the same ledger it confirms from. &ldquo;Confirmed&rdquo; means the effect held in our own
+          test; it does not mean the signal shipped. None of the 60 candidate signal classes has shipped.
         </p>
         <VerdictLegend style={{ marginTop: 22 }} />
       </header>
@@ -159,9 +168,16 @@ export default function TheLoopPage() {
           <StatCell num={String(graveyard)} label="null, not-testable, or retracted" chip={fwdChip({ value: String(graveyard), label: "kept in the ledger", verdict: "null" })} />
           <StatCell num={String(stats.flips)} label="with a verdict change across runs" chip={fwdChip({ value: String(stats.flips), label: "self-corrections", verdict: "not_testable" })} />
         </div>
+        {artifactOnly.map(family => (
+          <p key={claimFamilyId(family)} style={{ ...lede, marginTop: 18 }}>
+            One of the verified families is not a finding: <strong style={{ color: "var(--ink)" }}>{family.hypothesis.replace(/_/g, " ")}</strong> ({SPORT[family.sport] || family.sport}).
+            Its verdict, ARTIFACT CONFIRMED, records that the pattern came from how the paper orders were selected and did
+            not replicate on a second corpus. The confirmed counts below include it too.
+          </p>
+        ))}
         <p style={{ ...lede, marginTop: 18, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 10px" }}>
           <span>
-            The scoreboard above grades forward-tested claim families; the mechanism ledger is a separate, wider census of every named mechanism. Across <strong style={{ color: "var(--ink)" }}>{oc.total ?? 287}</strong> named mechanisms:{" "}
+            The scoreboard above counts each claim family once, by its latest verdict. The mechanism ledger counts every recorded run of those same families, so a family tested twice appears twice. Across <strong style={{ color: "var(--ink)" }}>{oc.total ?? 287}</strong> recorded runs:{" "}
             <strong style={{ color: "var(--ink)" }}>{oc.confirmed ?? 130}</strong> confirmed,{" "}
             <strong style={{ color: "var(--ink)" }}>{oc.null ?? 126}</strong> null,{" "}
             <strong style={{ color: "var(--ink)" }}>{oc.not_testable ?? 31}</strong> not-testable.
@@ -169,7 +185,10 @@ export default function TheLoopPage() {
           <Receipt sourceArtifact={`${OUT}/mechanism_ledger_export.json`} label="mechanism ledger (4 sports)" verdict="descriptive_only" />
         </p>
         <p style={{ ...lede, marginTop: 6, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 10px" }}>
-          <span style={{ fontStyle: "italic" }}>{hx?.headline || "we publish our nulls"}</span>
+          <span>
+            <em>{hx?.headline || "we publish our nulls"}</em>
+            {factory ? `. This is a different count. It adds a fifth ledger of two-way signal combinations (${factory.total.toLocaleString("en-US")} rows, ${factory.not_testable.toLocaleString("en-US")} of them not testable; its confirmed count includes provisional survivors), and it leaves out the failed replications and other results that the count above files under null.` : null}
+          </span>
           <Receipt sourceArtifact={`${OUT}/honesty_exhibit.json`} label="honesty exhibit (all ledgers)" asOf={day(hx?.generated_at)} dateKind="snapshot" verdict="null" />
         </p>
       </section>
@@ -224,16 +243,16 @@ export default function TheLoopPage() {
           market-efficiency evidence, not a failure to bury.
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 1, background: "var(--rule)", border: "1px solid var(--rule)", borderRadius: 12 }}>
-          <StatCell num={(gv?.reject_row_count ?? 628).toLocaleString("en-US")} label="reject rows recorded" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "reject ledger", value: String(gv?.reject_row_count ?? 628), verdict: "null" }} />
+          <StatCell num={(gv?.reject_row_count ?? 628).toLocaleString("en-US")} label="reject or defer rows recorded" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "reject ledger", value: String(gv?.reject_row_count ?? 628), verdict: "null" }} />
           <StatCell num={String(gv?.latest_per_signal_graveyard_count ?? 68)} label="distinct signals on a reject verdict now" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "latest-verdict graveyard", value: String(gv?.latest_per_signal_graveyard_count ?? 68), verdict: "null" }} />
           <StatCell num={(gv?.full_history_row_count ?? 804).toLocaleString("en-US")} label="total verdict rows across all reruns" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "full verdict history", value: String(gv?.full_history_row_count ?? 804), verdict: "descriptive_only" }} />
         </div>
         <p style={{ ...lede, marginTop: 16 }}>
-          Top reject reasons:{" "}
+          Rejects by test stage, largest three:{" "}
           {topReasons.map(([k, v], i) => (
             <span key={k}>
               {i > 0 ? "; " : ""}
-              <strong style={{ color: "var(--ink)" }}>{v}</strong> {k.replace(/_/g, " ")}
+              <strong style={{ color: "var(--ink)" }}>{v}</strong> {STAGE_NAME[k] || k.replace(/_/g, " ")}
             </span>
           ))}
           {gvLast ? <span style={{ color: "var(--ink-3)" }}>{` \u00b7 cumulative reaches ${gvLast.cumulative_rejects} by ${gvLast.date}.`}</span> : null}
