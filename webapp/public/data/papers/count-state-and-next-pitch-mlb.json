@@ -32,7 +32,7 @@
         {
           "type": "callout",
           "label": "Correction",
-          "text": "2026-12-22: the largest self-repeat outside the four-seam fastball is the sinker, not the slider, as the table already showed. A conclusion that pitchers cluster fastballs was withdrawn, because data pooled over pitchers cannot support it."
+          "text": "2026-12-22: the largest self-repeat outside the four-seam fastball is the sinker, not the slider, as the table already showed. A conclusion that pitchers cluster fastballs was withdrawn, because data pooled over pitchers cannot support it. The paper now says that the coverage gap includes off-axis next pitches as well as off-axis previous pitches."
         }
       ]
     },
@@ -336,7 +336,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The published matrices cover most, not all, of each class's transitions. Coverage (n_in_matrix / n_transitions_in_class) is 95.46 percent for all, 96.21 percent for behind, 95.16 percent for even, 94.98 percent for ahead, 94.81 percent for two_strike, and 96.66 percent for three_ball (by_class[<class>].coverage, pitch_sequencing.json). The gap in each case is transitions where the previous pitch type itself falls outside the top-8 axis; the per-row 'other' figures in the results table are a second, smaller gap on the next-pitch side only, for rows whose previous type is on-axis."
+          "text": "The published matrices cover most, not all, of each class's transitions. Coverage (n_in_matrix / n_transitions_in_class) is 95.46 percent for all, 96.21 percent for behind, 95.16 percent for even, 94.98 percent for ahead, 94.81 percent for two_strike, and 96.66 percent for three_ball (by_class[<class>].coverage, pitch_sequencing.json). The gap in each case is every transition with an off-axis pitch on either side. In three_ball it is 1,877 transitions: 1,292 whose previous pitch type falls outside the top-8 axis, and 585 whose previous type is on the axis but whose next type is not. The per-row 'other' figures in the results table are that second, smaller part."
         },
         {
           "type": "p",

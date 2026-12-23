@@ -6,6 +6,7 @@
     "CourtVision research"
   ],
   "date": "2026-09-16",
+  "revised": "2026-12-22",
   "sport": "mlb",
   "keywords": [
     "catchers",
@@ -17,7 +18,7 @@
     "descriptive leaderboards",
     "shrinkage"
   ],
-  "abstract": "This note reads three published MLB Statcast-derived leaderboards side by side: catcher and umpire out-of-zone strike rate -- the artifact's 'called/swung-strike rate', which its label says is NOT a called-strike or framing rate (both from mlb_descriptive_leaderboards.json, a fixed 2022-2023 corpus slice, corpus_id statcast_fuller_v1), and batter exit-velocity spread measured as the 90th percentile of a batter's recorded exit velocity minus the mean of that same series (atlas_mlb_batters_manifest.json, 2025 season, floor pitches_faced_2025>=300). The catcher leaderboard qualifies 113 catchers at a floor of at least 500 out-of-zone called pitches (catcher_ooz.n_qualified, catcher_ooz.floor); the top rate is Rene Pinto at 31.5 percent (n=3448), the bottom shown is Drew Millas at 21.2 percent (n=585). The umpire leaderboard qualifies 102 umpires (umpire_ooz.n_qualified); the top rate, Randy Rosenberg at 31.4 percent, sits on the smallest listed sample of any umpire, n=506. The batter contact leaderboard covers 485 hitters (n_entries); the largest gap belongs to Brett Harris at 24.6 mph (336 pitches, 102 batted balls), the smallest to Luis Arraez at 14.2 mph on a far larger sample (2393 pitches, 1072 batted balls). A separate artifact (mlb_shrinkage.json) fits its own beta-binomial prior to the same two groups and records a 28.13 percent pooled mean with kappa 834.93 for catchers and 2830.5 for umpires; neither leaderboard publishes a shrunk rate of its own, and each publishes only its top 15 and bottom 15 rows. A separate gate rejected umpire out-of-zone rate as a predictor of game totals. None of these three leaderboards is a forecast input here; they are descriptive rankings with published floors, read alongside the confounds that limit them.",
+  "abstract": "This note reads three published MLB Statcast-derived leaderboards side by side: catcher and umpire out-of-zone strike rate -- the artifact's 'called/swung-strike rate', which its label says is NOT a called-strike or framing rate (both from mlb_descriptive_leaderboards.json, a fixed 2022-2023 corpus slice, corpus_id statcast_fuller_v1), and batter exit-velocity spread measured as the 90th percentile of a batter's recorded exit velocity minus the mean of that same series (atlas_mlb_batters_manifest.json, 2025 season, floor pitches_faced_2025>=300). The catcher leaderboard qualifies 113 catchers at a floor of at least 500 out-of-zone pitches of Statcast type S or B (catcher_ooz.n_qualified, catcher_ooz.floor); the top rate is Rene Pinto at 31.5 percent (n=3448), the bottom shown is Drew Millas at 21.2 percent (n=585). The umpire leaderboard qualifies 102 umpires (umpire_ooz.n_qualified); the top rate, Randy Rosenberg at 31.4 percent, sits on the smallest listed sample of any umpire, n=506. The batter contact leaderboard covers 485 hitters (n_entries); the largest gap belongs to Brett Harris at 24.6 mph (336 pitches, 102 batted balls), the smallest to Luis Arraez at 14.2 mph on a far larger sample (2393 pitches, 1072 batted balls). A separate artifact (mlb_shrinkage.json) fits its own beta-binomial prior to the same two groups and records a 28.13 percent pooled mean with kappa 834.93 for catchers and 2830.5 for umpires; neither leaderboard publishes a shrunk rate of its own, and each publishes only its top 15 and bottom 15 rows. A separate gate rejected umpire out-of-zone rate as a predictor of game totals. None of these three leaderboards is a forecast input here; they are descriptive rankings with published floors, read alongside the confounds that limit them.",
   "sections": [
     {
       "id": "question",
@@ -29,7 +30,12 @@
         },
         {
           "type": "p",
-          "text": "The three are read together deliberately. A catcher's out-of-zone strike rate and an umpire's describe the same physical event from two different participants, so neither is an isolated skill measure without the other side of the same call. The batter leaderboard asks a different question -- the shape of one hitter's exit-velocity distribution -- but shares the discipline: a published floor, a fixed window, and a refusal to call the ranking predictive."
+          "text": "The three are read together deliberately. A catcher's out-of-zone strike rate and an umpire's describe the same physical event from two different participants, and by the producing script's notes most of those strikes are the batter's own swings, so neither is an isolated skill measure. The batter leaderboard asks a different question -- the shape of one hitter's exit-velocity distribution -- but shares the discipline: a published floor, a fixed window, and a refusal to call the ranking predictive."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: earlier versions left the batter's swing out of the list of things the out-of-zone strike rate mixes together, and called its denominator called pitches. By the producing script's notes swings are the largest part, and the denominator counts pitches of Statcast type S or B. A note on Table 3 now names two batters tied at its cut. No table value changed."
         }
       ]
     },
@@ -47,7 +53,7 @@
         },
         {
           "type": "p",
-          "text": "Catcher out-of-zone strike rate qualifies 113 catchers at a floor of at least 500 out-of-zone called pitches (catcher_ooz.n_qualified, catcher_ooz.floor = 'n_ooz_called>=500'). Umpire out-of-zone strike rate qualifies 102 umpires (umpire_ooz.n_qualified); the source publishes no separate floor for this group, though the smallest listed sample, Randy Rosenberg at n=506, sits close to the catcher group's 500-pitch threshold -- consistent with, but not confirmed as, the same floor. Batter exit-velocity spread qualifies 485 batters at a floor of at least 300 pitches faced in 2025 (entries[].floors = 'pitches_faced_2025>=300 (yields 485/671 batters)'). Neither out-of-zone group publishes a full table: the artifact lists 15 top and 15 bottom rows each (catcher_ooz.top, catcher_ooz.bottom, umpire_ooz.top, umpire_ooz.bottom), so 83 of the 113 catchers and 72 of the 102 umpires are counted in n_qualified and never named."
+          "text": "Catcher out-of-zone strike rate qualifies 113 catchers at a floor of at least 500 out-of-zone pitches of Statcast type S or B (catcher_ooz.n_qualified, catcher_ooz.floor = 'n_ooz_called>=500'). Umpire out-of-zone strike rate qualifies 102 umpires (umpire_ooz.n_qualified); the source publishes no separate floor for this group, though the smallest listed sample, Randy Rosenberg at n=506, sits close to the catcher group's 500-pitch threshold -- consistent with, but not confirmed as, the same floor. Batter exit-velocity spread qualifies 485 batters at a floor of at least 300 pitches faced in 2025 (entries[].floors = 'pitches_faced_2025>=300 (yields 485/671 batters)'). Neither out-of-zone group publishes a full table: the artifact lists 15 top and 15 bottom rows each (catcher_ooz.top, catcher_ooz.bottom, umpire_ooz.top, umpire_ooz.bottom), so 83 of the 113 catchers and 72 of the 102 umpires are counted in n_qualified and never named."
         }
       ]
     },
@@ -57,16 +63,16 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The artifact names this metric 'Out-of-zone called/swung-strike rate' and calls it a descriptive stat, cruder than model-based framing, and explicitly NOT a called-strike or framing rate (catcher_ooz.label, umpire_ooz.label). Its numerator therefore counts out-of-zone pitches ruled a strike by call together with out-of-zone pitches the batter swung at; its denominator is the entity's published n_ooz_called. That single ratio confounds four things: umpire zone judgment, catcher receiving technique, pitcher command (how far outside the pitch actually was), and count (a batter takes a borderline pitch more readily on 3-0 than 0-2). None is separated out."
+          "text": "The artifact names this metric 'Out-of-zone called/swung-strike rate' and calls it a descriptive stat, cruder than model-based framing, and explicitly NOT a called-strike or framing rate (catcher_ooz.label, umpire_ooz.label). Its numerator therefore counts out-of-zone pitches ruled a strike by call together with out-of-zone pitches the batter swung at; its denominator is the entity's published n_ooz_called. That single ratio confounds five things: the batter's own decision to swing, umpire zone judgment, catcher receiving technique, pitcher command (how far outside the pitch actually was), and count (a batter takes a borderline pitch more readily on 3-0 than 0-2). None is separated out. The batter's swing is the largest: the producing script's notes put about 92 percent of out-of-zone strikes as swings and about 8 percent as called, on the subset of pitches where the two can be told apart (scripts/platformkit/intel_validation/catcher_framing_claims.py)."
         },
         {
           "type": "callout",
           "label": "Definition",
-          "text": "Out-of-zone strike rate = out-of-zone pitches ruled a strike by call or swung at by the batter, divided by that entity's n_ooz_called, over the fixed 2022-2023 window (catcher_ooz.label, umpire_ooz.label). It is not adjusted for pitcher command, count, or how far outside the zone a pitch was, and the label states it is NOT a called-strike or framing rate."
+          "text": "Out-of-zone strike rate = out-of-zone pitches ruled a strike by call or swung at by the batter, divided by that entity's n_ooz_called (despite its name, a count of out-of-zone pitches with Statcast type S or B, so swings and fouls are included and balls put in play are not), over the fixed 2022-2023 window (catcher_ooz.label, umpire_ooz.label). It is not adjusted for pitcher command, count, or how far outside the zone a pitch was, and the label states it is NOT a called-strike or framing rate."
         },
         {
           "type": "p",
-          "text": "A single out-of-zone strike call has exactly one pitcher, one catcher, and one umpire attached to it, so a catcher's rate and an umpire's rate cannot both be read as independent skill numbers without acknowledging overlapping games. The published leaderboards are not paired by game or battery -- no joint catcher-umpire table exists -- so this note reads them as two views of one mechanism, not a matched comparison."
+          "text": "A single out-of-zone strike has exactly one batter, one pitcher, one catcher, and one umpire attached to it, so a catcher's rate and an umpire's rate cannot both be read as independent skill numbers without acknowledging overlapping games. The published leaderboards are not paired by game or battery -- no joint catcher-umpire table exists -- so this note reads them as two views of one mechanism, not a matched comparison."
         },
         {
           "type": "p",
@@ -78,7 +84,7 @@
         },
         {
           "type": "p",
-          "text": "All three leaderboards use a minimum-event floor: 500 out-of-zone called pitches for catchers, an apparently similar unstated threshold for umpires, and 300 pitches faced for batter contact. A floor exists because a rate over a handful of events is dominated by sampling noise. The leaderboard artifact does not shrink its published rates and names no shrinkage target for its floor. A separate artifact records one of its own: mlb_shrinkage.json fits a beta-binomial prior by method of moments over the same fixed 2022-2023 slice and publishes pooled_mean 0.2813, kappa 834.93 across 113 catchers and 2830.5 across 102 umpires, and a posterior mean shrunk_i = (k_i + alpha)/(n_i + alpha + beta) for named entities (mlb_shrinkage.json method, groups[key=catcher_ooz].kappa, groups[key=umpire_ooz].kappa, groups[key=catcher_ooz].pooled_mean). Its own confounds call that single-prior exchangeability a modeling choice, not a fact. The two artifacts are reported side by side here, not one derived from the other. Batter contact appears in neither, so its 300-pitch floor is the only published guard against small-sample noise there."
+          "text": "All three leaderboards use a minimum-event floor: 500 out-of-zone pitches of type S or B for catchers, an apparently similar unstated threshold for umpires, and 300 pitches faced for batter contact. A floor exists because a rate over a handful of events is dominated by sampling noise. The leaderboard artifact does not shrink its published rates and names no shrinkage target for its floor. A separate artifact records one of its own: mlb_shrinkage.json fits a beta-binomial prior by method of moments over the same fixed 2022-2023 slice and publishes pooled_mean 0.2813, kappa 834.93 across 113 catchers and 2830.5 across 102 umpires, and a posterior mean shrunk_i = (k_i + alpha)/(n_i + alpha + beta) for named entities (mlb_shrinkage.json method, groups[key=catcher_ooz].kappa, groups[key=umpire_ooz].kappa, groups[key=catcher_ooz].pooled_mean). Its own confounds call that single-prior exchangeability a modeling choice, not a fact. The two artifacts are reported side by side here, not one derived from the other. Batter contact appears in neither, so its 300-pitch floor is the only published guard against small-sample noise there."
         }
       ]
     },
@@ -96,7 +102,7 @@
           "columns": [
             "Catcher",
             "Out-of-zone strike rate",
-            "Out-of-zone called pitches (n)"
+            "Out-of-zone pitches, type S or B (n)"
           ],
           "rows": [
             [
@@ -176,7 +182,7 @@
           "columns": [
             "Umpire",
             "Out-of-zone strike rate",
-            "Out-of-zone called pitches (n)"
+            "Out-of-zone pitches, type S or B (n)"
           ],
           "rows": [
             [
@@ -395,7 +401,7 @@
               "2393"
             ]
           ],
-          "note": "Top eight then bottom eight of 485 eligible batters, ranked by the derived difference exit_velo_p90 minus avg_exit_velo. Source: atlas_mlb_batters_manifest.json, entries[].key_numbers, entries[].floors, entries[].as_of=2025-09-28."
+          "note": "Top eight then bottom eight of 485 eligible batters, ranked by the derived difference exit_velo_p90 minus avg_exit_velo. Four batters tie at 15.9 mph; two of them, Vidal Brujan and Jacob Stallings, are not shown. Source: atlas_mlb_batters_manifest.json, entries[].key_numbers, entries[].floors, entries[].as_of=2025-09-28."
         },
         {
           "type": "p",
