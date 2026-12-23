@@ -10,6 +10,13 @@ type Source = {
 };
 type Entry = Record<string, unknown>;
 
+// Names for the common Statcast codes only; every other code keeps its bare published form.
+const PITCH_NAMES: Record<string, string> = {
+  FF: "four-seam fastball", SI: "sinker", FC: "cutter", CH: "changeup", SL: "slider",
+  ST: "sweeper", CU: "curveball", KC: "knuckle curve", FS: "splitter", SV: "slurve",
+};
+const pitchLabel = (code: string): string => PITCH_NAMES[code] ? `${code} (${PITCH_NAMES[code]})` : code;
+
 const entry = (value: unknown): value is Entry =>
   value !== null && typeof value === "object" && !Array.isArray(value);
 const finite = (value: unknown): number | null =>
@@ -76,8 +83,8 @@ export function buildPitchProfilesLabDataset(source: Source): LabDataset {
           "].n; the velocity row independently clears the producer's 20-observation floor.";
     return {
       id: `Published rows-${mixIndex}`,
-      label: String(pitchType ?? `Row ${mixIndex + 1}`),
-      group: "Published rows",
+      label: pitchLabel(String(pitchType ?? `Row ${mixIndex + 1}`)),
+      group: pullYear ? `${pullYear} Statcast pull` : "Published rows",
       values: {
         p50,
         p10,

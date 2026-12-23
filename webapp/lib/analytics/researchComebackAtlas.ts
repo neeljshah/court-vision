@@ -2,13 +2,16 @@ import { field as f, snapshot } from "./labHelpers";
 import type { ResearchAnalysis, ResearchReference, ResearchRow } from "./researchTypes";
 
 type ComebackCell = { lead_band?: unknown; time_band?: unknown; n_games?: unknown; n_ticks?: unknown; outcome_rate?: unknown; masked_n_lt_30?: unknown };
-export type ComebackAtlasSource = { cells?: unknown; mask_rule?: unknown };
+export type ComebackAtlasSource = { as_of?: unknown; cells?: unknown; mask_rule?: unknown };
 
 const REFERENCES: ResearchReference[] = [{
   title: "Published NBA reliability-map method",
   url: "https://github.com/neeljshah/court-vision/blob/master/scripts/platformkit/analytics_showcase/comeback_atlas.py",
 }];
 const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
+const asDate = (value: unknown): string | undefined => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(`${value}T00:00:00Z`)) ? value : undefined;
+// The source writes 99 as the open upper bound of a band (rem_36_99, lead_+30_99).
+const band = (low: string, high: string): string => high === "99" ? `${Number(low)}+` : `${Number(low)}-${Number(high)}`;
 const probability = (value: unknown): value is number => finite(value) && value >= 0 && value <= 1;
 
 function leadContext(value: string): { label: string; homeLeads: boolean | null } {
@@ -16,11 +19,11 @@ function leadContext(value: string): { label: string; homeLeads: boolean | null 
   const match = /^lead_([+-])(\d+)_(\d+)$/.exec(value);
   if (!match || Number(match[2]) <= 0 || Number(match[3]) < Number(match[2])) return { label: value, homeLeads: null };
   const homeLeads = match[1] === "+";
-  return { label: `Home ${homeLeads ? "leads" : "trails"} ${Number(match[2])}-${Number(match[3])}`, homeLeads };
+  return { label: `Home ${homeLeads ? "leads" : "trails"} ${band(match[2], match[3])}`, homeLeads };
 }
 function timeLabel(value: string): string {
   const match = /^rem_(\d+)_(\d+)$/.exec(value);
-  return match ? `${Number(match[1])}-${Number(match[2])} remaining` : value === "ot" ? "Overtime" : value;
+  return match ? `${band(match[1], match[2])} min remaining` : value === "ot" ? "Overtime" : value;
 }
 function rows(source: ComebackAtlasSource): ResearchRow[] {
   if (!Array.isArray(source.cells)) return [];
@@ -59,7 +62,7 @@ export function buildComebackAtlasResearch(source: ComebackAtlasSource): Researc
     category: "Game-state context",
     source: "comeback_atlas",
     description: "Published home-lead and home-deficit cells show the trailing side's observed win share, alongside game and tick support. Tied cells retain support without a comeback share.",
-    scope: `${analysisRows.length} published NBA home-margin/time cells, including tied states and small-support cells that the source flags. The source does not publish an as-of timestamp.`,
+    scope: `${analysisRows.length} published NBA home-margin/time cells, including tied states and small-support cells that the source flags.`,
     caveat: `${maskRule} Source aggregates are tick-weighted rather than game-weighted, so a game with more recorded ticks has more influence. Comeback share uses the home-win rate when home trails and its complement when home leads. Tied states have no trailing side. These are historical measurements, not a live game or forecast.`,
     status: "Descriptive game-state subset",
     fields: [f("comeback_share", "Observed comeback share", "percent", 2), f("games", "Games", "number", 0), f("ticks", "Recorded ticks", "number", 0), f("leading_side_outcome_share", "Leading-side outcome share", "percent", 2)],
@@ -76,6 +79,7 @@ export function buildComebackAtlasResearch(source: ComebackAtlasSource): Researc
     interpretation: "Higher values mean the trailing side more often won in that published deficit-time cell. Compare support counts and flagged cells before comparing buckets.",
     references: REFERENCES,
     novelty: "Derived analysis",
+    asOf: asDate(source?.as_of),
   }];
 }
 

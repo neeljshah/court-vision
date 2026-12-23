@@ -26,9 +26,9 @@ describe("pitch profiles lab dataset", () => {
 
   it("derives span and coverage from the matched published counts and percentiles", () => {
     const dataset = getPitchProfilesLabDataset();
-    const ff = dataset.rows.find(row => row.label === "FF")!;
-    const si = dataset.rows.find(row => row.label === "SI")!;
-    const ch = dataset.rows.find(row => row.label === "CH")!;
+    const ff = dataset.rows.find(row => row.label === "FF (four-seam fastball)")!;
+    const si = dataset.rows.find(row => row.label === "SI (sinker)")!;
+    const ch = dataset.rows.find(row => row.label === "CH (changeup)")!;
     expect(ff.values).toEqual({
       p50: 94.5, p10: 91.3, p90: 97.7, pct: 31.78,
       mix_n: 220235, velocity_n: 220233,

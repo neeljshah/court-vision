@@ -65,7 +65,7 @@ describe("measurement lab source contracts", () => {
     expect(foresight.scope).toContain("observation window unavailable");
   });
   it("keeps both pitch denominators and selected-subset disclosure", () => {
-    const ff = data.datasets.find(d => d.id === "pitch-profiles")!.rows.find(r => r.label === "FF")!;
+    const ff = data.datasets.find(d => d.id === "pitch-profiles")!.rows.find(r => r.label === "FF (four-seam fastball)")!;
     expect(ff.values.mix_n).toBe(220235);
     expect(ff.values.velocity_n).toBe(220233);
     expect(ff.values.p50).toBe(94.5);

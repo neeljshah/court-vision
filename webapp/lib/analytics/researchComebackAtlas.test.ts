@@ -16,14 +16,14 @@ describe("comeback atlas research", () => {
 
   it("orders deficit-time cells deterministically and retains flagged support", () => {
     const rows = buildComebackAtlasResearch({ cells: [cell("lead_+06_10", "rem_05_12", 0.9), cell("lead_+01_05", "rem_00_02", 0.8, 20)] })[0].rows;
-    expect(rows.map(row => row.label)).toEqual(["Home leads 1-5 | 0-2 remaining", "Home leads 6-10 | 5-12 remaining"]);
+    expect(rows.map(row => row.label)).toEqual(["Home leads 1-5 | 0-2 min remaining", "Home leads 6-10 | 5-12 min remaining"]);
     expect(rows[0].note).toContain("Small-support source cell");
   });
 
   it("uses home-win frequency when the home side trails and preserves the raw operand", () => {
     const analysis = buildComebackAtlasResearch({ cells: [cell("lead_-01_05", "rem_00_02", 0.0129)] })[0];
     const row = analysis.rows[0];
-    expect(row.label).toBe("Home trails 1-5 | 0-2 remaining");
+    expect(row.label).toBe("Home trails 1-5 | 0-2 min remaining");
     expect(row.values).toMatchObject({ comeback_share: 0.0129, leading_side_outcome_share: 0.9871 });
     expect(row.bindingValues?.outcome_rate).toBe(0.0129);
     expect(analysis.bindings?.find(binding => binding.operand === "outcome_rate")?.valueKey).toBe("outcome_rate");
@@ -55,9 +55,17 @@ describe("comeback atlas research", () => {
     expect(trailing.values.comeback_share).toBe(0.0129);
     const tied = analysis.rows.find(row => row.id === "comeback-lead_00-rem_00_02")!;
     const csv = buildLabCSV(analysis, [trailing, tied]);
-    expect(csv).toContain('"Home trails 1-5 | 0-2 remaining"');
+    expect(csv).toContain('"Home trails 1-5 | 0-2 min remaining"');
     expect(csv).toContain('"Home trails 1-5",0.0129,348,25501,0.9871,');
-    expect(csv).toContain('"Tied score | 0-2 remaining","Tied score",,201,775,,');
+    expect(csv).toContain('"Tied score | 0-2 min remaining","Tied score",,201,775,,');
+  });
+
+  it("prints open-ended bands with a plus sign and carries the source date", () => {
+    const analysis = buildComebackAtlasResearch({ as_of: "2026-09-17", cells: [cell("lead_+30_99", "rem_36_99", 0.99)] })[0];
+    expect(analysis.rows[0].label).toBe("Home leads 30+ | 36+ min remaining");
+    expect(analysis.rows[0].id).toBe("comeback-lead_+30_99-rem_36_99");
+    expect(analysis.asOf).toBe("2026-09-17");
+    expect(analysis.scope).not.toContain("does not publish an as-of");
   });
 
   it("returns no rows for missing or malformed cells", () => {
