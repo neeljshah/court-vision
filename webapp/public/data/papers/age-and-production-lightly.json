@@ -6,6 +6,7 @@
     "CourtVision research"
   ],
   "date": "2026-09-16",
+  "revised": "2026-12-22",
   "sport": "nba",
   "keywords": [
     "aging curve",
@@ -15,7 +16,7 @@
     "null result",
     "buildability"
   ],
-  "abstract": "An aging curve plots average production against player age. The aging_curve_lite module was asked to build one from the CourtVision NBA corpus and returned a status of not_buildable. Its gate needs two things at once: an age or birthdate source, and at least three season snapshots. n_seasons is 3, so the season condition holds; age_source_found is null, so the other does not, and because the gate is a logical AND the module computed no curve. The corpus is not thin: player_metric_landscape.json records 77,744 player-game rows, 807 unique players and 3,611 unique games across the 2023-24, 2024-25 and 2025-26 seasons, with all 17 core box columns at 0 percent missing, and grades other metric families on that table supported while grading its aging_curve row not_supported for the same reason. What the scan establishes is narrow: the top-level parquet files it could read in one directory carry no column name matching its birthdate/age/dob pattern, which is not proof that no age information exists under another name. No age source was found, so no age curve was computed, and no age bin, per-age production measure or peak-age estimate is reported here.",
+  "abstract": "An aging curve plots average production against player age. The aging_curve_lite module was asked to build one from the CourtVision NBA corpus and returned a status of not_buildable. Its gate needs two things at once: an age or birthdate source, and at least three season snapshots. n_seasons is 3, so the season condition holds; age_source_found is null, so the other does not, and because the gate is a logical AND the module computed no curve. The corpus is not thin: player_metric_landscape.json records 77,744 player-game rows, 807 unique players and 3,611 unique games across the 2023-24, 2024-25 and 2025-26 seasons, with all 17 core box columns at 0 percent missing, and grades other metric families on that table supported while grading its aging_curve row not_supported, for the missing age column and because it judges 3 seasons too thin. What the scan establishes is narrow: the top-level parquet files it could read in one directory carry no column name matching its birthdate/age/dob pattern, which is not proof that no age information exists under another name. No age source was found, so no age curve was computed, and no age bin, per-age production measure or peak-age estimate is reported here.",
   "sections": [
     {
       "id": "question",
@@ -24,6 +25,11 @@
         {
           "type": "p",
           "text": "An aging curve groups player-seasons by age, averages a production measure inside each group, and plots the result. It shows up constantly in public sports analytics because it looks like it answers the question every team and every fan asks, which is when a player is likely to be at his best. aging_curve_lite is not a curve-fitting routine but a buildability check: it looks for the two ingredients a curve needs -- a label tying a player-season to an age, and enough season snapshots for an age axis to have more than a couple of points -- and reports whether both are present before computing anything."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: earlier versions shortened the reason player_metric_landscape.json gives for its aging_curve row. It also judges 3 seasons too thin. No number changed."
         }
       ]
     },
@@ -100,7 +106,7 @@
         },
         {
           "type": "p",
-          "text": "The season count clears its own bar, and the corpus is not thin in games or players: player_metric_landscape.json grades several other metric families on the same table as supported, including a box-only value index and a per-36 rate cast. Its aging_curve row is graded not_supported, with the reason given verbatim as no birthdate/age column and only 3 season snapshots. Both modules read the same directory and report the same absence, so their agreement adds no corroboration."
+          "text": "The season count clears its own bar, and the corpus is not thin in games or players: player_metric_landscape.json grades several other metric families on the same table as supported, including a box-only value index and a per-36 rate cast. Its aging_curve row is graded not_supported, for two reasons: there is no birthdate/age column, and 3 season snapshots are, in its words, 'too thin even if age were derivable'. That second reason is stricter than the aging_curve_lite gate, which accepts 3 seasons. Both modules read the same directory and report the same absence, so their agreement adds no corroboration."
         },
         {
           "type": "callout",

@@ -25,7 +25,7 @@
         {
           "type": "callout",
           "label": "Status",
-          "text": "Data integrity: this paper reads NBA in-play checkpoints only (comeback_atlas.json, a reshaping of the NBA reliability map: 84 deficit-by-time state buckets, as of 2026-09-17, source data/cache/calibration_grid/nba_reliability_map.json). It does not use the MLB and soccer in-game join that the data-integrity finding re-segmented, so that finding does not apply here. Revision 2 (2026-09-17) re-ran the atlas and reproduced all 84 buckets exactly; every cell below is unchanged (receipt mlb-ingame-timing-regeneration.json). Separately, the final-two-minutes and overtime cells are under review: they include ticks recorded after the final buzzer. Correction, 2026-12-22: an earlier version of this paper put the large tick counts in those cells down to stoppages. An audit of the source file (docs/evidence/harness/S148_live_requote_2026-09-03.md) counts 244,183 of its 465,249 rows at clock zero in the fourth quarter or overtime. A finished game always counts as a loss for the side that was behind, so those rows pull the rates toward zero. The table values are unchanged until the atlas is rebuilt on live ticks only."
+          "text": "Data integrity: this paper reads NBA in-play checkpoints only (comeback_atlas.json, a reshaping of the NBA reliability map: 84 deficit-by-time state buckets, as of 2026-09-17, source data/cache/calibration_grid/nba_reliability_map.json). It does not use the MLB and soccer in-game join that the data-integrity finding re-segmented, so that finding does not apply here. Revision 2 (2026-09-17) re-ran the atlas and reproduced all 84 buckets exactly; every cell below is unchanged (receipt mlb-ingame-timing-regeneration.json). Separately, the final-two-minutes and overtime cells are under review: they include ticks recorded after the final buzzer. Correction, 2026-12-22: an earlier version of this paper put the large tick counts in those cells down to stoppages. An audit of the source file (docs/evidence/harness/S148_live_requote_2026-09-03.md) counts 244,183 of its 465,249 rows at clock zero in the fourth quarter or overtime. A finished game always counts as a loss for the side that was behind, so those rows pull the rates toward zero. The paper also no longer rests a contrast on the 1.29% cell, and it now says that the Tied row is a home win rate. The table values are unchanged until the atlas is rebuilt on live ticks only."
         },
         {
           "type": "p",
@@ -51,7 +51,7 @@
         },
         {
           "type": "p",
-          "text": "The population behind every cell is recorded in-play ticks, not one row per game. The source's own honest note (source_honest_note) says it directly: aggregates in this file are tick-weighted, not game-weighted, so 'a bucket with more ticks from one game pulls its own average, stated here rather than hidden.' Each cell's n_games counts the distinct games that produced a tick in that deficit-and-time combination and n_ticks how many ticks did so; since a game's outcome is fixed, a game that lingers in one cell pulls that cell's rate further than one passing through. Recorded ticks per cell range from 10 (the smallest, masked cell) to 26,824 (the 5-10 point band in the final two minutes, where most recorded ticks come after the final buzzer, so the final-two-minutes and overtime rates are pulled toward zero and should not be read as live come-back rates)."
+          "text": "The population behind every cell is recorded in-play ticks, not one row per game. The source's own honest note (source_honest_note) says it directly: aggregates in this file are tick-weighted, not game-weighted, so 'a bucket with more ticks from one game pulls its own average, stated here rather than hidden.' Each cell's n_games counts the distinct games that produced a tick in that deficit-and-time combination and n_ticks how many ticks did so; since a game's outcome is fixed, a game that lingers in one cell pulls that cell's rate further than one passing through. Among the 46 cells used here, recorded ticks per cell range from 10 (the smallest, masked cell) to 26,824 (the 5-10 point band in the final two minutes, where most recorded ticks come after the final buzzer, so the final-two-minutes and overtime rates are pulled toward zero and should not be read as live come-back rates)."
         },
         {
           "type": "p",
@@ -171,7 +171,7 @@
               "no ticks recorded"
             ]
           ],
-          "note": "Source: webapp/public/data/showcase/comeback_atlas.json, cells[] filtered to lead_band='lead_00' or lead_band starting 'lead_-'; rate = outcome_rate x 100, n = n_games. masked = masked_n_lt_30 true (n_games below the published 30-game floor); 'no ticks recorded' = no cell exists for that combination. The 0-2 min left and Overtime columns are under review: they include ticks recorded after the final buzzer."
+          "note": "Source: webapp/public/data/showcase/comeback_atlas.json, cells[] filtered to lead_band='lead_00' or lead_band starting 'lead_-'; rate = outcome_rate x 100, n = n_games. The Tied row is the home side's win rate from a level score, not a come-back rate, because neither side is behind. masked = masked_n_lt_30 true (n_games below the published 30-game floor); 'no ticks recorded' = no cell exists for that combination. The 0-2 min left and Overtime columns are under review: they include ticks recorded after the final buzzer."
         },
         {
           "type": "p",
@@ -230,7 +230,7 @@
         },
         {
           "type": "p",
-          "text": "This would be revised if a wider, non-masked reading of the 20-30 and 30-plus point bands (all four smallest cells are masked or in the teens on n_games) showed a rate meaningfully above zero once more games clear the floor, or if a later corpus moved the 1-5-point, final-two-minutes rate materially away from 1.29% (n=348), since that cell carries much of this paper's 'still close' versus 'over' contrast."
+          "text": "This would be revised if a wider, non-masked reading of the 20-30 and 30-plus point bands (all four smallest cells are masked or in the teens on n_games) showed a rate meaningfully above zero once more games clear the floor, or if a later corpus moved the regulation cells outside the final two minutes materially. The 1-5-point, final-two-minutes rate of 1.29% (n=348) includes ticks recorded after the final buzzer, so no 'still close' versus 'over' contrast should rest on it until the atlas is rebuilt on live ticks only."
         },
         {
           "type": "p",

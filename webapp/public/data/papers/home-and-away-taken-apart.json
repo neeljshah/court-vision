@@ -16,7 +16,7 @@
     {"type": "p", "text": "The home_away_anatomy module sits on the site next to a soccer module with a similar-sounding name, soccer_home_advantage, and the natural reading is that the two let a reader line up home advantage across the NBA and international soccer on one chart. This paper checks that reading against what each artifact actually reports before anyone draws the chart."},
     {"type": "p", "text": "home_away_anatomy is built from player-game rows: every row is one player's box score in one game, tagged with a verified home/away flag. It measures differences in box-score production -- points, rebounds, shooting percentage and more -- between the games a player, or the pooled league, played at home versus away. It does not measure whether the home team won. soccer_home_advantage measures a different kind of quantity: built at match grain, it reports win, draw and away-win rates, which are outcome frequencies, split on each match's real recorded neutral-site flag. It says nothing about any individual player's production, and NBA's artifact says nothing about who won a game."},
     {"type": "callout", "label": "Definition", "text": "A home rate in either artifact is a historical frequency or mean computed over games or player-games that have already been completed. It restates what already happened. It is not a projection for a specific upcoming game, and neither artifact adjusts for who is playing, who the opponent is, or how the two sides currently compare."},
-    {"type": "callout", "label": "Correction", "text": "2026-12-22: the text named offensive rebounds as the largest negative gap. It is personal fouls, as the table already showed."}
+    {"type": "callout", "label": "Correction", "text": "2026-12-22: the text named offensive rebounds as the largest negative gap. It is personal fouls, as the table already showed. The text now says that the table shows nine of the fifteen categories, and that the two named players have 34 to 38 games per side."}
    ]
   },
   {
@@ -69,7 +69,7 @@
       ["Personal fouls", "1.7804", "1.8113", "-0.0309", "-1.706%"]
      ],
      "note": "Source: home_away_anatomy.json pooled.league_deltas. Unweighted player-game appearance means, not pace-, minutes-, opponent- or rest-adjusted."},
-    {"type": "p", "text": "Every published component is a small gap relative to its own mean. The largest relative gap is blocks, 3.786 percent (0.0175 per player-game); the largest negative is personal fouls, -1.706 percent (-0.0309 per player-game). Points, the category most often quoted informally, sits in the middle at 0.746 percent, 0.081 points per player-game."},
+    {"type": "p", "text": "The table shows nine of the fifteen categories; the other six are shots made and attempted, where the largest relative gap is three-pointers made at 2.217 percent. Every published component is a small gap relative to its own mean. The largest relative gap is blocks, 3.786 percent (0.0175 per player-game); the largest negative is personal fouls, -1.706 percent (-0.0309 per player-game). Points, the category most often quoted informally, sits in the middle at 0.746 percent, 0.081 points per player-game."},
     {"type": "table", "caption": "NBA shooting percentage by venue, pooled across 74,450 player-games",
      "columns": ["Shot type", "Home", "Away", "Gap (percentage points)"],
      "rows": [
@@ -100,7 +100,7 @@
       ["Tyrese Proctor", "3.59", "6.57", "-2.979", "27", "21"]
      ],
      "note": "Source: home_away_anatomy.json pooled.top_home_boosters and pooled.top_road_boosters."},
-    {"type": "p", "text": "Individual variation swamps the league mean. Ace Bailey's 35 home and 34 away games produced a 3.808-point home-minus-away gap, and Kon Knueppel's 37 home and 38 away games produced a 3.814-point gap the other way -- both far larger in magnitude than the 0.081-point pooled league mean, and both still counted on samples of well under a full season per side."},
+    {"type": "p", "text": "Individual variation swamps the league mean. Ace Bailey's 35 home and 34 away games produced a 3.808-point home-minus-away gap, and Kon Knueppel's 37 home and 38 away games produced a 3.814-point gap the other way -- both far larger in magnitude than the 0.081-point pooled league mean, and both counted on small samples of only 34 to 38 games per side."},
     {"type": "table", "caption": "Soccer home advantage by venue category, 49,425 international matches, 1872-11-30 through 2026-06-16",
      "columns": ["Venue category", "Matches (n)", "Home win rate", "Draw rate", "Away win rate", "Goal difference"],
      "rows": [
@@ -125,7 +125,7 @@
     {"type": "p", "text": "The soccer artifact lists its own confounds directly. Neutral-site matches concentrate in tournament finals: 8,747 of the 13,075 neutral matches sit in the Finals and continental bucket, so the true-home-versus-neutral contrast is partly a stage-of-competition contrast, not a controlled venue-only comparison. Crowd presence is never directly observed in the source table, there is no strength-of-schedule or opponent-quality adjustment, and draws are folded into the win-rate base rather than excluded."},
     {"type": "callout", "label": "Caution", "text": "A travel-distance leg was considered and marked not testable: the source table carries city and country strings but no coordinates, so a travel-residual estimate is not computed from the committed data."},
     {"type": "p", "text": "On the NBA side, the artifact flags a known data issue: diacritic-split player ids from an upstream name-join defect can fragment one player's games across two ids, which can understate a real player's true games-played count in the qualified-player and booster lists without necessarily removing him from the 15-game floor."},
-    {"type": "p", "text": "What would change either reading: a fourth and fifth NBA season with the points gap continuing to move in one direction, rather than oscillating between 0.171 and 1.356 percent, would turn the season table from a wobble into a trend. For soccer, a neutral-site sample with the finals-heavy concentration removed -- more neutral group-stage matches added -- would show whether the era effect survives outside of high-stakes fixtures or is partly an artifact of which matches happen to be neutral."}
+    {"type": "p", "text": "What would change either reading: a fourth and fifth NBA season in which the points gap moved steadily in one direction, rather than swinging between 0.171 and 1.356 percent, would turn the season table from a wobble into a trend. For soccer, a neutral-site sample with the finals-heavy concentration removed -- more neutral group-stage matches added -- would show whether the era effect survives outside of high-stakes fixtures or is partly an artifact of which matches happen to be neutral."}
    ]
   },
   {

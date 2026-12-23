@@ -37,7 +37,7 @@
         {
           "type": "callout",
           "label": "Correction",
-          "text": "2026-12-22: the range of team margins quoted in the results was corrected to +26.0 to -24.0, and the verdict now says the association is not established on 26 games."
+          "text": "2026-12-22: the range of team margins quoted in the results was corrected to +26.0 to -24.0, those margins are now named as second-half margins, and the verdict now says the association is not established on 26 games."
         }
       ]
     },
@@ -92,7 +92,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Read at the league level, the two halftime states do not reverse sign in the second half on average -- the team that led at half is still, on average, slightly ahead in the second half, and the team that trailed is still slightly behind. But the size of that continuation is small next to typical per-team halftime swings (the front-runner and comeback rows below range as wide as +26.0 to -24.0), and the linear fit's slope of 0.2885 with a Pearson r of 0.2266 means halftime margin explains only a small share of second-half margin's variance across these 52 team-games. Neither the artifact nor this paper publishes a standard deviation, confidence interval, or quartile spread around either of the two group means; the table below shows exactly what is published and no more."
+          "text": "Read at the league level, the two halftime states do not reverse sign in the second half on average -- the team that led at half is still, on average, slightly ahead in the second half, and the team that trailed is still slightly behind. But the size of that continuation is small next to the spread of the per-team second-half margins (the source file's masked front-runner and comeback values, each from 1 to 3 games, run from +26.0 to -24.0), and the linear fit's slope of 0.2885 with a Pearson r of 0.2266 means halftime margin explains only a small share of second-half margin's variance across these 52 team-games. Neither the artifact nor this paper publishes a standard deviation, confidence interval, or quartile spread around either of the two group means; the table below shows exactly what is published and no more."
         },
         {
           "type": "table",

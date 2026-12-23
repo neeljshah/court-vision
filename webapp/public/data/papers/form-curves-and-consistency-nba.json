@@ -4,9 +4,10 @@
   "subtitle": "Reading 10-game rolling composites, shrunk consistency profiles and a pairwise scoring grid as description, not prediction",
   "authors": ["CourtVision research"],
   "date": "2026-09-16",
+  "revised": "2026-12-22",
   "sport": "nba",
   "keywords": ["form curves", "consistency", "rolling window", "coefficient of variation", "regression to the mean", "matchup grid"],
-  "abstract": "This paper reads three published measurements of NBA box-score production, pooled over the 2023-24 through 2025-26 seasons, and asks what each one does and does not establish. The form metric is a 10-game minute-weighted per-36 composite over a frozen box-score weighting; nba_form_curves.json retains a qualifying window for 619 of 807 unique players across 77,744 player-game rows, pools 61,298 windows, and reports a league median of 13.754 (10th percentile 8.95, 90th percentile 20.113). The largest recorded riser, Victor Wembanyama, moved from a first-window composite of 18.048 to a last-window composite of 37.869 (delta +19.821, 179 qualifying games); the largest recorded faller, Myles Turner, moved from 20.431 to 9.387 (delta -11.043, 214 qualifying games). Consistency is a shrunk coefficient of variation across per-36 points, rebounds and assists; 579 of 807 players meet its qualifying floor, and the published composite CV ranges from 0.3448 (Luka Doncic, 184 games) to 0.8849 (P.J. Tucker, 26 games). The matchup grid pools 3,611 two-team games into 870 unique pairings, none masked out under a 2-meeting floor; ATL-IND runs highest at a 255.7-point mean total across 10 meetings, and CHA-POR lowest at 197.0 across 6 meetings. None of the three measures forecasts anything: an endpoint is whichever window happened to be retained last, windows overlap rather than standing as independent samples, and the largest movers mostly start from an already-extreme value that regresses toward the median by construction.",
+  "abstract": "This paper reads three published measurements of NBA box-score production, pooled over the 2023-24 through 2025-26 seasons, and asks what each one does and does not establish. The form metric is a 10-game minute-weighted per-36 composite over a frozen box-score weighting; nba_form_curves.json retains a qualifying window for 619 of 807 unique players across 77,744 player-game rows, pools 61,298 windows, and reports a league median of 13.754 (10th percentile 8.95, 90th percentile 20.113). The largest recorded riser, Victor Wembanyama, moved from a first-window composite of 18.048 to a last-window composite of 37.869 (delta +19.821, 179 qualifying games); the largest recorded faller, Myles Turner, moved from 20.431 to 9.387 (delta -11.043, 214 qualifying games). Consistency is a shrunk coefficient of variation across per-36 points, rebounds and assists; 579 of 807 players meet its qualifying floor, and the published composite CV ranges from 0.3448 (Luka Doncic, 184 games) to 0.8849 (P.J. Tucker, 26 games). The matchup grid pools 3,611 two-team games into 870 row/column cells, which are 435 different team pairings each listed from both sides, none masked out under a 2-meeting floor; ATL-IND runs highest at a 255.7-point mean total across 10 meetings, and CHA-POR lowest at 197.0 across 6 meetings. None of the three measures forecasts anything: an endpoint is whichever window happened to be retained last, windows overlap rather than standing as independent samples, and the listed movers were picked for the size of their change, so part of each gap can be selection. Regression to the median does not describe all of them: Wembanyama's first window (18.048) was already above the 13.754 median and his last is further from it.",
   "sections": [
     {
       "id": "question",
@@ -15,6 +16,11 @@
         {
           "type": "p",
           "text": "Rolling production curves and per-player consistency profiles are two of the most common descriptive lenses reached for during an NBA season, and a pairwise matchup grid is the most common way historical head-to-head scoring gets summarized. This paper asks three narrow questions about three published measurements built from the same box-score corpus: what does a form-curve endpoint actually describe, what does a consistency composite actually describe, and what does a matchup-grid cell actually describe. None of the three was fit to a target and scored out of sample, so none of them is treated here as a forecast; the question is only whether the published numbers are being read correctly."
+        },
+        {
+          "type": "callout",
+          "label": "Correction",
+          "text": "2026-12-22: earlier versions said the largest movers mostly regress toward the median; several of the largest risers moved away from it. They also counted 435 team pairings as 870, applied the 20-game floor to windows instead of to the movers lists, gave the wrong reason for Gary Harris's two game counts, and cited the evidence packet for a table it does not name. No table value changed."
         }
       ]
     },
@@ -24,11 +30,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Three published artifacts back this paper: nba_form_curves.json (10-game rolling per-36 production composites), nba_consistency_profiles.json (per-player game-to-game dispersion), and nba_matchup_grid.json (pairwise team scoring history). All three are built from data/domains/basketball_nba/player_boxscores.parquet, the NBA box-score table cited in docs/JOB_EVIDENCE_PACKET.md, and all three pool the 2023-24, 2024-25 and 2025-26 seasons. This is NBA season box-score data, not the in-game tick corpus that the MLB in-game quarantine notice covers, so that quarantine does not apply to anything measured in this paper."
+          "text": "Three published artifacts back this paper: nba_form_curves.json (10-game rolling per-36 production composites), nba_consistency_profiles.json (per-player game-to-game dispersion), and nba_matchup_grid.json (pairwise team scoring history). All three are built from data/domains/basketball_nba/player_boxscores.parquet, and all three pool the 2023-24, 2024-25 and 2025-26 seasons. This is NBA season box-score data, not the in-game tick corpus that the MLB in-game quarantine notice covers, so that quarantine does not apply to anything measured in this paper."
         },
         {
           "type": "p",
-          "text": "The shared input is 77,744 player-game rows across 807 unique players. Of those players, 619 retain at least one qualifying 10-game form window and 562 qualify as eligible movers with both a first and a last retained window; a separate, stricter floor (at least 15 qualifying games and at least 10 minutes per game) leaves 579 players in the consistency profile. The matchup grid pools 3,611 total games, all of them two-team games (games_dropped_not_two_team is 0), into 870 unique row/column team pairings, and its own 2-meeting floor masks out zero of those 870 pairings."
+          "text": "The shared input is 77,744 player-game rows across 807 unique players. Of those players, 619 retain at least one qualifying 10-game form window and 562 qualify as eligible movers with both a first and a last retained window; a separate, stricter floor (at least 15 qualifying games and at least 10 minutes per game) leaves 579 players in the consistency profile. The matchup grid pools 3,611 total games, all of them two-team games (games_dropped_not_two_team is 0), into 870 row/column cells (435 team pairings, each listed from both sides), and its own 2-meeting floor masks out zero of those 870 cells."
         }
       ]
     },
@@ -38,7 +44,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The form metric is a 10-game minute-weighted rolling composite built on a frozen per-36 box-score weighting (points and rebounds and steals at 1.0, blocks and assists at 0.7, field-goal attempts at -0.7, free-throw attempts at -0.4, turnovers at -1.0, personal fouls at -0.4) -- the same Win-Score-style convention used elsewhere in the box-value-index work, with weights frozen and not tuned to any output. A player qualifies for a window only at 8 or more minutes that game, a window total of 120 or more minutes, and 20 or more qualifying games across the pooled span."
+          "text": "The form metric is a 10-game minute-weighted rolling composite built on a frozen per-36 box-score weighting (points and rebounds and steals at 1.0, blocks and assists at 0.7, field-goal attempts at -0.7, free-throw attempts at -0.4, turnovers at -1.0, personal fouls at -0.4) -- the same Win-Score-style convention used elsewhere in the box-value-index work, with weights frozen and not tuned to any output. A game enters a window only at 8 or more minutes, and a window is kept only at a total of 120 or more minutes. A player is eligible for the movers lists only with 20 or more qualifying games across the pooled span."
         },
         {
           "type": "math",
@@ -113,11 +119,11 @@
         },
         {
           "type": "p",
-          "text": "The consistency distribution's own summary states the same kind of range: composite CV runs from a minimum of 0.3448 to a maximum of 0.8849 across the 579 qualifying players, with a median of 0.6235 and a mean of 0.6128; the six players in Table 2 sit at the two ends of that 579-player distribution. Gary Harris also appears in Table 1's fallers list (delta -6.793, 131 qualifying games there) under the form curve's own floor, a different qualifying-game count than his 125 in the consistency profile because the two artifacts apply different game floors to the same underlying player -- a reminder that these are two separate gates over the same box scores, not one shared sample."
+          "text": "The consistency distribution's own summary states the same kind of range: composite CV runs from a minimum of 0.3448 to a maximum of 0.8849 across the 579 qualifying players, with a median of 0.6235 and a mean of 0.6128; the six players in Table 2 sit at the two ends of that 579-player distribution. Gary Harris also appears in the form artifact's fallers list, in a row Table 1 does not show (delta -6.793, 131 qualifying games there), a different qualifying-game count than his 125 in the consistency profile because a game counts at 8 or more minutes in the form curves and at 10 or more in the consistency profile -- a reminder that these are two separate gates over the same box scores, not one shared sample."
         },
         {
           "type": "table",
-          "caption": "Matchup-grid excerpt: six of 870 published team pairings",
+          "caption": "Matchup-grid excerpt: six of 435 team pairings",
           "columns": ["Pairing", "Meetings (n)", "Mean combined points", "Mean row-team margin"],
           "rows": [
             ["ATL vs IND", "10", "255.7", "-6.5"],
@@ -145,7 +151,7 @@
             "Endpoint sensitivity: last_form is whichever 10-game window happened to be retained last for that player, so an injury, a role change or a short slump inside that specific window moves the reported endpoint by construction; nothing in the published fields distinguishes a durable level shift from a window that happened to land on a hot or cold stretch.",
             "Window choice matters: the 10-game window is a fixed methodology choice (window_games = 10), not a value selected because it produced the largest or cleanest movers; a shorter or longer window would relabel the same underlying games into different composites and could reorder the published top-movers lists.",
             "Overlapping windows are not independent observations: pooled_windows is 61,298 drawn from only 619 players with a retained window, so most of a single player's contribution to the pooled percentile bands comes from windows that share games with each other, and mover_delta compares two such overlapping-window endpoints rather than two independent samples.",
-            "Regression to the mean shows up directly in the mover lists: the largest fallers mostly start from an unusually high first-window composite (Turner's first_form of 20.431 is already above the 90th-percentile band of 20.113), and the largest risers mostly start unusually low (Henderson's first_form of 3.543 is below the 8.95 10th-percentile band), which is the pattern an extreme-selected sample produces even without any real change in a player's underlying level.",
+            "Regression to the mean fits part of the mover lists: 4 of the 15 listed fallers start above the 90th-percentile band (Turner's first_form of 20.431 against 20.113) and 9 of the 15 listed risers start below the 10th-percentile band (Henderson's first_form of 3.543 against 8.95), which is the pattern an extreme-selected sample produces even without any real change in a player's underlying level. It does not fit every mover: Wembanyama's first_form of 18.048 is above the 13.754 median and his last_form of 37.869 is further from it.",
             "The consistency shrinkage formula exists for the same reason: a player with few qualifying games (P.J. Tucker's shrink weight of 0.565 on 26 games) has an unstable raw CV that the formula deliberately pulls toward the league mean CV rather than reporting it at face value; that is a stated bias-variance choice, not a claim that the shrunk number removes all uncertainty.",
             "The verdict is cheap to falsify in either direction: a wider corpus or a different window/floor choice that reproduced the same top and bottom names, in the same rank order, would strengthen the descriptive read; a corpus where the ranking flipped under a small window change would show just how much of the ranking is endpoint noise rather than a stable property of the player."
           ]
