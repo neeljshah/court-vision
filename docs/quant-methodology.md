@@ -62,9 +62,9 @@ true probability. A 100:1 shot priced at 90:1 looks cheap but bettors systematic
 overvalue it. The market-clearing price for longshots is above true probability; the
 market-clearing price for heavy favourites is below.
 
-Simple power-sum devig (normalize by sum of implied probabilities) removes vig
-symmetrically and over-corrects on the longshot side, understating true longshot
-probability and overstating favourite probability.
+Simple proportional devig (divide by the sum of implied probabilities) removes vig in
+proportion to each price and under-corrects on the longshot side, overstating true longshot
+probability and understating favourite probability.
 
 ### Shin's method
 
@@ -72,13 +72,14 @@ Shin (1992) models the book as setting prices to break even against a fraction *
 informed bettors who know the true outcome. The insider model implies a specific
 closed-form relationship between quoted odds and true probability:
 
-$$p_i = \frac{p_{\text{obs},i} - z}{1 - 2z}$$
+$$p_i = \frac{\sqrt{z^2 + 4(1 - z)\,p_{\text{obs},i}^2 / B} - z}{2(1 - z)}, \qquad B = \sum_j p_{\text{obs},j}$$
 
-where *z* is the single-parameter insider fraction estimated by solving:
+where *p_obs* is the implied probability of the quoted price and *z* is the single-parameter
+insider fraction, found by bisection so that the fair probabilities sum to one:
 
-$$\sum_i \frac{(p_{\text{obs},i} - z)^2}{1 - p_{\text{obs},i}} = 0$$
+$$\sum_i p_i = 1$$
 
-numerically across all outcomes in a market. On NBA game totals, *z* ≈ 0.02–0.04.
+A runnable version is in [shin.py](../scripts/platformkit/eval_gate/shin.py). On NBA game totals, *z* ≈ 0.02–0.04.
 On low-liquidity player prop alt-lines, *z* can exceed 0.06.
 
 **Why Pinnacle.** Pinnacle's low-vig, sharp-money model means its lines reflect more
@@ -110,11 +111,11 @@ wealth destruction faster than the edge compounds it.
 Fractional Kelly — scaling by *k* ∈ (0, 1) — reduces ruin probability at the cost of
 sub-optimal log-growth rate. The relationship is:
 
-$$g(k) = k \cdot g^*(1) - \frac{k^2}{2} \cdot \sigma^2$$
+$$g(k) \approx (2k - k^2)\, g^*(1)$$
 
-where *g\*(1)* is the full Kelly log-growth rate. At *k* = 0.25, the ruin probability
-under a mis-estimated *p* drops by roughly a factor of 10 vs full Kelly, at the cost
-of ~44% of maximum log-growth rate. This is the operating point for new markets.
+where *g\*(1)* is the full Kelly log-growth rate (small-edge approximation). At *k* = 0.25
+the stake keeps about 44% of the maximum log-growth rate and gives up about 56%, in exchange
+for a lower risk of ruin when *p* is mis-estimated. This is the operating point for new markets.
 
 **Current system:** *k* = 0.25 for markets with fewer than 50 calibrated observations.
 Scale to *k* = 0.5 after 50+ obs with demonstrated calibration. Implemented in
@@ -127,7 +128,7 @@ src/prediction/betting_portfolio.py *(private repository)*.
 ### Problem: sample covariance on small N
 
 The 7×7 prop residual covariance matrix (pts, reb, ast, fg3m, tov, blk, stl) estimated
-from N=80 games has 28 distinct off-diagonal entries but only ~80 observations. Sample
+from N=80 games has 28 distinct entries (21 off-diagonal) but only ~80 observations. Sample
 covariance is unbiased but has high variance: eigenvalues of the sample matrix are
 dispersed far wider than the true eigenvalues. A naive QP optimizer treating the sample
 matrix as exact will over-concentrate on spurious high-correlation pairs and
@@ -177,8 +178,9 @@ $$[\hat{y} - q_{1-\alpha},\; \hat{y} + q_{1-\alpha}]$$
 where *q_{1-α}* is the (1 − α)(1 + 1/n)-th quantile of the calibration residuals.
 
 **Coverage guarantee.** For exchangeable data, this interval contains the true value
-with probability exactly (1 − α), regardless of model misspecification. The
-exchangeability assumption is mild (time ordering requires slight adjustment).
+with probability at least (1 − α), regardless of model misspecification. Games are
+ordered in time, so exchangeability is an assumption here, not a given; if it fails, the
+guarantee does not hold.
 
 **Current implementation:** src/prediction/conformal_props.py *(private repository)*.
 Phase 15.5 wires the interval output into `bet_selector.py` so each bet is tagged with
@@ -223,7 +225,7 @@ probability error on any reliability diagram segment.
 
 ## Signal Research Methodology (reference)
 
-CourtVision's gate has tested 60 candidate signal classes; 0 survived the multiplicity correction ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4). The techniques below are reference material for signal research, not a list of what is implemented:
+CourtVision's gate has tested 60 candidate signal classes; 0 shipped: each was rejected at the gate (verdicts only; the per-signal statistics were not archived, so the family-wide test cannot be computed) ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4). The techniques below are reference material for signal research, not a list of what is implemented:
 
 | Technique | Purpose | Reference |
 |-----------|---------|-----------|
@@ -335,7 +337,8 @@ claim; `BSS <= 0 / MATCHES_CLOSE` is an honest success.
   Covariance Matrices.* Journal of Multivariate Analysis.
 - Thorp, E.O. (1997). *The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market.*
 - López de Prado, M. (2018). *Advances in Financial Machine Learning.* Wiley.
-- Venn, A. et al. (2018). *A Unified Theory of Conformal Prediction.*
+- Shafer, G. & Vovk, V. (2008). *A Tutorial on Conformal Prediction.* Journal of Machine
+  Learning Research.
 - Cervone, D. et al. (2016). *A Multiresolution Stochastic Process Model for Predicting
   Basketball Possession Outcomes.* JASA.
 - Diebold, F.X. & Mariano, R.S. (1995). *Comparing Predictive Accuracy.* Journal of
