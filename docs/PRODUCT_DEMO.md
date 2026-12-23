@@ -107,7 +107,7 @@ the oracle is required to state a null just as plainly as a confirmed effect. It
 be talked into a plausible-sounding basketball belief that was never tested: an
 unregistered question type returns `NOT_SUPPORTED`, never an improvised answer. The
 published hypothesis ledgers behind it hold 291 distinct rows across 4 sports (synced 2026-09-17;
-corrected 2026-12-22: this page earlier said 197 hypotheses closed as of 2026-07-10, but 79 of
+corrected 2026-12-22: this page earlier said 197 hypotheses closed (a 2026-07-10 count), but 79 of
 those 197 rows were exact duplicates, leaving 118 distinct: 47 confirmed, 40 null, 31 not-testable
 or other), so many factual "does X matter" questions about NBA/MLB/soccer/tennis already have a
 row to cite.

@@ -138,7 +138,7 @@ The Shin (1992) method estimates an insider-trading probability z and corrects o
 p_true = (sqrt(z^2 + 4*(1-z)*p_observed^2 / sum) - z) / (2*(1-z))
 ```
 
-z is solved numerically per market by finding the z that satisfies the market-clearance condition across all outcomes. On NBA mainline props, z ≈ 0.02–0.04. On low-liquidity alternates, z is higher.
+z is solved numerically per market by finding the z that satisfies the market-clearance condition across all outcomes. At -110 / -110, z is about 0.048. On low-liquidity alternates, z is higher.
 
 Implementation: `src/prediction/betting_edge.py` *(private repository)*
 
@@ -218,7 +218,7 @@ Given a market of `-115 / -105` (over/under) on a points prop:
 Shin is preferred over the symmetric power-sum (just dividing by the sum) because
 the favourite-longshot bias systematically overprices long shots; Shin's
 insider-trading `z` corrects that asymmetry and yields less biased fair
-probabilities. On NBA mainline props `z ~ 0.02-0.04`; on low-liquidity alternates
+probabilities. At `-110 / -110`, `z ~ 0.048`; on low-liquidity alternates
 it is higher. Implemented from scratch with a numerically stable bisection solver
 in `src/prediction/devig.py`, verified against published Shin theory by 7 unit
 tests.
