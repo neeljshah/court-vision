@@ -186,7 +186,7 @@ export const FUNNEL_STAGES = [
 export const PRODUCT_NAME = "CourtVision";
 export const HONEST_DISCLAIMER =
   "Calibrated decision-support only. Markets are efficient; no dollar edge is claimed. " +
-  "No candidate signal survived the multiplicity correction. Paper mode only.";
+  "No candidate signal has shipped. Paper mode only.";
 
 // ---------------------------------------------------------------------------
 // PROGRESS (the honest "getting better" data spine -- /api/progress)

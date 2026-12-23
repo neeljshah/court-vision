@@ -8,6 +8,9 @@ export const MLB_ZONE_NOTE = "Zones 1-9 are inside the strike zone. The rate use
 export const MLB_PITCH_SHARE_NOTE = "The most-seen pitch share uses all pitches faced, including unknown pitch types.";
 export const MLB_BATTER_PITCH_NOTE = `${MLB_PITCH_SHARE_NOTE} ${MLB_ZONE_NOTE}`;
 
+// Counts: mlb-ingame-regeneration.json, segmentation.per_sport.*.files_kept and ticks_kept (checked in the test).
+export const CALIBRATION_ROWS_NOTE = "Counts are in-game rows, not games: many rows come from the same game and share its result. The full source holds 178 MLB games (27,351 rows) and 27 international soccer games (4,265 rows), so a small cell can rest on very few games.";
+
 function finite(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value);
 }
@@ -19,6 +22,7 @@ function count(value: number): string {
 export function entityObservationContext(pack: string, entry: EntityEntry): string | null {
   if (pack === "soccer") return SOCCER_WINDOW_NOTE;
   if (pack === "mlb_batters") return MLB_BATTER_SUPPORT_NOTE;
+  if (pack === "calibration") return CALIBRATION_ROWS_NOTE;
   if (pack === "tennis") {
     return "ATP surface windows: source corpus documented as 2015-2025; career uses all dated corpus matches, while recent starts 2023-01-01 and overlaps the corpus. Published floors apply independently for each metric and window. Exact player match counts and latest match dates are not published. The as-of date records claim computation, not a match cutoff.";
   }

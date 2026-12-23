@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import tennisAtlas from "../../public/data/showcase/atlas_tennis_manifest.json";
+import regeneration from "../../public/data/audits/mlb-ingame-regeneration.json";
 import { entityObservationContext } from "./entityObservationContext";
 
 describe("entityObservationContext", () => {
@@ -11,6 +12,14 @@ describe("entityObservationContext", () => {
 
   it("does not add an NBA corpus line to other entity packs", () => {
     expect(entityObservationContext("nba_teams", { as_of: "2026-04-12", key_numbers: { seasons_played: 3, career_games: 241, career_minutes: 7429 } })).toBeNull();
+  });
+
+  it("says calibration counts are in-game rows and names the games they come from", () => {
+    const line = entityObservationContext("calibration", { as_of: "2026-09-16", key_numbers: { n: 256 } });
+    const { mlb, soccer_intl } = regeneration.segmentation.per_sport;
+    expect(line).toContain("Counts are in-game rows, not games");
+    expect(line).toContain(`${mlb.files_kept} MLB games (${mlb.ticks_kept.toLocaleString("en-US")} rows)`);
+    expect(line).toContain(`${soccer_intl.files_kept} international soccer games (${soccer_intl.ticks_kept.toLocaleString("en-US")} rows)`);
   });
 
   it("describes the documented tennis windows for complete and partial public entries", () => {
