@@ -72,7 +72,8 @@ describe("/analytics/calibration/ (T2)", () => {
     for (const r of rows) {
       for (const role of ["verdict", "n", "interval", "asof", "receipt"]) expect(r.querySelector(`[data-role="${role}"]`)).not.toBeNull();
       expect(PACKET_VERDICTS as readonly string[]).toContain(r.querySelector('[data-role="verdict"]')!.textContent);
-      expect(r.textContent).toContain("0.2500");
+      // Soccer draws are graded 0.5, so a constant 50% forecast does not score 0.2500 on the in-play soccer row.
+      if (!r.dataset.key!.startsWith("soccer_ingame")) expect(r.textContent).toContain("0.2500");
       expect(r.textContent).toMatch(/lower is better/);
     }
     // In-play rows print the packet word BEHIND verbatim next to their reference; no alias to TRAILS_CLOSE.

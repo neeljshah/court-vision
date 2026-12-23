@@ -32,6 +32,10 @@ type MarketType = {
 type MarketArtifact = { market_types?: Record<string, MarketType> };
 
 const sportFor = (id: string) => (id.startsWith("mlb_") ? "MLB" : id.startsWith("soccer_") ? "International soccer" : id);
+// Soccer draws are graded 0.5, which a constant 50% forecast matches exactly, so its Brier is
+// 0.25 x (1 - draw share). Draw share of the 4,265 scored ticks: public/data/audits/mlb-ingame-regeneration.json, "reading".
+const SOCCER_DRAW_SHARE = 0.1376;
+const baselineFor = (id: string) => (id.startsWith("soccer_") ? 0.25 * (1 - SOCCER_DRAW_SHARE) : 0.25).toFixed(4);
 const score = (v: number | null | undefined) => (typeof v === "number" && Number.isFinite(v) ? v.toFixed(4) : "Not scored");
 
 export default function CalibrationPage() {
@@ -57,20 +61,20 @@ export default function CalibrationPage() {
 
     <section className="calibration-section" aria-labelledby="verdicts-h">
       <h2 id="verdicts-h">Verdict table</h2>
-      <p><Term id="brier">Brier</Term> is the mean squared error of the probability; lower is better. The 0.2500 baseline is a constant 50% forecast. <VerdictLabel verdict="MATCHES_CLOSE" qualifier={false} /> carries <VerdictLabel verdict="UNDERPOWERED" qualifier={false} /> where the row&apos;s interval is wider than its <Term id="mde">minimum detectable effect</Term>: not resolved, not parity.</p>
+      <p><Term id="brier">Brier</Term> is the mean squared error of the probability; lower is better. The 0.2500 baseline is a constant 50% forecast. On international soccer, drawn games are graded 0.5, so the same constant forecast scores about 0.1846 on the 51-game in-play row, and the model&apos;s 0.2279 is worse than that. <VerdictLabel verdict="MATCHES_CLOSE" qualifier={false} /> carries <VerdictLabel verdict="UNDERPOWERED" qualifier={false} /> where the measured gap is smaller than the row&apos;s <Term id="mde">minimum detectable effect</Term>: not resolved, not parity. The two NBA rows are the same 372 games under two ways of removing the vig.</p>
       <CalibrationVerdictTable figures={canonicalFigures()} />
     </section>
 
     <section className="calibration-section" aria-labelledby="reliability-h">
       <h2 id="reliability-h">Reliability diagrams with game-cluster intervals</h2>
-      <p>Each point is one probability bin: mean forecast against observed frequency, with the diagonal as the calibrated reference. Intervals use {meta?.nBoot?.toLocaleString("en-US") || "unpublished"} bootstrap resamples clustered by {meta?.clusterUnit || "the published cluster unit"} ({ci[0] ?? "?"}% to {ci[1] ?? "?"}%). Bins under the {meta?.minGamesPerBinFloor ?? "published"}-game floor are hollow and marked below floor. n counts ticks; the table gives games per bin.</p>
+      <p>Each point is one probability bin: mean forecast against observed frequency, with the diagonal as the calibrated reference. Intervals use {meta?.nBoot?.toLocaleString("en-US") || "unpublished"} bootstrap resamples clustered by {meta?.clusterUnit === "game_id" ? "game" : meta?.clusterUnit || "the published cluster unit"} ({ci[0] ?? "?"}% to {ci[1] ?? "?"}%). Bins under the {meta?.minGamesPerBinFloor ?? "published"}-game floor are hollow and marked below floor. n counts ticks; the table gives games per bin.</p>
       <InspectorReadingTrail id="calibration" />
       <CalibrationReliability series={series} />
     </section>
 
     <section className="calibration-section" aria-labelledby="decomp-h">
       <h2 id="decomp-h">Brier decomposition</h2>
-      <p><Term id="calibration-vs-resolution">Murphy decomposition</Term>: Brier = reliability - resolution + uncertainty, computed from the published bins. Within-bin spread is not published, so the binned total sits near, not on, the published Brier.</p>
+      <p><Term id="calibration-vs-resolution">Murphy decomposition</Term>: Brier = reliability - resolution + uncertainty, computed from the published bins. The binned total does not equal the published Brier exactly. For MLB the difference is under 0.002, from spread inside the bins. For international soccer it is about 0.035, mostly because drawn games are scored as 0.5 while this formula assumes every outcome is 0 or 1, so read the soccer split as approximate.</p>
       <CalibrationDecomposition series={series} />
     </section>
 
@@ -90,17 +94,18 @@ export default function CalibrationPage() {
       <ul>
         <li><Link href="/analytics/state-reliability/">State-conditioned reliability</Link>: the same bins split by game phase.</li>
         <li><Link href="/analytics/research/calibration-by-game-checkpoint/">Calibration by game checkpoint</Link>: checkpoint evidence from other corpora.</li>
-        <li><Link href="/analytics/forecaster/">Forecaster</Link> and <Link href="/analytics/compare/">compare</Link>: one forecast against the market reference.</li>
+        <li><Link href="/analytics/forecaster/">Forecaster</Link>: our in-game forecast against our own pregame forecast, not the market.</li>
+        <li><Link href="/analytics/compare/?pack=calibration">Compare calibration checkpoints</Link>: two published calibration cards side by side.</li>
         <li>Each row of the reliability table has an Inspect bin control that opens that bin&apos;s worked example.</li>
       </ul>
     </section>
 
     <section className="calibration-section" aria-labelledby="market-h">
       <h2 id="market-h">Summary by market</h2>
-      <p>Published Brier (lower is better) and expected calibration error, where resolved outcomes exist.</p>
+      <p>Published Brier (lower is better) and expected calibration error (ECE: the average distance between forecast and observed frequency across bins, weighted by the number of rows), where resolved outcomes exist. Rows are in-game ticks, not games: 178 MLB games and 27 international soccer games. On the soccer games the model scores worse than the constant 50% baseline, which is {baselineFor("soccer_match")} there because drawn games are graded 0.5. MLB run totals are not scored because those rows have no resolved outcome.</p>
       <div className="calibration-table-wrap" role="region" aria-label="Calibration summary by market" data-scroll-region tabIndex={0}>
-        <table className="calibration-table"><thead><tr><th>Sport</th><th>Market</th><th>Model Brier (lower is better)</th><th>Market Brier</th><th>Baseline Brier</th><th>Model ECE</th><th>Market ECE</th><th>n rows</th></tr></thead>
-          <tbody>{markets.map(([id, row]) => <tr key={id}><td>{sportFor(id)}</td><td>{row.description || id}</td><td>{score(row.model_brier)}</td><td>{score(row.market_brier)}</td><td>0.2500</td><td>{score(row.model_ece)}</td><td>{score(row.market_ece)}</td><td>{typeof row.n_rows === "number" ? row.n_rows.toLocaleString("en-US") : "Not published"}</td></tr>)}</tbody></table>
+        <table className="calibration-table"><thead><tr><th scope="col">Sport</th><th scope="col">Market</th><th scope="col">Model Brier (lower is better)</th><th scope="col">Market Brier</th><th scope="col">Baseline Brier</th><th scope="col">Model ECE</th><th scope="col">Market ECE</th><th scope="col">n rows</th></tr></thead>
+          <tbody>{markets.map(([id, row]) => <tr key={id}><td>{sportFor(id)}</td><td>{row.description || id}</td><td>{score(row.model_brier)}</td><td>{score(row.market_brier)}</td><td>{baselineFor(id)}</td><td>{score(row.model_ece)}</td><td>{score(row.market_ece)}</td><td>{typeof row.n_rows === "number" ? row.n_rows.toLocaleString("en-US") : "Not published"}</td></tr>)}</tbody></table>
       </div>
     </section>
 
@@ -108,17 +113,18 @@ export default function CalibrationPage() {
       <h2 id="limits-h">Limitations</h2>
       <ul>
         <li>Sample and independence: reliability n counts ticks; ticks within a game are not independent, which is why intervals are clustered by game.</li>
-        <li>Scope: reliability bins cover MLB and international soccer only; the pregame verdicts come from one recompute memo dated 2026-09-24.</li>
+        <li>Scope: reliability bins cover MLB and international soccer only; the pregame verdicts come from one recompute memo dated 2026-09-24. In-game checkpoint comparisons for NBA win probability, MLB total runs and soccer win probability are not in the verdict table; they are listed in section B of <a href="https://github.com/neeljshah/court-vision/blob/master/EVIDENCE.md">EVIDENCE.md</a>.</li>
         <li>What this does not establish: a calibrated forecast that trails or matches the market is not a reason to trade against it.</li>
       </ul>
       <h3>Reproduce</h3>
-      <p><code>python scripts/platformkit/analytics_showcase/check_all.py</code></p>
+      <p><code>python scripts/platformkit/analytics_showcase/check_all.py</code> re-checks the committed showcase files on a fresh clone. The pregame rows were computed with <code>python -m scripts.platformkit.eval_gate.dm_recompute_pregame</code>, which needs private data and cannot be rerun from the public repository. The in-play rows also come from private data.</p>
       <h3>Source path</h3>
       <p><code>{CANONICAL_PATH}</code>; <code>webapp/public/data/showcase/calibration_stability.json</code>; <code>docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md</code></p>
       <h3>Quoted on</h3>
       <QuotedOnList artifact="docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md" />
       <QuotedOnList artifact="calibration_stability.json" />
       <h3>Change log</h3>
+      <p>2026-12-22: corrected the soccer baseline, the underpowered rule and the notes on scope and reproduction.</p>
       <p>2026-10-20: rebuilt to the T2 template (verdict table, decomposition, sharpness, coverage; validated palette).</p>
     </section>
     <div className="calibration-receipt"><Receipt sourceArtifact="public/data/showcase/calibration_stability.json" asOf={meta?.asOf || undefined} label="descriptive_only" verdict="descriptive_only" /></div>

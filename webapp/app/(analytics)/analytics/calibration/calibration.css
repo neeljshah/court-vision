@@ -42,8 +42,8 @@
   background: var(--paper-raised); color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; } /* was an unstyled 19px button */
 .cr-inspect:hover { border-color: var(--accent); }
 .cr-series-key { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; }
-.cr-series-key.cr-model { background: var(--accent); }
-.cr-series-key.cr-market { background: var(--signal); }
+.cr-series-key.cr-model { background: var(--series-1); }
+.cr-series-key.cr-market { background: var(--series-2); }
 .cr-empty { margin-top: 20px; padding: 24px; border: 1px dashed var(--rule-strong); border-radius: var(--radius-card); color: var(--ink-3); }
 .calibration-table-wrap { margin-top: 20px; overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }
 .calibration-table { width: 100%; min-width: 760px; border-collapse: collapse; color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -63,3 +63,4 @@ html[data-theme="dark"] .calibration-page { --series-1: #3987e5; --series-2: #d9
 .cal-hist svg { display: block; width: 100%; max-width: 620px; color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; }
 .cr-view { margin-left: auto; }
 .cr-direct { font-family: var(--font-sans); font-size: 12px; fill: var(--ink-2); }
+@media (pointer: coarse) { .cr-toggle button, .cr-controls select { min-height: 44px; } }
