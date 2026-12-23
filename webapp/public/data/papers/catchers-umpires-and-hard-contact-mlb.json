@@ -12,12 +12,12 @@
     "umpires",
     "out-of-zone strike rate",
     "exit velocity",
-    "contact quality",
+    "exit-velocity spread",
     "sample-size floors",
     "descriptive leaderboards",
     "shrinkage"
   ],
-  "abstract": "This note reads three published MLB Statcast-derived leaderboards side by side: catcher and umpire out-of-zone strike rate -- the artifact's 'called/swung-strike rate', which its label says is NOT a called-strike or framing rate (both from mlb_descriptive_leaderboards.json, a fixed 2022-2023 corpus slice, corpus_id statcast_fuller_v1), and batter contact quality measured as the 90th percentile of a batter's recorded exit velocity minus the mean of that same series (atlas_mlb_batters_manifest.json, 2025 season, floor pitches_faced_2025>=300). The catcher leaderboard qualifies 113 catchers at a floor of at least 500 out-of-zone called pitches (catcher_ooz.n_qualified, catcher_ooz.floor); the top rate is Rene Pinto at 31.5 percent (n=3448), the bottom shown is Drew Millas at 21.2 percent (n=585). The umpire leaderboard qualifies 102 umpires (umpire_ooz.n_qualified); the top rate, Randy Rosenberg at 31.4 percent, sits on the smallest listed sample of any umpire, n=506. The batter contact leaderboard covers 485 hitters (n_entries); the largest gap belongs to Brett Harris at 24.6 mph (336 pitches, 102 batted balls), the smallest to Luis Arraez at 14.2 mph on a far larger sample (2393 pitches, 1072 batted balls). A separate artifact (mlb_shrinkage.json) fits its own beta-binomial prior to the same two groups and records a 28.13 percent pooled mean with kappa 834.93 for catchers and 2830.5 for umpires; neither leaderboard publishes a shrunk rate of its own, and each publishes only its top 15 and bottom 15 rows. A separate gate rejected umpire out-of-zone rate as a predictor of game totals. None of these three leaderboards is a forecast input here; they are descriptive rankings with published floors, read alongside the confounds that limit them.",
+  "abstract": "This note reads three published MLB Statcast-derived leaderboards side by side: catcher and umpire out-of-zone strike rate -- the artifact's 'called/swung-strike rate', which its label says is NOT a called-strike or framing rate (both from mlb_descriptive_leaderboards.json, a fixed 2022-2023 corpus slice, corpus_id statcast_fuller_v1), and batter exit-velocity spread measured as the 90th percentile of a batter's recorded exit velocity minus the mean of that same series (atlas_mlb_batters_manifest.json, 2025 season, floor pitches_faced_2025>=300). The catcher leaderboard qualifies 113 catchers at a floor of at least 500 out-of-zone called pitches (catcher_ooz.n_qualified, catcher_ooz.floor); the top rate is Rene Pinto at 31.5 percent (n=3448), the bottom shown is Drew Millas at 21.2 percent (n=585). The umpire leaderboard qualifies 102 umpires (umpire_ooz.n_qualified); the top rate, Randy Rosenberg at 31.4 percent, sits on the smallest listed sample of any umpire, n=506. The batter contact leaderboard covers 485 hitters (n_entries); the largest gap belongs to Brett Harris at 24.6 mph (336 pitches, 102 batted balls), the smallest to Luis Arraez at 14.2 mph on a far larger sample (2393 pitches, 1072 batted balls). A separate artifact (mlb_shrinkage.json) fits its own beta-binomial prior to the same two groups and records a 28.13 percent pooled mean with kappa 834.93 for catchers and 2830.5 for umpires; neither leaderboard publishes a shrunk rate of its own, and each publishes only its top 15 and bottom 15 rows. A separate gate rejected umpire out-of-zone rate as a predictor of game totals. None of these three leaderboards is a forecast input here; they are descriptive rankings with published floors, read alongside the confounds that limit them.",
   "sections": [
     {
       "id": "question",
@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "A rate leaderboard ranks entities that cleared a fixed number of recorded events by their rate in one closed historical window. This note reads three such leaderboards: catcher and umpire out-of-zone strike rate (catcher_ooz and umpire_ooz in mlb_descriptive_leaderboards.json), and batter contact quality measured as p90 minus mean recorded exit velocity (atlas_mlb_batters_manifest.json). All three carry a published minimum-sample floor, and this note asks what each rate measures, what it confounds, why its floor exists, and why sitting at the top or bottom of one describes a fixed window rather than forecasting anything."
+          "text": "A rate leaderboard ranks entities that cleared a fixed number of recorded events by their rate in one closed historical window. This note reads three such leaderboards: catcher and umpire out-of-zone strike rate (catcher_ooz and umpire_ooz in mlb_descriptive_leaderboards.json), and batter exit-velocity spread measured as p90 minus mean recorded exit velocity (atlas_mlb_batters_manifest.json). All three carry a published minimum-sample floor, and this note asks what each rate measures, what it confounds, why its floor exists, and why sitting at the top or bottom of one describes a fixed window rather than forecasting anything."
         },
         {
           "type": "p",
@@ -47,7 +47,7 @@
         },
         {
           "type": "p",
-          "text": "Catcher out-of-zone strike rate qualifies 113 catchers at a floor of at least 500 out-of-zone called pitches (catcher_ooz.n_qualified, catcher_ooz.floor = 'n_ooz_called>=500'). Umpire out-of-zone strike rate qualifies 102 umpires (umpire_ooz.n_qualified); the source publishes no separate floor for this group, though the smallest listed sample, Randy Rosenberg at n=506, sits close to the catcher group's 500-pitch threshold -- consistent with, but not confirmed as, the same floor. Batter contact quality qualifies 485 batters at a floor of at least 300 pitches faced in 2025 (entries[].floors = 'pitches_faced_2025>=300 (yields 485/671 batters)'). Neither out-of-zone group publishes a full table: the artifact lists 15 top and 15 bottom rows each (catcher_ooz.top, catcher_ooz.bottom, umpire_ooz.top, umpire_ooz.bottom), so 83 of the 113 catchers and 72 of the 102 umpires are counted in n_qualified and never named."
+          "text": "Catcher out-of-zone strike rate qualifies 113 catchers at a floor of at least 500 out-of-zone called pitches (catcher_ooz.n_qualified, catcher_ooz.floor = 'n_ooz_called>=500'). Umpire out-of-zone strike rate qualifies 102 umpires (umpire_ooz.n_qualified); the source publishes no separate floor for this group, though the smallest listed sample, Randy Rosenberg at n=506, sits close to the catcher group's 500-pitch threshold -- consistent with, but not confirmed as, the same floor. Batter exit-velocity spread qualifies 485 batters at a floor of at least 300 pitches faced in 2025 (entries[].floors = 'pitches_faced_2025>=300 (yields 485/671 batters)'). Neither out-of-zone group publishes a full table: the artifact lists 15 top and 15 bottom rows each (catcher_ooz.top, catcher_ooz.bottom, umpire_ooz.top, umpire_ooz.bottom), so 83 of the 113 catchers and 72 of the 102 umpires are counted in n_qualified and never named."
         }
       ]
     },
@@ -256,7 +256,7 @@
         },
         {
           "type": "table",
-          "caption": "Batter contact quality: p90 minus mean exit velocity (n=485 eligible, floor pitches_faced_2025>=300)",
+          "caption": "Batter exit-velocity spread: p90 minus mean exit velocity (n=485 eligible, floor pitches_faced_2025>=300)",
           "columns": [
             "Batter",
             "P90 minus mean (mph)",
@@ -562,7 +562,7 @@
     "Season mixing: the catcher and umpire leaderboards mix all 2022 and 2023 games into one rate per entity, and the umpire cut's own corpus_id differs from the top-level observation_window.corpus_id in a way the source does not document.",
     "Floors: the published floors differ across the three leaderboards and are event-count floors, not variance-based floors; a batter can clear the pitches-faced floor while still having a recorded batted-ball sample under 100.",
     "Not a forecast input: the umpire out-of-zone rate was tested directly as a predictor of game totals and rejected, and no equivalent forward test is published for the catcher or batter-contact leaderboards.",
-    "No shrinkage for batter contact: the batter contact-quality leaderboard is not covered by this site's shrinkage artifact, so no small-sample-adjusted version of the p90-minus-mean gap is available."
+    "No shrinkage for batter contact: the batter exit-velocity-spread leaderboard is not covered by this site's shrinkage artifact, so no small-sample-adjusted version of the p90-minus-mean gap is available."
   ],
   "related": [
     {

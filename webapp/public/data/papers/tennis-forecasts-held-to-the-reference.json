@@ -1,7 +1,7 @@
 {
   "slug": "tennis-forecasts-held-to-the-reference",
   "title": "Held-Out Brier, Diebold-Mariano, and the Myths That Did Not Survive",
-  "subtitle": "Tennis forecasts tested against their own reference model, not the market close, plus three preregistered beliefs that came back null",
+  "subtitle": "Tennis forecasts tested against their own reference model, not the market close, plus three tested beliefs that came back null",
   "authors": [
     "CourtVision research"
   ],
@@ -12,10 +12,10 @@
     "held-out Brier",
     "Diebold-Mariano",
     "cross-corpus replication",
-    "preregistered null",
+    "null result",
     "calibration"
   ],
-  "abstract": "CourtVision publishes two tennis calibration receipts and one preregistered myth scoreboard, and this paper reads all three straight -- including one correction the title itself needs. Neither tennis_showcase.json block used here compares a forecast to the devigged market close: both pregame_prior_cross_corpus and ingame_surface_context mark vs_close as UNPROVEN. So what follows is a held-out Brier comparison between two of CourtVision's own model variants, tested with a cluster-robust Diebold-Mariano loss-differential test, never a market claim. In the pregame cross-corpus test, a state-time prior fit on one tour and held out on the other beats a plain state-diff baseline in both directions: base Brier 0.1698 falls to prior Brier 0.1597 on 40516 held-out states (brier_delta 0.01005, published as base minus prior, dm_p 0.0), and base Brier 0.1550 falls to prior Brier 0.1432 on 14559 held-out states (brier_delta 0.01184, dm_p 0.0). In the in-game test the opposite happens: a surface-specific hold prior does not beat a surface-blind baseline on either tour across three folds each (pooled ATP delta +0.000121, pooled WTA delta +0.002492), and the artifact's own verdict is REJECT. Separately, tennis_grain_and_myths.json confirms point-to-point momentum (n=456383, effect 0.0216) but returns NULL_LOCAL for post-break hold rate at the game grain (n=21208, corroborated on two split halves) and for two tiebreak beliefs (skill persistence, n=206; serve order, n=1281). In the same file altitude is CONFIRMED_LOCAL with two further rows whose verdict reads REPLICATED; long travel is CONFIRMED_LOCAL with no replication row. Every null below is reported as a result, not a gap.",
+  "abstract": "CourtVision publishes two tennis calibration receipts and one myth scoreboard, and this paper reads all three straight -- including one correction the title itself needs. Neither tennis_showcase.json block used here compares a forecast to the devigged market close: both pregame_prior_cross_corpus and ingame_surface_context mark vs_close as UNPROVEN. So what follows is a held-out Brier comparison between two of CourtVision's own model variants, tested with a cluster-robust Diebold-Mariano loss-differential test, never a market claim. In the pregame cross-corpus test, a state-time prior fit on one tour and held out on the other beats a plain state-diff baseline in both directions: base Brier 0.1698 falls to prior Brier 0.1597 on 40516 held-out states (brier_delta 0.01005, published as base minus prior, dm_p 0.0), and base Brier 0.1550 falls to prior Brier 0.1432 on 14559 held-out states (brier_delta 0.01184, dm_p 0.0). In the in-game test the opposite happens: a surface-specific hold prior does not beat a surface-blind baseline on either tour across three folds each (pooled ATP delta +0.000121, pooled WTA delta +0.002492), and the artifact's own verdict is REJECT. Separately, tennis_grain_and_myths.json confirms point-to-point momentum (n=456383, effect 0.0216) but returns NULL_LOCAL for post-break hold rate at the game grain (n=21208, corroborated on two split halves) and for two tiebreak beliefs (skill persistence, n=206; serve order, n=1281). In the same file altitude is CONFIRMED_LOCAL with two further rows whose verdict reads REPLICATED; long travel is CONFIRMED_LOCAL with no replication row. Every null below is reported as a result, not a gap.",
   "sections": [
     {
       "id": "question",
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Two of CourtVision's published tennis receipts run a held-out Brier comparison alongside a Diebold-Mariano (DM) significance test. pregame_prior_cross_corpus asks whether a state-time prior fit on one tour's matches still beats a simple baseline when it is evaluated on the other tour's held-out states. ingame_surface_context asks a narrower question: does telling that same style of model which surface a match is on improve it over not telling it. A third receipt, tennis_grain_and_myths.json, tests three specific tennis beliefs against preregistered, leak-free verdicts: that momentum from the last point carries into the next game-level state, that some players have a persistent tiebreak-clutch skill, and that serving first in a tiebreak matters."
+          "text": "Two of CourtVision's published tennis receipts run a held-out Brier comparison alongside a Diebold-Mariano (DM) significance test. pregame_prior_cross_corpus asks whether a state-time prior fit on one tour's matches still beats a simple baseline when it is evaluated on the other tour's held-out states. ingame_surface_context asks a narrower question: does telling that same style of model which surface a match is on improve it over not telling it. A third receipt, tennis_grain_and_myths.json, tests three specific tennis beliefs against leak-free verdicts: that momentum from the last point carries into the next game-level state, that some players have a persistent tiebreak-clutch skill, and that serving first in a tiebreak matters."
         },
         {
           "type": "p",
@@ -212,11 +212,11 @@
         },
         {
           "type": "p",
-          "text": "tennis_grain_and_myths.json runs three preregistered story lines through the same discipline: state a hypothesis, test it against a leak-free local baseline, and record CONFIRMED_LOCAL, NULL_LOCAL or REPLICATED without editing the verdict afterward. Momentum survives at the smallest grain and dies at a larger one. Point-to-point momentum is CONFIRMED_LOCAL on 456383 point-level observations (effect 0.0216, corpus slam_points_2011_2015), but whether a player holds serve after breaking, the same idea one game-state larger, is NULL_LOCAL on 21208 states (effect 0.0051), and stays NULL_LOCAL on both halves of a split-half check (10522 states, effect 0.0067; 10686 states, effect 0.0036). Two tiebreak beliefs are tested the same way and both come back null: persistent tiebreak-clutch skill is NULL_LOCAL on 206 players (effect 0.0745), and a serve-order advantage in the breaker is NULL_LOCAL on 1281 points (effect 0.0035)."
+          "text": "tennis_grain_and_myths.json runs three story lines through the same discipline: state a hypothesis, test it against a leak-free local baseline, and record CONFIRMED_LOCAL, NULL_LOCAL or REPLICATED without editing the verdict afterward. The source file calls these tests preregistered, but this page links no pre-registration file for them, so read them as exploratory. Momentum survives at the smallest grain and dies at a larger one. Point-to-point momentum is CONFIRMED_LOCAL on 456383 point-level observations (effect 0.0216, corpus slam_points_2011_2015), but whether a player holds serve after breaking, the same idea one game-state larger, is NULL_LOCAL on 21208 states (effect 0.0051), and stays NULL_LOCAL on both halves of a split-half check (10522 states, effect 0.0067; 10686 states, effect 0.0036). Two tiebreak beliefs are tested the same way and both come back null: persistent tiebreak-clutch skill is NULL_LOCAL on 206 players (effect 0.0745), and a serve-order advantage in the breaker is NULL_LOCAL on 1281 points (effect 0.0035)."
         },
         {
           "type": "table",
-          "caption": "Preregistered momentum and tiebreak tests (tennis_grain_and_myths.json, stories momentum_grain and tiebreak_myths)",
+          "caption": "Momentum and tiebreak tests (tennis_grain_and_myths.json, stories momentum_grain and tiebreak_myths)",
           "columns": [
             "Hypothesis",
             "Verdict",
@@ -272,7 +272,7 @@
         },
         {
           "type": "p",
-          "text": "A null verdict here is not a missing result. Each null row cleared the same preregistered leak-free gate the confirmed rows did; the post-break-hold-rate null was specifically re-checked on two disjoint split halves to rule out a one-off fluctuation, and it held null on both. That is what a preregistered test is for: it can say no as readily as yes. The file's own confounds field calls CONFIRMED and NULL verdicts alike descriptive accuracy findings (tennis_grain_and_myths.json confounds)."
+          "text": "A null verdict here is not a missing result. Each null row cleared the same leak-free gate the confirmed rows did; the post-break-hold-rate null was specifically re-checked on two disjoint split halves to rule out a one-off fluctuation, and it held null on both. That is what a test is for: it can say no as readily as yes. The file's own confounds field calls CONFIRMED and NULL verdicts alike descriptive accuracy findings (tennis_grain_and_myths.json confounds)."
         },
         {
           "type": "p",
@@ -306,7 +306,7 @@
             "Neither tennis_showcase.json block compares any model to the devigged market close; vs_close is explicitly UNPROVEN in both, so nothing in this paper is a market comparison.",
             "The artifact publishes dm_p but not the underlying Diebold-Mariano statistic in either tennis_showcase.json block, so this paper's DM math block describes the test's construction from the artifact's own caveat text, not a reproducible statistic value.",
             "The pregame cross-corpus test has exactly two held-out directions, one per tour cross-trained on the other; it is not a k-fold cross-validation averaged over many random splits.",
-            "The in-game surface REJECT rests on three folds per tour, a real preregistered verdict but a smaller fold count than some of CourtVision's other in-game screens.",
+            "The in-game surface REJECT rests on three folds per tour, a real verdict but a smaller fold count than some of CourtVision's other in-game screens.",
             "post_break_hold_rate's split-half check corroborates the same null on two halves of one corpus, not on a fully independent second corpus.",
             "tiebreak_skill_persistence_partial (n=206 players) and tiebreak_serve_order_win_rate (n=1281 points) are measured on different unit types and different corpora, so the two null tiebreak verdicts are not directly comparable in power to each other.",
             "tennis_surface_transfer.json's per-player clay/hard and grass splits are a separate, purely descriptive exercise with no Brier or DM test, and are not part of the held-out comparisons reported in this paper."
@@ -404,7 +404,7 @@
     "Neither tennis_showcase.json block compares any model to the devigged market close; vs_close is explicitly UNPROVEN in both, so nothing in this paper is a market comparison.",
     "The artifact publishes dm_p but not the underlying Diebold-Mariano statistic in either tennis_showcase.json block, so this paper's DM math block describes the test's construction from the artifact's own caveat text, not a reproducible statistic value.",
     "The pregame cross-corpus test has exactly two held-out directions, one per tour cross-trained on the other; it is not a k-fold cross-validation averaged over many random splits.",
-    "The in-game surface REJECT rests on three folds per tour, a real preregistered verdict but a smaller fold count than some of CourtVision's other in-game screens.",
+    "The in-game surface REJECT rests on three folds per tour, a real verdict but a smaller fold count than some of CourtVision's other in-game screens.",
     "post_break_hold_rate's split-half check corroborates the same null on two halves of one corpus, not on a fully independent second corpus.",
     "tiebreak_skill_persistence_partial (n=206 players) and tiebreak_serve_order_win_rate (n=1281 points) are measured on different unit types and different corpora, so the two null tiebreak verdicts are not directly comparable in power to each other.",
     "tennis_surface_transfer.json's per-player clay/hard and grass splits are a separate, purely descriptive exercise with no Brier or DM test, and are not part of the held-out comparisons reported in this paper."
