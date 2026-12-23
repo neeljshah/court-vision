@@ -11,6 +11,7 @@ import {
 } from "@/lib/api";
 import { Unavailable } from "@/components/p6/Primitives";
 import { GameCard } from "./GameCard";
+import { sharedProbIds } from "@/components/games_depth/noPick";
 import { GAME_SPORTS, sportLabel, matchSlateGame } from "./card-utils";
 import { SlateAgeBar } from "./SlateAgeBar";
 import { Panel, PanelHead } from "@/components/ui/terminal";
@@ -225,6 +226,7 @@ function SportSlate({
         </p>
       );
     } else {
+      const shared = sharedProbIds(preds);
       body = (
         <div className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 xl:grid-cols-3">
           {preds.map((rec) => (
@@ -233,6 +235,7 @@ function SportSlate({
               sport={sport}
               rec={rec}
               edge={edges[rec.game_id] ?? null}
+              sharedProbs={shared.has(rec.game_id)}
               slateGame={matchSlateGame(slate, rec)}
               detailPublished={
                 !isSnapshotMode ||

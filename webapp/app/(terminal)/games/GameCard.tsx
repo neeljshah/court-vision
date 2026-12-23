@@ -45,6 +45,7 @@ export function GameCard({
   edge,
   slateGame,
   detailPublished = true,
+  sharedProbs = false,
 }: {
   sport: string;
   rec: PredictRecord;
@@ -55,8 +56,10 @@ export function GameCard({
   slateGame?: SlateGame | null;
   /** Snapshot exports list only pre-rendered game-detail routes. */
   detailPublished?: boolean;
+  /** A game between other teams on this board has the same probabilities. */
+  sharedProbs?: boolean;
 }) {
-  const pick = coherentPick(rec);
+  const pick = coherentPick(rec, sharedProbs);
   const markets = keyMarkets(rec, 3);
   const chip = bestBetChip(edge);
   const decisionUnavailable = chip.decision === "unavailable";
@@ -135,14 +138,11 @@ export function GameCard({
             />
           </span>
           <span className="flex items-baseline gap-1.5">
-            <span className="text-sm font-semibold text-foreground">
-              {pick.teamLabel}
-            </span>
-            <Num className="text-xs text-muted-foreground">
-              {pick.prob != null ? fmtPct(pick.prob, false) : "--"}
-            </Num>
+            <span className="text-sm font-semibold text-foreground">{pick.teamLabel}</span>
+            {pick.note ? null : <Num className="text-xs text-muted-foreground">{pick.prob != null ? fmtPct(pick.prob, false) : "--"}</Num>}
           </span>
         </div>
+        {pick.note ? <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{pick.note}</p> : null}
       </div>
 
       {/* ------------------------------------------------------------------ */}
@@ -266,9 +266,7 @@ export function GameCard({
           className="font-data text-[10px] text-faint transition-colors group-hover:text-muted-foreground"
           aria-hidden
         >
-          {detailPublished
-            ? "open game \u2192"
-            : "detail not published"}
+          {detailPublished ? "open game \u2192" : "detail not published"}
         </span>
       </div>
     </>

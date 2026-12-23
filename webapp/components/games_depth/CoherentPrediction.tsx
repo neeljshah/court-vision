@@ -16,6 +16,7 @@ import type { Report } from "@/lib/api";
 import { ProvenanceBadge, UncertaintyBar, InfoTip } from "@/components/depth";
 import { Panel, PanelHead } from "@/components/ui/terminal";
 import { isSnapshotMode } from "@/lib/fetchHonest";
+import { NO_TEAM_PICK, noPickNote } from "./noPick";
 
 export interface CoherentPredictionProps {
   report: Report | null;
@@ -37,6 +38,8 @@ function engineLabel(sport: string): string {
 interface HeadlinePick {
   label: string;
   prob: number | null;
+  /** Set when the probabilities name no side, and says why. */
+  note?: string;
 }
 
 // The coherent headline pick: highest-probability side of the pregame anchor.
@@ -46,6 +49,8 @@ function headlinePick(report: Report | null): HeadlinePick {
   const home = pg?.home;
   const away = pg?.away;
   if (!probs) return { label: "prediction", prob: null };
+  const note = noPickNote(probs);
+  if (note) return { label: NO_TEAM_PICK, prob: null, note };
   const entries = Object.entries(probs).filter(
     ([, v]) => typeof v === "number" && Number.isFinite(v)
   ) as Array<[string, number]>;
@@ -98,7 +103,11 @@ export function CoherentPrediction({
       <div className="p-3">
         <div className="mb-2 text-sm font-medium text-foreground">{pick.label}</div>
 
-        <UncertaintyBar prob={pick.prob} label="P(pick)" />
+        {pick.note ? (
+          <p className="text-xs leading-relaxed text-muted-foreground">{pick.note}</p>
+        ) : (
+          <UncertaintyBar prob={pick.prob} label="P(pick)" />
+        )}
 
         <div className="mt-3 flex items-center justify-between border-t border-border pt-2">
           {/* The published records carry no model field, so the snapshot names no engine. */}

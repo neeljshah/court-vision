@@ -122,6 +122,16 @@ describe("CoherentPrediction -- the one coherent pick", () => {
     expect(screen.getByText("--")).toBeInTheDocument();
   });
 
+  it("names no team when the top probability is tied", () => {
+    const r = report({
+      pregame: { home: "Hull City", away: "Manchester United", model_probs: { home_ml: 0.3625, away_ml: 0.3625, draw: 0.2751 } },
+    });
+    render(<CoherentPrediction report={r} sport="soccer" />);
+    expect(screen.getByText("no team pick")).toBeInTheDocument();
+    expect(screen.queryByText("Hull City")).toBeNull();
+    expect(screen.getByText(/home 36\.3%, away 36\.3%, draw 27\.5%/)).toBeInTheDocument();
+  });
+
   it("renders without crashing on a null report (no fabricated number)", () => {
     const { container } = render(
       <CoherentPrediction report={null} sport="tennis" />,

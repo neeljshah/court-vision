@@ -9,6 +9,7 @@
 
 import type { PredictRecord, BestBet, GameEdge } from "@/lib/p5api";
 import type { Slate, SlateGame } from "@/lib/board";
+import { NO_TEAM_PICK, noPickNote } from "@/components/games_depth/noPick";
 
 // The single coherent headline pick for a card: the highest-probability side of
 // the anchor (moneyline) market, in probability terms only. No $.
@@ -16,6 +17,7 @@ export interface CoherentPick {
   side: string; // "home" | "away" | "draw"
   teamLabel: string; // the team name for that side (or the raw side key)
   prob: number | null; // P(side) in [0,1], or null if not present
+  note?: string; // set when the probabilities name no side, and says why
 }
 
 // A reported tier + units stake, reported no selection, or unavailable data.
@@ -26,9 +28,12 @@ export interface BestBetChip {
   market: string | null; // e.g. "moneyline home"
 }
 
-/** The coherent headline pick from the pregame anchor probabilities. */
-export function coherentPick(rec: PredictRecord): CoherentPick {
+/** The coherent headline pick from the pregame anchor probabilities. `shared`: a game between
+ * other teams on the same board carries the same probabilities. */
+export function coherentPick(rec: PredictRecord, shared = false): CoherentPick {
   const probs = rec.pregame_probs || {};
+  const note = noPickNote(probs, shared);
+  if (note) return { side: "none", teamLabel: NO_TEAM_PICK, prob: null, note };
   // Anchor on the moneyline tri(home_ml / away_ml / draw); fall back to the
   // single largest probability key. Never invent a probability.
   const entries = Object.entries(probs).filter(
