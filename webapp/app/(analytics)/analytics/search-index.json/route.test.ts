@@ -13,6 +13,8 @@ describe("search-index.json", () => {
     for (const page of REQUIRED_PAGES) expect(hrefs.has(page), page).toBe(true);
     expect(records.filter((record) => record.type === "page").map((record) => record.title)).toEqual(expect.arrayContaining(["Calibration reliability", "Retraction record", "Paper record"]));
     for (const paper of loadPapers()) expect(hrefs.has(`/analytics/papers/${paper.slug}`), paper.slug).toBe(true);
+    expect(records.filter((record) => record.href.startsWith("/analytics/explainers/")).length).toBeGreaterThanOrEqual(15);
+    expect(records.filter((record) => record.title === "About CourtVision")).toHaveLength(1);
     expect(records.filter((record) => record.href.startsWith("/analytics/findings/")).length).toBeGreaterThanOrEqual(16);
     for (const record of records) expect(resolveRedirect(record.href), `${record.id} -> ${record.href}`).toBeNull();
     expect(hrefs.has("/analytics")).toBe(false);

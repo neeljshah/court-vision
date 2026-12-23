@@ -13,7 +13,12 @@ export type Insight = { title?: string; headline_insight?: string; what_it_means
 export type Out = Record<string, unknown>;
 const readJson = <T,>(path: string): T | null => { try { return JSON.parse(readFileSync(path, "utf-8")) as T; } catch { return null; } };
 const manifest = () => readJson<{ modules: Mod[] }>(join(data, "showcase", "site_manifest.json"));
-const subtitle = (mod: Mod, insight: Insight | null) => mod.one_line?.trim() && !/^descriptive_only$/i.test(mod.one_line) ? mod.one_line : insight?.headline_insight?.trim() || "";
+// Prefer the insight headline when one_line is only the descriptive flag or was cut off with "...".
+const subtitle = (mod: Mod, insight: Insight | null) => {
+  const line = mod.one_line?.trim() || "";
+  const flag = /^descriptive[ _-]?only\.?$/i.test(line);
+  return line && !flag && !line.endsWith("...") ? line : insight?.headline_insight?.trim() || (flag ? "" : line);
+};
 export function generateStaticParams() { return (manifest()?.modules || []).map(mod => ({ id: mod.id })); }
 export function generateMetadata({ params }: { params: { id: string } }): Metadata {
   const mod = manifest()?.modules.find(item => item.id === params.id);

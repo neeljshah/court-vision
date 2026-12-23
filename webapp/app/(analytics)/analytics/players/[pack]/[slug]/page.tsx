@@ -41,7 +41,7 @@ const PACKS: Pack[] = [
   { slug: "nba_teams", manifest: "atlas_nba_teams_manifest.json", label: "NBA teams", sport: "NBA", noun: "measured team rates", related: ["home_away_anatomy", "blowout_dynamics", "on_off_showcase"] },
   { slug: "mlb_batters", manifest: "atlas_mlb_batters_manifest.json", label: "MLB batters", sport: "MLB", noun: "measured plate-discipline and contact rates", related: ["statcast_showcase", "mlb_velo_bands"] },
   { slug: "mlb_pitch", manifest: "atlas_mlb_pitch_manifest.json", label: "MLB pitch types", sport: "MLB", noun: "measured pitch-level distributions", related: ["pitch_sequencing", "mlb_count_leverage"] },
-  { slug: "soccer", manifest: "atlas_soccer_manifest.json", label: "Soccer teams", sport: "Soccer", noun: "measured recent-form rates", related: ["soccer_form_stability", "soccer_calibration_pack"] },
+  { slug: "soccer", manifest: "atlas_soccer_manifest.json", label: "Soccer teams", sport: "Soccer", noun: "measured trailing-match rates", related: ["soccer_form_stability", "soccer_calibration_pack"] },
   { slug: "tennis", manifest: "atlas_tennis_manifest.json", label: "Tennis players", sport: "Tennis", noun: "measured surface win rates", related: ["tennis_surface_transfer", "tennis_showcase"] },
   { slug: "calibration", manifest: "atlas_calibration_manifest.json", label: "Calibration checkpoints", sport: "Cross-sport", noun: "measured calibration checkpoints", related: ["state_conditioned_calibration", "calibration_over_time"] },
 ];
