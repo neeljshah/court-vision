@@ -5,7 +5,7 @@
   "one_liner": "Salvador Perez had 871 rows with recorded exit velocity from 2,233 pitches seen -- one of the highest ratios of recorded exit-velocity rows to pitches among the hitters profiled here.",
   "three_things": [
     "871 rows with recorded exit velocity from 2,233 pitches seen.",
-    "Pitchers stayed out of the zone at a 46.4 percent rate and he swung anyway.",
+    "Only 46.4 percent of the classified pitches he saw were in the rulebook zone, against a 50.8 percent median for the 485 batters in this pull.",
     "Estimated wOBA on contact of .356 at 84.1 mph average exit velocity."
   ],
   "context_note": "Descriptive only, from a single 2025 Statcast pull (pitches_faced_2025>=300 floor, 485 of 671 batters). Exit-velocity figures use rows with recorded exit velocity. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model: it says nothing about walks, strikeouts, or actual results. This pull carries no swing/miss or launch-angle column, so there is no whiff rate and no barrel profile here. Not park-, role-, or opponent-adjusted, and not a prediction. The comparison of recorded exit-velocity rows to pitches is scoped to the hitters with insight files in this set, and the ratio is computed from two manifest fields, not read from one.",

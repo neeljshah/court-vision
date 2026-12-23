@@ -2,7 +2,7 @@
  "slug": "novak_djokovic_atp",
  "pack": "tennis",
  "display_name": "Novak Djokovic (ATP)",
- "one_liner": "Djokovic's grass_wr_career 0.9167 is the highest surface win rate of any player in this set.",
+ "one_liner": "Djokovic's career grass-court win rate of 0.9167 is the highest career surface win rate of any player in this set.",
  "three_things": [
   "Nearly surface-agnostic: career win rates of 0.9167 on grass, 0.8632 on hard, 0.8226 on clay.",
   "Recent form holds up strongly: hard_wr_recent 0.8404 and clay_wr_recent 0.7872.",

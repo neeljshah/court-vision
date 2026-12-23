@@ -6,7 +6,7 @@
   "three_things": [
     "LeBron James leads the team in total minutes (6,940.9) and posts a 40.5 combined PRA-per-36 rate.",
     "The team scored 116.3 points per game in the latest season of the sample.",
-    "The pace proxy is a middle-of-the-pack 99.8."
+    "The pace proxy is 99.8, eighth-slowest of the 30 teams."
   ],
   "context_note": "The 'top contributor' is the player with the most total minutes for the team across the sample, not necessarily the best or highest-scoring player. PRA-per-36 sums points, rebounds, and assists per 36 minutes and is a raw box rate, not an impact metric. ppg_latest_season is a single-season team average while the rest of the sample spans three seasons; pace_proxy is a proxy, not official possession-based pace. The manifest is descriptive_only with no schedule or opponent adjustment.",
   "cited": [
