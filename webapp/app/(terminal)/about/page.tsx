@@ -52,7 +52,8 @@ export default function AboutPage() {
           CourtVision makes probability forecasts for NBA, MLB, soccer and tennis games, before
           and during play. It scores them out of sample with the{" "}
           <Term id="brier">Brier score</Term>: against the devigged closing price before a game,
-          and against the live market during it. The goal is calibration: a 60% forecast should
+          and, for MLB, international soccer and NBA, against the live market during it, where the
+          model is behind or the sample is too small to tell. The goal is calibration: a 60% forecast should
           come true about 60% of the time. Each headline forecast score carries an as-of date, a
           source file and a verdict word taken from the{" "}
           <a href={githubDoc("docs/JOB_EVIDENCE_PACKET.md")} className={A}>evidence packet</a>.

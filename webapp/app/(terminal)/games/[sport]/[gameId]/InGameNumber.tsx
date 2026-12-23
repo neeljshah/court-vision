@@ -178,9 +178,10 @@ export function InGameNumber({
         ) : null}
 
         <p className="mt-3 border-t border-border pt-2 font-data text-[10px] leading-relaxed text-faint">
-          Calibration, not a market edge. Updating on the score improves accuracy over
-          a fixed pregame forecast. It does not beat the market: measured against live
-          Kalshi prices, the in-game models are behind. No $ claimed.
+          Calibration, not a market edge. In past tests, updating on the score improved
+          accuracy over a fixed pregame forecast (NBA and MLB). It does not beat the market:
+          against live Kalshi prices the in-game models were behind (MLB and international
+          soccer). No $ claimed.
         </p>
       </div>
     </Panel>

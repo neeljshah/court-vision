@@ -200,8 +200,8 @@ export async function GET() {
       edge_claimed: false,
       honest_note:
         "Every row is a CALIBRATION verdict from the leak-free gate. A REJECT is " +
-        "a SUCCESS (markets are efficient). The lone SHIP (soccer corners) is a " +
-        "calibration survivor, not a market edge -- vs_close is UNPROVEN. No $.",
+        "a SUCCESS (markets are efficient). One signal (soccer corners) is a " +
+        "calibration survivor, not shipped and not a market edge -- vs_close is UNPROVEN. No $.",
     },
     { headers: { "cache-control": "no-store" } },
   );

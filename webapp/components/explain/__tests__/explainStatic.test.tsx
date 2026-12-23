@@ -1,5 +1,5 @@
-// Static build (NEXT_PUBLIC_DATA_MODE=snapshot): no live-endpoint pills, no loader text, the parity
-// pointer line instead; the reworded how-it-works copy.
+// Static build (NEXT_PUBLIC_DATA_MODE=snapshot): no live-endpoint pills, no loader text, no parity
+// pointer; the reworded how-it-works copy.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
@@ -30,12 +30,12 @@ describe("how-it-works on the static build", () => {
     expect(screen.getByRole("link", { name: "Inspect Desk health" })).toHaveAttribute("href", "/desk/health");
   });
 
-  it("hides the status pills and shows the parity pointer", async () => {
+  it("hides the status pills and points to no parity status", async () => {
     const m = await load();
     const { container } = render(<><m.WhatAmILookingAt /><m.SelfImproveExplainer /><m.LiveExample /></>);
     expect(container.textContent).not.toMatch(/status unknown/i);
     expect(container.textContent).not.toContain("Loading a soccer example");
-    expect(screen.getByTestId("parity-static").textContent).toBe("Parity status is shown on the Desk health page with its as-of date.");
+    expect(container.textContent).not.toMatch(/parity/i); // no published page carries a parity status
   });
 
   it("carries the reworded yardstick, signals and controls copy", async () => {

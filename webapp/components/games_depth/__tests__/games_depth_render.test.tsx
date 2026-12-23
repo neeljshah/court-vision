@@ -173,7 +173,7 @@ describe("GameMarketSurface -- full surface, NO price/$ column", () => {
 
   it("renders the market count in the heading", () => {
     render(<GameMarketSurface report={report()} sport="nba" />);
-    expect(screen.getByText(/full market surface \(2\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/market prices captured \(2\)/i)).toBeInTheDocument();
   });
 
   it("renders an honest '--' for a market with a missing devigged prob", () => {
@@ -200,7 +200,7 @@ describe("GameMarketSurface -- full surface, NO price/$ column", () => {
 
   it("renders an honest empty state when there are no markets", () => {
     render(<GameMarketSurface report={report({ markets: [] })} sport="nba" />);
-    expect(screen.getByText(/full market surface \(0\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/market prices captured \(0\)/i)).toBeInTheDocument();
     expect(
       screen.getByText(/No market surface available/i),
     ).toBeInTheDocument();

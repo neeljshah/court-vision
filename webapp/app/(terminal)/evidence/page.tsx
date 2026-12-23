@@ -29,7 +29,9 @@ export default function EvidencePage() {
           Evidence
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          {index.claimCount} claims, each backed by a cited artifact. No dollar
+          CourtVision forecasts NBA, MLB, soccer and tennis games and scores itself
+          against market prices. These {index.claimCount} pages say what was built or
+          measured, how, and which file it comes from. No dollar
           edge, ROI, or bankroll result is claimed anywhere on this page --
           calibration and engineering evidence only.
         </p>

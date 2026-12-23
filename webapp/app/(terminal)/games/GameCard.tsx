@@ -110,7 +110,7 @@ export function GameCard({
             <span
               className={cn(
                 "border px-1.5 py-px font-data text-[10px] font-bold uppercase tracking-wider",
-                rec.leak_guard.in_sample ? "border-danger text-down" : "border-success text-up",
+                rec.leak_guard.in_sample ? "border-danger text-down" : "border-border text-muted-foreground",
               )}
             >
               {rec.leak_guard.in_sample ? "in-sample" : "leak-free"}

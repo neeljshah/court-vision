@@ -15,6 +15,7 @@ import * as React from "react";
 import type { Report } from "@/lib/api";
 import { ProvenanceBadge, UncertaintyBar, InfoTip } from "@/components/depth";
 import { Panel, PanelHead } from "@/components/ui/terminal";
+import { isSnapshotMode } from "@/lib/fetchHonest";
 
 export interface CoherentPredictionProps {
   report: Report | null;
@@ -84,7 +85,7 @@ export function CoherentPrediction({
               <span
                 className={
                   "border px-1.5 py-px font-data text-[10px] font-bold uppercase tracking-wider " +
-                  (leak.in_sample ? "border-danger text-down" : "border-success text-up")
+                  (leak.in_sample ? "border-danger text-down" : "border-border text-muted-foreground")
                 }
               >
                 {leak.in_sample ? "in-sample" : "leak-free"}
@@ -100,7 +101,12 @@ export function CoherentPrediction({
         <UncertaintyBar prob={pick.prob} label="P(pick)" />
 
         <div className="mt-3 flex items-center justify-between border-t border-border pt-2">
-          <ProvenanceBadge model={engineLabel(sport)} phase="pregame" />
+          {/* The published records carry no model field, so the snapshot names no engine. */}
+          {isSnapshotMode ? (
+            <span className="font-data text-[10px] text-faint">pregame forecast</span>
+          ) : (
+            <ProvenanceBadge model={engineLabel(sport)} phase="pregame" />
+          )}
           <span className="font-data text-[10px] text-faint">
             vs-close UNPROVEN
           </span>

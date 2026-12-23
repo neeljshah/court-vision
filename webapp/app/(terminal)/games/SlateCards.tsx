@@ -103,7 +103,8 @@ export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: Pub
     };
 
     runOnce();
-    const id = setInterval(runOnce, SLATE_POLL_MS);
+    // The published snapshot never changes: read it once.
+    const id = isSnapshotMode ? undefined : setInterval(runOnce, SLATE_POLL_MS);
     return () => {
       cancelled = true;
       clearInterval(id);

@@ -54,6 +54,8 @@ function needsPrivateEngine(command: string): boolean {
 // A markdown horizontal rule: a block of only --- / *** / ___ (>=3).
 const isHr = (b: string) => /^([-*_])\1{2,}$/.test(b.trim());
 
+const LIST_MARKERS = [/^[-*] /, /^\d{1,2}\. /];
+
 function Prose({ md }: { md: string }) {
   const blocks = md
     .split(/\n{2,}/)
@@ -63,15 +65,20 @@ function Prose({ md }: { md: string }) {
     <div className="prose-console text-sm text-muted-foreground">
       {blocks.map((b, i) => {
         if (isHr(b)) return <hr key={i} />;
-        const lines = b.split("\n");
-        if (lines.every((l) => /^[-*] /.test(l.trim()))) {
-          return (
-            <ul key={i}>
-              {lines.map((l, j) => (
-                <li key={j}>{inline(l.trim().replace(/^[-*] /, ""))}</li>
-              ))}
-            </ul>
-          );
+        const lines = b.split("\n").map((l) => l.trim());
+        if (lines.length === 1 && /^#{3,4} /.test(b)) return <h3 key={i}>{inline(b.replace(/^#+ /, ""))}</h3>;
+        const marker = LIST_MARKERS.find((m) => m.test(lines[0]));
+        if (marker) {
+          // A line without a marker continues the item above it (the docs wrap long items).
+          const items = lines.reduce<string[]>((out, l) => {
+            if (marker.test(l)) out.push(l.replace(marker, ""));
+            else out[out.length - 1] += ` ${l}`;
+            return out;
+          }, []);
+          const body = items.map((it, j) => <li key={j}>{inline(it)}</li>);
+          return marker === LIST_MARKERS[1]
+            ? <ol key={i} className="list-decimal">{body}</ol>
+            : <ul key={i} className="list-disc">{body}</ul>;
         }
         return <p key={i}>{inline(b.replace(/\n/g, " "))}</p>;
       })}

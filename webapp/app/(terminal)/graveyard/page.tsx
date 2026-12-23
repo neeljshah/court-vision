@@ -77,6 +77,20 @@ function Th({ label, raw, right = true }: { label: string; raw: string; right?: 
   return <th scope="col" className={`microlabel px-3 py-1.5${right ? " text-right" : ""}`} title={raw}>{label}</th>;
 }
 
+/** Plain names for the reason keys of reject_graveyard.py; the key stays in the title. */
+const REASON_NAME: Record<string, string> = {
+  asof_reclaim_sweep: "as-of feature sweeps",
+  prescreen_delta: "held-out pre-screen",
+  wf_ablation: "folds or ablation",
+  seed_stability: "random-seed stability",
+  calibration_only_unproven: "calibration only",
+  discovered_transform: "found transforms",
+  sealed_holdout: "sealed hold-out",
+  conformal_width: "interval width",
+  cross_corpus_adjudication: "second data set",
+  planted_null: "planted-null control",
+};
+
 function Bar({ share }: { share: number }) {
   return (
     <div className="h-1.5 w-full bg-surface-2">
@@ -129,6 +143,7 @@ export default function GraveyardPage() {
                 <Th label="No effect found" raw="null" />
                 <Th label="Could not be tested" raw="not_testable" />
                 <Th label="Did not hold up when re-run" raw="failed_replication" />
+                <Th label="Other (provisional or partial)" raw="other" />
               </tr>
             </thead>
             <tbody>
@@ -140,6 +155,7 @@ export default function GraveyardPage() {
                   <td className="px-3 py-1.5 text-right text-down"><Num>{s.null}</Num></td>
                   <td className="px-3 py-1.5 text-right text-faint"><Num>{s.not_testable}</Num></td>
                   <td className="px-3 py-1.5 text-right text-danger"><Num>{s.failed_replication}</Num></td>
+                  <td className="px-3 py-1.5 text-right text-faint"><Num>{s.other}</Num></td>
                 </tr>
               ))}
             </tbody>
@@ -219,9 +235,10 @@ export default function GraveyardPage() {
       <Panel>
         <PanelHead title="reject reason categories" />
         <div className="flex flex-col gap-2 p-3">
+          <p className="text-[11px] leading-relaxed text-faint">Each label names the check or sweep that recorded the rejection.</p>
           {reasonRows.map(([reason, count]) => (
             <div key={reason} className="grid grid-cols-[11rem_1fr_3rem] items-center gap-3 text-sm">
-              <span className="truncate font-data text-[11px] text-muted-foreground">{reason}</span>
+              <span className="truncate font-data text-[11px] text-muted-foreground" title={reason}>{REASON_NAME[reason] ?? reason}</span>
               <Bar share={count / reasonMax} />
               <span className="text-right"><Num>{count}</Num></span>
             </div>

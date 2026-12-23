@@ -29,7 +29,7 @@ export function GameMarketSurface({
   return (
     <Panel className={className}>
       <PanelHead
-        title={`full market surface (${n})`}
+        title={`market prices captured (${n})`}
         right={
           <InfoTip
             text={

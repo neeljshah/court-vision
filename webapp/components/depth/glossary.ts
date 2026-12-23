@@ -95,9 +95,9 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     term: "vs_close",
     label: "vs_close",
     definition:
-      "Whether a signal beats the market's closing line. No signal here has been " +
-      "shown to, which is what the label UNPROVEN means; the pregame model itself " +
-      "trails the close on MLB moneyline and soccer O/U 2.5. A " +
+      "Whether a signal beats the market's closing line. It is UNPROVEN for every " +
+      "signal here, and the pregame model itself trails the close on MLB moneyline and " +
+      "soccer O/U 2.5. A " +
       "calibration survivor is NOT a vs_close winner.",
   },
   probability: {

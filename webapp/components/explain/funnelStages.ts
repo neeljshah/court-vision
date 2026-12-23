@@ -31,7 +31,7 @@ export const FUNNEL_STAGE_DETAIL: FunnelStageDetail[] = [
       "Box scores and play-by-play, plus public ESPN / Kalshi / Polymarket odds, are " +
       "ingested per game for NBA, MLB and soccer (tennis shares the engine). " +
       // 241 games and the null result: docs/CV_TRACKING.md, docs/evidence/cv-pipeline.md.
-      "Computer-vision tracking covered 241 games as a research input and has shown no " +
+      "Computer-vision tracking covered 241 NBA games as a research input and has shown no " +
       "measured predictive value. Each sport serves forecasts from a small part of its data; " +
       "the rest is ingested but not used in a served forecast.",
     discipline:
@@ -56,12 +56,13 @@ export const FUNNEL_STAGE_DETAIL: FunnelStageDetail[] = [
   {
     key: "models",
     label: "MODELS",
-    essence: "Team ratings and gradient-boosted models, then recalibration.",
+    essence: "Team ratings and gradient-boosted models, with a recalibration step.",
     detail:
       "Win-probability models built on team ratings (Elo adjusted for margin of victory), " +
       "gradient-boosted player-prop models and totals models are " +
-      "recalibrated per sport (Platt, temperature or isotonic) so the probabilities mean what " +
-      "they say. De-vig is applied to the market odds they are compared with, not to the model. " +
+      "separate components. The rating model's win probability is designed to be recalibrated " +
+      "per sport (Platt, temperature or isotonic) so the probabilities mean what they say. " +
+      "De-vig is applied to the market odds they are compared with, not to the model. " +
       "Calibration -- not raw accuracy -- is the objective.",
     discipline:
       "Calibrated to held-out Brier / BSS, not to in-sample fit. Single-fold lifts are " +
@@ -102,7 +103,8 @@ export const FUNNEL_STAGE_DETAIL: FunnelStageDetail[] = [
     essence: "Validation and a concept graph close the loop.",
     detail:
       "The in-game repricer starts from the pregame forecast (the one measured calibration " +
-      "improvement, against a static pregame forecast and not against the live market), a " +
+      "improvement, against a static pregame forecast; against the live Kalshi price the model " +
+      "scored behind on MLB and international soccer), a " +
       "concept graph with no named people records what each signal means, and the validation " +
       "gate re-runs every stage. The self-improvement loop is built but switched off; a person " +
       "has to turn it on.",

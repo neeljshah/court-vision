@@ -162,7 +162,7 @@ export const METHOD_ENTRIES: MethodEntry[] = [
         <FigureValue asOf={false} k="forward_cell_floor_games" /> games; below that floor a cell reads
         INSUFFICIENT, as every pooled cell did through the latest counted window. Some
         nights have no scoreboard, and none of the games judged through {FIGURES.forward_window_end.value}{" "}
-        passed the data-quality check. It reports counts
+        passed the data-completeness and linkage checks. It reports counts
         only: an operations and calibration record, not a verdict on the model.
       </>
     ),

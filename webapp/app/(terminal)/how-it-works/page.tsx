@@ -48,7 +48,10 @@ export default function HowItWorksPage() {
           market, then re-validates every stage. Markets are efficient: pregame, the model
           trails the devigged close on MLB moneyline and soccer O/U 2.5, and the NBA sample is
           too small to tell; in-game conditioning improves calibration against a
-          static pregame prior, not against the live market.{" "}
+          static pregame prior, not against the live market. In play, the model scored behind the
+          live Kalshi price on MLB and international soccer (measured before a join-integrity
+          repair; the MLB verdict survived two repairs, the soccer verdict has not been
+          re-established).{" "}
           <span className="text-foreground">No dollar edge is claimed.</span>
         </p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
