@@ -239,7 +239,7 @@ that is exactly what the table above measures, and it is a calibration result, n
 2026-09-14 on paired ticks with a game-clustered bootstrap: MLB Brier 0.23768 model vs 0.20665
 market, delta +0.03103, 95% CI [0.01704, 0.04535], 227 games; soccer 0.22789 vs 0.14273, delta
 +0.08516, CI [0.04876, 0.12696], 51 games -- `docs/evidence/ingame/GATE_A0_2026-09-14.md`; the
-per-game segmented revision leaves the verdict unchanged). The open question is the residual
+per-game segmented MLB revision keeps the direction; soccer has not been re-established). The open question is the residual
 program: whether anything the model knows still adds once the price itself is the anchor.
 edge_claimed = False. No fabricated $ edge.
 

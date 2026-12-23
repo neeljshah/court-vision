@@ -65,7 +65,7 @@ Proof files: `scripts/platformkit/ingame_scoreboard.py`,
 `scripts/platformkit/proof_mlb/ingame_accuracy.py`. `edge_claimed = False` throughout.
 
 **Important scope:** this is forecaster quality / calibration, not a dollar edge. A live
-book also sees the score. Against the contemporaneous Kalshi price on the same ticks the in-game models are BEHIND (MLB Brier 0.2377 vs 0.2067, soccer 0.2279 vs 0.1427; [Gate A-0](../evidence/ingame/GATE_A0_2026-09-14.md), on a corpus that later failed the join-integrity check; the segmented revision keeps the direction), and no $ claim follows.
+book also sees the score. Against the contemporaneous Kalshi price on the same ticks the in-game models are BEHIND (MLB Brier 0.2377 vs 0.2067, soccer 0.2279 vs 0.1427; [Gate A-0](../evidence/ingame/GATE_A0_2026-09-14.md), on a corpus that later failed the join-integrity check; the segmented MLB revision keeps the direction; soccer has not been re-established), and no $ claim follows.
 
 **Claim this as:** "In-game conditioning is the one measured, calibrated win: fusing the
 pregame prior with mid-game state sharpens the win-prob forecaster by ~0.05-0.12 Brier

@@ -132,7 +132,7 @@ book also sees the score, and against the contemporaneous Kalshi in-play price t
 are BEHIND (Gate A-0, 2026-09-14: MLB Brier 0.2377 vs 0.2067, 227 games); `edge_claimed = False`.
 That corpus later failed the project's own join-integrity check (126 of 227 MLB files mixed more than
 one game). The segmented revision keeps 178 MLB games and the market reference is still closer, but the
-paired Gate A-0 test itself has not been re-run on it (gate G2 in [GO_LIVE_GATES.md](GO_LIVE_GATES.md), open).
+paired test has been re-run only on a separately cleaned MLB corpus (177 games, +0.0170, CI [0.0083, 0.0254], still BEHIND), not on the segmented one (gate G2 in [GO_LIVE_GATES.md](GO_LIVE_GATES.md), open).
 Scoped honestly: the
 real-corpus OOS result is the win; on the committed synthetic fixture the NBA row prints
 no-improvement (a SYNTHETIC ANCHOR ARTIFACT, not a refutation), and the

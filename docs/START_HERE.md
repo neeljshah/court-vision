@@ -132,7 +132,7 @@ Details and scope limits: [REPRODUCE.md](../REPRODUCE.md).
 | In-play stack | endQ1/endQ2/endQ3 LGB + iter-68 v6_hp + iter-71 meta_blend | ✅ Shipped 2026-05-27 (CHANGELOG 0.17.0) |
 | Intelligence layer | 151 artifact files (player/scheme/lineup/quality/calibration) | ✅ Shipped — manifest at [INTELLIGENCE.md](INTELLIGENCE.md) |
 | Shadow-logged execution | Settlement engine + filter calibrator + decision-engine gates | ✅ Shipped 2026-05-27 |
-| Sharp-book closing-line CLV | First reading on real closes | ⏳ none as of 2026-10-19; the forward paper series (since 2026-10-06) computes no markout or CLV yet ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5) |
+| Sharp-book closing-line CLV | First reading on real closes | ⏳ none as of 2026-10-19; the forward paper series (since 2026-10-06) computes no CLV, and every markout cell is INSUFFICIENT ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5) |
 | Live trading desk UI | `/scan` + `/clv` + `/parlays` + `/live/{game_id}` + SSE arbs | ✅ Shipped 2026-05-27 |
 
 For the full phase log see [ROADMAP.md](ROADMAP.md); for the forward strategic roadmap see ../ROADMAP.md *(private repository)*.

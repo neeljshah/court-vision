@@ -110,7 +110,7 @@ produce.
   That corpus later failed the project's own join-integrity check (126 of 227 MLB files mixed more than
   one game); the segmented revision keeps 178 MLB games / 27,351 ticks and 27 soccer games / 4,265 ticks,
   and the market reference is still closer (`webapp/public/data/audits/mlb-ingame-regeneration.json`,
-  2026-09-16). The paired test itself has not been re-run on the segmented corpus. The residual question
+  2026-09-16). A paired re-run on a separately cleaned MLB corpus (S541, 177 games) is still BEHIND: +0.0170, CI [0.0083, 0.0254]; the segmented-corpus re-run (gate G2) is open. The residual question
   -- whether the model adds anything once the price is the anchor -- is open. Decomposed
   honestly: a rating-blind score-only baseline already reaches 0.172 (NBA) / 0.128 (MLB);
   the model's own pregame prior adds the last ~0.014 (NBA) / ~0.001 (MLB).

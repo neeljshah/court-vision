@@ -156,8 +156,8 @@ python -m scripts.platformkit.ingame.ticker_settlement_join
   demonstrated ability to beat a live in-game price. Measured against the contemporaneous
   Kalshi price on the same ticks, the in-game models are BEHIND (MLB Brier 0.2377 vs 0.2067,
   soccer 0.2279 vs 0.1427; [Gate A-0](evidence/ingame/GATE_A0_2026-09-14.md), on a corpus later
-  re-segmented with the same direction). The paired Gate A-0 test itself has not been re-run on the
-  segmented corpus (gate G2 in [GO_LIVE_GATES.md](GO_LIVE_GATES.md), open).
+  re-segmented with the same direction). A paired re-run on a separately cleaned MLB corpus (177 games) is still BEHIND (+0.0170, CI [0.0083, 0.0254]); the re-run on the
+  segmented corpus is open (gate G2 in [GO_LIVE_GATES.md](GO_LIVE_GATES.md), open).
 - **Most of the Brier lift is mechanical too.** The three-arm decomposition (Section 2a)
   attributes ~73% of the NBA lift and ~99% of the MLB lift to conditioning on the
   realized score alone; the model's pregame prior contributes the remaining ~0.014 (NBA)
