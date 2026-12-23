@@ -789,7 +789,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "MLB overshoots much less -- overreaction magnitude 0.0721 -- and the model_closer_rate at maximum disagreement is 0.3773 over 33,402 rows, giving an OHG of 0.0088. Smaller overshoot, still no harvest. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
+    "answer": "On the older inputs the MLB overreaction magnitude is 0.0721, and the model_closer_rate at maximum disagreement is 0.3773 over 33,402 rows, giving an OHG of 0.0088. Still no harvest. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },
@@ -808,7 +808,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The market, in both sports measured. In the current disagreement profile (/analytics/m/market_disagreement_profile), at the >=.10 bucket the model's Brier is 0.177763 against the market's 0.129824 in MLB (n=8,530), and 0.508022 against 0.26553 in soccer_intl (n=2,291). The older Overreaction Harvest Gap card prints 0.282705 against 0.210258 (n=33,402) and 0.330582 against 0.172027 (n=4,406). Both rows carry market_usually_right_at_max_disagree=true. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
+    "answer": "The market, in both sports measured. In the current disagreement profile (/analytics/m/market_disagreement_profile), at the >=.10 bucket the model's Brier is 0.177763 against the market's 0.129824 in MLB (n=8,530), and 0.508022 against 0.26553 in soccer_intl (n=2,291). The older Overreaction Harvest Gap card prints 0.282705 against 0.210258 (n=33,402) and 0.330582 against 0.172027 (n=4,406). Both rows of that older card carry market_usually_right_at_max_disagree=true. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },
