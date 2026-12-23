@@ -60,7 +60,6 @@ export function VerdictFlipCases({
           <h2 className="serif" style={{ color: "var(--ink)", fontSize: 20, fontWeight: 500, marginTop: 10 }}>
             {labelFor(flip.hypothesis)}
           </h2>
-          <p style={{ color: "var(--ink-2)", fontSize: 15, lineHeight: 1.6, marginTop: 10 }}>{flip.one_line}</p>
           <ol style={{ background: "var(--paper-tint)", border: "1px solid var(--rule)", borderRadius: "var(--radius-card)", listStyle: "none", marginTop: 14, padding: "8px 14px" }}>
             {flip.steps.map((step, index) => <li key={`${step.verdict}-${index}`} style={{ borderBottom: index + 1 === flip.steps.length ? 0 : "1px solid var(--rule)", color: "var(--ink-2)", fontSize: 13, padding: "7px 0" }}>
               <strong style={{ color: "var(--ink)" }}>Run {index + 1}</strong>{" -- "}

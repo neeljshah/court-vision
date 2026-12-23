@@ -29,24 +29,33 @@ const statusS: CSSProperties = { ...blockS, marginTop: 16, display: "flex", flex
 const val = (x: string | ((a: R) => string), a: R) => (typeof x === "function" ? x(a) : x);
 
 export function packetVerdicts(spec: FindingSpec, a: R): PacketVerdict[] {
-  return [...new Set((spec.verdicts?.(a) ?? []).filter(isPacketVerdict))];
+  return [...new Set(recordedVerdicts(spec, a))];
 }
 
+/** Every packet verdict the artifact records, repeats kept; the ledger writes NULL as NULL_LOCAL. */
+function recordedVerdicts(spec: FindingSpec, a: R): PacketVerdict[] {
+  return (spec.verdicts?.(a) ?? []).map((v) => (v === "NULL_LOCAL" ? "NULL" : v)).filter(isPacketVerdict);
+}
+
+const dayString = (d: unknown) => (typeof d === "string" && d ? d.slice(0, 10) : null);
+const artifactDay = (a: R) => dayString(a.as_of ?? a.measured_on ?? a.generated_at);
+
+/** The artifact's own date, else the last date its input data covers. */
 export function findingAsOf(a: R): string | null {
-  const d = a.as_of ?? a.measured_on ?? a.generated_at ?? null;
-  return typeof d === "string" && d ? d.slice(0, 10) : null;
+  return artifactDay(a) ?? dayString(a.input_coverage?.date_max);
 }
 
 /** Append-only verdict history from the artifact's own lineage fields; else one entry, the current verdict. */
 export function verdictHistory(spec: FindingSpec, a: R): { date: string; text: string }[] {
-  const date = findingAsOf(a) ?? "date not published";
+  const date = artifactDay(a) ?? "date not published";
   const out: { date: string; text: string }[] = [];
   const lineage: [string, string][] = [["supersedes", "supersedes"], ["superseded_by", "superseded by"], ["retracted", "retracted"], ["resolved_by", "resolved by"]];
   for (const [k, word] of lineage) {
     const v = a[k];
     if (typeof v === "string" || typeof v === "boolean") out.push({ date, text: typeof v === "boolean" ? word : `${word} ${v}` });
   }
-  const vs = packetVerdicts(spec, a);
+  const all = recordedVerdicts(spec, a);
+  const vs = packetVerdicts(spec, a).map((v) => (all.length > 1 ? `${v} (${all.filter((x) => x === v).length})` : v));
   out.push({ date, text: `current: ${vs.length ? vs.join(", ") : "no packet verdict (descriptive exhibit)"}` });
   return out;
 }
@@ -68,8 +77,9 @@ export function FindingTemplate({ slug, artifact, children }: { slug: string; ar
   if (!spec) throw new Error(`FindingTemplate: no spec for "${slug}"`);
   const a: R = artifact ?? {};
   const source = spec.source ?? `scripts/platformkit/analytics_showcase/out/${spec.artifactId}.json`;
-  const reproduce = spec.reproduce ?? `python scripts/platformkit/analytics_showcase/${spec.artifactId}.py`;
+  const reproduce = spec.reproduce ?? `python scripts/platformkit/analytics_showcase/${spec.artifactId}.py${spec.reproduceNote ? " --check" : ""}`;
   const asOf = findingAsOf(a);
+  const kind = a.as_of || a.measured_on || !a.generated_at ? "source" : "snapshot";
   const verdicts = packetVerdicts(spec, a);
   const quoted = quotedOn(source); // once per page: the status chip and the footer list share it
   const pagePath = `webapp/app/(analytics)/analytics/findings/${slug}/page.tsx`;
@@ -87,8 +97,8 @@ export function FindingTemplate({ slug, artifact, children }: { slug: string; ar
         {verdicts.length ? verdicts.map((v) => <VerdictLabel key={v} verdict={v} />) : <span data-verdict="none">no packet verdict (descriptive exhibit)</span>}
         <span className="mono">n = {spec.n(a)}</span>
         <span className="mono">{spec.interval ?? "no interval"}</span>
-        <AsOfBadge asOf={asOf} kind={a.as_of || a.measured_on ? "source" : "snapshot"} />
-        <ReceiptChip source={source} asOf={asOf} kind={a.as_of || a.measured_on ? "source" : "snapshot"} quotedOn={quoted} />
+        <AsOfBadge asOf={asOf} kind={kind} />
+        <ReceiptChip source={source} asOf={asOf} kind={kind} quotedOn={quoted} />
         <span data-role="exploratory">{EXPLORATORY_NOTE}</span>
       </div>
       <Block id="test" title="How it was tested">
@@ -112,17 +122,17 @@ export function FindingTemplate({ slug, artifact, children }: { slug: string; ar
         </ol>
       </Block>
       <footer>
-        <Block id="reproduce" title="Reproduce"><pre className="mono" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{reproduce}</pre></Block>
+        <Block id="reproduce" title="Reproduce"><pre className="mono" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{reproduce}</pre>{spec.reproduceNote ? <p style={{ margin: "6px 0 0" }}>{spec.reproduceNote}</p> : null}</Block>
         <Block id="source" title="Source path">
           <p className="mono" style={{ margin: 0 }}>{source}</p>
-          <p className="mono" style={{ margin: 0 }}>{reproduce.replace(/^python /, "")}</p>
+          <p className="mono" style={{ margin: 0 }}>{reproduce.replace(/^python /, "").replace(/ --check$/, "")}</p>
           {sourceUrl ? <p className="mono" style={{ margin: 0 }}>source URL: <a href={sourceUrl}>{sourceUrl}</a></p> : null}
           {license ? <p className="mono" style={{ margin: 0 }}>license: {license}</p> : null}
           {dataset ? <JsonLd data={dataset} /> : null}
         </Block>
         <Block id="changelog" title="Change log">
           <ul style={{ margin: 0, paddingLeft: 20 }}>
-            <li><time className="mono">{asOf ?? "date not published"}</time>: source artifact dated</li>
+            <li><time className="mono">{artifactDay(a) ?? "date not published"}</time>: source artifact dated</li>
             <li><a href={`${REPO}/commits/master/${encodeURI(pagePath)}`}>page history on GitHub</a></li>
           </ul>
         </Block>

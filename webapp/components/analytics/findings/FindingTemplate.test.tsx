@@ -80,6 +80,18 @@ describe("FindingTemplate (T4)", () => {
     const mlb = render(<MlbLeaderboardsPage />).container;
     expect(mlb.querySelector('[data-block="status"] [data-verdict="REJECT"]')).not.toBeNull();
   });
+  it("keeps null verdicts beside the confirmed ones, with a count for each", () => {
+    for (const Page of [NbaMomentumPage, TennisPage]) {
+      const { container, unmount } = render(<Page />);
+      expect(container.querySelector('[data-block="status"] [data-verdict="NULL"]')).not.toBeNull();
+      expect(container.querySelector('[data-block="verdict-history"]')?.textContent).toMatch(/NULL \(\d+\)/);
+      unmount();
+    }
+  });
+  it("dates league parity by the last game its input covers", () => {
+    const { container } = render(<LeagueParityPage />);
+    expect(container.querySelector('[data-block="status"] .ev-asof')?.textContent).toMatch(/^as of \d{4}-\d{2}-\d{2}$/);
+  });
   it("every status line says findings are exploratory unless pre-registered; momentum and tennis say tested", () => {
     for (const [slug, Page] of Object.entries(pages)) {
       const { container, unmount } = render(<Page />);

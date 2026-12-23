@@ -12,6 +12,8 @@ export type FindingSpec = {
   artifactId: string;
   source?: string;
   reproduce?: string;
+  /** What the printed command does when it cannot rebuild the result from a clone; the default command then runs --check. */
+  reproduceNote?: string;
   verdicts?: (a: R) => unknown[];
   n: (a: R) => string;
   interval?: string;
@@ -30,12 +32,14 @@ const replicated = (a: R) => {
   return r ? `${r} of ${claims(a).length} claims carry REPLICATED (two disjoint slices); the rest are single corpus.` : "single corpus";
 };
 const SINGLE = "single corpus";
+const CHECKS_FILE = "The source data is not in the public repository. This command checks the published file; it does not rebuild it.";
 
 export const FINDING_SPECS: Record<string, FindingSpec> = {
   "bookmaker-accuracy": {
     title: "How accurate were the market sources?",
     claim: "The market sources are close, not ranked. On shared games the tennis match-winner and soccer over/under 2.5 sources sit within a few ten-thousandths of a Brier point of each other. This is a descriptive comparison, not a test.",
     artifactId: "bookmaker_accuracy",
+    reproduceNote: CHECKS_FILE,
     n: (a) => `${fmt(a.sports?.tennis?.n_shared)} tennis + ${fmt(a.sports?.soccer?.n_shared)} soccer shared games`,
     test: { gate: "descriptive: proportional-devig Brier per source on each source's shared-game subset; no gate", corpora: "tennis odds and soccer odds parquets (one per sport)", folds: "none (full window, no split)" },
     replication: SINGLE,
@@ -49,13 +53,14 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     title: "Effective sample size: rows are not games",
     claim: "Row counts overstate the evidence. Consecutive in-game rows are near-duplicates, so the historical corpora carry far less independent information than their row counts suggest.",
     artifactId: "ess_ledger",
+    reproduceNote: "This command checks the published ledger. Its input file has since been rebuilt, so running the script without --check would give different numbers.",
     source: "webapp/public/data/showcase/ess_ledger.json",
-    n: (a) => ((a.corpora ?? []) as R[]).map((c) => `${fmt(c.n_rows)} rows / ${fmt(c.n_games)} games`).join("; "),
+    n: (a) => ((a.corpora ?? []) as R[]).map((c) => `${fmt(c.n_rows)} rows / ${fmt(c.n_games)} stored series`).join("; "),
     test: { gate: "descriptive: AR(1) effective sample size from committed lag-1 residual autocorrelation", corpora: (a) => ((a.corpora ?? []) as R[]).map((c) => c.sport ?? c.name ?? "corpus").join(", ") || "not recorded", folds: "none" },
     replication: SINGLE,
     inspector: { href: "/analytics/observation-dependence/", label: "observation-dependence inspector" },
     limitations: [
-      "Sample and independence: the ledger's subject is dependence itself; the distinct-game count is the conservative anchor and the AR(1) figure is a model.",
+      "Sample and independence: the ledger's subject is dependence itself; the stored-series count is a proxy anchor, not a verified count of distinct games, and the AR(1) figure is a model.",
       "Scope: the historical joined corpus (revision 1); the segment-clean recomposition has not been published yet.",
       "Does not establish an interval-width correction for any published figure.",
     ],
@@ -64,6 +69,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     title: "A favorite-longshot audit of the market",
     claim: "This grades the market, not the model. Published prices show a mild favorite-longshot pattern in tennis and no systematic pattern in MLB across the published probability bins.",
     artifactId: "market_favorite_longshot",
+    reproduceNote: CHECKS_FILE,
     n: (a) => `${fmt(a.sports?.tennis?.n_total)} tennis + ${fmt(a.sports?.mlb?.n_total)} MLB source records`,
     interval: "nominal 95% Wilson interval per bin (coverage not established)",
     test: { gate: "descriptive: realized frequency against implied probability per bin; grades the market, not our model", corpora: "tennis and MLB market snapshots (one per sport)", folds: "none" },
@@ -93,6 +99,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     artifactId: "mlb-ingame-integrity",
     source: "webapp/public/data/audits/mlb-ingame-integrity.json",
     reproduce: "python scripts/platformkit/check_ingame_join_integrity.py",
+    reproduceNote: "The in-game tick files this command reads are not in the public repository, so it cannot be run from a clone.",
     n: (a) => `${fmt(a.per_sport?.mlb?.ticks)} MLB ticks, ${fmt(a.per_sport?.soccer_intl?.ticks)} soccer ticks`,
     test: { gate: "integrity audit: per-file game segmentation and tick-level label agreement", corpora: "MLB and international soccer in-game tick corpora", folds: "none (full-corpus audit)" },
     replication: "audit of two sport corpora; not a replicated effect",
@@ -107,12 +114,13 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     title: "How competitive is each NBA season?",
     claim: "Descriptive only. Win-share concentration differs across the covered NBA seasons, and the ledger reports how balanced each one was. It does not say why.",
     artifactId: "league_parity_index",
-    n: (a) => `${fmt((a.seasons ?? []).length)} seasons, ${fmt(sum(((a.seasons ?? []) as R[]).map((s) => s.n_games)))} games`,
+    reproduceNote: CHECKS_FILE,
+    n: (a) => `${fmt((a.seasons ?? []).length)} seasons, ${fmt(sum(((a.seasons ?? []) as R[]).map((s) => s.n_games)))} games, games through ${fmt(a.input_coverage?.date_max)}`,
     test: { gate: "descriptive: season-level concentration index with declared game floors", corpora: "NBA game results by season", folds: "none" },
     replication: SINGLE,
     limitations: [
       "Sample and independence: one value per season, so the season-to-season comparison rests on very few points.",
-      "Scope: the covered NBA seasons; an in-progress season is partial against the declared floor.",
+      "Scope: the covered NBA seasons; two of the three covered seasons hold fewer games than the full-season reference.",
       "Does not establish why parity moved, or that the trend continues.",
     ],
   },
@@ -120,6 +128,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     title: "Lineup synergy: a five-man residual ledger",
     claim: "Small minutes, so read with care. Some five-man NBA lineups score above or below the sum of their players' individual ratings. The minutes behind each lineup are small, and the residual is not shown to persist.",
     artifactId: "lineup_synergy",
+    reproduceNote: CHECKS_FILE,
     n: (a) => `${fmt(a.n_qualified)} qualified lineups, ${fmt(a.season)}`,
     test: { gate: "descriptive: lineup residual against summed individual ratings, minimum-minutes floor", corpora: (a) => `NBA stints, ${fmt(a.season)}`, folds: "none" },
     replication: SINGLE,
@@ -133,6 +142,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     title: "MLB leaderboards, with the nulls attached",
     claim: "The one gated signal failed. Catcher, platoon and umpire leaderboards are descriptive. The umpire-tendency signal for game totals was gated against a planted null and did not pass.",
     artifactId: "mlb_descriptive_leaderboards",
+    reproduceNote: CHECKS_FILE,
     verdicts: (a) => [a.umpire_totals_gate?.verdict],
     n: (a) => `${fmt(a.umpire_totals_gate?.n_umpires)} umpires in the gate; ${fmt(a.catcher_ooz?.n_qualified)} qualified catchers`,
     test: {
@@ -166,6 +176,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     title: "Fourth-quarter rate shifts and their limits",
     claim: "Descriptive splits, not a skill. Per-player fourth-quarter rate shifts are shown with their confounds stated. They are not a late-game skill and not a prediction.",
     artifactId: "nba_q4_shift",
+    reproduceNote: CHECKS_FILE,
     n: (a) => `${fmt(a.n_qualified)} qualified of ${fmt(a.n_considered)} players, ${fmt(a.observation_window?.n_games)} games`,
     test: { gate: "descriptive: Q4 versus Q1-Q3 per-36 rates with an appearance floor", corpora: (a) => `local per-quarter boxes, ${fmt(a.observation_window?.seasons)}`, folds: "none" },
     replication: SINGLE,
@@ -177,8 +188,9 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
   },
   reliability: {
     title: "Reliability decomposition and its closure check",
-    claim: "Read the components only after the closure check. The direct Brier score and the published ten-bin reconstruction do not close exactly. The reliability, resolution and uncertainty components are shown beside that remainder.",
+    claim: "Read the components only after the closure check. The direct Brier score and the published ten-bin reconstruction do not close exactly. The reliability and resolution components are shown beside that remainder.",
     artifactId: "murphy_decomposition",
+    reproduceNote: "The source data is not in the public repository. This command tests the formula on a small made-up example; it does not check the published file.",
     source: "webapp/public/data/showcase/murphy_decomposition.json",
     n: (a) => `${fmt(a.sports?.mlb?.n_rows)} MLB rows, ${fmt(a.sports?.soccer_intl?.n_rows)} soccer rows`,
     test: { gate: "descriptive: Murphy decomposition with a ten-bin reconstruction remainder", corpora: (a) => fmt(a.corpus), folds: "none" },
@@ -194,6 +206,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     title: "Rim deterrence: an on/off leaderboard",
     claim: "A leaderboard with its confound attached. The on/off rim-deterrence table describes shot charts. It does not isolate one defender's effect, because roster context confounds every value.",
     artifactId: "rim_deterrence",
+    reproduceNote: CHECKS_FILE,
     n: (a) => ((a.seasons ?? []) as R[]).map((s) => `${fmt(s.n_qualified)} qualified players (${fmt(s.season)})`).join("; "),
     test: { gate: "descriptive: on/off rim-attempt share with a minutes floor", corpora: "NBA on/off zone data for the listed seasons", folds: "none" },
     replication: SINGLE,
@@ -207,6 +220,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     title: "When the leaderboard regresses to the mean",
     claim: "A regularized estimate, not a skill ranking. Empirical-Bayes shrinkage moves raw MLB rates toward their group mean, and the shrunk table depends on the fitted prior.",
     artifactId: "mlb_shrinkage",
+    reproduceNote: CHECKS_FILE,
     n: (a) => ((a.groups ?? []) as R[]).map((g) => `${fmt(g.n_entities)} ${g.key ?? "rows"}`).join("; "),
     test: { gate: "descriptive: empirical-Bayes shrinkage under a fitted prior", corpora: (a) => `Statcast ${fmt(a.observation_window?.seasons)}`, folds: "none" },
     replication: SINGLE,
@@ -220,6 +234,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     title: "Home advantage in international football",
     claim: "Held in a local test, not yet replicated. International teams at a true home venue win more and score more than at neutral venues. The split held in a local leak-free test and has not been replicated on an independent corpus.",
     artifactId: "soccer_home_advantage",
+    reproduceNote: CHECKS_FILE,
     verdicts: (a) => [a.receipt?.verdict],
     n: (a) => `${fmt(a.observation_window?.n_matches_played)} matches`,
     test: { gate: "local leak-free mechanism test (mechanism ledger), including a split-half-by-era check", corpora: (a) => fmt(a.source_parquet), folds: "split halves by era" },
@@ -231,8 +246,8 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     ],
   },
   tennis: {
-    title: "Tennis momentum: real at the point, gone at the game",
-    claim: "Momentum is measurable point to point and disappears at the game grain. Two tiebreak myths are null.",
+    title: "Tennis: a small gap after winning a point, none at the game grain",
+    claim: "Servers win slightly more points right after winning one than after losing one. That raw gap is not adjusted for server strength, so it does not establish momentum. At the game grain no effect shows, and two tiebreak myths are null.",
     artifactId: "tennis_grain_and_myths",
     verdicts: (a) => claims(a).map((c) => c.verdict),
     n: (a) => `${fmt(claims(a).length)} tested claims; per-claim n in the tables`,
@@ -240,23 +255,23 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     replication: replicated,
     inspector: { href: "/analytics/the-loop/", label: "forward-claim loop" },
     limitations: [
-      "Sample and independence: points repeat within matches; the large point-level n is not n independent events.",
+      "Sample and independence: points repeat within matches; the large point-level n is not n independent events. Stronger servers contribute more points after a win, so pooling players can produce the point-level gap without momentum.",
       "Scope: the slam point corpora and match corpora named in each claim.",
       "Does not establish a market-relative effect; a NULL means no measurable signal past the baseline.",
     ],
   },
   "verdict-flips": {
     title: "Verdict flips: when a claim changed status",
-    claim: "Five claim families changed verdict when they were re-run. Only one of the five was re-run on a clearly larger sample; two used the same n. Each change is listed in sequence from the forward-claim scoreboard, and the current status is the last entry.",
+    claim: "Several claim families changed verdict when they were re-tested; only one of the five published cases had a clearly larger sample at its last run. Each case lists its runs in the order the forward-claim scoreboard records them, and the scoreboard takes the last entry as the current status.",
     artifactId: "verdict_flip_anatomy",
     n: (a) => `${fmt(a.summary?.n_families)} claim families, ${fmt(a.dating_coverage?.n_history_rows_total)} history rows`,
-    test: { gate: "descriptive: verdict history per claim family ordered by run time", corpora: "forward-claim scoreboard", folds: "none" },
+    test: { gate: "descriptive: verdict history per claim family in ledger order", corpora: "forward-claim scoreboard", folds: "none" },
     replication: "not applicable (a history of re-tests)",
     inspector: { href: "/analytics/the-loop/", label: "forward-claim loop" },
     limitations: [
       "Sample and independence: families share corpora, so flips are not independent events.",
-      "Scope: only history rows with a run timestamp can be dated.",
-      "Does not establish which verdict is final; the current status is the last entry.",
+      "Scope: only history rows with a run timestamp can be dated. The recorded run dates do not show which run came first in any of the five cases.",
+      "Does not establish which verdict is final; the current status is only the last entry in the ledger.",
     ],
   },
 };
