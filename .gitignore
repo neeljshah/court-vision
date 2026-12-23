@@ -2,15 +2,13 @@
 # CourtVision -- .gitignore
 # =============================================================================
 
-# -- SECRETS: scripts with a hardcoded the-odds-api key (2026-06 audit) --------
-# These are gitignored so a `git add -A` cannot publish the key. To track them,
-# move the key to .env (os.environ / $env:THE_ODDS_API_KEY) and remove these lines.
+# -- Local-only operator scripts: never track these; configuration belongs in .env --
 scripts/courtvision_tonight.ps1
 scripts/cv_fix_fetch_closing.py
 scripts/cv_fix_validate_market.py
 scripts/restart_uvicorn.ps1
 scripts/uvicorn_watchdog.ps1
-# -- PII: resume builders with personal phone/home-city hardcoded --------------
+# -- Local-only document builders: never track these ---------------------------
 scripts/build_cv_resume.py
 scripts/build_resume.py
 
@@ -282,7 +280,7 @@ apps/portfolio-site/out/
 .pod_start_epoch
 .pending_uploads.txt
 
-# internal job-outreach target lists — keep private, never publish
+# local-only notes: never track these
 docs/TARGET_BATCH_*.md
 
 # =============================================================================
@@ -315,7 +313,7 @@ data/actuals/
 # =============================================================================
 # 2026-06-08 publish-hardening: funnel-docs reframe + full new-code backup pass
 # =============================================================================
-# -- MOAT: ALL regenerable derived data artifacts — never publish (encodes the moat).
+# -- Regenerable derived data artifacts: kept local, never published. ----------
 #    NOTE: data/intelligence/ was claimed gitignored in docs but actually wasn't — fixed here.
 #    Already-tracked whitelisted files (data/models/*.json, data/nba/team_stats_*) are unaffected.
 data/**/*.parquet
@@ -370,9 +368,9 @@ docs/_audits/
 docs/_calibration_png/
 
 # =============================================================================
-# 2026-06-11 EDGE QUARANTINE — keep betting/edge artifacts OFF the public repo.
-#   Load-bearing rule: betting-edge content stays PRIVATE (it lives in
-#   court-vision-private). These are NEW, not-yet-public files; ignoring them
+# 2026-06-11 Betting-related analysis artifacts stay out of the public repo.
+#   Load-bearing rule: this content is kept in the private repo.
+#   These are NEW, not-yet-public files; ignoring them
 #   here stops both a manual `git add -A` AND the autonomous loop/bot from
 #   ever publishing them. (Already-tracked betting files are a prior decision
 #   and are unaffected — gitignore does not untrack.)
@@ -484,9 +482,7 @@ tests/test_bet_grades.py
 /INGAME_QUICK_REFERENCE.md
 
 # =============================================================================
-# 2026-06-11 EDGE/STRATEGY/OPS DOC QUARANTINE — keep the public repo an ENGINEERING
-#   showcase. Edge research, betting strategy, monetization, ROI claims, and internal
-#   bot-ops all stay PRIVATE (preserved in court-vision-private). Code stays public.
+# 2026-06-11 Betting research, strategy and operations docs stay in the private repo.
 # =============================================================================
 docs/research/*
 !docs/research/validation-methodology.md
