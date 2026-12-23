@@ -1056,7 +1056,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "Every candidate pregame signal was rejected across at least two corpora and in the published MLB and international soccer in-game comparisons the model's Brier is worse than the market's, so the system's own evidence points to market efficiency.",
+    "answer": "Every candidate pregame signal was rejected across at least two corpora, and in the published MLB and international soccer in-game comparisons the model's Brier is worse than the market's, so the system's own evidence points to market efficiency.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },
