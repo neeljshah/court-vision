@@ -314,7 +314,7 @@ the independence product of the same marginals:
   `lift < 1` (negative corr) and independence OVER-prices.
 
 `describe()` reports `joint | independent | correlation lift xN | fair odds 1/joint`
-for any leg list, so the mispricing direction is explicit. **Honest scope:** the joint
+for any leg list, so the direction of the error in an independence assumption is explicit. **Honest scope:** the joint
 *structure* is validated -- `validate_joint_calibration` grades the sim-joint vs the
 realized joint outcome on historical games at the sim's own median lines (each leg
 ~50/50, isolating the joint), and the sim-joint model beats the independence model on

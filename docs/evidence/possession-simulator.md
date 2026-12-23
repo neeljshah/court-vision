@@ -67,7 +67,7 @@ point of simulating the mechanism instead of the summary.
 That joint structure is not a covariance matrix either: it *is* the N-by-stats block of
 per-sim realizations the chain already produced. `sgp_from_sim.py` prices any set of same-game
 legs as a boolean mask over the sims (fraction where all legs hit) and reports the correlation
-lift versus the independence product, so mispricing direction is explicit -- same-player legs
+lift versus the independence product, so the direction of the error in an independence assumption is explicit -- same-player legs
 correlate positive (lift > 1), teammate scoring legs negative (lift < 1). **Honest scope:** the
 `validate_joint_calibration` harness grades the sim-joint against the realized joint on
 historical games at the sim's own median lines (each leg ~50/50, isolating the joint), and the

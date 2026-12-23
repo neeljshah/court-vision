@@ -87,7 +87,7 @@ story, not quoted here).
 | NBA static->conditional Brier improvement (calibration) | `scripts/platformkit/proof_nba/ingame_accuracy.py` |
 | MLB static->conditional Brier improvement (calibration) | `scripts/platformkit/proof_mlb/ingame_accuracy.py` |
 | Cross-sport roll-up | `scripts/platformkit/ingame_scoreboard.py` |
-| end_q1 MARKET_SHARPER delta -0.0084, halftime/end_q3/q4 UNDERPOWERED, n~1593 | `scripts/platformkit/benchmarks/crps_market/last_run_ingame_nba_winprob_ALLGAMES_v3.json` |
+| end_q1 MARKET_SHARPER delta +0.0084 (model minus market; positive = model worse), halftime/end_q3/q4 UNDERPOWERED, n~1593 | `scripts/platformkit/benchmarks/crps_market/last_run_ingame_nba_winprob_ALLGAMES_v3.json` |
 | Same, retrospective ledger row | [`RECEIPTS.md`](../../RECEIPTS.md) (batch 6eba592d3a77, nba end_q1 row) |
 | ~46% pooled / ~26% learned-head MAE lift | leak-clean 14-feature schema, two walk-forward harnesses; see [JOB_EVIDENCE_PACKET s3](../JOB_EVIDENCE_PACKET.md) |
 | Full receipts write-up | [`docs/INGAME_PROOF.md`](../INGAME_PROOF.md) |
@@ -129,7 +129,7 @@ The in-game conditioning result is small, honest, and load-bearing for exactly t
 The static -> conditional Brier improvement is a real calibration gain, most of it mechanical,
 with the model's own prior contributing a small measured share in NBA. Benchmarked against the
 live market, the conditional forecaster is sharper nowhere it is powered: the market wins the
-one resolvable checkpoint and ties everywhere else, the loss stated as plainly as any win. The
+one resolvable checkpoint and the others are underpowered, the loss stated as plainly as any win. The
 hire signal is not the metric. It is a forecaster whose author scores it against the market,
 publishes the checkpoint where the market wins, and refuses to convert a real calibration
 improvement into an edge claim it did not earn.

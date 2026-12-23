@@ -12,7 +12,7 @@
 ## The claim
 
 "Deeply analytical" is easy to assert and hard to prove. So this page does not assert it --
-it inventories it. There are **23 self-contained analytics modules** under
+it inventories it. This July 2026 inventory covers **23 self-contained analytics modules** (the site manifest now lists 77) under
 `scripts/platformkit/analytics_showcase/`, each of which runs once, reads real artifacts,
 writes a provenance-stamped JSON to `out/`, and renders a chart to `docs/img/`. Every one is
 catalogued with its artifact path and its honest caveat in
