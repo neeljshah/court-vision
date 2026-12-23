@@ -130,7 +130,7 @@ CV pipeline, ratings, team-system builders, NBA API connectors) and moves cleanl
 The target architecture:
 
 ```
-kernel/                     ← sport-agnostic engine (~38% of current code)
+kernel/                     ← planned home of the sport-agnostic code (~38% of the codebase)
   loop/                     honest gate, discovery daemon, ledger
   calibration/              isotonic calibration, conformal prediction
   validation/               CLV tracker, walk-forward harness
@@ -151,8 +151,8 @@ domains/
 
 **The contract:** adding a new sport = writing a `domains/<sport>/` adapter that implements
 seven config/protocol objects. The kernel never changes. The honest-edge discipline — that
-accuracy ≠ edge, CLV > ROI, and nothing ships un-gated — is baked into the kernel as
-invariants. No domain adapter can weaken the gate.
+accuracy ≠ edge, CLV > ROI, and nothing ships un-gated — is meant to be baked into the kernel as
+invariants, so that no domain adapter can weaken the gate.
 
 The kernel's value is that it embeds the methodology itself: a new sport inherits a
 calibrated, leak-free, self-improving research infrastructure from day one, rather than
@@ -172,7 +172,7 @@ The honest answer is that the platform is at an early proving stage. Several thi
 to land before the vision is validated:
 
 **1. A forward-captured calibration record.** The forward paper series has run since 2026-10-06
-and, as of 2026-10-19, has no verdict and no closing-line-value reading
+and, as of 2026-10-23, has no verdict and no closing-line-value reading
 (docs/JOB_EVIDENCE_PACKET.md section 5). Until it does, the strongest evidence is the methodology — the harnesses, the gate, the documented
 self-corrections — not a P&L number. That's the honest position and worth defending.
 
