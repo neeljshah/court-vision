@@ -133,7 +133,7 @@ runs two non-blocking report steps after the build, so no local build is needed:
    their entry.
 4. Set `a11y-pages.json` to the pages you want gated. Fix or consciously accept every serious or
    critical row first; the gate fails on any of those.
-5. Uncomment the two gate steps in `.github/workflows/webapp-qa.yml` in the same pull request,
+5. The two gate steps in `.github/workflows/webapp-qa.yml` are active, so commit the new ceilings in the same pull request,
    and note here what the final numbers were.
 
 Locally: `node scripts/perf-budget.mjs out perf/budget.json --report` and

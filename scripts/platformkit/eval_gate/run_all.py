@@ -1,6 +1,6 @@
 """One-command proof: run every reference test module and print a consolidated scoreboard.
 
-    C:/Users/neelj/anaconda3/envs/basketball_ai/python.exe run_all.py
+    PYTHONPATH=. python scripts/platformkit/eval_gate/run_all.py    (from the repo root)
 
 Exit 0 iff all modules pass. This mirrors the eval gate's own fail-closed contract: the reference
 core is itself only "shipped" when every test is green. No network, no data/, calibration-only.

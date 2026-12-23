@@ -17,7 +17,7 @@ that ignores game-clustering) before that result is ever called a win.
 | `false_discovery.py` | Nightly Bonferroni/FDR survivor accounting across screens | `test_false_discovery.py` |
 | `romano_wolf.py` | Game-clustered Romano-Wolf stepdown, multiple-testing control | `test_romano_wolf.py` |
 | `ledger.py` | Append-only prediction ledger + calibration-drift monitor | `test_ledger.py` |
-| `run_gate.py` | End-to-end CLI: golden fixture -> walk-forward -> score -> SHIP/REJECT scoreboard | `test_gate.py` |
+| `run_gate.py` | End-to-end CLI: golden fixture -> walk-forward -> score -> SHIP/REJECT scoreboard. Readable here, but it imports `scripts/platformkit/combo/`, which is private, so it and its test do not run on a public clone | `test_gate.py` |
 
 ## Running the tests
 
@@ -46,4 +46,8 @@ retracted as measurement artifacts (leak-inflated or single-fold); they never
 appear here as current results, only inside explicit retraction framing. See
 the ground rules at the top of `EVIDENCE.md`. Anything importing from `src/` or reading
 `data/` needs the private tree (`court-vision-private`) -- it will not run
-from this public clone alone.
+from this public clone alone. The same goes for files that import other private modules under
+`scripts/platformkit/` (`combo`, `foundry`, `ingame`, `calib_decomp`, `regime_calibration` and
+others): 34 of the 58 test files here stop at an import error on a public clone. The three
+commands above use public modules only, and so does `run_all.py`, which runs from the repo root as
+`PYTHONPATH=. python scripts/platformkit/eval_gate/run_all.py`.
