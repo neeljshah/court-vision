@@ -11,7 +11,7 @@
   {"path": "webapp/public/data/showcase/brier_skill_scores.json", "field": "sports.mlb.grains.all.bss_model_vs_clim", "value": 0.3327},
   {"path": "webapp/public/data/showcase/brier_skill_scores.json", "field": "sports.mlb.grains.late(inn7+).bss_model_vs_market", "value": -0.0918},
   {"path": "webapp/public/data/showcase/brier_skill_scores.json", "field": "sports.soccer_intl.grains.all.bss_model_vs_market", "value": -0.7039},
-  {"path": "webapp/public/data/showcase/brier_skill_scores.json", "field": "honest_note", "value": "BSS vs market is near or below 0 across sports and checkpoints -- the model does not beat the closing reference forecast's Brier. That null result is the POINT of this exhibit, not a defect. BSS vs climatology is strongly positive (model and market both crush the base-rate baseline), which is expected for in-game win-prob and is NOT an advantage. Truth source: docs/JOB_EVIDENCE_PACKET.md."}
+  {"path": "webapp/public/data/showcase/brier_skill_scores.json", "field": "honest_note", "value": "BSS vs market is near or below 0 across sports and checkpoints -- the model does not beat the closing reference forecast's Brier. That null result is the POINT of this exhibit, not a defect. BSS vs climatology is positive in MLB (model 0.3327, market 0.3957), which is expected for in-game win probability and is NOT an advantage; in the small soccer corpus it is negative (model -0.8569, market -0.0898). Truth source: docs/JOB_EVIDENCE_PACKET.md."}
  ],
  "as_of": "2026-09-16"
 }
