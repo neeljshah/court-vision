@@ -33,10 +33,19 @@ minutes are left out. The team check covers 300 dots: 60 from each of the 5 matc
 random from the whole match. At most 1 came from any frame, and at most 2 frames from any camera shot. The
 dots come from tracks of 2 seconds or more; shorter tracks were not checked. Two AI readers, both the same
 model, agreed with each other on every dot. Of those dots, 286 had a team or referee label, and 271 of these
-labels were right. The other 14 had no label; most were goalkeepers. The weak match is Chelsea 5-0
-Huddersfield, with 47 of 55 right, under my 90% mark. There, 4 dots showed the other club. Another 4 were
-referees shown in a club colour, because that match has no referee class. Goalkeepers usually get no team
-colour: of 12 in the team check, 11 had none. This check is not a score for the whole system.
+labels were right. The other 14 had no label; most were goalkeepers. This was before the two changes below.
+The weak match was Chelsea 5-0 Huddersfield, with 47 of 55 right, under my 90% mark. There, 4 dots showed the
+other club. Another 4 were assistant referees shown in a club colour. I have since sorted that match again by
+shirt colour; the old step had treated Huddersfield's yellow shirts as grass. On 60 new random dots, 59 labels
+were right and 1 could not be judged. A goalkeeper now takes his club's colour when his shirt and his end of
+the pitch both fit. Of 60 such labels from the five matches, 59 were right and 1 could not be judged. Of 12
+goalkeepers in the first team check, 11 had no team colour. Some still have none, where the new rule does not
+recognise them. I set both changes while looking at these same matches, and both AI readers are the same
+model. The two changes were never checked together on one match. These checks are not a score for the whole
+system. Only the colours on the moving map changed. The shares of player time with a name and the other
+figures here still use the old labels. Still wrong: some assistant referees show in a club colour, including
+on Man City 2-1 Liverpool and Chelsea 3-2 Arsenal. The goalkeeper rule could not learn the shirt of Arsenal's
+goalkeeper, so it never corrects him.
 
 Only the player detector has a once-only test, on frames it never trained on; the stadium of 1 of those
 matches also appears in training. So the camera, team, shirt and ball results do not show how the system would

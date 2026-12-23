@@ -49,22 +49,47 @@ a difference within noise, so I report the version that ran the matches.
 
 ### How often is the team on a dot right?
 
-In one check, 271 of 286 sampled dots with a label carried the right one: 254 of 268 club labels and 17 of 18
-referee labels. I drew 300 dots at random, 60 from each of the five matches on the moving map, with at most 1
-dot from a frame and 2 frames from a camera shot. They come from the whole matches, not only from the
-stretches the page plays. Two AI readers judged each dot without being told its label, and they agreed with
-each other on all 300. They are the same model, so they could share a mistake. Per match: 57 of 58 on Man
-United 1-6 Man City, 57 of 59 on Chelsea 3-2 Arsenal, 54 of 58 on Man City 2-1 Liverpool, 56 of 56 on Chelsea
-4-0 Man United and 47 of 55 on Chelsea 5-0 Huddersfield. Chelsea 5-0 Huddersfield is the weak one, under the
-90% mark I set before the check. There, 4 dots showed the other club and 4 were referees shown as a club,
-because the labels stored for that match have no referee class. Over all five matches 15 labels were wrong: 8
-match officials shown as a club, 5 dots shown as the other club, 1 mark that was neither a player nor an
-official, and 1 player shown as an official. The other 14 dots had no team label: 12 were players and 2 were
-officials. Goalkeepers usually get no team colour: of the 12 goalkeepers in the sample, 11 had no label. This
-covers only dots from tracks of 2 seconds or more. The tracks of 1 to 2 seconds that the map also shows were
-not checked. The limits on the draw mean that some dots were likelier to be picked, so this is a result for
-the sample, not for every dot. I also used these five matches to tune the system, so it does not show how a
-new broadcast would go. It says nothing about names or positions, and it is not a score for the whole system.
+In one check, made before the two changes in the next answer, 271 of 286 sampled dots with a label carried the
+right one: 254 of 268 club labels and 17 of 18 referee labels. I drew 300 dots at random, 60 from each of the
+five matches on the moving map, with at most 1 dot from a frame and 2 frames from a camera shot. They come
+from the whole matches, not only from the stretches the page plays. Two AI readers judged each dot without
+being told its label, and they agreed with each other on all 300. They are the same model, so they could share
+a mistake. Per match: 57 of 58 on Man United 1-6 Man City, 57 of 59 on Chelsea 3-2 Arsenal, 54 of 58 on Man
+City 2-1 Liverpool, 56 of 56 on Chelsea 4-0 Man United and 47 of 55 on Chelsea 5-0 Huddersfield. Chelsea 5-0
+Huddersfield was the weak one, under the 90% mark I set before the check. There, 4 dots showed the other club
+and 4 were assistant referees shown as a club, because the labels then used for that match had no referee
+class. Over all five matches 15 labels were wrong: 8 match officials shown as a club, 5 dots shown as the
+other club, 1 mark that was neither a player nor an official, and 1 player shown as an official. The other 14
+dots had no team label: 12 were players and 2 were officials. Of the 12 goalkeepers in the sample, 11 had no
+team colour. This covers only dots from tracks of 2 seconds or more. The tracks of 1 to 2 seconds that the map
+also shows were not checked. The limits on the draw mean that some dots were likelier to be picked, so this is
+a result for the sample, not for every dot. I also used these five matches to tune the system, so it does not
+show how a new broadcast would go. It says nothing about names or positions, and it is not a score for the
+whole system.
+
+### What changed after that team check?
+
+Two things, and the moving map now uses both. First, I sorted Chelsea 5-0 Huddersfield again. The old step
+removes grass by its colour, and Huddersfield's yellow shirts were close enough to be removed with it. The new
+step reads the shirt colour from the video: yellow is Huddersfield, blue is Chelsea and dark is an official.
+It changed the label of 208 of 1,930 tracks. I then drew 60 new random dots, all from tracks that were not in
+the first check. Of their labels, 59 of 59 were right and 1 dot could not be judged. Second, all five matches
+now have a goalkeeper rule. It gives a track a club's colour when the track stays mostly in one penalty area,
+its shirt is close to that club's goalkeeper shirt, and that club defends that goal. Over the whole matches it
+covers 404 tracks. Of those, 57 had shown the other club, and 39 of the 57 were Liverpool's goalkeeper shown
+as Manchester City. I checked 60 of its labels, 12 a match: 59 of 59 were right and 1 could not be judged. On
+the moving map the two changes are small. In the 20-second stretches it plays, 29 tracks changed colour (607
+dots), and none of the 57 tracks above is among them. Both checks used two AI readers that are the same model,
+and I set both changes while looking at these same matches, including the dots of the first check. The two
+changes were never checked together on one match. The goalkeeper check scores the labels the rule gives, not
+the goalkeepers it misses. Among 40 other tracks from the penalty areas, which the rule had not labelled, the
+readers named 5 as goalkeepers: 4 had their own club's colour from the first sorting and 1 had none. Some
+faults are left. Some assistant referees still show in a club colour: in the first check, 3 dots on Man City
+2-1 Liverpool and 1 on Chelsea 3-2 Arsenal, and by my own look 4 whole tracks on Chelsea 5-0 Huddersfield. By
+the same look, the new sorting there turned 3 Chelsea tracks (41 dots) into officials by mistake. The rule
+could not learn the shirt of Arsenal's goalkeeper, so if he shows as Chelsea anywhere, that is not corrected.
+Neither change touches tracks of 1 to 2 seconds. Only the colours on the moving map changed: the shares of
+player time with a name and the other figures on the page still use the old labels.
 
 ### How good is the camera fit?
 
