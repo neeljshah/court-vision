@@ -314,7 +314,7 @@
             "The pregame cross-corpus test has exactly two held-out directions, one per tour cross-trained on the other; it is not a k-fold cross-validation averaged over many random splits.",
             "The in-game surface REJECT rests on three folds per tour, a real verdict but a smaller fold count than some of CourtVision's other in-game screens.",
             "post_break_hold_rate's split-half check corroborates the same null on two halves of one corpus, not on a fully independent second corpus.",
-            "tiebreak_skill_persistence_partial (n=206 players) and tiebreak_serve_order_win_rate (n=1281 points) are measured on different unit types and different corpora, so the two null tiebreak verdicts are not directly comparable in power to each other.",
+            "tiebreak_skill_persistence_partial (n=206 players) and tiebreak_serve_order_win_rate (n=1281 tiebreaks) are measured on different unit types and different corpora, so the two null tiebreak verdicts are not directly comparable in power to each other.",
             "tennis_surface_transfer.json's per-player clay/hard and grass splits are a separate, purely descriptive exercise with no Brier or DM test, and are not part of the held-out comparisons reported in this paper."
           ]
         }
@@ -412,7 +412,7 @@
     "The pregame cross-corpus test has exactly two held-out directions, one per tour cross-trained on the other; it is not a k-fold cross-validation averaged over many random splits.",
     "The in-game surface REJECT rests on three folds per tour, a real verdict but a smaller fold count than some of CourtVision's other in-game screens.",
     "post_break_hold_rate's split-half check corroborates the same null on two halves of one corpus, not on a fully independent second corpus.",
-    "tiebreak_skill_persistence_partial (n=206 players) and tiebreak_serve_order_win_rate (n=1281 points) are measured on different unit types and different corpora, so the two null tiebreak verdicts are not directly comparable in power to each other.",
+    "tiebreak_skill_persistence_partial (n=206 players) and tiebreak_serve_order_win_rate (n=1281 tiebreaks) are measured on different unit types and different corpora, so the two null tiebreak verdicts are not directly comparable in power to each other.",
     "tennis_surface_transfer.json's per-player clay/hard and grass splits are a separate, purely descriptive exercise with no Brier or DM test, and are not part of the held-out comparisons reported in this paper."
   ],
   "related": [
