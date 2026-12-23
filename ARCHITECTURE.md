@@ -338,7 +338,7 @@ discover intel/*.py AtlasSection modules
 
 The gate evaluates five per-signal criteria jointly (the first five rows), under two
 ledger-wide controls (the last two). The CLV criterion does not block while no close is
-captured, and no Pinnacle-close reading exists as of 2026-10-19. All must pass for `SHIP`;
+captured, and no Pinnacle-close reading exists as of 2026-10-19. Otherwise all must pass for `SHIP`;
 a point-fail with interval-pass yields `VARIANCE_ONLY`.
 
 | Criterion | Implementation | Threshold |
