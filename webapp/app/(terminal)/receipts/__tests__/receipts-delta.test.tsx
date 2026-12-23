@@ -5,6 +5,7 @@ import receipts from "@/public/receipts.json";
 import { modelMinusMarket } from "@/lib/scoreboardDelta";
 import { FIGURES } from "@/lib/figures";
 import ReceiptsPage from "../page";
+import ReceiptDrillPage from "../[row]/page";
 import { CELL_FLOOR, DELTA_HEADER, modelMinusMarketCell, underFloor } from "../ledger";
 
 const fmt = (v: number) => (v >= 0 ? "+" : "") + v.toFixed(4);
@@ -25,6 +26,14 @@ describe("/receipts/ delta column", () => {
     const { container } = render(<ReceiptsPage />);
     expect(container.querySelectorAll('[data-role="delta"]')[i].textContent).toBe(want);
     expect(want.startsWith("+")).toBe(true); // model Brier 0.2006 above market 0.1922: model worse
+  });
+
+  it("the detail page prints the same signed value as the ledger", () => {
+    receipts.rows.forEach((r, i) => {
+      const { container, unmount } = render(<ReceiptDrillPage params={{ row: String(i) }} />);
+      expect(container.querySelector("dl")?.textContent).toContain(`${DELTA_HEADER}${modelMinusMarketCell(r.delta_ci)}`);
+      unmount();
+    });
   });
 
   it("MODEL_SHARPER under the canonical cell floor is neutral with the UNDERPOWERED qualifier", () => {

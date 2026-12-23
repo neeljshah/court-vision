@@ -19,6 +19,7 @@ import { ReliabilityBins } from "@/components/charts/ReliabilityBins";
 import { loadArtifact, receiptChip, type Artifact } from "@/lib/showcase.server";
 import { receiptMeta } from "@/lib/seo/families";
 import { githubDoc } from "@/components/shell/nav";
+import { VERDICT_QUALIFIER, isPacketVerdict } from "@/lib/packetVerdicts";
 import { DELTA_HEADER, modelMinusMarketCell } from "../ledger";
 
 type ReceiptRow = {
@@ -116,6 +117,10 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
   const calib = sport ? loadArtifact("calibration_stability") : null;
   const brier = sport ? loadArtifact("brier_skill_scores") : null;
 
+  const calibGames = sport
+    ? (calib?.sports as Record<string, { n_rows?: number; n_games?: number; low_power?: boolean }> | undefined)?.[sport]
+    : undefined;
+
   const mModel = sport ? side(murphy, sport, ["model_prob"]) : null;
   const cModel = sport ? side(calib, sport, ["sides", "model_prob"]) : null;
   const cMarket = sport ? side(calib, sport, ["sides", "market_prob"]) : null;
@@ -136,8 +141,11 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
           {r.sport_market}
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          The ledger row, decomposed. Every figure below is read from a staged
-          artifact on disk (cited per panel); this drill describes calibration
+          The figures in this header are the ledger row. The panels below, where
+          shown, are context from a different measurement: the in-game win
+          probability for this sport across all recorded ticks, not a
+          breakdown of this row. Every figure is read from a staged artifact on
+          disk (cited per panel); this page describes calibration
           and sharpness only -- no dollar edge, ROI, or bankroll is claimed.
         </p>
         <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 font-data text-[12px] sm:grid-cols-4">
@@ -147,7 +155,7 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
           <div><dt className="microlabel">n</dt><dd className="tabular"><Num>{r.n}</Num></dd></div>
         </dl>
         <p className="mt-2 break-words text-[11px] font-mono uppercase tracking-wide text-stale">
-          verdict {r.verdict} -- source <a className="underline" href={githubDoc(r.src)}>{r.src}</a>
+          verdict {r.verdict}{isPacketVerdict(r.verdict) && VERDICT_QUALIFIER[r.verdict] ? ` (${VERDICT_QUALIFIER[r.verdict]})` : ""} -- source <a className="underline" href={githubDoc(r.src)}>{r.src}</a>
         </p>
       </header>
 
@@ -194,7 +202,7 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
               <p className="text-[11px] leading-snug text-faint">
                 Predicted probability (x) vs observed frequency (y) against the
                 perfect-calibration ideal (thin grey dashed). Amber solid = model, blue dashed = market.
-                Hover a point for its bin count. Source: calibration_stability.json.
+                Hover a point for its tick count. Source: calibration_stability.json.
               </p>
             </div>
           </Panel>
@@ -215,7 +223,7 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
                 <thead>
                   <tr className="border-b border-border text-left">
                     <th scope="col" className="microlabel px-3 py-1.5">bin</th>
-                    <th scope="col" className="microlabel px-3 py-1.5 text-right">n</th>
+                    <th scope="col" className="microlabel px-3 py-1.5 text-right">ticks</th>
                     <th scope="col" className="microlabel px-3 py-1.5 text-right">gap</th>
                     <th scope="col" className="microlabel px-3 py-1.5">gap 95% ci</th>
                     <th scope="col" className="microlabel px-3 py-1.5">excludes 0?</th>
@@ -235,7 +243,7 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
                         {b.gap_ci ? `[${b.gap_ci[0].toFixed(3)}, ${b.gap_ci[1].toFixed(3)}]` : "--"}
                       </td>
                       <td className={`px-3 py-1.5 font-mono text-[11px] ${b.significant ? "text-down" : "text-faint"}`}>
-                        {b.significant ? "yes -- gap real" : "no -- within noise"}
+                        {b.significant ? "yes" : "no -- within noise"}
                       </td>
                     </tr>
                   ))}
@@ -243,6 +251,8 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
               </table>
             </div>
             <div className="border-t border-border px-3 py-2 text-[11px] leading-snug text-faint">
+              {calibGames?.n_rows != null && calibGames.n_games != null &&
+                `${calibGames.n_rows} ticks from ${calibGames.n_games} games${calibGames.low_power ? "; low power, read every bin cautiously" : ""}. `}
               {cModel?.n_significant_bins ?? 0}/{cModel?.n_eligible_bins ?? 0} eligible
               bins have a calibration-gap 95% CI (cluster bootstrap on game_id)
               that excludes 0; the rest are within noise.
