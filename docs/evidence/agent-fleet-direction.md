@@ -1,7 +1,8 @@
 # Solo Human Architect, Directing an Agent Fleet -- how this system was actually built
 
 > This repo was built mostly by AI agents under one person's direction. When this page was written
-> (recount 2026-07-22) about 91% of commits carried the agent identity (`GSD Executor`).
+> (recount 2026-07-22, 3,224 commits) 95.75% of commits carried the agent identity (`GSD Executor`);
+> an earlier count in the evidence packet was about 91%.
 > **Supersession note (2026-10-20):** a later history rewrite normalised every author to `Neel Shah`,
 > so that identity recount no longer reproduces (6,508 of 6,508 public commits read `Neel Shah` on
 > 2026-10-19). The still-derivable figure is the share of commits carrying a `Co-Authored-By: Claude`

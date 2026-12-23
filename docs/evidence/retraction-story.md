@@ -19,7 +19,8 @@ strongest signal in the repo is not any metric; it is the self-refutation trail.
 
 ## The story, told concretely
 
-Four headline numbers looked good until my own harnesses took them apart.
+Several headline numbers looked good until my own harnesses took them apart. Four are told here; the
+table below lists all six retractions.
 
 **The pregame ROI headline was a market-follow artifact.** An early grader reported a large
 positive walk-forward ROI against real closing lines. Reading the grader line-by-line
@@ -79,7 +80,7 @@ signal was REJECTED across >=2 independent corpora.
 
 ## The honest-rejects trail, visualized
 
-The self-refutation is not confined to the four headline retractions above -- it is the
+The self-refutation is not confined to the six retractions above -- it is the
 default outcome across every sport's validation ledger.
 
 ![Verdict mix across each sport's validation ledger: nulls outnumber confirms 2.1x](../img/honesty_exhibit.png)
@@ -108,7 +109,7 @@ evidence, not a failure, and no dollar/edge/ROI is claimed. Data:
 ## Reproduce (private tree only)
 
 The scripts in this section are in the private repository, not in this public tree. Their
-reproducibility on a clone without `data/` was fixed 2026-07-20 (commit `eb95e13b8`). Before that,
+reproducibility on a clone without `data/` was fixed 2026-07-20 (commit `90bfa3a39`). Before that,
 `verify_production_mae.py` crashed on an 85-vs-129 feature-shape mismatch and
 `verify_winprob.py` failed reading an uncommitted cache. Now:
 

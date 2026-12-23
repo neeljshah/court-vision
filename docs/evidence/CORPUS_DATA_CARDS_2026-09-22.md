@@ -143,7 +143,9 @@ Three standing use rules referenced by the cards:
 - Rows / games: n = 743, held-out 372 (`JEP:186`).
 - Sealed / frozen: no seal; the packet's reproducible pregame artifact of record.
 - May be used for: Brier 0.1735 model vs 0.1666 close, gap +0.0069, 95 pct interval
-  [-0.0036, +0.0175], verdict TRAILS_CLOSE (`JEP:186`). May NOT be used for: the superseded
+  [-0.0036, +0.0175], recorded on this date as TRAILS_CLOSE (`JEP:186`); superseded 2026-09-24 by
+  MATCHES_CLOSE, 95 pct interval [-0.0038, +0.0175], n = 372 scored, underpowered
+  ([the recompute](pregame/DM_RECOMPUTE_2026-09-24.md)). May NOT be used for: the superseded
   pregame pair that has no artifact and did not reproduce (`JEP:310-311`).
 
 ### C6. Props player-game corpus
@@ -230,7 +232,7 @@ Status vocabulary: OPEN | FIXED in row Sxxx | MITIGATED | ACCEPTED-DESCRIPTIVE.
 
 | ID | First seen | Found by | Symptom + measured count | Status | Artifact |
 |---|---|---|---|---|---|
-| D1 | 2026-07 era | score-drift audit | 76 of 436 settled MLB paper rows drift from the resolver read | MITIGATED -- rows quarantine-flagged, never silently re-settled | `docs/evidence/execution-honesty.md:49-51,71` (`0d01a0e7`) |
+| D1 | 2026-07 era | score-drift audit | 76 of 436 settled MLB paper rows drift from the resolver read | MITIGATED -- rows quarantine-flagged, never silently re-settled | `docs/evidence/execution-honesty.md:49-51,71` (`2e9413ccd`) |
 | D2 | 2026-09-21 | S346 | Segmenter tick loss: mlb 227 files in / 176 kept, 51 quarantined, 78,986 ticks in / 31,433 kept; soccer 51 in / 26 kept, 9,003 ticks in / 4,264 kept | ACCEPTED-DESCRIPTIVE -- quarantine reasons counted, 12 label disagreements retained | `RLS:680` |
 | D3 | 2026-09-22 | S404 | Linkage refusals: duplicate schedule identity in either direction refuses LINKAGE_INVALID and attributes zero rows; counted reasons state_key_absent / state_key_conflicted / book_event_absent / linkage_disagreement / duplicate_schedule_identity / invalid_schedule_game_key | FIXED in S404 (`46fb89cd0`) | `RLS:732`; `GAPS:547` |
 | D4 | 2026-09-22 | S401 | State capture re-read a sport's whole shards per polled key: first tick 19 minutes / 914 CPU-s / 1.0 GB, second not complete 26 minutes later; 51 shard opens per tick | FIXED in S401 (`c997aa9b7`) -- recover once per process start and per UTC rollover; 51 opens per tick to 1 | `RLS:730`; `GAPS:544` |

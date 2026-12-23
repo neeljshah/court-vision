@@ -1,5 +1,8 @@
 # Player knowledge trace -- 2026-09-24 (player level; team level is in KNOWLEDGE_CONSUMPTION_MAP_2026-09-24.md)
 
+> **Paths (note added 2026-12-22).** Many `src/`, `api/`, `scripts/`, `domains/` and `data/` paths cited here are in the
+> private repository only and do not open on a public clone.
+
 Read-only investigation, master d0c6f114e. Calibration language only. Labels: OBS = observed in source or on
 disk this session; EST = a model estimate quoted from a landed artifact; HYP = hypothesis, untested.
 Status vocabulary: EXISTS (code/artifact present), CONNECTED (reaches the next stage on the served path),

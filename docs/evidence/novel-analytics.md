@@ -12,13 +12,13 @@
 
 The honest claim on this page is **not** "no one else can measure these." Every method below
 already exists in the literature, and each analytic ships with a prior-art receipt that says so
--- two verdicts of **INCREMENTAL**, one **ALREADY_DONE_ON_CORE_METHOD**, and one **N/A**
+-- three verdicts of **INCREMENTAL**, one **ALREADY_DONE_ON_CORE_METHOD**, and one **N/A**
 (an internal hygiene artifact that borrows no novelty). The word "novel" here means one thing
 only: **uniquely auditable**.
 
 What is uniquely auditable is the *combination* -- each measurement is (a) run across the
-multi-sport corpora this system actually holds (NBA, MLB, soccer, tennis), (b) preregistration-
-and mask-gated so thin buckets can never masquerade as findings, (c) provenance-stamped to a
+multi-sport corpora this system actually holds (NBA, MLB, soccer, tennis), (b) gated by
+a fixed minimum-sample mask so thin buckets can never masquerade as findings, (c) provenance-stamped to a
 JSON you can open and a module you can re-run to the same number, and (d) shipped **with its own
 honest prior-art verdict**, including the ones that say "this is not our method." The market
 beats our in-game model at nearly every checkpoint below, and this page says so before it says
@@ -174,7 +174,7 @@ Source: `scripts/platformkit/analytics_showcase/out/comeback_atlas.json`, over
 **What it measures:** the NBA in-play reliability map reshaped into a 2D atlas of lead band x
 time-remaining band. Each cell carries the model mean win-prob, the market (Polymarket in-play,
 same tick as the score state), and the realized outcome frequency. `can_price` is a
-preregistered gate: n_games >= 30 AND model_n >= 10 AND |model - outcome| <= 0.06; any cell
+fixed gate: n_games >= 30 AND model_n >= 10 AND |model - outcome| <= 0.06; any cell
 failing it returns `can_price=false` with the specific reason, never a guess. Aggregates are
 tick-weighted, stated rather than hidden.
 
@@ -257,11 +257,11 @@ sport gets a market-side decomposition, not a claim.
 
 ## Why this matters
 
-Five measurements, five honest verdicts: two INCREMENTAL, one ALREADY_DONE_ON_CORE_METHOD, one
+Five measurements, five honest verdicts: three INCREMENTAL, one ALREADY_DONE_ON_CORE_METHOD, one
 N/A internal-hygiene artifact, and -- across all of them -- a market that is sharper than our
 in-game model at nearly every checkpoint. None of that is a novelty claim, and that is the
 whole point. The field has these instruments; what this system adds is that each one runs across
-the multi-sport corpora we actually hold, behind preregistered masks that keep thin buckets from
+the multi-sport corpora we actually hold, behind fixed minimum-sample masks that keep thin buckets from
 becoming findings, writes a provenance-stamped JSON you can re-run to the same number, and ships
 **with the prior-art receipt that would refute any "first-ever" boast.** The transferable skill
 is not a new metric -- it is measurements built so the honest reading is the only available one,

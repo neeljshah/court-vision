@@ -80,8 +80,7 @@ Owner-reported sleep windows (self-reported, from .planning/NOW.md; not receipt-
 <!-- DESK_UPTIME:END -->
 
 Reconciliation. Over 2026-10-06..10-16 this table shows 9 night receipts (7 PARTIAL).
-JOB_EVIDENCE_PACKET section 5, as of 2026-10-19, counts 8, because the 10-16 receipt was committed
-on 2026-10-20. The two figures cover different as-of dates, not different results.
+JOB_EVIDENCE_PACKET section 5 counts the same 9 receipts for that window (2 COMPLETE, 7 PARTIAL).
 
 ## Honest reading
 
@@ -90,7 +89,7 @@ intermittent. A missed night is a missed night: it is absent from the record, ne
 after the fact, and the night receipts carry no drop or re-select field. What intermittency
 does do is shrink the sample: fewer scored nights means wider uncertainty on every calibration
 readout, and the games on unscored days (including late-NBA and tennis windows that fell inside
-sleeps) were never observed at all. It does not bias a night that was scored. 15 of the 20 scored
+sleeps) were never observed at all. It does not bias a night that was scored. 14 of the 19 scored
 nights are PARTIAL; the reasons are listed above and a PARTIAL night is still a night that ran.
 Sleep windows come from the owner's and desk sessions' own notes, are self-reported, and are not
 in a tracked file.

@@ -227,7 +227,7 @@ the S14 family partition and carry no `family` or `tier` field.
 | 17 | `ingame_nba_halftime_asof` (alias -> `ingame_arms_nba`) | T2 | `eval_gate.s58_nba_halftime_asof_trial:nba_halftime_asof_v1` | nba | 2024-10-22..2026-06-13 | **BEHIND on 0 of 2 units**: as-of Elo prior 0.171360 vs the Polymarket price 0.164777 on 1,593 halftime games, **-0.006583**, DM CI [-0.011503, -0.001664], deflated_p 0.1488. The old run-time-Elo -0.0040 is NOT reproduced. Unit 2024-25 CI excludes 0; 2025-26 includes 0 (S63) |
 | 18 | `soccer_gate` (in the frozen partition) | T2 | `foundry:d65df2a95aeb0f49` | soccer | 2019-08-02..2026-05-24 | **MATCH (SINGLE-WINDOW)**: `diff_shots_for_asof` ew10 vs the devigged close on the hash-disjoint verdict partition (8,666), **-0.000057**, DM CI [-0.000831, +0.000717], deflated_p 1.0 at launch K=18, family n=1, PBO 0.581, per-unit CIs all contain 0 (n_corpora 0/3, floor 2). The factory ran end to end |
 
-**Nothing in this ledger is an AHEAD.** Fourteen BEHIND, two NULL, one market-sharper, one MATCH.
+**Nothing in this ledger is an AHEAD.** Fifteen BEHIND, one NULL, one market-sharper, one MATCH.
 
 ---
 

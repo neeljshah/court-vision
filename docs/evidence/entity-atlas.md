@@ -13,9 +13,9 @@
 
 The atlas family renders **one small analytics card per entity**, at scale, across every
 sport this system holds -- and every card is traceable to a manifest count you can re-derive.
-Six builder modules wrote **seven manifests** holding **1,549 cards** total: **1,523 per-entity
-cards** across six sport/entity-type manifests, plus **26** calibration-checkpoint cards built
-on the same machinery. Each count below is the manifest's own `n_entries` field, reported
+Six builder modules wrote **seven manifests** holding **1,549 cards** total: **1,462 per-entity
+cards** across five sport/entity-type manifests, plus **61** MLB pitch-population cards and **26**
+calibration-checkpoint cards built on the same machinery. Each count below is the manifest's own `n_entries` field, reported
 verbatim, and each was cross-checked against the rendered PNGs on disk -- **all seven match
 exactly**.
 
@@ -59,7 +59,7 @@ Example cards -- the factory badge, panels, and `source | floor | as_of` footer 
 | `atlas_soccer_manifest.json` | soccer club | **187** | per-metric `n_prior >= 10` (trailing-10 as-of); below-floor shows `n/a`, never fabricated |
 | `atlas_tennis_manifest.json` | tennis player (ATP/WTA) | **278** | per-surface `n >= 30` (hard/clay/grass), career + recent independently; below-floor `n/a` |
 | `atlas_calibration_manifest.json` | calibration checkpoint/band (non-entity) | **26** | `n >= 30` rows per checkpoint/band to render (declared, not tuned to today's data) |
-| **Total** | | **1,549** (1,523 per-entity + 26 calibration) | disk-PNG count matches every row exactly |
+| **Total** | | **1,549** (1,462 per-entity + 61 pitch-population + 26 calibration) | disk-PNG count matches every row exactly |
 
 Disk cross-check, per directory under `docs/img/atlas/`: nba **482**, nba_teams **30**,
 mlb_batters **485**, mlb_pitch **61**, soccer **187**, tennis **278**, calibration **26** --
@@ -126,7 +126,7 @@ Cards render to `docs/img/atlas/<sport>/<slug(entity)>.png`.
 # factory self-check (renders a synthetic card, round-trips a manifest, asserts the size guard)
 python -m scripts.platformkit.analytics_showcase.atlas_factory --check
 
-# rebuild each atlas (each reads local data, writes out/atlas_<sport>_manifest.json + PNGs)
+# rebuild each atlas (needs the private data/ folder; each reads local data, writes out/atlas_<sport>_manifest.json + PNGs)
 python scripts/platformkit/analytics_showcase/nba_player_atlas.py
 python scripts/platformkit/analytics_showcase/nba_team_atlas.py
 python scripts/platformkit/analytics_showcase/mlb_batter_atlas.py
@@ -155,7 +155,7 @@ and a PNG you can count, cross-checked to match on disk, every card carrying its
 floor and a `DESCRIPTIVE_ONLY` badge on its face. "At scale" here does not mean a big number to
 impress -- it means the coverage is wide *and* every unit of it is individually auditable, down
 to the entity, the floor that let it in, and the manifest line that records it. The transferable
-thing is not the count. It is that a system can render analytics for 1,523 entities and still
+thing is not the count. It is that a system can render analytics for 1,462 entities and still
 refuse -- `no_data`, "refusing, not guessing" -- the moment you ask about one it never built.
 The truth-source for every figure is [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md).
 

@@ -11,8 +11,8 @@
 > `not_buildable` / `underpowered` / roster-confounded verdicts are displayed as prominently as
 > the wins, because that is the whole point.
 
-Truth-source for any figure: [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md). Reproduce
-the whole wave with `python scripts/platformkit/analytics_showcase/check_all.py` (per-file
+Truth-source for any figure: [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md). Check
+the committed artifacts of the whole wave with `python scripts/platformkit/analytics_showcase/check_all.py` (per-file
 `--check`, never the full pytest suite).
 
 ---
@@ -226,8 +226,9 @@ Source: [`out/why_attribution.json`](../../scripts/platformkit/analytics_showcas
 
 - Buckets exist for **mlb** and **soccer_intl** only; **NBA is skipped** (no qualifying
   transitions in the source `state_conditioned_calibration.json`).
-- Largest calibrated drop: **soccer_intl** 15-30min `.4-.6` -> 30-45min `.2-.4` = **-0.7683**
-  (min support n=120). Its mirror is the largest gain (+0.7683).
+- Largest calibrated drop: **mlb** innings 4-6 `.8-1` -> inning 7+ `0-.2` = **-0.8985**
+  (min support n=1,462). Largest gain: **mlb** innings 4-6 `0-.2` -> inning 7+ `.8-1` = **+0.9259**
+  (min support n=1,088). The largest soccer_intl drop is -0.775 (min support n=120).
 
 A decomposition of moves that **already happened**, not a predictor. `edge_claimed: false`.
 
@@ -244,7 +245,7 @@ rather than smoothing it away:
 |---|---|---|
 | `ctx_team_states` | n>=2 per led/trailed split | **0/26 teams buildable** at per-team grain -> fell back to league slope 0.2885 |
 | `xsport_structure` | per-bucket n_games>=30 | **MLB / soccer / tennis all not_buildable**; only NBA (n=1593) survived |
-| `micro_closing_decay` | per-bucket n>=20; join required | **6 of 7 sports not_joinable**; soccer_intl UNDERPOWERED (n=13); only WNBA (n=30) usable |
+| `micro_closing_decay` | per-bucket n>=20; join required | **6 of 8 sports not_joinable**; soccer_intl UNDERPOWERED (n=13); only WNBA (n=30) usable |
 | `micro_absorption` | MIN_MOVES=20 pregame pairs | **kbo / npb insufficient_data** |
 | `why_attribution` | bucket n>=30 | **NBA skipped**; only mlb + soccer_intl have buckets |
 | `ctx_player_splits` | cell n>=10 player-games | sub-floor cells dropped; players with <2 usable dims scored null |

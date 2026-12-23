@@ -1,5 +1,8 @@
 # Knowledge consumption map -- 2026-09-24 (investigation lane, read-only)
 
+> **Paths (note added 2026-12-22).** Many `src/`, `api/`, `scripts/`, `domains/` and `data/` paths cited here are in the
+> private repository only and do not open on a public clone.
+
 Question: which accumulated knowledge families actually reach the predictions the system serves, and
 does any of them measurably improve untouched future forecasts? Four levels are kept separate:
 EXISTS (artifact on disk) / CONNECTED (a serving or scoring code path reads it, file:line) /
@@ -56,7 +59,7 @@ on the served path (descriptive resolvers are named where they exist).
 | Player-grain in-game (S80 pitcher RA9 residual) | MLB | REJ | gamelogs strictly before game date | 8,309 ticks / 53 games | yes | none | none | NULL (RESULTS_LEDGER_SYSTEM.md:230) |
 | Tracking-derived research (CV program, paused) | NBA | REJ | prior-season tracking + hustle | props 2023-25 | yes | none | none | Gate B CEILING_ZERO (RESULTS_LEDGER_SYSTEM.md:636; docs/evidence/POWER_PAGE_2026-09-22.md:88) |
 | Other in-game mechanisms on the mid | NBA, MLB | REJ | S86 archives | 571-1,593 games | yes | none | none | S94 shrinkage NEGATIVE, S96 overreaction falsified, S97 fusion NULL, S103 sigma bar not met, S06 stacker BEHIND, S58 clamp NULL (RESULTS_LEDGER_SYSTEM.md:53,203,245,249,252,258) |
-| Pregame team rating (the one CONNECTED family) | NBA, MLB | PRED (calibration) | walk-forward, snapshot-before-update | NBA 743 closes; MLB 10,569 games | yes | served: domains/basketball_nba/predictor.py:317; domains/mlb/predictor.py:148; four-arm arm D via model_prob (baseline_four_arm.py:69,117) | yes (it IS the served number) | NBA 0.1735 vs close 0.1666, n 743, TRAILS_CLOSE (JOB_EVIDENCE_PACKET.md sec 2C); S112: close ahead of Elo by +0.0256 NBA / +0.0073 MLB (RESULTS_LEDGER_SYSTEM.md:282) |
+| Pregame team rating (the one CONNECTED family) | NBA, MLB | PRED (calibration) | walk-forward, snapshot-before-update | NBA 743 closes; MLB 10,569 games | yes | served: domains/basketball_nba/predictor.py:317; domains/mlb/predictor.py:148; four-arm arm D via model_prob (baseline_four_arm.py:69,117) | yes (it IS the served number) | NBA 0.1735 vs close 0.1666, n 372 scored of 743, MATCHES_CLOSE (underpowered; corrected by docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md); S112: close ahead of Elo by +0.0256 NBA / +0.0073 MLB (RESULTS_LEDGER_SYSTEM.md:282) |
 
 What the failures rule out [EST, from the cited rows]: static team or player priors layered on the
 in-play mid (S225, S80, S84, S92); shrinkage / fusion / overreaction corrections of the mid (S94, S96,
