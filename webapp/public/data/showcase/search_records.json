@@ -10983,6 +10983,7 @@
    "href": "/analytics/players/mlb_pitch/ch",
    "type": "entity",
    "keywords": [
+    "Changeup",
     "mlb",
     "MLB pitch types"
    ]
@@ -11005,6 +11006,7 @@
    "href": "/analytics/players/mlb_pitch/cu",
    "type": "entity",
    "keywords": [
+    "Curveball",
     "mlb",
     "MLB pitch types"
    ]
@@ -11038,6 +11040,7 @@
    "href": "/analytics/players/mlb_pitch/fc",
    "type": "entity",
    "keywords": [
+    "Cutter",
     "mlb",
     "MLB pitch types"
    ]
@@ -11049,6 +11052,7 @@
    "href": "/analytics/players/mlb_pitch/ff",
    "type": "entity",
    "keywords": [
+    "Four-Seam Fastball",
     "mlb",
     "MLB pitch types"
    ]
@@ -11071,6 +11075,7 @@
    "href": "/analytics/players/mlb_pitch/fs",
    "type": "entity",
    "keywords": [
+    "Splitter",
     "mlb",
     "MLB pitch types"
    ]
@@ -11082,6 +11087,7 @@
    "href": "/analytics/players/mlb_pitch/kc",
    "type": "entity",
    "keywords": [
+    "Knuckle Curve",
     "mlb",
     "MLB pitch types"
    ]
@@ -11126,6 +11132,7 @@
    "href": "/analytics/players/mlb_pitch/si",
    "type": "entity",
    "keywords": [
+    "Sinker",
     "mlb",
     "MLB pitch types"
    ]
@@ -11137,6 +11144,7 @@
    "href": "/analytics/players/mlb_pitch/sl",
    "type": "entity",
    "keywords": [
+    "Slider",
     "mlb",
     "MLB pitch types"
    ]
@@ -11148,6 +11156,7 @@
    "href": "/analytics/players/mlb_pitch/st",
    "type": "entity",
    "keywords": [
+    "Sweeper",
     "mlb",
     "MLB pitch types"
    ]
@@ -11159,6 +11168,7 @@
    "href": "/analytics/players/mlb_pitch/sv",
    "type": "entity",
    "keywords": [
+    "Slurve",
     "mlb",
     "MLB pitch types"
    ]
@@ -11783,6 +11793,7 @@
    "href": "/analytics/players/soccer/ath_bilbao",
    "type": "entity",
    "keywords": [
+    "Athletic Bilbao",
     "soccer",
     "Soccer teams"
    ]
@@ -11794,6 +11805,7 @@
    "href": "/analytics/players/soccer/ath_madrid",
    "type": "entity",
    "keywords": [
+    "Atletico Madrid",
     "soccer",
     "Soccer teams"
    ]
@@ -12289,6 +12301,7 @@
    "href": "/analytics/players/soccer/ein_frankfurt",
    "type": "entity",
    "keywords": [
+    "Eintracht Frankfurt",
     "soccer",
     "Soccer teams"
    ]
@@ -12322,6 +12335,7 @@
    "href": "/analytics/players/soccer/espanol",
    "type": "entity",
    "keywords": [
+    "Espanyol",
     "soccer",
     "Soccer teams"
    ]
@@ -12795,6 +12809,7 @@
    "href": "/analytics/players/soccer/m_gladbach",
    "type": "entity",
    "keywords": [
+    "Borussia Monchengladbach",
     "soccer",
     "Soccer teams"
    ]
@@ -12839,6 +12854,7 @@
    "href": "/analytics/players/soccer/man_city",
    "type": "entity",
    "keywords": [
+    "Manchester City",
     "soccer",
     "Soccer teams"
    ]
@@ -12850,6 +12866,7 @@
    "href": "/analytics/players/soccer/man_united",
    "type": "entity",
    "keywords": [
+    "Manchester United",
     "soccer",
     "Soccer teams"
    ]
@@ -13037,6 +13054,7 @@
    "href": "/analytics/players/soccer/nott_m_forest",
    "type": "entity",
    "keywords": [
+    "Nottingham Forest",
     "soccer",
     "Soccer teams"
    ]
@@ -13125,6 +13143,7 @@
    "href": "/analytics/players/soccer/paris_sg",
    "type": "entity",
    "keywords": [
+    "Paris Saint-Germain PSG",
     "soccer",
     "Soccer teams"
    ]
@@ -13158,6 +13177,7 @@
    "href": "/analytics/players/soccer/peterboro",
    "type": "entity",
    "keywords": [
+    "Peterborough United",
     "soccer",
     "Soccer teams"
    ]
@@ -13213,6 +13233,7 @@
    "href": "/analytics/players/soccer/qpr",
    "type": "entity",
    "keywords": [
+    "Queens Park Rangers",
     "soccer",
     "Soccer teams"
    ]
@@ -13367,6 +13388,7 @@
    "href": "/analytics/players/soccer/sheffield_weds",
    "type": "entity",
    "keywords": [
+    "Sheffield Wednesday",
     "soccer",
     "Soccer teams"
    ]
@@ -13378,6 +13400,7 @@
    "href": "/analytics/players/soccer/sociedad",
    "type": "entity",
    "keywords": [
+    "Real Sociedad",
     "soccer",
     "Soccer teams"
    ]
@@ -13400,6 +13423,7 @@
    "href": "/analytics/players/soccer/sp_gijon",
    "type": "entity",
    "keywords": [
+    "Sporting Gijon",
     "soccer",
     "Soccer teams"
    ]
@@ -13433,6 +13457,7 @@
    "href": "/analytics/players/soccer/st_etienne",
    "type": "entity",
    "keywords": [
+    "Saint-Etienne",
     "soccer",
     "Soccer teams"
    ]
@@ -13598,6 +13623,7 @@
    "href": "/analytics/players/soccer/vallecano",
    "type": "entity",
    "keywords": [
+    "Rayo Vallecano",
     "soccer",
     "Soccer teams"
    ]
@@ -13664,6 +13690,7 @@
    "href": "/analytics/players/soccer/west_brom",
    "type": "entity",
    "keywords": [
+    "West Bromwich Albion",
     "soccer",
     "Soccer teams"
    ]
@@ -13708,6 +13735,7 @@
    "href": "/analytics/players/soccer/wolves",
    "type": "entity",
    "keywords": [
+    "Wolverhampton Wanderers",
     "soccer",
     "Soccer teams"
    ]
@@ -17104,7 +17132,7 @@
   },
   {
    "id": "module:bookmaker_accuracy",
-   "title": "Bookmaker Accuracy",
+   "title": "Market Source Accuracy",
    "subtitle": "Analytic",
    "href": "/analytics/m/bookmaker_accuracy",
    "type": "module",
@@ -17496,7 +17524,7 @@
   },
   {
    "id": "module:novel_schedule_fatigue_tax",
-   "title": "Schedule Fatigue Tax",
+   "title": "Back-to-Back Schedule Frequency",
    "subtitle": "Analytic",
    "href": "/analytics/m/novel_schedule_fatigue_tax",
    "type": "module",
