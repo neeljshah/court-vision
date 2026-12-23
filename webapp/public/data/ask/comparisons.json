@@ -413,7 +413,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Two-strike counts, on the putaway lens: a strike rate of 0.4827 with an in-zone rate of just 0.5787, meaning pitchers get strikes while throwing outside the zone more often. Pitcher-ahead counts show the same shape more strongly -- in-zone rate 0.4604 on 89,820 pitches -- because the hitter has to protect.",
+    "answer": "The artifact does not rank control, but it shows a clear shift in location. When the pitcher is ahead, the in-zone rate is 0.4039 and the strike rate 0.4034 on 204,283 pitches, against 0.5855 and 0.4981 when he is behind. On two-strike counts, which overlap those classes, the in-zone rate is 0.4324 and the strike rate 0.4210. Pitchers throw outside the zone more often when they are ahead.",
     "source_artifact": "webapp/public/data/showcase/mlb_count_leverage.json",
     "as_of": "2026-07-25"
    },
@@ -432,7 +432,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Sharply and monotonically. In-zone rate runs 0.5855 when the pitcher is behind, 0.5503 when even, and 0.4604 when ahead; the three-ball must-throw lens pushes it up to 0.6106 and the two-strike putaway lens down to 0.5787. Leverage, not stuff, drives where the ball goes.",
+    "answer": "Sharply and monotonically. In-zone rate is 0.5855 when the pitcher is behind, 0.5274 when even, and 0.4039 when ahead. On three-ball counts it is 0.6106 and on two-strike counts 0.4324; those two lenses overlap the other classes. This describes location by count and does not isolate a cause.",
     "source_artifact": "webapp/public/data/showcase/mlb_count_leverage.json",
     "as_of": "2026-07-25"
    },
@@ -451,7 +451,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes, clearly. The in-play rate is 0.1954 when the pitcher is behind and 0.2367 on three-ball counts, against a 0.3065 ball rate behind versus 0.2643 on three-ball counts. Being ahead in the count buys the hitter a pitch he can actually drive, which is the whole point of the leverage framing.",
+    "answer": "Slightly. The in-play rate per pitch is 0.1954 when the pitcher is behind, 0.1834 when he is ahead and 0.1581 in even counts. It is higher on three-ball counts (0.2367) and two-strike counts (0.2206), which overlap those classes. These are per-pitch rates and say nothing about how well the ball was hit.",
     "source_artifact": "webapp/public/data/showcase/mlb_count_leverage.json",
     "as_of": "2026-07-25"
    },
@@ -565,7 +565,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Even counts dominate at 305,712 pitches, ahead of pitcher-behind at 183,042 and pitcher-ahead at 178,407. The overlapping lenses are smaller: 46,656 pitches on three-ball counts. Behind/even/ahead partition the data; the lenses do not, so their counts cannot be added to the partition.",
+    "answer": "Even counts dominate at 305,712 pitches, ahead of pitcher-ahead at 204,283 and pitcher-behind at 183,042. The overlapping lenses hold 207,101 pitches on two-strike counts and 56,806 on three-ball counts. Behind/even/ahead partition the data; the lenses do not, so their counts cannot be added to the partition.",
     "source_artifact": "webapp/public/data/showcase/mlb_count_leverage.json",
     "as_of": "2026-07-25"
    },
@@ -584,7 +584,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Less than the location does, which is the interesting part. Strike rate runs 0.4981 behind, 0.5038 ahead and 0.4990 on three-ball counts -- nearly flat -- while in-zone rate swings from 0.6106 to 0.4604 across the same states. Pitchers hold their strike rate by changing where they throw, not how often they hit the zone.",
+    "answer": "Yes, though less than location does. Strike rate is 0.4981 when the pitcher is behind, 0.4822 in even counts, 0.4034 when ahead and 0.4990 on three-ball counts. In-zone rate moves further over the same states, from 0.6106 on three-ball counts to 0.4039 when the pitcher is ahead. The strike label combines called strikes, swinging strikes and fouls, so it is not a measure of command.",
     "source_artifact": "webapp/public/data/showcase/mlb_count_leverage.json",
     "as_of": "2026-07-25"
    },
