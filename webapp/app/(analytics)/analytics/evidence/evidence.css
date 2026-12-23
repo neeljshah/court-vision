@@ -11,3 +11,4 @@
    narrow card and let the grid choose the number of columns. */
 .pipeline-ledger-stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
 .pipeline-ledger-stats dd{font-family:var(--font-mono);font-size:11px;white-space:nowrap}
+.evidence-gallery-section{scroll-margin-top:64px}

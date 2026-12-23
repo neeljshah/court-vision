@@ -9,23 +9,23 @@ import { pageMeta } from "@/lib/seo/meta";
 
 export const metadata: Metadata = pageMeta("/analytics/blowout-timing/", {
   title: "Blowout timing",
-  description: "Published frequency and conditional clock quartiles for permanent score margins.",
+  description: "How many recorded MLB and international soccer games had a given margin at the last recorded score, and when that margin was reached for good.",
 });
 
 export default function BlowoutTimingPage() {
   const sports = loadBlowoutTiming();
   return <div className="bt-page">
     <p className="overline">Measurement / Blowout timing</p>
-    <h1>Lasting leads by threshold.</h1>
+    <h1>When was the final margin reached for good?</h1>
     {!sports.length ? <>
       <InspectorReadingTrail id="blowout-timing" />
       <p className="bt-lede">The published blowout dynamics artifact is not available in this build.</p>
       <Link href="/analytics/browse/">Browse published modules</Link>
     </> : <>
-    <p className="bt-lede">A threshold becomes permanent at the first recorded score tick from which the margin stays at or above that threshold through the last recorded score tick. This retrospective label is not predictable at the time. The artifact does not record whether that final tick is a complete final score.</p>
+    <p className="bt-lede">For recorded MLB and international soccer games, this page counts how many had a margin of at least a given size at the last recorded score, and when the margin reached that size for good. It does not measure how often a lead of that size was protected. A threshold becomes permanent at the first recorded score tick from which the margin stays at or above that threshold through the last recorded score tick. This retrospective label is not predictable at the time. The artifact does not record whether that final tick is a complete final score.</p>
     <section className="bt-explanation" aria-labelledby="bt-reading">
       <h2 id="bt-reading">How to read the panels</h2>
-      <p>Incidence reports the count and fraction of eligible games in which each threshold became permanent. Conditional timing reports the published P25, median, and P75 clock values only for those games. A usable game has at least the published parseable-tick floor, not a verified complete score. The source's decided_clockfrac_* fields divide the decided clock by the final observed clock, not verified regulation time. Rows below the published sample floor retain their counts and mask reason; incidence bars, percentages, and clock quartiles are withheld.</p>
+      <p>Incidence reports the count and fraction of eligible games in which each threshold became permanent. This equals the share of games whose last recorded margin was at least that size; it is not the chance that such a lead holds. Conditional timing reports the published P25, median, and P75 clock values only for those games. A usable game has at least the published parseable-tick floor, not a verified complete score. The baseball clock is the inning number, plus 0.5 for the bottom half, so 7.5 is the bottom of the 7th; quartiles can fall between two half-innings. Rows below the published sample floor retain their counts and mask reason; incidence bars, percentages, and clock quartiles are withheld.</p>
     </section>
     <InspectorReadingTrail id="blowout-timing" />
     <BlowoutTiming sports={sports} />

@@ -40,6 +40,7 @@ describe("ExplainerPage", () => {
     ).toEqual([
       `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/data/showcase/atlas_mlb_pitch_manifest.json`,
       `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/data/showcase/atlas_mlb_pitch_manifest.json`,
+      "https://github.com/neeljshah/court-vision/blob/master/webapp/lib/analytics/researchAtlasPacks.ts",
     ]);
   });
 
@@ -50,6 +51,7 @@ describe("ExplainerPage", () => {
     );
     const manifest = JSON.parse(manifestRaw) as SiteManifest;
     const fixedRoutes = new Set([
+      "/methodology/",
       "/analytics/calibration/",
       "/analytics/score-decomposition/",
       "/analytics/observation-dependence/",

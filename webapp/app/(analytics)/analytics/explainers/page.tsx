@@ -9,6 +9,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo/meta";
+import { typeset } from "@/lib/analytics/format";
 
 export const metadata: Metadata = pageMeta("/analytics/explainers/", {
   title: "Explainers",
@@ -94,7 +95,7 @@ export default function ExplainersIndexPage() {
           <Link key={e.slug} href={`/analytics/explainers/${e.slug}`} style={row}>
             <span style={num}>{String(i + 1).padStart(2, "0")}</span>
             <div style={title}>{e.title}</div>
-            <p style={dek}>{e.dek}</p>
+            <p style={dek}>{typeset(e.dek)}</p>
             <p style={meta}>
               {e.cited.length} source{e.cited.length === 1 ? "" : "s"} cited
             </p>

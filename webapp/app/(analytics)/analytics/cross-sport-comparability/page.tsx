@@ -12,5 +12,5 @@ export const metadata: Metadata = pageMeta("/analytics/cross-sport-comparability
 
 export default function CrossSportComparabilityPage() {
   const data = loadCrossSportComparability();
-  return <div className="csc-page"><p className="csc-kicker">Calibration / comparability gate</p><h1>Read the published comparability decisions first.</h1><p className="csc-intro">This view shows exactly which reliability-component comparisons are supported by the committed evidence, and which measurements remain outside that axis.</p><InspectorReadingTrail id="cross-sport-comparability" /><CrossSportComparability data={data} /></div>;
+  return <div className="csc-page"><p className="csc-kicker">Calibration / comparability gate</p><h1>Which calibration scores can be compared across sports?</h1><p className="csc-intro">Reliability measures how far forecast probabilities sit from how often the outcome actually happened, averaged over groups of similar forecasts. Here only the MLB and international soccer in-game win forecasts publish it for both the model and the market. The MLB totals, NBA and tennis results use different measurements, so this page lists them separately and says why.</p><InspectorReadingTrail id="cross-sport-comparability" /><CrossSportComparability data={data} /></div>;
 }

@@ -146,7 +146,9 @@ function publicArtifactHref(cited: string): string | null {
   const publicPrefix = "webapp/public/";
   return artifact.startsWith(publicPrefix)
     ? `${BASE_PATH}/${artifact.slice(publicPrefix.length)}`
-    : null;
+    : /^(docs|webapp)\//.test(artifact)
+      ? `https://github.com/neeljshah/court-vision/blob/master/${artifact}`
+      : null;
 }
 
 export const dynamicParams = false;
@@ -248,7 +250,7 @@ export default function ExplainerPage({ params }: { params: { slug: string } }) 
           Explainer
         </p>
         <h1 style={h1}>{essay.title}</h1>
-        <p style={dekStyle}>{essay.dek}</p>
+        <p style={dekStyle}>{typeset(essay.dek)}</p>
 
         <div>{renderBody(essay.body_md)}</div>
 
