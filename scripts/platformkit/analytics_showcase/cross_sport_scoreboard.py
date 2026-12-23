@@ -102,8 +102,9 @@ def build():
         "n_rows": len(rows),
         "rows": rows,
         "skipped": SKIP_NOTES,
-        "honest_note": ("Model beats market only where verdict starts MODEL_SHARPER "
-                         "(still PROVISIONAL pending more data). Most rows are UNDERPOWERED "
+        "honest_note": ("The model scores sharper than the market reference only where the verdict "
+                         "starts MODEL_SHARPER (small samples, still PROVISIONAL, not evidence of "
+                         "an advantage over the market). Most rows are UNDERPOWERED "
                          "or MARKET_SHARPER -- reported as-is. "
                          "Some underpowered rows have confidence intervals that exclude zero."),
     }

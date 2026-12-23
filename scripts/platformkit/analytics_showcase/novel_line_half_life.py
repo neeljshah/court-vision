@@ -143,12 +143,16 @@ def _headline(rows):
     finite = [r for r in rows if not r["crossing_in_open_bucket"]]
     if not finite:
         return "No sport had a pinnable half-life (all crossings in the open 6h+ bucket)."
-    fast = min(finite, key=lambda r: r["half_life_hours"])
-    slow = max(finite, key=lambda r: r["half_life_hours"])
-    early = [r["sport"] for r in rows if r["crossing_in_open_bucket"]]
-    tail = f" {', '.join(early)} move most of their line >6h before tip." if early else ""
-    return (f"{fast['sport']} completes half its pre-game line motion by {fast['half_life_hours']:.1f}h "
-            f"before tip; {slow['sport']} not until {slow['half_life_hours']:.1f}h.{tail}")
+    # half_life_hours counts back from the start, so the LARGEST value is the earliest sport.
+    first = max(finite, key=lambda r: r["half_life_hours"])
+    last = min(finite, key=lambda r: r["half_life_hours"])
+    names = {"nba": "NBA", "wnba": "WNBA", "mlb": "MLB", "soccer_intl": "international soccer"}
+    early = " and ".join(names.get(r["sport"], r["sport"]) for r in rows if r["crossing_in_open_bucket"])
+    lead = names.get(first["sport"], first["sport"])
+    tail = f" {early[0].upper()}{early[1:]} complete half more than 6h before the start." if early else ""
+    return (f"{lead[0].upper()}{lead[1:]} completes half its pre-game line motion by "
+            f"{first['half_life_hours']:.1f}h before the start; {names.get(last['sport'], last['sport'])} "
+            f"not until {last['half_life_hours']:.1f}h before.{tail}")
 
 
 def _window_caption(w):

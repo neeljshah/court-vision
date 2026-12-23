@@ -67,7 +67,7 @@ def _first_str(data):
         v = data.get(k)
         if isinstance(v, str) and v.strip():
             s = " ".join(v.split())
-            return s if len(s) <= 240 else s[:237] + "..."
+            return s if len(s) <= 320 else s[:317] + "..."
     return ""
 
 
@@ -82,7 +82,8 @@ def _as_of(data):
 
 
 def _title(mod_id):
-    return mod_id.replace("_", " ").title()
+    acronyms = {"nba": "NBA", "mlb": "MLB", "cv": "CV", "ess": "ESS", "qa": "QA"}
+    return " ".join(acronyms.get(w, w.title()) for w in mod_id.split("_"))
 
 
 def _evidence_index():

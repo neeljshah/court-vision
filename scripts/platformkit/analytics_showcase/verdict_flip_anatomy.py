@@ -28,9 +28,8 @@ def _days_lived(first_seen, last_seen):
 
 
 def _one_line(verdict_sequence, history):
-    first, last = history[0], history[-1]
-    return (f"First {verdict_sequence[0]} on n={first['n']} ({first['corpus']}), "
-            f"then {verdict_sequence[-1]} on n={last['n']} ({last['corpus']}).")
+    steps = [f"{v} on n={h['n']} ({h['corpus']})" for v, h in zip(verdict_sequence, history)]
+    return "First " + ", then ".join(steps) + "."
 
 
 def _what_killed_it(history):

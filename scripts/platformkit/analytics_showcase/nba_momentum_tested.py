@@ -1,4 +1,4 @@
-'NBA momentum tested -- an honest split curated from committed NBA verdicts.\n\nPure filtering/grouping of ONE already-committed artifact (fwd_claim_scoreboard.json):\npicks specific basketball_nba claim families and splits them into what\'s REAL\n(structural fatigue/rest/clutch momentum-shaped effects, confirmed and replicated)\nvs what\'s NULL (individual game-to-game "hot/cold" carryover shapes). No new data,\nno new science -- just an honest curated re-statement of verdicts already on record.\n\nThis is NOT "momentum is a myth." Structural effects (back-to-backs, three-in-four\nfatigue, clutch-lineup shortening, timeouts breaking runs) are real and some\nreplicate independently. It\'s the individual streak/carryover shapes (player B2B\nscoring dips, foul-trouble shifts, rest-differential margin) that come back null.\n\nDESCRIPTIVE_ONLY, edge_claimed=False -- no money/return claim, no new corpus.\n\nUsage:\n    python -m scripts.platformkit.analytics_showcase.nba_momentum_tested\n    python -m scripts.platformkit.analytics_showcase.nba_momentum_tested --check\n'
+'NBA momentum tested -- an honest split curated from committed NBA verdicts.\n\nPure filtering/grouping of ONE already-committed artifact (fwd_claim_scoreboard.json):\npicks specific basketball_nba claim families and splits them into what\'s REAL\n(structural fatigue/rest/clutch momentum-shaped effects; one, the timeout effect, also replicated)\nvs what\'s NULL (individual game-to-game "hot/cold" carryover shapes). No new data,\nno new science -- just an honest curated re-statement of verdicts already on record.\n\nThis is NOT "momentum is a myth." Structural effects (back-to-backs, three-in-four\nfatigue, clutch-lineup shortening, timeouts breaking runs) held in our own\ntests, and one, the timeout effect, also replicated. It\'s the individual streak/carryover shapes (player B2B\nscoring dips, foul-trouble shifts, rest-differential margin) that come back null.\n\nDESCRIPTIVE_ONLY, edge_claimed=False -- no money/return claim, no new corpus.\n\nUsage:\n    python -m scripts.platformkit.analytics_showcase.nba_momentum_tested\n    python -m scripts.platformkit.analytics_showcase.nba_momentum_tested --check\n'
 import json
 import math
 import os
@@ -13,8 +13,8 @@ OUT_JSON = os.path.join(SHOWCASE, "out", "nba_momentum_tested.json")
 # (hypothesis, reading, expected_verdict, expected_n) -- expected_* asserted at build time.
 GROUP_SPECS = [
     ("real", "Momentum-shaped effects that ARE real",
-     "Structural fatigue, rest, and clutch effects are confirmed -- some independently "
-     "replicated -- these are real momentum-shaped dynamics, just not the individual "
+     "Structural fatigue, rest, and clutch effects held in our own tests; one, the timeout "
+     "effect, also replicated on the 2022-23 season. None of them is the individual "
      "hot-hand kind.", [
         ("b2b_rest_penalty",
          "Playing on a back-to-back measurably drags down scoring output.",
@@ -117,8 +117,8 @@ def compose():
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "descriptive_only": True,
         "edge_claimed": False,
-        "headline": ("Structural fatigue, rest, and clutch momentum effects in the NBA are "
-                     "confirmed -- and some independently replicated -- while the individual "
+        "headline": ("Structural fatigue, rest, and clutch momentum effects in the NBA held "
+                     "in our own tests (one, the timeout effect, also replicated) while the individual "
                      "game-to-game hot/cold carryover shapes (a player's own B2B dip, foul-"
                      "trouble shifts, rest-differential margin) come back null."),
         "method": ("Our own preregistered NBA tests, surfaced verbatim from the committed "
