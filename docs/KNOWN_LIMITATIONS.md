@@ -81,7 +81,7 @@ are validated on **structure**, not profit:
   queued after the 80-game push
 - **Per-player CV attribution: ~4% accuracy** — slot identities not stable across long
   occlusions; aggregate team-level / position-level CV features are not validated either
-  (the later frozen audit accepted no game as coordinate-quality evidence, [TRACKING.md](TRACKING.md))
+  (the later frozen audit accepted no game as coordinate-quality evidence, [CV_TRACKING.md](CV_TRACKING.md))
 
 ### CV signal lift in production — SHAP ≈ 0
 
