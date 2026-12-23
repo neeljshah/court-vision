@@ -76,7 +76,7 @@ export default function NovelStatsPage() {
                 {card.estimatorWindows.map(([label, value]) => <div className="nv-asof" key={label}>{label}: {value}</div>)}
                 {card.confoundCount ? <div className="nv-asof">{card.confoundCount} confounds declared</div> : null}
               </div>
-              <Link className="nv-link" href={`/analytics/m/${card.id}`}>Open the measurement page</Link>
+              <Link className="nv-link" href={`/analytics/m/${card.id}`}>Open the measurement page<span className="sr-only">: {card.title}</span></Link>
             </div>
           </article>
         ))}

@@ -4,10 +4,12 @@ import { loadPapers } from "@/lib/analytics/papers.server";
 import { resolveRedirect } from "@/lib/redirects";
 import { getLibraryEntries } from "@/lib/analytics/libraryData";
 import { inspectorSearchRecords } from "@/lib/analytics/analysisDestinations";
+import { buildClaimIndex, RETRACTION_SLUG } from "@/lib/evidence.server";
 export const dynamic = "force-static";
 // Site-root pages, listed here once (the palette adds only the papers hub).
 const SITE_PAGES: Array<[href: string, title: string, keywords?: string[]]> = [
   ["/", "Home"], ["/games", "Games"], ["/desk", "Desk"], ["/desk/health", "Desk health"], ["/paper-trading", "Paper record"],
+  ["/desk/execution", "Execution (paper)"], ["/desk/ingame", "How in-game works"], ["/desk/model-cards", "How the models work", ["model cards"]],
   ["/evidence", "Evidence"], ["/evidence/retractions", "Retraction record"], ["/receipts", "Receipts"],
   ["/about", "About CourtVision"], ["/how-it-works", "How it works"], ["/methodology", "Methodology"], ["/graveyard", "Graveyard"],
   // Plain static pages in public/ (no RSC payload, so a palette jump ends in a full page load).
@@ -28,6 +30,11 @@ export function GET() {
     id: `paper-${p.slug}`, title: p.title, subtitle: "Working paper", href: `/analytics/papers/${p.slug}`, type: "module",
     keywords: ["paper", "working paper", p.slug],
   }));
+  // The retraction story is a redirect to /evidence/retractions, which SITE_PAGES already lists.
+  const claims = buildClaimIndex().buckets.flatMap(b => b.claims).filter(c => c.slug !== RETRACTION_SLUG).map(c => ({
+    id: `evidence-${c.slug}`, title: c.title.split(" -- ")[0].trim(), subtitle: "Evidence claim", href: `/evidence/${c.slug}`, type: "module",
+    keywords: ["evidence", c.slug.replace(/-/g, " "), c.title, c.claim],
+  }));
   const pages = SITE_PAGES.map(([href, title, keywords = []]) => ({
     id: `site-${href === "/" ? "home" : href.slice(1).replace(/\//g, "-")}`, title, subtitle: "Site page", href, type: "page", keywords: [title.toLowerCase(), ...keywords],
   }));
@@ -42,5 +49,5 @@ export function GET() {
   // Drop frozen records that now resolve to a redirect stub (/analytics, /analytics/findings/retraction).
   const kept = (original.records as Array<{ id: string; href: string }>).filter(r => resolveRedirect(r.href.replace(/\/+$/, "") || "/") === null)
     .map(r => moduleKeywords.has(r.id) ? { ...r, keywords: moduleKeywords.get(r.id) } : r);
-  return Response.json({ records: [...kept, ...derived, ...papers, ...explainers, ...pages, ...inspectorSearchRecords()] });
+  return Response.json({ records: [...kept, ...derived, ...papers, ...explainers, ...claims, ...pages, ...inspectorSearchRecords()] });
 }

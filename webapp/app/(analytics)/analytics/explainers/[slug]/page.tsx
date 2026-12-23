@@ -25,6 +25,7 @@ type Essay = {
   dek: string;
   body_md: string;
   cited: string[];
+  as_of?: string;
   inspector?: { href: string; label: string };
   next?: Array<{ href: string; label: string }>;
 };
@@ -280,6 +281,10 @@ export default function ExplainerPage({ params }: { params: { slug: string } }) 
 
         <div style={sourcesWrap}>
           <p className="overline">Sources</p>
+          {/* Some essays hold the placeholder "published snapshot"; print real dates only. */}
+          {/^\d{4}-\d{2}-\d{2}$/.test(essay.as_of ?? "") ? (
+            <p style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 6 }}>Source data as of {essay.as_of}</p>
+          ) : null}
           {essay.cited.map((c) => {
             const href = publicArtifactHref(c);
             return href ? (

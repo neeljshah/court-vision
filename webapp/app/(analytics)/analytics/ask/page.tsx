@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/seo/meta";
 
 export const metadata: Metadata = pageMeta("/analytics/ask/", {
   title: "Ask Scout",
-  description: "Search CourtVision's prepared answers about player profiles, metrics, and research results. Every result is shown verbatim with its source, and with its as-of date where the source publishes one; nothing is generated.",
+  description: "Search CourtVision's prepared answers about player profiles, metrics, and research results. Every answer is quoted with its source; nothing is generated.",
 });
 const BUCKETS = [
   { key: "calibration-market", label: "Calibration & the market" },
@@ -47,7 +47,7 @@ export default function AskPage() {
       <h1>Start with a question.<br />Follow the evidence.</h1>
       <p>Ask Scout is a search over prepared answers: each result is a committed corpus entry shown verbatim with its source, and with its as-of date where the source publishes one. Nothing is generated and nothing is live. A question with no prepared answer says so and offers the closest prepared topics.</p>
     </div></header>
-    <div className={styles.coverage} aria-label="Search coverage">
+    <div className={styles.coverage} role="group" aria-label="Search coverage">
       <span><b>{entries.length.toLocaleString("en-US")}</b> searchable entries</span>
       <span><b>{sportCount}</b> sports</span><span>Historical snapshots</span><span>Search runs in your browser</span><span>No model, nothing generated</span>
     </div>
