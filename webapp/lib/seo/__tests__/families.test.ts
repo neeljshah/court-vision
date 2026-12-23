@@ -79,10 +79,10 @@ describe("evidence claims", () => {
     const p = rails(claimMeta({ slug: "b", title: "B", claim: "Teaser only.", bucket: "", status: "VALIDATION_PENDING" }), "/evidence/b/");
     expect(p).toBe("Validation pending. Teaser only.");
   });
-  it("turns links into their text, skips the truth-source pointer, and keeps a long title whole", () => {
+  it("turns links into their text, skips the truth-source pointer, names the topic, and keeps a long title whole", () => {
     const m = claimMeta({ slug: "c", title: "Broadcast Video to Court Coordinates on a Consumer GPU", bucket: "",
       lede: "The single truth-source for any figure is [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md). Every number is in [the artifact](x.json)." });
-    expect(rails(m, "/evidence/c/")).toBe("Every number is in the artifact.");
+    expect(rails(m, "/evidence/c/")).toBe("Broadcast Video to Court Coordinates on a Consumer GPU: Every number is in the artifact.");
     expect(m.title).toBe("Broadcast Video to Court Coordinates on a Consumer GPU");
   });
 });
@@ -99,6 +99,8 @@ describe("paper fills", () => {
   it("names the game from the matchup when the row's game id is only a number", () => {
     const m = fillMeta({ param: "x", sport: "nba", gameId: "401898392", matchup: "KXNBAGAME-26OCT08BOSCLE", side: "yes" });
     expect(String(m.description)).toContain("NBA paper fill on BOS @ CLE: side yes");
+    const n = fillMeta({ param: "x", sport: "nba", gameId: "401898392", matchup: "KXUNKNOWN-1", side: "yes" });
+    expect(String(n.description)).toContain("NBA paper fill on 401898392: side yes");
   });
 });
 
@@ -116,6 +118,7 @@ describe("receipts", () => {
       const checkpoint = `total_runs|end_inning_${inning}`;
       const d = rails(receiptMeta({ index, sportMarket: "mlb", checkpoint, verdict: "MODEL_SHARPER_PROVISIONAL", src: "scripts/platformkit/benchmarks/crps_market/last_run_ingame_mlb.json" }), `/receipts/${index}/`);
       expect(d).toContain(`Receipt ${index}: MLB, total runs, end inning ${inning}.`);
+      expect(receiptMeta({ index, sportMarket: "mlb", checkpoint, verdict: "MODEL_SHARPER_PROVISIONAL" }).title).toBe(`Receipt ${index}: MLB, total runs, end inning ${inning}`);
       expect(d).toContain("MODEL_SHARPER_PROVISIONAL (small-sample retrospective diagnostic)");
       expect(d).toContain("Descriptive calibration.");
       expect(d).not.toContain("...");

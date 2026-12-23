@@ -54,7 +54,8 @@ export function claimMeta(c: ClaimInput): Metadata {
   const short = c.title.split(" -- ")[0].trim();
   const body = (c.lede || c.claim || "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*`]/g, "")
     .replace(/The single truth-source for any figure(?: below)? is \S+\.\s+/, "").trim() || "Evidence claim.";
-  const prefix = c.status === "VALIDATION_PENDING" ? "Validation pending. " : "";
+  // A lede that opens with the sourcing note names no topic, so the title leads.
+  const prefix = (c.status === "VALIDATION_PENDING" ? "Validation pending. " : "") + (body.startsWith("Every number") ? `${short}: ` : "");
   return pageMeta(`/evidence/${c.slug}/`, { title: short.length > 43 ? short : `${short} -- Evidence`, description: fitDescription(`${prefix}${body}`, c.bucket ? ` (${c.bucket}.)` : "") });
 }
 
@@ -65,7 +66,9 @@ export type FillInput = {
 };
 /** /paper/<fill>/ -- one forward paper fill; the canonical is the double-encoded href (lib/paperLinks). */
 export function fillMeta(f: FillInput): Metadata {
-  const game = humanizeMatchup(f.matchup) || humanizeMatchup(f.gameId) || "matchup not published";
+  // "Kalshi market" is the decoder's fallback, not a game: try the next field.
+  const named = (s?: string | null) => humanizeMatchup(s).replace(/^Kalshi market$/, "");
+  const game = named(f.matchup) || named(f.gameId) || "matchup not published";
   const when = f.ts ? f.ts.slice(0, 19).replace("T", " ") + "Z" : "time not published";
   const side = f.side || "side not published";
   const units = typeof f.stakeUnits === "number" ? `, ${f.stakeUnits} units` : "";
@@ -88,7 +91,7 @@ export function receiptMeta(r: ReceiptInput): Metadata {
   const [sport, ...market] = r.sportMarket.split("/");
   const name = [sportLabel(sport), ...market.map(words)].join(" ");
   return pageMeta(`/receipts/${r.index}/`, {
-    title: `Receipt ${r.index}: ${name} at ${words(r.checkpoint)}`,
+    title: `Receipt ${r.index}: ${name}${market.length ? " at " : ", "}${words(r.checkpoint)}`,
     description: fitDescription(`Receipt ${r.index}: ${name}, ${words(r.checkpoint)}`, `. ${receiptVerdict(r.verdict)}. Descriptive calibration.`),
   });
 }
