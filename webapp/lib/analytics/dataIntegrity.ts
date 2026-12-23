@@ -46,7 +46,7 @@ export const mlbTickShares = (() => {
     ticksIn,
     excluded,
     mismatched,
-    sentence: `Segmentation excluded ${count(excluded)} of the ${count(ticksIn)} MLB ticks (${share(excluded, ticksIn)}); the specifically identified label mismatches were a smaller ${count(mismatched)} (${share(mismatched, ticksIn)}).`,
+    sentence: `Segmentation excluded ${count(excluded)} of the ${count(ticksIn)} MLB ticks (${share(excluded, ticksIn)}); a smaller number were confirmed to carry another game's outcome label: ${count(mismatched)} (${share(mismatched, ticksIn)}).`,
   };
 })();
 

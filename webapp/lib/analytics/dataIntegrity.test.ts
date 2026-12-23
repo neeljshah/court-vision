@@ -71,7 +71,7 @@ describe("dataIntegrity", () => {
     expect(mlbTickShares.mismatched).toBe(receipt.per_sport.mlb.mismatched_ticks);
     expect(mlbTickShares.excluded).toBeGreaterThan(mlbTickShares.mismatched);
     expect(mlbTickShares.sentence).toContain("excluded 51,635 of the 78,986 MLB ticks (65.4 percent)");
-    expect(mlbTickShares.sentence).toContain("identified label mismatches were a smaller 27,076 (34.3 percent)");
+    expect(mlbTickShares.sentence).toContain("a smaller number were confirmed to carry another game's outcome label: 27,076 (34.3 percent)");
     const reading = regeneration.reading.join(" ");
     expect(reading).not.toMatch(/a third of/i);
     expect(reading).not.toMatch(/widens every/i);

@@ -9,7 +9,7 @@ describe("module evidence", () => {
   });
   it("names explicit missing inputs", () => {
     const result = classifyModuleEvidence("x", "ok", { status: "not_buildable", age_source_found: false }, research);
-    expect(result.missingInputs).toEqual(["Age Source Found"]);
+    expect(result.missingInputs).toEqual(["Age Source"]);
   });
   it("preserves partial per-population coverage", () => {
     const result = classifyModuleEvidence("xsport_structure", "partial", { sports: { nba: { status: "ok", n_games_total: 1593, n_buckets_usable: 77 }, tennis: { status: "not_buildable", reason: "no map" } } }, research);

@@ -31,7 +31,7 @@ export function classifyModuleEvidence(
   const reason = text(artifact.why) || text(artifact.reason);
   const missingInputs = Object.entries(artifact)
     .filter(([key, value]) => /(?:source_found|source_available|has_.*source)$/i.test(key) && !value)
-    .map(([key]) => words(key));
+    .map(([key]) => words(key.replace(/_(?:found|available)$/i, "")));
   const sports = artifact.sports;
   const coverage: CoverageRow[] = sports && typeof sports === "object" && !Array.isArray(sports)
     ? Object.entries(sports as Record<string, Artifact>).map(([population, row]) => ({
