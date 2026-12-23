@@ -201,8 +201,8 @@ python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/
 ```
 
 The recorded tables are the live harness output measured on the real local corpora
-(NBA 2025-26 odds, MLB 2010-2021, soccer 2019-2026, ATP/WTA). On a fresh clone the private
-corpora are absent, so the live re-run prints VALIDATION_PENDING and falls back to the recorded
+(NBA 2025-26 odds, MLB 2010-2021, soccer 2019-2026, ATP/WTA). In the private tree without
+those corpora, the live re-run prints VALIDATION_PENDING and falls back to the recorded
 canonical table -- the standard fixture / real-corpus convention used across this package; it
 never fabricates a number.
 

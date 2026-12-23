@@ -130,7 +130,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [DEMO](DEMO.md) -- deterministic walkthrough (environment, CLIs, API, CV)
 - [PRODUCT_DEMO](PRODUCT_DEMO.md) -- the 15-minute path: system health, prediction, oracle receipt, composed board, honesty ledgers
 - [PUBLIC_EVIDENCE](PUBLIC_EVIDENCE.md) -- 60-second funnel scan
-- [HIRE_PACKAGE](HIRE_PACKAGE.md) / [SELL-READINESS](SELL-READINESS.md) -- portfolio framing
+- [HIRE_PACKAGE](HIRE_PACKAGE.md) / [SELL-READINESS](SELL-READINESS.md) / [resume variants](assets/resumes/README.md) -- portfolio framing
 
 ### Methodology / validation
 - [quant-methodology](quant-methodology.md) -- walk-forward CV, leak guards, multi-corpus gate
@@ -206,7 +206,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 ### Guides and references
 - [guide/README](guide/README.md) -- the system end to end, in eleven short chapters
 - [kernel/README](kernel/README.md) - [platformkit/README](platformkit/README.md) - [domains/README](domains/README.md) - [models/README](models/README.md) -- per-subsystem references
-- [analytics/README](analytics/README.md) -- the analytics answer rules, sport by sport
+- [analytics/README](analytics/README.md) / [analytics/ANSWER_RULES](analytics/ANSWER_RULES.md) -- the analytics answer rules, sport by sport
 - [SECURITY](../SECURITY.md) -- how to report a vulnerability
 
 ### Research

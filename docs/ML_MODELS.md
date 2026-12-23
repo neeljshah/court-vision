@@ -77,7 +77,7 @@ The production pregame model per sport, confirmed against the real module (`src/
 for NBA win-prob + props, `domains/<sport>/` for the other three) and re-verified with a live
 run of `python -m scripts.platformkit.beat_the_close_scoreboard` (real corpora: NBA 2025-26
 odds, MLB 2010-2021, soccer 2019-2026, ATP; run from the box with `data/domains/` present —
-absent on a fresh clone, in which case the scoreboard prints `CORPUS NOT PRESENT` and falls
+private, and without it the scoreboard prints `CORPUS NOT PRESENT` and falls
 back to this recorded table).
 
 | Sport | Market | Production model | Module | vs-close verdict | n |
