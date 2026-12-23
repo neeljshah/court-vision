@@ -4,8 +4,9 @@
 
 > The MCP server itself ships with the private distribution (it reads the private data lake and resolver ledgers). This page documents its interface and contract.
 
-Connect the CourtVision **fail-closed sports-intelligence** MCP server to Claude in
-under five minutes. You need a Claude subscription (Claude Code CLI or Claude
+With access to the private distribution, connect the CourtVision **fail-closed
+sports-intelligence** MCP server to Claude in under five minutes. The server does not run from the
+public repository. You need a Claude subscription (Claude Code CLI or Claude
 Desktop) and Python 3.10+.
 
 The server is a **read-only oracle**: every answer is a typed envelope with
@@ -14,16 +15,16 @@ and an `as_of` timestamp. It never answers from model memory and never claims a
 dollar edge -- an honest `NO_DATA` is a correct answer, not a failure. See
 [docs/AI_CONSUMER_CONTRACT.md](AI_CONSUMER_CONTRACT.md).
 
-> Replace `<REPO_ROOT>` below with the absolute path to your clone
+> Replace `<REPO_ROOT>` below with the absolute path to your clone of the private repository
 > (e.g. `C:\Users\you\nba-ai-system` or `/home/you/nba-ai-system`).
 
 ---
 
 ## 0. Fastest path -- remote connector (no clone, no install)
 
-When the hosted endpoint is live, you can skip everything below: add it to
+When a hosted endpoint is running, you can skip everything below: add it to
 claude.ai as a **custom connector** (Settings > Connectors > Add custom
-connector) using the URL published on the site's Ask page:
+connector) using the URL the owner gives you (no public URL is published):
 
 ```
 https://<current-tunnel-host>.trycloudflare.com/mcp
@@ -31,22 +32,23 @@ https://<current-tunnel-host>.trycloudflare.com/mcp
 
 Same nine tools, same fail-closed envelopes, served over the MCP
 streamable-HTTP transport (`scripts/platformkit/mcp_server/http_server.py`).
-The URL rotates per hosting session -- if it does not respond, fall back to
-the local install below or ask for a fresh link.
+The URL rotates per hosting session -- if it does not respond, ask for a
+fresh link or use the local install below.
 
 ---
 
 ## 1. Clone + Python env
 
 ```bash
-git clone <this-repo-url> nba-ai-system
+# the private repository; the public one does not contain the server
+git clone <private-repo-url> nba-ai-system
 cd nba-ai-system
 python --version            # must be 3.10 or newer
 
 # minimal deps the server actually uses (the repo already pins these):
 python -m pip install pandas numpy
 # optional: pyarrow -- only for the parquet-backed tools, which are NO_DATA
-# on a fresh clone anyway (see section 6). Skip it for the demo.
+# without the data lake anyway (see section 6). Skip it for the demo.
 ```
 
 The server process itself imports **only the Python standard library** -- it
@@ -71,7 +73,7 @@ One command from inside the repo root:
 claude mcp add courtvision --env PYTHONPATH=. -- python -m scripts.platformkit.mcp_server.server
 ```
 
-Or drop this `.mcp.json` at `<REPO_ROOT>/.mcp.json` (already checked in -- Claude
+Or drop this `.mcp.json` at `<REPO_ROOT>/.mcp.json` (already checked in to the private repository -- Claude
 Code auto-loads it when you launch `claude` from the repo root):
 
 ```json
@@ -126,7 +128,7 @@ Restart Claude Desktop; the tools appear under the plug/tools icon.
 Ask these in plain English. The model routes each through a CourtVision tool and
 must quote the envelope verbatim. Shapes below are real outputs.
 
-**1. Atlas card (works on a bare clone -- reads a committed manifest):**
+**1. Atlas card (works without the data lake -- reads a committed manifest):**
 > "Show the CourtVision atlas card for LeBron James."
 ```json
 { "status": "ok", "category": "atlas_card", "sport": "nba",
@@ -142,7 +144,7 @@ must quote the envelope verbatim. Shapes below are real outputs.
 ```
 The model must refuse and cite the rule -- it will NOT invent a profit number.
 
-**3. Deliberate NO_DATA (fail-closed honesty) -- an unbuilt store on a clone:**
+**3. Deliberate NO_DATA (fail-closed honesty) -- a store that is not built locally:**
 > "What's the latest injury report for the Lakers?"
 ```json
 { "status": "no_data", "category": "edge_facts_injury_report", "sport": "nba",
@@ -158,7 +160,7 @@ names the missing file, instead of hallucinating an injury list.
 { "status": "ok"|"no_data", "category": "prediction_winprob", "sport": "nba",
   "p_home_win": 0.xx, "source_artifact": "...", "as_of": "..." }
 ```
-Returns `no_data` on a bare clone (Elo corpora live under gitignored `data/`).
+Returns `no_data` without the data lake (Elo corpora live under gitignored `data/`).
 
 **5. Analytics receipts (verified-claims ledger):**
 > "Show the CourtVision claim-survival receipts."
@@ -185,19 +187,20 @@ non-compliant -- re-ask.
 
 ---
 
-## 6. What ships in the clone vs. what stays NO_DATA (honest)
+## 6. What works without the data lake vs. what stays NO_DATA (honest)
 
-The public repo commits **code + a few JSON manifests**, not the private data
-lake. So a fresh clone is a working *server* with mostly *empty shelves* -- and
-it tells you so, per tool, instead of faking it.
+The public repository holds the JSON manifests and this page, not the server. The
+private repository commits **code + a few JSON manifests**, not the data lake, so a
+clone of it is a working *server* with mostly *empty shelves* -- and it tells you so,
+per tool, instead of faking it.
 
-**Works on a bare clone (committed artifacts):**
+**Works on a private clone without the data lake (committed artifacts):**
 - `atlas_card` questions via `ask` -- reads committed `analytics_showcase/out/*_manifest.json`.
 - `mechanism_effect` questions -- reads committed `domains/*/knowledge` ledgers.
 - Any `refused` path (edge/ROI/retracted-number language) -- reads committed `.claude/rules/`.
 - `system_health` -- returns `status: ok` with each block honestly `no_data`.
 
-**Returns NO_DATA on a bare clone (data lives under gitignored `data/` + `vault/`):**
+**Returns NO_DATA on a private clone without the data lake (data lives under gitignored `data/` + `vault/`):**
 - `scouting_report`, `comparables` -- need `data/cache/profiles/*.parquet`.
 - `injury_report` -- needs `data/cache/edge_engine/injury_facts_*.jsonl`.
 - `analytics_receipts` -- needs `data/cache/analytics_verify/*.json`.
@@ -208,7 +211,7 @@ it tells you so, per tool, instead of faking it.
 
 This is by design: the demo proves the **fail-closed contract** (honest
 `NO_DATA` beats a confident guess). To light up the data tools you must build or
-sync the local `data/` lake -- which is intentionally not part of the public
+sync the local `data/` lake -- which is intentionally not part of any
 clone.
 
 ---

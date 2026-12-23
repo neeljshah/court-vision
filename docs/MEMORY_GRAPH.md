@@ -376,7 +376,7 @@ vault/Sports/
 to refresh the vault. This doc describes the generators; the vault output is
 gitignored and local-only.*
 
-**Siblings:** [INTELLIGENCE.md](INTELLIGENCE.md) (80-artifact NBA manifest) ·
+**Siblings:** [INTELLIGENCE.md](INTELLIGENCE.md) (151-file NBA manifest) ·
 [PLAYER_INTELLIGENCE.md](PLAYER_INTELLIGENCE.md) (dossier showcase + scope) ·
 [signal-inventory.md](signal-inventory.md) (feature catalog + SHIP/REJECT verdicts) ·
 [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) · [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) ·

@@ -1,9 +1,11 @@
 # Product Demo -- the 15-minute path
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 A tight walkthrough of the newest layer: the system checking its own health, making a
 live prediction, answering a factual question with a receipt instead of folklore,
 showing its composed betting-board output in honest units/CLV language, and exhibiting
-its own graveyard of rejected ideas. Every command below is copy-pasteable and every
+its own graveyard of rejected ideas. Every command below runs in the private tree and every
 number quoted was run live for this doc.
 
 For the older, broader setup + CV-pipeline walkthrough see [DEMO.md](DEMO.md). For every
@@ -68,6 +70,10 @@ python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL 
   "pregame": { "p_home_win": 0.605, "total_mean": 211.3, "margin_home": 3.0 }
 }
 ```
+
+> The `framing` string above is quoted as the tool printed it. The 2026-09-24 recompute supports it for NBA moneyline only
+> (underpowered, n=372); MLB moneyline and soccer O/U 2.5 trail the close
+> ([recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)).
 
 Swap `--sport` for `mlb`, `soccer`, or `tennis` -- same interface, same honest framing
 baked into the response (`edge_claimed: false` is stamped on every call, not just this

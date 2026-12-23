@@ -1,5 +1,7 @@
 # Production Runbook — CourtVision
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 Operational guide for local dev, RunPod deployment, and data sync.
 
 ---
@@ -89,7 +91,7 @@ rsync -az -e "ssh -p $PORT" data/nba/ root@$IP:/workspace/nba-ai-system/data/nba
 ```bash
 bash scripts/launch_single_gpu_pod.sh <IP> <PORT> [FRAMES]
 # Example:
-bash scripts/launch_single_gpu_pod.sh 213.192.2.68 40193
+bash scripts/launch_single_gpu_pod.sh 203.0.113.10 22022
 
 # What the script does:
 # 1. Verifies _VRAM_FLUSH_INTERVAL = 3000 on pod

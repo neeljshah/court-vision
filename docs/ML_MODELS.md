@@ -82,12 +82,15 @@ back to this recorded table).
 
 | Sport | Market | Production model | Module | vs-close verdict | n |
 |-------|--------|-------------------|--------|-------------------|---|
-| NBA | moneyline | MOV-aware Elo (`domains/basketball_nba/predictor.py::NBAPredictor`) | `scripts/platformkit/proof_nba/ml_accuracy.py` | MATCH (Brier 0.1735 vs close 0.1672) | 372 |
+| NBA | moneyline | MOV-aware Elo (`domains/basketball_nba/predictor.py::NBAPredictor`) | `scripts/platformkit/proof_nba/ml_accuracy.py` | MATCHES_CLOSE (underpowered; Brier 0.1735 vs close 0.1672) | 372 |
 | NBA | total O/U | possessions/efficiency model | `scripts/platformkit/proof_nba/asof_box_accuracy.py` | BEHIND (freshness — RMSE 19.172 vs 18.114) | 372 |
-| MLB | moneyline | walk-forward MOV-Elo | `scripts/platformkit/proof_mlb/beat_the_close_ml.py` | MATCH (Brier 0.2429 vs close 0.2390 — tiny deficit is pitcher-blindness, the close prices the SP) | 13,992 |
+| MLB | moneyline | walk-forward MOV-Elo | `scripts/platformkit/proof_mlb/beat_the_close_ml.py` | TRAILS_CLOSE (Brier 0.2429 vs close 0.2390 — tiny deficit is pitcher-blindness, the close prices the SP) | 13,992 |
 | MLB | total O/U | run-rate expected total | `scripts/platformkit/proof_mlb/beat_the_close_total.py` | BEHIND (freshness — RMSE 4.719 vs 4.441) | 1,679 |
-| Soccer | O/U-2.5 | EW-Poisson + finishing + pooled-Platt recal | `scripts/platformkit/proof_soccer/beat_the_close_ou.py` | MATCH (Brier 0.2465 vs close 0.2390) | 7,558 |
+| Soccer | O/U-2.5 | EW-Poisson + finishing + pooled-Platt recal | `scripts/platformkit/proof_soccer/beat_the_close_ou.py` | TRAILS_CLOSE (Brier 0.2465 vs close 0.2390) | 7,558 |
 | Tennis (ATP) | match-win | surface-Elo + Platt | `scripts/platformkit/proof_tennis/beat_the_close_ml.py` | BEHIND (freshness — Brier 0.2177 vs close 0.2028; ATP closes are very efficient) | 7,374 |
+
+The three `_CLOSE` verdicts come from the 2026-09-24 interval recompute
+([memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)), not from the scoreboard run.
 
 WTA runs its own live recalibrator (`proof_tennis/wta_temp_live.py`, temperature T=1.36,
 holdout ECE 0.045 -> 0.019) — a calibration win, not a market-vs-close row.
@@ -323,7 +326,8 @@ kelly_f = min(kelly_f, 0.05)  # cap at 5% of bankroll
 
 **CLV tracking:** `src/prediction/betting_portfolio.py` records predicted prob
 vs Pinnacle closing line when available. Historical Gate 1 ran on DK/FD/MGM/BetRivers
-closes (8,360 bets); Pinnacle CLV data pending (first archive Oct 2026).
+closes (8,360 bets); no Pinnacle closing-line
+reading exists as of 2026-10-23 ([packet section 5](JOB_EVIDENCE_PACKET.md)).
 
 ---
 
@@ -388,10 +392,12 @@ distribution drift (rule/pace/roster changes) that hurt the recent window - the
 [recency-beats-volume](KNOWN_LIMITATIONS.md) finding, measured.
 
 > **Honesty rail.** The ~0.193 walk-forward Brier and 0.709 accuracy are
-> *calibration/sharpness* numbers. On the full-season leak-free backtest the
-> model's Brier (0.208) **trails the closing line (0.198)** and pregame
+> *calibration/sharpness* numbers. The
+> earlier season pair (0.208 vs 0.198) was withdrawn 2026-09-14 as not reproducible; the reproducible
+> NBA comparison is the separate MOV-Elo model, Brier 0.1735 vs 0.1666 for the devigged close (n=372
+> held-out games, 95% CI of the gap includes 0), and pregame
 > spread/total CLV is approximately 0 (corr-with-outcome 0.001). The market is
-> efficient on closing lines; we match it within noise and do not beat it.
+> efficient on closing lines; we match or trail it and do not beat it.
 
 ---
 

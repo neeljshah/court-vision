@@ -1,5 +1,7 @@
 # Live Engine v2 — operator runbook
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > **Web dashboard:** the always-on browser UI (Next.js + Tailwind) is
 > documented separately in [LIVE_ENGINE_V2_WEB.md](LIVE_ENGINE_V2_WEB.md).
 > Backend: `api/live_v2_app.py` (FastAPI WS bridge). Frontend: `webapp/`.
@@ -253,7 +255,7 @@ are below the `emit_floor_ev` (default 1%). Toggle
 **`aiohttp not installed; cannot run parallel_scraper`**
 Install once into the conda env:
 ```
-C:/Users/neelj/anaconda3/envs/basketball_ai/python.exe -m pip install aiohttp rich
+<python> -m pip install aiohttp rich
 ```
 
 **Webhook env var not picked up by Python**

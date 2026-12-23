@@ -204,7 +204,7 @@ and high paint dwell share (z=+0.73 vs league avg).
 | Prop point prediction | Feeds PTS/REB/AST/FG3M models | Competitive leak-free WF accuracy; **lift attributable to intelligence ~= 0** |
 | CV behavioral fields | Defender distance / spacing / fatigue (where CV games exist) | **SHAP ~= 0** in production; lift gated on the 80-game retrain |
 | Possession sim | Scheme / clutch / rest tables become per-possession rate multipliers | Structure validated; **no dollar edge claimed** |
-| Vs. closing line | All of the above, graded against devigged closes | **CLV ~= 0** — matches, does not beat, the close |
+| Vs. closing line | All of the above, graded against devigged closes | **CLV ~= 0** — matches or trails, does not beat, the close |
 
 So the honest one-liner: dossiers make the *predictions explainable and the thin-sample intervals
 sharper*; they do **not** add measured point-accuracy on the served model and produce **no** edge
@@ -214,9 +214,9 @@ versus the market.
 
 **What this is:** A descriptive intelligence substrate — structured profiles that encode player-level behavioral patterns deterministically from public data. It feeds the prop models and in-play projection heads as feature inputs, not as standalone predictions.
 
-**What's validated:** The pregame prop stack reads these profiles as feature inputs and delivers competitive **leak-free prop accuracy** (WF MAE PTS ~4.83 / REB ~1.92 / AST ~1.39 / FG3M ~0.89, re-measured 2026-07-20 on the grown corpus; earlier smaller-corpus figures were 4.58/1.90/1.34/0.88). Vs real closing lines the market is efficient (break-even-minus-vig; no dollar/ROI edge is claimed -- the earlier "AST ~+4–5% durable edge" is retracted 2026-07-21 as regime-dependent). We **cannot** attribution-test individual intelligence artifacts cleanly at this scale, and CV-derived features currently carry SHAP ≈ 0 in the production models — the layer is a credible, fully-plumbed substrate, **not yet a measured edge**. *(An earlier "+18.38% ROI" attribution here was a market-follow grading artifact, retracted — see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).)*
+**What's validated:** The pregame prop stack reads these profiles as feature inputs and delivers competitive **leak-free prop accuracy** (chronological-holdout MAE PTS ~4.83 / REB ~1.92 / AST ~1.39 / FG3M ~0.89, re-measured 2026-07-20 on the grown corpus; the separate walk-forward out-of-fold measurement reads 4.58/1.90/1.34/0.88). Vs real closing lines the market is efficient (break-even-minus-vig; no dollar/ROI edge is claimed -- the earlier "AST ~+4–5% durable edge" is retracted 2026-07-21 as regime-dependent). We **cannot** attribution-test individual intelligence artifacts cleanly at this scale, and CV-derived features currently carry SHAP ≈ 0 in the production models — the layer is a credible, fully-plumbed substrate, **not yet a measured edge**. *(An earlier "+18.38% ROI" attribution here was a market-follow grading artifact, retracted — see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).)*
 
-**In-game player head:** The per-player behavioral signal (quarter shape, clutch split, fatigue trajectory) improves projections **early-to-mid-game** (endQ1 / endQ2). It degrades late: single-game shadows at endQ3 do not lift whole-game prediction reliably. Team-score / win-probability simulation holds up game-wide. This is validated offline on 550-game retroactive data; the live shadow daemon (`/api/shadow`) is running but no real money has been staked against live in-game lines yet (live CLV collection starts Oct 2026).
+**In-game player head:** The per-player behavioral signal (quarter shape, clutch split, fatigue trajectory) improves projections **early-to-mid-game** (endQ1 / endQ2). It degrades late: single-game shadows at endQ3 do not lift whole-game prediction reliably. Team-score / win-probability simulation holds up game-wide. This is validated offline on 550-game retroactive data; the live shadow daemon (`/api/shadow`) is running but no real money has been staked against live in-game lines yet (no live CLV reading exists as of 2026-10-23, [packet section 5](JOB_EVIDENCE_PACKET.md)).
 
 **What's not here yet:** Officials per-player sensitivity (0 rows — significance gate not passed), absence-effect beneficiaries (5 rows — confounded by simultaneous injuries), compound signal candidates (10 rows — broadening queued). Row counts per artifact are documented in [INTELLIGENCE.md](INTELLIGENCE.md) so gaps are legible at a glance.
 
@@ -231,7 +231,7 @@ python scripts/build_player_cv_profiles.py
 # Full team scheme card rebuild  
 python scripts/build_officials_per_team_date.py  # includes scheme builder
 
-# Intelligence layer (80 artifacts) -- run each section builder under intel/
+# Intelligence layer (151 files) -- run each section builder under intel/
 # (no single build_all.py entrypoint exists; see INTELLIGENCE.md for the per-artifact build list)
 ```
 
@@ -239,7 +239,7 @@ Data inputs required: `data/tracking/*` (CV tracking), `data/nba/*` (gamelogs), 
 
 The per-player vault notes (1,249 `.md` files) are gitignored -- regenerable from `PLAYER_REPORTS.json`. The full browsable index (grouped by team and by archetype, `vault/Intelligence/Players_Index.md`) lives in the local Obsidian vault, not the public clone.
 
-**Siblings:** [INTELLIGENCE.md](INTELLIGENCE.md) (80-artifact manifest + build mechanism) ·
+**Siblings:** [INTELLIGENCE.md](INTELLIGENCE.md) (151-file manifest + build mechanism) ·
 [MEMORY_GRAPH.md](MEMORY_GRAPH.md) (the person-free knowledge graph) ·
 [signal-inventory.md](signal-inventory.md) (feature catalog + SHIP/REJECT verdicts) ·
 [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) · [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) ·

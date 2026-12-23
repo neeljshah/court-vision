@@ -1,5 +1,7 @@
 # CourtVision Platform -- Domain-Agnostic, Calibrated Multi-Sport Forecasting Engine
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > **Status (2026-06-15): SHIPPED -- four sport adapters built.** NBA, MLB, Soccer, and Tennis predictors are built and validated against real corpora. The product is one converged, calibrated prediction platform: a single win-prob per sport anchors a coherent pregame surface plus an in-game repricer, exposed through `domains/<sport>/predictor.py` and the unified `scripts/platformkit/predict_matchup.py` CLI. For the full product narrative read **[docs/PREDICTOR_PLATFORM.md](PREDICTOR_PLATFORM.md)**; for the honest, adversarially-audited numbers read **[docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)** (the single truth source).
 
 ---
@@ -54,6 +56,11 @@ None of that belongs to basketball. It belongs to the infrastructure layer. The 
 |  live_read    |  |  live_read    |  |  live_read    |  |  live_read    |
 +---------------+  +---------------+  +---------------+  +---------------+
 ```
+
+The `kernel/` box above is the target layout. Today `kernel/config`, `kernel/testing` and
+`kernel/validation/proof_metrics.py` hold code; `loop`, `sim_framework`, `calibration`, `decision` and `brain` are
+one-line package stubs, and most of the machinery they are reserved for still runs from private modules outside `kernel/`. There is
+no `kernel/sim` or `kernel/api` package. File-by-file status: [kernel/README.md](kernel/README.md).
 
 Each domain exposes a `predictor.py` with `cohesive_read` (pregame surface: `predict` / `to_jd`) and `live_read` (in-game repricer: `predict_live`). One win-prob per sport anchors the whole surface so the moneyline, the totals, and the in-game repricer stay mutually coherent.
 
@@ -177,7 +184,7 @@ Four domain adapters are built and validated against real corpora -- `basketball
 - A pregame surface per sport (`cohesive_read` -> `predict` / `to_jd`)
 - An in-game repricer per sport (`live_read` -> `predict_live`)
 - The unified CLI `scripts/platformkit/predict_matchup.py` (`cv-matchup`)
-- ~25 leak-free / OOS proof modules, including the committed-fixture scoreboards that reproduce the headline numbers in under 60 seconds on a fresh clone
+- ~25 leak-free / OOS proof modules, including fixture-backed scoreboards (private tree; recorded outputs are in [PROOFS.md](PROOFS.md))
 
 The kernel is being isolated into `kernel/` so a new adapter imports it cleanly; much of the validated machinery already lives sport-blind.
 
@@ -187,7 +194,7 @@ The kernel is being isolated into `kernel/` so a new adapter imports it cleanly;
 # Pregame + in-game for one matchup
 python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL --elapsed 0 --home-score 0 --away-score 0
 
-# Reproduce the scoreboards on committed fixtures (proof in <60s, fresh clone)
+# Reproduce the scoreboards on committed fixtures (private tree only)
 python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/proof
 python -m scripts.platformkit.ingame_scoreboard       --corpus tests/fixtures/proof
 
@@ -213,7 +220,7 @@ All numbers are calibration/sharpness (lower Brier/RMSE = sharper). They are NOT
 | Tennis ATP ml (Brier) | 0.2177 | 0.2028 | BEHIND (ATP closes very efficient) |
 
 **In-game -- conditioning on realized state vs the static pregame line:**
-NOTE: NBA row is real-corpus-only (VALIDATION_PENDING on a fresh clone -- committed fixture
+NOTE: NBA row is real-corpus-only (VALIDATION_PENDING without the private corpus -- committed fixture
 prints no-improvement for NBA due to SYNTHETIC ANCHOR ARTIFACT; MLB/Soccer/Tennis reproduce).
 
 | Sport | Static -> conditional (Brier) | Corpus |
@@ -224,7 +231,7 @@ prints no-improvement for NBA due to SYNTHETIC ANCHOR ARTIFACT; MLB/Soccer/Tenni
 | Tennis (after set 1) | 0.219 -> 0.151 | reproduces on committed fixture |
 
 **The thesis:** pregame matches the devigged close on NBA moneyline at an underpowered n and trails it
-by small, interval-resolved margins on MLB moneyline and soccer O/U 2.5; totals and ATP trail by more,
+by small, interval-resolved margins on MLB moneyline and soccer O/U 2.5; totals and ATP also trail,
 by freshness data a box model cannot see. IN-GAME conditioning (a pregame
 intelligence prior fused with realized state) is sharper **versus a static pregame prior** --
 that is exactly what the table above measures, and it is a calibration result, not an edge.
@@ -261,7 +268,7 @@ Each lesson is encoded in the kernel as a hard gate or a documented invariant. A
 |---|---|---|
 | kernel / config | `kernel/config/{context,stats,clock,roster,game_state,entities,pbp,roster,court,speed}.py` | The nine typed sub-configs of `SportContext` -- the runtime contract |
 | kernel / conformance | `kernel/testing/conformance.py` | `check_sport_context()` -- mechanical adapter validation |
-| kernel / sim | `kernel/sim_framework/` (+ `joint/`) | Sport-blind Monte-Carlo path framework; `JointDistribution` |
+| kernel / sim | `kernel/sim_framework/` (+ `joint/`) | Reserved namespace (stub); the Monte-Carlo and `JointDistribution` code runs per adapter today |
 | kernel / validation | `kernel/validation/proof_metrics.py` | Brier / RMSE / ECE proof metrics, sport-blind |
 | feature seam | `scripts/platformkit/feature_spec_core.py` | `FeatureSpec` / `FeatureField` / `build_base_matrix` (train==inference) |
 | provenance seam | `scripts/platformkit/ingest_manifest_core.py` | `IngestManifest` / leak-class constants / freshness SLA |
@@ -293,12 +300,12 @@ The graph never claims a node exists without a disk check --
 
 ---
 
-## The Build Program -- kernel extraction, live status
+## The Build Program -- kernel extraction, dated snapshot
 
 The `kernel/` + `domains/<sport>/` split described above is not finished by hand; it is executed by
 an autonomous build harness (`scripts/platform_harness/`) working a task backlog under the same
-gates as everything else in this repo. Current status, pulled from a live run of the harness's own
-status probe (not typed by hand):
+gates as everything else in this repo. Status as recorded on 2026-07-07 by the harness's own
+status probe (the harness is private; this snapshot is not refreshed here):
 
 ```
 python scripts/platform_harness/build_status.py
@@ -307,7 +314,7 @@ tasks  total=83  done=53  in_progress=0  review=0  blocked=0  rejected=0  todo/r
 percent_done=63.9%
 ```
 
-53/83 tasks done (63.9%). Full loop mechanics -- probe / adjudicate / plan-wave / spec / spawn /
+53/83 tasks were done (63.9%) on that date. Full loop mechanics -- probe / adjudicate / plan-wave / spec / spawn /
 review / gate / merge, the `HOT_FILES` serialization rules, the game-day landing filter -- are
 documented in **[PLATFORM_HARNESS.md](PLATFORM_HARNESS.md)**; the always-on runtime fleet this
 harness is separate from (it builds code, the daemons run it) is documented in
@@ -346,7 +353,7 @@ non-empty enough to onboard." Full per-sport inventory and the priority queue it
 The sport-agnostic machinery is shared, and NBA/MLB/Soccer/Tennis each run as adapters on top of it with leak-free proofs.
 
 ### Now -- Deepen the per-sport data funnel
-For each sport, ingest more reachable, fresher data to sharpen calibration and improve in-game conditioning against the price. Pregame markets are efficient; the gains are freshness, joint-market shape, and in-game state. The kernel-extraction harness (above) is running this concurrently against the platform backlog -- see [PLATFORM_HARNESS.md](PLATFORM_HARNESS.md) for live status.
+For each sport, ingest more reachable, fresher data to sharpen calibration and improve in-game conditioning against the price. Pregame markets are efficient; the gains are freshness, joint-market shape, and in-game state. The kernel-extraction harness (above) is running this concurrently against the platform backlog -- see [PLATFORM_HARNESS.md](PLATFORM_HARNESS.md) for how it works.
 
 ### Next -- Broaden
 Additional sports each add an adapter without touching the kernel. Kernel improvements (calibration, walk-forward gating, the agent loop) benefit every sport simultaneously.

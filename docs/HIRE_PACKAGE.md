@@ -39,9 +39,12 @@ Broadcast NBA video -> court coordinates -> behavioral features, on a single con
 *(Honest scope: per-player CV attribution is ~4% in production and CV-feature SHAP ~0 today --
 documented, not hidden. CV is the engineering lineage, not a claimed predictive moat.)*
 
+Football broadcast tracking (December 2026) is a separate work sample; position accuracy in metres
+has not been scored: [write-up](FOOTBALL_TRACKING.md).
+
 ### ML modeling + a converged 4-sport predictor
-- Leak-free walk-forward prop models (PTS MAE ~4.83, REB ~1.92, AST ~1.39, FG3M ~0.89,
-  re-measured 2026-07-20 on the grown corpus; earlier smaller-corpus figures were
+- Leak-free prop models on a 20,354-row chronological holdout (PTS MAE ~4.83, REB ~1.92, AST ~1.39, FG3M ~0.89,
+  re-measured 2026-07-20 on the grown corpus; the separate walk-forward out-of-fold measurement reads
   4.58/1.90/1.34/0.88), competitive with published benchmarks.
 - A possession-level **Monte Carlo simulator** where teammate scoring competes for a shared pie
   -- the correct negative teammate correlation EMERGES from the mechanics instead of a
@@ -88,7 +91,7 @@ interval-resolved margins on MLB moneyline and soccer O/U 2.5**. Nothing beats t
 | Tennis (ATP) | match-win | Brier | 7,374 | 0.2177 | 0.2028 | BEHIND (freshness) |
 
 The NBA close above is the proportional-devig close printed on the proof page; the Shin-devigged
-close is 0.1666 (gap +0.0069, 95% CI [-0.0038, +0.0175]). Totals / ATP trail by more, by the
+close is 0.1666 (gap +0.0069, 95% CI [-0.0038, +0.0175]). Totals / ATP also trail, by the
 freshness data the market prices (injuries, lineups, weather, park, starting pitcher) that a box
 model structurally cannot see. Nothing beats the close pregame, and that is the correct outcome. Writeup:
 [docs/MARKET_EFFICIENCY_PROOF.md](MARKET_EFFICIENCY_PROOF.md), intervals in the
@@ -111,8 +114,8 @@ signature the gate is built to catch.
 CLV exists as a market phenomenon (the close is sharper than the open; MLB DM on log-loss
 p=0.0010, N=27,975) but a leak-free open-time model has ~0 correlation with the open->close move
 (corr +0.0038, CI [-0.046, +0.055]) -- it is the market's own sharpening, not ours to harvest.
-Reproduce: `python -m scripts.platformkit.edge_hunt_scoreboard` (`--live` re-runs the real
-harness verbatim).
+The scoreboard that prints this table runs in the private tree; its recorded output is in
+[MARKET_EFFICIENCY_PROOF.md](MARKET_EFFICIENCY_PROOF.md).
 
 ### C. The one measured WIN: in-game conditioning (calibration, scoped honestly)
 The genuine, measured, calibrated advantage is **IN-GAME conditioning** -- fusing the pregame
@@ -124,10 +127,14 @@ intelligence prior with the realized mid-game state sharpens the win-prob foreca
 This is FORECASTER QUALITY / calibration against a STATIC prior, **not a dollar edge** -- a live
 book also sees the score, and against the contemporaneous Kalshi in-play price the in-game models
 are BEHIND (Gate A-0, 2026-09-14: MLB Brier 0.2377 vs 0.2067, 227 games); `edge_claimed = False`.
+That corpus later failed the project's own join-integrity check (126 of 227 MLB files mixed more than
+one game). The segmented revision keeps 178 MLB games and the market reference is still closer, but the
+paired Gate A-0 test itself has not been re-run on it (gate G2 in [GO_LIVE_GATES.md](GO_LIVE_GATES.md), open).
 Scoped honestly: the
 real-corpus OOS result is the win; on the committed synthetic fixture the NBA row prints
-no-improvement (a SYNTHETIC ANCHOR ARTIFACT, not a refutation), so MLB/Soccer/Tennis reproduce
-in <60s on a fresh clone while NBA is VALIDATION_PENDING without the private corpus.
+no-improvement (a SYNTHETIC ANCHOR ARTIFACT, not a refutation), and the
+MLB/Soccer/Tennis rows reproduce on a fixture kept with the engine in the private repository, not on
+this public tree; the NBA row needs the private corpus.
 
 ### D. I caught and retracted my own inflated numbers (the strongest signal)
 The same harnesses that grade the market were pointed inward and fired on me:
@@ -172,12 +179,13 @@ proof-module index: [docs/PROOFS.md](PROOFS.md).
   adversarial, ground-truth-rich grader that punishes self-deception immediately. The
   transferable product is the CV pipeline, the calibrated multi-sport forecaster, the systems
   breadth, and the validation methodology. I make **no dollar-edge / ROI / +EV / picks claim**;
-  "the market is efficient; I match the close; the self-audit is the result" is the honest pitch.
+  "the market is efficient; I match or trail the close; the self-audit is the result" is the honest pitch.
 - **Honest gaps (volunteered):** real-corpus OOS-vs-close on a fresh clone is human-gated
   (VALIDATION_PENDING); cross-team-process maturity is the thing solo work cannot demonstrate,
   and is exactly why I want a team.
 
-Contact: [neeljshah22@gmail.com](mailto:neeljshah22@gmail.com)
+Contact: [neeljshah22@gmail.com](mailto:neeljshah22@gmail.com) - [Resume](assets/NeelShahResume.pdf) -
+[About page](https://neeljshah.github.io/court-vision/about/)
 
 ---
 

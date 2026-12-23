@@ -1,29 +1,32 @@
 # Platform Tooling Reference
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 This tooling backs a converged 4-sport (NBA / MLB / Soccer / Tennis) CALIBRATED
 prediction platform: one leak-free win-prob per sport anchors a coherent pregame
 surface plus an in-game repricer. Measured leak-free / OOS on held-out data
 (numbers live in `vault/_Edge_Maps/`; the single honesty truth-source is
-`docs/JOB_EVIDENCE_PACKET.md`), the platform does two things well:
+`docs/JOB_EVIDENCE_PACKET.md`), the platform measures two things:
 
 - **Pregame TRAILS the devigged close on MLB moneyline (+0.0039 Brier, 95% CI [+0.0028, +0.0051]) and soccer O/U 2.5 (+0.0076, [+0.0059, +0.0092]) and is indistinguishable from it on NBA moneyline at an underpowered n=372 (corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24)** on team-strength
-  markets (NBA moneyline, MLB moneyline, Soccer O/U-2.5), trailing by more on totals
+  markets (NBA moneyline, MLB moneyline, Soccer O/U-2.5), also trailing on totals
   and ATP match-win by freshness data (injuries, lineups, park / weather, starting
   pitchers) a public / box model cannot see.
 - **In-game conditioning WINS in all 4 sports** - fusing the pregame intelligence
   prior with the realized score state beats the static pregame line (NBA, MLB,
-  Soccer, Tennis each show a measured Brier reduction). This is the decisive,
-  calibrated, delivered edge.
+  Soccer, Tennis each show a measured Brier reduction). This is the one
+  measured calibration gain, against a static pregame prior; against the live market price, measured on
+  MLB and soccer, the in-game models are behind.
 
-Both results reproduce from a fresh clone in under 60s on committed fixtures
+In the private tree both scoreboards also run end-to-end on small fixtures
 (`scripts/platformkit/beat_the_close_scoreboard.py` and `ingame_scoreboard.py`,
 `--corpus tests/fixtures/proof`). The tooling below enforces the discipline that
 makes those claims trustworthy: leak-free walk-forward features, independently
 reproducible results, FDR-correct evaluation, and calibrated (not inflated)
 probability output.
 
-**The honest disclaimer.** Pregame sports markets are efficient: we MATCH the
-devigged close, we do not beat it, and we never claim a $ edge, ROI, or positive
+**The honest disclaimer.** Pregame sports markets are efficient: we match or
+trail the devigged close, we do not beat it, and we never claim a $ edge, ROI, or positive
 expected value. Across all tested signal families, every candidate run through the
 real honest gate (`src.loop.gate`) produced a REJECT verdict on out-of-sample
 corpora - and those honest nulls are first-class, durable successes that prevent
@@ -168,7 +171,7 @@ unchanged, while a previously-frozen id is excluded so a known-broken test
 doesn't block every future wave. Launched detached, never inline:
 
 ```bash
-cd /c/Users/neelj/nba-ai-system && nohup python scripts/platformkit/run_pytest_baseline.py \
+cd <repo> && nohup python scripts/platformkit/run_pytest_baseline.py \
   > logs/pytest_baseline_capture.log 2>&1 &
 ```
 

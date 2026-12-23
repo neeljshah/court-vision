@@ -1,5 +1,7 @@
 # Live Engine v2 — web deployment runbook
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 Companion to `LIVE_ENGINE_V2.md`. Adds a **real-time browser dashboard**
 (OddsTrader-style) backed by a WebSocket bridge over the existing event bus.
 
@@ -22,10 +24,10 @@ free; the backend needs a persistent process so it goes on Railway
 
 Backend (terminal 1):
 ```
-C:/Users/neelj/anaconda3/envs/basketball_ai/python.exe -m pip install websockets
+<python> -m pip install websockets
 $env:LIVE_V2_GAME_IDS = "0042500315"
 $env:LIVE_V2_ALLOWED_ORIGINS = "http://localhost:3000"
-C:/Users/neelj/anaconda3/envs/basketball_ai/python.exe -m uvicorn api.live_v2_app:app --host 0.0.0.0 --port 8000 --ws websockets
+<python> -m uvicorn api.live_v2_app:app --host 0.0.0.0 --port 8000 --ws websockets
 ```
 
 Frontend (terminal 2):

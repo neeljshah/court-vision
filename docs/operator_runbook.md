@@ -1,5 +1,7 @@
 # Operator Runbook
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 One-page guide to driving the production betting system day-to-day. Open this
 when you sit down in the morning; you should not need any other doc to get
 through a normal slate.
@@ -129,9 +131,9 @@ Save as `nba_evening.xml`, then `schtasks /Create /XML nba_evening.xml /TN "NBA 
   </Triggers>
   <Actions Context="Author">
     <Exec>
-      <Command>C:\Users\neelj\miniconda3\envs\basketball_ai\python.exe</Command>
+      <Command>[path to python.exe]</Command>
       <Arguments>scripts/daily_workflow.py evening</Arguments>
-      <WorkingDirectory>C:\Users\neelj\nba-ai-system</WorkingDirectory>
+      <WorkingDirectory>[path to the repository]</WorkingDirectory>
     </Exec>
   </Actions>
 </Task>

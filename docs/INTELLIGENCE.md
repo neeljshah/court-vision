@@ -359,7 +359,7 @@ axis), never silent re-weighting until the number looks right.
 ## What's honest about this layer
 
 - **Row counts above are the truth.** Some layers (similarity 26K, shot-clock buckets 8.5K,
-  lineup chemistry 4.7K) are mature. Others (absence-effects 5, officials player-sensitivity 0)
+  lineup chemistry 6.1K) are mature. Others (absence-effects 5, officials player-sensitivity 0)
   are scaffolded but sparse — the framework exists; the signal isn't fully populated yet.
 - **Significance is recorded where applicable** — `t_stat`, `p_value`, `p_value_adj` columns live
   in the parquets. Most signals are corrected; a few sub-100-row tables aren't significant on their
@@ -368,7 +368,7 @@ axis), never silent re-weighting until the number looks right.
   selection filter — a prediction on a game with `homography_valid_rate < 0.6` is
   downweighted regardless of model confidence.
 - **The intelligence layer regenerates from raw tracking + NBA Stats.** Nothing here is
-  hand-edited. Every signal is reproducible from a fresh `data/` snapshot.
+  hand-edited. Every signal is reproducible from a fresh `data/` snapshot of the private corpus.
 - **SHAP = 0 in production today.** The artifacts are correct and complete; they do not yet produce
   measurable lift in the prop models. This is the current honest state — do not overclaim.
 
@@ -382,7 +382,7 @@ A candid accounting of the wiring, end to end, so the gap between *plumbed* and 
 | CV behavioral features -> prop models | Yes (imputed for non-CV games) | **SHAP ~= 0** (`cv_lift_report.json: has_cv_data: false`); lift gated on the 80-game retrain |
 | Scheme / clutch / rest tables -> possession Monte Carlo rate multipliers | Yes | Structure validated (teammate-rho emerges ~= -0.10, as of the 2026-06-02 build; the number is not carried by a receipt file); **no SGP / totals dollar edge claimed** |
 | `cv_quality_per_game` -> selection gate | Yes | Real: low-homography games are downweighted regardless of model confidence |
-| Intelligence features -> vs. devigged closing line | Yes (graded) | **CLV ~= 0** — market efficient; the model matches but does not beat the close |
+| Intelligence features -> vs. devigged closing line | Yes (graded) | **CLV ~= 0** — market efficient; the model matches or trails the close and does not beat it |
 | In-game / freshness frontier | Partial | The *thesis* (this is where the gap is) — calibration gains only, **no vs-close edge measured** |
 
 The one-line summary: the layer is a **fully-plumbed, leak-free scouting + correlation substrate**.

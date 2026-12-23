@@ -1,21 +1,25 @@
 # Predictor Quickstart -- run a calibrated prediction in minutes
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 This is the 4-sport (NBA / MLB / Soccer / Tennis) CALIBRATED PREDICTION platform.
 One win-prob per sport anchors a coherent pregame surface plus an in-game repricer.
 The selling point is RIGOR (leak-free / walk-forward / OOS discipline, self-caught
-retractions) and the IN-GAME conditioning edge -- never a fabricated $ edge.
+retractions) and the IN-GAME conditioning gain over a static prior -- never a fabricated $ edge.
 
 What you get in this quickstart:
 1. Slim install (predictor only, no CV / web / daemon stack).
 2. One matchup, pregame + in-game, via the unified `predict_matchup` CLI -- with REAL output.
-3. Reproduce the leak-free scoreboards on committed fixtures (proof in under 60s, fresh clone).
+3. Reproduce the leak-free scoreboards on fixtures kept in the private tree.
 4. Where the real, canonical numbers live.
 
-Honest framing up front: the pregame model MATCHES the devigged closing line within
-sampling noise on team-strength markets, and is BEHIND on totals / ATP only by freshness
+Honest framing up front: the pregame model cannot be separated from the devigged closing line on
+NBA moneyline (underpowered, n=372), TRAILS it on MLB moneyline and soccer O/U 2.5 (2026-09-24
+recompute), and is also BEHIND on totals / ATP by freshness
 data (injuries, lineups, weather, park, starting pitcher) that a public/box model cannot
-see. The decisive, measured + calibrated edge is IN-GAME conditioning (pregame intelligence
-prior fused with the realized state), which WINS on all 4 sports. No $ edge is claimed
+see. The one measured calibration gain is IN-GAME conditioning (pregame intelligence
+prior fused with the realized state), measured against a static pregame prior on all 4 sports; against
+the live market price, measured on MLB and soccer, it is behind. No $ edge is claimed
 anywhere.
 
 ---
@@ -86,6 +90,10 @@ REAL output:
 }
 ```
 
+> The `framing` string above is quoted as the tool printed it. The 2026-09-24 recompute supports it for NBA moneyline only
+> (underpowered, n=372); MLB moneyline and soccer O/U 2.5 trail the close
+> ([recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)).
+
 The `pregame` block is the cohesive read (one win-prob anchors a consistent moneyline /
 total / margin surface). The `ingame` block is the live repricer: it fuses the SAME
 pregame Elo prior with the realized score and applies a temperature recalibrator. With
@@ -99,8 +107,8 @@ the other domains.
 
 ## 3. Reproduce the leak-free scoreboards on committed fixtures
 
-Two proof scoreboards ship with committed fixtures so a fresh clone can reproduce the
-machinery in well under 60s, no private data needed. The fixtures are a small demo slice
+Two proof scoreboards run on small fixtures kept with them in the private tree; neither the
+scripts nor the fixtures are in the public repository. The fixtures are a small demo slice
 (so the printed numbers are NOT the canonical headline numbers -- those come from the full
 local corpora, see section 4); the point here is that the leak-free / walk-forward
 machinery runs end-to-end and produces an honest verdict table.
@@ -124,8 +132,10 @@ REAL output (fixture/demo slice; runs in ~15s):
 | Tennis (ATP) | match-win | Brier | 270 | 0.1671 | 0.1507 | +0.0164 | BEHIND (freshness) | surface-Elo+Platt vs devigged Pinnacle; ATP closes very efficient |
 ```
 
-Reading it: on team-strength win markets (NBA and MLB moneyline) the model MATCHES the
-devigged close within sampling noise; on totals / derived / ATP markets it trails by the
+Reading it: on this small slice the NBA and MLB moneyline rows fall inside the script's fixed
+MATCH threshold. On the full corpora NBA moneyline is indistinguishable from the devigged close
+(underpowered, n=372), and MLB moneyline and soccer O/U 2.5 TRAIL it (2026-09-24 recompute). On
+totals / derived / ATP markets it trails by the
 freshness edge the market sees and a box model cannot. Closing those gaps needs the data
 the market has (a forward freshness feed) or in-game conditioning, not a cleverer pregame
 model.
@@ -160,7 +170,7 @@ refresh the canonical reports.)
 
 ## 4. Where the real numbers live
 
-The fixtures above prove the machinery on a public, committed slice. The canonical,
+The fixtures above exercise the machinery on a small slice kept in the private tree. The canonical,
 headline numbers are computed on the full per-sport corpora, which are local and
 gitignored (real prices and outcomes). The canonical numbers live in:
 
@@ -170,7 +180,7 @@ gitignored (real prices and outcomes). The canonical numbers live in:
 - `vault/_Edge_Maps/_Ingame_Scoreboard.md` -- in-game conditional-vs-static quality,
   all 4 sports (NBA, MLB, Soccer 1X2 + O/U-2.5, Tennis). MLB/Soccer/Tennis WIN rows
   reproduce on the committed fixture. NBA in-game WIN (0.209->0.159 Brier) is
-  real-corpus-only (VALIDATION_PENDING on a fresh clone -- committed fixture prints
+  real-corpus-only (VALIDATION_PENDING without the private corpus -- committed fixture prints
   no-improvement for NBA = SYNTHETIC ANCHOR ARTIFACT); edge_claimed = False.
 - `docs/JOB_EVIDENCE_PACKET.md` -- the SINGLE honesty truth-source. Every prediction
   number is cited there, adversarially audited, with self-caught retractions documented.
@@ -178,11 +188,12 @@ gitignored (real prices and outcomes). The canonical numbers live in:
 
 For the honest limits and the explicit retraction context, see `docs/KNOWN_LIMITATIONS.md`.
 
-The headline thesis, in one line: the pregame predictor MATCHES the devigged close on
-team-strength markets and is BEHIND on totals / ATP only by freshness data we cannot see;
-IN-GAME conditioning (pregame intelligence prior + realized state) is the decisive,
-measured, calibrated, and delivered edge across all 4 sports -- and no $ edge is ever
-claimed.
+The headline thesis, in one line: the pregame predictor is indistinguishable from the devigged close on
+NBA moneyline (underpowered, n=372) and TRAILS it on MLB moneyline and soccer O/U 2.5 (2026-09-24
+recompute), and is also BEHIND on totals / ATP by freshness data we cannot see;
+IN-GAME conditioning (pregame intelligence prior + realized state) is a measured
+calibration gain over a static pregame prior, and against the live market price, measured on MLB
+and soccer, it is behind -- and no $ edge is ever claimed.
 
 
 ---

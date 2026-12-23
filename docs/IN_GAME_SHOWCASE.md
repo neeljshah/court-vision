@@ -2,30 +2,25 @@
 
 > Honest framing up front: against **closing** betting lines the market is
 > efficient -- so I treat this as **model accuracy and validation rigor**, not a
-> betting edge. Where a real edge exists, it's stated precisely. The full honest
+> betting edge. No edge is claimed. The full honest
 > accounting is in [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).
 
-## In-game is the model's strongest signal -- as *accuracy*
+## In-game is the model's strongest signal -- as *calibration*
 
 Observed mid-game state (a starter yanked in a blowout, a player in foul
 trouble, an ejection) is information a pregame model structurally cannot see.
-Graded leak-free against real in-play lines, the in-game model's rest-of-game
-projection is **closer to the final box than the live market line ~66% of the
-time on assists and ~64% on FG3M** -- and that discrimination holds
-**independent of bet cadence**, so it's a property of the model, not a
-staleness artifact.
+Conditioning on that state sharpens the win-probability forecast against a **static pregame
+prior** (NBA Brier 0.209 -> 0.159, MLB 0.241 -> 0.126). Against the Kalshi in-play price on the
+same ticks, measured on MLB and soccer only, the in-game models are **behind** (MLB Brier 0.2377
+vs 0.2067, 227 games; soccer 0.2279 vs 0.1427, 51 games; corpus caveats in
+[QUANT_BRIEF.md](QUANT_BRIEF.md)). An earlier player-prop comparison on this page was removed: it
+has no public artifact. See [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).
 
-This is validated the hard way: walk-forward fitting on hundreds of thousands
-of held-out snapshots, **truncation-invariance** unit tests (a feature at time
-*T* is byte-identical with or without future events), and **two independent
-adversarial skeptics** attacking every "improves" verdict. Most candidate
-signals were correctly **rejected** -- and the one attribution-clean,
-both-skeptics-confirmed signal (live "hot-hand" shading) is a deliberately
-modest **+1-2%**, reported as a shading, not a windfall.
+The method is walk-forward fitting plus truncation-invariance tests (a feature at time *T* is
+byte-identical with or without future events). Most candidate signals were rejected.
 
-> Honest limit: the real-money in-play **ROI** is *unresolved, not proven* --
-> the graded live-line corpus is small. I report in-game as an **accuracy**
-> result and am growing the corpus before making any profit claim.
+> Honest limit: no real money has been placed and no in-play return is claimed.
+> In-game is reported as a **calibration** result against a static prior only.
 
 ## Pregame -- an efficient market, honestly reported
 

@@ -5,6 +5,8 @@ fail-closed sports-intelligence engine to any MCP client -- Claude Code, Claude
 Desktop, or any other AI. One process, nine tools, the same honest envelope every
 CLI and human path already gets.
 
+The server ships with the private distribution; it is not in the public repository.
+
 **Entry point:** `scripts/platformkit/mcp_server/server.py`
 **Run:** `python -m scripts.platformkit.mcp_server.server`
 

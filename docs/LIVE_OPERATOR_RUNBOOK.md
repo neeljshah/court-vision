@@ -1,8 +1,10 @@
 # Live Operator Runbook
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 Single source of truth for game-day operations. Walk top-to-bottom on a slate day.
 
-Assumes `conda activate basketball_ai` and `cd C:\Users\neelj\nba-ai-system`.
+Assumes `conda activate basketball_ai` and that the current directory is the repository root.
 
 > **What you are operating:** the pregame numbers come from the
 > [possession Monte-Carlo simulator](architecture/possession-simulator.md); during a

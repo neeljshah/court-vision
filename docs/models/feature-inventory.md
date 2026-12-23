@@ -77,7 +77,7 @@ Computed from combinations of NBA API data and external sources.
 
 Source: `src/pipeline/unified_pipeline.py` → `src/features/feature_engineering.py`.
 
-These are the moat features — the only features in the stack that are not available to any retail analyst via public data.
+These features come from the earlier basketball video pipeline (paused since 2026-09-17). They carry about zero measured weight (SHAP ~0) in the production models.
 
 | Feature | Description | Unit | Status |
 |---------|-------------|------|--------|

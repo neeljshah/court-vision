@@ -22,7 +22,8 @@ An uncalibrated model that says "P(over) = 0.62" is worthless if that 62% bucket
 hits 52% of the time. Calibration is the prerequisite for treating model output as a real
 probability rather than an ordinal ranking — it is necessary infrastructure, not a claim of
 predictive advantage. The system's own validation shows pregame markets are largely
-efficient: models **match** the devigged close on team-strength markets (moneyline) and run
+efficient: the models are indistinguishable from the devigged close on NBA moneyline (underpowered,
+n=372), **trail** it on MLB moneyline and soccer O/U 2.5, and also run
 **behind** on totals/derivative markets specifically because of freshness data (injuries,
 lineups, weather, park/pitcher news) a static box-score model cannot see in time. That gap
 is honestly attributed to missing freshness, not modeling failure.
@@ -213,15 +214,16 @@ scoreboard scripts rather than a single hand-run notebook:
 - **`scripts/platformkit/beat_the_close_scoreboard.py`** — one row per (sport, market)
   comparing the model to the devigged market close on the *same* real held-out outcomes.
   RMSE for totals, Brier for win-probability markets. Verdict labels are explicit: `MATCH`
-  = within sampling noise of the close, `BEHIND` = the market's freshness advantage. The
+  = within sampling noise of the close, `BEHIND` = the market's freshness advantage. The script's
+  `MATCH` label is a fixed threshold; the 2026-09-24 interval recompute relabels MLB moneyline and
+  soccer O/U 2.5 as `TRAILS_CLOSE`. The
   script hard-fails closed (`_all_non_ok`) rather than silently printing a partial or stale
   result when no corpus resolves.
 - **`scripts/platformkit/ingame_scoreboard.py`** — the equivalent comparison for the
   in-game conditioning layer: static pregame Brier vs. conditional-on-realized-state Brier.
 
-Both scripts are runnable against committed fixture corpora
-(`tests/fixtures/proof`) so the headline numbers reproduce from a fresh clone in under 60
-seconds without needing any private data — this is the mechanism behind the "reproduces on
+Both scripts are in the private repository. There they also run against small fixture corpora
+(`tests/fixtures/proof`), which print demo numbers, not the headline ones — this is the mechanism behind the "reproduces on
 committed fixture" / "VALIDATION_PENDING" distinction used throughout `docs/PLATFORM.md`'s
 results table.
 

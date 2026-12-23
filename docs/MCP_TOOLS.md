@@ -17,7 +17,8 @@ or fails closed. The binding client rules are in
   `system_health`.
 - **Every result is an envelope** carrying `status` + `source_artifact` + `as_of`.
   Honor `status` verbatim (see the [Envelope Contract](#envelope-contract) below).
-- **Fresh-clone note:** `data/` and `vault/` are gitignored, so on a bare clone many
+- **Availability note:** the server ships with the private distribution and is not in the
+  public repository. `data/` and `vault/` are gitignored there too, so on a bare private clone many
   tools return `no_data` by design. `ask` with an `atlas_card`, `mechanism_effect`, or
   edge-language (`refused`) query works from committed artifacts; the rest need the
   local caches built. `no_data` / `not_supported` are **honest successes**, never errors.
@@ -50,7 +51,7 @@ receipts). The query is classified into exactly one category (or you may force o
 {"name": "ask", "arguments": {"query": "show me the atlas card for mlb inning 1", "sport": "mlb"}}
 ```
 
-**Example envelope** (`atlas_card` -- works on a bare clone off the committed manifest):
+**Example envelope** (`atlas_card` -- works on a private clone without `data/`, off the committed manifest):
 ```json
 {
   "status": "ok",
@@ -615,5 +616,5 @@ product.** The following are refused by design, and no tool will ever return the
 - **No number without provenance.** Every returned number names its `source_artifact` and
   `as_of`; the engine authors nothing it cannot cite.
 
-The honest, defensible claim is: **calibrated forecasts that match the devigged close within
-noise, plus verified, adversarially-audited analytics receipts** -- never a profit claim.
+The honest, defensible claim is: **calibrated forecasts that match or trail the devigged
+close, plus verified, adversarially-audited analytics receipts** -- never a profit claim.

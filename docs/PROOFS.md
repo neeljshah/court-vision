@@ -1,5 +1,7 @@
 # PROOFS -- the provability index
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > Every prediction claim in this project is backed by a runnable, leak-free / OOS proof
 > module. This is the index: each proof maps to the claim it backs, HOW it stays leak-free,
 > a runtime class, and the exact command to reproduce it. The honesty truth-source for the
@@ -8,12 +10,13 @@
 >
 > ALL numbers below are CALIBRATION / SHARPNESS (Brier, RMSE, ECE). There is NO $ edge, no
 > ROI, no "beat the close" claim. "MATCH the devigged close within noise" (where measured: NBA moneyline; MLB moneyline and soccer O/U 2.5 TRAIL -- corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24) and "honest nulls
-> are successes" are the framings we stand behind. Markets are efficient; the measured,
-> calibrated, delivered advantage is IN-GAME conditioning on the realized state.
+> are successes" are the framings we stand behind. Markets are efficient; the one
+> measured calibration gain is IN-GAME conditioning on the realized state, against a static pregame prior;
+> against the live market price, measured on MLB and soccer, it is behind.
 
 ---
 
-## How to reproduce in under 60s (fresh clone)
+## How to reproduce (private tree)
 
 The PREGAME scoreboard and the MLB/Soccer/Tennis in-game rows reproduce on committed
 fixtures -- no private corpus needed. **EXCEPTION: the NBA in-game row prints
@@ -40,7 +43,7 @@ python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL 
 
 The `--corpus tests/fixtures/proof` path runs every harness on a small committed synthetic
 slice (PRINT-ONLY; it never overwrites the canonical `vault/_Edge_Maps` reports). It proves
-the harnesses run end-to-end in a fresh clone. The CANONICAL NUMBERS below are produced by the
+the harnesses run end-to-end without the private corpora. The CANONICAL NUMBERS below are produced by the
 SAME modules run on the full private corpora (`data/domains/<sport>`), recorded in
 `vault/_Edge_Maps/_Beat_The_Close.md` and `vault/_Edge_Maps/_Ingame_Scoreboard.md`.
 
@@ -70,7 +73,7 @@ cannot. That gap is data-bound, not a model defect.
 
 ### In-game (CONDITIONAL on realized state vs the static pregame line)
 Source: `vault/_Edge_Maps/_Ingame_Scoreboard.md`. Lower Brier = sharper.
-**NOTE: NBA row is real-corpus-only (VALIDATION_PENDING on a fresh clone -- see fixture caveat above).**
+**NOTE: NBA row is real-corpus-only (VALIDATION_PENDING without the private corpus -- see fixture caveat above).**
 
 | Sport | Checkpoint | Static (pregame) -> Conditional | Verdict | Corpus |
 |---|---|---|---|---|
@@ -234,13 +237,14 @@ Every harness obeys the same binding rules, and they are visible in the code, no
 
 - **Honest nulls and MATCH verdicts are successes.** Matching the devigged close within
   sampling noise is the realistic best case for an efficient market -- beating it would imply
-  information the close lacks. We claim the MATCH, not an edge.
+  information the close lacks. We claim the MATCH on NBA moneyline only
+  (underpowered, n=372), not an edge.
 - **The BEHIND rows are data-bound, not defects.** NBA/MLB totals and ATP match-win trail by
   the freshness data (injuries, lineups, park, weather, starting pitcher) the market sees and
   a public/box model cannot. The `totals_with_availability` proof tests that attribution
   directly.
-- **The in-game conditioning edge is the measured, calibrated, delivered advantage, 4/4
-  sports.** It is forecaster QUALITY (a live book also sees the state), not a $ edge.
+- **In-game conditioning is a measured calibration gain over a static pregame prior, 4/4 sports;
+  against the live market price, measured on MLB and soccer, it is behind.** It is forecaster QUALITY (a live book also sees the state), not a $ edge.
 - **No $ edge, no ROI, no "beat the close."** Numbers here are Brier / RMSE / ECE only. The
   single honesty truth-source for figures is `docs/JOB_EVIDENCE_PACKET.md`; retracted /
   inflated numbers are listed there (and in `docs/KNOWN_LIMITATIONS.md`) in explicit

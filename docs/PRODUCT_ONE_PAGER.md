@@ -1,8 +1,10 @@
 # CourtVision -- 4-Sport Calibrated Prediction Platform
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 A single converged engine that produces one calibrated win-probability per sport, anchors a
 coherent pregame market surface, and reprices it live as a game unfolds. Built for rigor: every
-headline number is leak-free / walk-forward / out-of-sample, reproducible in under 60 seconds,
+headline number is leak-free / walk-forward / out-of-sample,
 and the system caught and retracted its own over-claims. No fabricated dollar edge -- ever.
 
 ---
@@ -38,23 +40,25 @@ never a recommended wager.
 ## HOW GOOD vs THE MARKET (calibration / sharpness -- NOT an edge)
 
 **Pregame -- vs the devigged closing line, leak-free OOS (held-out 2nd half).**
-Lower Brier / RMSE is sharper. "MATCH" = within sampling noise of the sharp close. "BEHIND" =
+Lower Brier / RMSE is sharper. "MATCHES_CLOSE" = the 95% interval of the gap includes
+zero; "TRAILS_CLOSE" = it lies on the close's side of zero
+([2026-09-24 recompute](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)). "BEHIND" =
 the market's injury / lineup / weather freshness a public + box-score model cannot see.
 
 | Sport / market    | Our model     | Close   | Verdict                         |
 |-------------------|---------------|---------|---------------------------------|
-| NBA moneyline     | Brier 0.1735  | 0.1672  | MATCH (within noise)            |
+| NBA moneyline     | Brier 0.1735  | 0.1672  | MATCHES_CLOSE (underpowered, n=372) |
 | NBA total O/U     | RMSE  19.17   | 18.11   | BEHIND (injury/lineup freshness)|
-| MLB moneyline     | Brier 0.2429  | 0.2390  | MATCH (tiny pitcher-blindness)  |
+| MLB moneyline     | Brier 0.2429  | 0.2390  | TRAILS_CLOSE (95% CI [+0.0028, +0.0051]; recompute 2026-09-24) |
 | MLB total O/U     | RMSE  4.72    | 4.44    | BEHIND (park/weather/SP)        |
-| Soccer O/U-2.5    | Brier 0.2465  | 0.2390  | MATCH (pooled Platt)            |
+| Soccer O/U-2.5    | Brier 0.2465  | 0.2390  | TRAILS_CLOSE (95% CI [+0.0059, +0.0092]; recompute 2026-09-24) |
 | Tennis ATP ml     | Brier 0.2177  | 0.2028  | BEHIND (ATP closes very tight)  |
 
 Source: `vault/_Edge_Maps/_Beat_The_Close.md`.
 
 **In-game -- conditioning on the realized state vs the static pregame line.**
 A live book also sees the state, so this is forecaster QUALITY, not a dollar edge.
-NOTE: NBA row is real-corpus-only (VALIDATION_PENDING on a fresh clone -- committed fixture
+NOTE: NBA row is real-corpus-only (VALIDATION_PENDING without the private corpus -- committed fixture
 prints no-improvement for NBA = SYNTHETIC ANCHOR ARTIFACT). MLB/Soccer/Tennis reproduce.
 
 | Sport  | Static -> Conditional Brier  | When                               | Corpus |
@@ -66,10 +70,11 @@ prints no-improvement for NBA = SYNTHETIC ANCHOR ARTIFACT). MLB/Soccer/Tennis re
 
 Source: `vault/_Edge_Maps/_Ingame_Scoreboard.md`. edge_claimed = False.
 
-**The thesis.** Pregame MATCHES the devigged close on team-strength markets and is BEHIND on
-totals / ATP only by freshness data the market sees and we cannot. IN-GAME conditioning -- the
-pregame intelligence prior fused with the realized state -- is the decisive, measured, calibrated,
-and delivered improvement. MLB/Soccer/Tennis wins reproduce on committed fixtures; NBA in-game
+**The thesis.** Pregame is indistinguishable from the devigged close on NBA moneyline (underpowered, n=372) and TRAILS it on MLB moneyline and soccer O/U 2.5 (2026-09-24 recompute), and is also BEHIND on
+totals / ATP by freshness data the market sees and we cannot. IN-GAME conditioning -- the
+pregame intelligence prior fused with the realized state -- is the one measured calibration gain,
+against a static pregame prior; against the live market price, measured on MLB and soccer, it is
+behind. MLB/Soccer/Tennis wins reproduce on committed fixtures; NBA in-game
 win is real-corpus (VALIDATION_PENDING for buyers without the private corpus). We never claim a
 dollar edge.
 
@@ -78,8 +83,8 @@ dollar edge.
 - **Leak-free by construction.** Walk-forward / expanding-window evaluation with assertion-level
   per-fold leakage guards and truncation-invariance tests (a feature at time T is byte-identical
   with or without future events). Every headline above is OOS on a held-out window.
-- **Reproducible proof in 60 seconds.** The two scoreboards re-derive the verdicts from committed
-  fixtures on a fresh clone -- no private data, no network.
+- **Repeatable proof runs.** In the private tree the two scoreboards run end-to-end on small
+  fixtures, with no network. They are not in the public repository.
 - **We caught and retracted our own over-claims.** The same harnesses that grade the market were
   pointed inward. They flagged a market-follow ROI artifact, a Q4 look-ahead leak in an in-play
   win-prob model, and an in-sample-tuned filter -- and those numbers were retired in writing.
@@ -94,7 +99,7 @@ Honesty truth-source (the single place numbers are reconciled, including the exp
 retracted figures): [`JOB_EVIDENCE_PACKET.md`](JOB_EVIDENCE_PACKET.md) and
 [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md). Cite those; this page restates no retracted number.
 
-## RUN IT IN 60 SECONDS
+## RUN IT (PRIVATE TREE)
 
 Slim install (predictor only):
 
@@ -124,8 +129,8 @@ python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/
 python -m scripts.platformkit.ingame_scoreboard --corpus tests/fixtures/proof
 ```
 
-Both scoreboards print the per-sport verdict table directly. The fixtures are small and committed,
-so a buyer can verify the methodology end-to-end on a fresh clone in well under a minute; the
+Both scoreboards print the per-sport verdict table directly. The fixtures are a small demo slice
+kept in the private tree; the
 canonical full-corpus numbers above live in `vault/_Edge_Maps/`.
 
 ---

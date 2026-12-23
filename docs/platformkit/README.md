@@ -1,5 +1,7 @@
 # `scripts/platformkit/` — the platform toolkit
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 `scripts/platformkit/` is a large collection of CLIs and libraries that sits alongside the
 sport-blind `kernel/` (see [../kernel/README.md](../kernel/README.md)) and the per-sport
 `domains/<sport>/` adapters. Where `kernel/` is (mostly still-reserved) shared *machinery*,
@@ -60,7 +62,7 @@ Grouped by what they do (each verified against real code):
 # One matchup, pregame + in-game, any sport
 python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL --elapsed 0 --home-score 0 --away-score 0
 
-# Reproduce the leak-free scoreboards on committed fixtures (<60s, fresh clone)
+# Reproduce the leak-free scoreboards on fixtures (private tree only)
 python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/proof
 python -m scripts.platformkit.ingame_scoreboard        --corpus tests/fixtures/proof
 

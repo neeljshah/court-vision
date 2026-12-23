@@ -1,5 +1,7 @@
 # Project Index -- Navigation Hub
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 The product is a converged **calibrated prediction platform spanning 8 sport
 surfaces** (NBA / MLB / Soccer / Soccer-international / Tennis / WNBA / NPB /
 KBO, see `_SPORTS` in `scripts/platformkit/predict_matchup.py`) behind one
@@ -9,7 +11,7 @@ original 4 (NBA / MLB / Soccer / Tennis) -- the other four are wired through
 the same predictor factory with narrower (moneyline-only) surfaces; see
 [SPORTS_COVERAGE.md](SPORTS_COVERAGE.md) for the per-sport coverage matrix.
 The selling point is RIGOR (leak-free / walk-forward / OOS discipline, with
-self-caught retractions), the measured IN-GAME conditioning edge, and honest
+self-caught retractions), the measured IN-GAME conditioning gain over a static prior, and honest
 CALIBRATION -- never a fabricated dollar edge.
 
 **Single honesty truth-source for every number:** [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).
@@ -39,7 +41,7 @@ pip install -r requirements-predictor.txt        # or: pip install -e .  -> cv-m
 python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL \
     --elapsed 0 --home-score 0 --away-score 0
 
-# reproduce the leak-free scoreboards on committed fixtures (proof in under 60s, fresh clone)
+# reproduce the leak-free scoreboards on fixtures (private tree only)
 python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/proof
 python -m scripts.platformkit.ingame_scoreboard         --corpus tests/fixtures/proof
 ```
@@ -115,7 +117,7 @@ docs below document that CV pipeline as engineering evidence:
 | [CV_TRACKING.md](CV_TRACKING.md) | The CV pipeline: YOLOv8n -> SIFT homography -> Kalman + Hungarian -> OSNet re-ID. |
 | [architecture/cv-pipeline.md](architecture/cv-pipeline.md) | Full CV layer design. |
 | [ML_MODELS.md](ML_MODELS.md) | The NBA prop / win-prob model stack. |
-| [INTELLIGENCE.md](INTELLIGENCE.md) | The 80-artifact NBA intelligence-layer manifest. |
+| [INTELLIGENCE.md](INTELLIGENCE.md) | The 151-file NBA intelligence-layer manifest. |
 | [PLAYER_INTELLIGENCE.md](PLAYER_INTELLIGENCE.md) | Per-player statistical dossiers (showcase + honest scope). |
 | [DATA.md](DATA.md) | Data sources and ingest pipeline. |
 | [API.md](API.md) | FastAPI reference. |

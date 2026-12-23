@@ -178,7 +178,7 @@ the projection is EVENT-AWARE. If the mid has changed at or after the play time 
 state change, the output is the mid itself; only when the mid has not moved since the play is the
 state change projected. S542 then ran a live-like replay with the state delayed by L seconds, under a
 prereg sealed before the first metric
-([`S542_prereg.json`](../evidence/harness/S542_prereg.json), seal `95e9cfa5...dbec29`).
+(`S542_prereg.json`, not in the public repository; seal `95e9cfa5...dbec29`; the public spec is [`S542_spec.md`](../evidence/tracking/specs/S542_spec.md)).
 
 Pre-specified verdict rule (verbatim in substance from the prereg): fewer than 30 population games per
 season -> INSUFFICIENT; if the share of projected ticks whose state differs at L = 18 is below 0.20
