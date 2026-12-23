@@ -79,8 +79,8 @@ REB 1.92, AST 1.39, FG3M 0.89. Accuracy only; no market comparison exists for th
   ([power page](evidence/POWER_PAGE_2026-09-22.md)), thresholds pre-registered with their
   registration date in code ([thresholds.py](../scripts/platformkit/execution/thresholds.py)).
 - **Execution controls, paper only, published as readable source (not runnable from this
-  repository):** a full order lifecycle whose live path is unreachable behind three independent
-  refusals, a venue fee model that fails closed, a circuit breaker gated on the median, a CLV ledger that filters off-market prices without
+  repository):** a full order lifecycle whose live path is unreachable behind two gates
+  plus a hard refusal in the code, a venue fee model that fails closed, a circuit breaker gated on the median, a CLV ledger that filters off-market prices without
   mutating the record and whose writer is proven race-safe across two OS processes
   ([EVIDENCE.md section G](../EVIDENCE.md)); the API kill switch that fails closed is in the
   private engine, status in [GO_LIVE_GATES.md](GO_LIVE_GATES.md) G4.
@@ -156,9 +156,9 @@ not started). All numbers come from
   schedule files; the earliest records its selection at 2026-09-22T03:03Z
   ([schedules](evidence/forward/schedules/)).
 - NBA in-game scoring through night 2026-10-22 ran under the consolidated scoreboard pre-registration
-  (later nights fall under its successor, `PREREG_2026-10-23.json`): `PREREG_2026-10-07.json`,
-  sealed 2026-10-07, which covers every served sport (arm A and B_lag cells so far; every cell below
-  the 30-game floor). The NBA-specific draft ([S382 draft r1](evidence/ingame/S382_NBA_PREREG_DRAFT_r1_2026-09-21.md))
+  `PREREG_2026-10-07.json`, sealed 2026-10-07, which covers every served sport (arm A and B_lag cells
+  so far; every cell below the 30-game floor); later nights fall under its successor,
+  `PREREG_2026-10-23.json`. The NBA-specific draft ([S382 draft r1](evidence/ingame/S382_NBA_PREREG_DRAFT_r1_2026-09-21.md))
   was not sealed on its own.
 - The G6 maker-quoting series (eight weeks, fee-netted markout) has not started as of 2026-10-19 (zero weeks collected): a
   markout series needs qualified tape, and 0 of 61 judged games have qualified (through 2026-10-22). Its verdict is published on

@@ -232,7 +232,7 @@ honest outcome, not a failure.
 **In-game, the models trail the live market price where it was measured on paired ticks.** On MLB
 the model is BEHIND the Kalshi price (Brier 0.2377 vs 0.2067 over 227 games, on a corpus that later
 failed the project's join-integrity check; a cleaned re-run over 177 games gives +0.0170, 95% CI
-[0.0083, 0.0254], still BEHIND); soccer has not been re-established. Separate checkpoint tests
+[0.0083, 0.0254], still BEHIND; the re-run that gate G2 requires is still open); soccer has not been re-established. Separate checkpoint tests
 against captured prices carry UNDERPOWERED / PROVISIONAL verdicts in both directions
 ([EVIDENCE.md](../EVIDENCE.md) sections B and C). Two things are explicitly **untested**: performance against instantly-updating live lines at real tick latency
 (all comparisons use captured price series, not live execution), and forward paper

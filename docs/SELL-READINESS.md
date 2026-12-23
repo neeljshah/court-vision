@@ -62,7 +62,8 @@ collapses.
       synthetic-fixture (no-improvement) vs real-corpus (the win) scoping. `edge_claimed=False`.
 - [x] **Odds-API key** -- the the-odds-api key appeared in public git history. Resolved
       2026-07-22: the service is no longer used, no tracked file holds a key, and the old key
-      is treated as dead ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md), pre-outreach
+      is treated as dead; deactivating it in the provider's account settings is still listed there
+      as an optional step ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md), pre-outreach
       housekeeping).
 
 ## HUMAN-CONFIRM / PENDING (do NOT claim as done; cannot be automated)
