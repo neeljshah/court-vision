@@ -2,11 +2,11 @@
  "slug": "stan_wawrinka_atp",
  "pack": "tennis",
  "display_name": "Stan Wawrinka (ATP)",
- "one_liner": "Wawrinka's recent win rates trail his career on both surfaces -- hard_wr_recent 0.434 against a hard_wr_career of 0.618.",
+ "one_liner": "Wawrinka's recent win rates trail his career on both surfaces -- 0.434 recently on hard courts against 0.618 for his career.",
  "three_things": [
-  "Career hard is a touch above clay (hard_wr_career 0.618, clay_wr_career 0.5804).",
-  "Recent form is down across the board: hard_wr_recent 0.434, clay_wr_recent 0.4167.",
-  "Grass is the weak surface -- grass_adapt_career -0.1153, with career grass win rate below the floor (n/a)."
+  "Career hard is a touch above clay (win rates of 0.618 and 0.5804).",
+  "Recent form is down across the board: win rates of 0.434 on hard courts and 0.4167 on clay.",
+  "Grass is the weak surface -- a career grass-minus-overall win rate of -0.1153, with career grass win rate below the floor (n/a)."
  ],
  "context_note": "Descriptive career and recent-form surface win rates as of the corpus end, not a prediction and not a causal claim. Recent-form figures can reflect thin post-floor samples; per-surface floors apply (n>=30) and below-floor metrics show n/a. No adjustment for era, opponent quality, or draw.",
  "cited": [

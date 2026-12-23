@@ -2,11 +2,11 @@
  "slug": "marin_cilic_atp",
  "pack": "tennis",
  "display_name": "Marin Cilic (ATP)",
- "one_liner": "Grass towers over Cilic's other surfaces: grass_wr_career 0.7538 against roughly 0.59 on both hard and clay.",
+ "one_liner": "Grass towers over Cilic's other surfaces: a career win rate of 0.7538 against roughly 0.59 on both hard and clay.",
  "three_things": [
-  "Grass is the clear best surface: grass_wr_career 0.7538 vs hard_wr_career 0.5903 and clay_wr_career 0.5922.",
-  "Hard and clay are almost indistinguishable (clay_minus_hard_career +0.0019).",
-  "Largest grass-adaptation figure in this set (grass_adapt_career +0.1409)."
+  "Grass is the clear best surface: a career win rate of 0.7538 vs 0.5903 on hard courts and 0.5922 on clay.",
+  "Hard and clay are almost indistinguishable (career clay minus hard +0.0019).",
+  "Largest grass-adaptation figure in this set (career grass minus overall win rate +0.1409)."
  ],
  "context_note": "Descriptive career surface win rates as of the corpus end, not a prediction and not a causal claim. Per-surface floors apply (hard/clay/grass n>=30); below-floor metrics show n/a, and nothing here adjusts for era, opponent quality, or draw.",
  "cited": [

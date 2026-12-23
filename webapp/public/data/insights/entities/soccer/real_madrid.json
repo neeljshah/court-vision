@@ -4,9 +4,9 @@
  "display_name": "Real Madrid",
  "one_liner": "Real Madrid averaged 1.9 points per game over its prior 10 away matches against 2.5 over its prior 10 at home.",
  "three_things": [
-  "Balanced recent record: ppg_l10 2.0 with winrate_l10 0.6 and gd_l10 +0.7.",
+  "Balanced recent record over the last 10: 2.0 points per game with a 0.6 win rate and a goal difference of +0.7 per game.",
   "More clean sheets on the road than at home across the two prior-10 windows (0.4 away, 0.2 at home).",
-  "Modest scoring for a top side -- gf_l10 1.7 with ga_l10 1.0 -- so the margin comes from control, not volume."
+  "Modest scoring for a top side -- 1.7 goals scored and 1.0 conceded per game over the last 10 -- so the margin comes from control, not volume."
  ],
  "context_note": "Descriptive last-10 and season rates as of the corpus end, not a prediction and not a causal claim. Home/away splits over a handful of matches are noisy; these figures carry no opponent-strength, injury, or fixture-congestion adjustment.",
  "cited": [

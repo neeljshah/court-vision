@@ -2,11 +2,11 @@
  "slug": "juventus",
  "pack": "soccer",
  "display_name": "Juventus",
- "one_liner": "Juventus conceded just 0.4 goals per game over its last 10 (ga_l10 0.4) and kept a clean sheet in 7 of them (clean_sheet_rate_l10 0.7).",
+ "one_liner": "Juventus conceded just 0.4 goals per game over its last 10 and kept a clean sheet in 7 of them (a rate of 0.7).",
  "three_things": [
-  "The lowest goals-against in this whole set (ga_l10 0.4) anchors a defense-first profile.",
-  "Shutouts on demand: clean_sheet_rate_l10 0.7, well above the season rate (clean_sheet_rate_season 0.4324).",
-  "Wins on control, not scoring: gf_l10 1.3 but gd_l10 +0.9 and winrate_l10 0.6."
+  "The lowest goals-against rate in this whole set (0.4 per game) anchors a defense-first profile.",
+  "Shutouts on demand: a 0.7 clean-sheet rate over the last 10, well above the season rate of 0.4324.",
+  "Wins on control, not scoring: 1.3 goals per game over the last 10, but a goal difference of +0.9 per game and a 0.6 win rate."
  ],
  "context_note": "Descriptive last-10 and season rates as of the corpus end, not a prediction and not a causal claim. A 0.4 goals-against average over 10 games is an extreme that regresses; these figures carry no opponent, injury, or venue adjustment.",
  "cited": [

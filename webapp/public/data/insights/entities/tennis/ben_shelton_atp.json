@@ -6,7 +6,7 @@
  "three_things": [
   "Career and recent clay rates are identical at 0.5294.",
   "Hard court is the better surface: 0.6183 career, 0.624 recent.",
-  "Grass rates are n/a in both windows; grass_adapt_career of -0.0687 is what exists."
+  "Grass rates are n/a in both windows; a career grass-minus-overall win rate of -0.0687 is what exists."
  ],
  "context_note": "Descriptive career and recent-form surface win rates as of the corpus end -- not a prediction and not a causal claim. Per-surface floors apply (n>=30 career for a surface win rate, n>=25 each side for the clay-minus-hard gap, n>=15 for grass adaptation), evaluated independently for career and recent form; a metric below its floor shows n/a and is never fabricated. Nothing here adjusts for era, opponent quality, draw, or injury.",
  "cited": [

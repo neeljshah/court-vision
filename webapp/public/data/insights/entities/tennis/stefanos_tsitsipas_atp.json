@@ -2,10 +2,10 @@
  "slug": "stefanos_tsitsipas_atp",
  "pack": "tennis",
  "display_name": "Stefanos Tsitsipas (ATP)",
- "one_liner": "Stefanos Tsitsipas wins 0.7515 of his career clay matches against 0.5476 on grass -- a grass_adapt_career of -0.1209, one of the steepest grass penalties among the players profiled here.",
+ "one_liner": "Stefanos Tsitsipas wins 0.7515 of his career clay matches against 0.5476 on grass -- a career grass-minus-overall win rate of -0.1209, one of the steepest grass penalties among the players profiled here.",
  "three_things": [
   "Clay is the base: 0.7515 career, and the clay-minus-hard gap is a positive 0.108.",
-  "Grass is the cost -- 0.5476 career, and grass_adapt_career -0.1209.",
+  "Grass is the cost -- 0.5476 career, and a grass-minus-overall win rate of -0.1209.",
   "The recent grass rate is n/a, below the manifest's floor."
  ],
  "context_note": "Descriptive career and recent-form surface win rates as of the corpus end -- not a prediction and not a causal claim. Per-surface floors apply (n>=30 career for a surface win rate, n>=25 each side for the clay-minus-hard gap, n>=15 for grass adaptation), evaluated independently for career and recent form; a metric below its floor shows n/a and is never fabricated. Nothing here adjusts for era, opponent quality, draw, or injury.",

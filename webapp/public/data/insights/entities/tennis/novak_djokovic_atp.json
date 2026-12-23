@@ -5,8 +5,8 @@
  "one_liner": "Djokovic's career grass-court win rate of 0.9167 is the highest career surface win rate of any player in this set.",
  "three_things": [
   "Nearly surface-agnostic: career win rates of 0.9167 on grass, 0.8632 on hard, 0.8226 on clay.",
-  "Recent form holds up strongly: hard_wr_recent 0.8404 and clay_wr_recent 0.7872.",
-  "Small clay-vs-hard gap in both windows (clay_minus_hard_career -0.0406, clay_minus_hard_recent -0.0532)."
+  "Recent form holds up strongly: win rates of 0.8404 on hard courts and 0.7872 on clay.",
+  "Small clay-vs-hard gap in both windows (clay minus hard -0.0406 career, -0.0532 recent)."
  ],
  "context_note": "Descriptive career and recent-form surface win rates as of the corpus end, not a prediction and not a causal claim. Per-surface floors apply (n>=30 career, independent floors for recent form); below-floor metrics show n/a, and nothing here adjusts for era, opponent quality, or draw.",
  "cited": [

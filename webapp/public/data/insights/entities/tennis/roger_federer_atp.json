@@ -2,10 +2,10 @@
  "slug": "roger_federer_atp",
  "pack": "tennis",
  "display_name": "Roger Federer (ATP)",
- "one_liner": "Grass is narrowly Federer's best surface by career win rate (grass_wr_career 0.8592), just edging hard court (0.8543).",
+ "one_liner": "Grass is narrowly Federer's best surface by career win rate (0.8592), just edging hard court (0.8543).",
  "three_things": [
-  "Dominant on the two faster surfaces: grass_wr_career 0.8592 and hard_wr_career 0.8543.",
-  "Clay is the relative soft spot: clay_wr_career 0.7179, a clay-minus-hard gap of -0.1363.",
+  "Dominant on the two faster surfaces: career win rates of 0.8592 on grass and 0.8543 on hard courts.",
+  "Clay is the relative soft spot: a career win rate of 0.7179, a clay-minus-hard gap of -0.1363.",
   "Recent-form fields fall below the sample floor and show n/a -- the card is partial (5 of 10 metrics)."
  ],
  "context_note": "Descriptive career surface win rates as of the corpus end, not a prediction and not a causal claim. Per-surface floors apply (hard/clay/grass n>=30); metrics below floor show n/a rather than a fabricated value, and nothing here adjusts for era, opponent quality, or draw.",

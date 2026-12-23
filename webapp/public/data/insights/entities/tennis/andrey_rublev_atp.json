@@ -5,8 +5,8 @@
  "one_liner": "Andrey Rublev is close to surface-neutral: 0.635 on hard, 0.6567 on clay and 0.6571 on grass across his career.",
  "three_things": [
   "Three career surface rates within about two points of each other.",
-  "The recent window tilts to clay: clay_wr_recent 0.7018 against hard_wr_recent 0.6058.",
-  "grass_wr_recent is n/a, below the manifest floor."
+  "The recent window tilts to clay: a 0.7018 win rate on clay against 0.6058 on hard courts.",
+  "The recent grass-court win rate is n/a, below the manifest floor."
  ],
  "context_note": "Descriptive career and recent-form surface win rates as of the corpus end -- not a prediction and not a causal claim. Per-surface floors apply (n>=30 career for a surface win rate, n>=25 each side for the clay-minus-hard gap, n>=15 for grass adaptation), evaluated independently for career and recent form; a metric below its floor shows n/a and is never fabricated. Nothing here adjusts for era, opponent quality, draw, or injury.",
  "cited": [

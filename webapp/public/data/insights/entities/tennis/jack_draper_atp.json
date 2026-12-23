@@ -6,7 +6,7 @@
  "three_things": [
   "Hard is the strength and it is improving: 0.6829 recent against 0.6509 career.",
   "Clay lags in both windows -- 0.5833 career, 0.5882 recent.",
-  "grass_wr_career and grass_wr_recent are both n/a, though grass_adapt_recent of 0.0833 clears its own lower floor."
+  "The career and recent grass-court win rates are both n/a, though a recent grass-minus-overall win rate of 0.0833 clears its own lower floor."
  ],
  "context_note": "Descriptive career and recent-form surface win rates as of the corpus end -- not a prediction and not a causal claim. Per-surface floors apply (n>=30 career for a surface win rate, n>=25 each side for the clay-minus-hard gap, n>=15 for grass adaptation), evaluated independently for career and recent form; a metric below its floor shows n/a and is never fabricated. Nothing here adjusts for era, opponent quality, draw, or injury.",
  "cited": [

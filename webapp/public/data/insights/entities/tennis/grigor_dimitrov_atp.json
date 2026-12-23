@@ -6,7 +6,7 @@
  "three_things": [
   "Hard: 0.6416 career, 0.6827 recent.",
   "Clay sits below it in both windows, giving a -0.0611 recent gap.",
-  "grass_wr_recent is n/a, though grass_adapt_recent of 0.035 clears its lower floor."
+  "The recent grass-court win rate is n/a, though a recent grass-minus-overall win rate of 0.035 clears its lower floor."
  ],
  "context_note": "Descriptive career and recent-form surface win rates as of the corpus end -- not a prediction and not a causal claim. Per-surface floors apply (n>=30 career for a surface win rate, n>=25 each side for the clay-minus-hard gap, n>=15 for grass adaptation), evaluated independently for career and recent form; a metric below its floor shows n/a and is never fabricated. Nothing here adjusts for era, opponent quality, draw, or injury.",
  "cited": [
