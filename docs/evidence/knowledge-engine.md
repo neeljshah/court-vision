@@ -130,7 +130,7 @@ Anyone can assert that back-to-backs hurt shooting. The hire signal is a machine
 assertion into a pre-registered, leak-free test, keeps the negative results as first-class output,
 audits its own ledger for duplicate pollution, and answers only by reproducing a recorded verdict
 -- never by improvising a plausible-sounding belief. Folklore goes in; a verdict with a sample
-size, a p-value, and a source path comes out; the honest majority that does not survive is
+size, a p-value, and a source path comes out; what does not survive is
 published, not hidden. That discipline -- not any single confirmed effect -- is the product.
 
 ---

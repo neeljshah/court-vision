@@ -1,6 +1,6 @@
 # Evidence Hub -- claim, receipt, reproduce, one page per claim family
 
-> The most transparent sports forecaster you can audit -- every prediction pre-registered,
+> A sports forecaster you can audit -- forward series are scored under dated, sealed files,
 > every number gated, including the ones that refuted me. The product is a **calibrated**
 > predictor, not a betting-edge product; an honest REJECT or null is a success, and where a
 > live market matches or beats us that is stated plainly, in numbers.
@@ -22,10 +22,10 @@ The discipline that catches a good-looking number when it is wrong, and keeps th
 
 | Page | What it shows | Strongest single receipt |
 |---|---|---|
-| [retraction-story](retraction-story.md) | The flagship: I built the instruments that refuted my own four headline numbers, and wrote down the negatives instead of deleting them. | Four headline numbers each traced to the artifact that refuted them (e.g. the pregame-ROI grader that bet the market's devigged lean and never read the model, `gate1_full_analysis.json` -> model's own number -2.00%). |
+| [retraction-story](retraction-story.md) | The flagship: I built the instruments that refuted my own four headline numbers, and wrote down the negatives instead of deleting them. | Four headline numbers each traced to the artifact that refuted them (e.g. the pregame-ROI grader that bet the market's devigged lean and never read the model, `gate1_full_analysis.json` -> the model's own selections lose to the vig at real odds). |
 | [leak-instruments](leak-instruments.md) | The harnesses built to *refute*, not confirm: walk-forward leak guard, truncation invariance, multi-corpus gate, ship gate. | `walk_forward_backtester.py` asserts `max_train_date < min_test_date` on *every* fold, so a temporal leak raises instead of silently inflating the score. |
 | [execution-honesty](execution-honesty.md) | A full paper-execution stack with no code path to a real order, whose audit publishes its own nulls. | `paper_execution_audit.json`: 83 logged paper bets, all `executed=False`, `edge_claimed=false`, `realized_clv_pct` null for all 37 settled rows (no close feed = no CLV). |
-| [knowledge-engine](knowledge-engine.md) | Sports folklore in, pre-registered leak-free verdicts out; nulls kept as first-class results. | 50.4% survival over 256 testable hypotheses (129 confirmed) -- nulls outnumber confirms 2.1x across ledgers (`mechanism_survival.json`, `honesty_exhibit.json`). |
+| [knowledge-engine](knowledge-engine.md) | Sports folklore in, pre-registered leak-free verdicts out; nulls kept as first-class results. | 50.4% survival over 256 testable hypotheses (129 confirmed) -- nulls outnumber confirms 2.1x once the automated interaction-factory ledger is counted (351 vs 168); in the four sport ledgers alone it is 112 nulls to 130 confirms (`mechanism_survival.json`, `honesty_exhibit.json`). |
 | [industry-metrics](industry-metrics.md) | The public player-metric landscape mapped: three honest approximations built, the RAPM family declared out of reach, a do-not-fake list for the rest. | Aging curves returned as verdict `not_buildable` (no age column in any table) rather than a fabricated curve (`aging_curve_lite.json`). |
 | [cross-corpus-replication](cross-corpus-replication.md) | The two-corpora discipline: a hypothesis is not confirmed until the same effect reproduces on an independent second corpus; the single-fold artifacts that failed are kept and labelled, not deleted. | Tennis pregame prior REPLICATED both directions (ATP-train/WTA-test Brier 0.1698->0.1597 n=40516; WTA-train/ATP-test 0.155->0.1432 n=14559), while the MLB divergence-bucket table is buried as `ARTIFACT_CONFIRMED` (`gate_tennis.json`, `mechanism_survival.json`). |
 
@@ -36,9 +36,9 @@ Prediction quality measured against the market baseline -- including where the m
 | Page | What it shows | Strongest single receipt |
 |---|---|---|
 | [ingame-conditioning](ingame-conditioning.md) | A static-to-conditional calibration finding -- in-game conditioning improves the win-prob forecaster against its own static prior -- with the market-comparison losses stated plainly. | Static->conditional Brier improves in NBA and MLB (real-corpus OOS, calibration only, `edge_claimed=False`); yet at the one powered checkpoint the market is sharper (end_q1 delta -0.0084 [-0.0161, -0.0008], n=1592). |
-| [devig-stack](devig-stack.md) | Four devig methods from scratch (incl. Shin 1992); the Shin-devigged close is the yardstick my own model is graded against. | Recorded MATCH baselines: NBA moneyline Brier 0.1735 vs close 0.1672 (n=372), MLB 0.2429 vs 0.2390 (n=13,992) -- MATCH within noise; totals/ATP TRAIL by the market's freshness edge. |
-| [calibration-decomposition](calibration-decomposition.md) | My Brier gap vs the market decomposed into reliability vs resolution, plus the ranked worst-bucket backlog. | MLB model Brier 0.2377 vs market 0.2067 (gap +0.0310), driven mainly by *resolution* (information, not fixable by recalibration), not reliability (`murphy_decomposition.json`). |
-| [market-disagreement](market-disagreement.md) | When our model disagrees with the market, who wins -- bucketed by disagreement size, tracked over calendar time. | At the biggest disagreements (`>=.10`) the model is closer only 37.7% of the time in MLB and 21.5% in soccer, market Brier lower in both (`market_disagreement_profile.json`). |
+| [devig-stack](devig-stack.md) | Four devig methods from scratch (incl. Shin 1992); the Shin-devigged close is the yardstick my own model is graded against. | Recorded baselines: MLB moneyline Brier 0.2429 vs close 0.2390 (n=13,992) TRAILS; NBA moneyline 0.1735 vs 0.1672 (n=372), where the interval includes zero, so I cannot tell; totals/ATP TRAIL by the market's freshness edge. |
+| [calibration-decomposition](calibration-decomposition.md) | My Brier gap vs the market decomposed into reliability vs resolution, plus the ranked worst-bucket backlog. | MLB model Brier 0.166759 vs market 0.151008 (gap +0.0158, revision 2, 27,351 ticks), driven mainly by *resolution* (information, not fixable by recalibration), not reliability (`murphy_decomposition.json`). |
+| [market-disagreement](market-disagreement.md) | When our model disagrees with the market, who wins -- bucketed by disagreement size, tracked over calendar time. | At the biggest disagreements (`>=.10`) the model is closer only 19.9% of the time in MLB and 10.5% in soccer, market Brier lower in both (revision 2, `market_disagreement_profile.json`). |
 
 ## Engineering depth
 
@@ -54,7 +54,7 @@ Systems built from primitives -- CV, simulation, data, serving, and the AI-engin
 | [answer-engine](answer-engine.md) | A fail-closed answer engine: one deterministic resolver per question, refusal by default, coverage published *including* the refusals. | `edge_language` category: n=125, 125/125 refused (0% answered); QA regression bank 87/87 pass, a correct `no_data`/`not_supported` counted as PASS (`qa_coverage_stats.json`). |
 | [ai-engineering](ai-engineering.md) | The five 2026 AI-engineering hiring skills mapped to committed, runnable artifacts: evals, fail-closed answers, MCP, guardrails, cost-aware routing. | Each of the five is an openable file plus a runnable command; the load-bearing routing decision is a zero-LLM runtime (XGBoost/LightGBM/NNLS/Monte-Carlo/isotonic), no model call in the prediction path. |
 | [mcp-live-demo](mcp-live-demo.md) | Three real MCP envelopes captured live: receipt-backed answers, the caveat ladder, and the engine disclosing when the market is sharper. | Live in-game envelope discloses, unprompted, `model_brier 0.2328` > `market_brier 0.1985` over n=615 games in that state bucket, with `edge_claimed: false`. |
-| [agent-fleet-direction](agent-fleet-direction.md) | One human directing an agent fleet under fail-closed gates; the authorship split is recountable from `git`, not asserted. | ~91% agent-authored (packet); a fresh git-log recount reads 95.75% of 3,224 commits on the `GSD Executor` identity and 67.9% carrying a `Co-Authored-By: Claude` trailer (`agent_fleet_history.json`). |
+| [agent-fleet-direction](agent-fleet-direction.md) | One human directing an agent fleet under fail-closed gates; the agent-identity split was recorded before a history rewrite and can no longer be recounted from `git`. | 95.75% of 3,224 commits on the `GSD Executor` identity and 67.9% carrying a `Co-Authored-By: Claude` trailer (`agent_fleet_history.json`; counted 2026-07-22, before a history rewrite; no longer reproducible from git log). |
 
 *Run the MCP demo yourself: [../MCP_QUICKSTART.md](../MCP_QUICKSTART.md) connects the 9 fail-closed tools to Claude in ~5 min; [../MCP_TOOLS.md](../MCP_TOOLS.md) is the per-tool reference.*
 
@@ -64,7 +64,7 @@ Uniquely-auditable analytics, each with its honest prior-art verdict attached.
 
 | Page | What it shows | Strongest single receipt |
 |---|---|---|
-| [novel-analytics](novel-analytics.md) | Five market-microstructure/calibration analytics, each with its honest prior-art verdict (2 INCREMENTAL, 1 ALREADY_DONE, 1 N/A), and the market beating our in-game model stated in numbers. | Information-arrival curve: `market_minus_model_brier` is negative at *every* checkpoint and widens late -- MLB -0.015 (inn1) -> -0.0902 (inn9), soccer -0.1122 (0') -> -0.1891 (85') (`info_arrival_curve.json`). |
+| [novel-analytics](novel-analytics.md) | Five market-microstructure/calibration analytics, each with its honest prior-art verdict (2 INCREMENTAL, 1 ALREADY_DONE, 1 N/A), and the market beating our in-game model stated in numbers. | Information-arrival curve: `market_minus_model_brier` is negative at *every* checkpoint. MLB is widest in inning 2 (-0.0353) and smallest in inning 9 (-0.001); soccer goes from -0.1271 (0') to -0.1811 (85') (revision 2, `info_arrival_curve.json`). |
 | [analytical-depth](analytical-depth.md) | The recorded-analytics inventory as evidence: 23 modules, the claims-corpus generated-vs-validated split, the Statcast base, tick microstructure, fail-closed QA coverage. | 23 self-contained analytics modules, each reads real artifacts and re-runs to the same provenance-stamped number; the 693,037-pitch Statcast base sits under the MLB metrics. |
 | [true-intelligence](true-intelligence.md) | The counterfactual/context/microstructure/forward-graded/cross-sport wave -- *what-if*, *why*, *when*, *who-grades-the-graders* -- with the not_buildable verdicts shown as prominently as the wins. | Forward claim scoreboard: 259 families, 121 verified vs 134 null-or-worse, honest nulls-per-confirm ratio 1.107, 5 flipped (`fwd_claim_scoreboard.json`); counterfactual star-removal Jokic +0.582 win-prob pts (roster-confounded CEILING, `cf_star_removal.json`). |
 
@@ -88,6 +88,8 @@ as a list of `{module, status, seconds, as_of}` records):
 ```
 total 27  pass 27  fail 0  no_check 0  runtime 12.60s
 ```
+
+The linked report now holds the later run of 2026-10-20: 111 modules, 97 PASS, 14 NO_CHECK, 0 FAIL.
 
 The trail matters as much as the green: the runner's FIRST real run returned
 `pass 23 fail 1 no_check 3` and exited nonzero -- `residual_anatomy.py` failed under package

@@ -26,14 +26,20 @@ anything else. That spread of honest verdicts -- not a novelty claim -- is the t
 thing. No entry claims "first ever"; each carries the receipt that would refute it.
 
 All five modules live in `scripts/platformkit/analytics_showcase/`, each cross-referenced in
-[docs/ANALYTICS_CATALOG.md](../ANALYTICS_CATALOG.md). Every one ran once on 2026-07-22.
+[docs/ANALYTICS_CATALOG.md](../ANALYTICS_CATALOG.md). Every one first ran on 2026-07-22.
+
+**Revision 2.** Sections 1, 2 and 5 were rebuilt on 2026-09-16 and 2026-09-17 on the segment-clean
+in-game corpus and carry the current values. The revision 1 values printed here before are
+withdrawn: that corpus mixed ticks from different games under one outcome label (see the
+[join-integrity finding](https://neeljshah.github.io/court-vision/analytics/findings/ingame-join-integrity/)).
+The modules are public; a live re-run needs the private corpora.
 
 ---
 
 ## 1. Market information-arrival curve -- how fast price absorbs realized game state
 
 Source: `scripts/platformkit/analytics_showcase/out/info_arrival_curve.json`, over
-`data/cache/ingame_grade_joined/{mlb,soccer_intl}`.
+`data/cache/ingame_grade_joined/{mlb_segmented,soccer_intl_segmented}`.
 
 ![Per-checkpoint model / market / naive Brier, MLB innings and soccer 5-min buckets](../img/info_arrival_curve.png)
 
@@ -43,12 +49,14 @@ baseline, all joined against the actual outcome. `market_minus_model_brier` nega
 market is sharper than our model at that checkpoint. Leak-free.
 
 **Numbers (verbatim):**
-- MLB, inning 1: n=7,646 -- model 0.2582, market 0.2432, naive 0.2464, `market_minus_model` **-0.015**.
-- MLB, inning 9: n=2,282 -- model 0.2515, market 0.1613, naive 0.2391, `market_minus_model` **-0.0902**.
-- soccer_intl, kickoff (0'): n=165 -- model 0.2264, market 0.1143, naive 0.2136, gap **-0.1122**.
-- soccer_intl, 85': n=101 -- model 0.4585, market 0.2694, naive 0.177, gap **-0.1891**.
-- The gap is **negative at every checkpoint in both sports, and it widens late** -- MLB from
-  -0.015 (inning 1) to -0.0902 (inning 9); soccer from -0.1122 (kickoff) to -0.1891 (85').
+- MLB, inning 1: n=3,589 -- model 0.2502, market 0.2382, naive 0.2464, `market_minus_model` **-0.0121**.
+- MLB, inning 2: n=2,803 -- model 0.2377, market 0.2023, naive 0.22, `market_minus_model` **-0.0353**.
+- MLB, inning 9: n=1,110 -- model 0.062, market 0.061, naive 0.137, `market_minus_model` **-0.001**.
+- soccer_intl, kickoff (0'): n=150 -- model 0.2448, market 0.1177, naive 0.23, gap **-0.1271**.
+- soccer_intl, 85': n=98 -- model 0.4452, market 0.264, naive 0.1748, gap **-0.1811**.
+- The gap is **negative at every checkpoint in both sports**. Over nine innings the MLB gap is
+  widest in inning 2 and smallest in inning 9. The extra-inning rows (n=46 and n=6) are too
+  small to read. The soccer gap is above 0.10 at every checkpoint and does not close.
 
 **Prior-art receipt -- verdict: INCREMENTAL** (verbatim from the artifact's `novelty` block):
 
@@ -69,14 +77,14 @@ reactions settle within two minutes.
 
 **Reproduce:** `python scripts/platformkit/analytics_showcase/info_arrival_curve.py`
 
-**Honest reading:** this is a straight confirmation that the live market absorbs game state
-faster than our current in-game model does, and the gap grows through the game rather than
-closing. No edge, no ROI -- a calibration-gap measurement, and the gap is against us.
+**Honest reading:** the live market is the better forecaster at every checkpoint. In MLB its
+lead is nearly gone by the ninth, when both forecasts are close to resolved. The earlier reading,
+an MLB gap that widened late, was measured on mixed-game files and did not survive the rebuild. No edge, no ROI -- a calibration-gap measurement, and the gap is against us.
 
 ## 2. Market over/underreaction spectrum -- moved-to price vs the outcome it predicts
 
 Source: `scripts/platformkit/analytics_showcase/out/market_overreaction.json`, over the same
-`data/cache/ingame_grade_joined/{mlb,soccer_intl}` corpora.
+`data/cache/ingame_grade_joined/{mlb_segmented,soccer_intl_segmented}` corpora.
 
 ![Moved-to-minus-outcome by price-move magnitude bucket, MLB and soccer](../img/market_overreaction.png)
 
@@ -86,11 +94,11 @@ mean moved-to price is compared against the mean subsequent outcome rate. Positi
 `moved_to_minus_outcome` = the market overshot; negative = it undershot.
 
 **Numbers (verbatim):**
-- MLB: `moved_to_minus_outcome` is consistently **positive**, **+0.0518 to +0.0801** across all
-  five bands (n from 66,697 in the 0-1pt band down to 794 in 10pt+). No size-dependent spectrum
-  -- flat-positive at every move size.
-- soccer_intl: consistently **negative**, **-0.1945 to -0.3648**, growing more negative in the
-  larger bands (the 6-10pt band has n=21 and 10pt+ has n=91 -- thin).
+- MLB: `moved_to_minus_outcome` is consistently **positive**, **+0.03 to +0.0642** across all
+  five bands (n from 19,044 in the 0-1pt band down to 555 in 10pt+). No size-dependent spectrum
+  -- positive at every move size, in no order.
+- soccer_intl: consistently **negative**, **-0.2671 to -0.3184**, in no clear order by size
+  (the 3-6pt band has n=65, 6-10pt has n=11 and 10pt+ has n=57 -- thin).
 
 **Prior-art receipt -- verdict: INCREMENTAL** (verbatim from the artifact's `novelty` block):
 
@@ -111,8 +119,8 @@ and the EJOR (2023) in-play match-dynamics study.
 
 **Honest reading:** this reproduces a directional-bias check, **not** the over/underreaction
 "spectrum" the prior work names -- Choi & Hui's flip from underreaction-at-moderate to
-overreaction-at-extreme does not appear (MLB is flat-positive, soccer is flat-to-worsening-
-negative). The likely reason, stated in the output and not tested here: raw moved-to price vs
+overreaction-at-extreme does not appear (MLB is positive and soccer is negative in every
+band). The likely reason, stated in the output and not tested here: raw moved-to price vs
 eventual outcome conflates market bias with our win-probability convention and vig; a clean
 replication would need de-vigged prices and an outcome-rate-conditional-on-price-level control.
 
@@ -213,11 +221,14 @@ coerced onto the reliability axis; each non-comparable row carries the reason in
 
 **Numbers (verbatim):**
 - 5 rows. Only **2 of 4 sports** have a Murphy reliability component measured against the market:
-  mlb `reliability_gap` **0.00664**, soccer_intl **0.039414**.
-- mlb moneyline_ingame: model Brier **0.2377** vs market **0.2067** (gap **+0.0310**), driven
-  mainly by resolution (information, not fixable by recalibration), n=78,986.
-- soccer_intl moneyline_ingame: model **0.2279** vs market **0.1427** (gap **+0.0852**), n=9,003.
-- Sign agrees (model less reliable than market in both): **True**. Magnitude differs by **~5.9x**.
+  mlb `reliability_gap` **0.002194**, soccer_intl **0.103894**.
+- mlb moneyline_ingame: model Brier **0.1668** vs market **0.1510** (gap **+0.0158**), driven
+  mainly by resolution (information, not fixable by recalibration), n=27,351.
+- soccer_intl moneyline_ingame: model **0.3325** vs market **0.1952** (gap **+0.1374**), driven
+  mainly by reliability in this split, n=4,265 ticks from 27 games. Drawn games are scored as 0.5
+  in a formula that assumes 0 or 1, so the soccer split is approximate (see
+  [calibration-decomposition](calibration-decomposition.md)).
+- Sign agrees (model less reliable than market in both): **True**. Magnitude differs by **~47.4x**.
 - nba (per-checkpoint Brier means only, no 10-bin decomposition) and tennis (model-vs-model
   gates, no market side) are verdict text only -- never forced onto the reliability axis.
 
@@ -238,7 +249,7 @@ coerced onto the reliability axis; each non-comparable row carries the reason in
 
 **Honest reading:** the one honestly comparable cross-sport number says our in-game model is
 less reliable than the market in both sports where the axis exists, by a factor that differs
-~5.9x between them. The output states plainly that **n=2 sports is not enough to call this a
+~47.4x between them. The output states plainly that **n=2 sports is not enough to call this a
 general cross-sport pattern** -- it is a same-direction coincidence worth re-checking if a third
 sport gets a market-side decomposition, not a claim.
 

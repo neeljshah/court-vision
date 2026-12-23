@@ -38,6 +38,10 @@ The end result at scale: anonymous tracker slots resolved to real NBA player ide
 across 240-plus games -- **17,254 `cv_features` rows spanning 241 games and 252 distinct
 real NBA player IDs** (counted directly from the local database this session).
 
+Three limits belong beside that count. Tracking accuracy is not benchmarked, because there are no
+ground-truth labels. The tracker holds about five to six stable identity slots, not ten. The CV
+features carry no measured predictive value today. The next section gives the full list.
+
 ---
 
 ## What is NOT demonstrated (the honest inventory)
@@ -49,9 +53,9 @@ The engineering is real; several tempting metrics are not, and the page says so 
   self-consistency, not accuracy against a labeled reference. Position accuracy (any
   "inches" figure), ID-switch counts, and track-stability scores are **not claimed** --
   they would require ground truth this project does not have.
-- **The tracker holds ~5-6 stable slots, not 10.** The detector finds all ten players, but
-  on real broadcast footage the tracker maintains only up to about five to six stable
-  identity slots. Reliable ten-player broadcast tracking is **not yet demonstrated**, and no
+- **The tracker holds ~5-6 stable slots, not 10.** On real broadcast
+  footage the tracker maintains only up to about five to six stable identity slots, and how many
+  of the ten players the detector finds is not established. Reliable ten-player broadcast tracking is **not yet demonstrated**, and no
   frame-rate headline is claimed as an achieved throughput.
 - **The re-ID network ships with ImageNet-pretrained weights, not NBA-fine-tuned ones.**
   The OSNet architecture was reimplemented from scratch, but it runs on stock ImageNet

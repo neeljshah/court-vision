@@ -1,7 +1,7 @@
 # Decomposing my own Brier gap vs the market -- and publishing where the model is weakest
 
-> The most transparent sports forecaster you can audit -- every prediction pre-registered,
-> every number gated, including the ones that refuted me. The single truth-source for any
+> This page takes apart a gap the model loses: its in-game Brier score against the in-play
+> market price, measured retrospectively on recorded games. The single truth-source for any
 > figure below is [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md). Everything on this
 > page is `edge_claimed=false`: calibration diagnostics, not a betting signal. No dollar/ROI
 > claim appears anywhere.
@@ -55,12 +55,18 @@ The verdict string, copied verbatim from the revision-2 JSON:
 **Honest read:** in MLB the market is not ahead because the model is badly calibrated -- it is
 ahead because it resolves more information into its probability (state changes it can see
 that our checkpoint snapshots cannot). In soccer_intl the revision-2 gap is mostly
-*reliability*: the model is miscalibrated there, which recalibration could address.
+*reliability* in this split, but it rests on 27 games, so it is low power and the cause is not
+established. Drawn games are scored as 0.5, and a label or side problem in the soccer data has
+not been ruled out, so this page does not claim that recalibration would close that gap.
 
 **Reconstruction caveat (stated, not hidden):** the binned formula reconstructs MLB model
 Brier as 0.168327 vs the exact 0.166759 -- a small residual from within-bin prediction
-dispersion, expected for the binned decomposition. The soccer reconstructions carry a larger
-residual for the same reason at that sport's smaller n; the exact Brier is the one to quote.
+dispersion, expected for the binned decomposition. The soccer reconstructions are further off:
+0.366753 vs the exact 0.332522 for the model, and 0.230310 vs 0.195157 for the market. Most of
+that comes from drawn games. A draw is scored as 0.5, while the uncertainty term assumes every
+outcome is 0 or 1, which overstates it by 0.034408. What is left for spread inside the bins is
+only +0.000177 (model) and -0.000745 (market). Read the soccer split as approximate; the exact
+Brier is the one to quote.
 
 ---
 

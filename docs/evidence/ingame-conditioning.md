@@ -64,8 +64,8 @@ loss where it is powered and a tie everywhere else -- reported exactly as measur
 
 Read plainly: at the one checkpoint with enough games to resolve, **the market is sharper
 than my model** (the CI sits entirely below zero). At every later checkpoint the CIs straddle
-zero -- I cannot distinguish the two, so I claim nothing. This is the "market is efficient; we
-match the close" result, stated where it hurts. The static -> conditional improvement above is
+zero -- I cannot distinguish the two, so I claim nothing. This is the "market is efficient"
+result, stated where it hurts. The static -> conditional improvement above is
 real calibration self-improvement; it is not evidence of beating the live book, and this table
 is why.
 
@@ -88,7 +88,7 @@ story, not quoted here).
 | MLB static->conditional Brier improvement (calibration) | `scripts/platformkit/proof_mlb/ingame_accuracy.py` |
 | Cross-sport roll-up | `scripts/platformkit/ingame_scoreboard.py` |
 | end_q1 MARKET_SHARPER delta -0.0084, halftime/end_q3/q4 UNDERPOWERED, n~1593 | `scripts/platformkit/benchmarks/crps_market/last_run_ingame_nba_winprob_ALLGAMES_v3.json` |
-| Same, pre-registered ledger row | [`RECEIPTS.md`](../../RECEIPTS.md) (batch 6eba592d3a77, nba end_q1 row) |
+| Same, retrospective ledger row | [`RECEIPTS.md`](../../RECEIPTS.md) (batch 6eba592d3a77, nba end_q1 row) |
 | ~46% pooled / ~26% learned-head MAE lift | leak-clean 14-feature schema, two walk-forward harnesses; see [JOB_EVIDENCE_PACKET s3](../JOB_EVIDENCE_PACKET.md) |
 | Full receipts write-up | [`docs/INGAME_PROOF.md`](../INGAME_PROOF.md) |
 

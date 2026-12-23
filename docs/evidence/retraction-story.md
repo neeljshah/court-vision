@@ -1,6 +1,6 @@
 # The Retraction Story -- I built the instruments that refuted my own headline numbers
 
-> The most transparent sports forecaster you can audit -- every prediction pre-registered,
+> A sports forecaster you can audit -- forward series are scored under dated, sealed files,
 > every number gated, including the ones that refuted me. The single truth-source for any
 > figure below is [docs/JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md); the retracted
 > numbers appear here only inside explicit retraction framing, exactly as the packet handles
@@ -85,11 +85,11 @@ default outcome across every sport's validation ledger.
 ![Verdict mix across each sport's validation ledger: nulls outnumber confirms 2.1x](../img/honesty_exhibit.png)
 
 *Figure: verdict mix in every sport's validation ledger. Nulls (351) outnumber confirms
-(168) by 2.1x across the four domain ledgers (NBA, MLB, soccer, tennis). The
-`interaction_factory` ledger is shown as its own bar (1,003 rows, 709 of them
-not-testable) rather than folded into that ratio, since it is a different-scale source. The
-point of the exhibit is the ratio itself -- the system logs and keeps its honest rejects
-instead of hiding them. Data:
+(168) by 2.1x across five ledgers: the four sport ledgers (NBA, MLB, soccer, tennis) and the
+automated `interaction_factory` ledger, which is shown as its own bar (1,003 rows, 709 of them
+not-testable) and supplies 239 of the nulls and 38 of the confirms. In the four sport ledgers
+alone it is 112 nulls to 130 confirms. The point of the exhibit is that the system logs and
+keeps its honest rejects instead of hiding them. Data:
 [`scripts/platformkit/analytics_showcase/out/honesty_exhibit.json`](../../scripts/platformkit/analytics_showcase/out/honesty_exhibit.json).*
 
 ![Reject ledger over time: 804 raw verdict rows resolve to 68 distinct buried signals](../img/reject_graveyard.png)
