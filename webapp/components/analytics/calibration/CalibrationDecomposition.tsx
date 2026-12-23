@@ -30,8 +30,8 @@ export function CalibrationDecomposition({ series }: { series: ReliabilitySeries
       <table className="calibration-table">
         <caption>Brier decomposition by sport and series (lower Brier is better; a constant 50% forecast scores 0.2500 on MLB and about 0.2156 on international soccer, where a draw is graded 0.5)</caption>
         <thead>
-          <tr><th>Sport</th><th>Series</th><th>Reliability (lower is better)</th><th>Resolution (higher is better)</th>
-            <th>Uncertainty</th><th>Binned total</th><th>Published Brier (lower is better)</th><th>n ticks</th></tr>
+          <tr><th scope="col">Sport</th><th scope="col">Series</th><th scope="col">Reliability (lower is better)</th><th scope="col">Resolution (higher is better)</th>
+            <th scope="col">Uncertainty</th><th scope="col">Binned total</th><th scope="col">Published Brier (lower is better)</th><th scope="col">n ticks</th></tr>
         </thead>
         <tbody>
           {series.map((s) => {
@@ -94,7 +94,7 @@ export function CalibrationSharpness({ series, sport }: { series: ReliabilitySer
             760px table lost every column past the second on phones. */}
         <div className="calibration-table-wrap" role="region" aria-label="Histogram bins, scrollable" data-scroll-region tabIndex={0}>
         <table className="calibration-table">
-          <thead><tr><th>Bin</th>{pair.map((s) => <th key={s.side}>{s.side} forecasts</th>)}</tr></thead>
+          <thead><tr><th scope="col">Bin</th>{pair.map((s) => <th scope="col" key={s.side}>{s.side} forecasts</th>)}</tr></thead>
           <tbody>{bins.map((b, i) => (
             <tr key={i}><td>{pct(b.binLo)} to {pct(b.binHi)}</td>
               {pair.map((s) => <td key={s.side}>{s.bins[i]?.n?.toLocaleString("en-US") ?? "--"}</td>)}</tr>

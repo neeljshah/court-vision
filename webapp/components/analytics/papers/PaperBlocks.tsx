@@ -60,7 +60,7 @@ function FigureBlock({ block }: { block: Extract<PaperBlock, { type: "figure" }>
         <Figure source={published.source} asOf={published.asOf} dateKind={published.dateKind} title={published.title} note={presentation.reason} verdict="descriptive_only">
           <div data-testid="published-data-figure" style={{ border: "1px solid var(--rule)", borderRadius: "var(--radius-card)", background: "var(--paper-tint)", padding: 12 }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-mono)", fontSize: 12 }}>
-              <thead><tr>{published.fallback.headers.map(header => <th key={header} style={{ color: "var(--ink-3)", textAlign: "left", padding: "6px 4px" }}>{header.replaceAll("_", " ")}</th>)}</tr></thead>
+              <thead><tr>{published.fallback.headers.map(header => <th scope="col" key={header} style={{ color: "var(--ink-3)", textAlign: "left", padding: "6px 4px" }}>{header.replaceAll("_", " ")}</th>)}</tr></thead>
               <tbody>{published.fallback.rows.map((row, index) => <tr key={index}>{published.fallback.headers.map(header => <td key={header} style={{ borderTop: "1px solid var(--rule)", padding: "6px 4px" }}>{String(row[header] ?? "-")}</td>)}</tr>)}</tbody>
             </table>
           </div>

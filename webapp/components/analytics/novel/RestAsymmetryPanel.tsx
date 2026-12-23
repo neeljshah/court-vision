@@ -50,7 +50,7 @@ function Grid({ caption, columns, rows, note }: { caption: string; columns: stri
       <div className="ra-scroll" tabIndex={0} role="region" aria-label={`${caption} (scrollable table)`} data-scroll-region>
         <table>
           <thead>
-            <tr>{columns.map(column => <th key={column}>{column}</th>)}</tr>
+            <tr>{columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr>
           </thead>
           <tbody>
             {rows.map(row => (

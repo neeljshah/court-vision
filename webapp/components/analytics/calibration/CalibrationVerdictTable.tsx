@@ -47,9 +47,9 @@ export function CalibrationVerdictTable({ figures }: { figures: CanonicalFigure[
         <caption>Model against the market reference, Brier (lower is better)</caption>
         <thead>
           <tr>
-            <th>Sport</th><th>Market</th><th>Checkpoint</th><th>Reference</th><th>n games</th><th>n rows</th>
-            <th>Brier model</th><th>Brier market</th><th>Brier baseline</th><th>Gap (model minus market), 95% CI</th>
-            <th>Verdict</th><th>As of</th>
+            <th scope="col">Sport</th><th scope="col">Market</th><th scope="col">Checkpoint</th><th scope="col">Reference</th><th scope="col">n games</th><th scope="col">n rows</th>
+            <th scope="col">Brier model</th><th scope="col">Brier market</th><th scope="col">Brier baseline</th><th scope="col">Gap (model minus market), 95% CI</th>
+            <th scope="col">Verdict</th><th scope="col">As of</th>
           </tr>
         </thead>
         <tbody>

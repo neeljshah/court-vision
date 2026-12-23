@@ -34,7 +34,7 @@ function FamilyHistory({ family }: { family: ClaimHistoryFamily }) {
     <p className="ch-order-note">History remains in the published source order. Undated runs are not sorted as though they had a date.</p>
     <div className="ch-scroll" data-scroll-region tabIndex={0} role="region" aria-label={`Rerun history for ${label}, scrolls horizontally`}>
       <table aria-label={`Rerun history for ${label}`}>
-        <thead><tr><th>Verdict</th><th>Status</th><th>Run date</th><th>Corpus</th><th>n</th><th>Published effect</th></tr></thead>
+        <thead><tr><th scope="col">Verdict</th><th scope="col">Status</th><th scope="col">Run date</th><th scope="col">Corpus</th><th scope="col">n</th><th scope="col">Published effect</th></tr></thead>
         <tbody>{family.history.map((run, index) => <tr key={`${run.verdict}-${run.status}-${index}`}>
           <td data-label="Verdict"><span className="ch-verdict"><VerdictDot verdict={verdictOf(run.status)} />{statusLabel(run.verdict)}</span></td>
           <td data-label="Status">{statusLabel(run.status)}</td>

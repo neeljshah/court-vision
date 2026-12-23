@@ -49,7 +49,7 @@ function Grid({ caption, columns, rows, note }: { caption: string; columns: stri
   return <figure className="ra-fig">
     <figcaption>{caption}</figcaption>
     <div className="sr-scroll" tabIndex={0} role="region" aria-label={`${caption} (scrollable table)`} data-scroll-region>
-      <table><thead><tr>{columns.map(column => <th key={column}>{column}</th>)}</tr></thead>
+      <table><thead><tr>{columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
         <tbody>{rows.map(row => <tr key={row[0]} className={row.includes(MASKED) ? "ra-masked" : undefined}>
           {row.map((value, index) => <td key={columns[index]}>{value}</td>)}
         </tr>)}</tbody>
