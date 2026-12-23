@@ -40,7 +40,7 @@
    "slug": "analytical-depth",
    "bucket": "Frontier measurements",
    "title": "A Deeply Analytical System -- The Recorded-Analytics Inventory",
-   "claim": "\"Deeply analytical\" is easy to assert and hard to prove. So this page does not assert it -- it inventories it. There are 23 self-contained analytics modules under scripts/platformkit/analytics_showcase/, each of which runs once, reads real artifacts, writes a provenance-stamped JSON to out/, and renders a chart to docs/img/. Every one is catalogued with its artifact path and its honest caveat i...",
+   "claim": "\"Deeply analytical\" is easy to assert and hard to prove. So this page does not assert it -- it inventories it. This July 2026 inventory covers 23 self-contained analytics modules (the site manifest now lists 77) under scripts/platformkit/analytics_showcase/, each of which runs once, reads real artifacts, writes a provenance-stamped JSON to out/, and renders a chart to docs/img/. Every one is catalogued with its artifact path and its honest caveat i...",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/claims_corpus_meta.json",
     "label": "\"Deeply analytical\" is easy to assert and hard to prove"
@@ -74,7 +74,7 @@
    "claim": "I don't just report that the market beats my in-game model -- I take my own Brier gap apart into its named components and publish the ranked list of exactly which game states my model handles worst. Two instruments do this:",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/murphy_decomposition.json",
-    "label": "mlb: model Brier 0.1668 is worse than market 0.1510 (gap=+0.0158); driven mainly by resolution (information, not fixable by recalibration) (reliability_gap=+0.0022, resolution_gap=-0.0149). soccer_intl: model Brier 0.3325 is worse than m..."
+    "label": "MLB: model Brier 0.1668 is worse than market 0.1510, mostly in the resolution component. International soccer: model Brier 0.3325 is worse than market 0.1952, mostly in the reliability component. The split does not show what causes either gap."
    },
    "cited_artifacts": [
     "scripts/platformkit/analytics_showcase/out/murphy_decomposition.json",
@@ -89,7 +89,7 @@
    "claim": "A finding that shows up once, on one slice of one corpus, is indistinguishable from a lucky calendar window or an overfit grid search. The discipline in this repo is: a hypothesis is not \"confirmed\" until the same effect, at the same pre-declared bar, reproduces on a second corpus that is independent of the one it was discovered on -- a disjoint season, a disjoint competition group, a disjoint ...",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",
-    "label": "Survival rate = share of TESTABLE hypotheses whose latest recorded verdict is CONFIRMED_LOCAL / CONFIRMED_LOCAL_incl_2026_OOS / REPLICATED. A NULL/REJECT is honest market-efficiency evidence, not a failure. No money/advantage/return claim."
+    "label": "Survival rate = share of testable ledger rows recorded as confirmed or replicated. Repeat runs of one mechanism each count. A NULL/REJECT is honest market-efficiency evidence, not a failure. No money/advantage/return claim."
    },
    "cited_artifacts": [
     "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",
@@ -128,7 +128,7 @@
    "slug": "devig-stack",
    "bucket": "Calibration & market",
    "title": "The Devig Stack -- market math from scratch, used as the yardstick I grade against",
-   "claim": "A vigged sportsbook price is not a probability -- it carries the book's margin (the overround). To grade a forecaster against \"what the market really thinks\" you first have to strip that vig honestly, and the naive retail method (proportional / additive) is biased on favourite-longshot lines. So src/prediction/devig.py implements four methods from scratch and dispatches between them:",
+   "claim": "A vigged sportsbook price is not a probability -- it carries the book's margin (the overround). To grade a forecaster against \"what the market really thinks\" you first have to strip that vig honestly. So src/prediction/devig.py implements four methods from scratch and dispatches between them:",
    "strongest_receipt": {
     "source": null,
     "label": "A vigged sportsbook price is not a probability -- it carries the book's margin (the overround)"
@@ -192,11 +192,11 @@
   {
    "slug": "knowledge-engine",
    "bucket": "Engineering depth",
-   "title": "The Hypothesis-to-Verdict Knowledge Engine -- folklore in, pre-registered verdicts out",
-   "claim": "\"Teams on a back-to-back shoot worse.\" \"Momentum is real.\" \"Home dogs cover.\" Sports is drowning in folklore, and almost none of it is tested against leak-free data. This system turns each belief into a pre-registered hypothesis, runs it through the same refutation gate every signal faces, and records the verdict -- CONFIRMED, NULL, REJECT, or NOT_TESTABLE -- in an append-only ledger, one per s...",
+   "title": "The Hypothesis-to-Verdict Knowledge Engine -- folklore in, recorded verdicts out",
+   "claim": "\"Teams on a back-to-back shoot worse.\" \"Momentum is real.\" \"Home dogs cover.\" Sports is drowning in folklore, and almost none of it is tested against leak-free data. This system turns each belief into a named hypothesis, runs it through the same refutation gate every signal faces, and records the verdict -- CONFIRMED, NULL, REJECT, or NOT_TESTABLE -- in an append-only ledger, one per s...",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",
-    "label": "Survival rate = share of TESTABLE hypotheses whose latest recorded verdict is CONFIRMED_LOCAL / CONFIRMED_LOCAL_incl_2026_OOS / REPLICATED. A NULL/REJECT is honest market-efficiency evidence, not a failure. No money/advantage/return claim."
+    "label": "Survival rate = share of testable ledger rows recorded as confirmed or replicated. Repeat runs of one mechanism each count. A NULL/REJECT is honest market-efficiency evidence, not a failure. No money/advantage/return claim."
    },
    "cited_artifacts": [
     "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",
@@ -223,7 +223,7 @@
    "claim": "We do not hide the cases where the market beats us. We instrument them. Two published analytics answer two honest questions:",
    "strongest_receipt": {
     "source": "scripts/platformkit/analytics_showcase/out/market_disagreement_profile.json",
-    "label": "mlb: at largest disagreement (>=.10, n=8530), market usually right (model_closer_rate=0.199, model_brier=0.1778 vs market_brier=0.1298). soccer_intl: at largest disagreement (>=.10, n=2291), market usually right (model_closer_rate=0.105,..."
+    "label": "Where model and market differ by 0.10 or more, the market was usually closer to the outcome. MLB: the model was closer 19.9% of the time (n=8,530). International soccer: 10.5% of the time (n=2,291)."
    },
    "cited_artifacts": [
     "scripts/platformkit/analytics_showcase/out/market_disagreement_profile.json",
@@ -235,10 +235,10 @@
    "slug": "mcp-live-demo",
    "bucket": "Engineering depth",
    "title": "Connect Your Own Claude to My Forecaster -- Live MCP Demo",
-   "claim": "Any Claude -- Claude Code, Claude Desktop, or an SDK agent -- can connect to this system's MCP server and get receipt-backed answers. The server does not hand the model a paragraph to paraphrase. It hands back a structured envelope: a status the model must honor verbatim (ok / no_data / not_supported / refused / ambiguous), a verdict, sample sizes, p-values, the exact file the number came from,...",
+   "claim": "With access to the private repository, any Claude -- Claude Code, Claude Desktop, or an SDK agent -- can connect to this system's MCP server and get receipt-backed answers. The server does not hand the model a paragraph to paraphrase. It hands back a structured envelope: a status the model must honor verbatim (ok / no_data / not_supported / refused / ambiguous), a verdict, sample sizes, p-values, the exact file the number came from,...",
    "strongest_receipt": {
     "source": null,
-    "label": "Any Claude -- Claude Code, Claude Desktop, or an SDK agent -- can connect to this system's MCP server and get receipt-backed answers"
+    "label": "With access to the private repository, any Claude -- Claude Code, Claude Desktop, or an SDK agent -- can connect to this system's MCP server and get receipt-backed answers"
    },
    "cited_artifacts": [],
    "edge_claimed": false
