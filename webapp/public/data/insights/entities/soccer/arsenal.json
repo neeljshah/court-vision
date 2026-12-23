@@ -2,7 +2,7 @@
  "slug": "arsenal",
  "pack": "soccer",
  "display_name": "Arsenal",
- "one_liner": "Over its last 10 matches Arsenal conceded just 0.6 goals per game (ga_l10 0.6) -- the stingiest back line in this set.",
+ "one_liner": "Across the 10 matches in this window Arsenal conceded 0.6 goals per game (ga_l10 0.6).",
  "three_things": [
   "Elite recent defense: ga_l10 0.6 paired with a clean sheet in over half of season matches (clean_sheet_rate_season 0.5135).",
   "Won 8 of the last 10 by points weight (winrate_l10 0.8, ppg_l10 2.4) with gd_l10 +1.1.",

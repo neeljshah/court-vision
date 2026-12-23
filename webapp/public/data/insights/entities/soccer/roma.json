@@ -8,7 +8,7 @@
   "The points split mirrors it: 2.4 per game at home, 1.3 away.",
   "Overall the window is strong -- gf_l10 2, ga_l10 1.2, ppg_l10 1.9."
  ],
- "context_note": "Descriptive trailing-10 and season rates as of the corpus end -- not a prediction and not a causal claim. Ten-match windows are small: one hot or cold stretch moves ppg_l10, gd_l10, and the clean-sheet rates substantially. Home and away splits are five-match-scale samples inside that window. Nothing here adjusts for roster, injuries, competition, or fixture strength.",
+ "context_note": "Descriptive trailing-10 and season rates as of the corpus end -- not a prediction and not a causal claim. Ten-match windows are small: one hot or cold stretch moves ppg_l10, gd_l10, and the clean-sheet rates substantially. Home and away splits each use their own 10 prior matches, so they can reach back further than the overall window. Nothing here adjusts for roster, injuries, competition, or fixture strength.",
  "cited": [
   {
    "path": "webapp/public/data/showcase/atlas_soccer_manifest.json",
