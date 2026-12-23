@@ -16,6 +16,16 @@ describe("module evidence", () => {
     expect(result.availability).toBe("partial");
     expect(result.coverage).toEqual(expect.arrayContaining([expect.objectContaining({ population: "NBA", nGamesTotal: 1593 }), expect.objectContaining({ population: "TENNIS", reason: "no map" })]));
   });
+  it("reads usable-game counts, names international soccer and drops rows that publish nothing", () => {
+    const usable = classifyModuleEvidence("blowout_dynamics", "partial", { sports: { mlb: { n_games_usable: 174 }, soccer_intl: { n_games_usable: 26 } } }, research);
+    expect(usable.coverage).toEqual([
+      expect.objectContaining({ population: "MLB", status: "not recorded", nGamesTotal: 174 }),
+      expect.objectContaining({ population: "International soccer", nGamesTotal: 26 }),
+    ]);
+    const empty = classifyModuleEvidence("why_attribution", "partial", { sports: { mlb: { n_transitions: 40 } } }, research);
+    expect(empty.coverage).toEqual([]);
+    expect(empty.headline).toContain("no coverage counts");
+  });
   it("finds interactive analysis destinations by source module", () => {
     expect(classifyModuleEvidence("tennis_surface_transfer", "ok", {}, research).analyses).toEqual([{ id: "surface-support", title: "Surface support" }]);
   });

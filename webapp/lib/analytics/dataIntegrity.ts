@@ -80,7 +80,8 @@ const timingRegeneratedNotice: DataIntegrityNotice = {
   title: "In-game timing artifacts regenerated",
   measuredOn: timingRegeneration.measured_on,
   summary: `This timing measurement is revision ${timingRegeneration.revision_published}, rebuilt on the segment-clean corpus (${timingRegeneration.measured_on}). The stored corpus contains ${count(timingRegeneration.checker.segmented.mlb_segmented.games)} MLB and ${count(timingRegeneration.checker.segmented.soccer_intl_segmented.games)} international soccer games. Individual measurements can use fewer games after eligibility checks; read their own denominators. Revision 1 values are withdrawn and kept in the timing regeneration receipt.`,
-  affectedModules: timingRegeneratedArtifacts,
+  // comeback_atlas is NBA-only: the receipt cleared it because the segmentation could not touch it.
+  affectedModules: timingRegeneratedArtifacts.filter(id => id !== "comeback_atlas"),
   status: "regenerated",
   detailRoute: "/analytics/findings/ingame-join-integrity/",
 };
@@ -135,8 +136,10 @@ export function noticesForModules(ids: readonly string[]): DataIntegrityNotice[]
   return dataIntegrityNotices.filter(notice => notice.affectedModules.some(id => requested.has(id)));
 }
 
-export function noticesForPaper(evidence: ReadonlyArray<{ module: string }>): DataIntegrityNotice[] {
-  return noticesForModules(evidence.map(entry => entry.module));
+/** An NBA paper can cite an MLB/soccer artifact for its definition only, so it keeps just the NBA notice. */
+export function noticesForPaper(evidence: ReadonlyArray<{ module: string }>, sport?: string): DataIntegrityNotice[] {
+  const notices = noticesForModules(evidence.map(entry => entry.module));
+  return sport === "nba" ? notices.filter(notice => notice === scheduleFatigueNotice) : notices;
 }
 
 export function noticesForInspector(destinationId: string): DataIntegrityNotice[] {

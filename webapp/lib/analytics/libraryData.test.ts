@@ -98,6 +98,14 @@ describe("getLibraryEntries", () => {
     expect(selected).toContain("calibration_stability");
   });
 
+  it("finds a novel statistic by its published abbreviation", () => {
+    expect(filterLibrary(entries, "all", "source", "lbi").map(entry => entry.id)).toContain("novel_load_bearing_index");
+  });
+
+  it("describes every source module instead of printing its bare status", () => {
+    expect(sources.filter(entry => /^descriptive only$/i.test(entry.description)).map(entry => entry.id)).toEqual([]);
+  });
+
   it("finds source cards by visible scope, measurements, and first preview fields", () => {
     const statcast = sources.find(entry => entry.id === "statcast_showcase")!;
     const comeback = sources.find(entry => entry.id === "comeback_atlas")!;

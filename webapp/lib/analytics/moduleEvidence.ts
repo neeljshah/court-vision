@@ -15,6 +15,8 @@ type Artifact = Record<string, unknown>;
 const unavailable = /^(not_buildable|unavailable|not_available|no_data)$/i;
 const partial = /^partial$/i;
 const words = (key: string) => key.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+const populationLabel = (key: string) => key === "soccer_intl" ? "International soccer" : key.toUpperCase();
+const count = (...values: unknown[]) => values.find((value): value is number => typeof value === "number");
 const text = (value: unknown) => typeof value === "string" && value.trim() ? value.trim() : undefined;
 
 export function classifyModuleEvidence(
@@ -33,12 +35,14 @@ export function classifyModuleEvidence(
   const sports = artifact.sports;
   const coverage: CoverageRow[] = sports && typeof sports === "object" && !Array.isArray(sports)
     ? Object.entries(sports as Record<string, Artifact>).map(([population, row]) => ({
-      population: population.toUpperCase(), status: text(row.status) || "unknown", reason: text(row.reason),
-      nGamesTotal: typeof row.n_games_total === "number" ? row.n_games_total : undefined,
-      nBucketsUsable: typeof row.n_buckets_usable === "number" ? row.n_buckets_usable : undefined,
-    })) : [];
+      population: populationLabel(population), status: text(row.status) || "", reason: text(row.reason),
+      nGamesTotal: count(row.n_games_total, row.n_games_usable, row.n_games),
+      nBucketsUsable: count(row.n_buckets_usable),
+    // A row that publishes no status, reason or count says nothing, so it is left out.
+    })).filter(row => row.status || row.reason || row.nGamesTotal !== undefined || row.nBucketsUsable !== undefined)
+      .map(row => ({ ...row, status: row.status || "not recorded" })) : [];
   const headline = availability === "unavailable"
     ? `This measurement cannot be published from the committed inputs. ${reason || "The artifact records no buildable evidence."}`
-    : availability === "partial" ? reason || "The committed artifact is partial; only its published coverage is shown here." : undefined;
+    : availability === "partial" ? reason || (coverage.length ? "The committed artifact is partial; only its published coverage is shown here." : "The committed artifact is marked partial and publishes no coverage counts by population.") : undefined;
   return { availability, headline, missingInputs, coverage, analyses: research.filter(a => a.source === id).map(a => ({ id: a.id, title: a.title })) };
 }

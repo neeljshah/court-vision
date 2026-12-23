@@ -29,6 +29,13 @@ describe("dataIntegrity", () => {
     expect(notices[0].summary).toContain("not offensive rating");
     expect(noticesForPaper([{ module: "novel_schedule_fatigue_tax" }])).toEqual(notices);
   });
+  it("keeps the MLB and soccer notices off the NBA comeback atlas and off NBA papers", () => {
+    expect(noticesForModules(["comeback_atlas"])).toEqual([]);
+    expect(noticesForPaper([{ module: "blowout_dynamics" }], "nba")).toEqual([]);
+    expect(noticesForPaper([{ module: "blowout_dynamics" }], "mlb")).toHaveLength(1);
+    expect(noticesForPaper([{ module: "novel_schedule_fatigue_tax" }], "nba")).toHaveLength(1);
+  });
+
   it("resolves each artifact and sport status", () => {
     expect(status("state_conditioned_calibration", "mlb")).toBe("regenerated");
     expect(status("state_conditioned_calibration", "soccer_intl")).toBe("regenerated");

@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { integrityRegistrySummary, noticesForModules } from "./dataIntegrity";
 
 const SHOWCASE_DATA = join(process.cwd(), "public", "data", "showcase");
 const SHOWCASE_IMAGES = join(process.cwd(), "public", "img", "showcase");
@@ -37,6 +38,20 @@ function safePath(path: string | undefined): string | null {
   return path;
 }
 
+/** The manifest sentence, else the module's published insight, else the caller's generic line. */
+export function moduleDescription(id: string, oneLine: string | undefined, fallback: string): string {
+  const value = (oneLine || "").trim();
+  if (value && !/^descriptive only$/i.test(value) && !/^[A-Z][A-Z0-9_ -]*$/.test(value)) return value;
+  try {
+    const insight = JSON.parse(readFileSync(join(process.cwd(), "public", "data", "insights", `${id}.json`), "utf8")) as { headline_insight?: unknown };
+    if (typeof insight.headline_insight === "string" && insight.headline_insight.trim()) return insight.headline_insight.trim();
+  } catch { /* no published insight for this module */ }
+  return fallback;
+}
+
+/** Composed artifacts the integrity receipt still lists as awaiting recomposition. */
+const awaitingRecomposition = new Set(integrityRegistrySummary.derivedArtifactsUnderReview.map((entry) => entry.artifact));
+
 /** Reads the public manifest and admits only image assets staged for the site. */
 export function getEvidenceCharts(): EvidenceChart[] {
   let modules: ManifestModule[] = [];
@@ -58,8 +73,9 @@ export function getEvidenceCharts(): EvidenceChart[] {
     return [{
       id: item.id,
       title: item.title,
-      description: item.one_line || "Published chart; see the linked source module for its recorded method.",
-      status: item.status === "under-review" ? "under-review" : item.status === "partial" ? "partial" : "published",
+      description: awaitingRecomposition.has(item.id) ? noticesForModules([item.id])[0].summary
+        : moduleDescription(item.id, item.one_line, "Published chart; see the linked source module for its recorded method."),
+      status: item.status === "under-review" || awaitingRecomposition.has(item.id) ? "under-review" : item.status === "partial" ? "partial" : "published",
       asOf: item.as_of || null,
       imageSrc: `${BASE_PATH}/img/showcase/${imageName}`,
       sourceUrl: publicUrl(sourcePath),

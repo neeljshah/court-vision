@@ -12,6 +12,7 @@ import { loadPapers } from "./papers.server";
 import { noticesForModules } from "./dataIntegrity";
 import { moduleIdsForCitations } from "./sourceIntegrity.server";
 import { artifactDate, describeDate } from "./artifactProvenance";
+import { moduleDescription } from "./evidenceHub";
 import { getTimingModuleEvidence } from "./timingModuleEvidence";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -57,13 +58,6 @@ function sourceSport(id: string): Sport {
   return prefix || SOURCE_SPORT[id] || "all";
 }
 
-function sourceDescription(oneLine: string): string {
-  const value = oneLine.trim();
-  return value && !/^[A-Z][A-Z0-9_ -]*$/.test(value)
-    ? value
-    : "Explore the published chart, method, and evidence for this module.";
-}
-
 export function derivedAsOf(analysis: Pick<ResearchAnalysis, "asOf" | "sources">): string | null {
   return analysis.asOf || analysis.sources?.[0]?.asOf || null;
 }
@@ -96,11 +90,11 @@ export function getLibraryEntries(): LibraryEntry[] {
     const asOf = typeof date.asOf === "string" && describeDate(date.asOf, date.dateKind) !== "Date not published."
       ? date.asOf : null;
     return ({
-    id: m.id, title: m.title, description: sourceDescription(m.one_line),
+    id: m.id, title: m.title, description: moduleDescription(m.id, m.one_line, "Explore the published chart, method, and evidence for this module."),
     category: moduleCategory(m.id), sport: sourceSport(m.id),
     kind: "source", kindLabel: kindLabel.source, status: m.status, href: `/analytics/m/${m.id}/`, asOf, dateKind: date.dateKind,
     // Match the evidence rendered by SourceEvidence, including its preview limits.
-    keywords: [m.id.replace(/_/g, " "), sourceSummary.scope,
+    keywords: [m.id.replace(/_/g, " "), typeof artifact.abbrev === "string" ? artifact.abbrev : "", sourceSummary.scope,
       ...sourceSummary.measurements.slice(0, 3).map(item => `${item.label} ${item.value}`),
       ...(sourceSummary.previewRows[0] || []).slice(0, 3).map(item => `${item.label} ${item.value}`),
     ].join(" "), rows: null, fields: null, preview: [], previewLabel: "", sourceSummary,
