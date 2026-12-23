@@ -2,8 +2,8 @@
 
 > **Honesty rail (read first).** Everything below is a **calibration / sharpness /
 > coverage** story, never a dollar edge. The market is efficient pregame: our
-> calibrated forecasts *match* the devigged closing line within noise on
-> team-strength markets, we never claim to *beat* it. The one measured win is
+> calibrated forecasts *match or trail* the devigged closing line (indistinguishable on NBA
+> moneyline at n=372, behind on MLB moneyline and soccer O/U 2.5), and we never claim to *beat* it. The one measured win is
 > **in-game conditioning** (calibration only). PAPER / UNITS only -- no real money.
 > The single truth source for any number is
 > [JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md). Retracted figures listed
@@ -176,9 +176,10 @@ Backing primitives, all enforced in code:
 
 ### What the gate actually found
 
-- **4-sport / 6-corpus edge hunt:** the calibrated model **MATCHES the devigged close
-  within noise** on team-strength markets (NBA/MLB moneyline, soccer O/U); totals/ATP
-  trail only by the freshness gap. This is the honest best case for an efficient market.
+- **4-sport / 6-corpus edge hunt:** the calibrated model **is indistinguishable from the
+  devigged close on NBA moneyline (underpowered, n=372) and TRAILS it on MLB moneyline and soccer
+  O/U 2.5** (95% intervals exclude zero, 2026-09-24 recompute); totals/ATP also trail.
+  This is the expected result for an efficient market.
   (`scripts/platformkit/edge_hunt_scoreboard.py`, `beat_the_close_scoreboard.py`.)
 - **Every candidate signal REJECTED across >= 2 corpora.** Signals that looked positive
   full-sample then **sign-flipped** out-of-sample -- the overfit signature, caught.
@@ -187,8 +188,9 @@ Backing primitives, all enforced in code:
   (NBA Brier 0.209 -> 0.159, MLB 0.241 -> 0.126), scoped real-corpus-only with
   `edge_claimed=False`. A live book sees the score too -- this is sharpness, not edge.
 - **Self-caught leaks ARE the strength:** a 0.79-CV-vs-0.06-holdout overfit, hard-corrected;
-  a full-season walk-forward proving the model is well-calibrated (Brier 0.208 vs close
-  0.198) but does **not** beat the close (CLV ~= 0).
+  a full-season walk-forward with CLV ~= 0 (its Brier pair was withdrawn 2026-09-14, no artifact);
+  the separate MOV-Elo held-out test gives Brier 0.1735 vs 0.1666 for the Shin-devigged close
+  (n=372, CI includes 0, underpowered), so the model does **not** beat the close.
 
 The pitch this layer makes: *we build ambitious data + signal machinery, then build the
 instruments that disprove our own hype.* That is what makes every surviving claim worth

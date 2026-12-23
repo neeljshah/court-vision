@@ -70,18 +70,19 @@ MLB/Soccer/Tennis in-game wins reproduce on the committed fixture; the NBA win i
 ## 3a. Per-sport calibration record (consolidated, vs the devigged close)
 
 Pregame calibration/sharpness per sport+market, leak-free OOS, vs the Shin-devigged close
-(lower Brier/RMSE = sharper). MATCH = within sampling noise of the close (the honest best
-case); BEHIND = a measurable freshness gap (data-bound, not a defect). Source: the
+(lower Brier/RMSE = sharper). MATCHES_CLOSE = within sampling noise of the close (the honest
+best case); TRAILS_CLOSE = the 95% CI of the gap lies above 0 (recompute 2026-09-24,
+[DM_RECOMPUTE_2026-09-24.md](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)); BEHIND = a measurable freshness gap (data-bound, not a defect). Source: the
 `proof_<sport>/` harnesses rolled up in `vault/_Edge_Maps/_Beat_The_Close.md`. Calibration
 only; edge_claimed=False.
 
 | Sport | Market | Metric | model | close | verdict | freshness gap explanation |
 |-------|--------|--------|-------|-------|---------|---------------------------|
-| NBA | moneyline | Brier | 0.1735 | 0.1672 | MATCH | MOV-aware Elo matches the devigged close |
+| NBA | moneyline | Brier | 0.1735 | 0.1672 | MATCHES_CLOSE (underpowered, n=372) | MOV-aware Elo; the 95% CI of the gap includes 0 |
 | NBA | total O/U | RMSE | 19.17 | 18.11 | BEHIND | injuries / lineups a box model cannot see |
-| MLB | moneyline | Brier | 0.2429 | 0.2390 | MATCH | tiny deficit = pitcher-blindness (close prices the SP) |
+| MLB | moneyline | Brier | 0.2429 | 0.2390 | TRAILS_CLOSE (95% CI [+0.0028, +0.0051]) | small deficit; the close prices the starting pitcher |
 | MLB | total O/U | RMSE | 4.72 | 4.44 | BEHIND | park / weather / SP freshness |
-| Soccer | O/U-2.5 | Brier | 0.2465 | 0.2390 | MATCH | pooled Platt recalibration |
+| Soccer | O/U-2.5 | Brier | 0.2465 | 0.2390 | TRAILS_CLOSE (95% CI [+0.0059, +0.0092]) | pooled Platt recalibration |
 | Tennis (ATP) | match-win | Brier | 0.2177 | 0.2028 | BEHIND | ATP closes are very efficient |
 
 ### In-game conditioning gain, per sport (the measured calibration win)

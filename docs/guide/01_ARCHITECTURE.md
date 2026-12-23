@@ -322,9 +322,9 @@ The following calibration numbers are from `docs/PLATFORM.md` and
 
 | Sport / market | Model | Devigged close | Verdict |
 |---|---|---|---|
-| NBA moneyline (Brier) | 0.1735 | 0.1672 | MATCH within noise |
-| MLB moneyline (Brier) | 0.2429 | 0.2390 | MATCH |
-| Soccer O/U-2.5 (Brier) | 0.2465 | 0.2390 | MATCH |
+| NBA moneyline (Brier) | 0.1735 | 0.1672 | MATCHES_CLOSE (underpowered, n=372) |
+| MLB moneyline (Brier) | 0.2429 | 0.2390 | TRAILS_CLOSE (95% CI [+0.0028, +0.0051]; recompute 2026-09-24) |
+| Soccer O/U-2.5 (Brier) | 0.2465 | 0.2390 | TRAILS_CLOSE (95% CI [+0.0059, +0.0092]; recompute 2026-09-24) |
 | Tennis ATP ml (Brier) | 0.2177 | 0.2028 | BEHIND (market very efficient) |
 
 **In-game conditioning (static -> conditional Brier):**
@@ -336,7 +336,7 @@ The following calibration numbers are from `docs/PLATFORM.md` and
 | Soccer 1X2 (half-time) | 0.626 -> 0.502 | reproduces on committed fixture |
 | Tennis (after set 1) | 0.219 -> 0.151 | reproduces on committed fixture |
 
-The thesis: pregame MATCHES the efficient close on team-strength markets.
+The thesis: pregame matches (NBA moneyline) or trails (MLB moneyline, soccer O/U 2.5) the efficient close.
 In-game conditioning is the decisive measured, calibrated win -- fusing
 the pregame intelligence prior with the realized score state.
 

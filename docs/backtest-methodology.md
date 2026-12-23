@@ -173,8 +173,9 @@ unbiased and converges to the edge ~5x faster than ROI. Two binding rules follow
    ledger records CLV as pending rather than failing the gate on absent data
    (`src/loop/gate.py::clv_check`).
 
-The full-season walk-forward is the cleanest efficiency proof in the system: well-calibrated
-(Brier 0.208 model vs 0.198 close) but CLV ~ 0 (corr-with-outcome 0.001). "Well-calibrated
+The full-season walk-forward shows CLV ~ 0 (corr-with-outcome 0.001); its season Brier pair was
+withdrawn 2026-09-14 (no artifact). The separate MOV-Elo held-out test gives Brier 0.1735 vs 0.1666
+for the Shin-devigged close (n=372, CI includes 0, underpowered). "Well-calibrated
 but does not beat the close" is the correct, honest output of the framework -- not a defect.
 No $ ROI is fabricated; the retracted +18.38% / +8.94pp figures appear ONLY in their
 retraction context in [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) and

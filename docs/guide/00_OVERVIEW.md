@@ -15,7 +15,7 @@
 
 It turns raw sports data into **well-calibrated probabilities** -- forecasts whose stated
 confidence matches reality -- and proves, with leak-free instruments, that those forecasts
-**match the sharp closing line** on team-strength markets rather than beating it. The honest
+**match or trail the sharp closing line** on team-strength markets rather than beating it. The honest
 product is *decision support and forecast quality*, not a profit / picks / +EV engine.
 
 ## The honest north star (read this before any number)

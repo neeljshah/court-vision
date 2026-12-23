@@ -259,7 +259,7 @@ This document tracks model experiments, architecture iterations, and their measu
 | Games evaluated | **3,685** |
 
 **Notes:**
-- 70.7% winner prediction vs. 67.5% Vegas baseline → 3.2% edge on game outcomes
+- 70.7% winner accuracy on these games. Accuracy is not an edge: later leak-free tests against the devigged close found no pregame advantage (see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md))
 - Margin error of 10.2 pts is expected — game totals are inherently volatile
 - This is the baseline for all future CLV tracking
 - Phase 4.6 goal: push winner accuracy to ~73% with 22 new features

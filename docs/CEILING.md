@@ -45,18 +45,17 @@ beat the line. The ceiling is structural, not an implementation gap.
 |---|---|
 | 6 model architectures (LGB/XGB/MLP/Ridge/NN/Blend) | All converge to the same OOS MAE range |
 | 4 signal levers (CV defender, lineup, scheme, vacated load) | All reject at the honest gate; individual lifts are single-fold artifacts |
-| Full-season WF backtest, truncation-invariance proven | Season Brier 0.208 vs close 0.198; CLV ≈ 0; corr-with-outcome = 0.001 |
+| Full-season WF backtest, truncation-invariance proven | Season Brier pair withdrawn 2026-09-14 (no artifact); CLV ≈ 0; corr-with-outcome = 0.001 |
 | PBP Finals replay (G1–G3) | Win-prob Brier 0.34–0.40 in-series (worse than coin flip) |
 | CV SHAP audit | Every CV feature SHAP = 0.0 in production |
 | Agentic loop (101,770-row gate) | Point-feature candidates correctly REJECT; loop idle on point-feature frontier |
 
 **Remaining ceiling-raisers that the feature ceiling does NOT bind:**
 
-1. **FRESHNESS / CLV** — betting openers before news moves lines (~58% ATS ceiling, graded);
-   the model captures none of this (same-day speed edge, needs a live feed). Line-shopping adds
-   ~+3.5% EV/bet (FD/MGM/DK softest). This is the #1 money lane.
-2. **JOINT / SGP correlation pricing** — same-game parlay correlation structure is an underpriced
-   market; requires real SGP price capture to grade.
+1. **FRESHNESS / CLV** — betting openers before news moves lines;
+   the model captures none of this (it needs a live feed). No value figure is claimed.
+2. **JOINT / SGP correlation pricing** — whether same-game parlay correlation is priced well by the
+   market is unmeasured here; it requires real SGP price capture to grade.
 3. **IN-GAME live re-pricing** — per-player projector validated as ship baseline (foul-out only);
    win-prob Brier Q1–Q3 needs improvement before the live betting layer is worth running.
 4. **RICHER DATA SUBSTRATE** — shot-zone / on-court-5 / defender / assist-net, validated
@@ -92,11 +91,12 @@ Source: `scripts/verify_production_mae.py`, re-measured 2026-07-20.
 | Metric | Walk-forward | Season backtest | In-series (Finals G1–G3) |
 |--------|-------------|-----------------|--------------------------|
 | Accuracy | **0.709** | — | — |
-| Brier | **0.193** | 0.208 (model) vs 0.198 (close) | 0.34–0.40 (worse than coin flip) |
+| Brier | **0.193** | withdrawn 2026-09-14 (no artifact, did not reproduce) | 0.34–0.40 (worse than coin flip) |
 
-The season backtest and in-series PBP replay are the cleanest market-efficiency proofs in the
-system. "The model is well-calibrated but does not beat the market" is the correct and honest
-output of the validation framework.
+The in-series PBP replay is an honest negative about the model: three games, no market comparison.
+The comparison with the close that does reproduce is a separate MOV-Elo held-out test: Brier 0.1735
+vs 0.1666 for the Shin-devigged close (n=372, CI includes 0, underpowered). "The model does not beat
+the market" is the correct and honest output of the validation framework.
 
 ### xFG Model (Shot Quality)
 
@@ -169,8 +169,9 @@ The ceiling is not "the model could be smarter." It is an information-theoretic 
 what the public + box-score substrate can know versus what the sharp close already prices.
 
 1. **The pregame close is (approximately) the efficient price.** Across 4 sports / 6 corpora
-   our leak-free OOS forecaster MATCHES the Shin-devigged close within sampling noise on
-   team-strength markets and is BEHIND ONLY on totals/ATP by a measurable freshness gap. No
+   our leak-free OOS forecaster TRAILS the devigged close by small, interval-resolved margins on
+   MLB moneyline and soccer O/U 2.5, is indistinguishable from it on NBA moneyline at an
+   underpowered n=372, and also trails on totals/ATP. No
    candidate signal cleared the gate (BSS>0 AND DM p<0.05 AND N>=200 AND >=2-corpora AND FDR).
    See [MARKET_EFFICIENCY_PROOF.md](MARKET_EFFICIENCY_PROOF.md).
 2. **Therefore a better model on the SAME features cannot beat the close** -- it can only
@@ -193,7 +194,7 @@ what the public + box-score substrate can know versus what the sharp close alrea
    are RETRACTED market-follow artifacts and appear only in their retraction context in
    [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) / [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 
-**Conclusion:** the realistic ceiling on existing features and pregame mainlines is MATCH the
+**Conclusion:** the realistic ceiling on existing features and pregame mainlines is at best to match the
 efficient close (calibration win) -- not beat it. The only directions that raise the ceiling
 are in-game state, same-day freshness, and joint pricing. An efficient market proven efficient
 is the honest result, recorded as a success.

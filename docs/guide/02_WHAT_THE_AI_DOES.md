@@ -154,10 +154,11 @@ synergy isolation PPP (team and opponent), referee FTA tendency, back-to-back fl
 - Accuracy: 0.709
 - Brier score: 0.193
 
-Full-season season backtest (2025-26, leak-free walk-forward, truncation-invariance
-proven): Brier 0.208 (model) vs 0.198 (closing line). Well-calibrated, does not beat
-the close. The spread/total pregame CLV is approximately 0 (corr-with-outcome = 0.001).
-This is the cleanest market-efficiency proof in the system -- the correct finding.
+Held-out moneyline test of the separate MOV-Elo model: Brier 0.1735 vs 0.1666 for the
+Shin-devigged close, n=372 games, 95% CI of the gap includes 0, underpowered. It does
+not beat the close. The earlier full-season pair was withdrawn 2026-09-14 (no artifact).
+In the full-season backtest (2025-26, leak-free walk-forward, truncation-invariance
+proven) the spread/total pregame CLV is approximately 0 (corr-with-outcome = 0.001).
 
 ---
 

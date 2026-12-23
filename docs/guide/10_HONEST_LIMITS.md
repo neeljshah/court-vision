@@ -22,7 +22,7 @@ instrument that proves it is the credential, not a failure.
 
 ## What you MAY claim (verified, leak-free, scoped)
 
-### 1. Pregame calibration: we MATCH the efficient close
+### 1. Pregame calibration: we match or trail the efficient close
 
 A 4-sport / 6-corpus real-data edge hunt ran every candidate signal through the full
 leak-free gate (expanding walk-forward, truncation-invariance, null-shuffle permutation,
@@ -32,21 +32,22 @@ The results:
 ```
 Sport       Market        Metric  N       Our model   Close     Gap       Standing
 ---------------------------------------------------------------------------
-NBA         moneyline     Brier   372     0.1735      0.1672    +0.0063   MATCH
-MLB         moneyline     Brier   13,992  0.2429      0.2390    +0.0039   MATCH
-Soccer      O/U-2.5       Brier   7,558   0.2465      0.2390    +0.0076   MATCH
+NBA         moneyline     Brier   372     0.1735      0.1672    +0.0063   MATCH (underpowered)
+MLB         moneyline     Brier   13,992  0.2429      0.2390    +0.0039   TRAILS
+Soccer      O/U-2.5       Brier   7,558   0.2465      0.2390    +0.0076   TRAILS
 NBA         total O/U     RMSE    372     19.17       18.11     +1.06     BEHIND (freshness)
 MLB         total O/U     RMSE    1,679   4.72        4.44      +0.28     BEHIND (freshness)
 Tennis ATP  match-win     Brier   7,374   0.2177      0.2028    +0.0149   BEHIND (freshness)
 ```
 
-Team-strength win markets MATCH within sampling noise. Totals and ATP trail only by the
+NBA moneyline is indistinguishable from the close at an underpowered n=372; MLB moneyline and
+soccer O/U 2.5 trail by small margins whose 95% CIs exclude 0. Totals and ATP trail by the
 **freshness gap** -- same-day information (injuries, starting pitchers, weather) the model
 cannot see; this is a data-bound limit, not a model defect.
 
-**Claim this as:** "The calibrated model matches the sharp devigged close on team-strength
-markets across three sports. MATCH is the honest best case for an efficient market -- beating
-it would imply information the close lacks."
+**Claim this as:** "The calibrated model trails the devigged close by small margins on MLB moneyline
+and soccer O/U 2.5, and cannot be separated from it on NBA moneyline at n=372. It beats the close
+nowhere."
 
 ### 2. In-game conditioning: the one measured calibration win
 
@@ -67,17 +68,18 @@ book also sees the score. No DM-vs-close test is applied and no $ claim follows.
 pregame prior with mid-game state sharpens the win-prob forecaster by ~0.05-0.12 Brier
 (real-corpus OOS). Calibration only -- the book sees the score too."
 
-### 3. Full-season walk-forward: well-calibrated but does not beat the close
+### 3. Held-out moneyline test and full-season walk-forward: neither beats the close
 
-The 2025-26 season backtest (truncation-invariance proven) shows:
+The NBA held-out test and the 2025-26 season backtest (truncation-invariance proven) show:
 
-- Model Brier: 0.208 vs close Brier: 0.198
-- Spread/total pregame CLV ~= 0 (corr-with-outcome = 0.001; explains 0.13%/0.29% of the move)
+- Brier 0.1735 (MOV-Elo model) vs 0.1666 (Shin-devigged close), n=372 held-out games, 95% CI
+  of the gap includes 0 (underpowered);
+  the earlier full-season pair was withdrawn 2026-09-14
+- Season backtest: spread/total pregame CLV ~= 0 (corr-with-outcome = 0.001; explains 0.13%/0.29% of the move)
 
-This is the cleanest market-efficiency proof in the system.
-
-**Claim this as:** "The full-season walk-forward proved the model is well-calibrated (Brier
-0.208 vs close 0.198) but does not beat the market. CLV ~= 0. An honest validation framework
+**Claim this as:** "On 372 held-out NBA games the MOV-Elo model scores Brier 0.1735 vs 0.1666 for
+the Shin-devigged close. The 95% CI of the gap includes 0 and the test is underpowered; the model
+does not beat the market. Season-backtest CLV ~= 0. An honest validation framework
 is supposed to produce this result."
 
 ### 4. Every candidate signal correctly REJECTED
@@ -191,7 +193,7 @@ Every item above is evidence of senior validation discipline, not a failure:
 - Caught a **0.79-CV vs 0.06-holdout overfit**; hard-corrected it in
   `src/prediction/prop_cv_split.py`.
 - Ran a **full-season walk-forward + PBP replay** that produced two clean negative results
-  (market efficiency) and documented them.
+  and documented them.
 - Ran a **4-sport / 6-corpus edge hunt** that caught own full-sample lifts sign-flipping
   out-of-sample -- and published the REJECT table.
 
@@ -202,8 +204,8 @@ hype. Here is exactly what works and exactly what I have not yet validated."
 
 ## Summary: the three-sentence honest position
 
-1. **Pregame:** markets are efficient; the calibrated model matches the devigged close on
-   team-strength markets, does not beat it; every candidate edge was correctly REJECTED on
+1. **Pregame:** markets are efficient; the calibrated model matches (NBA moneyline, underpowered)
+   or trails (MLB moneyline, soccer O/U 2.5) the devigged close and does not beat it; every candidate edge was correctly REJECTED on
    >= 2 corpora.
 2. **In-game:** the one measured calibration win is in-game conditioning (NBA Brier 0.159
    vs pregame 0.209; MLB 0.126 vs 0.241); calibration only, `edge_claimed=False`, vs-close

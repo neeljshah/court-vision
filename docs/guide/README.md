@@ -8,7 +8,8 @@ corpora) into **well-calibrated probabilities**: forecasts whose stated confiden
 matches reality. The honest product is *forecast quality and decision support*, not
 profit or picks. We measure ourselves against the sharp closing line and, on
 team-strength markets, the realistic best case is to **match the devigged close
-within noise** -- markets are efficient pregame, and we never claim to beat them.
+within noise** (measured: NBA moneyline only, underpowered at n=372; MLB moneyline and
+soccer O/U 2.5 trail it) -- markets are efficient pregame, and we never claim to beat them.
 The one independently **measured** win is **in-game conditioning** (fusing the
 pregame prior with the realized score sharpens the live win-prob forecast -- a
 calibration gain, not a dollar edge). Everything is **units, never dollars**; real

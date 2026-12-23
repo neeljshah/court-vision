@@ -195,7 +195,7 @@ python scripts/compare_to_lines.py example_lines.csv --kelly --bankroll 1000
 
 Output: predictions ranked by estimated EV with Kelly-sized stake suggestions.
 These are estimates from a model that has not demonstrated a net edge vs real
-closing lines (except AST). Use as an engineering demonstration.
+closing lines on any stat (the assists candidate was retracted 2026-07-21). Use as an engineering demonstration.
 
 ### Daily orchestrator (full ingest -> predict -> compare chain)
 
