@@ -1,5 +1,9 @@
 # Frontend Overview
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
+The public site is separate; it is described in [ANALYTICS_SITE.md](ANALYTICS_SITE.md).
+
 Description of the web application interfaces for the NBA AI system.
 
 There are two layers here: the **shipped decision-support panel** (a real React +

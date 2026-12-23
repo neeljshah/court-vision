@@ -1,5 +1,7 @@
 # Calibration Record
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > DECISION-SUPPORT, NOT a picks / profit / +EV / ROI product. Every number is a CALIBRATION measurement (predicted vs observed), badged by SOURCE. 'MARKET-EFFICIENT HERE' -- matching the devigged close within noise -- is the HONEST, expected result and a first-class feature, not a failure. edge_claimed=False everywhere; no $ figure is produced. Real-corpus OOS-vs-close is VALIDATION_PENDING (human-run).
 
 Source badges: [model-in-corpus] our calibrated forecaster in its own corpus; [devigged-market] the Shin-devigged closing line; [score-only-anchor] the synthetic golden regression anchor (not a real calibration claim).

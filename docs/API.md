@@ -1,5 +1,7 @@
 # API Reference — CourtVision
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > FastAPI backend serving the full prediction, analytics, and dashboard surface.
 > For the model layer backing these endpoints see [`docs/ML_MODELS.md`](ML_MODELS.md).
 > For system architecture see [`ARCHITECTURE.md`](../ARCHITECTURE.md).

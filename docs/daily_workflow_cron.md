@@ -1,5 +1,7 @@
 # Daily Workflow — Cron / Task Scheduler
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 `scripts/daily_workflow.py` is a single Python entry point that wraps the
 two operational stages a human would otherwise run by hand each day:
 
@@ -77,7 +79,8 @@ The markdown file itself is human-readable — each run looks like:
 Two tasks — one per stage. Both use `Conda` to enter the `basketball_ai`
 env and run the orchestrator from the project root.
 
-Save the XML below as `daily_workflow_evening.xml`, then import:
+Save the XML below as `daily_workflow_evening.xml`, replace `C:\Users\you`
+with your own paths, then import:
 
 ```cmd
 schtasks /Create /TN "CourtVision_Evening" /XML daily_workflow_evening.xml
@@ -103,9 +106,9 @@ schtasks /Create /TN "CourtVision_Evening" /XML daily_workflow_evening.xml
   </Settings>
   <Actions>
     <Exec>
-      <Command>C:\Users\neelj\miniconda3\condabin\conda.bat</Command>
-      <Arguments>run -n basketball_ai python C:\Users\neelj\nba-ai-system\scripts\daily_workflow.py evening</Arguments>
-      <WorkingDirectory>C:\Users\neelj\nba-ai-system</WorkingDirectory>
+      <Command>C:\Users\you\miniconda3\condabin\conda.bat</Command>
+      <Arguments>run -n basketball_ai python C:\Users\you\nba-ai-system\scripts\daily_workflow.py evening</Arguments>
+      <WorkingDirectory>C:\Users\you\nba-ai-system</WorkingDirectory>
     </Exec>
   </Actions>
 </Task>
@@ -129,8 +132,8 @@ schtasks /Run /TN "CourtVision_Evening"
 
 ## crontab (Linux / WSL / macOS)
 
-Add two lines to `crontab -e`. Replace `/home/neelj/nba-ai-system` with
-your checkout path and `/home/neelj/miniconda3/bin/conda` with the
+Add two lines to `crontab -e`. Replace `/home/you/nba-ai-system` with
+your checkout path and `/home/you/miniconda3/bin/conda` with the
 conda binary.
 
 ```cron
@@ -138,10 +141,10 @@ conda binary.
 TZ=America/New_York
 
 # Evening: 7:00pm ET, every day
-0 19 * * * cd /home/neelj/nba-ai-system && /home/neelj/miniconda3/bin/conda run -n basketball_ai python scripts/daily_workflow.py evening >> vault/Improvements/daily_workflow.cron.log 2>&1
+0 19 * * * cd /home/you/nba-ai-system && /home/you/miniconda3/bin/conda run -n basketball_ai python scripts/daily_workflow.py evening >> vault/Improvements/daily_workflow.cron.log 2>&1
 
 # Morning: 8:00am ET, every day
-0 8  * * * cd /home/neelj/nba-ai-system && /home/neelj/miniconda3/bin/conda run -n basketball_ai python scripts/daily_workflow.py morning >> vault/Improvements/daily_workflow.cron.log 2>&1
+0 8  * * * cd /home/you/nba-ai-system && /home/you/miniconda3/bin/conda run -n basketball_ai python scripts/daily_workflow.py morning >> vault/Improvements/daily_workflow.cron.log 2>&1
 ```
 
 `>> ...cron.log 2>&1` captures stdout/stderr from cron itself. The

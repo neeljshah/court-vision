@@ -1,5 +1,7 @@
 # The Always-On Daemon Fleet
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 This is the process layer nobody sees in a demo: 45 long-lived Python loops
 that boot alongside the FastAPI/Next.js stack and keep capturing lines,
 repricing live games, settling paper bets, and re-gating candidate signals

@@ -1,5 +1,7 @@
 # Guide -- The System, End to End
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
+
 A single, all-in-one AI for **calibrated sports prediction** across four sports --
 NBA, MLB, soccer, and tennis -- wrapped in a live, self-healing, self-improving
 serving stack and a **paper-only** decision layer. It turns raw data (broadcast

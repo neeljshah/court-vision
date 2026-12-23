@@ -1,5 +1,7 @@
 # Analytics Verification Contract -- binding, for ANY LLM client
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 Parent contract: [docs/AI_CONSUMER_CONTRACT.md](AI_CONSUMER_CONTRACT.md). Read
 that first -- it defines the resolver envelope, the refusal rules, and the
 no-edge-claims boundary that this document inherits without restating.

@@ -1,5 +1,7 @@
 # Built with Claude -- the agentic build pipeline
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > **The system you see was designed by a human and built by a fleet of Claude agents under hard
 > ship-gates.** This document explains that pipeline in depth: who plans, who writes code, how work
 > stays honest, and -- importantly -- why **the running product contains no Claude at all**.

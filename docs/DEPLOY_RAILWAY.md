@@ -1,5 +1,7 @@
 # Deploy to Railway — make the dashboard truly always-on
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 End state: a permanent URL like `https://courtvision-live.railway.app`
 that updates 24/7 without your laptop being on. About **10 minutes** of
 clicks the first time, then `git push` for every update.

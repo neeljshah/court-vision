@@ -1,5 +1,7 @@
 # Computer Vision Tracking Pipeline
 
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+
 > **Status: historical and paused.** This document describes the earlier basketball
 > broadcast pipeline as designed and run through mid-2026. The program has been paused
 > since 2026-09-17: the frozen audit accepted no game as coordinate-quality evidence,
