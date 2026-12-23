@@ -59,7 +59,7 @@ describe("About page", () => {
     const text = (container.textContent ?? "").replace(/\s+/g, " ");
     expect(text).toContain("the former headline return figure was withdrawn once its grader was found never to read the model.");
     expect(screen.getByRole("heading", { name: "What is next" })).toBeTruthy();
-    expect(text).toContain("The forward paper series keeps running until each cell reaches its 30-game floor; the NBA fitted arms need a new dated seal. Basketball computer-vision tracking stays paused; football tracking is the active work.");
+    expect(text).toContain("The published forward paper record ends 2026-10-22. No verdict is given until each cell reaches its 30-game floor; the NBA fitted arms need a new dated seal. The earlier basketball tracking pipeline stays paused; a new one, built on my own models, was started in December 2026 and has no public result yet. Football tracking is the active work.");
     expect(screen.getByTestId("about-why").textContent).toBe("The aim is a forecaster whose every number someone else can check against the market.");
     const open = screen.getByTestId("open-to");
     expect(open.textContent!.trim()).toBe("Open to data-science / forecasting, quant-research, ML-engineering and analytics-engineering roles.");

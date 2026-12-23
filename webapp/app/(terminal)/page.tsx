@@ -19,6 +19,7 @@ import { HomeByline } from "@/components/home/HomeByline";
 import { HomeScoreboard, type Scoreboard } from "@/components/home/HomeScoreboard";
 import { Term } from "@/components/evidence";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { snapshotDates } from "@/components/shell/snapshot.server";
 import { basePath, pageMeta } from "@/lib/seo/meta";
 import { personJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 
@@ -39,6 +40,8 @@ export default function Home() {
   // missing as_of throws at build time rather than vanishing from the sentence.
   const checks = loadChecks();
   const asOf = figures[0]?.as_of ?? null;
+  // The published games board is a fixed export: name its capture day, never "today".
+  const boardDate = snapshotDates().modelAsOf;
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 pb-16 sm:px-6 [overflow-wrap:anywhere]">
@@ -66,7 +69,7 @@ export default function Home() {
         <HomeNotClaimed asOf={desk?.date ?? asOf} />
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/evidence/" className={PRIMARY}>Read the evidence</Link>
-          <Link href="/games/" className={PRIMARY}>See today&apos;s board</Link>
+          <Link href="/games/" className={PRIMARY}>{boardDate ? `See the archived game board (${boardDate})` : "See the game board"}</Link>
         </div>
         <HomeByline />
       </section>

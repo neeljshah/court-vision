@@ -65,15 +65,25 @@ describe("Home (/) first screen", () => {
   it("shows the forward series status with a receipt, and the what-this-is-not block", () => {
     render(<Home />);
     const fwd = screen.getByTestId("forward-status");
-    expect(fwd.textContent).toMatch(/run since 2026-10-06\. It has no calibration\s+verdict yet/);
+    expect(fwd.textContent).toMatch(/started on 2026-10-06\. The published record\s+ends on the date below and has no calibration verdict yet/);
     expect(within(fwd).getByRole("button", { name: /show receipt/ })).toBeTruthy();
     expect(screen.getByTestId("not-claimed").textContent).toMatch(/paper units only/);
+  });
+
+  it("names the capture day on the board button in the static snapshot", async () => {
+    vi.stubEnv("NEXT_PUBLIC_DATA_MODE", "snapshot");
+    vi.resetModules();
+    const { default: SnapshotHome } = await import("../page");
+    render(<SnapshotHome />);
+    expect(screen.getByRole("link", { name: "See the archived game board (2026-07-16)" }).getAttribute("href")).toBe("/games/");
+    vi.unstubAllEnvs();
+    vi.resetModules();
   });
 
   it("has exactly two primary actions and a byline with contact", () => {
     render(<Home />);
     const evidence = screen.getByRole("link", { name: "Read the evidence" });
-    const board = screen.getByRole("link", { name: "See today's board" });
+    const board = screen.getByRole("link", { name: "See the game board" });
     expect(evidence.getAttribute("href")).toBe("/evidence/");
     expect(board.getAttribute("href")).toBe("/games/");
     const primary = screen.getAllByRole("link").filter((a) => /\bbg-primary\b/.test(a.className));

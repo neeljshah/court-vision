@@ -10,14 +10,14 @@ export function HomeForwardStatus({ desk }: { desk: Desk | null }) {
   return (
     <div className="metric border border-border bg-card p-3 text-sm" data-testid="forward-status">
       <p className="m-0 text-foreground">
-        PAPER ONLY: a prospective, receipt-backed series has run since 2026-10-06. It has no
-        calibration verdict yet.
+        PAPER ONLY: a prospective, receipt-backed series started on 2026-10-06. The published record
+        ends on the date below and has no calibration verdict yet.
       </p>
       <div className="mt-1 font-data text-xs text-muted-foreground">
         <span data-role="verdict" className="border border-border px-1.5 text-foreground">INSUFFICIENT</span>{" "}
         {last ? (
           <>
-            <span data-role="n">last night {last.date}: {last.status ?? "status not recorded"}</span>
+            <span data-role="n">latest published night {last.date}: {last.status ?? "status not recorded"}</span>
             {last.reasons?.length ? ` (${last.reasons.join(", ")})` : ""} &middot;{" "}
             <span data-role="asof">as of {desk!.date}</span>
             <span data-role="receipt">

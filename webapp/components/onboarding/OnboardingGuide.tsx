@@ -27,20 +27,20 @@ const PAGE_GUIDE: { href: string; label: string; purpose: string }[] = [
     label: "Home",
     purpose:
       "The front door: what CourtVision is, the DATA -> ... -> VALIDATION funnel, " +
-      "live status, and the honest headline findings.",
+      "and the honest headline findings.",
   },
   {
     href: "/games",
     label: "Games",
     purpose:
-      "Tonight's real slate as cards. Open a game for one coherent prediction, the " +
-      "market surface, validated signals, and (when live) an in-game number.",
+      "Games in the published July 2026 snapshot, as cards. Open a game for the pregame " +
+      "forecast, the market prices captured then, and the signals tested for that sport.",
   },
   {
     href: "/desk",
     label: "Desk",
     purpose:
-      "The paper desk (PAPER ONLY): tonight's priced games, exposure in UNITS " +
+      "The paper desk (PAPER ONLY): priced games from the published nights, exposure in UNITS " +
       "(not dollars), and the recorder's status -- never money advice.",
   },
   {
@@ -62,7 +62,7 @@ const PAGE_GUIDE: { href: string; label: string; purpose: string }[] = [
     label: "How it works",
     purpose:
       "The funnel and validation discipline explained in plain language, with a " +
-      "live honest example -- never a fabricated game.",
+      "published example -- never a fabricated game.",
   },
 ];
 

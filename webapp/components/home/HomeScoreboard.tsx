@@ -7,6 +7,7 @@ import { Panel, PanelHead } from "@/components/ui/terminal";
 import { ReceiptChip } from "@/components/showcase/ReceiptChip";
 import { DeltaBars } from "@/components/charts/DeltaBars";
 import { modelMinusMarket, DELTA_LEGEND } from "@/lib/scoreboardDelta";
+import { blobUrl } from "@/components/evidence";
 
 export type ScoreRow = {
   sport: string; market: string; checkpoint: string; n: number;
@@ -21,6 +22,25 @@ export const SMALL_SAMPLE_NOTE =
 /** Stable sort by n, largest first (evidence weight, not flattery). */
 export const byEvidenceWeight = (rows: ScoreRow[]) => [...rows].sort((a, b) => b.n - a.n);
 
+const SPORT: Record<string, string> = {
+  nba: "NBA", mlb_ingame: "MLB", mlb_pregame: "MLB", soccer_intl: "International soccer",
+};
+const WHAT: Record<string, string> = { home_margin: "home margin", total_runs: "total runs", home_win_prob: "home win" };
+const WHEN: Record<string, string> = { end_q1: "end of Q1", end_q3: "end of Q3", q4_under5: "Q4, under 5 minutes" };
+
+export const sportName = (raw: string) => SPORT[raw] ?? raw;
+
+/** "total_runs|end_inning_7" -> "Total runs, end of inning 7"; an unknown key stays as it is. */
+export function checkpointName(raw: string): string {
+  const parts = raw.split("|");
+  const when = parts.pop() ?? raw;
+  const text = [
+    ...parts.map((p) => WHAT[p] ?? p),
+    WHEN[when] ?? when.replace(/^end_inning_(\d+)$/, "end of inning $1").replace(/^minute_(\d+)$/, "minute $1"),
+  ].join(", ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
   if (!board) return <p className="mt-6 text-sm text-stale">Scoreboard artifact not staged on this clone.</p>;
   const asOf = board.generated_at;
@@ -31,19 +51,19 @@ export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
       <h2 id="scoreboard-h" className="microlabel">In-game scoreboard: model minus market</h2>
       <Panel className="mt-2">
         <PanelHead title="paired Brier / CRPS difference, 95% CI, verdict (lower is better)" asOf={day} />
-        <div className="overflow-x-auto">
+        <div role="region" aria-label="In-game scoreboard table, scrolls sideways" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           {/* whitespace-nowrap once, on the table: every cell inherits it inside the scroll wrapper;
               only the small-sample note opts back out (whitespace-normal). */}
           <table className="w-full border-collapse whitespace-nowrap text-[13.5px]">
             <thead>
               <tr className="text-left">
-                <th className="microlabel px-3 py-2">sport</th>
-                <th className="microlabel px-3 py-2">market</th>
-                <th className="microlabel px-3 py-2">checkpoint</th>
-                <th className="microlabel px-3 py-2 text-right">n</th>
-                <th className="microlabel px-3 py-2">model &minus; market</th>
-                <th className="microlabel px-3 py-2 text-right">95% CI</th>
-                <th className="microlabel px-3 py-2">verdict</th>
+                <th scope="col" className="microlabel px-3 py-2">sport</th>
+                <th scope="col" className="microlabel px-3 py-2">market</th>
+                <th scope="col" className="microlabel px-3 py-2">checkpoint</th>
+                <th scope="col" className="microlabel px-3 py-2 text-right">n</th>
+                <th scope="col" className="microlabel px-3 py-2">model &minus; market</th>
+                <th scope="col" className="microlabel px-3 py-2 text-right">95% CI</th>
+                <th scope="col" className="microlabel px-3 py-2">verdict</th>
               </tr>
             </thead>
             <tbody>
@@ -52,9 +72,9 @@ export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
                 const small = r.verdict.startsWith("MODEL_SHARPER");
                 return (
                   <tr key={`${r.sport}|${r.checkpoint}`} className="border-t border-border hover:bg-surface-2">
-                    <td className="px-3 py-2 font-data">{r.sport}</td>
-                    <td className="px-3 py-2">{r.market}</td>
-                    <td className="px-3 py-2 font-data text-xs">{r.checkpoint}</td>
+                    <td className="px-3 py-2" title={r.sport}>{sportName(r.sport)}</td>
+                    <td className="px-3 py-2">{r.market.replace("total_runs", "total runs")}</td>
+                    <td className="px-3 py-2 text-xs" title={r.checkpoint}>{checkpointName(r.checkpoint)}</td>
                     <td className="px-3 py-2 text-right font-data tabular">{r.n}</td>
                     <td className="px-3 py-2">
                       {d ? (
@@ -84,7 +104,9 @@ export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
           </table>
         </div>
         <p className="border-t border-border px-3 py-2 text-xs text-muted-foreground" data-testid="delta-legend">
-          {DELTA_LEGEND} (lower CRPS is better too).
+          {DELTA_LEGEND} (lower CRPS is better too). CRPS scores a full range of outcomes the way Brier scores a
+          probability. UNDERPOWERED: too few games for a verdict. MARKET_SHARPER_PROVISIONAL: the market was more
+          accurate, on one data set. TRAILS_CLOSE, above: the closing price was more accurate.
         </p>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-3 py-2">
           <span className="microlabel">
@@ -93,6 +115,12 @@ export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
           <Link href="/receipts/" className="microlabel text-primary hover:underline">full receipts ledger</Link>
         </div>
       </Panel>
+      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground" data-testid="live-price-test">
+        A separate test on paired live prices (2026-09-14) found the in-game model behind the market on win
+        probability: MLB, 227 games, and soccer, 51 games. That corpus later failed our own join-integrity check;
+        the revised MLB run gives the same verdict. The soccer verdict has not been re-established.{" "}
+        <a href={blobUrl("docs/evidence/ingame/GATE_A0_2026-09-14.md")} className="text-foreground underline underline-offset-2">Read the test record</a>.
+      </p>
     </section>
   );
 }

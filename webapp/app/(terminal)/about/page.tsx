@@ -53,7 +53,7 @@ export default function AboutPage() {
           and during play. It scores them out of sample with the{" "}
           <Term id="brier">Brier score</Term>: against the devigged closing price before a game,
           and against the live market during it. The goal is calibration: a 60% forecast should
-          come true about 60% of the time. Every published number carries an as-of date, a
+          come true about 60% of the time. Each headline forecast score carries an as-of date, a
           source file and a verdict word taken from the{" "}
           <a href={githubDoc("docs/JOB_EVIDENCE_PACKET.md")} className={A}>evidence packet</a>.
         </p>
@@ -94,7 +94,7 @@ export default function AboutPage() {
           A football broadcast goes in and player positions on the pitch come out, with teams,
           shirt numbers, names and the ball. It is a work sample with spot checks and stated limits:
           position accuracy in metres has not been scored. The earlier basketball pipeline is
-          paused, and tennis and baseball are planned. See the{" "}
+          paused and a new one has no public result yet, and tennis and baseball are planned. See the{" "}
           <a href={`${basePath()}/soccer-tracking/`} className={A}>football tracking page</a> and the{" "}
           <a href={`${basePath()}/tracking/`} className={A}>tracking plan by sport</a>. The{" "}
           <a href="https://github.com/neeljshah/court-vision/blob/master/docs/FOOTBALL_TRACKING.md" className={A}>write-up</a> and the{" "}
@@ -112,8 +112,10 @@ export default function AboutPage() {
       <section aria-labelledby="next">
         <h2 id="next" className={H2}>What is next</h2>
         <p className={`mt-2 ${P}`}>
-          The forward paper series keeps running until each cell reaches its {FIGURES.forward_cell_floor_games.value}-game
-          floor; the NBA fitted arms need a new dated seal. Basketball computer-vision tracking stays paused; football tracking is the active work.
+          The published forward paper record ends {FIGURES.forward_window_end.value}. No verdict is given until each cell reaches its {FIGURES.forward_cell_floor_games.value}-game
+          floor; the NBA fitted arms need a new dated seal. The
+          earlier basketball tracking pipeline stays paused; a new one, built on my own models, was started in
+          December 2026 and has no public result yet. Football tracking is the active work.
         </p>
       </section>
 
@@ -121,6 +123,7 @@ export default function AboutPage() {
         <h2 id="methods" className={H2}>Methods</h2>
         <ul className={`mt-2 list-disc space-y-1 pl-5 ${P}`}>
           <li><Link href="/how-it-works/" prefetch={false} className={A}>How it works</Link>: from raw data to a calibrated forecast.</li>
+          <li><Link href="/analytics/explainers/" prefetch={false} className={A}>Explainers</Link>: short essays on the methods.</li>
           <li><Link href="/methodology/" prefetch={false} className={A}>Methodology</Link>: how each number is checked and labelled.</li>
           <li><a href={githubDoc("docs/GLOSSARY.md")} className={A}>Glossary</a>: the terms used on this site.</li>
           <li><a href={githubDoc("REPRODUCE.md")} className={A}>Reproduce</a>: commands to re-run the checks.</li>
