@@ -48,7 +48,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes. Across the four sport ledgers plus a 1,003-row interaction-factory sweep, nulls (351) outnumber confirms (168) by about 2.1x. In MLB the balance actually inverts, 32 confirmed against 37 null. Keeping the failures visible is the entire point of the exhibit. This is the research-ledger honesty exhibit's tally (four sport ledgers plus the 1,003-row interaction-factory sweep, as of 2026-07-22). It is a different population from the evidence packet's mechanism-gate tally (docs/JOB_EVIDENCE_PACKET.md line 138), which reads 89 confirmed, 74 null and 34 not-testable or other out of 197 validation-ledger rows as of 2026-07-10; the two counts are not comparable, and neither is a market result.",
+    "answer": "Yes. Across the four sport ledgers plus a 1,003-row interaction-factory sweep, nulls (351) outnumber confirms (168) by about 2.1x. Most of those nulls (239) come from the interaction-factory sweep; among the four sport ledgers, MLB is the only one where nulls lead, 37 null against 32 confirmed. Keeping the failures visible is the entire point of the exhibit. This is the research-ledger honesty exhibit's tally (four sport ledgers plus the 1,003-row interaction-factory sweep, as of 2026-07-22). It is a different population from the evidence packet's mechanism-gate tally (docs/JOB_EVIDENCE_PACKET.md line 138), which reads 89 confirmed, 74 null and 34 not-testable or other out of 197 validation-ledger rows as of 2026-07-10; the two counts are not comparable, and neither is a market result.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },
@@ -143,7 +143,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "By reason category, the largest bucket of rejects is the as-of reclaim sweep at 510, followed by prescreen-delta (20), walk-forward ablation (18), and seed-stability (17). By sport the reject rows split NBA 426, soccer 205, MLB 118, tennis 55. Most candidates simply do not clear a leak-free gate that was built to refute, not confirm.",
+    "answer": "By reason category, the largest bucket of rejects is the as-of reclaim sweep at 510, followed by prescreen-delta (20), walk-forward ablation (18), and seed-stability (17). By sport, all 804 verdict rows (rejects and other verdicts together) split NBA 426, soccer 205, MLB 118, tennis 55; the artifact does not split the 628 reject rows by sport. Most candidates simply do not clear a leak-free gate that was built to refute, not confirm.",
     "source_artifact": "webapp/public/data/showcase/reject_graveyard.json",
     "as_of": "2026-07-18"
    },
@@ -238,7 +238,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Replaying the Finals games G1 through G3 through the in-game projector produced a pooled win-probability Brier of 0.34 to 0.40 in-series -- worse than a coin flip. That is the clearest result in the system that the playoff market is efficient. It is reported as an honest negative result.",
+    "answer": "Replaying the Finals games G1 through G3 through the in-game projector produced a pooled win-probability Brier of 0.34 to 0.40 in-series -- worse than a coin flip. It covers three games and has no market comparison, so it is a negative result about the model and not evidence about market efficiency.",
     "source_artifact": "docs/JOB_EVIDENCE_PACKET.md",
     "as_of": "2026-07-23"
    },
@@ -336,7 +336,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "By survival rate, NBA leads at 0.56 (42 confirmed of 75 testable), tennis 0.5455, soccer 0.5179, and MLB the lowest at 0.3974. Across all four the overall survival rate is 0.5039 on 256 testable hypotheses. Roughly half surviving is the expected shape when the gate is genuinely trying to refute each candidate.",
+    "answer": "NBA and MLB tie for the most testable rows at 78 each (the NBA count includes 3 rows stored under a separate nba label), then soccer at 56 and tennis at 44. By survival rate, NBA leads at 0.56 (42 confirmed of 75 testable under its main label), tennis 0.5455, soccer 0.5179, and MLB the lowest at 0.3974. Across all four the overall survival rate is 0.5039 on 256 testable hypotheses. Roughly half surviving is the expected shape when the gate is genuinely trying to refute each candidate.",
     "source_artifact": "webapp/public/data/showcase/mechanism_survival.json",
     "as_of": "unknown"
    },
@@ -355,7 +355,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "By category, officiating effects survive best at 0.75 and the small travel bucket at 1.0, while rest-and-fatigue effects survive weakest at just 0.3056 (11 of 36 testable). That is a useful honesty signal: the folk-wisdom rest-and-fatigue story mostly does not replicate under a leak-free gate. Every bucket is reported as-is.",
+    "answer": "By category, travel survives at 1.0 on only 4 testable rows and officiating at 0.75 (9 of 12), while rest-and-fatigue survives at just 0.3056 (11 of 36), the weakest of the categories with more than one testable row. Weather and park is 0 of 1. That is a useful honesty signal: the folk-wisdom rest-and-fatigue story mostly does not replicate under a leak-free gate. Every bucket is reported as-is.",
     "source_artifact": "webapp/public/data/showcase/mechanism_survival.json",
     "as_of": "unknown"
    },
@@ -412,7 +412,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes, and the system keeps the whole history rather than the flattering last row. Five families are flagged as flipped -- for example NBA three-in-four fatigue went null then confirmed on a larger corpus, and an MLB staff-day-after fatigue chain went null, confirmed, then null again. A positive full-sample lift that sign-flips out of sample is treated as the overfit signature and caught, not published.",
+    "answer": "Yes, and the system keeps the whole history rather than the flattering last row. Five families are flagged as flipped -- for example NBA three-in-four fatigue went null then confirmed on a larger corpus, and an MLB staff-day-after fatigue chain was null on the 2023 season, confirmed on 2024 and null on 2025, three seasons tested in one run rather than the same data re-tested. A positive full-sample lift that sign-flips out of sample is treated as the overfit signature and caught, not published.",
     "source_artifact": "webapp/public/data/showcase/fwd_claim_scoreboard.json",
     "as_of": "2026-07-11"
    },
@@ -469,7 +469,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It refuses all of them. In the coverage stress test the prohibited-language category had 125 questions with an ok-rate of 0.0 -- every single one was refused -- and the prediction-winprob category likewise refused all 85. That refusal is enforced by the product rail, not left to a model's discretion.",
+    "answer": "It refuses all of them. In the coverage stress test the prohibited-language category had 125 questions with an ok-rate of 0.0 -- every single one was refused. That refusal is enforced by the product rail, not left to a model's discretion. The prediction-winprob category also had an ok-rate of 0.0 over 85 questions, but the whole test records only 125 refusals, so those came back with other non-answer statuses.",
     "source_artifact": "webapp/public/data/showcase/qa_coverage_stats.json",
     "as_of": "2026-07-22"
    },
@@ -507,7 +507,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Most showcase builder scripts carry a self-check: in the 2026-10-20 report 97 of 111 pass and 14 have no self-check. Separately, the repo's check_all self-check passes 52 of 52 on a bare clone and runs green in public CI, where the trail also preserves the first run that honestly failed 46 of 52 on a path-portability bug before it was fixed. Keeping the red run in the history is the discipline, not an embarrassment.",
+    "answer": "Most showcase builder scripts carry a self-check: in the 2026-10-20 report 97 of 111 pass and 14 have no self-check. That report comes from check_all.py, which you can run on a bare clone. On 2026-07-23, when it covered 52 modules, all 52 passed in public CI; the first CI run, recorded as 46/52, failed on a path-portability bug that was then fixed, and it is still in the history. Keeping the red run in the history is the discipline, not an embarrassment.",
     "source_artifact": "scripts/platformkit/analytics_showcase/out/check_all_report.json",
     "as_of": "2026-10-20"
    },
@@ -735,7 +735,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The knowledge-engine mechanism ledger currently exports 287 rows across four sports, bucketed as 130 confirmed, 126 null, and 31 not-testable. A large null share is the expected shape of a real audit, and every row keeps its verdict and source corpus, with an effect size and p-value where recorded.",
+    "answer": "The knowledge-engine mechanism ledger currently exports 287 rows across four sports, bucketed as 130 confirmed, 126 null, and 31 not-testable. One of the 130 carries the verdict ARTIFACT_CONFIRMED, which the survival scoreboard does not count as confirmed, so that page reads 129. A large null share is the expected shape of a real audit, and every row keeps its verdict and source corpus, with an effect size and p-value where recorded.",
     "source_artifact": "webapp/public/data/showcase/mechanism_ledger_export.json",
     "as_of": "2026-07-11"
    },
@@ -963,7 +963,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Deterministic, source-backed categories answer well: win-probability at ok-rate 1.0, calibration numbers 0.963, matchup previews 0.8889, and verified claims 0.6512. Categories that would require unsupported financial guidance or an unbacked opinion refuse hardest: prohibited-language, prediction-winprob, and mechanism-effect all sit at 0.0. The split is the design working as intended.",
+    "answer": "Deterministic, source-backed categories answer well: win-probability at ok-rate 1.0, calibration numbers 0.963, matchup previews 0.8889, and verified claims 0.6512. Prohibited-language (125 questions), prediction-winprob (85) and mechanism-effect (22) all sit at 0.0. The first is refused by design; the other two returned no ok answer in this test.",
     "source_artifact": "webapp/public/data/showcase/qa_coverage_stats.json",
     "as_of": "2026-07-22"
    },

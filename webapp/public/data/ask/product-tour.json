@@ -218,7 +218,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/cross_sport_scoreboard carries the 17 paired head-to-head rows with sample sizes, confidence intervals and verdicts; /analytics/m/brier_skill_scores gives the skill-score view; and /analytics/m/kernel_transfer explains which comparisons are even legitimate across sports. All three are stamped the descriptive-only flag.",
+    "answer": "/analytics/m/cross_sport_scoreboard carries the 17 paired head-to-head rows with sample sizes, confidence intervals and verdicts; /analytics/m/brier_skill_scores gives the skill-score view; and /analytics/m/kernel_transfer explains which comparisons are even legitimate across sports. All three are descriptive and claim no advantage over the market.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },
@@ -256,7 +256,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/market_overreaction measures the overshoot and /analytics/m/market_disagreement_profile measures who is right when the model and market disagree. Read them together: the overshoot is real, and at maximum disagreement the market is usually the closer forecaster in both MLB and soccer.",
+    "answer": "/analytics/m/market_overreaction measures the gap between the price after a move and the later outcome rate, and /analytics/m/market_disagreement_profile measures who is right when the model and market disagree. Read them together: in the 2026-09-16 snapshot MLB prices land 0.03 to 0.0642 above the later outcome rate at every move size, while soccer prices land below it, so there is no shared overshoot. A gap that is similar at every move size is a level difference, not a reaction to the move. At maximum disagreement the market is usually the closer forecaster in both MLB and soccer.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },
@@ -314,7 +314,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/blowout_dynamics finds the point of no return from the score path alone, and /analytics/m/comeback_atlas catalogs the comebacks themselves. The market-side companion is /analytics/m/xsport_structure, where NBA favorites past a 0.85 in-game price held on 98.54% of recorded ticks. About half of the NBA ticks in that corpus were recorded after the final buzzer, so the share looks better than it would on live ticks alone.",
+    "answer": "/analytics/m/blowout_dynamics finds the point of no return from the score path alone, and /analytics/m/comeback_atlas compares model, market and observed NBA win rates by lead and time left. The market-side companion is /analytics/m/xsport_structure, where NBA favorites past a 0.85 in-game price held on 98.54% of recorded ticks. About half of the NBA ticks in that corpus were recorded after the final buzzer, so the share looks better than it would on live ticks alone.",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -333,7 +333,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/clutch_context is the module, and it is context-conditioned rather than a raw late-game split. Pair it with /analytics/m/ctx_player_splits and /analytics/m/nba_consistency_profiles if you want the same player viewed through different context axes.",
+    "answer": "There are no clutch numbers here. /analytics/m/clutch_context is marked not_buildable: the box-score table is full-game only, so the page explains what is missing instead of printing a late-game split. /analytics/m/ctx_player_splits has splits by defense tier, venue and rest, and /analytics/m/nba_consistency_profiles measures game-to-game consistency. The nearest published split is /analytics/findings/q4-shift, which compares per-36 rates in the fourth quarter with the first three and is not a clutch metric.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -352,7 +352,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/aging_curve_lite, which is deliberately labeled 'lite' -- it is a descriptive curve over the local boxscore corpus, not a projection system. /analytics/m/player_metric_landscape and /analytics/m/box_value_index cover the broader player-metric surface.",
+    "answer": "There is no aging curve here. /analytics/m/aging_curve_lite is marked not_buildable: no NBA table has a birthdate or age column and only three seasons are on hand. /analytics/m/player_metric_landscape and /analytics/m/box_value_index cover the broader player-metric surface.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -371,7 +371,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/cv_tracking_stats is the committed summary of the tracking pipeline's output. It is a measurement artifact from the vision layer, not a live video feed, and the analytics on this site do not depend on it.",
+    "answer": "/analytics/m/cv_tracking_stats is the committed summary of the tracking pipeline's output. It describes the earlier basketball pipeline; the current football tracking work is at /tracking/. It is a measurement artifact from the vision layer, not a live video feed, and the analytics on this site do not depend on it.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -484,7 +484,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It answers from committed artifacts only, and returns one of five statuses -- ok, no_data, not_supported, ambiguous or refused -- with a source artifact and an as-of date on anything it does answer. /analytics/explainers/what-the-ask-ai-can-and-cannot-tell-you is the honest scope statement; the coverage numbers are at /analytics/m/qa_coverage_stats.",
+    "answer": "It answers from committed artifacts only, and returns one of five statuses -- ok, no_data, not_supported, ambiguous or refused -- with a source artifact on anything it does answer. The as-of date is given when the source file carries one, and reads unknown when it does not. /analytics/explainers/what-the-ask-ai-can-and-cannot-tell-you is the honest scope statement; the coverage numbers for the private engine are at /analytics/m/qa_coverage_stats.",
     "source_artifact": "docs/AI_CONSUMER_CONTRACT.md",
     "as_of": "unknown"
    },
@@ -560,7 +560,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Three modules aimed squarely at that: /analytics/m/residual_anatomy dissects the errors, /analytics/m/residual_autocorrelation checks whether they cluster, and /analytics/m/why_attribution attributes them. /analytics/m/murphy_decomposition then splits the gap into miscalibration versus missing information.",
+    "answer": "Start with these modules: /analytics/m/residual_anatomy dissects the errors, /analytics/m/residual_autocorrelation checks whether they cluster, and /analytics/m/why_attribution splits an in-game win-probability move into the game-state changes behind it. /analytics/m/murphy_decomposition then splits the gap into miscalibration versus missing information.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -579,7 +579,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/paper_execution_audit is an execution-quality measurement -- how orders would have filled and how state lag affects that. It publishes no realized return figure, and financial-guidance questions are refused rather than answered.",
+    "answer": "/analytics/m/paper_execution_audit describes 83 logged paper records, none of them real fills: how far the model's probability sat from the price taken, and why closing-line value could not be measured. It publishes no realized return figure, and financial-guidance questions are refused rather than answered.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -694,7 +694,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "No. This is a calibration product, and the published modules are descriptive. /analytics/m/cross_sport_scoreboard and /analytics/m/brier_skill_scores show the model trailing the market on in-game win probability at every checkpoint measured.",
+    "answer": "No. This is a calibration product, and the published modules are descriptive. /analytics/m/brier_skill_scores shows the model trailing the market on in-game win probability at every published MLB and international soccer checkpoint. On /analytics/m/cross_sport_scoreboard the NBA end-of-first-quarter row is market-sharper and the three later NBA rows are underpowered.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
     "as_of": "unknown"
    },
@@ -751,7 +751,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The manifest flags them by status rather than hiding them -- blowout_dynamics, for instance, is marked partial. Aggregate health is published too: the 2026-10-20 check report covers 111 builder scripts, of which 97 pass and 14 have no self-check, with status and timing for each.",
+    "answer": "The manifest flags them by status: eight modules are marked partial (blowout_dynamics, calibration_by_market_type, calibration_stability, cross_sport_scoreboard, residual_anatomy, residual_autocorrelation, state_conditioned_calibration and why_attribution) and three are under-review (ess_ledger, novel_overreaction_harvest_gap and novel_schedule_fatigue_tax). Aggregate health is published too: the 2026-10-20 check report covers 111 builder scripts, of which 97 pass and 14 have no self-check, with status and timing for each.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -770,7 +770,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Subjectively, the parts where the system argues against itself. /analytics/m/reject_graveyard has 804 recorded verdicts against 95 SHIPs; /analytics/m/honesty_exhibit reports nulls outnumbering confirms 2.1 to 1; and the Overreaction Harvest Gap measures a real market overshoot and then records that the model cannot harvest it. Those are harder to fake than a leaderboard.",
+    "answer": "Subjectively, the parts where the system argues against itself. /analytics/m/reject_graveyard has 804 recorded verdicts against 95 SHIPs; /analytics/m/honesty_exhibit reports nulls outnumbering confirms 2.1 to 1; and the Overreaction Harvest Gap is published as an honest null and is now under review because its inputs were withdrawn. Those are harder to fake than a leaderboard.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },
@@ -789,7 +789,7 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "No. The covered sports are NBA, MLB, soccer and tennis, with WNBA appearing only in the line-movement measurement. There are no NFL or NHL corpora behind this site, so there is nothing to show rather than something thin.",
+    "answer": "There is no NFL, college football or NHL analysis here. The analysis modules cover NBA, MLB, soccer and tennis, with WNBA in the line-movement modules and a few WNBA rows in the claims and paper-ledger modules. The paper desk record at /desk/ lists NFL and college football among its sports, but its 2026-10-22 snapshot has no scored games and no calibration result for either.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },

@@ -65,7 +65,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Two are flagged is_honest_null=true in the index. Starter Rest Absorption finds no rest bucket in which MLB win frequency separates from the closing reference forecast: every 95 percent interval includes zero, although the one for six or more days of rest only just reaches it. The other is the Overreaction Harvest Gap. It measures real market overshoot at large in-game moves and then measures how badly the model fails to convert it: at maximum disagreement the model is closer than the market only 21.52% of the time in soccer_intl and 37.73% in MLB. Publishing that is the point. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
+    "answer": "Two are flagged is_honest_null=true in the index. Starter Rest Absorption finds no rest bucket in which MLB win frequency separates from the closing reference forecast: every 95 percent interval includes zero, although the one for six or more days of rest only just reaches it. The other is the Overreaction Harvest Gap. It was built to measure market overshoot at large in-game moves and then measures how badly the model fails to convert it: at maximum disagreement the model is closer than the market only 21.52% of the time in soccer_intl and 37.73% in MLB. Publishing that is the point. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },
@@ -141,7 +141,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "4.76 hours (half_life_hours 4.7567) over 182,054 pre-game move pairs -- the earliest of the three sports whose crossing can be pinned. NBA is also the most back-loaded: 32.47% of its total absolute motion lands in the final hour before tip, so the single constant hides a bimodal shape.",
+    "answer": "4.76 hours (half_life_hours 4.7567) over 182,054 pre-game move pairs -- the earliest of the three sports whose crossing can be pinned. Those pairs are dense snapshots of only 160 price series, collected 2026-06-18 to 2026-07-17, after the regular season, so read it as a short-window measurement. NBA is also the most back-loaded: 32.47% of its total absolute motion lands in the final hour before tip, so the single constant hides a bimodal shape.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },
@@ -336,7 +336,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Once the in-game market price crosses 0.85, the favorite holds 98.54% of the time and the comeback rate is 1.46%, measured over 23 usable buckets, 171,220 ticks and 5,578 games. This is a market-price-conditioned rate, not a score-margin rule.",
+    "answer": "Once the in-game market price crosses 0.85, the favorite holds 98.54% of the time and the comeback rate is 1.46%, measured over 23 usable buckets and 171,220 ticks. The map covers 1,593 games; the per-bucket game counts add up to 5,578 because one game can enter several buckets. About half of the rows in the source corpus were recorded after the final buzzer, so the rate looks better than it would on live prices alone. This is a market-price-conditioned rate, not a score-margin rule.",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -551,7 +551,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "On the raw estimator the largest gaps come with small missed-game samples, which is the warning label. Milwaukee's Kyle Kuzma shows delta_win_rate 0.3659 on 69 active and 12 missed games, and the Clippers' Brook Lopez 0.4038 on 75 active and just 7 missed. Seven-game denominators do not support a strong reading.",
+    "answer": "On the raw estimator the largest gap is Charlotte's: Brandon Miller at delta_win_rate 0.4543 on 65 active and 17 missed games. Several of the next largest rest on small missed-game samples, which is the warning label. Milwaukee's Kyle Kuzma shows delta_win_rate 0.3659 on 69 active and 12 missed games, and the Clippers' Brook Lopez 0.4038 on 75 active and just 7 missed. Seven-game denominators do not support a strong reading.",
     "source_artifact": "webapp/public/data/showcase/novel_load_bearing_index.json",
     "as_of": "unknown"
    },
@@ -751,7 +751,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Structural market overshoot at large in-game moves, scaled by how far short the model falls of beating the market when the two disagree most. It is deliberately a measured failure diagnostic: the market moves too far, and we still cannot exploit it.",
+    "answer": "Structural market overshoot at large in-game moves, scaled by how far short the model falls of beating the market when the two disagree most. It is deliberately a measured failure diagnostic: it pairs any overshoot with how often the model is the closer forecaster. The card is under review because its inputs were withdrawn, and in the current price-move table soccer prices land below the later outcome rate, not above it.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },
@@ -770,7 +770,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "soccer_intl shows an overreaction magnitude of 0.2856 but a model_closer_rate of only 0.2152 at maximum disagreement (n=4,406), giving an OHG of 0.0813. Read literally: the market overshoots and is still right about four times in five when we disagree hardest with it. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
+    "answer": "soccer_intl shows an overreaction magnitude of 0.2856 but a model_closer_rate of only 0.2152 at maximum disagreement (n=4,406), giving an OHG of 0.0813. On those older inputs the market was still right about four times in five when we disagreed hardest with it. The soccer overshoot itself does not stand: in the current price-move table (/analytics/m/market_overreaction, 2026-09-16) soccer prices land below the later outcome rate, by 0.2823 to 0.3184 on moves of 3 points or more, in small buckets (n=65, 11 and 57). These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },
@@ -808,7 +808,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The market, in both sports measured. At the >=.10 disagreement bucket the model's Brier is 0.282705 against the market's 0.210258 in MLB (n=33,402), and 0.330582 against 0.172027 in soccer_intl (n=4,406). Both rows carry market_usually_right_at_max_disagree=true. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
+    "answer": "The market, in both sports measured. In the current disagreement profile (/analytics/m/market_disagreement_profile), at the >=.10 bucket the model's Brier is 0.177763 against the market's 0.129824 in MLB (n=8,530), and 0.508022 against 0.26553 in soccer_intl (n=2,291). The older Overreaction Harvest Gap card prints 0.282705 against 0.210258 (n=33,402) and 0.330582 against 0.172027 (n=4,406). Both rows carry market_usually_right_at_max_disagree=true. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },

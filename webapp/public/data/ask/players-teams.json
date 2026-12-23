@@ -138,7 +138,7 @@
       "alt_phrasings": ["Tell me about Ja Morant", "Ja Morant games played", "Is Ja Morant's sample reliable?"],
       "a": {
         "status": "ok",
-        "answer": "Ja dishes 9.0 assists and scores 26.6 points per 36 minutes, among the top guard playmaking rates in this pack -- but he appears in just 79 games and 2,405.0 minutes over the sample, the smallest game count here. His three-point touch is a weak spot at 29.0 percent. With only 79 games the rate line rests on the thinnest sample in the group.",
+        "answer": "Ja dishes 9.0 assists and scores 26.6 points per 36 minutes, among the top guard playmaking rates in this pack -- but he appears in just 79 games and 2,405.0 minutes over the sample, the smallest game count among the 65 featured player profiles. His three-point touch is a weak spot at 29.0 percent. With only 79 games the rate line rests on the thinnest sample in that group.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/ja_morant.json",
         "as_of": "2026-04-12"
       },
@@ -292,7 +292,7 @@
       "alt_phrasings": ["Is on/off net rating trustworthy?", "How big are most on/off numbers?", "Is on/off noisy?"],
       "a": {
         "status": "ok",
-        "answer": "The stars separate hard at the top -- Victor Wembanyama led the 2025-26 slice at +17.043 per 48 and Jokic was +23.713 the season before -- but the median qualified player sits at just +0.127, while the middle half of players runs from -3.678 to +3.485, so gaps of several points are routine. That spread is the guardrail: a big on/off figure is easy to misread, because who a player shares the floor with is tangled up with opponent strength and garbage time. It is descriptive only until an earned predictive receipt says otherwise.",
+        "answer": "The stars separate hard at the top -- Victor Wembanyama led the 2025-26 slice, which covers only 196 games, at +17.043 per 48 and Jokic was +23.713 the season before -- but the median qualified player sits at just +0.127, while the middle half of players runs from -3.678 to +3.485, so gaps of several points are routine. That spread is the guardrail: a big on/off figure is easy to misread, because who a player shares the floor with is tangled up with opponent strength and garbage time. It is descriptive only until an earned predictive receipt says otherwise.",
         "source_artifact": "webapp/public/data/insights/on_off_showcase.json",
         "as_of": "2024_25 and 2025_26 slices"
       },
@@ -358,7 +358,7 @@
       "alt_phrasings": ["Lakers top contributor", "LeBron minutes for the Lakers", "LA Lakers most minutes"],
       "a": {
         "status": "ok",
-        "answer": "The Lakers' most-used player by total minutes is LeBron James at 6,940.9 minutes, posting a 40.5 combined PRA-per-36 rate, and the team scored 116.3 points per game at a middle-of-the-pack 99.8 pace proxy. PRA-per-36 is a raw box rate, not an impact metric, and ppg is a single-season figure.",
+        "answer": "The Lakers' most-used player by total minutes is LeBron James at 6,940.9 minutes, posting a 40.5 combined PRA-per-36 rate, and the team scored 116.3 points per game at a 99.8 pace proxy, eighth-slowest of the 30 teams. PRA-per-36 is a raw box rate, not an impact metric, and ppg is a single-season figure.",
         "source_artifact": "webapp/public/data/insights/entities/nba_teams/lal.json",
         "as_of": "2026-04-12"
       },
@@ -513,7 +513,7 @@
       "alt_phrasings": ["Is the win-prob model calibrated late in games?", "How well does it read game state?", "Late lead win probability accuracy"],
       "a": {
         "status": "ok",
-        "answer": "In the bulk of regulation states it tracks reality closely: for a 1-to-5 point lead with 24-36 minutes left, the model's mean win probability is 0.6204 across 898 games and teams in that state actually won 62.03 percent of the time. The honest exception is overtime -- with a 1-5 lead in OT the model says 0.7113 while teams actually won 98.3 percent and the market priced 97.6 percent, so the market is closer there. That cell averages 78.9 ticks per game, against 4.5 for tied overtime, and appears to be dominated by rows recorded after the game ended and held at the final score, so the gap is not a finding about late leads. This is a calibration exhibit.",
+        "answer": "In the bulk of regulation states it tracks reality closely: when the home team leads by 1 to 5 points with 24-36 minutes left, the model's mean home win probability is 0.6204 across 898 games and the home team actually won 62.03 percent of the time. The match is not that close everywhere: when the home team trails by 1 to 5 in the same time band, the model says 0.4113 and the home team won 47.9 percent. The largest exception is overtime -- with a 1-5 home lead in OT the model says 0.7113 while the home team actually won 98.3 percent and the market priced 97.6 percent, so the market is closer there. That cell averages 78.9 ticks per game, against 4.5 for tied overtime, and appears to be dominated by rows recorded after the game ended and held at the final score, so the gap is not a finding about late leads. This is a calibration exhibit.",
         "source_artifact": "webapp/public/data/insights/comeback_atlas.json",
         "as_of": "2026-09-17"
       },
@@ -524,7 +524,7 @@
       "alt_phrasings": ["Late-game stats for Jokic", "How does Jokic play in the clutch?", "Fourth quarter per-36 for a player"],
       "a": {
         "status": "no_data",
-        "answer": "Not from this data. The NBA boxscores table is a full-game aggregate with no period or clutch grain, so a Q4 or overtime per-36 split cannot be computed without fabricating it -- and the module refuses rather than invent one. The per-period box lines do exist in the raw cache, but the ingest step sums them into one full-game row and discards the period grain, so recovering clutch splits is a data-layer re-ingest that is out of scope here.",
+        "answer": "Not from this data. The NBA boxscores table is a full-game aggregate with no period or clutch grain, so the clutch module refuses rather than invent a Q4 or overtime split. A separate module built from per-quarter boxes does publish fourth-quarter per-36 shifts for the largest risers and fallers, at /analytics/findings/q4-shift; Jokic is not among the players it lists.",
         "source_artifact": "webapp/public/data/insights/clutch_context.json",
         "as_of": "2026-07-23T03:21:53Z"
       },

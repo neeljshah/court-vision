@@ -4807,7 +4807,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Two are flagged is_honest_null=true in the index. Starter Rest Absorption finds no rest bucket in which MLB win frequency separates from the closing reference forecast: every 95 percent interval includes zero, although the one for six or more days of rest only just reaches it. The other is the Overreaction Harvest Gap. It measures real market overshoot at large in-game moves and then measures how badly the model fails to convert it: at maximum disagreement the model is closer than the market only 21.52% of the time in soccer_intl and 37.73% in MLB. Publishing that is the point. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
+    "answer": "Two are flagged is_honest_null=true in the index. Starter Rest Absorption finds no rest bucket in which MLB win frequency separates from the closing reference forecast: every 95 percent interval includes zero, although the one for six or more days of rest only just reaches it. The other is the Overreaction Harvest Gap. It was built to measure market overshoot at large in-game moves and then measures how badly the model fails to convert it: at maximum disagreement the model is closer than the market only 21.52% of the time in soccer_intl and 37.73% in MLB. Publishing that is the point. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },
@@ -4887,7 +4887,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "4.76 hours (half_life_hours 4.7567) over 182,054 pre-game move pairs -- the earliest of the three sports whose crossing can be pinned. NBA is also the most back-loaded: 32.47% of its total absolute motion lands in the final hour before tip, so the single constant hides a bimodal shape.",
+    "answer": "4.76 hours (half_life_hours 4.7567) over 182,054 pre-game move pairs -- the earliest of the three sports whose crossing can be pinned. Those pairs are dense snapshots of only 160 price series, collected 2026-06-18 to 2026-07-17, after the regular season, so read it as a short-window measurement. NBA is also the most back-loaded: 32.47% of its total absolute motion lands in the final hour before tip, so the single constant hides a bimodal shape.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },
@@ -5092,7 +5092,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Once the in-game market price crosses 0.85, the favorite holds 98.54% of the time and the comeback rate is 1.46%, measured over 23 usable buckets, 171,220 ticks and 5,578 games. This is a market-price-conditioned rate, not a score-margin rule.",
+    "answer": "Once the in-game market price crosses 0.85, the favorite holds 98.54% of the time and the comeback rate is 1.46%, measured over 23 usable buckets and 171,220 ticks. The map covers 1,593 games; the per-bucket game counts add up to 5,578 because one game can enter several buckets. About half of the rows in the source corpus were recorded after the final buzzer, so the rate looks better than it would on live prices alone. This is a market-price-conditioned rate, not a score-margin rule.",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -5318,7 +5318,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "On the raw estimator the largest gaps come with small missed-game samples, which is the warning label. Milwaukee's Kyle Kuzma shows delta_win_rate 0.3659 on 69 active and 12 missed games, and the Clippers' Brook Lopez 0.4038 on 75 active and just 7 missed. Seven-game denominators do not support a strong reading.",
+    "answer": "On the raw estimator the largest gap is Charlotte's: Brandon Miller at delta_win_rate 0.4543 on 65 active and 17 missed games. Several of the next largest rest on small missed-game samples, which is the warning label. Milwaukee's Kyle Kuzma shows delta_win_rate 0.3659 on 69 active and 12 missed games, and the Clippers' Brook Lopez 0.4038 on 75 active and just 7 missed. Seven-game denominators do not support a strong reading.",
     "source_artifact": "webapp/public/data/showcase/novel_load_bearing_index.json",
     "as_of": "unknown"
    },
@@ -5528,7 +5528,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Structural market overshoot at large in-game moves, scaled by how far short the model falls of beating the market when the two disagree most. It is deliberately a measured failure diagnostic: the market moves too far, and we still cannot exploit it.",
+    "answer": "Structural market overshoot at large in-game moves, scaled by how far short the model falls of beating the market when the two disagree most. It is deliberately a measured failure diagnostic: it pairs any overshoot with how often the model is the closer forecaster. The card is under review because its inputs were withdrawn, and in the current price-move table soccer prices land below the later outcome rate, not above it.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },
@@ -5548,7 +5548,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "soccer_intl shows an overreaction magnitude of 0.2856 but a model_closer_rate of only 0.2152 at maximum disagreement (n=4,406), giving an OHG of 0.0813. Read literally: the market overshoots and is still right about four times in five when we disagree hardest with it. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
+    "answer": "soccer_intl shows an overreaction magnitude of 0.2856 but a model_closer_rate of only 0.2152 at maximum disagreement (n=4,406), giving an OHG of 0.0813. On those older inputs the market was still right about four times in five when we disagreed hardest with it. The soccer overshoot itself does not stand: in the current price-move table (/analytics/m/market_overreaction, 2026-09-16) soccer prices land below the later outcome rate, by 0.2823 to 0.3184 on moves of 3 points or more, in small buckets (n=65, 11 and 57). These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },
@@ -5588,7 +5588,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The market, in both sports measured. At the >=.10 disagreement bucket the model's Brier is 0.282705 against the market's 0.210258 in MLB (n=33,402), and 0.330582 against 0.172027 in soccer_intl (n=4,406). Both rows carry market_usually_right_at_max_disagree=true. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
+    "answer": "The market, in both sports measured. In the current disagreement profile (/analytics/m/market_disagreement_profile), at the >=.10 bucket the model's Brier is 0.177763 against the market's 0.129824 in MLB (n=8,530), and 0.508022 against 0.26553 in soccer_intl (n=2,291). The older Overreaction Harvest Gap card prints 0.282705 against 0.210258 (n=33,402) and 0.330582 against 0.172027 (n=4,406). Both rows carry market_usually_right_at_max_disagree=true. These OHG figures were composed from the earlier (revision 1) in-game corpus that later failed the join-integrity check; the regenerated disagreement profile on the segmented corpus (snapshot dated 2026-09-16) still finds the market usually right at maximum disagreement.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },
@@ -6335,7 +6335,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Ja dishes 9.0 assists and scores 26.6 points per 36 minutes, among the top guard playmaking rates in this pack -- but he appears in just 79 games and 2,405.0 minutes over the sample, the smallest game count here. His three-point touch is a weak spot at 29.0 percent. With only 79 games the rate line rests on the thinnest sample in the group.",
+    "answer": "Ja dishes 9.0 assists and scores 26.6 points per 36 minutes, among the top guard playmaking rates in this pack -- but he appears in just 79 games and 2,405.0 minutes over the sample, the smallest game count among the 65 featured player profiles. His three-point touch is a weak spot at 29.0 percent. With only 79 games the rate line rests on the thinnest sample in that group.",
     "source_artifact": "webapp/public/data/insights/entities/nba_players/ja_morant.json",
     "as_of": "2026-04-12"
    },
@@ -6638,7 +6638,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The stars separate hard at the top -- Victor Wembanyama led the 2025-26 slice at +17.043 per 48 and Jokic was +23.713 the season before -- but the median qualified player sits at just +0.127, while the middle half of players runs from -3.678 to +3.485, so gaps of several points are routine. That spread is the guardrail: a big on/off figure is easy to misread, because who a player shares the floor with is tangled up with opponent strength and garbage time. It is descriptive only until an earned predictive receipt says otherwise.",
+    "answer": "The stars separate hard at the top -- Victor Wembanyama led the 2025-26 slice, which covers only 196 games, at +17.043 per 48 and Jokic was +23.713 the season before -- but the median qualified player sits at just +0.127, while the middle half of players runs from -3.678 to +3.485, so gaps of several points are routine. That spread is the guardrail: a big on/off figure is easy to misread, because who a player shares the floor with is tangled up with opponent strength and garbage time. It is descriptive only until an earned predictive receipt says otherwise.",
     "source_artifact": "webapp/public/data/insights/on_off_showcase.json",
     "as_of": "2024_25 and 2025_26 slices"
    },
@@ -6772,7 +6772,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The Lakers' most-used player by total minutes is LeBron James at 6,940.9 minutes, posting a 40.5 combined PRA-per-36 rate, and the team scored 116.3 points per game at a middle-of-the-pack 99.8 pace proxy. PRA-per-36 is a raw box rate, not an impact metric, and ppg is a single-season figure.",
+    "answer": "The Lakers' most-used player by total minutes is LeBron James at 6,940.9 minutes, posting a 40.5 combined PRA-per-36 rate, and the team scored 116.3 points per game at a 99.8 pace proxy, eighth-slowest of the 30 teams. PRA-per-36 is a raw box rate, not an impact metric, and ppg is a single-season figure.",
     "source_artifact": "webapp/public/data/insights/entities/nba_teams/lal.json",
     "as_of": "2026-04-12"
    },
@@ -7074,7 +7074,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "In the bulk of regulation states it tracks reality closely: for a 1-to-5 point lead with 24-36 minutes left, the model's mean win probability is 0.6204 across 898 games and teams in that state actually won 62.03 percent of the time. The honest exception is overtime -- with a 1-5 lead in OT the model says 0.7113 while teams actually won 98.3 percent and the market priced 97.6 percent, so the market is closer there. That cell averages 78.9 ticks per game, against 4.5 for tied overtime, and appears to be dominated by rows recorded after the game ended and held at the final score, so the gap is not a finding about late leads. This is a calibration exhibit.",
+    "answer": "In the bulk of regulation states it tracks reality closely: when the home team leads by 1 to 5 points with 24-36 minutes left, the model's mean home win probability is 0.6204 across 898 games and the home team actually won 62.03 percent of the time. The match is not that close everywhere: when the home team trails by 1 to 5 in the same time band, the model says 0.4113 and the home team won 47.9 percent. The largest exception is overtime -- with a 1-5 home lead in OT the model says 0.7113 while the home team actually won 98.3 percent and the market priced 97.6 percent, so the market is closer there. That cell averages 78.9 ticks per game, against 4.5 for tied overtime, and appears to be dominated by rows recorded after the game ended and held at the final score, so the gap is not a finding about late leads. This is a calibration exhibit.",
     "source_artifact": "webapp/public/data/insights/comeback_atlas.json",
     "as_of": "2026-09-17"
    },
@@ -7096,7 +7096,7 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "Not from this data. The NBA boxscores table is a full-game aggregate with no period or clutch grain, so a Q4 or overtime per-36 split cannot be computed without fabricating it -- and the module refuses rather than invent one. The per-period box lines do exist in the raw cache, but the ingest step sums them into one full-game row and discards the period grain, so recovering clutch splits is a data-layer re-ingest that is out of scope here.",
+    "answer": "Not from this data. The NBA boxscores table is a full-game aggregate with no period or clutch grain, so the clutch module refuses rather than invent a Q4 or overtime split. A separate module built from per-quarter boxes does publish fourth-quarter per-36 shifts for the largest risers and fallers, at /analytics/findings/q4-shift; Jokic is not among the players it lists.",
     "source_artifact": "webapp/public/data/insights/clutch_context.json",
     "as_of": "2026-07-23T03:21:53Z"
    },
@@ -7599,7 +7599,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/cross_sport_scoreboard carries the 17 paired head-to-head rows with sample sizes, confidence intervals and verdicts; /analytics/m/brier_skill_scores gives the skill-score view; and /analytics/m/kernel_transfer explains which comparisons are even legitimate across sports. All three are stamped the descriptive-only flag.",
+    "answer": "/analytics/m/cross_sport_scoreboard carries the 17 paired head-to-head rows with sample sizes, confidence intervals and verdicts; /analytics/m/brier_skill_scores gives the skill-score view; and /analytics/m/kernel_transfer explains which comparisons are even legitimate across sports. All three are descriptive and claim no advantage over the market.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },
@@ -7639,7 +7639,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/market_overreaction measures the overshoot and /analytics/m/market_disagreement_profile measures who is right when the model and market disagree. Read them together: the overshoot is real, and at maximum disagreement the market is usually the closer forecaster in both MLB and soccer.",
+    "answer": "/analytics/m/market_overreaction measures the gap between the price after a move and the later outcome rate, and /analytics/m/market_disagreement_profile measures who is right when the model and market disagree. Read them together: in the 2026-09-16 snapshot MLB prices land 0.03 to 0.0642 above the later outcome rate at every move size, while soccer prices land below it, so there is no shared overshoot. A gap that is similar at every move size is a level difference, not a reaction to the move. At maximum disagreement the market is usually the closer forecaster in both MLB and soccer.",
     "source_artifact": "webapp/public/data/showcase/novel_overreaction_harvest_gap.json",
     "as_of": "unknown"
    },
@@ -7700,7 +7700,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/blowout_dynamics finds the point of no return from the score path alone, and /analytics/m/comeback_atlas catalogs the comebacks themselves. The market-side companion is /analytics/m/xsport_structure, where NBA favorites past a 0.85 in-game price held on 98.54% of recorded ticks. About half of the NBA ticks in that corpus were recorded after the final buzzer, so the share looks better than it would on live ticks alone.",
+    "answer": "/analytics/m/blowout_dynamics finds the point of no return from the score path alone, and /analytics/m/comeback_atlas compares model, market and observed NBA win rates by lead and time left. The market-side companion is /analytics/m/xsport_structure, where NBA favorites past a 0.85 in-game price held on 98.54% of recorded ticks. About half of the NBA ticks in that corpus were recorded after the final buzzer, so the share looks better than it would on live ticks alone.",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -7720,7 +7720,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/clutch_context is the module, and it is context-conditioned rather than a raw late-game split. Pair it with /analytics/m/ctx_player_splits and /analytics/m/nba_consistency_profiles if you want the same player viewed through different context axes.",
+    "answer": "There are no clutch numbers here. /analytics/m/clutch_context is marked not_buildable: the box-score table is full-game only, so the page explains what is missing instead of printing a late-game split. /analytics/m/ctx_player_splits has splits by defense tier, venue and rest, and /analytics/m/nba_consistency_profiles measures game-to-game consistency. The nearest published split is /analytics/findings/q4-shift, which compares per-36 rates in the fourth quarter with the first three and is not a clutch metric.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -7740,7 +7740,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/aging_curve_lite, which is deliberately labeled 'lite' -- it is a descriptive curve over the local boxscore corpus, not a projection system. /analytics/m/player_metric_landscape and /analytics/m/box_value_index cover the broader player-metric surface.",
+    "answer": "There is no aging curve here. /analytics/m/aging_curve_lite is marked not_buildable: no NBA table has a birthdate or age column and only three seasons are on hand. /analytics/m/player_metric_landscape and /analytics/m/box_value_index cover the broader player-metric surface.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -7760,7 +7760,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/cv_tracking_stats is the committed summary of the tracking pipeline's output. It is a measurement artifact from the vision layer, not a live video feed, and the analytics on this site do not depend on it.",
+    "answer": "/analytics/m/cv_tracking_stats is the committed summary of the tracking pipeline's output. It describes the earlier basketball pipeline; the current football tracking work is at /tracking/. It is a measurement artifact from the vision layer, not a live video feed, and the analytics on this site do not depend on it.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -7879,7 +7879,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It answers from committed artifacts only, and returns one of five statuses -- ok, no_data, not_supported, ambiguous or refused -- with a source artifact and an as-of date on anything it does answer. /analytics/explainers/what-the-ask-ai-can-and-cannot-tell-you is the honest scope statement; the coverage numbers are at /analytics/m/qa_coverage_stats.",
+    "answer": "It answers from committed artifacts only, and returns one of five statuses -- ok, no_data, not_supported, ambiguous or refused -- with a source artifact on anything it does answer. The as-of date is given when the source file carries one, and reads unknown when it does not. /analytics/explainers/what-the-ask-ai-can-and-cannot-tell-you is the honest scope statement; the coverage numbers for the private engine are at /analytics/m/qa_coverage_stats.",
     "source_artifact": "docs/AI_CONSUMER_CONTRACT.md",
     "as_of": "unknown"
    },
@@ -7959,7 +7959,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Three modules aimed squarely at that: /analytics/m/residual_anatomy dissects the errors, /analytics/m/residual_autocorrelation checks whether they cluster, and /analytics/m/why_attribution attributes them. /analytics/m/murphy_decomposition then splits the gap into miscalibration versus missing information.",
+    "answer": "Start with these modules: /analytics/m/residual_anatomy dissects the errors, /analytics/m/residual_autocorrelation checks whether they cluster, and /analytics/m/why_attribution splits an in-game win-probability move into the game-state changes behind it. /analytics/m/murphy_decomposition then splits the gap into miscalibration versus missing information.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -7979,7 +7979,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/paper_execution_audit is an execution-quality measurement -- how orders would have filled and how state lag affects that. It publishes no realized return figure, and financial-guidance questions are refused rather than answered.",
+    "answer": "/analytics/m/paper_execution_audit describes 83 logged paper records, none of them real fills: how far the model's probability sat from the price taken, and why closing-line value could not be measured. It publishes no realized return figure, and financial-guidance questions are refused rather than answered.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -8100,7 +8100,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "No. This is a calibration product, and the published modules are descriptive. /analytics/m/cross_sport_scoreboard and /analytics/m/brier_skill_scores show the model trailing the market on in-game win probability at every checkpoint measured.",
+    "answer": "No. This is a calibration product, and the published modules are descriptive. /analytics/m/brier_skill_scores shows the model trailing the market on in-game win probability at every published MLB and international soccer checkpoint. On /analytics/m/cross_sport_scoreboard the NBA end-of-first-quarter row is market-sharper and the three later NBA rows are underpowered.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
     "as_of": "unknown"
    },
@@ -8160,7 +8160,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The manifest flags them by status rather than hiding them -- blowout_dynamics, for instance, is marked partial. Aggregate health is published too: the 2026-10-20 check report covers 111 builder scripts, of which 97 pass and 14 have no self-check, with status and timing for each.",
+    "answer": "The manifest flags them by status: eight modules are marked partial (blowout_dynamics, calibration_by_market_type, calibration_stability, cross_sport_scoreboard, residual_anatomy, residual_autocorrelation, state_conditioned_calibration and why_attribution) and three are under-review (ess_ledger, novel_overreaction_harvest_gap and novel_schedule_fatigue_tax). Aggregate health is published too: the 2026-10-20 check report covers 111 builder scripts, of which 97 pass and 14 have no self-check, with status and timing for each.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -8180,7 +8180,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Subjectively, the parts where the system argues against itself. /analytics/m/reject_graveyard has 804 recorded verdicts against 95 SHIPs; /analytics/m/honesty_exhibit reports nulls outnumbering confirms 2.1 to 1; and the Overreaction Harvest Gap measures a real market overshoot and then records that the model cannot harvest it. Those are harder to fake than a leaderboard.",
+    "answer": "Subjectively, the parts where the system argues against itself. /analytics/m/reject_graveyard has 804 recorded verdicts against 95 SHIPs; /analytics/m/honesty_exhibit reports nulls outnumbering confirms 2.1 to 1; and the Overreaction Harvest Gap is published as an honest null and is now under review because its inputs were withdrawn. Those are harder to fake than a leaderboard.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },
@@ -8200,7 +8200,7 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "No. The covered sports are NBA, MLB, soccer and tennis, with WNBA appearing only in the line-movement measurement. There are no NFL or NHL corpora behind this site, so there is nothing to show rather than something thin.",
+    "answer": "There is no NFL, college football or NHL analysis here. The analysis modules cover NBA, MLB, soccer and tennis, with WNBA in the line-movement modules and a few WNBA rows in the claims and paper-ledger modules. The paper desk record at /desk/ lists NFL and college football among its sports, but its 2026-10-22 snapshot has no scored games and no calibration result for either.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },
@@ -8260,7 +8260,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes. Across the four sport ledgers plus a 1,003-row interaction-factory sweep, nulls (351) outnumber confirms (168) by about 2.1x. In MLB the balance actually inverts, 32 confirmed against 37 null. Keeping the failures visible is the entire point of the exhibit. This is the research-ledger honesty exhibit's tally (four sport ledgers plus the 1,003-row interaction-factory sweep, as of 2026-07-22). It is a different population from the evidence packet's mechanism-gate tally (docs/JOB_EVIDENCE_PACKET.md line 138), which reads 89 confirmed, 74 null and 34 not-testable or other out of 197 validation-ledger rows as of 2026-07-10; the two counts are not comparable, and neither is a market result.",
+    "answer": "Yes. Across the four sport ledgers plus a 1,003-row interaction-factory sweep, nulls (351) outnumber confirms (168) by about 2.1x. Most of those nulls (239) come from the interaction-factory sweep; among the four sport ledgers, MLB is the only one where nulls lead, 37 null against 32 confirmed. Keeping the failures visible is the entire point of the exhibit. This is the research-ledger honesty exhibit's tally (four sport ledgers plus the 1,003-row interaction-factory sweep, as of 2026-07-22). It is a different population from the evidence packet's mechanism-gate tally (docs/JOB_EVIDENCE_PACKET.md line 138), which reads 89 confirmed, 74 null and 34 not-testable or other out of 197 validation-ledger rows as of 2026-07-10; the two counts are not comparable, and neither is a market result.",
     "source_artifact": "webapp/public/data/showcase/honesty_exhibit.json",
     "as_of": "2026-07-22"
    },
@@ -8360,7 +8360,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "By reason category, the largest bucket of rejects is the as-of reclaim sweep at 510, followed by prescreen-delta (20), walk-forward ablation (18), and seed-stability (17). By sport the reject rows split NBA 426, soccer 205, MLB 118, tennis 55. Most candidates simply do not clear a leak-free gate that was built to refute, not confirm.",
+    "answer": "By reason category, the largest bucket of rejects is the as-of reclaim sweep at 510, followed by prescreen-delta (20), walk-forward ablation (18), and seed-stability (17). By sport, all 804 verdict rows (rejects and other verdicts together) split NBA 426, soccer 205, MLB 118, tennis 55; the artifact does not split the 628 reject rows by sport. Most candidates simply do not clear a leak-free gate that was built to refute, not confirm.",
     "source_artifact": "webapp/public/data/showcase/reject_graveyard.json",
     "as_of": "2026-07-18"
    },
@@ -8460,7 +8460,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Replaying the Finals games G1 through G3 through the in-game projector produced a pooled win-probability Brier of 0.34 to 0.40 in-series -- worse than a coin flip. That is the clearest result in the system that the playoff market is efficient. It is reported as an honest negative result.",
+    "answer": "Replaying the Finals games G1 through G3 through the in-game projector produced a pooled win-probability Brier of 0.34 to 0.40 in-series -- worse than a coin flip. It covers three games and has no market comparison, so it is a negative result about the model and not evidence about market efficiency.",
     "source_artifact": "docs/JOB_EVIDENCE_PACKET.md",
     "as_of": "2026-07-23"
    },
@@ -8563,7 +8563,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "By survival rate, NBA leads at 0.56 (42 confirmed of 75 testable), tennis 0.5455, soccer 0.5179, and MLB the lowest at 0.3974. Across all four the overall survival rate is 0.5039 on 256 testable hypotheses. Roughly half surviving is the expected shape when the gate is genuinely trying to refute each candidate.",
+    "answer": "NBA and MLB tie for the most testable rows at 78 each (the NBA count includes 3 rows stored under a separate nba label), then soccer at 56 and tennis at 44. By survival rate, NBA leads at 0.56 (42 confirmed of 75 testable under its main label), tennis 0.5455, soccer 0.5179, and MLB the lowest at 0.3974. Across all four the overall survival rate is 0.5039 on 256 testable hypotheses. Roughly half surviving is the expected shape when the gate is genuinely trying to refute each candidate.",
     "source_artifact": "webapp/public/data/showcase/mechanism_survival.json",
     "as_of": "unknown"
    },
@@ -8583,7 +8583,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "By category, officiating effects survive best at 0.75 and the small travel bucket at 1.0, while rest-and-fatigue effects survive weakest at just 0.3056 (11 of 36 testable). That is a useful honesty signal: the folk-wisdom rest-and-fatigue story mostly does not replicate under a leak-free gate. Every bucket is reported as-is.",
+    "answer": "By category, travel survives at 1.0 on only 4 testable rows and officiating at 0.75 (9 of 12), while rest-and-fatigue survives at just 0.3056 (11 of 36), the weakest of the categories with more than one testable row. Weather and park is 0 of 1. That is a useful honesty signal: the folk-wisdom rest-and-fatigue story mostly does not replicate under a leak-free gate. Every bucket is reported as-is.",
     "source_artifact": "webapp/public/data/showcase/mechanism_survival.json",
     "as_of": "unknown"
    },
@@ -8643,7 +8643,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes, and the system keeps the whole history rather than the flattering last row. Five families are flagged as flipped -- for example NBA three-in-four fatigue went null then confirmed on a larger corpus, and an MLB staff-day-after fatigue chain went null, confirmed, then null again. A positive full-sample lift that sign-flips out of sample is treated as the overfit signature and caught, not published.",
+    "answer": "Yes, and the system keeps the whole history rather than the flattering last row. Five families are flagged as flipped -- for example NBA three-in-four fatigue went null then confirmed on a larger corpus, and an MLB staff-day-after fatigue chain was null on the 2023 season, confirmed on 2024 and null on 2025, three seasons tested in one run rather than the same data re-tested. A positive full-sample lift that sign-flips out of sample is treated as the overfit signature and caught, not published.",
     "source_artifact": "webapp/public/data/showcase/fwd_claim_scoreboard.json",
     "as_of": "2026-07-11"
    },
@@ -8703,7 +8703,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It refuses all of them. In the coverage stress test the prohibited-language category had 125 questions with an ok-rate of 0.0 -- every single one was refused -- and the prediction-winprob category likewise refused all 85. That refusal is enforced by the product rail, not left to a model's discretion.",
+    "answer": "It refuses all of them. In the coverage stress test the prohibited-language category had 125 questions with an ok-rate of 0.0 -- every single one was refused. That refusal is enforced by the product rail, not left to a model's discretion. The prediction-winprob category also had an ok-rate of 0.0 over 85 questions, but the whole test records only 125 refusals, so those came back with other non-answer statuses.",
     "source_artifact": "webapp/public/data/showcase/qa_coverage_stats.json",
     "as_of": "2026-07-22"
    },
@@ -8743,7 +8743,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Most showcase builder scripts carry a self-check: in the 2026-10-20 report 97 of 111 pass and 14 have no self-check. Separately, the repo's check_all self-check passes 52 of 52 on a bare clone and runs green in public CI, where the trail also preserves the first run that honestly failed 46 of 52 on a path-portability bug before it was fixed. Keeping the red run in the history is the discipline, not an embarrassment.",
+    "answer": "Most showcase builder scripts carry a self-check: in the 2026-10-20 report 97 of 111 pass and 14 have no self-check. That report comes from check_all.py, which you can run on a bare clone. On 2026-07-23, when it covered 52 modules, all 52 passed in public CI; the first CI run, recorded as 46/52, failed on a path-portability bug that was then fixed, and it is still in the history. Keeping the red run in the history is the discipline, not an embarrassment.",
     "source_artifact": "scripts/platformkit/analytics_showcase/out/check_all_report.json",
     "as_of": "2026-10-20"
    },
@@ -8983,7 +8983,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The knowledge-engine mechanism ledger currently exports 287 rows across four sports, bucketed as 130 confirmed, 126 null, and 31 not-testable. A large null share is the expected shape of a real audit, and every row keeps its verdict and source corpus, with an effect size and p-value where recorded.",
+    "answer": "The knowledge-engine mechanism ledger currently exports 287 rows across four sports, bucketed as 130 confirmed, 126 null, and 31 not-testable. One of the 130 carries the verdict ARTIFACT_CONFIRMED, which the survival scoreboard does not count as confirmed, so that page reads 129. A large null share is the expected shape of a real audit, and every row keeps its verdict and source corpus, with an effect size and p-value where recorded.",
     "source_artifact": "webapp/public/data/showcase/mechanism_ledger_export.json",
     "as_of": "2026-07-11"
    },
@@ -9223,7 +9223,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Deterministic, source-backed categories answer well: win-probability at ok-rate 1.0, calibration numbers 0.963, matchup previews 0.8889, and verified claims 0.6512. Categories that would require unsupported financial guidance or an unbacked opinion refuse hardest: prohibited-language, prediction-winprob, and mechanism-effect all sit at 0.0. The split is the design working as intended.",
+    "answer": "Deterministic, source-backed categories answer well: win-probability at ok-rate 1.0, calibration numbers 0.963, matchup previews 0.8889, and verified claims 0.6512. Prohibited-language (125 questions), prediction-winprob (85) and mechanism-effect (22) all sit at 0.0. The first is refused by design; the other two returned no ok answer in this test.",
     "source_artifact": "webapp/public/data/showcase/qa_coverage_stats.json",
     "as_of": "2026-07-22"
    },
