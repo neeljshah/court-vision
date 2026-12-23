@@ -26,7 +26,7 @@ with most commits agent-authored under direction.
 ### Earlier basketball computer-vision pipeline
 Broadcast NBA video -> court coordinates -> behavioral features, on a single consumer RTX 4060
 (paused since 2026-09-17; the frozen audit accepted no game as coordinate-quality evidence, see
-[TRACKING.md](TRACKING.md)). Implemented from primitives, not black-box wrappers:
+[TRACKING.md](TRACKING.md)). The detector is built on Ultralytics YOLO; the tracker was written from scratch:
 - **YOLOv8n** custom ball detector, exported PyTorch -> ONNX -> TensorRT.
 - **SIFT + RANSAC homography** for broadcast-frame-to-court rectification, hardened with an
   inlier gate, EMA smoothing, and drift re-anchoring for moving cameras / replays / scene cuts.
@@ -124,6 +124,9 @@ intelligence prior with the realized mid-game state sharpens the win-prob foreca
 - NBA win-prob Brier **0.209 -> 0.159** (real private corpus, leak-free OOS).
 - MLB win-prob Brier **0.241 -> 0.126**.
 
+Most of this is the score itself: a score-only forecaster reaches 0.172 (NBA) and 0.128 (MLB), so the
+pregame prior adds about 0.014 in NBA and 0.001 in MLB ([INGAME_PROOF.md](INGAME_PROOF.md)).
+
 This is FORECASTER QUALITY / calibration against a STATIC prior, **not a dollar edge** -- a live
 book also sees the score, and against the contemporaneous Kalshi in-play price the in-game models
 are BEHIND (Gate A-0, 2026-09-14: MLB Brier 0.2377 vs 0.2067, 227 games); `edge_claimed = False`.
@@ -184,7 +187,7 @@ proof-module index: [docs/PROOFS.md](PROOFS.md).
   (VALIDATION_PENDING); cross-team-process maturity is the thing solo work cannot demonstrate,
   and is exactly why I want a team.
 
-Contact: [neeljshah22@gmail.com](mailto:neeljshah22@gmail.com) - [Resume](assets/NeelShahResume.pdf) -
+Contact: [neeljshah22@gmail.com](mailto:neeljshah22@gmail.com) -
 [About page](https://neeljshah.github.io/court-vision/about/)
 
 ---
