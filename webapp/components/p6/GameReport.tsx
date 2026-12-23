@@ -4,6 +4,7 @@ import type { Report } from "@/lib/p5api";
 import { Panel, Unavailable, Badge, timeAgoIso } from "./Primitives";
 import { fmtPct } from "@/lib/utils";
 import { isSnapshotMode } from "@/lib/fetchHonest";
+import { DRAW_GAP_NOTE, drawPriceMissing } from "@/components/games_depth/drawGap";
 
 // STALE_MS -- a live feed older than this (by its own as_of) reads stale->RED.
 const STALE_MS = 15 * 60_000;
@@ -50,6 +51,10 @@ export function GameReport({ report }: { report: Report | null }) {
   const pg = report.pregame;
   const live = report.live;
   const meta = report.meta;
+  const noDraw = drawPriceMissing(report.sport ?? "", report.markets);
+  // Feed keys to words: "home_ml" is the home side of the moneyline.
+  const probLabel = (k: string) =>
+    k === "home_ml" ? pg?.home ?? "Home" : k === "away_ml" ? pg?.away ?? "Away" : k === "draw" ? "Draw" : k;
 
   return (
     <Panel
@@ -79,7 +84,7 @@ export function GameReport({ report }: { report: Report | null }) {
             {pg.model_probs ? (
               <span className="font-mono text-xs text-muted-foreground">
                 {Object.entries(pg.model_probs)
-                  .map(([k, v]) => `${k} ${fmtPct(v, false)}`)
+                  .map(([k, v]) => `${probLabel(k)} ${fmtPct(v, false)}`)
                   .join(" | ")}
               </span>
             ) : null}
@@ -99,7 +104,11 @@ export function GameReport({ report }: { report: Report | null }) {
         <div className="mb-1 text-[10px] uppercase tracking-wide text-muted-foreground">
           {isSnapshotMode ? "In-game (snapshot)" : "In-game (live)"}
         </div>
-        {live && live.status !== "unavailable" ? (
+        {live && live.state === "pre" ? (
+          <p className="text-sm text-muted-foreground">
+            {isSnapshotMode ? "Not started when this snapshot was taken." : "Not started."}
+          </p>
+        ) : live && live.status !== "unavailable" ? (
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <span className="font-mono text-foreground">
               {live.away_abbr ?? "AWAY"} {live.away_score ?? "--"} |{" "}
@@ -107,7 +116,7 @@ export function GameReport({ report }: { report: Report | null }) {
             </span>
             <Badge tone="slate">
               {live.detail || live.state || "live"}
-              {live.period ? ` Q${live.period}` : ""}
+              {live.period ? ` ${report.sport === "mlb" ? "Inning " : "Q"}${live.period}` : ""}
               {live.clock ? ` ${live.clock}` : ""}
             </Badge>
             {/* LL-P0-03: freshness from as_of data age, not the game-state string. */}
@@ -136,7 +145,9 @@ export function GameReport({ report }: { report: Report | null }) {
                     {m.odds.toFixed(2)}
                   </td>
                   <td className="py-1.5 text-right font-mono text-muted-foreground">
-                    {fmtPct(m.devigged_prob, false)} devig
+                    {noDraw && m.market_type === "moneyline"
+                      ? DRAW_GAP_NOTE
+                      : `${fmtPct(m.devigged_prob, false)} devig`}
                   </td>
                   <td className="py-1.5 text-right font-mono text-[10px] text-faint">
                     {m.book}

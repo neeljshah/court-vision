@@ -44,9 +44,15 @@ import { isSnapshotMode } from "@/lib/fetchHonest";
 export function GameView({
   sport,
   gameId,
+  matchup = null,
+  capturedAt = null,
 }: {
   sport: string;
   gameId: string;
+  /** "Away @ Home" from the baked slate; used until the report arrives. */
+  matchup?: string | null;
+  /** Day the published snapshot was captured; null on a live build. */
+  capturedAt?: string | null;
 }) {
   const searchParams = useSearchParams();
   // SSE is the primary channel; pollMs only governs the fallback cadence when
@@ -82,9 +88,7 @@ export function GameView({
     staleAfterSec: 60,
     cacheKey: `game:${sport}:${gameId}:bestbets`,
   });
-  const edgeAsOf = isSnapshotMode
-    ? "published snapshot"
-    : edgeAgeSec != null ? new Date(Date.now() - edgeAgeSec * 1000).toLocaleTimeString() : null;
+  const edgeAsOf = edgeAgeSec != null ? new Date(Date.now() - edgeAgeSec * 1000).toLocaleTimeString() : null;
 
   // Derive the edge/clv props from the live-data result, identical to before.
   let edge: GameEdge | null = null;
@@ -112,7 +116,7 @@ export function GameView({
   const linkedLabel = searchParams?.get("m") ?? null;
   const headerMatchup = matchupLabel
     ? humanizeMatchup(matchupLabel)
-    : linkedLabel || humanizeMatchup(gameId) || `${sportLabel(sport)} game`;
+    : linkedLabel || matchup || humanizeMatchup(gameId) || `${sportLabel(sport)} game`;
   const isLiveNow = !!live && /live|progress|in_play/i.test(live.status ?? live.state ?? "");
 
   // Honest "not found": both feeds have been tried at least once (not the
@@ -126,7 +130,7 @@ export function GameView({
     (edge === null || edge.status === "unavailable");
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-4 p-6">
+    <div className="mx-auto flex max-w-6xl flex-col gap-4 p-6">
       <header className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -148,7 +152,7 @@ export function GameView({
         </div>
         <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-lg font-semibold tracking-tight">
           <span>{headerMatchup}</span>
-          {live && live.home_score != null && live.away_score != null ? (
+          {live && live.state !== "pre" && live.home_score != null && live.away_score != null ? (
             <span className="font-data text-base tabular text-foreground">
               {isSnapshotMode ? <span className="text-xs text-muted-foreground">snapshot score </span> : null}
               {live.away_score} <span className="text-faint">-</span> {live.home_score}
@@ -170,6 +174,11 @@ export function GameView({
             Scores reflect the published snapshot. Current game status is unavailable.
           </p>
         ) : null}
+        {capturedAt ? (
+          <p className="text-xs text-muted-foreground">
+            Archived on {capturedAt} and not updated. It shows what the model gave then; it is not a current pick.
+          </p>
+        ) : null}
       </header>
 
       {/* Honest connection state: the live feed is down AND we have no last-good
@@ -188,8 +197,16 @@ export function GameView({
       ) : (
         <>
           {/* BEST BETS -- the star panel, front and center directly under the
-              header (model-vs-market bars, tier pills, honest bet descriptions). */}
-          <BestBets game={edge} sport={sport} asOf={edgeAsOf} stale={edgeStale} />
+              header (model-vs-market bars, tier pills, honest bet descriptions).
+              The published snapshot has no decision feed and no server to place a
+              paper bet with, so it gets one plain line instead. */}
+          {isSnapshotMode ? (
+            <p className="text-xs text-muted-foreground">
+              Paper candidates and paper orders: not available in this read-only snapshot.
+            </p>
+          ) : (
+            <BestBets game={edge} sport={sport} asOf={edgeAsOf} stale={edgeStale} />
+          )}
 
           <div className="grid grid-cols-12 gap-4">
             <div className="col-span-12 flex flex-col gap-4 lg:col-span-7">
@@ -200,7 +217,7 @@ export function GameView({
               <GameMarketSurface report={report} sport={sport} />
             </div>
             <div className="col-span-12 flex flex-col gap-4 lg:col-span-5">
-              <InGameNumber sport={sport} gameId={gameId} />
+              <InGameNumber sport={sport} gameId={gameId} notStarted={live?.state === "pre"} />
               {/* LiveInGamePanel: score/clock/win-prob bar depth block.
                   Wrapped in PanelErrorBoundary so a render crash here cannot
                   blank the rest of the route. Does NOT duplicate InGameNumber's
@@ -223,9 +240,11 @@ export function GameView({
       )}
 
       <footer className="mt-2 text-center font-data text-[11px] text-faint">
-        One coherent prediction spines every market. Stakes are units; there is
-        no dollar column. vs-close UNPROVEN. Paper only; no $ edge is claimed.
+        Market prices come from the named books and are separate from the model
+        forecast. Stakes are units; there is no dollar column. Before the game the
+        model trails the closing price on MLB moneyline and soccer over/under 2.5;
+        on NBA moneyline we cannot tell. Paper only; no $ edge is claimed.
       </footer>
-    </main>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-// ValidatedSignalsStrip.tsx -- the per-sport "which signals feed this sport" strip.
+// ValidatedSignalsStrip.tsx -- the per-sport "which signals were tested" strip.
 //
 // Renders each gate-tested signal for the sport as a SignalVerdictBadge with its
 // deciding stat on hover. The ONLY SHIP across the four sports is soccer's
@@ -31,15 +31,16 @@ export function ValidatedSignalsStrip({
   return (
     <Panel className={className}>
       <PanelHead
-        title="validated signals"
+        title="tested signals"
         right={
           <InfoTip
             text={
               "Candidate signals that were run through the leak-free gate for this " +
-              "sport. A SHIP is a calibration-only survivor (vs_close UNPROVEN), " +
-              "never a market edge. A REJECT is a recorded success, not a failure."
+              "sport. A survivor passed the calibration gate but was not shipped " +
+              "(vs_close UNPROVEN), and is never a market edge. A REJECT is a recorded " +
+              "success, not a failure."
             }
-            ariaLabel="what are validated signals?"
+            ariaLabel="what are tested signals?"
           />
         }
       />
@@ -64,7 +65,7 @@ export function ValidatedSignalsStrip({
         )}
 
         <p className="mt-2 border-t border-border pt-2 font-data text-[10px] leading-relaxed text-faint">
-          Gate verdicts feed the model as priors/scouting only. Calibration, not a
+          Gate verdicts are scouting notes; none feeds the published prediction. Calibration, not a
           market edge. vs-close UNPROVEN. No $.
         </p>
       </div>

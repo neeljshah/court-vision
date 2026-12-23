@@ -24,7 +24,7 @@ export function SlateAgeBar({
 }) {
   if (!generatedAt) {
     return (
-      <span aria-label="slate timestamp unavailable" className="font-data text-[11px] text-faint">
+      <span className="font-data text-[11px] text-faint">
         no timestamp
       </span>
     );
@@ -36,7 +36,6 @@ export function SlateAgeBar({
 
   return (
     <span
-      aria-label={isStale ? `slate stale: ${label}` : `slate generated ${label}`}
       className={cn("font-data text-[11px]", isStale ? "text-stale" : "text-faint")}
     >
       {isStale ? `STALE ${label}` : label}

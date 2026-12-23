@@ -34,9 +34,12 @@ function FreshnessBadge(props: LiveBadgeProps) {
 export function InGameNumber({
   sport,
   gameId,
+  notStarted = false,
 }: {
   sport: string;
   gameId: string;
+  /** The game report says the game had not started, so an elapsed share would be wrong. */
+  notStarted?: boolean;
 }) {
   // Stable fetcher -- memoised on sport/gameId so useLiveData does not re-register
   // the interval on unrelated re-renders.
@@ -113,11 +116,12 @@ export function InGameNumber({
   const isLive =
     !!live && live.state_diff != null && !done && (live.frac_elapsed ?? 0) < 1;
   const provenance = served?.provenance ?? [];
+  const noInGame = isSnapshotMode && (!live || notStarted);
 
   return (
     <Panel>
       <PanelHead
-        title="In-game number (calibration)"
+        title={noInGame ? "Pregame probability (no in-game data captured)" : "In-game number (calibration)"}
         right={
           <span className="border border-warning px-1.5 py-px font-data text-[10px] font-bold uppercase tracking-wider text-warning">
             vs close UNPROVEN
@@ -152,7 +156,7 @@ export function InGameNumber({
             {(live.home || live.home_abbr || "HOME")} vs{" "}
             {(live.away || live.away_abbr || "AWAY")}
             {live.status ? ` - ${live.status}` : ""}
-            {live.frac_elapsed != null
+            {live.frac_elapsed != null && !notStarted
               ? ` - ${(live.frac_elapsed * 100).toFixed(0)}% elapsed`
               : ""}
           </div>
@@ -174,8 +178,9 @@ export function InGameNumber({
         ) : null}
 
         <p className="mt-3 border-t border-border pt-2 font-data text-[10px] leading-relaxed text-faint">
-          Calibration, not a market edge. The in-game prior-conditioning is the
-          proven MEASURED calibration improvement. No $ claimed.
+          Calibration, not a market edge. Updating on the score improves accuracy over
+          a fixed pregame forecast. It does not beat the market: measured against live
+          Kalshi prices, the in-game models are behind. No $ claimed.
         </p>
       </div>
     </Panel>

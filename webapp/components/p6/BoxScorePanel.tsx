@@ -36,7 +36,9 @@ export function BoxScorePanel({ sport, gameId }: { sport: string; gameId: string
       data && isUnavailable(data)
         ? (data as unknown as { reason?: string }).reason
         : data
-          ? data.honest_note || data.reason || "no live box score yet"
+          ? isSnapshotMode
+            ? "No box score was captured for this game."
+            : data.honest_note || data.reason || "no live box score yet"
           : error || "checking...";
     return (
       <Panel title="Box score" asOf={asOf} stale={isStale}>
@@ -65,11 +67,11 @@ export function BoxScorePanel({ sport, gameId }: { sport: string; gameId: string
             <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-border text-left">
-                  <th className="microlabel py-1 pr-2">Player</th>
-                  <th className="microlabel py-1 px-1 text-right">Min</th>
-                  <th className="microlabel py-1 px-1 text-right">Pts</th>
-                  <th className="microlabel py-1 px-1 text-right">Reb</th>
-                  <th className="microlabel py-1 px-1 text-right">Ast</th>
+                  <th scope="col" className="microlabel py-1 pr-2">Player</th>
+                  <th scope="col" className="microlabel py-1 px-1 text-right">Min</th>
+                  <th scope="col" className="microlabel py-1 px-1 text-right">Pts</th>
+                  <th scope="col" className="microlabel py-1 px-1 text-right">Reb</th>
+                  <th scope="col" className="microlabel py-1 px-1 text-right">Ast</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

@@ -75,7 +75,7 @@ const SIGNALS: Record<string, SportSignal[]> = {
     {
       name: "point-by-point aggregates",
       verdict: "TIER3_BLOCKED",
-      stat: "0 corpora reachable (Sackmann slam-pbp repo 404 from this env); needs >=2 slam-year corpora + Elo base",
+      stat: "0 corpora reachable (the public point-by-point data could not be downloaded); needs >=2 slam-year corpora + Elo base",
     },
     {
       name: "set-detail features",

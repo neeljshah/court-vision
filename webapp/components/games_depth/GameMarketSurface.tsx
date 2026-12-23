@@ -8,6 +8,7 @@
 import * as React from "react";
 import type { Report } from "@/lib/api";
 import { MarketSurfaceTable, Legend, InfoTip } from "@/components/depth";
+import { drawPriceMissing } from "./drawGap";
 import { Panel, PanelHead } from "@/components/ui/terminal";
 
 export interface GameMarketSurfaceProps {
@@ -19,6 +20,7 @@ export interface GameMarketSurfaceProps {
 /** The published market-reference surface for a game. */
 export function GameMarketSurface({
   report,
+  sport,
   className,
 }: GameMarketSurfaceProps) {
   const markets = report?.markets ?? [];
@@ -42,7 +44,12 @@ export function GameMarketSurface({
       <div className="p-3">
         <MarketSurfaceTable
           markets={markets}
-          caption="Published market references. Source probabilities are separate from the model forecast."
+          caption={
+            "Published market references. Source probabilities are separate from the model forecast." +
+            (drawPriceMissing(sport, markets)
+              ? " Soccer rows are rescaled over home and away only, because the draw price was not captured, so they cannot be compared with the model's home / draw / away probabilities."
+              : "")
+          }
         />
 
         <Legend

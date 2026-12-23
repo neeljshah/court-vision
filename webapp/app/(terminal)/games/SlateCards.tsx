@@ -119,32 +119,35 @@ export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: Pub
 
   const boardEmpty = totalGames === 0 && states.every((s) => s.env && !s.err);
   const sections = states.map((s) => (
-    <div id={`slate-${s.sport}`} key={s.sport}>
+    <div id={`slate-${s.sport}`} key={s.sport} className="scroll-mt-28">
       <SportSlate state={s} publishedGames={publishedGames} />
     </div>
   ));
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <p className="font-data text-[11px] text-faint">
-          one coherent prediction per game - units + tier - no $ - vs-close
-          UNPROVEN
+          One prediction per game, in probabilities and paper units. Before the game the model
+          trails the closing price on MLB moneyline and soccer over/under 2.5; on NBA moneyline we
+          cannot tell.
         </p>
-        <span className="border border-border px-1.5 py-px font-data text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-          {totalGames} {isSnapshotMode ? "snapshot" : "live"} games
+        <span className="shrink-0 border border-border px-1.5 py-px font-data text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+          {states.every((s) => s.env || s.err) ? totalGames : "loading"} {isSnapshotMode ? "snapshot" : "live"} games
         </span>
       </div>
 
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        Decision unavailable means no usable decision was received. No bet reported means
-        no selection was reported; the reason is unknown.
-      </p>
+      {isSnapshotMode ? null : (
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          Decision unavailable means no usable decision was received. No bet reported means
+          no selection was reported; the reason is unknown.
+        </p>
+      )}
 
       {/* Sport quick-nav: scrolls to the section below -- every sport stays
           in the DOM at once (independent honest-empty states per sport), this
           is just a fast jump-to. */}
-      {!boardEmpty && <nav className="sticky top-14 z-10 flex gap-1 overflow-x-auto border-b border-border bg-background py-2">
+      {!boardEmpty && <nav aria-label="Games by sport" className="sticky top-14 z-10 flex gap-1 overflow-x-auto border-b border-border bg-background py-2">
         {GAME_SPORTS.map((s) => (
           <a
             key={s}

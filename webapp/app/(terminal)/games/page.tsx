@@ -16,22 +16,33 @@ import { readManifest } from "@/lib/manifest.server";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = pageMeta("/games/", {
-  title: "Games",
-  description: "Today's games in the snapshot: pregame probabilities, the market surface and in-game calibration per game. Paper units only.",
-});
+const DESCRIPTION = "pregame probabilities, the market surface and in-game calibration per game. Paper units only.";
+
+/** The day the published board was captured (demo-data manifest); null on a live build. */
+async function capturedDay(): Promise<string | null> {
+  return isSnapshotMode ? (await readManifest())?.generated_at?.slice(0, 10) ?? "unknown date" : null;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const captured = await capturedDay();
+  return pageMeta("/games/", {
+    title: "Games",
+    description: `${captured ? `Archived board captured ${captured}` : "Games"}: ${DESCRIPTION}`,
+  });
+}
 
 export default async function GamesPage() {
   const manifest = await readManifest();
+  const captured = await capturedDay();
   const publishedGames = isSnapshotMode ? manifest?.games ?? [] : undefined;
 
   return (
-    <main className="mx-auto flex max-w-7xl flex-col gap-4 p-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-4 p-6">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-semibold tracking-tight">
           Games <span className="font-data text-xs text-warning">PAPER ONLY</span>{" "}
           <span className="font-data text-sm text-muted-foreground">
-            {isSnapshotMode ? "published snapshot" : "today's slate"}
+            {captured ? `snapshot of ${captured}, not live` : "today's slate"}
           </span>
         </h1>
         <Link
@@ -42,11 +53,18 @@ export default async function GamesPage() {
         </Link>
       </header>
 
+      {captured ? (
+        <p role="note" className="border border-stale/50 bg-card px-3 py-2 text-sm leading-relaxed text-muted-foreground">
+          Archived snapshot. This board was captured on {captured} and is not updated. The games are
+          over. It shows how the forecast pages look; it is not a set of current picks.
+        </p>
+      ) : null}
+
       <SlateCards publishedGames={publishedGames} slateAsOf={manifest?.generated_at ?? null} />
 
       <footer className="mt-4 text-center font-data text-[11px] text-faint">
         {HONEST_DISCLAIMER}
       </footer>
-    </main>
+    </div>
   );
 }

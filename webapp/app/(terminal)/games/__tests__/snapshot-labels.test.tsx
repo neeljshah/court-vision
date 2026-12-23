@@ -66,7 +66,8 @@ describe("Games snapshot labels", () => {
     const { GamesPage, SlateCards } = await importGames(true);
 
     const page = render(await GamesPage());
-    expect(screen.getByText("published snapshot")).toBeInTheDocument();
+    expect(screen.getByText("snapshot of 2026-07-16, not live")).toBeInTheDocument();
+    expect(screen.getByRole("note").textContent).toMatch(/Archived snapshot\. This board was captured on 2026-07-16 and is not updated\./);
     page.unmount();
 
     render(<SlateCards slateAsOf="2026-07-16T01:45:31Z" />);
@@ -151,6 +152,8 @@ describe("Games snapshot labels", () => {
       ),
     );
     expect(screen.getAllByRole("link", { name: /away at home/i })).toHaveLength(1);
+    // The export holds no decision feed: no decision chip and no legend for one.
+    expect(screen.queryByText(/decision unavailable/i)).toBeNull();
     expect(screen.getByText("Detail not published in this snapshot")).toBeInTheDocument();
 
     rerender(<SlateCards />);

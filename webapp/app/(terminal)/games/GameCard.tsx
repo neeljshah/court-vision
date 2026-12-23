@@ -5,7 +5,8 @@ import type { PredictRecord, GameEdge } from "@/lib/p5api";
 import { cn, fmtPct, tierClass } from "@/lib/utils";
 import { coherentPick, keyMarkets, bestBetChip } from "./card-utils";
 import { InfoTip } from "@/components/depth";
-import { sportSignals } from "@/components/games_depth";
+import { DRAW_GAP_NOTE, drawPriceMissing } from "@/components/games_depth/drawGap";
+import { isSnapshotMode } from "@/lib/fetchHonest";
 import { GameStatusChip } from "./GameStatusChip";
 import { AsOf, Num } from "@/components/ui/terminal";
 import {
@@ -19,6 +20,12 @@ import { humanizeMatchup } from "@/lib/betdesc";
 
 function fmtProb(p: number | null | undefined): string {
   return p == null ? "--" : p.toFixed(3).replace(/^0/, "");
+}
+
+/** "2026-07-18 00:11 UTC"; text that is not a date passes through unchanged. */
+function fmtUtc(value: string): string {
+  const t = new Date(value);
+  return Number.isNaN(t.getTime()) ? value : `${t.toISOString().slice(0, 16).replace("T", " ")} UTC`;
 }
 
 // GameCard -- ONE matchup as a clickable card. Shows the single coherent
@@ -59,11 +66,14 @@ export function GameCard({
     : "The decision feed reports no selected bets. A rejection reason is not inferred.";
   const cap = newestCapture(slateGame?.markets);
   const boardStale = cap !== null && Date.now() - cap.getTime() > STALE_AFTER_MS;
-  // How many gate-tested signals SHIP for this sport (calibration priors only).
-  const ships = sportSignals(sport).filter((s) => s.verdict === "SHIP").length;
+  const tipoff = rec.tipoff ? fmtUtc(rec.tipoff) : null;
+  // A Kalshi ticker carries its own team order, so it stays visible; other feed ids mean nothing to a reader.
+  const feedMatchup = humanizeMatchup(rec.game_id);
+  const boardNoDraw = drawPriceMissing(sport, slateGame?.markets);
+  const recNoDraw = drawPriceMissing(sport, rec.markets);
 
   // Descriptive label for the card link -- matchup + tipoff for screen readers.
-  const linkAriaLabel = `${rec.away} at ${rec.home}${rec.tipoff ? `, ${rec.tipoff}` : ""} -- open game detail`;
+  const linkAriaLabel = `${rec.away} at ${rec.home}${tipoff ? `, ${tipoff}` : ""} -- open game detail`;
 
   const content = (
     <>
@@ -78,11 +88,15 @@ export function GameCard({
             <span className="font-normal text-muted-foreground">@</span>{" "}
             {rec.home}
           </div>
-          {/* Tipoff + game id -- secondary metadata */}
+          {/* Tipoff + decoded ticker -- secondary metadata */}
           <div className="mt-0.5 font-data text-[10px] tracking-wide text-faint">
-            {rec.tipoff || "tipoff TBD"}
-            <span className="mx-1.5 text-border">&middot;</span>
-            {humanizeMatchup(rec.game_id)}
+            {tipoff ?? "start time not recorded"}
+            {feedMatchup && feedMatchup !== rec.game_id ? (
+              <>
+                <span className="mx-1.5 text-border">&middot;</span>
+                {feedMatchup}
+              </>
+            ) : null}
           </div>
         </div>
         <div className="mt-0.5 flex shrink-0 flex-col items-end gap-1">
@@ -116,7 +130,7 @@ export function GameCard({
           <span className="microlabel flex items-center gap-1">
             prediction
             <InfoTip
-              text="The one coherent pick: the highest-probability side of the pregame anchor. This same engine spines every market on the game page."
+              text="The side the model gave the highest probability before the game. The market prices below are separate from it."
               ariaLabel="what is the prediction?"
             />
           </span>
@@ -137,9 +151,9 @@ export function GameCard({
       {slateGame ? (
         <div className="mx-4 mb-3 border border-border">
           <div className="flex items-center justify-between border-b border-border bg-surface-2 px-3 py-1">
-            <span className="microlabel">model / mkt</span>
+            <span className="microlabel">{boardNoDraw ? "model / odds" : "model / mkt"}</span>
             {cap ? (
-              <AsOf stamp={cap.toLocaleTimeString([], { hour12: false })} stale={boardStale} />
+              <AsOf stamp={fmtUtc(cap.toISOString())} stale={boardStale} />
             ) : (
               <span className="font-data text-[10px] text-faint">no price</span>
             )}
@@ -158,14 +172,21 @@ export function GameCard({
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span className="text-s-model">{fmtProb(modelProb)}</span>
-                  <span className="text-faint">/</span>
-                  <span className="text-s-market">{fmtProb(best?.devigged_prob)}</span>
+                  {boardNoDraw ? null : (
+                    <>
+                      <span className="text-faint">/</span>
+                      <span className="text-s-market">{fmtProb(best?.devigged_prob)}</span>
+                    </>
+                  )}
                   <Num className="ml-1 text-faint">{american(best?.odds)}</Num>
-                  <span className="text-faint">{best?.book ?? "--"}</span>
+                  <span className="text-faint">{best?.book?.replace(/^espn:/, "") ?? "--"}</span>
                 </span>
               </div>
             );
           })}
+          {boardNoDraw ? (
+            <p className="border-t border-border px-3 py-1.5 font-data text-[10px] text-faint">{DRAW_GAP_NOTE}</p>
+          ) : null}
         </div>
       ) : null}
 
@@ -188,7 +209,7 @@ export function GameCard({
               </span>
               <Num className="ml-2 shrink-0 text-faint">
                 {m.odds != null ? m.odds.toFixed(2) : "--"}
-                {m.devigged_prob != null
+                {m.devigged_prob != null && !(recNoDraw && m.market_type === "moneyline")
                   ? ` | ${fmtPct(m.devigged_prob, false)}`
                   : ""}
                 {m.clv_is_proxy ? (
@@ -206,9 +227,10 @@ export function GameCard({
 
       {/* ------------------------------------------------------------------ */}
       {/* Best-bet chip footer: UNITS + tier, or honest NO BET. NO $.        */}
+      {/* The published snapshot carries no decision feed, so it has no chip. */}
       {/* ------------------------------------------------------------------ */}
       <div className="mt-auto flex items-center justify-between border-t border-border px-4 py-3">
-        {chip.decision === "bet" ? (
+        {isSnapshotMode ? <span /> : chip.decision === "bet" ? (
           <span
             className="inline-flex items-center gap-1.5"
             aria-label={`paper candidate: tier ${chip.tier ?? "--"}, ${chip.stakeUnits != null ? chip.stakeUnits.toFixed(2) : "--"} units`}
@@ -245,7 +267,7 @@ export function GameCard({
           aria-hidden
         >
           {detailPublished
-            ? `${ships > 0 ? `${ships} calib signal - ` : ""}open game \u2192`
+            ? "open game \u2192"
             : "detail not published"}
         </span>
       </div>

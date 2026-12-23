@@ -1,9 +1,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { GameView } from "./GameView";
 import { readManifest } from "@/lib/manifest.server";
 import { gameMeta } from "@/lib/seo/families";
+import { isSnapshotMode } from "@/lib/fetchHonest";
+import { humanizeMatchup } from "@/lib/betdesc";
 
 // The baked slate (public/demo-data/api_board_slate_sport_<sport>.json) names the teams; a game
 // it does not list falls back to the id (KX tickers decode to "AWAY @ HOME" in lib/betdesc).
@@ -41,10 +44,28 @@ export async function generateStaticParams() {
 // The one coherent prediction (provenance + uncertainty), the full market
 // surface, best-bets (units/tier/decision), the in-game calibration number, the
 // CLV scoreboard, and a paper-bet action -- all UNITS / probability only, no $.
-export default function GamePage({
+// GameView reads the query string, so the static export emits the Suspense fallback:
+// it names the game and the capture date for readers without JavaScript.
+export default async function GamePage({
   params,
 }: {
   params: { sport: string; gameId: string };
 }) {
-  return <GameView sport={params.sport} gameId={params.gameId} />;
+  const g = slateGame(params.sport, params.gameId);
+  const matchup = g?.home && g?.away ? `${g.away} @ ${g.home}` : null;
+  const capturedAt = isSnapshotMode ? (await readManifest())?.generated_at?.slice(0, 10) ?? null : null;
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto flex max-w-6xl flex-col gap-1 p-6">
+          <h1 className="text-lg font-semibold tracking-tight">{matchup ?? humanizeMatchup(params.gameId)}</h1>
+          <p className="text-xs text-muted-foreground">
+            {capturedAt ? `Archived on ${capturedAt} and not updated. ` : ""}Loading the forecast and market prices.
+          </p>
+        </div>
+      }
+    >
+      <GameView sport={params.sport} gameId={params.gameId} matchup={matchup} capturedAt={capturedAt} />
+    </Suspense>
+  );
 }

@@ -74,9 +74,9 @@ export function CoherentPrediction({
           <span className="flex items-center gap-2">
             <InfoTip
               text={
-                "One coherent prediction spines every market on this game. This is " +
-                "the highest-probability side of the pregame anchor; the full market " +
-                "surface below is derived from the same engine matrix."
+                "The side the model gave the highest probability before the game. The " +
+                "market table below holds prices from the named books, which are " +
+                "separate from this forecast."
               }
               ariaLabel="what is the coherent prediction?"
             />
