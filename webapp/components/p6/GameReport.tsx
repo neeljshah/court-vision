@@ -89,7 +89,7 @@ export function GameReport({ report }: { report: Report | null }) {
               </span>
             ) : null}
             {pg.leak_guard ? (
-              <Badge tone={pg.leak_guard.in_sample ? "red" : "green"}>
+              <Badge tone={pg.leak_guard.in_sample ? "red" : "slate"}>
                 {pg.leak_guard.in_sample ? "in-sample" : "leak-free"}
               </Badge>
             ) : null}

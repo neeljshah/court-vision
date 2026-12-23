@@ -104,7 +104,8 @@ export const FUNNEL_STAGE_DETAIL: FunnelStageDetail[] = [
     detail:
       "The in-game repricer starts from the pregame forecast (the one measured calibration " +
       "improvement, against a static pregame forecast; against the live Kalshi price the model " +
-      "scored behind on MLB and international soccer), a " +
+      "scored behind on MLB and international soccer, and the soccer result has not been " +
+      "re-established since a data repair), a " +
       "concept graph with no named people records what each signal means, and the validation " +
       "gate re-runs every stage. The self-improvement loop is built but switched off; a person " +
       "has to turn it on.",

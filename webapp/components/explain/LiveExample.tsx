@@ -13,6 +13,7 @@ import {
   UncertaintyBar,
   InfoTip,
 } from "@/components/depth";
+import { drawPriceMissing } from "@/components/games_depth/drawGap";
 import { Panel, PanelHead } from "@/components/ui/terminal";
 import { isSnapshotMode } from "@/lib/fetchHonest";
 
@@ -125,7 +126,11 @@ export function LiveExample() {
         <UncertaintyBar prob={prob} label="P(home win)" />
         <MarketSurfaceTable
           markets={markets}
-          caption="Market figures here cover home and away only: the source carried no draw price, so they are normalised without the draw and cannot be compared with the three-way forecast above."
+          caption={
+            drawPriceMissing("soccer", markets)
+              ? "Market figures here cover home and away only: the source carried no draw price, so they are normalised without the draw and cannot be compared with the three-way forecast above."
+              : undefined
+          }
         />
         <p className="text-[11px] leading-relaxed text-muted-foreground">
           Forecasts and market references come from separate source fields. No dollar figure, no

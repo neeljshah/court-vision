@@ -9,6 +9,8 @@ describe("drawPriceMissing", () => {
     expect(drawPriceMissing("soccer_intl", twoWay)).toBe(true);
     expect(drawPriceMissing("soccer", [...twoWay, { side: "draw" }])).toBe(false);
     expect(drawPriceMissing("mlb", twoWay)).toBe(false);
+    expect(drawPriceMissing("soccer", [])).toBe(false);
+    expect(drawPriceMissing("soccer", null)).toBe(false);
   });
 
   it("holds for every soccer game in the published snapshot", () => {

@@ -4,10 +4,10 @@
 
 export const DRAW_GAP_NOTE = "draw price not captured";
 
-/** True when a soccer market list has no draw row. */
+/** True when a soccer market list has rows but no draw row. An empty list has nothing to rescale. */
 export function drawPriceMissing(
   sport: string,
   markets: ReadonlyArray<{ side: string }> | null | undefined,
 ): boolean {
-  return sport.startsWith("soccer") && !(markets ?? []).some((m) => m.side === "draw");
+  return sport.startsWith("soccer") && !!markets?.length && !markets.some((m) => m.side === "draw");
 }

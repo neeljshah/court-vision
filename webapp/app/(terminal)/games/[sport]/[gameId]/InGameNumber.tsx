@@ -181,7 +181,7 @@ export function InGameNumber({
           Calibration, not a market edge. In past tests, updating on the score improved
           accuracy over a fixed pregame forecast (NBA and MLB). It does not beat the market:
           against live Kalshi prices the in-game models were behind (MLB and international
-          soccer). No $ claimed.
+          soccer; the soccer result has not been re-established since a data repair). No $ claimed.
         </p>
       </div>
     </Panel>
