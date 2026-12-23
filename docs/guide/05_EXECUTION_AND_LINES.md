@@ -261,7 +261,7 @@ the paper CLV ledger and checks four pre-registered criteria (fixed before the d
 These four are what this module checks. They are not the full bar: the six pre-registered
 gates in [GO_LIVE_GATES.md](../GO_LIVE_GATES.md) (2026-09-17) must also all pass.
 
-Even when all five pass, the gate returns `eligible=True` as advice only. A human
+Even when all four pass, the gate returns `eligible=True` as advice only. A human
 flip of a separate environment variable is the only path to real-money placement.
 The system has never placed real money. The ledger that would seed the gate does not
 yet have enough settled bets to pass MIN_SETTLED_N.

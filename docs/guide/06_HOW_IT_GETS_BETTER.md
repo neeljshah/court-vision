@@ -156,6 +156,9 @@ the candidate is genuinely better on held-out calibration; `HOLD` and
 
 ## How to monitor improvement on the /models page
 
+On the public site `/models` now redirects to `/desk/model-cards/`
+(`webapp/lib/redirects.ts`); the description below is of the original page.
+
 The `/models` page (`webapp/app/(terminal)/models/page.tsx`, titled "how the AI is getting
 better") is the dashboard for all of this. It reads the append-only ledgers; it
 never recomputes. Panels to watch:
@@ -201,8 +204,8 @@ python -m scripts.platformkit.self_improve
   series powering the trend panel.
 - `scripts/platformkit/eval_gate/` -- the eval-gate reference core (walkforward,
   scoring, dm_test, ledger) the ratchet reuses.
-- `webapp/app/(terminal)/models/page.tsx` -- the `/models`
-  monitoring dashboard.
+- `webapp/app/(terminal)/models/page.tsx` -- the old `/models`
+  route, now a redirect to `/desk/model-cards/`.
 - `data/frontend/improve_ledger.jsonl` -- the append-only verdict ledger (local).
 - `docs/JOB_EVIDENCE_PACKET.md` -- the truth source for any claim in this doc.
 

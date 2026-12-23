@@ -120,6 +120,10 @@ The UI is a Next.js app (`webapp/`). It reads the canonical files in
 `data\frontend\` via read-only API routes. It never recomputes, never writes to
 `data\`, and never spawns a daemon.
 
+On the public site `/system` now redirects to `/desk/health/` and `/models` to
+`/desk/model-cards/` (`webapp/lib/redirects.ts`); the descriptions below are of the
+original pages.
+
 ### /system -- is the stack healthy and learning?
 
 `webapp/app/(terminal)/system/page.tsx`
@@ -381,8 +385,8 @@ To preview the full dependency plan without starting anything:
 | `data\frontend\improve_ledger.jsonl` | Append-only self-improve verdict log (local) |
 | `logs\m9_supervisor.out` | Supervisor stdout log |
 | `logs\watchdog_autostart.log` | Watchdog restart history |
-| `webapp/app/(terminal)/system/page.tsx` | /system page: LiveIndicator, OpsPanel, GateMatrix, ratchet |
-| `webapp/app/(terminal)/models/page.tsx` | /models page: BssDeltaChart, ShipTimeline, CLV corpus status |
+| `webapp/app/(terminal)/system/page.tsx` | Now a redirect stub; the original page had: LiveIndicator, OpsPanel, GateMatrix, ratchet |
+| `webapp/app/(terminal)/models/page.tsx` | Now a redirect stub; the original page had: BssDeltaChart, ShipTimeline, CLV corpus status |
 
 ---
 <!-- nav-footer -->

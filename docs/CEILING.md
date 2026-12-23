@@ -218,8 +218,8 @@ Polarity bug unpatched ──────────────────►
 kelly_corr matrix empty ─────────────────► Full correlation matrix live
 ```
 
-None of these steps is promised to work; each is listed because it is untested. The hardest part (validation framework)
-is already running — and it already correctly caught the inflated numbers.
+None of these steps is promised to work; each is listed because it is untested. The hardest part
+(validation framework) is already running — and it already correctly caught the inflated numbers.
 
 ---
 

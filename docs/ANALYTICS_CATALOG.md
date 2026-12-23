@@ -25,8 +25,9 @@ calibration-transfer, calibration-atlas and blowout rows below carry the current
 were written from revision 1 and may still print its withdrawn figures: calibration over time,
 market-disagreement profile, soccer calibration pack, Brier Skill Score, reliability-bin CIs, market
 convergence, calibration by market type, Murphy decomposition, state-conditioned calibration,
-residual anatomy, residual autocorrelation, information arrival and over/underreaction. Read their current values in the artifact each row names, or in the before/after
-tables of [mlb-ingame-regeneration.json](../webapp/public/data/audits/mlb-ingame-regeneration.json)
+residual anatomy, residual autocorrelation, information arrival and over/underreaction. Read their
+current values in the artifact each row names, or in the before/after tables of
+[mlb-ingame-regeneration.json](../webapp/public/data/audits/mlb-ingame-regeneration.json)
 and [mlb-ingame-timing-regeneration.json](../webapp/public/data/audits/mlb-ingame-timing-regeneration.json).
 
 ---
