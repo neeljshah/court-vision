@@ -17,7 +17,7 @@
     "Brier Skill Score",
     "calibration"
   ],
-  "abstract": "CourtVision splits each in-game win-probability Brier score into three Murphy components -- reliability, resolution and uncertainty -- and stores both a directly computed Brier and a reconstructed Brier evaluated on the file's own 10 bins. This paper reports that split, and the signed remainder between the two Brier figures, for the two sports murphy_decomposition.json scores on a model probability and a market-implied probability: MLB moneyline (27,351 rows across 178 files) and international soccer moneyline (4,265 rows across 27 files). In MLB both remainders are small and negative: direct minus reconstructed is -0.001568 for the model (0.166759 against 0.168327) and -0.000250 for the market (0.151008 against 0.151258). Model reliability (0.005619) is near market reliability (0.003425) while model resolution (0.087187) trails market resolution (0.102062), so the resolution term carries almost all of the 0.015752 Brier difference. In soccer both remainders are larger and negative: -0.034231 for the model and -0.035153 for the market; the artifact carries no second bin count and no per-bin residual, so nothing here identifies what produces them. MLB Brier Skill Score against the market is negative at every grain and close to flat across the game (-0.1068 early, -0.1133 mid, -0.0918 late). Status: these are revision-2 figures on a segment-clean corpus; the revision-1 MLB figures were withdrawn on 2026-09-16 and the moves are population changes, not a sharper model.",
+  "abstract": "CourtVision splits each in-game win-probability Brier score into three Murphy components -- reliability, resolution and uncertainty -- and stores both a directly computed Brier and a reconstructed Brier evaluated on the file's own 10 bins. This paper reports that split, and the signed remainder between the two Brier figures, for the two sports murphy_decomposition.json scores on a model probability and a market-implied probability: MLB moneyline (27,351 rows across 178 files) and international soccer moneyline (4,265 rows across 27 files). In MLB both remainders are small and negative: direct minus reconstructed is -0.001568 for the model (0.166759 against 0.168327) and -0.000250 for the market (0.151008 against 0.151258). Model reliability (0.005619) is near market reliability (0.003425) while model resolution (0.087187) trails market resolution (0.102062), so the resolution term carries almost all of the 0.015752 Brier difference. In soccer both remainders are larger and negative: -0.034231 for the model and -0.035153 for the market; most of each comes from scoring a draw as 0.5 in a formula that assumes every outcome is 0 or 1. MLB Brier Skill Score against the market is negative at every grain and close to flat across the game (-0.1068 early, -0.1133 mid, -0.0918 late). Status: these are revision-2 figures on a segment-clean corpus; the revision-1 MLB figures were withdrawn on 2026-09-16 and the moves are population changes, not a sharper model.",
   "sections": [
     {
       "id": "question",
@@ -39,7 +39,7 @@
         {
           "type": "callout",
           "label": "Correction",
-          "text": "2026-12-22: earlier versions named the in-game market reference as the devigged closing price. It is the venue's in-play price on the same tick. They also called a strongly positive skill score against climatology the expected result for any in-game forecast; on soccer_intl that score is negative. No published number changed."
+          "text": "2026-12-22: earlier versions named the in-game market reference as the devigged closing price. It is the venue's in-play price on the same tick. They also called a strongly positive skill score against climatology the expected result for any in-game forecast; on soccer_intl that score is negative. They also said the cause of the soccer remainders could not be identified; most of each comes from scoring draws as 0.5. No published number changed."
         }
       ]
     },
@@ -165,12 +165,12 @@
         },
         {
           "type": "p",
-          "text": "In international soccer both remainders are larger and negative: -0.034231 for the model (0.332522 against 0.366753) and -0.035153 for the market (0.195157 against 0.230310). The two sit within 0.001 of each other, so neither is specific to the model's probabilities. The artifact carries no second bin count and no per-bin residual, so nothing in it identifies what produces them. Soccer's model-side reliability (0.191982) is far larger than its resolution (0.038714), the reverse of MLB; on the market side reliability (0.088088) also exceeds resolution (0.071263), so the ordering flips on both soccer curves rather than the model curve alone. The file's verdict attributes the soccer difference mainly to reliability and the MLB difference mainly to resolution."
+          "text": "In international soccer both remainders are larger and negative: -0.034231 for the model (0.332522 against 0.366753) and -0.035153 for the market (0.195157 against 0.230310). The two sit within 0.001 of each other, so neither is specific to the model's probabilities. Most of each comes from how draws are scored. A drawn game is scored as 0.5, while the uncertainty term is computed as base rate times (1 - base rate), which assumes every outcome is 0 or 1. That term is 0.213485. The Brier score of a constant base-rate forecast on the same ticks, brier_clim in brier_skill_scores.json, is 0.179077, which is 0.034408 lower. The small rest comes from spread inside the bins. The artifact carries no second bin count and no per-bin residual, so it cannot show which bins carry that rest. Soccer's model-side reliability (0.191982) is far larger than its resolution (0.038714), the reverse of MLB; on the market side reliability (0.088088) also exceeds resolution (0.071263), so the ordering flips on both soccer curves rather than the model curve alone. The file's verdict attributes the soccer difference mainly to reliability and the MLB difference mainly to resolution."
         },
         {
           "type": "callout",
           "label": "Caution",
-          "text": "A remainder near -0.035 on both soccer curves means the reliability, resolution and uncertainty terms for soccer_intl should not be read as precisely as the MLB terms. The file carries one bin count and no per-bin residual, so this paper states the remainders and stops there rather than naming a cause for them. The soccer sample is also the smaller half of the correction: segmentation kept 27 of 51 files and 4,265 of 9,003 ticks."
+          "text": "A remainder near -0.035 on both soccer curves means the reliability, resolution and uncertainty terms for soccer_intl should not be read as precisely as the MLB terms. The file carries one bin count and no per-bin residual, so the part that does not come from draws cannot be traced to particular bins. The soccer sample is also the smaller half of the correction: segmentation kept 27 of 51 files and 4,265 of 9,003 ticks."
         },
         {
           "type": "p",
@@ -292,7 +292,7 @@
           "items": [
             "murphy_decomposition.json covers only MLB moneyline and international-soccer moneyline; no NBA, tennis or WNBA rows exist in it, so nothing here generalizes to those sports.",
             "Every figure here is revision 2. Segmentation excluded 51,635 of 78,986 MLB ticks (65.4 percent) and 4,738 of 9,003 soccer ticks (52.6 percent); 27,076 MLB ticks (34.3 percent) were the identified label mismatches, the rest going with quarantined files and unlabelled segments. Intervals were re-estimated by game-cluster bootstrap, not widened. The moves against revision 1 are population changes, not evidence that the forecaster improved; it was not retrained.",
-            "The 10-bin reconstruction leaves remainders near -0.035 on both soccer_intl curves, and the file carries no second bin count and no per-bin residual, so this paper cannot say what produces them.",
+            "The 10-bin reconstruction leaves remainders near -0.035 on both soccer_intl curves. Most of each comes from scoring draws as 0.5. The file carries no second bin count and no per-bin residual, so this paper cannot say which bins carry the rest.",
             "Reliability, resolution and uncertainty describe an aggregate corpus, not a paired game-by-game comparison.",
             "A resolution difference is an arithmetic contribution to the Brier difference, not a cause.",
             "The early/mid/late grains cover 26,683 of the all grain's 27,351 MLB rows; the remaining 668 stateless rows are not represented in the per-phase view, and this artifact prints no interval of its own."
@@ -362,6 +362,7 @@
         "sports.mlb.grains.all.brier_clim",
         "sports.mlb.grains.all.bss_model_vs_clim",
         "sports.soccer_intl.grains.all.n",
+        "sports.soccer_intl.grains.all.brier_clim",
         "sports.soccer_intl.grains.all.bss_model_vs_clim",
         "sports.mlb.grains.all.bss_model_vs_market",
         "sports.mlb.grains[\"early(inn1-3)\"].n",
@@ -408,7 +409,7 @@
   "limitations": [
     "murphy_decomposition.json covers only MLB moneyline and international-soccer moneyline; no NBA, tennis or WNBA rows exist in this artifact, so nothing here generalizes to those sports.",
     "Every figure here is revision 2. Segmentation excluded 51,635 of 78,986 MLB ticks (65.4 percent) and 4,738 of 9,003 soccer ticks (52.6 percent); 27,076 MLB ticks (34.3 percent) were the identified label mismatches, the rest going with quarantined files and unlabelled segments. Intervals were re-estimated by game-cluster bootstrap, not widened. The moves against revision 1 are population changes, not evidence that the forecaster improved; the forecaster was not retrained between the two revisions.",
-    "The 10-bin reconstruction leaves remainders near -0.035 on both soccer_intl curves, and the file carries no second bin count and no per-bin residual, so this paper cannot say what produces them.",
+    "The 10-bin reconstruction leaves remainders near -0.035 on both soccer_intl curves. Most of each comes from scoring draws as 0.5. The file carries no second bin count and no per-bin residual, so this paper cannot say which bins carry the rest.",
     "Reliability, resolution and uncertainty describe an aggregate corpus, not a paired game-by-game comparison; nothing here matches individual model calls against individual market calls on the same row.",
     "A resolution difference is an arithmetic contribution to the Brier difference, not a cause; nothing here identifies what produces it.",
     "The early/mid/late grains in brier_skill_scores.json cover 26,683 of the all grain's 27,351 MLB rows (97.6 percent); the remaining 668 stateless rows are not represented in the per-phase view."

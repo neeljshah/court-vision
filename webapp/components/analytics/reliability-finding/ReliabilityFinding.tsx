@@ -22,7 +22,7 @@ export function ReliabilityFinding({ sports }: { sports: ReliabilityFindingSport
           <td>{sourceLabel(item.source)}</td><td>{decimal(item.brier)}</td><td>{decimal(item.reconstructedBrier)}</td><td>{decimal(item.remainder)}</td><td>{count(sport.nRows)}</td><td>{count(item.n)}</td><td>Reliability is {item.reliabilityComparison} than resolution ({decimal(item.reliability)} vs {decimal(item.resolution)}).</td>
         </tr>)}</tbody></table>
       </div>
-      <p className="rf-detail">A non-zero remainder means the published ten-bin identity does not close for this sport. The three-term identity is exact only when every forecast in a bin has the same value; here forecasts vary inside each bin, and that within-bin spread produces the remainder.</p>
+      <p className="rf-detail">A non-zero remainder means the published ten-bin identity does not close for this sport. For MLB the difference is under 0.002, from spread inside the bins. For international soccer it is about 0.035, mostly because drawn games are scored as 0.5 while this formula assumes every outcome is 0 or 1, so read the soccer split as approximate.</p>
     </section>)}
     <p className="rf-links">Inspect the <Link href="/analytics/score-decomposition">score decomposition</Link> and the <Link href="/analytics/calibration">calibration inspector</Link> for the related published views.</p>
   </section>;

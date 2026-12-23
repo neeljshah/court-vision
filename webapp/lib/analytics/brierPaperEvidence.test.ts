@@ -14,7 +14,7 @@ type SideBlock = {
 };
 type Murphy = { sports: Record<string, Record<"model_prob" | "market_prob", SideBlock>> };
 type Grain = { n: number; brier_model: number; brier_market: number; brier_clim: number };
-type Skill = { generated_at: string; sports: { mlb: { grains: Record<string, Grain> } } };
+type Skill = { generated_at: string; sports: Record<"mlb" | "soccer_intl", { grains: Record<string, Grain> }> };
 type TableBlock = Extract<PaperBlock, { type: "table" }>;
 type TextBlock = Extract<PaperBlock, { type: "p" | "callout" | "math" }>;
 
@@ -82,11 +82,15 @@ describe("Brier decomposition paper evidence", () => {
     expect(prose).toContain("-0.000250");
   });
 
-  it("keeps the soccer remainders without naming a cause for them", () => {
+  it("traces most of each soccer remainder to draws scored as 0.5", () => {
     const model = murphy.sports.soccer_intl.model_prob;
     const market = murphy.sports.soccer_intl.market_prob;
     expect(model.brier - model.reconstructed_brier).toBeCloseTo(-0.034231, 6);
     expect(market.brier - market.reconstructed_brier).toBeCloseTo(-0.035153, 6);
+    // the binary uncertainty term exceeds the constant base-rate Brier by the draw effect
+    const drawEffect = model.uncertainty - skill.sports.soccer_intl.grains.all.brier_clim;
+    expect(drawEffect).toBeCloseTo(0.034408, 6);
+    expect(prose).toContain("which is 0.034408 lower");
     expect(prose).toContain("no second bin count and no per-bin residual");
   });
 
