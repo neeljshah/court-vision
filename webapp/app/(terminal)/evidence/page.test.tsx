@@ -22,7 +22,8 @@ describe("/evidence claim index", () => {
     expect(claim.strongest_receipt.source).toBe("scripts/platformkit/analytics_showcase/out/cf_star_removal.json");
     expect(claim.strongest_receipt.label).toBe(exhibit.label);
     const row = screen.getByRole("link", { name: /^True intelligence/ });
-    expect(within(row).getByText("DESCRIPTIVE_ONLY")).toBeInTheDocument();
+    expect(within(row.closest("li")!).getByText("DESCRIPTIVE_ONLY")).toBeInTheDocument();
+    expect(row.querySelector("button")).toBeNull(); // the receipt button sits beside the link, not inside it
     expect(row).toHaveAttribute("href", "/evidence/true-intelligence/");
     expect(document.querySelector("[data-gate]")).toBeNull();
     expect(screen.queryByTestId("gate-status-legend")).not.toBeInTheDocument();

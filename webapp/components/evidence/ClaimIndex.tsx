@@ -16,34 +16,29 @@ export function ClaimIndex({ data }: { data: ClaimIndexData }) {
           <PanelHead title={bucket.name} />
           <ul className="divide-y divide-border" role="list">
             {bucket.claims.map((c) => (
-              <li key={c.slug}>
-                <Link
-                  href={claimHref(c.slug)}
-                  className="flex items-start justify-between gap-4 px-3 py-2.5 hover:bg-surface-2"
-                >
-                  <div className="min-w-0">
-                    <div className="text-sm font-medium text-foreground">{c.title}</div>
-                    {c.claim && (
-                      <div className="mt-0.5 line-clamp-3 text-[13px] text-muted-foreground sm:line-clamp-1">
-                        {c.claim}
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex min-w-0 shrink items-center gap-1 pt-0.5">
-                    {/* Receipt labels alone do not identify a gate-ledger source. */}
-                    <span className="hidden max-w-[32ch] truncate font-data text-[11px] text-faint sm:inline">
-                      {c.receipt.label}
-                    </span>
-                    <ReceiptChip
-                      sourceArtifact={c.receipt.source ?? "not yet measured"}
-                      // The index has no per-claim date; the full receipt with
-                      // its real as-of date lives on the claim page.
-                      asOf={c.receipt.source ? "see claim page" : null}
-                      // Pending unless the index says edge_claimed:false explicitly (lib/evidence.server).
-                      verified={c.edgeClaimed ? undefined : c.verified}
-                    />
-                  </div>
+              <li key={c.slug} className="flex items-start justify-between gap-4 px-3 py-2.5 hover:bg-surface-2">
+                <Link href={claimHref(c.slug)} className="block min-w-0 flex-1">
+                  <div className="text-sm font-medium text-foreground">{c.title}</div>
+                  {c.claim && (
+                    <div className="mt-0.5 line-clamp-3 text-[13px] text-muted-foreground sm:line-clamp-1">
+                      {c.claim}
+                    </div>
+                  )}
                 </Link>
+                <div className="flex min-w-0 shrink items-center gap-1 pt-0.5">
+                  {/* Receipt labels alone do not identify a gate-ledger source. */}
+                  <span className="hidden max-w-[32ch] truncate font-data text-[11px] text-faint sm:inline">
+                    {c.receipt.label}
+                  </span>
+                  <ReceiptChip
+                    sourceArtifact={c.receipt.source ?? "not yet measured"}
+                    // The index has no per-claim date; the full receipt with
+                    // its real as-of date lives on the claim page.
+                    asOf={c.receipt.source ? "see claim page" : null}
+                    // Pending unless the index says edge_claimed:false explicitly (lib/evidence.server).
+                    verified={c.edgeClaimed ? undefined : c.verified}
+                  />
+                </div>
               </li>
             ))}
           </ul>
