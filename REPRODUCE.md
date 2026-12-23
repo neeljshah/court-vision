@@ -40,9 +40,10 @@ answer) and asserts the result matches -- no network, no `data/`.
 
 ## What "green" does and does not mean
 
-- Does mean: every committed showcase artifact still matches what its
-  generator would produce today; no drift between a page's prose and its
-  backing JSON.
+- Does mean: every module that has a self-check passes it, against its
+  committed artifact or a synthetic case with a known answer. Modules whose
+  inputs are private check the recorded artifact only; they do not
+  regenerate it.
 - Does not mean: any prediction claim is a betting edge, ROI, or dollar
   result. This repo claims calibration/sharpness only -- see
   [docs/evidence/README.md](docs/evidence/README.md) and

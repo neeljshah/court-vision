@@ -18,7 +18,7 @@
 A solo-built, agent-driven prediction system has one structural risk that matters more than any
 bug: a number that looks like a win but is actually a measurement artifact, shipped because
 nobody adversarially checked it before it hit a README. This system was built the hard way once
-already -- [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) documents five headline numbers that were
+already -- [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) documents five headline claims that were
 published, then refuted by the system's own validation harnesses, then retracted:
 
 | Retracted | Root cause (one line) |

@@ -71,7 +71,8 @@ produce.
   YOLOv8n → SIFT homography → from-scratch Kalman+Hungarian tracker → OSNet re-ID → EventDetector.
   ~150 structured columns per game on a single consumer GPU (the per-game cost estimate and its
   derivation are in [CV_TRACKING.md](CV_TRACKING.md), not in the packet).
-- Resolves anonymous tracker slots to real NBA identities: **17,254 `cv_features` rows / 241 games /
+- Assigns anonymous tracker slots to NBA identities (per-player attribution is about 4% accurate, so these
+  counts are volume, not accuracy): **17,254 `cv_features` rows / 241 games /
   252 distinct player IDs** (`data/nba_ai.db`). ~10 documented sentinel-leak guards in the feature layer.
 - *Proof:* `src/pipeline/unified_pipeline.py`, `src/tracking/advanced_tracker.py`. Manifest:
   [CV_TRACKING.md](CV_TRACKING.md).
@@ -122,7 +123,8 @@ produce.
 - Possession Monte Carlo where teammate-ρ **emerges** ≈ −0.10 (no hand-tuned matrix); SGP joint
   pricing + calibration harness. **Structure validated; no betting edge claimed.**
 - Shin (1992) devig (bisection) + multi-book scanner + cross-book arb over SSE; correlation-aware
-  fractional Kelly; append-only shadow logger (passed + blocked) + nightly settlement.
+  fractional Kelly (its correlation matrix is listed as unpopulated in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), so bets
+  are sized as independent until it is filled); append-only shadow logger (passed + blocked) + nightly settlement.
 - A full-market pricing stack (every stat, combo, double-double, triple-double and longshot market
   read off one simulation) with in-game re-pricing via `--state`.
 - *Proof:* `src/sim/`, `src/prediction/devig.py`, `shadow_logger.py`, `betting_portfolio.py`,

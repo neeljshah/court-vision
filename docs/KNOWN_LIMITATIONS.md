@@ -80,7 +80,8 @@ are validated on **structure**, not profit:
 - Some games have `ball_valid_pct = 0%` because `ball_track_suspended` stays True — known fix
   queued after the 80-game push
 - **Per-player CV attribution: ~4% accuracy** — slot identities not stable across long
-  occlusions; aggregate team-level / position-level CV features are ship-ready
+  occlusions; aggregate team-level / position-level CV features are not validated either
+  (the later frozen audit accepted no game as coordinate-quality evidence, [TRACKING.md](TRACKING.md))
 
 ### CV signal lift in production — SHAP ≈ 0
 
@@ -145,7 +146,8 @@ Surfacing this publicly because it is a real, unfixed bug in the in-play heads' 
 
 The strongest candidate edge (assists) was stress-tested and **RETRACTED 2026-07-21 as
 regime-dependent** — it broke in playoffs, and the in-series PBP replay (Finals G1–G3)
-confirms no model edge in playoff games. Under the no-edge-claims rail, no ROI/dollar edge
+had a win-probability Brier worse than a coin flip over three games (no market comparison, so it is
+not evidence about the market either way). Under the no-edge-claims rail, no ROI/dollar edge
 is claimed anywhere; this stands as an honest reject, not a live edge.
 
 ### Recency vs volume
