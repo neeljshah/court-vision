@@ -14,9 +14,9 @@ would not be visible at n=372. No row is sharper than the close.
 The result is the point of this paper. What I want to show is the measurement discipline: leak-free
 walk-forward models, a stated devig, game-clustered intervals, a verdict rule fixed in advance, and
 a published correction when an earlier label did not survive an interval. The soccer per-game file
-and its scorer are prepared for public release pending the owner's decision on licence ledger row 7
-(football-data.co.uk: all rights reserved; no redistribution right is granted); today they live in the private evidence tree, where the
-soccer row reproduces in one command (section 8).
+and its scorer are in this repository, so the soccer row reproduces in one command (section 8). Whether the
+derived devigged file may stay published is still an open owner check on licence ledger row 7
+(football-data.co.uk: all rights reserved; no redistribution right is granted).
 
 Every number in this paper is copied from one of three places: the canonical figures file
 [`docs/evidence/CANONICAL_FIGURES.json`](../evidence/CANONICAL_FIGURES.json), the recompute memo
@@ -67,15 +67,15 @@ soccer, fits the recalibration. No parameter is fitted on the held-out half.
 
 **What is public, what is withheld, and why.**
 
-- **Soccer is available at the row level in the evidence tree; publishing it is an owner decision
-  not yet made.** [`docs/evidence/pregame_vs_close/soccer_ou25_holdout.csv`](../evidence/pregame_vs_close/soccer_ou25_holdout.csv)
+- **Soccer is available at the row level in this repository; whether it may stay published is an
+  open owner check.** [`docs/evidence/pregame_vs_close/soccer_ou25_holdout.csv`](../evidence/pregame_vs_close/soccer_ou25_holdout.csv)
   holds all 7,558 held-out matches: date, match id, model probability, proportionally devigged close
   probability, devig method, outcome. It contains no raw prices. Its data card
   ([`soccer_ou25_holdout_CARD.md`](../evidence/pregame_vs_close/soccer_ou25_holdout_CARD.md)) gives
   the exclusions, the source-file hashes and the export command. One question remains open and the
   card says so: ledger row 7 was written for a non-published use (football-data.co.uk: all rights reserved; no
-  redistribution right is granted), so whether the derived devigged file may be published is an owner decision
-  not yet made. Until then the file and the scorer stay in the private evidence tree.
+  redistribution right is granted), so whether the derived devigged file may stay published is an owner decision
+  not yet made.
 - **MLB is not published at the row level.** The odds archive is ledger row 13, verdict UNREAD.
   Only the aggregate row in section 4 is reported.
 - **NBA is not published at the row level.** The close comes from ESPN's odds endpoint, ledger row
@@ -111,8 +111,8 @@ for the scoring.
 Let imp_i = 1 / (decimal price of side i). The quoted implied probabilities sum to the booksum
 B = imp_1 + imp_2 > 1.
 
-- **Proportional** (the primary rows): p_1 = imp_1 / (imp_1 + imp_2).
-- **Shin** (the sensitivity rows): Shin's insider-share model. For an insider share z in [0, 1),
+- **Proportional** (the MLB and soccer rows, and the second NBA row): p_1 = imp_1 / (imp_1 + imp_2).
+- **Shin** (the first NBA row, and the MLB and soccer sensitivity rows): Shin's insider-share model. For an insider share z in [0, 1),
 
       p_i(z) = ( sqrt( z^2 + 4 (1 - z) imp_i^2 / B ) - z ) / ( 2 (1 - z) )
 
@@ -408,8 +408,8 @@ With Python 3.10+, numpy and pytest, from the repository root. Commands 1 to 4 a
 [`docs/QUANT_BRIEF.md` section 6](../QUANT_BRIEF.md) and their files are on the public allowlist;
 they were run for this paper on 2026-10-06 on this (private) checkout, with the outputs shown
 (7, 4 and 7 passed), not from a fresh public clone.
-Command 5, the scorer on the soccer CSV, runs only in the
-private tree until licence ledger row 7 is decided.
+Command 5, the scorer on the soccer CSV, also runs
+from this repository.
 
 | # | Command | Expected | What it checks |
 |---|---|---|---|
@@ -417,7 +417,7 @@ private tree until licence ledger row 7 is decided.
 | 2 | `python -m pytest scripts/platformkit/eval_gate/test_claim_consistency.py -q` | `7 passed` | the gate itself |
 | 3 | `python -m pytest scripts/platformkit/eval_gate/test_dm_recompute_pregame.py -q` | `4 passed` | the game-clustered DM recompute behind section 4.1, on fixtures |
 | 4 | `python -m pytest scripts/platformkit/eval_gate/test_shin.py -q` | `7 passed` | the Shin devig of section 3.2 |
-| 5 | `python -m scripts.platformkit.eval_gate.score_vs_close --csv docs/evidence/pregame_vs_close/soccer_ou25_holdout.csv --devig proportional` | exit 0; JSON with `"n": 7558`, `"gap": 0.007575654573945858`, `"verdict": "TRAILS_CLOSE"` | the soccer row end to end from the per-game file (section 4.3; private tree until row 7 is decided) |
+| 5 | `python -m scripts.platformkit.eval_gate.score_vs_close --csv docs/evidence/pregame_vs_close/soccer_ou25_holdout.csv --devig proportional` | exit 0; JSON with `"n": 7558`, `"gap": 0.007575654573945858`, `"verdict": "TRAILS_CLOSE"` | the soccer row end to end from the per-game file (section 4.3) |
 
 To check that the CSV is the committed file: the committed blob has sha256
 `68084c2d05836e1cbbfb61a96ee7eb676761ec4a90824e2bf8c005c6c48b0105` (710,594 bytes, as on the data
@@ -442,8 +442,8 @@ figures check do.
   boundary per sport, no rolling or expanding walk-forward folds, and no purge or embargo. The
   soccer Platt recalibration is fitted once on the first half. A different split point could move
   the gaps; that sensitivity was not run.
-- **De-vig is a model.** The primary rows use proportional de-vig and Shin is the sensitivity
-  (section 3.2; formulas in [`docs/evidence/method/DEVIG_METHODS.md`](../evidence/method/DEVIG_METHODS.md)).
+- **De-vig is a model.** The MLB and soccer rows use proportional de-vig with Shin as the
+  sensitivity; the NBA row is quoted on Shin with proportional beside it (section 3.2; formulas in [`docs/evidence/method/DEVIG_METHODS.md`](../evidence/method/DEVIG_METHODS.md)).
   Neither recovers the true probability. The multiplicative and power variants were not run.
 - **Provenance of the close.** All three closes are sportsbook prices from public archives, not
   exchange prices, and there is no project-side timestamp rule: the close is whatever the archive
@@ -455,8 +455,8 @@ figures check do.
 - **Power.** The NBA row has n=372 and an MDE of 0.0152 against a point gap of +0.0069, so it cannot
   tell parity from a deficit the size of the MLB or soccer one.
 - **Multiplicity.** Three rows were planned and all three are reported, with no selection among
-  markets or splits; the two Shin rows and the date-clustered rows are sensitivity checks on the
-  same rows, not extra hypotheses. The candidate-signal search that the evidence packet counts
+  markets or splits; the second devig for each row and the date-clustered rows are sensitivity
+  checks on the same rows, not extra hypotheses. The candidate-signal search that the evidence packet counts
   across 60 classes is a separate exercise and is not used by any model here.
 - **Retrospective.** Every holdout was scored after the games; the prospective record is planned,
   not done (section 7).
