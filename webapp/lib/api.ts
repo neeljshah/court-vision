@@ -168,7 +168,7 @@ export async function getRealMoneyHeadline(signal?: AbortSignal): Promise<RealMo
 }
 
 // ---------------------------------------------------------------------------
-// Static honest narrative (the funnel + findings). These are NOT numbers -- they
+// Static honest narrative (the funnel + disclaimer). These are NOT numbers -- they
 // are the documented honest framing pulled from the funnel/meta artifacts, kept
 // here so every page renders ONE consistent story. Numbers are always fetched
 // live from the endpoints above; this is prose framing only.
@@ -183,37 +183,10 @@ export const FUNNEL_STAGES = [
   { key: "validation", label: "VALIDATION", blurb: "Walk-forward + parity gate; CLV is the only yardstick." },
 ] as const;
 
-export const HONEST_FINDINGS = [
-  {
-    title: "Parity grid (live status below)",
-    body:
-      "The cross-sport coverage / loop-health grid is tracked below in real time. " +
-      "A present-but-broken cell would be red and fail the gate. See the ParityGrid panel for current status.",
-  },
-  {
-    title: "Depth plateau (honest)",
-    body:
-      "Deeper data rejects for the close across all sports and tiers. Adding more " +
-      "historical depth does not beat the devigged close -- the honest finding, recorded as a success.",
-  },
-  {
-    title: "Confirmed corners survivor -- CALIBRATION, not a market edge",
-    body:
-      "One signal (soccer corners) survived the leak-free gate. It is a CALIBRATION " +
-      "improvement, not a profit edge. No $ edge is claimed anywhere.",
-  },
-  {
-    title: "In-game prior-conditioning is the measured edge",
-    body:
-      "Conditioning the in-game forecast on the pre-game prior is the proven, MEASURED " +
-      "calibration improvement (static -> conditional Brier). Calibration, not currency.",
-  },
-] as const;
-
 export const PRODUCT_NAME = "CourtVision";
 export const HONEST_DISCLAIMER =
   "Calibrated decision-support only. Markets are efficient; no dollar edge is claimed. " +
-  "The confirmed survivor is calibration, not a market edge. Paper mode only.";
+  "No candidate signal survived the multiplicity correction. Paper mode only.";
 
 // ---------------------------------------------------------------------------
 // PROGRESS (the honest "getting better" data spine -- /api/progress)

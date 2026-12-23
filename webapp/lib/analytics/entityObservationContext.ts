@@ -1,6 +1,6 @@
 type EntityEntry = { key_numbers?: Record<string, unknown>; as_of?: string };
 
-export const SOCCER_WINDOW_NOTE = "The atlas excludes each club's latest recorded match. The season rate uses earlier matches in that season. The three groups of prior matches (10 overall, 10 at home and 10 away) can overlap and span seasons. The as-of date shows when the rates were calculated. Match dates are unavailable.";
+export const SOCCER_WINDOW_NOTE = "The atlas excludes each club's latest recorded match. The season rate uses earlier matches in that season. The three groups of prior matches (10 overall, 10 at home and 10 away) can overlap and span seasons. The as-of date shows when the rates were calculated. Match dates are unavailable, so a club's window may end in an earlier season.";
 
 export const MLB_BATTER_SUPPORT_NOTE = "Sample definition: the count covers rows with recorded exit velocity, excluding missing values. Official batted-ball events and foul inclusion are not established. Estimated wOBA on contact uses separately filtered rows; its sample count is not published.";
 

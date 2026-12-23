@@ -122,7 +122,7 @@ function foresight(source: Source): TimingModuleEvidence {
         id: `${sport}-${available(checkpoint)}-${index}`,
         checkpoint,
         mfp: tracked(item, "mfp", `${prefix} MFP`, number, missing),
-        market_skill: tracked(item, "market_skill", `${prefix} closing reference skill`, number, missing),
+        market_skill: tracked(item, "market_skill", `${prefix} in-play market price skill`, number, missing),
         model_skill: tracked(item, "model_skill", `${prefix} state-only model skill`, number, missing),
         entropy_market_bits: tracked(item, "entropy_market_bits", `${prefix} entropy`, nonnegative, missing),
         n: tracked(item, "n", `${prefix} observations`, count, missing),
@@ -133,7 +133,7 @@ function foresight(source: Source): TimingModuleEvidence {
       id: `mfp-${sport}`, title: label,
       columns: [
         { key: "checkpoint", label: sport === "mlb" ? "Inning" : "Minute" },
-        { key: "mfp", label: "MFP" }, { key: "market_skill", label: "Closing reference skill" },
+        { key: "mfp", label: "MFP" }, { key: "market_skill", label: "In-play market price skill" },
         { key: "model_skill", label: "State-only model skill" }, { key: "entropy_market_bits", label: "Reference entropy (bits)" },
         { key: "n", label: "Observations" }, { key: "entropy_floored", label: "Entropy floor applied" },
       ], rows,
@@ -145,9 +145,9 @@ function foresight(source: Source): TimingModuleEvidence {
   if (floor === null || floor < 0) missing.push("Entropy floor in bits");
   return {
     title: "Market Foresight Premium",
-    summary: "The closing reference forecast's skill advantage over a specific state-only model, scaled by remaining reference entropy at each checkpoint.",
-    method: `At each checkpoint, compare closing reference and state-only model skill against the naive forecast, then divide their difference by reference entropy${floor !== null && floor >= 0 ? ` with a ${floor}-bit floor` : " with an unavailable floor"}. The observation window is not published.`,
-    caveat: "The closing reference is a forecaster, not a live price. Checkpoints can contain different populations; inspect each observation count, especially late in the game. Endpoint differences alone do not establish a time trend or causal explanation. Model misspecification and information the reference prices remain confounded.",
+    summary: "The in-play market price's skill gap over a specific state-only model, scaled by remaining reference entropy at each checkpoint.",
+    method: `At each checkpoint, compare in-play market price and state-only model skill against the naive forecast, then divide their difference by reference entropy${floor !== null && floor >= 0 ? ` with a ${floor}-bit floor` : " with an unavailable floor"}. The observation window is not published.`,
+    caveat: "The reference is the in-play market price at each checkpoint, not the pregame close. Checkpoints can contain different populations; inspect each observation count, especially late in the game. Endpoint differences alone do not establish a time trend or causal explanation. Model misspecification and information the reference prices remain confounded.",
     snapshotDate: date(source.as_of),
     denominator: "Checkpoint observations shown per row; unique game counts unavailable.",
     tables, receipts, missing, askQuestion: "What is the Market Foresight Premium?",

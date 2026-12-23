@@ -64,6 +64,8 @@ describe("timing module evidence", () => {
     }
     expect(evidence.denominator).toContain("unique game counts unavailable");
     expect(evidence.method).toContain("observation window is not published");
+    expect(evidence.caveat).toContain("the in-play market price at each checkpoint, not the pregame close");
+    expect(strings(evidence).join(" ")).not.toMatch(/closing reference/i);
     expect(evidence.missing).toEqual([]);
   });
 

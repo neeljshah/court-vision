@@ -58,7 +58,7 @@ describe("market-foresight lab dataset", () => {
     expect(dataset.scope).toContain("Entropy floor: 0.15 bits");
     expect(dataset.caveat).toContain("0.15-bit entropy floor");
     expect(soccer.at(-1)?.note).toContain("90+ includes minute 90 and later");
-    expect(dataset.fields.find(field => field.key === "market_skill")?.label).toBe("Closing reference skill vs. naive");
+    expect(dataset.fields.find(field => field.key === "market_skill")?.label).toBe("In-play market price skill vs. naive");
     expect(dataset.fields.find(field => field.key === "model_skill")?.label).toBe("State-only model skill vs. naive");
     expect(dataset.fields.find(field => field.key === "entropy_market_bits")?.label).toBe("Reference entropy (bits)");
   });

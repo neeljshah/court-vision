@@ -9,8 +9,8 @@ const MODULE_IDS = [
 ] as const;
 
 const DISAPPROVED: Record<string, string> = {
-  ctx_team_states: "The image contains prohibited vocabulary and clips its subtitle.",
-  micro_absorption: "The image contains prohibited vocabulary in its provenance line.",
+  ctx_team_states: "The chart image is withheld because its subtitle is cut off. The data covers 26 games, and no team has at least two games both leading and trailing at half, so treat the team values as illustrative.",
+  micro_absorption: "The chart image is withheld because its source line is cut off. The measurements are in the linked source file.",
   novel_schedule_fatigue_tax: "The image presents an ORtg tax whose cited anchor is a scoring-margin contrast. Derived effects are under review; the replacement table shows schedule frequency only.",
 };
 

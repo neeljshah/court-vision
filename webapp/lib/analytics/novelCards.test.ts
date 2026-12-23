@@ -11,6 +11,30 @@ describe("selectNovelMeasurement", () => {
     expect(card.denominator).toContain("1 team-seasons");
     expect(`${card.lead} ${card.result} ${card.limitation}`).not.toMatch(/-1\.73|-0\.38|-0\.3771/);
   });
+  it("holds the harvest gap under review without printing its superseded figures", async () => {
+    const { readFile } = await import("node:fs/promises");
+    const artifact = JSON.parse(await readFile("public/data/showcase/novel_overreaction_harvest_gap.json", "utf8"));
+    const card = selectNovelMeasurement("novel_overreaction_harvest_gap", artifact);
+    expect(card).toMatchObject({ lead: "Under review", verdict: "under-review" });
+    for (const row of artifact.results) expect(`${card.leadLabel} ${card.result} ${card.limitation}`).not.toContain(String(row.ohg));
+    expect(card.limitation).not.toMatch(/0\.38|0\.22/);
+  });
+
+  it("names the sport and the true denominator on the timing cards", async () => {
+    const { readFile } = await import("node:fs/promises");
+    const load = async (id: string) => selectNovelMeasurement(id, JSON.parse(await readFile(`public/data/showcase/${id}.json`, "utf8")));
+    const halfLife = await load("novel_line_half_life");
+    expect(halfLife.leadLabel).toContain("MLB");
+    expect(halfLife.result).toContain("Capture windows run 14 to 30 days per sport between 2026-06-18 and 2026-07-17, not a season.");
+    const liveClock = await load("novel_live_clock_fraction");
+    expect(liveClock.denominator).toBe("97 decided games of 174 usable");
+    const foresight = await load("novel_market_foresight_premium");
+    expect(foresight.result).toContain("last 0.411 (n=46)");
+    expect(foresight.result).toContain("do not show a trend");
+    const loadBearing = await load("novel_load_bearing_index");
+    expect(loadBearing.result).toContain("the same player for 1 of 30 teams");
+  });
+
   it("selects the rest-asymmetry contrast panel", () => {
     const contrast = "0.0892";
     const artifact = {
@@ -19,14 +43,14 @@ describe("selectNovelMeasurement", () => {
       caveat: "rest caveat",
       panels: {
         rest_differential: { n_games: "4793" },
-        contrast_vs_equal_rest: [{ cell: "home +2 or more", delta_vs_equal: contrast, ci95: ["0.0257", "0.1502"] }],
+        contrast_vs_equal_rest: [{ cell: "home +2 or more", n_games: "259", delta_vs_equal: contrast, ci95: ["0.0257", "0.1502"] }],
       },
     };
     const card = selectNovelMeasurement("novel_rest_asymmetry", artifact);
 
     expect(card.lead).toBe(contrast);
     expect(card.interval).toContain(String(artifact.panels.contrast_vs_equal_rest[0].ci95[0]));
-    expect(card.denominator).toContain("NBA games");
+    expect(card.denominator).toBe("259 home +2 games, from 4,793 NBA games");
   });
 
   it("selects the starter-rest bucket frequencies", () => {
@@ -53,7 +77,7 @@ describe("selectNovelMeasurement", () => {
     expect(card.interval).toContain(String(overall.ci95[0]));
     expect(card.result).toContain(claims[0].claim.replace(/[.!?]+$/, ""));
     expect(card.result).toContain(claims[1].claim.replace(/[.!?]+$/, ""));
-    expect(card.result).toContain("Published preregistered claims: 1 confirmed; 1 contradicted");
+    expect(card.result).toContain("Directions tested: 1 confirmed; 1 contradicted");
     expect(card.verdict).toBe("mixed");
   });
 
@@ -81,6 +105,6 @@ describe("selectNovelMeasurement", () => {
     const card = selectNovelMeasurement("novel_pitch_repeat_excess", artifact);
 
     expect(card).toMatchObject({ lead: "0.0367", denominator: "511,807 adjacent pitch pairs", interval: "[0.0348, 0.0385]", verdict: "mixed" });
-    expect(card.result).toContain("Published preregistered claims: 1 confirmed; 2 contradicted");
+    expect(card.result).toContain("Directions tested: 1 confirmed; 2 contradicted");
   });
 });

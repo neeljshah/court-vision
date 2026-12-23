@@ -97,7 +97,7 @@ function figureFallback(value: unknown): FigureFallback {
   const output = value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {};
   const teams = output.teams;
   if (Array.isArray(teams) && teams.every(entry => entry && typeof entry === "object" && !Array.isArray(entry))) {
-    return { headers: ["team", "n_games", "front_runner_2h_margin", "comeback_2h_margin"], rows: teams.slice(0, 6) as Array<Record<string, unknown>> };
+    return { headers: ["team", "n_games", "front_runner_2h_margin", "comeback_2h_margin", "masked_below_floor"], rows: teams.slice(0, 6) as Array<Record<string, unknown>> };
   }
   return {
     headers: ["measurement", "published value"],

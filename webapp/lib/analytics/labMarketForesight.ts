@@ -32,7 +32,7 @@ export function buildMarketForesightLabDataset(source: unknown): LabDataset {
   }
   const fields = [
     f("mfp", "Market foresight premium", "number", 4),
-    f("market_skill", "Closing reference skill vs. naive", "number", 4),
+    f("market_skill", "In-play market price skill vs. naive", "number", 4),
     f("model_skill", "State-only model skill vs. naive", "number", 4),
     f("entropy_market_bits", "Reference entropy (bits)", "number", 4),
     f("n", "Checkpoint observations", "number", 0),
@@ -89,10 +89,10 @@ export function buildMarketForesightLabDataset(source: unknown): LabDataset {
     sport: "all",
     category: "Experimental metrics",
     source: "novel_market_foresight_premium",
-    description: "Closing reference forecast skill minus one state-only model's skill, scaled by remaining reference uncertainty at each game-clock checkpoint.",
+    description: "In-play market price skill minus one state-only model's skill, scaled by remaining reference uncertainty at each game-clock checkpoint.",
     scope: `${checkpointScopes.length ? checkpointScopes.join("; ") : "No sport checkpoints published"}. Artifact date: ${date ?? "unavailable"}; observation window unavailable. ` +
       `Entropy floor: ${usableFloor === null ? "unavailable" : `${usableFloor} bits`}. Checkpoint counts are observations; unique game count unavailable.`,
-    caveat: "The closing reference forecast and one state-only model use different information; their difference cannot isolate news from model misspecification. " +
+    caveat: "The in-play market price and one state-only model use different information; their difference cannot isolate news from model misspecification. " +
       `The source ${usableFloor === null ? "does not provide a valid entropy floor" : `uses a ${usableFloor}-bit entropy floor`} in the denominator. ` +
       "MLB innings and soccer minute buckets differ, and sparse checkpoints do not establish a time trend or a live forecast.",
     status: "Incremental metric",

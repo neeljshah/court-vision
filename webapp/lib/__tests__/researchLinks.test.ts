@@ -5,10 +5,16 @@ import { quotedOn, routeFor } from "@/lib/quotedOn.server";
 import { BANNED_COPY, RETRACTED_TOKENS } from "@/lib/packetVerdicts";
 
 describe("working papers (docs/papers/*.md)", () => {
-  it("parses title, date and a three-sentence abstract", () => {
-    const p = parseWorkingPaper("X.md", "# A title\n\nNeel Shah. Drafted 2026-10-20.\n\n**Summary.** One. Two here. Three now. Four never.\n")!;
-    expect(p).toMatchObject({ title: "A title", date: "2026-10-20", abstract: "One. Two here. Three now.", file: "docs/papers/X.md" });
+  it("parses title, date and a five-sentence abstract", () => {
+    const p = parseWorkingPaper("X.md", "# A title\n\nNeel Shah. Drafted 2026-10-20.\n\n**Summary.** One. Two here. Three now. Four too. Five last. Six never.\n")!;
+    expect(p).toMatchObject({ title: "A title", date: "2026-10-20", abstract: "One. Two here. Three now. Four too. Five last.", file: "docs/papers/X.md" });
     expect(parseWorkingPaper("Y.md", "no heading")).toBeNull();
+  });
+
+  it("keeps the verdicts and the join-integrity caveat in the readout abstracts", () => {
+    const abstract = (name: string) => loadWorkingPapers().find((p) => p.file.endsWith(name))!.abstract;
+    expect(abstract("INGAME_VS_MARKET_2026.md")).toContain("later failed a join-integrity check");
+    expect(abstract("PREGAME_VS_CLOSE_2026.md")).toContain("TRAILS_CLOSE");
   });
 
   it("loads the three readouts with abstracts free of banned copy and retracted figures", () => {
