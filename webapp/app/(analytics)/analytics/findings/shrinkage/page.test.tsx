@@ -49,6 +49,13 @@ describe("shrinkage published evidence", () => {
     expect(screen.queryByText(/the honest ranking/)).not.toBeInTheDocument();
   });
 
+  it("names the rows in words, not field keys", () => {
+    const { container } = render(<ShrinkagePage />);
+    expect(container.querySelector('[data-block="status"]')?.textContent)
+      .toContain("n = 113 catcher rows; 102 umpire rows; 394 hitter rows against left-handed pitching");
+    expect(container.textContent).not.toMatch(/catcher.ooz|umpire.ooz|platoon.vs|pooled_mean|n_entities/);
+  });
+
   it("keeps the unavailable state when no snapshot can be read", () => {
     const mock = vi.spyOn(artifacts, "loadArtifact").mockReturnValue(null);
     try {

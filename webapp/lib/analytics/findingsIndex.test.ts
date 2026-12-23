@@ -18,4 +18,8 @@ describe("findingsIndex", () => {
     expect(finding?.artifactIds).toContain("state_conditioned_calibration");
     expect(finding?.artifactIds).not.toContain("blowout_dynamics");
   });
+
+  it("dates league parity by the last game its input covers, like the finding page", () => {
+    expect(findingsIndex.find(entry => entry.slug === "league-parity")?.asOf).toBe("2026-04-12");
+  });
 });

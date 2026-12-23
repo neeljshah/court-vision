@@ -60,6 +60,16 @@ const LABELS: Record<string, string> = {
   nba: "NBA",
   mlb: "MLB",
   atp: "ATP",
+  cf_pace_variance: "Pace and variance, counterfactual",
+  cf_star_removal: "Star removal, counterfactual",
+  ctx_lineup_proxy: "Lineup proxy",
+  ctx_player_splits: "Player context splits",
+  ctx_team_states: "Team halftime states",
+  cv_tracking_stats: "Computer-vision tracking stats",
+  ess_ledger: "Effective sample size ledger",
+  fwd_claim_scoreboard: "Forward claim scoreboard",
+  qa_coverage_stats: "Answer coverage stats",
+  xsport_structure: "Cross-sport market structure",
 };
 
 // Intermediate paths that have an index page; other intermediate crumbs render as text.

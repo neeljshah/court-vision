@@ -42,6 +42,12 @@ describe("EvidenceGallery", () => {
     expect(screen.getByText("Novel Load Bearing Index")).toBeInTheDocument();
   });
 
+  it("prints a date range whole and cuts a timestamp to its day", () => {
+    render(<EvidenceGallery charts={[{ ...charts[0], asOf: "2026-06-19 to 2026-07-17" }, { ...charts[1], asOf: "2026-05-21 16:05:11" }]} />);
+    expect(screen.getByText("As of 2026-06-19 to 2026-07-17")).toBeInTheDocument();
+    expect(screen.getByText("As of 2026-05-21")).toBeInTheDocument();
+  });
+
   it("uses a data figure for an unapproved PNG", () => {
     render(<EvidenceGallery charts={[{ id: "ctx_team_states", title: "Team states", description: "Published team measurements.", status: "published", asOf: "2026-05-21", imageSrc: "/ctx_team_states.png", sourceUrl: "https://example.com/source", evidenceUrl: null }]} />);
     const card = screen.getByRole("article");

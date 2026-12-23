@@ -32,6 +32,10 @@ const replicated = (a: R) => {
   return r ? `${r} of ${claims(a).length} claims carry REPLICATED (two disjoint slices); the rest are single corpus.` : "single corpus";
 };
 const SINGLE = "single corpus";
+/** What one row is in each mlb_shrinkage group (the artifact publishes only the key). */
+export const SHRINKAGE_ROWS: Record<string, string> = {
+  catcher_ooz: "catcher rows", umpire_ooz: "umpire rows", platoon_vs_lhp: "hitter rows against left-handed pitching",
+};
 const CHECKS_FILE = "The source data is not in the public repository. This command checks the published file; it does not rebuild it.";
 
 export const FINDING_SPECS: Record<string, FindingSpec> = {
@@ -221,7 +225,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     claim: "A regularized estimate, not a skill ranking. Empirical-Bayes shrinkage moves raw MLB rates toward their group mean, and the shrunk table depends on the fitted prior.",
     artifactId: "mlb_shrinkage",
     reproduceNote: CHECKS_FILE,
-    n: (a) => ((a.groups ?? []) as R[]).map((g) => `${fmt(g.n_entities)} ${g.key ?? "rows"}`).join("; "),
+    n: (a) => ((a.groups ?? []) as R[]).map((g) => `${fmt(g.n_entities)} ${SHRINKAGE_ROWS[String(g.key)] ?? "rows"}`).join("; "),
     test: { gate: "descriptive: empirical-Bayes shrinkage under a fitted prior", corpora: (a) => `Statcast ${fmt(a.observation_window?.seasons)}`, folds: "none" },
     replication: SINGLE,
     limitations: [

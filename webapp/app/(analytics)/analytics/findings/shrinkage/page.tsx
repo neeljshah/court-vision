@@ -16,6 +16,7 @@ import { FindingTableRegion } from "@/components/analytics/findings/FindingTable
 
 import { FindingUnavailable } from "@/components/analytics/findings/FindingUnavailable";
 import { FindingTemplate } from "@/components/analytics/findings/FindingTemplate";
+import { SHRINKAGE_ROWS } from "@/components/analytics/findings/findingSpecs";
 
 export const metadata: Metadata = findingMetadata("shrinkage");
 
@@ -155,10 +156,10 @@ export default function ShrinkagePage() {
 
       {groups.map((g) => (
         <div key={g.key}>
-          <p style={sectionLabel}>{g.key.replace(/_/g, " ")}</p>
+          <p style={sectionLabel}>{SHRINKAGE_ROWS[g.key] ?? g.key.replace(/_/g, " ")}</p>
           <h2 style={h2}>{g.label}</h2>
           <p style={statRow}>
-            pooled_mean {g.pooled_mean} &middot; kappa {g.kappa} &middot; alpha {g.alpha} &middot; beta {g.beta} &middot; {g.key === "catcher_ooz" ? `${g.n_entities.toLocaleString()} source rows; distinct catcher identities unavailable` : `n_entities ${g.n_entities.toLocaleString()}`}
+            pooled mean {g.pooled_mean} &middot; kappa {g.kappa} &middot; alpha {g.alpha} &middot; beta {g.beta} &middot; {g.key === "catcher_ooz" ? `${g.n_entities.toLocaleString()} source rows; distinct catcher identities unavailable` : `${g.n_entities.toLocaleString()} rows`}
           </p>
           {g.floor ? <p style={floorNote}>floor: {g.floor}</p> : null}
           {g.key === "catcher_ooz" ? <p style={caption}>The source publishes names without catcher IDs. Repeated display names remain separate rows with their own support and rates; they cannot establish how many distinct people are represented.</p> : null}

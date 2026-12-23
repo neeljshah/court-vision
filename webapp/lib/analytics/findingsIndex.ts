@@ -11,11 +11,11 @@ export type Finding = {
   artifactStatus: string;
 };
 
-type ArtifactHeader = { as_of?: string | null; generated_at?: string | null };
+type ArtifactHeader = { as_of?: string | null; generated_at?: string | null; input_coverage?: { date_max?: string | null } };
 const publishedAsOf = (id: string): string | null => {
   try {
     const artifact = snapshot<ArtifactHeader>(id);
-    return artifact.as_of || artifact.generated_at || null;
+    return artifact.as_of || artifact.generated_at || artifact.input_coverage?.date_max || null;
   } catch {
     return null;
   }

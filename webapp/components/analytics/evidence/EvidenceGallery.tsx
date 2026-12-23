@@ -18,7 +18,7 @@ function statusLabel(status: EvidenceChart["status"]): string {
 
 function asOfLabel(asOf: string | null): string {
   if (!asOf) return "As-of not stamped";
-  const dated = /^\d{4}-\d{2}-\d{2}(?:$|[T\s])/.test(asOf);
+  const dated = /^\d{4}-\d{2}-\d{2}(?:$|T|\s\d)/.test(asOf);
   return `As of ${dated ? asOf.slice(0, 10) : asOf}`;
 }
 
