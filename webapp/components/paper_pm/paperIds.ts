@@ -53,3 +53,8 @@ export interface FillSeed {
 export function fillSeedTrail(seed: FillSeed): PaperTrail & { as_of?: string } {
   return { status: "ok", count: 1, trail: [seed.row], ...(seed.asOf ? { as_of: seed.asOf } : {}) };
 }
+
+/** The side a market ticker names (KXNBAGAME-26OCT08BOSCLE-CLE -> "CLE"); "" when the row carries none. */
+export function contractSide(row: Pick<PaperTrailRow, "matchup">): string {
+  return (row.matchup || "").match(/^KX[^-]+-[^-]+-([A-Z0-9]+)$/)?.[1] ?? "";
+}

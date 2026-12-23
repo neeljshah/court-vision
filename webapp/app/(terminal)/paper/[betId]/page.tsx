@@ -8,7 +8,7 @@
 // resolves, so every exported page opens its own fill. A live API build seeds nothing.
 import type { Metadata } from "next";
 import { bakedFillParams, bakedFillRows, bakedFillSeed } from "@/components/paper_pm/bakedFillParams.server";
-import { fillParam, findFill } from "@/components/paper_pm/paperIds";
+import { contractSide, fillParam, findFill } from "@/components/paper_pm/paperIds";
 import { fillMeta } from "@/lib/seo/families";
 import { isSnapshotMode } from "@/lib/fetchHonest";
 import BetDetailPageClient from "./BetDetailPageClient";
@@ -29,8 +29,9 @@ export function generateMetadata({ params }: { params: { betId: string } }): Met
   const row = findFill(bakedFillRows(), params.betId);
   if (!row) return { title: "Paper fill", description: "One forward paper fill from the paper record. Paper units only; calibration record." };
   const market = row.market_type === "kalshi_ingame_contract"
-    ? ["in-game", contractKind(row), "contract"].filter(Boolean).join(" ") : row.market_type;
-  const meta = fillMeta({ param: fillParam(row), sport: row.sport, gameId: row.game_id, matchup: row.matchup, side: row.side, ts: row.ts,
+    ? `in-game ${contractKind(row).replace(" innings", "") || "contract"}` : row.market_type;
+  const meta = fillMeta({ param: fillParam(row), sport: row.sport, gameId: row.game_id, matchup: row.matchup,
+    side: row.side && [contractSide(row), row.side].filter(Boolean).join(" "), ts: row.ts,
     book: row.taken_book, marketType: market, status: row.status, stakeUnits: row.stake_units });
   return { ...meta, title: fillTitle(row) };
 }
