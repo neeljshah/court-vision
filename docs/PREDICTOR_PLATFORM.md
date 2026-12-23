@@ -105,7 +105,7 @@ real-data result. MLB, Soccer, and Tennis WIN rows reproduce on the committed fi
 **Reading it:** where a leak-free per-period corpus exists, the conditional-on-state forecaster
 is decisively sharper than the static pregame line. The strongest forecaster fuses the pregame
 prior with the realized state. MLB/Soccer/Tennis wins reproduce on the committed fixture in under
-60 seconds. The NBA in-game win is a real-corpus measurement -- VALIDATION_PENDING for anyone
+60 seconds in the private tree. The NBA in-game win is a real-corpus measurement -- VALIDATION_PENDING for anyone
 without the full private corpus (data/domains/basketball_nba). Forecaster quality, not a dollar
 edge; edge_claimed = False across all rows.
 
@@ -202,7 +202,7 @@ These commands run in the private tree only; the fixture runs print demo numbers
   the `cv-matchup` / `cv-predict` / `cv-live` console entrypoints).
 - **One matchup (pregame + in-game):**
   `python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL --elapsed 0 --home-score 0 --away-score 0`
-- **Reproduce the scoreboards on committed fixtures (proof in <60s):**
+- **Run the scoreboards on fixtures (private tree only):**
   `python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/proof` and
   `python -m scripts.platformkit.ingame_scoreboard --corpus tests/fixtures/proof`
 

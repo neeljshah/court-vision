@@ -394,8 +394,8 @@ distribution drift (rule/pace/roster changes) that hurt the recent window - the
 > **Honesty rail.** The ~0.193 walk-forward Brier and 0.709 accuracy are
 > *calibration/sharpness* numbers. The
 > earlier season pair (0.208 vs 0.198) was withdrawn 2026-09-14 as not reproducible; the reproducible
-> NBA comparison is the separate MOV-Elo model, Brier 0.1735 vs 0.1666 for the devigged close (n=372
-> held-out games, 95% CI of the gap includes 0), and pregame
+> NBA comparison is the separate MOV-Elo model, Brier 0.1735 vs 0.1666 for the Shin-devigged
+> close (0.1672 with proportional devig; n=372 held-out games, 95% CI of the gap includes 0), and pregame
 > spread/total CLV is approximately 0 (corr-with-outcome 0.001). The market is
 > efficient on closing lines; we match or trail it and do not beat it.
 

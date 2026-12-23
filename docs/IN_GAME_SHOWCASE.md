@@ -10,7 +10,9 @@
 Observed mid-game state (a starter yanked in a blowout, a player in foul
 trouble, an ejection) is information a pregame model structurally cannot see.
 Conditioning on that state sharpens the win-probability forecast against a **static pregame
-prior** (NBA Brier 0.209 -> 0.159, MLB 0.241 -> 0.126). Against the Kalshi in-play price on the
+prior** (NBA Brier 0.209 -> 0.159, MLB 0.241 -> 0.126). Most of that is the score itself: a
+score-only forecaster reaches 0.172 (NBA) and 0.128 (MLB) ([INGAME_PROOF.md](INGAME_PROOF.md)).
+Against the Kalshi in-play price on the
 same ticks, measured on MLB and soccer only, the in-game models are **behind** (MLB Brier 0.2377
 vs 0.2067, 227 games; soccer 0.2279 vs 0.1427, 51 games; corpus caveats in
 [QUANT_BRIEF.md](QUANT_BRIEF.md)). An earlier player-prop comparison on this page was removed: it
