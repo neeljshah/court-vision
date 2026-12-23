@@ -959,7 +959,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Six committed aggregates assembled behind the forecaster page: walk-forward win-probability results, state-conditioned calibration, the Murphy decomposition, calibration stability, Brier skill scores and the cross-sport scoreboard. The manifest also names what it could not include -- two uncommitted in-game grade-join caches -- rather than quietly citing them.",
+    "answer": "Six committed aggregates listed in one manifest: walk-forward win-probability results, state-conditioned calibration, the Murphy decomposition, calibration stability, Brier skill scores and the cross-sport scoreboard. The /analytics/forecaster page does not show them; it reads a separate comparison file. The manifest also names what it could not include -- two uncommitted in-game grade-join caches -- rather than quietly citing them.",
     "source_artifact": "webapp/public/data/showcase/forecaster/manifest.json",
     "as_of": "2026-07-23"
    },
@@ -1187,7 +1187,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Through dedicated modules that re-score the same forecaster across time slices -- calibration_over_time and calibration_stability, both included in the forecaster proof pack (the pack manifest is dated 2026-07-23; the current calibration_stability snapshot is dated 2026-09-16). Stability is treated as a separate question from average calibration, because a model can be well-calibrated on average and badly calibrated in every individual period.",
+    "answer": "Through dedicated modules that re-score the same forecaster across time slices -- calibration_over_time and calibration_stability. The second is also in the forecaster proof pack (the pack manifest is dated 2026-07-23; the current calibration_stability snapshot is dated 2026-09-16). Stability is treated as a separate question from average calibration, because a model can be well-calibrated on average and badly calibrated in every individual period.",
     "source_artifact": "webapp/public/data/showcase/forecaster/manifest.json",
     "as_of": "2026-07-23"
    },

@@ -11,7 +11,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Five surfaces. /analytics/forecaster is the calibration proof for the prediction engine; /analytics/the-loop shows how a claim is proposed, tested and killed; /analytics/browse opens all 77 analysis modules; /analytics/players opens 1,549 entity cards across seven packs; and /analytics/explainers is the plain-language layer. The retraction record sits at /evidence/retractions/.",
+    "answer": "Five surfaces. /analytics/forecaster compares pregame-only, score-only and combined in-game forecasts for NBA and MLB; /analytics/the-loop shows how a claim is proposed, tested and killed; /analytics/browse opens all 77 analysis modules; /analytics/players opens 1,549 entity cards across seven packs; and /analytics/explainers is the plain-language layer. The retraction record sits at /evidence/retractions/.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -29,9 +29,9 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Start at /analytics/forecaster if you want to know whether the predictions are any good, or /analytics/the-loop if you want to know how the system decides what to believe. Both are short, both end in a number you can trace to a committed artifact, and both are honest about where the model loses.",
-    "source_artifact": "webapp/public/data/showcase/forecaster/manifest.json",
-    "as_of": "2026-07-23"
+    "answer": "Start at /analytics/calibration if you want to know whether the predictions are any good; it shows the model trailing the market in-game. Go to /analytics/the-loop if you want to know how the system decides what to believe.",
+    "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
+    "as_of": "unknown"
    },
    "tags": [
     "tour",
@@ -47,8 +47,8 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/forecaster assembles six committed aggregates: walk-forward win-probability results, state-conditioned calibration, the Murphy decomposition, calibration stability, Brier skill scores, and the cross-sport scoreboard. Open the page to inspect each published measurement, its support and uncertainty where reported, and its linked source. The manifest is dated 2026-07-23; individual exhibits may have their own dates and limits.",
-    "source_artifact": "webapp/public/data/showcase/forecaster/manifest.json",
+    "answer": "/analytics/forecaster shows one in-game comparison for NBA and MLB: a pregame-only forecast, a score-only forecast and the two combined, each with its Brier score, recorded 2026-07-23. It compares our own forecasts with each other, not with the market. /analytics/calibration has the market comparison.",
+    "source_artifact": "webapp/public/data/forecaster/forecaster-arms.json",
     "as_of": "2026-07-23"
    },
    "tags": [
@@ -314,7 +314,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/blowout_dynamics finds the point of no return from the score path alone, and /analytics/m/comeback_atlas catalogs the comebacks themselves. The market-side companion is /analytics/m/xsport_structure, where NBA favorites past a 0.85 in-game price hold 98.54% of the time across 5,578 games.",
+    "answer": "/analytics/m/blowout_dynamics finds the point of no return from the score path alone, and /analytics/m/comeback_atlas catalogs the comebacks themselves. The market-side companion is /analytics/m/xsport_structure, where NBA favorites past a 0.85 in-game price held on 98.54% of recorded ticks. About half of the NBA ticks in that corpus were recorded after the final buzzer, so the share looks better than it would on live ticks alone.",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -428,7 +428,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/explainers/how-a-possession-simulator-thinks is the plain-language walkthrough of how possession-level simulation produces a distribution rather than a single number. The scored output of that machinery is what /analytics/forecaster grades.",
+    "answer": "/analytics/explainers/how-a-possession-simulator-thinks is the plain-language walkthrough of how possession-level simulation produces a distribution rather than a single number. This site does not publish a graded score for the simulator on /analytics/forecaster; that page compares rating-based and score-based win probabilities.",
     "source_artifact": "webapp/public/data/explainers/explainers.json",
     "as_of": "unknown"
    },
@@ -617,7 +617,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Explore /analytics/m/info_arrival_curve for paired model, closing reference and naive Brier at game-time checkpoints, /analytics/m/market_convergence for reference entropy, and /analytics/m/novel_market_foresight_premium for their per-bit comparison. MFP compares a closing reference forecast with one scoreboard-only model retrospectively; it does not trace information reaching a live in-game price. MLB's current MFP path is non-monotonic. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "Explore /analytics/m/info_arrival_curve for paired model, market and naive Brier at game-time checkpoints, /analytics/m/market_convergence for market entropy, and /analytics/m/novel_market_foresight_premium for their per-bit comparison. MFP compares the market price on the same in-game tick, not a closing reference, with one scoreboard-only model; it does not show why the two differ. MLB's current MFP path is non-monotonic. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"

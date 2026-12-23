@@ -49,7 +49,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "In 3 of 17 head-to-head checkpoints, all of them MLB late-inning run-totals: end of inning 6 (paired delta 0.6392, n=54), inning 7 (0.7327, n=55) and inning 8 (1.4201, n=49). Every one is flagged MODEL_SHARPER_PROVISIONAL on small samples. Most other rows are underpowered or favor the market.",
+    "answer": "In 3 of 17 head-to-head checkpoints, all of them MLB late-inning run-totals: end of inning 6 (paired model-minus-market delta -0.6392, n=54), inning 7 (-0.7327, n=55) and inning 8 (-1.4201, n=49). Negative means the model's error is lower. Every one is flagged MODEL_SHARPER_PROVISIONAL on small samples. Most other rows are underpowered or favor the market.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },
@@ -828,7 +828,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "In-game conditioning. Fusing the pregame rating prior with the realized mid-game state sharpens win-probability calibration (NBA Brier 0.209 to 0.159, MLB 0.241 to 0.126) on real out-of-sample corpora. A live market source sees the same score, so this is reported as a calibration result.",
+    "answer": "In-game conditioning. Fusing the pregame rating prior with the realized mid-game state sharpens win-probability calibration (NBA Brier 0.209 to 0.159, MLB 0.241 to 0.126) on real out-of-sample corpora. The gain is measured against a static pregame prior, not against the market. In the published in-game win-probability comparisons for MLB and international soccer, the market price is sharper than the model.",
     "source_artifact": "docs/INGAME_PROOF.md",
     "as_of": "unknown"
    },
@@ -847,7 +847,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "No, the market is sharper. At end-of-Q1 the paired model-minus-market Brier delta is -0.0084 (95% CI [-0.0161, -0.0008], n=1,592), verdict MARKET_SHARPER_PROVISIONAL. Later NBA checkpoints are underpowered with intervals spanning zero.",
+    "answer": "No, the market is sharper. At end-of-Q1 the paired model-minus-market Brier delta is +0.0084 (95% CI [+0.0008, +0.0161], n=1,592), verdict MARKET_SHARPER_PROVISIONAL. Later NBA checkpoints are underpowered with intervals spanning zero.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },
@@ -923,7 +923,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Not resolved on the data available. On MLB pregame total-runs the paired CRPS delta versus the market is -0.0523 (95% CI [-0.1657, 0.0482], n=300), verdict UNDERPOWERED. No difference is established either way.",
+    "answer": "Not resolved on the data available. On MLB pregame total-runs the paired model-minus-market CRPS delta is +0.0523 (95% CI [-0.0482, +0.1657], n=300; negative would mean the model's error is lower), verdict UNDERPOWERED. No difference is established either way.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },

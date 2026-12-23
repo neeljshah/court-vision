@@ -219,7 +219,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The one measured calibration win is in-game conditioning: fusing the pregame rating prior with the realized mid-game state sharpens the win-probability forecaster, moving Brier from 0.209 to 0.159 for NBA and 0.241 to 0.126 for MLB on real out-of-sample corpora. It is labeled calibration because a live market source sees the score too.",
+    "answer": "The one measured calibration win is in-game conditioning: fusing the pregame rating prior with the realized mid-game state sharpens the win-probability forecaster, moving Brier from 0.209 to 0.159 for NBA and 0.241 to 0.126 for MLB on real out-of-sample corpora. The gain is measured against a static pregame prior, not against the market. In the published in-game win-probability comparisons for MLB and international soccer, the market price is sharper than the model.",
     "source_artifact": "docs/JOB_EVIDENCE_PACKET.md",
     "as_of": "2026-07-23"
    },
@@ -792,7 +792,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Mostly no. Across 17 cross-sport rows, most are underpowered or market-sharper -- for example NBA end-of-first-quarter win-probability has a paired delta of -0.0084, flagged market-sharper and still provisional. The only model-sharper rows are late-inning MLB total-runs, and even those are labeled provisional pending more data. Every row is reported as-is. Some underpowered rows have confidence intervals that exclude zero.",
+    "answer": "Mostly no. Across 17 cross-sport rows, most are underpowered or market-sharper -- for example NBA end-of-first-quarter win-probability has a model-minus-market delta of +0.0084, flagged market-sharper and still provisional. The only model-sharper rows are late-inning MLB total-runs, and even those are labeled provisional pending more data. Every row is reported as-is. Some underpowered rows have confidence intervals that exclude zero.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },

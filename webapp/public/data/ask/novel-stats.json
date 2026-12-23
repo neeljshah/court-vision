@@ -590,7 +590,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Market Foresight Premium (MFP) compares the closing reference forecast's excess Brier skill with one scoreboard-only model's skill relative to a naive baseline, per bit of reference uncertainty, at retrospective game-time checkpoints. A positive value describes this specific paired comparison; it does not show what a live in-game price knew at that time, isolate a causal information advantage, or establish a trading benefit. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "Market Foresight Premium (MFP) compares the in-game market price's excess Brier skill with one scoreboard-only model's skill relative to a naive baseline, per bit of market uncertainty, at retrospective game-time checkpoints. The price is the one recorded on the same in-game tick, not a closing reference. A positive value describes this specific paired comparison; it does not isolate a causal information advantage or establish a trading benefit. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -610,7 +610,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "At each retrospective checkpoint, market_skill = (naive Brier - closing reference Brier) / naive Brier and model_skill = (naive Brier - scoreboard-only-model Brier) / naive Brier. MFP = (market_skill - model_skill) / max(reference entropy in bits, 0.15). The 0.15-bit floor prevents a near-zero denominator. A checkpoint n counts observations, not games, and the comparison cannot separate reference information from model misspecification. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "At each retrospective checkpoint, market_skill = (naive Brier - market Brier) / naive Brier and model_skill = (naive Brier - scoreboard-only-model Brier) / naive Brier. MFP = (market_skill - model_skill) / max(market entropy in bits, 0.15). The market side is the price on the same in-game tick, not a closing reference. The 0.15-bit floor prevents a near-zero denominator. A checkpoint n counts observations, not games, and the comparison cannot separate market information from model misspecification. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -630,7 +630,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The closing reference forecast's MFP against the specific scoreboard-only model is non-monotonic across MLB checkpoints: 0.051 at inning 1 (n=3,589), 0.0159 at inning 9 (n=1,110), then 0.411 at checkpoint 10 (n=46, the thin extra-innings tail). The unweighted mean across 10 checkpoints is 0.1487. These n values count checkpoint observations, not games; the last value does not establish a rising trend or a live-price advantage. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "MFP compares the market price on the same in-game tick, not a closing reference, with the specific scoreboard-only model. It is non-monotonic across MLB checkpoints: 0.051 at inning 1 (n=3,589), 0.0159 at inning 9 (n=1,110), then 0.411 at checkpoint 10 (n=46, the thin extra-innings tail). The unweighted mean across 10 checkpoints is 0.1487. These n values count checkpoint observations, not games; the last value does not establish a rising trend. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -650,7 +650,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "For international soccer, the closing reference forecast's MFP against the scoreboard-only model is 0.6779 at kickoff (n=150) and 1.4861 at minute 90 (n=33), with an unweighted mean of 0.9225 over 19 checkpoints. The series is non-monotonic (1.7802 at minute 85, n=98). Counts are checkpoint observations, not games; the thin final row and retrospective closing reference do not establish a live-market trend. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "MFP compares the market price on the same in-game tick, not a closing reference, with the scoreboard-only model. For international soccer it is 0.6779 at kickoff (n=150) and 1.4861 at minute 90 (n=33), with an unweighted mean of 0.9225 over 19 checkpoints. The series is non-monotonic (1.7802 at minute 85, n=98). Counts are checkpoint observations, not games; the thin final row does not establish a trend. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -670,7 +670,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "This exhibit cannot identify a sport with the biggest causal in-game information advantage. Its closing reference forecast has a larger unweighted mean MFP against one scoreboard-only model in international soccer (0.9225 across 19 checkpoints) than MLB (0.1487 across 10), but the sports use 5-minute and inning checkpoints, different populations and one model per comparison. The reference is a closing forecast, not a contemporaneous in-game price; model misspecification also contributes. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "This exhibit cannot identify a sport with the biggest causal in-game information advantage. The in-game market price has a larger unweighted mean MFP against one scoreboard-only model in international soccer (0.9225 across 19 checkpoints) than MLB (0.1487 across 10), but the sports use 5-minute and inning checkpoints, different populations and one model per comparison. The market side is the price on the same in-game tick, not a closing reference; model misspecification also contributes. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -690,7 +690,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It may reflect model misspecification, information embedded in the closing reference forecast, or both. The comparison uses one specific scoreboard-only model, and MFP cannot isolate a cause. A high retrospective checkpoint value is not proof that a contemporaneous market knew more, that the model worsened during play, or that a trade had a trading benefit. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "It may reflect model misspecification, information in the in-game market price, or both. The comparison uses one specific scoreboard-only model, and MFP cannot isolate a cause. The price is the one on the same in-game tick, not a closing reference. A high checkpoint value is not proof that the market knew more, that the model worsened during play, or that a trade had a trading benefit. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -710,7 +710,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The source grades MFP INCREMENTAL and cites a Kalshi/NBA paired model/reference/naive Brier instrument and Shannon entropy as prior components; the citation is the source's attribution, not an independent literature verification. Only the skill-gap-per-bit combination is claimed as the contribution. This retrospective closing reference comparison is not a first-ever in-game market discovery. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "The source grades MFP INCREMENTAL and cites a Kalshi/NBA paired model/reference/naive Brier instrument and Shannon entropy as prior components; the citation is the source's attribution, not an independent literature verification. Only the skill-gap-per-bit combination is claimed as the contribution. This retrospective comparison uses in-game prices, not a closing reference, and is not a first-ever in-game market discovery. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -730,7 +730,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Against the naive Brier baseline, the specific scoreboard-only model's MLB skill by checkpoint 1-10 is -0.0154, -0.0805, -0.0406, -0.0951, +0.0350, +0.0648, +0.1612, +0.3574, +0.5474, -0.0631. It is positive at checkpoints 5-9; checkpoint 10 has only 46 observations, not 46 games. These retrospective rows pair the model with a closing reference forecast and do not show a steadily degrading live model. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "Against the naive Brier baseline, the specific scoreboard-only model's MLB skill by checkpoint 1-10 is -0.0154, -0.0805, -0.0406, -0.0951, +0.0350, +0.0648, +0.1612, +0.3574, +0.5474, -0.0631. It is positive at checkpoints 5-9; checkpoint 10 has only 46 observations, not 46 games. These retrospective rows pair the model with the market price on the same in-game tick, not a closing reference, and do not show a steadily degrading model. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -1169,7 +1169,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "They do not support one hardest-to-read ranking. LCF measures when a selected score gap became permanent in the measured games: MLB 0.7368 at 3 runs (97/174) and international soccer 0.5994 at 1 goal (12/26). MFP instead compares a closing reference forecast with one scoreboard-only model at retrospective checkpoints; their unweighted means are 0.1487 for MLB and 0.9225 for soccer. Different outcomes, populations, thresholds and clocks prevent a shared ranking, and neither statistic establishes a live information advantage. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "They do not support one hardest-to-read ranking. LCF measures when a selected score gap became permanent in the measured games: MLB 0.7368 at 3 runs (97/174) and international soccer 0.5994 at 1 goal (12/26). MFP instead compares the in-game market price with one scoreboard-only model at retrospective checkpoints; their unweighted means are 0.1487 for MLB and 0.9225 for soccer. Different outcomes, populations, thresholds and clocks prevent a shared ranking, and neither statistic establishes an information advantage. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_live_clock_fraction.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_live_clock_fraction",

@@ -49,7 +49,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "In 3 of 17 head-to-head checkpoints, all of them MLB late-inning run-totals: end of inning 6 (paired delta 0.6392, n=54), inning 7 (0.7327, n=55) and inning 8 (1.4201, n=49). Every one is flagged MODEL_SHARPER_PROVISIONAL on small samples. Most other rows are underpowered or favor the market.",
+    "answer": "In 3 of 17 head-to-head checkpoints, all of them MLB late-inning run-totals: end of inning 6 (paired model-minus-market delta -0.6392, n=54), inning 7 (-0.7327, n=55) and inning 8 (-1.4201, n=49). Negative means the model's error is lower. Every one is flagged MODEL_SHARPER_PROVISIONAL on small samples. Most other rows are underpowered or favor the market.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },
@@ -869,7 +869,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "In-game conditioning. Fusing the pregame rating prior with the realized mid-game state sharpens win-probability calibration (NBA Brier 0.209 to 0.159, MLB 0.241 to 0.126) on real out-of-sample corpora. A live market source sees the same score, so this is reported as a calibration result.",
+    "answer": "In-game conditioning. Fusing the pregame rating prior with the realized mid-game state sharpens win-probability calibration (NBA Brier 0.209 to 0.159, MLB 0.241 to 0.126) on real out-of-sample corpora. The gain is measured against a static pregame prior, not against the market. In the published in-game win-probability comparisons for MLB and international soccer, the market price is sharper than the model.",
     "source_artifact": "docs/INGAME_PROOF.md",
     "as_of": "unknown"
    },
@@ -889,7 +889,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "No, the market is sharper. At end-of-Q1 the paired model-minus-market Brier delta is -0.0084 (95% CI [-0.0161, -0.0008], n=1,592), verdict MARKET_SHARPER_PROVISIONAL. Later NBA checkpoints are underpowered with intervals spanning zero.",
+    "answer": "No, the market is sharper. At end-of-Q1 the paired model-minus-market Brier delta is +0.0084 (95% CI [+0.0008, +0.0161], n=1,592), verdict MARKET_SHARPER_PROVISIONAL. Later NBA checkpoints are underpowered with intervals spanning zero.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },
@@ -969,7 +969,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Not resolved on the data available. On MLB pregame total-runs the paired CRPS delta versus the market is -0.0523 (95% CI [-0.1657, 0.0482], n=300), verdict UNDERPOWERED. No difference is established either way.",
+    "answer": "Not resolved on the data available. On MLB pregame total-runs the paired model-minus-market CRPS delta is +0.0523 (95% CI [-0.0482, +0.1657], n=300; negative would mean the model's error is lower), verdict UNDERPOWERED. No difference is established either way.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },
@@ -1390,7 +1390,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "MFP cannot answer where a live in-game market knows the most. It compares a closing reference forecast with one scoreboard-only model at retrospective checkpoints. The unweighted mean MFP is 0.9225 across 19 international-soccer checkpoints versus 0.1487 across 10 MLB checkpoints; the final rows are 1.4861 (n=33) and 0.411 (n=46). Counts are checkpoint observations, not games, and different clocks, populations and model misspecification prevent a causal sport ranking. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "MFP cannot answer where the in-game market knows the most. It compares the market price recorded on the same in-game tick, not a closing reference, with one scoreboard-only model at retrospective checkpoints. The unweighted mean MFP is 0.9225 across 19 international-soccer checkpoints versus 0.1487 across 10 MLB checkpoints; the final rows are 1.4861 (n=33) and 0.411 (n=46). Counts are checkpoint observations, not games, and different clocks, populations and model misspecification prevent a causal sport ranking. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -1812,7 +1812,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "NBA is the only sport with a buildable reliability map, and it is very sharp: market ECE 0.0064 and market Brier 0.0739 across 1,593 games and 77 usable buckets. MLB, soccer and tennis come back not_buildable under the same floors, so no cross-sport ranking is available -- the honest answer is one data point, not a leaderboard.",
+    "answer": "NBA is the only sport with a buildable reliability map: market ECE 0.0064 and market Brier 0.0739 across 1,593 games and 77 usable buckets. About half of the NBA ticks in the source corpus (244,183 of 465,249) were recorded after the final buzzer, when price and outcome are both near 0 or 1, so these figures look better than they would on live ticks alone (docs/evidence/harness/S148_live_requote_2026-09-03.md). MLB, soccer and tennis come back not_buildable under the same floors, so no cross-sport ranking is available -- the honest answer is one data point, not a leaderboard.",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -1892,7 +1892,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The paired CRPS delta grows through the game -- 0.4499 at inning 3 (n=20), 0.8555 at inning 5 (n=26), 0.9583 at inning 6 (n=22), 1.066 at inning 7 (n=21) and 1.794 at inning 8 (n=21) -- but every one of those rows is labeled UNDERPOWERED. Sample sizes in the low twenties cannot carry a comparison, which is why no verdict is drawn from them.",
+    "answer": "The paired model-minus-market CRPS delta moves further below zero through the game: -0.4499 at inning 3 (n=20), -0.8555 at inning 5 (n=26), -0.9583 at inning 6 (n=22), -1.066 at inning 7 (n=21) and -1.794 at inning 8 (n=21). Negative means the model's error is lower, but every one of those rows is labeled UNDERPOWERED. Sample sizes in the low twenties cannot carry a comparison, which is why no verdict is drawn from them.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },
@@ -1912,7 +1912,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The market is measurably sharper at the first checkpoint and the rest are noise. End of Q1 gives a paired delta of -0.0084 with a 95% CI of [-0.0161, -0.0008] over 1,592 games, labeled MARKET_SHARPER_PROVISIONAL; halftime (-0.004), end of Q3 (+0.0011) and the final five minutes (+0.0019) all carry CIs spanning zero and are labeled UNDERPOWERED.",
+    "answer": "The market is measurably sharper at the first checkpoint and the rest are noise. End of Q1 gives a model-minus-market delta of +0.0084 with a 95% CI of [+0.0008, +0.0161] over 1,592 games, labeled MARKET_SHARPER_PROVISIONAL; halftime (+0.0040), end of Q3 (-0.0011) and the final five minutes (-0.0019) all carry CIs spanning zero and are labeled UNDERPOWERED.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },
@@ -2233,7 +2233,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The MFP exhibit records closing reference forecast entropy at retrospective checkpoints, not a path of contemporaneous live prices. In MLB it is 0.9553 bits at inning 1, 0.4589 at inning 9, then 0.8488 in the thin checkpoint-10 extra-innings tail (n=46). International soccer records 0.8152 bits at kickoff and 0.3970 at minute 90 (n=33). Each n counts checkpoint observations, not games. The rows are different populations and clocks, so this does not establish a smooth within-game convergence rate or a cross-sport decisiveness ranking. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "The MFP exhibit records the entropy of in-game market prices at retrospective checkpoints. The prices come from the same ticks as the model forecasts, not from a closing reference. In MLB it is 0.9553 bits at inning 1, 0.4589 at inning 9, then 0.8488 in the thin checkpoint-10 extra-innings tail (n=46). International soccer records 0.8152 bits at kickoff and 0.3970 at minute 90 (n=33). Each n counts checkpoint observations, not games. The rows are different populations and clocks, so this does not establish a smooth within-game convergence rate or a cross-sport decisiveness ranking. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -2254,7 +2254,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "For the specific scoreboard-only model, MLB skill relative to a naive Brier baseline is -0.0154 at checkpoint 1 (n=3,589), +0.5474 at checkpoint 9 (n=1,110), and -0.0631 in the extra-innings checkpoint 10 (n=46). International soccer is -0.0643 at kickoff (n=150) and -0.8324 at minute 90 (n=33). Each n counts checkpoint observations, not games. These are different checkpoint populations, not a monotonic within-game degradation; the comparison uses a closing reference forecast and cannot diagnose a live information loss. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "For the specific scoreboard-only model, MLB skill relative to a naive Brier baseline is -0.0154 at checkpoint 1 (n=3,589), +0.5474 at checkpoint 9 (n=1,110), and -0.0631 in the extra-innings checkpoint 10 (n=46). International soccer is -0.0643 at kickoff (n=150) and -0.8324 at minute 90 (n=33). Each n counts checkpoint observations, not games. These are different checkpoint populations, not a monotonic within-game degradation; the comparison uses the market price on the same in-game tick, not a closing reference, and cannot diagnose a cause. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -2315,7 +2315,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "In this retrospective paired instrument, the closing reference forecast has higher normalized Brier skill than one scoreboard-only model at every reported MLB and international-soccer checkpoint: MFP stays positive (MLB 0.0159-0.4110; soccer 0.6779-1.7802). That does not compare the score with a contemporaneous in-game price, isolate causal information, or establish a tradable advantage. Checkpoint observations are not game counts. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "In this retrospective paired instrument, the in-game market price has higher normalized Brier skill than one scoreboard-only model at every reported MLB and international-soccer checkpoint: MFP stays positive (MLB 0.0159-0.4110; soccer 0.6779-1.7802). The price comes from the same in-game tick as the model forecast, not from a closing reference. The comparison does not isolate causal information or establish a tradable advantage. Checkpoint observations are not game counts. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -2336,7 +2336,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "NBA for market structure: it is the only sport with a buildable reliability map in the cross-sport structure module (1,593 games, 77 buckets, market ECE 0.0064). MLB and soccer come back not_buildable under the same floors and tennis has no reliability map at all, so this module does not rank trust across the other sports.",
+    "answer": "NBA for market structure: it is the only sport with a buildable reliability map in the cross-sport structure module (1,593 games, 77 buckets, market ECE 0.0064). About half of the NBA ticks in the source corpus (244,183 of 465,249) were recorded after the final buzzer, when price and outcome are both near 0 or 1, so these figures look better than they would on live ticks alone (docs/evidence/harness/S148_live_requote_2026-09-03.md). MLB and soccer come back not_buildable under the same floors and tennis has no reliability map at all, so this module does not rank trust across the other sports.",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -3394,7 +3394,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Six committed aggregates assembled behind the forecaster page: walk-forward win-probability results, state-conditioned calibration, the Murphy decomposition, calibration stability, Brier skill scores and the cross-sport scoreboard. The manifest also names what it could not include -- two uncommitted in-game grade-join caches -- rather than quietly citing them.",
+    "answer": "Six committed aggregates listed in one manifest: walk-forward win-probability results, state-conditioned calibration, the Murphy decomposition, calibration stability, Brier skill scores and the cross-sport scoreboard. The /analytics/forecaster page does not show them; it reads a separate comparison file. The manifest also names what it could not include -- two uncommitted in-game grade-join caches -- rather than quietly citing them.",
     "source_artifact": "webapp/public/data/showcase/forecaster/manifest.json",
     "as_of": "2026-07-23"
    },
@@ -3634,7 +3634,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Through dedicated modules that re-score the same forecaster across time slices -- calibration_over_time and calibration_stability, both included in the forecaster proof pack (the pack manifest is dated 2026-07-23; the current calibration_stability snapshot is dated 2026-09-16). Stability is treated as a separate question from average calibration, because a model can be well-calibrated on average and badly calibrated in every individual period.",
+    "answer": "Through dedicated modules that re-score the same forecaster across time slices -- calibration_over_time and calibration_stability. The second is also in the forecaster proof pack (the pack manifest is dated 2026-07-23; the current calibration_stability snapshot is dated 2026-09-16). Stability is treated as a separate question from average calibration, because a model can be well-calibrated on average and badly calibrated in every individual period.",
     "source_artifact": "webapp/public/data/showcase/forecaster/manifest.json",
     "as_of": "2026-07-23"
    },
@@ -5359,7 +5359,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Market Foresight Premium (MFP) compares the closing reference forecast's excess Brier skill with one scoreboard-only model's skill relative to a naive baseline, per bit of reference uncertainty, at retrospective game-time checkpoints. A positive value describes this specific paired comparison; it does not show what a live in-game price knew at that time, isolate a causal information advantage, or establish a trading benefit. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "Market Foresight Premium (MFP) compares the in-game market price's excess Brier skill with one scoreboard-only model's skill relative to a naive baseline, per bit of market uncertainty, at retrospective game-time checkpoints. The price is the one recorded on the same in-game tick, not a closing reference. A positive value describes this specific paired comparison; it does not isolate a causal information advantage or establish a trading benefit. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -5380,7 +5380,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "At each retrospective checkpoint, market_skill = (naive Brier - closing reference Brier) / naive Brier and model_skill = (naive Brier - scoreboard-only-model Brier) / naive Brier. MFP = (market_skill - model_skill) / max(reference entropy in bits, 0.15). The 0.15-bit floor prevents a near-zero denominator. A checkpoint n counts observations, not games, and the comparison cannot separate reference information from model misspecification. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "At each retrospective checkpoint, market_skill = (naive Brier - market Brier) / naive Brier and model_skill = (naive Brier - scoreboard-only-model Brier) / naive Brier. MFP = (market_skill - model_skill) / max(market entropy in bits, 0.15). The market side is the price on the same in-game tick, not a closing reference. The 0.15-bit floor prevents a near-zero denominator. A checkpoint n counts observations, not games, and the comparison cannot separate market information from model misspecification. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -5401,7 +5401,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The closing reference forecast's MFP against the specific scoreboard-only model is non-monotonic across MLB checkpoints: 0.051 at inning 1 (n=3,589), 0.0159 at inning 9 (n=1,110), then 0.411 at checkpoint 10 (n=46, the thin extra-innings tail). The unweighted mean across 10 checkpoints is 0.1487. These n values count checkpoint observations, not games; the last value does not establish a rising trend or a live-price advantage. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "MFP compares the market price on the same in-game tick, not a closing reference, with the specific scoreboard-only model. It is non-monotonic across MLB checkpoints: 0.051 at inning 1 (n=3,589), 0.0159 at inning 9 (n=1,110), then 0.411 at checkpoint 10 (n=46, the thin extra-innings tail). The unweighted mean across 10 checkpoints is 0.1487. These n values count checkpoint observations, not games; the last value does not establish a rising trend. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -5422,7 +5422,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "For international soccer, the closing reference forecast's MFP against the scoreboard-only model is 0.6779 at kickoff (n=150) and 1.4861 at minute 90 (n=33), with an unweighted mean of 0.9225 over 19 checkpoints. The series is non-monotonic (1.7802 at minute 85, n=98). Counts are checkpoint observations, not games; the thin final row and retrospective closing reference do not establish a live-market trend. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "MFP compares the market price on the same in-game tick, not a closing reference, with the scoreboard-only model. For international soccer it is 0.6779 at kickoff (n=150) and 1.4861 at minute 90 (n=33), with an unweighted mean of 0.9225 over 19 checkpoints. The series is non-monotonic (1.7802 at minute 85, n=98). Counts are checkpoint observations, not games; the thin final row does not establish a trend. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -5443,7 +5443,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "This exhibit cannot identify a sport with the biggest causal in-game information advantage. Its closing reference forecast has a larger unweighted mean MFP against one scoreboard-only model in international soccer (0.9225 across 19 checkpoints) than MLB (0.1487 across 10), but the sports use 5-minute and inning checkpoints, different populations and one model per comparison. The reference is a closing forecast, not a contemporaneous in-game price; model misspecification also contributes. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "This exhibit cannot identify a sport with the biggest causal in-game information advantage. The in-game market price has a larger unweighted mean MFP against one scoreboard-only model in international soccer (0.9225 across 19 checkpoints) than MLB (0.1487 across 10), but the sports use 5-minute and inning checkpoints, different populations and one model per comparison. The market side is the price on the same in-game tick, not a closing reference; model misspecification also contributes. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -5464,7 +5464,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It may reflect model misspecification, information embedded in the closing reference forecast, or both. The comparison uses one specific scoreboard-only model, and MFP cannot isolate a cause. A high retrospective checkpoint value is not proof that a contemporaneous market knew more, that the model worsened during play, or that a trade had a trading benefit. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "It may reflect model misspecification, information in the in-game market price, or both. The comparison uses one specific scoreboard-only model, and MFP cannot isolate a cause. The price is the one on the same in-game tick, not a closing reference. A high checkpoint value is not proof that the market knew more, that the model worsened during play, or that a trade had a trading benefit. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -5485,7 +5485,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The source grades MFP INCREMENTAL and cites a Kalshi/NBA paired model/reference/naive Brier instrument and Shannon entropy as prior components; the citation is the source's attribution, not an independent literature verification. Only the skill-gap-per-bit combination is claimed as the contribution. This retrospective closing reference comparison is not a first-ever in-game market discovery. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "The source grades MFP INCREMENTAL and cites a Kalshi/NBA paired model/reference/naive Brier instrument and Shannon entropy as prior components; the citation is the source's attribution, not an independent literature verification. Only the skill-gap-per-bit combination is claimed as the contribution. This retrospective comparison uses in-game prices, not a closing reference, and is not a first-ever in-game market discovery. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -5506,7 +5506,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Against the naive Brier baseline, the specific scoreboard-only model's MLB skill by checkpoint 1-10 is -0.0154, -0.0805, -0.0406, -0.0951, +0.0350, +0.0648, +0.1612, +0.3574, +0.5474, -0.0631. It is positive at checkpoints 5-9; checkpoint 10 has only 46 observations, not 46 games. These retrospective rows pair the model with a closing reference forecast and do not show a steadily degrading live model. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "Against the naive Brier baseline, the specific scoreboard-only model's MLB skill by checkpoint 1-10 is -0.0154, -0.0805, -0.0406, -0.0951, +0.0350, +0.0648, +0.1612, +0.3574, +0.5474, -0.0631. It is positive at checkpoints 5-9; checkpoint 10 has only 46 observations, not 46 games. These retrospective rows pair the model with the market price on the same in-game tick, not a closing reference, and do not show a steadily degrading model. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -5968,7 +5968,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "They do not support one hardest-to-read ranking. LCF measures when a selected score gap became permanent in the measured games: MLB 0.7368 at 3 runs (97/174) and international soccer 0.5994 at 1 goal (12/26). MFP instead compares a closing reference forecast with one scoreboard-only model at retrospective checkpoints; their unweighted means are 0.1487 for MLB and 0.9225 for soccer. Different outcomes, populations, thresholds and clocks prevent a shared ranking, and neither statistic establishes a live information advantage. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "They do not support one hardest-to-read ranking. LCF measures when a selected score gap became permanent in the measured games: MLB 0.7368 at 3 runs (97/174) and international soccer 0.5994 at 1 goal (12/26). MFP instead compares the in-game market price with one scoreboard-only model at retrospective checkpoints; their unweighted means are 0.1487 for MLB and 0.9225 for soccer. Different outcomes, populations, thresholds and clocks prevent a shared ranking, and neither statistic establishes an information advantage. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_live_clock_fraction.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_live_clock_fraction",
@@ -7381,7 +7381,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Five surfaces. /analytics/forecaster is the calibration proof for the prediction engine; /analytics/the-loop shows how a claim is proposed, tested and killed; /analytics/browse opens all 77 analysis modules; /analytics/players opens 1,549 entity cards across seven packs; and /analytics/explainers is the plain-language layer. The retraction record sits at /evidence/retractions/.",
+    "answer": "Five surfaces. /analytics/forecaster compares pregame-only, score-only and combined in-game forecasts for NBA and MLB; /analytics/the-loop shows how a claim is proposed, tested and killed; /analytics/browse opens all 77 analysis modules; /analytics/players opens 1,549 entity cards across seven packs; and /analytics/explainers is the plain-language layer. The retraction record sits at /evidence/retractions/.",
     "source_artifact": "webapp/public/data/showcase/site_manifest.json",
     "as_of": "unknown"
    },
@@ -7400,9 +7400,9 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Start at /analytics/forecaster if you want to know whether the predictions are any good, or /analytics/the-loop if you want to know how the system decides what to believe. Both are short, both end in a number you can trace to a committed artifact, and both are honest about where the model loses.",
-    "source_artifact": "webapp/public/data/showcase/forecaster/manifest.json",
-    "as_of": "2026-07-23"
+    "answer": "Start at /analytics/calibration if you want to know whether the predictions are any good; it shows the model trailing the market in-game. Go to /analytics/the-loop if you want to know how the system decides what to believe.",
+    "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
+    "as_of": "unknown"
    },
    "tags": [
     "tour",
@@ -7419,8 +7419,8 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/forecaster assembles six committed aggregates: walk-forward win-probability results, state-conditioned calibration, the Murphy decomposition, calibration stability, Brier skill scores, and the cross-sport scoreboard. Open the page to inspect each published measurement, its support and uncertainty where reported, and its linked source. The manifest is dated 2026-07-23; individual exhibits may have their own dates and limits.",
-    "source_artifact": "webapp/public/data/showcase/forecaster/manifest.json",
+    "answer": "/analytics/forecaster shows one in-game comparison for NBA and MLB: a pregame-only forecast, a score-only forecast and the two combined, each with its Brier score, recorded 2026-07-23. It compares our own forecasts with each other, not with the market. /analytics/calibration has the market comparison.",
+    "source_artifact": "webapp/public/data/forecaster/forecaster-arms.json",
     "as_of": "2026-07-23"
    },
    "tags": [
@@ -7700,7 +7700,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/blowout_dynamics finds the point of no return from the score path alone, and /analytics/m/comeback_atlas catalogs the comebacks themselves. The market-side companion is /analytics/m/xsport_structure, where NBA favorites past a 0.85 in-game price hold 98.54% of the time across 5,578 games.",
+    "answer": "/analytics/m/blowout_dynamics finds the point of no return from the score path alone, and /analytics/m/comeback_atlas catalogs the comebacks themselves. The market-side companion is /analytics/m/xsport_structure, where NBA favorites past a 0.85 in-game price held on 98.54% of recorded ticks. About half of the NBA ticks in that corpus were recorded after the final buzzer, so the share looks better than it would on live ticks alone.",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -7820,7 +7820,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/explainers/how-a-possession-simulator-thinks is the plain-language walkthrough of how possession-level simulation produces a distribution rather than a single number. The scored output of that machinery is what /analytics/forecaster grades.",
+    "answer": "/analytics/explainers/how-a-possession-simulator-thinks is the plain-language walkthrough of how possession-level simulation produces a distribution rather than a single number. This site does not publish a graded score for the simulator on /analytics/forecaster; that page compares rating-based and score-based win probabilities.",
     "source_artifact": "webapp/public/data/explainers/explainers.json",
     "as_of": "unknown"
    },
@@ -8019,7 +8019,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Explore /analytics/m/info_arrival_curve for paired model, closing reference and naive Brier at game-time checkpoints, /analytics/m/market_convergence for reference entropy, and /analytics/m/novel_market_foresight_premium for their per-bit comparison. MFP compares a closing reference forecast with one scoreboard-only model retrospectively; it does not trace information reaching a live in-game price. MLB's current MFP path is non-monotonic. Published snapshot dated 2026-09-17; the observation window is not published.",
+    "answer": "Explore /analytics/m/info_arrival_curve for paired model, market and naive Brier at game-time checkpoints, /analytics/m/market_convergence for market entropy, and /analytics/m/novel_market_foresight_premium for their per-bit comparison. MFP compares the market price on the same in-game tick, not a closing reference, with one scoreboard-only model; it does not show why the two differ. MLB's current MFP path is non-monotonic. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
     "as_of": "unknown",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
@@ -8440,7 +8440,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The one measured calibration win is in-game conditioning: fusing the pregame rating prior with the realized mid-game state sharpens the win-probability forecaster, moving Brier from 0.209 to 0.159 for NBA and 0.241 to 0.126 for MLB on real out-of-sample corpora. It is labeled calibration because a live market source sees the score too.",
+    "answer": "The one measured calibration win is in-game conditioning: fusing the pregame rating prior with the realized mid-game state sharpens the win-probability forecaster, moving Brier from 0.209 to 0.159 for NBA and 0.241 to 0.126 for MLB on real out-of-sample corpora. The gain is measured against a static pregame prior, not against the market. In the published in-game win-probability comparisons for MLB and international soccer, the market price is sharper than the model.",
     "source_artifact": "docs/JOB_EVIDENCE_PACKET.md",
     "as_of": "2026-07-23"
    },
@@ -9043,7 +9043,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Mostly no. Across 17 cross-sport rows, most are underpowered or market-sharper -- for example NBA end-of-first-quarter win-probability has a paired delta of -0.0084, flagged market-sharper and still provisional. The only model-sharper rows are late-inning MLB total-runs, and even those are labeled provisional pending more data. Every row is reported as-is. Some underpowered rows have confidence intervals that exclude zero.",
+    "answer": "Mostly no. Across 17 cross-sport rows, most are underpowered or market-sharper -- for example NBA end-of-first-quarter win-probability has a model-minus-market delta of +0.0084, flagged market-sharper and still provisional. The only model-sharper rows are late-inning MLB total-runs, and even those are labeled provisional pending more data. Every row is reported as-is. Some underpowered rows have confidence intervals that exclude zero.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },
