@@ -1,7 +1,6 @@
 ---
 name: Reproduction attestation
 about: Report a pass or fail running REPRODUCE.md on your own machine
-labels: reproduction
 ---
 
 Ran [REPRODUCE.md](../../REPRODUCE.md)'s three commands on a fresh clone.
