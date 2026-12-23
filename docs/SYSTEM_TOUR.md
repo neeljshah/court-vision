@@ -92,9 +92,9 @@ the operator, not the visitor. Same artifacts, same honesty rails, denser presen
 
 ## Verify it, and use it with YOUR Claude
 
-The proof harness is the first thing to run: every analytics module carries its own `--check`
-self-verification and `check_all.py` runs all of them on a bare clone -- **77/77 PASS** in the
-committed report, committed artifacts only, no private data.
+The proof harness is the first thing to run: `check_all.py` runs each analytics module's `--check`
+self-verification on a bare clone -- **97 PASS, 0 FAIL, 14 without a check** in the
+[committed report](../scripts/platformkit/analytics_showcase/out/check_all_report.json), committed artifacts only, no private data.
 
 The private distribution also ships a working **MCP server** — clone it, connect it to Claude Code
 or Claude Desktop, and ask in plain English: scouting reports, comparables,
@@ -229,13 +229,15 @@ which is a few thousandths sharper on every row (the measured table is in
 and in [docs/MARKET_EFFICIENCY_PROOF.md](MARKET_EFFICIENCY_PROOF.md)). That is the expected
 honest outcome, not a failure.
 
-**In-game is different -- and honestly labelled.** Against the in-game *market*, the
-distributional (CRPS) checkpoint tests read slightly model-favorable at some late-game
-checkpoints but carry UNDERPOWERED / PROVISIONAL verdicts at today's sample sizes. Two things are
-explicitly **untested**: performance against instantly-updating live lines at real tick latency
+**In-game, the models trail the live market price where it was measured on paired ticks.** On MLB
+the model is BEHIND the Kalshi price (Brier 0.2377 vs 0.2067 over 227 games, on a corpus that later
+failed the project's join-integrity check; a cleaned re-run over 177 games gives +0.0170, 95% CI
+[0.0083, 0.0254], still BEHIND); soccer has not been re-established. Separate checkpoint tests
+against captured prices carry UNDERPOWERED / PROVISIONAL verdicts in both directions
+([EVIDENCE.md](../EVIDENCE.md) sections B and C). Two things are explicitly **untested**: performance against instantly-updating live lines at real tick latency
 (all comparisons use captured price series, not live execution), and forward paper
-excess-vs-close, which at n=36 settled is NOT SIGNIFICANT (CI includes zero). The *beatable*
-pockets the brain hunts are different in kind: **lazily-priced soft / DFS player props**, **live /
+excess-vs-close, which at n=36 settled is NOT SIGNIFICANT (CI includes zero). The
+pockets the project looks at are different in kind: **lazily-priced soft / DFS player props**, **live /
 in-game lag**, **stale lines on slow books**, **prediction-market vs sportsbook divergence**, and
 **correlated SGPs a coherent sim can price but a book misprices** -- and it *cuts* effort where it
 has proven there is no edge.
@@ -253,9 +255,10 @@ rank by EV -- and then **label it by evidence tier and prove it before trusting 
 
 A too-tight distribution would fabricate fake edges, so the brain calibrates dispersion (NB where
 counts are over-dispersed), demotes any stat it has *measured* to be weak, and ranks proven-stat
-edges above raw-EV blowups in unproven stats. The honest current state: in-game conditioning is
-calibration-proven 4/4 sports; goalkeeper Saves is calibration-proven; most prop candidates are
-HYPOTHESES awaiting CLV. **Paper-only; no dollar edge is claimed anywhere.** That discipline is
+edges above raw-EV blowups in unproven stats. The current state: in-game conditioning improves on
+a static pregame prior in 4 of 4 sports, which is a different test from the tier above, and it
+trails the live market price where that was measured (MLB; soccer has not been re-established).
+Prop candidates are HYPOTHESES awaiting CLV. **Paper-only; no dollar edge is claimed anywhere.** That discipline is
 the product -- an instrument that hunts edge *and* tells you, truthfully, which of its findings
 are real.
 
@@ -301,7 +304,8 @@ failing subsystem named (a stale scraper heartbeat, 8 census-drift entries), not
 decorative green.
 
 On top of the funnel sits an **answer-engine oracle**: a "what affects what" **effect
-graph** (555 nodes / 296 edges across NBA, MLB, soccer, and tennis) built entirely from
+graph** (555 nodes / 296 edges across NBA, MLB, soccer, and tennis; counted before a ledger
+repair that found 94 of the 296 edges were duplicates, and not recounted here) built entirely from
 rows the knowledge engine already adjudicated -- zero new statistics computed, only
 labeled and linked -- plus a **resolver registry** that maps every supported question
 type to exactly one deterministic source and REFUSES anything unregistered rather than
@@ -335,7 +339,7 @@ the candidate-REJECT table in [docs/MARKET_EFFICIENCY_PROOF.md](MARKET_EFFICIENC
 
 Verdict column relabelled from the 2026-09-24 recompute ([DM_RECOMPUTE_2026-09-24.md](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)).
 
-### In-game -- conditioning on the realized state beats the static pregame line. All 4 WIN.
+### In-game -- conditioning on the realized state improves on the static pregame prior in all 4 sports
 
 A live book also sees the state, so this is forecaster QUALITY, not a dollar edge.
 Source: a live `scripts.platformkit.ingame_scoreboard` run against the real tick corpora.
