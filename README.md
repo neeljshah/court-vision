@@ -47,7 +47,7 @@ The camera and shirt checks use frames and tracks picked at random, judged by a 
 
 [Football tracking page](https://neeljshah.github.io/court-vision/soccer-tracking/) | [Tracking plan by sport](https://neeljshah.github.io/court-vision/tracking/) | [Write-up](docs/FOOTBALL_TRACKING.md) | [Questions and answers](docs/FOOTBALL_TRACKING_QA.md)
 
-The plan is the same chain for each sport: football has a working sample, basketball is paused, and tennis and baseball are planned.
+The plan is the same chain for each sport: football has a working sample, the earlier basketball pipeline is paused and a new one has been started with no public result yet, and tennis and baseball are planned.
 
 [![CourtVision home: pregame verdict rows against the devigged close, the PAPER ONLY forward status, and what is not claimed](docs/img/analytics_home.png)](https://neeljshah.github.io/court-vision/)
 
@@ -62,8 +62,8 @@ artifact -> reproduce command).
 |---|---|---|
 | How does the pregame model compare with the devigged close? | NBA held-out Brier 0.1735 vs 0.1666 for the devigged close (n=372 scored, CI includes 0, underpowered); MLB moneyline and soccer O/U trail by 0.0039 and 0.0076 Brier with intervals excluding 0; totals and ATP trail by more (recomputed 2026-09-24) | TRAILS_CLOSE on MLB moneyline and soccer O/U; MATCHES_CLOSE (underpowered) on NBA; no row scores better than the close |
 | Does in-game state help? | vs a static pregame prior: NBA Brier 0.209 to 0.159, MLB 0.241 to 0.126 | sharper than static |
-| How does it compare with the live market? | NBA end-Q1: market sharper (n=1,592, as of 2026-07-22). Later checkpoints: underpowered. Kalshi paired ticks (2026-09-14): model behind | BEHIND on the Kalshi ticks; MARKET_SHARPER_PROVISIONAL at NBA end-Q1 -- and the page says so |
-| How many discovered signals shipped? | 0 of 60 candidate classes; 513 recorded reject / defer verdicts | the gate rejects, by design |
+| How does it compare with the live market? | NBA end-Q1: market sharper (n=1,592, as of 2026-07-22). Later checkpoints: underpowered. Kalshi paired ticks (2026-09-14): model behind on MLB (Brier 0.2377 vs 0.2067, 227 games) and soccer (0.2279 vs 0.1427, 51 games); both corpora later failed the project's own join check, after which the MLB verdict held on 178 games and soccer was not re-established | BEHIND on the Kalshi ticks; MARKET_SHARPER_PROVISIONAL at NBA end-Q1. One small retrospective MLB run-total check (49-55 games) reads the other way and is not treated as evidence of outperformance |
+| How many discovered signals shipped? | 0 of 60 candidate classes survived the multiplicity correction; the [reject ledger](https://neeljshah.github.io/court-vision/graveyard/) holds 628 reject rows across reruns, 68 distinct signals currently rejected (last reject row 2026-07-18) | the gate rejects, by design |
 | What got retracted? | six headline figures, each root-caused to a leak or a grading artifact by the project's own harnesses | [the retraction record](docs/evidence/retraction-story.md) |
 | Player-prop accuracy | PTS MAE 4.83, REB 1.92, AST 1.39 on a 20,354-row chronological holdout (re-measured 2026-07-20) | accuracy only |
 
@@ -84,15 +84,15 @@ map is **[docs/CAPABILITIES.md](docs/CAPABILITIES.md)**.
 | Layer | Scale |
 |---|---|
 | Sports covered by one kernel + per-sport adapters | NBA, MLB, soccer, tennis |
-| Analytics site (public, static, CI-gated) | 29 research papers, 77 measurement modules, 17 findings (as of 2026-12-14), 10 interactive inspectors, 1,549 entity cards, 1,653 searchable records |
+| Analytics site (public, static, CI-gated) | 29 research papers, 77 measurement modules, 16 findings plus the retraction record (as of 2026-12-14), 10 interactive inspectors, 1,549 entity cards, 1,653 searchable records |
 | Intelligence layer between raw data and models | 151 files; a 291,625-pair player-vs-player matchup matrix; 1,249 player dossiers across 28 categories |
-| Signal discovery under a gate built to refute | 60 candidate signal classes, 0 shipped; 513 recorded reject / defer verdicts; 197 hypothesis-ledger rows (as of 2026-07-10) with every NULL kept ([the ledgers are public](domains/)) |
+| Signal discovery under a gate built to refute | 60 candidate signal classes, 0 shipped; 628 reject rows across reruns, 68 distinct signals currently rejected (last reject row 2026-07-18); 291 hypothesis-ledger rows in the published files (synced 2026-09-17) with every NULL kept ([the ledgers are public](domains/)) |
 | Fact-claims corpus | 103,048 generated claims, 101,864 re-verified from their declared source and formula |
 | Simulation | possession-level Monte Carlo where the negative teammate correlation emerges from a shared scoring pie instead of a hand-tuned matrix |
-| Engine (private repository, not runnable here) | FastAPI serving layer, about 99 routes across 12 routers ([API reference](docs/API.md), [capability map](docs/CAPABILITIES.md)), 9 long-running daemons under a watchdog, a 430-module codebase, about 7,400 tests; read access on request |
+| Engine (private repository, not runnable here) | FastAPI serving layer, about 99 routes across 12 routers ([API reference](docs/API.md), [capability map](docs/CAPABILITIES.md)), 9 long-running daemons under a watchdog, a 430-module codebase, about 7,400 tests (about 97-98% passing locally, with the failures documented); read access on request |
 | Football broadcast tracking (work sample, December 2026) | Own detector, tracker, team sorting, camera solve from the pitch lines, shirt-number reader and ball network, run on seven full Premier League broadcasts; position accuracy in metres not yet scored; [page](https://neeljshah.github.io/court-vision/soccer-tracking/) |
 | Basketball computer vision (paused) | An earlier pipeline that detected and tracked players, fitted the court lines and tried to identify players (YOLOv8n, SIFT homography, Kalman + Hungarian tracker, OSNet re-ID). Status: paused since 2026-09-17; the frozen audit accepted no game as coordinate-quality evidence, and tracked features carry no measured forecast lift. Code is in the private repository; the audit and design notes are [TRACKING.md](docs/TRACKING.md) and [CV_TRACKING.md](docs/CV_TRACKING.md) |
-| Execution | paper only, behind [six pre-registered go-live gates](docs/GO_LIVE_GATES.md); the order lifecycle has no reachable live path; a daily forward paper desk has run since 2026-10-06 (observed through 2026-10-22, as of 2026-10-23: 130 games served on in-game markets, night receipts under `docs/evidence/forward/`, every scored cell below its 30-game floor -- [forward record, packet section 5](docs/JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23)) |
+| Execution | paper only, behind [six pre-registered go-live gates](docs/GO_LIVE_GATES.md); the order lifecycle has no reachable live path; a forward paper desk started on 2026-10-06 and skips days when its host laptop is off (published record through 2026-10-22, as of 2026-10-23: 130 games served on in-game markets, night receipts under `docs/evidence/forward/`, every scored cell below its 30-game floor -- [forward record, packet section 5](docs/JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23)) |
 
 ## What is on the site
 
@@ -112,7 +112,7 @@ scrubbed and receipt-checked in CI before it ships. Page-by-page map, data linea
 ## Papers, model cards and the desk record
 
 - **[Pregame vs the close](docs/papers/PREGAME_VS_CLOSE_2026.md)** -- the pregame Brier comparison against the devigged close, with the 2026-09-24 recompute.
-- **[In-game vs the market](docs/papers/INGAME_VS_MARKET_2026.md)** -- Gate A-0, the cleaned MLB corpus, the six rejected Model 2.0 probe families and the staleness backstop: the model trails a fresh venue mid in every corpus.
+- **[In-game vs the market](docs/papers/INGAME_VS_MARKET_2026.md)** -- Gate A-0, the cleaned MLB corpus, six Model 2.0 probe families (three rejected, three with too few games to judge) and the staleness backstop: MLB trails the venue mid, and on no resolved cell was a model closer to the outcome than a fresh mid.
 - **[In-play capture latency](docs/papers/INPLAY_LATENCY_2026.md)** -- capture-leg latency recomputed from 20 committed nightly ledgers (no venue latency, no pricing claim).
 - **[Model cards](docs/evidence/model_cards/INDEX.json)** -- one card per forecaster the pages cite: intended and not-intended use, inputs, validation, measured performance with as-of dates, failure modes and the retraction record; `scripts/platformkit/eval_gate/model_card_check.py` fails on a missing card, field or hash.
 - **[Desk uptime](docs/evidence/DESK_UPTIME_2026-10-20.md)** -- how many scheduled nights the paper desk actually scored, from tracked receipts only.
@@ -129,9 +129,12 @@ python scripts/platformkit/analytics_showcase/check_all.py
 Each showcase module re-verifies its own committed artifact; **0 FAIL is the bar**. Details and
 scope limits: [REPRODUCE.md](REPRODUCE.md). Generated receipts, one row per measurement:
 [RECEIPTS.md](RECEIPTS.md).
-Audit trail of retractions and fixes: `git log -i --grep="retract\|revert" --oneline`
+
+Audit trail of retractions and fixes (needs the full history, a much larger download that the shallow
+clone above leaves out): `git fetch --unshallow`, then `git log -i --grep="retract\|revert" --oneline`.
+
 Five more cross-page checks (figure consistency, devig, fee schedule) are in the
-[desk brief, section 6](docs/QUANT_BRIEF.md); the methods are defined on [CLV_AND_MARKOUT.md](docs/CLV_AND_MARKOUT.md) and [KALSHI_NOTE.md](docs/KALSHI_NOTE.md).
+[desk brief, section 6](docs/QUANT_BRIEF.md) (three of them also need `pip install pytest`); the methods are defined on [CLV_AND_MARKOUT.md](docs/CLV_AND_MARKOUT.md) and [KALSHI_NOTE.md](docs/KALSHI_NOTE.md).
 
 ## How it is built
 
@@ -152,14 +155,15 @@ flowchart LR
   class D,S,M,E,P,X,L priv;
 ```
 
-Green is what this repository holds; grey runs in the private engine. The full capability map, layer by
+Green is published here; grey runs in the private engine, though some of its source (the validation gate and some execution modules) is readable in this repository. The full capability map, layer by
 layer with scale numbers, status and a public place to verify each one, is
 **[docs/CAPABILITIES.md](docs/CAPABILITIES.md)**.
 
 One calibrated win probability per sport anchors the moneyline, spread, total and the in-game
 reprice, so the markets are coherent reads off one engine rather than independent models that can
-disagree. A sport-blind [`kernel/`](kernel/) holds the validated machinery; each sport is an
-adapter. Candidate signals are proposed automatically and must survive walk-forward folds, a
+disagree. The design is a sport-blind kernel with one adapter per sport. Today [`kernel/`](kernel/) holds the
+configuration schemas, the conformance and golden-set kit and the proof metrics; its other packages are
+empty placeholders for code that has not been moved there yet. Candidate signals are proposed automatically and must survive walk-forward folds, a
 null-shuffle permutation control, ablation against the full model, and a multiple-comparisons
 correction before they ship. Most do not.
 
@@ -171,23 +175,24 @@ Longer reads: [ARCHITECTURE.md](ARCHITECTURE.md) -
 [the full system tour](docs/SYSTEM_TOUR.md) -
 [how the honesty gates work](docs/HONESTY_SYSTEM.md) -
 [how the agentic build pipeline works](docs/BUILT_WITH_CLAUDE.md) -
-[the MCP answer-engine interface](docs/MCP_QUICKSTART.md)
+[the MCP answer-engine interface](docs/MCP_QUICKSTART.md) (documentation only; the server is private)
 
 ## Repository map
 
 | Path | What is there |
 |---|---|
-| [EVIDENCE.md](EVIDENCE.md) | the claim-by-claim evidence index -- start here |
+| [EVIDENCE.md](EVIDENCE.md) | the claim-by-claim evidence index |
 | [docs/JOB_EVIDENCE_PACKET.md](docs/JOB_EVIDENCE_PACKET.md) | the adversarially audited account, including the retired-figures list |
 | [docs/evidence/](docs/evidence/) | per-claim pages, calibration artifacts, in-game and props gate results, written memos |
 | [webapp/](webapp/) | the analytics site (Next.js static export) and its published data |
 | [scripts/platformkit/analytics_showcase/](scripts/platformkit/analytics_showcase/) | the generators and committed artifacts behind the site |
 | [scripts/platformkit/eval_gate/](scripts/platformkit/eval_gate/) | walk-forward, leak guard, calibration, multiplicity correction |
-| [kernel/](kernel/) | sport-blind validated machinery |
+| [kernel/](kernel/) | sport-blind configuration schemas, conformance and golden-set kit, proof metrics; the other packages are empty placeholders |
 | [docs/INDEX.md](docs/INDEX.md) | the full documentation map |
 
 This repository is the public evidence surface. The production engine, sport adapters, API,
-operational tooling, bulk raw corpora, model artifacts and ledgers are kept in a private repository;
+operational tooling, bulk raw corpora, model artifacts and the working ledgers are kept in a private
+repository (the hypothesis ledgers under `domains/` are published);
 reviewers can request read access. What is public is chosen by one reviewed allowlist
 ([scripts/hooks/public_allowlist.txt](scripts/hooks/public_allowlist.txt)) that the push guard enforces.
 
