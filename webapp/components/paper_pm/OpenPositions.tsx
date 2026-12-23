@@ -187,6 +187,7 @@ export function OpenPositions({ rows, loading, error }: OpenPositionsProps) {
   return (
     <div
       className="flex flex-col gap-3"
+      role="group"
       data-testid="open-positions-panel"
       aria-label="Open paper positions"
     >
@@ -204,7 +205,7 @@ export function OpenPositions({ rows, loading, error }: OpenPositionsProps) {
         )}
       </p>
 
-      <ScrollArea className="h-[280px] w-full rounded-lg border border-border">
+      <ScrollArea aria-label="Open paper positions, scrollable" className="h-[280px] w-full rounded-lg border border-border">
         <table
           className="min-w-full text-left"
           aria-label="Open paper positions"

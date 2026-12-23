@@ -214,6 +214,7 @@ export function PaperTrailSettled({
     <div className="flex flex-col gap-4">
       {/* Tally strip */}
       <div
+        role="group"
         aria-label="Settled book tally"
         data-testid="settled-book-tally"
         className="grid grid-cols-2 gap-2 sm:grid-cols-4"
@@ -249,7 +250,7 @@ export function PaperTrailSettled({
             {tallyOverride?.nOpen ?? tally.nOpen} open.
           </p>
         )}
-        <ScrollArea className="h-[480px] w-full rounded-lg border border-border">
+        <ScrollArea aria-label="Settled paper book, scrollable" className="h-[480px] w-full rounded-lg border border-border">
           <table
             className="min-w-full text-left"
             aria-label="Settled paper book"
