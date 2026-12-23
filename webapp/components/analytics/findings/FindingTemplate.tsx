@@ -132,7 +132,7 @@ export function FindingTemplate({ slug, artifact, children }: { slug: string; ar
         </Block>
         <Block id="changelog" title="Change log">
           <ul style={{ margin: 0, paddingLeft: 20 }}>
-            <li><time className="mono">{artifactDay(a) ?? "date not published"}</time>: source artifact dated</li>
+            <li>Source artifact date: <time className="mono">{artifactDay(a) ?? "not published"}</time></li>
             <li><a href={`${REPO}/commits/master/${encodeURI(pagePath)}`}>page history on GitHub</a></li>
           </ul>
         </Block>

@@ -26,5 +26,6 @@ describe("VerdictFlipCases", () => {
     render(<VerdictFlipCases flips={flips} upstreamArtifact={anatomy.source_artifact} undatedRunCount={142} />);
     expect(screen.getByText("Steps are shown in source order; 142 runs have no recorded date.")).toBeInTheDocument();
     expect(screen.getAllByText("effect not published")).toHaveLength(2);
+    expect(screen.getByText("effect -1.213")).toBeInTheDocument();
   });
 });

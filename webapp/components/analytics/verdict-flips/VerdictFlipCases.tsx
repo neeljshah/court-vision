@@ -32,7 +32,7 @@ function labelFor(hypothesis: string): string {
 }
 
 function effectLabel(effect: number | null): string {
-  return effect === null ? "effect not published" : String(effect);
+  return effect === null ? "effect not published" : `effect ${effect}`;
 }
 
 export function VerdictFlipCases({

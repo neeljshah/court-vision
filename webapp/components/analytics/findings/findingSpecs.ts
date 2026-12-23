@@ -29,7 +29,7 @@ const claims = (a: R): R[] => ((a.groups ?? a.stories ?? []) as R[]).flatMap((g)
 const corporaOf = (a: R) => [...new Set(claims(a).map((c) => c.corpus).filter(Boolean))].join("; ") || "not recorded";
 const replicated = (a: R) => {
   const r = claims(a).filter((c) => c.verdict === "REPLICATED").length;
-  return r ? `${r} of ${claims(a).length} claims carry REPLICATED (two disjoint slices); the rest are single corpus.` : "single corpus";
+  return r ? `${r} of ${claims(a).length} claims carry REPLICATED (a second season or a separate slice of years); the rest are single corpus.` : "single corpus";
 };
 const SINGLE = "single corpus";
 /** What one row is in each mlb_shrinkage group (the artifact publishes only the key). */
@@ -163,11 +163,11 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
   },
   "nba-momentum": {
     title: "NBA momentum, tested",
-    claim: "Structure held, streaks did not. Fatigue, rest and clutch effects held in tested NBA hypotheses. Individual game-to-game carryover shapes came back null.",
+    claim: "Some effects held in our own tests and five came back null. Back-to-back and three-in-four scoring margins, clutch rotation and usage, timeouts and lineup continuity passed a local test. Rest-day difference, shooting efficiency on a back-to-back, teammates of a starter in foul trouble and starter minutes did not. No row here tests a hot-hand streak.",
     artifactId: "nba_momentum_tested",
     verdicts: (a) => claims(a).map((c) => c.verdict),
     n: (a) => `${fmt(claims(a).length)} tested claims; per-claim n in the tables`,
-    test: { gate: "leak-free effect test against an internal baseline (forward-claim scoreboard)", corpora: corporaOf, folds: "per claim, as recorded in the scoreboard" },
+    test: { gate: "local effect test on past data: a group comparison, correlation or regression for each claim (forward-claim scoreboard); no forecast is scored", corpora: corporaOf, folds: "per claim, as recorded in the scoreboard" },
     replication: replicated,
     inspector: { href: "/analytics/the-loop/", label: "forward-claim loop" },
     limitations: [
@@ -255,7 +255,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     artifactId: "tennis_grain_and_myths",
     verdicts: (a) => claims(a).map((c) => c.verdict),
     n: (a) => `${fmt(claims(a).length)} tested claims; per-claim n in the tables`,
-    test: { gate: "leak-free effect test against an internal baseline (forward-claim scoreboard)", corpora: corporaOf, folds: "per claim; some checked on split halves" },
+    test: { gate: "local effect test on past data: a group comparison, correlation or regression for each claim (forward-claim scoreboard); no forecast is scored", corpora: corporaOf, folds: "per claim; some checked on split halves" },
     replication: replicated,
     inspector: { href: "/analytics/the-loop/", label: "forward-claim loop" },
     limitations: [
@@ -266,11 +266,11 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
   },
   "verdict-flips": {
     title: "Verdict flips: when a claim changed status",
-    claim: "Several claim families changed verdict when they were re-tested; only one of the five published cases had a clearly larger sample at its last run. Each case lists its runs in the order the forward-claim scoreboard records them, and the scoreboard takes the last entry as the current status.",
+    claim: "Five claim families have runs with different verdicts, and only one of them is a re-test on a larger sample. In two cases the runs are separate seasons (2023, 2024 and 2025), and in two the same data was graded again. Each case lists its runs in the order the forward-claim scoreboard records them, and the scoreboard takes the last entry as the current status.",
     artifactId: "verdict_flip_anatomy",
     n: (a) => `${fmt(a.summary?.n_families)} claim families, ${fmt(a.dating_coverage?.n_history_rows_total)} history rows`,
     test: { gate: "descriptive: verdict history per claim family in ledger order", corpora: "forward-claim scoreboard", folds: "none" },
-    replication: "not applicable (a history of re-tests)",
+    replication: "not applicable (a history of runs)",
     inspector: { href: "/analytics/the-loop/", label: "forward-claim loop" },
     limitations: [
       "Sample and independence: families share corpora, so flips are not independent events.",
