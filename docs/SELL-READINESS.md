@@ -13,6 +13,11 @@ The trust moat is the discipline, not a number. "Honest no-edge / MARKET-EFFICIE
 is a first-class feature. The moment any copy implies a guaranteed $ edge, the moat
 collapses.
 
+> **Repository layout note.** This checklist describes the full private tree. `pyproject.toml`,
+> `requirements-predictor.txt`, `Dockerfile.predictor`, `predict_matchup` and several other files it names
+> are not in the public repository, so its commands do not all run on a public clone. What does
+> run here is in [REPRODUCE.md](../REPRODUCE.md).
+
 ---
 
 ## SELLABLE NOW (reproducible, offline, committed)
@@ -67,9 +72,9 @@ collapses.
 - [ ] **Odds-API key rotation** -- the the-odds-api key appeared in public git history;
       treat it as compromised and rotate it. See docs/SECURITY_REMEDIATION.md *(private repository)*
       ("ROTATE THE KEY").
-- [ ] **Public push** -- this package is committed LOCAL-ONLY. Pushing to a public /
-      buyer-facing origin is a deliberate human decision (and must follow the security
-      remediation first). Never auto-pushed.
+- [ ] **Public push** -- this page, the documentation and part of the code are now public in this
+      repository; the engine and bulk data stay private. Publishing the rest is a deliberate
+      human decision (and must follow the security remediation first).
 - [ ] **Git-history scrub / fresh clean repo** -- prior revisions still contain the
       gitignored betting data + key. Pick Option A (fresh clean repo, recommended),
       Option B (`git filter-repo` history rewrite), or Option C (private repo) from

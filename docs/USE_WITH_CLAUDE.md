@@ -1,5 +1,9 @@
 # Use CourtVision with Claude
 
+> **Repository layout note.** The data-pack installer, the MCP server and `requirements.txt` named
+> below are in the private repository, so steps 2 to 4 do not run on a public clone. Reviewers can
+> request read access. What does run here is in [REPRODUCE.md](../REPRODUCE.md).
+
 Run CourtVision's fail-closed sports-intelligence engine on your own machine and
 ask Claude questions against it -- no server, no account, one command. What you
 get is a **descriptive-intelligence snapshot**: validated claim families,
@@ -9,7 +13,7 @@ player/team profiles, and calibrated forecasts. It is a calibrated predictor,
 ## 1. Clone
 
 ```
-git clone https://github.com/neeljshah/court-vision.git
+git clone --depth 1 https://github.com/neeljshah/court-vision.git
 cd court-vision
 ```
 

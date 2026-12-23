@@ -1,6 +1,6 @@
 # CourtVision for a trading desk -- the one-page brief
 
-**Neel Shah** -- three years of data-science coursework at the University of Iowa -- [resume (PDF)](assets/NeelShahResume.pdf) -- [neeljshah22@gmail.com](mailto:neeljshah22@gmail.com) -- [GitHub](https://github.com/neeljshah/court-vision) -- [LinkedIn](https://linkedin.com/in/neeljshah22) -- [live analytics site](https://neeljshah.github.io/court-vision/analytics/)
+**Neel Shah** -- three years of data-science coursework at the University of Iowa -- [resume (PDF)](assets/NeelShahResume.pdf) -- [neeljshah22@gmail.com](mailto:neeljshah22@gmail.com) -- [GitHub](https://github.com/neeljshah/court-vision) -- [LinkedIn](https://linkedin.com/in/neeljshah22) -- [live analytics site](https://neeljshah.github.io/court-vision/)
 
 CourtVision is a calibrated pricing engine for NBA, MLB, soccer and tennis, built with walk-forward
 validation and paper-only execution controls. This page says, in desk terms, where the engine
@@ -177,7 +177,7 @@ re-run on 2026-10-20 on a fresh public clone (and on 2026-10-06 against a copy o
 | # | Command | Expected | What it checks |
 |---|---|---|---|
 | 1 | `python -m scripts.platformkit.eval_gate.claim_consistency --repo-root .` | `claim_consistency: 0 finding(s)`, exit 0 | every figure in [CANONICAL_FIGURES.json](evidence/CANONICAL_FIGURES.json) agrees across every tracked markdown page under docs/ (guide included) plus README and EVIDENCE; no retracted figure outside retraction framing |
-| 2 | `python -m pytest scripts/platformkit/eval_gate/test_claim_consistency.py -q` | `7 passed` | the gate covers the full page set and catches a changed interval, a changed verdict and the pre-correction wording, and each canonical figure matches its source memo |
+| 2 | `python -m pytest scripts/platformkit/eval_gate/test_claim_consistency.py -q` | `19 passed` | the gate covers the full page set and catches a changed interval, a changed verdict and the pre-correction wording, and each canonical figure matches its source memo |
 | 3 | `python -m pytest scripts/platformkit/eval_gate/test_dm_recompute_pregame.py -q` | `4 passed` | the game-clustered Diebold-Mariano recompute behind the pregame table, on fixtures (the real recompute reads private corpora; its printed rows are in the [recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)) |
 | 4 | `python -m pytest scripts/platformkit/eval_gate/test_shin.py -q` | `7 passed` | the Shin (1992) devig used for the NBA close |
 | 5 | `python -c "from scripts.platformkit.execution.venue_fees import fee_kalshi_maker as m, fee_kalshi_taker as t; print(m(10, 0.50), m(1, 0.50), t(10, 0.50))"` | `0.05 0.01 0.18` | the venue fee schedule in [KALSHI_NOTE.md](KALSHI_NOTE.md): rounding once per order, maker coefficient a quarter of the taker one |
