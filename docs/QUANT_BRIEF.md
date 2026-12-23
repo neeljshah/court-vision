@@ -99,7 +99,7 @@ not started). All numbers come from
 - **Nights:** 13 receipts, 4 COMPLETE (10-12, 10-16, 10-21, 10-22) and 9 PARTIAL. 10-13 and 10-14 lost
   their scoreboard at the 900 s step deadline, because the sealed scorer's refit grows with the history.
   The deadline was raised to 3,600 s (S824, 10-15) and no scoreboard step has been killed since, but no
-  fitted arm was trained on those nights, so those nights do not test the refit cost; the real fix (S825) landed on 2026-10-23, after the 10-20 rerun's scoreboard step took 2,783.9 s under the old scorer.
+  fitted arm was trained on those nights, so those nights do not test the refit cost; the real fix, a faster scorer (register row S825), landed on 2026-10-23, after the 10-20 rerun's scoreboard step took 2,783.9 s under the old scorer.
   Night 10-15 was not run. Night 10-20 had no scoreboard at that count: the checkout was a shallow clone (repaired
   10-22, S832); its rerun, later on 2026-10-23, is COMPLETE with every cell INSUFFICIENT. Games that finished while the desk was dark (no ticks) are unsettled
   and unscored (6 of 7 on 10-21, 3 of 3 on 10-22).
