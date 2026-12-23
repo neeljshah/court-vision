@@ -11,6 +11,7 @@ const data: LabData = {
   novel: [
     { stat_name: "Live Clock Fraction", abbrev: "LCF", module: "novel_live_clock_fraction", formula: "live clock / total", prior_art_verdict: "incremental", headline: "Published timing measurement." },
     { stat_name: "Clear card", abbrev: "CLR", module: "novel_line_half_life", formula: "clear formula", prior_art_verdict: "incremental", headline: "Clear measurement." },
+    { stat_name: "Overreaction card", abbrev: "OHG", module: "novel_overreaction_harvest_gap", formula: "gap formula", prior_art_verdict: "incremental", headline: "Superseded gap figure.", is_honest_null: true },
   ],
 };
 
@@ -27,5 +28,13 @@ describe("MeasurementLab novel integrity notices", () => {
     expect(notice).toHaveTextContent("revision 2");
     expect(notice.compareDocumentPosition(within(affected!).getByRole("heading", { name: "Live Clock Fraction" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(within(clear!).queryByRole("note", { name: /^Data integrity/ })).not.toBeInTheDocument();
+  });
+
+  it("marks a card awaiting recomposition as under review and withholds its superseded headline", () => {
+    render(<MeasurementLab data={data} />);
+    const card = screen.getByRole("heading", { name: "Overreaction card" }).closest("article");
+    expect(within(card!).getByText("Under review")).toBeInTheDocument();
+    expect(within(card!).queryByText("Honest null")).not.toBeInTheDocument();
+    expect(within(card!).queryByText("Superseded gap figure.")).not.toBeInTheDocument();
   });
 });

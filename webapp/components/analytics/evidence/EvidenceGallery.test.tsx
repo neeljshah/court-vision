@@ -25,7 +25,7 @@ describe("EvidenceGallery", () => {
 
   it("opens an accessible larger chart view and closes on Escape", async () => {
     render(<EvidenceGallery charts={charts} />);
-    const trigger = screen.getByRole("button", { name: "Open larger view of Alpha Archive" });
+    const trigger = screen.getByRole("button", { name: "View chart: Alpha Archive" });
     trigger.focus();
     fireEvent.click(trigger);
     expect(screen.getByRole("dialog", { name: "Alpha Archive" })).toBeInTheDocument();
@@ -53,7 +53,7 @@ describe("EvidenceGallery", () => {
     const card = screen.getByRole("article");
     expect(within(card).getByTestId("published-data-figure")).toHaveTextContent("Published team measurements.");
     expect(within(card).queryByRole("img")).not.toBeInTheDocument();
-    fireEvent.click(within(card).getByRole("button", { name: "Open larger view of Team states" }));
+    fireEvent.click(within(card).getByRole("button", { name: "View chart: Team states" }));
     expect(screen.getByRole("dialog", { name: "Team states" })).toHaveTextContent("Published team measurements.");
     expect(screen.getByRole("dialog").querySelector("img")).toBeNull();
   });
@@ -72,7 +72,7 @@ describe("EvidenceGallery", () => {
     expect(screen.getByRole("status")).toHaveTextContent("2 charts shown");
     fireEvent.change(selector, { target: { value: "under-review" } });
     expect(screen.getByRole("status")).toHaveTextContent("1 chart shown");
-    fireEvent.click(screen.getByRole("button", { name: "Open larger view of Novel Schedule Fatigue Tax" }));
+    fireEvent.click(screen.getByRole("button", { name: "View chart: Novel Schedule Fatigue Tax" }));
     const dialog = screen.getByRole("dialog", { name: "Novel Schedule Fatigue Tax" });
     expect(within(dialog).getByText("Under review")).toBeVisible();
     expect(within(dialog).getByText("As-of not stamped")).toBeInTheDocument();
