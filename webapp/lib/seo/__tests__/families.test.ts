@@ -37,7 +37,7 @@ describe("players", () => {
 });
 
 describe("m (modules)", () => {
-  it("leads with the one_line, carries status and as-of, and survives a long summary", () => {
+  it("leads with the one_line, carries the as-of, and survives a long summary", () => {
     const m = moduleMeta({ id: "blowout_dynamics", title: "Blowout Dynamics", summary: "x ".repeat(200), status: "partial", asOf: "2026-09-17", descriptive: true });
     const d = rails(m, "/analytics/m/blowout_dynamics/");
     expect(m.title).toBe("Blowout Dynamics");
@@ -46,10 +46,10 @@ describe("m (modules)", () => {
   });
   it("an empty one_line still yields a module-specific description", () => {
     const d = rails(moduleMeta({ id: "agent_fleet_history", title: "Agent Fleet History", summary: "", status: "ok", asOf: "2026-07-22" }), "/analytics/m/agent_fleet_history/");
-    expect(d).toBe("Analytics module Agent Fleet History: measured values with their source artifact, status ok. As of 2026-07-22.");
+    expect(d).toBe("Agent Fleet History. Analytics module with its measured values, limits and source artifact. As of 2026-07-22.");
     // ten manifest one_lines are just the flag "Descriptive only": that is a label, not a summary
     const f = rails(moduleMeta({ id: "nba_form_curves", title: "NBA Form Curves", summary: "Descriptive only", status: "ok" }), "/analytics/m/nba_form_curves/");
-    expect(f).toBe("Descriptive analytics module NBA Form Curves: measured values with their source artifact, status ok.");
+    expect(f).toBe("NBA Form Curves. Descriptive analytics module with its measured values, limits and source artifact.");
   });
 });
 
@@ -72,8 +72,10 @@ describe("papers", () => {
 
 describe("evidence claims", () => {
   it("prefers the lede, names the bucket, and flags a pending claim", () => {
-    const d = rails(claimMeta({ slug: "a-claim", title: "A claim -- and its subtitle", lede: "The lede.", claim: "The teaser.", bucket: "Calibration", status: "MEASURED" }), "/evidence/a-claim/");
-    expect(d).toBe("A claim: The lede. (Calibration.)");
+    const m = claimMeta({ slug: "a-claim", title: "A claim -- and its subtitle", lede: "The `lede`, *plain*.", claim: "The teaser.", bucket: "Calibration", status: "MEASURED" });
+    const d = rails(m, "/evidence/a-claim/");
+    expect(m.title).toBe("A claim -- Evidence");
+    expect(d).toBe("A claim: The lede, plain. (Calibration.)");
     const p = rails(claimMeta({ slug: "b", title: "B", claim: "Teaser only.", bucket: "", status: "VALIDATION_PENDING" }), "/evidence/b/");
     expect(p).toBe("Validation pending. B: Teaser only.");
   });

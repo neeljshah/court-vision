@@ -31,7 +31,7 @@ export function moduleMeta(m: ModuleInput): Metadata {
   const flag = /^descriptive[ _-]?only\.?$/i.test(raw); // a one_line that is only the flag, not a summary
   const summary = flag ? "" : raw;
   const lead = m.descriptive || flag ? "Descriptive analytics module" : "Analytics module";
-  const body = summary ? `${lead}: ${summary}` : `${lead} ${m.title}: measured values with their source artifact, status ${m.status || "not published"}.`;
+  const body = summary ? `${lead}: ${summary}${/[.!?]$/.test(summary) ? "" : "."}` : `${m.title}. ${lead} with its measured values, limits and source artifact.`;
   return pageMeta(`/analytics/m/${m.id}/`, { title: m.title, description: fitDescription(body, asOf(m.asOf)) });
 }
 
@@ -52,9 +52,9 @@ export type ClaimInput = { slug: string; title: string; lede?: string | null; cl
 /** /evidence/<claim>/ -- one evidence claim: its short title, then the lede (else the index teaser), then its bucket. */
 export function claimMeta(c: ClaimInput): Metadata {
   const short = c.title.split(" -- ")[0].trim();
-  const body = (c.lede || c.claim || "").trim() || "Evidence claim.";
+  const body = (c.lede || c.claim || "").replace(/[*`]/g, "").trim() || "Evidence claim.";
   const prefix = c.status === "VALIDATION_PENDING" ? "Validation pending. " : "";
-  return pageMeta(`/evidence/${c.slug}/`, { title: `Evidence / ${c.title}`, description: fitDescription(`${prefix}${short}: ${body}`, c.bucket ? ` (${c.bucket}.)` : "") });
+  return pageMeta(`/evidence/${c.slug}/`, { title: `${short} -- Evidence`, description: fitDescription(`${prefix}${short}: ${body}`, c.bucket ? ` (${c.bucket}.)` : "") });
 }
 
 export type FillInput = {

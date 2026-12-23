@@ -15,7 +15,7 @@ export const dynamic = "force-static";
 const ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || "https://neeljshah.github.io";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-// Section roots in nav order: Today, Desk, Calibration, Research, Evidence, About.
+// Section roots in nav order: Home, Desk, Calibration, Research, Evidence, About.
 const ROOTS = [
   "/", "/games",
   "/desk", "/desk/health", "/paper-trading",
@@ -40,9 +40,10 @@ function exists(route: string): boolean {
 /** Kept = not a redirect stub and not inside a retired dynamic family; /paper/<fill> pages are real, /paper is a stub. */
 const isKept = (h: string) => h.startsWith("/paper/") || resolveRedirect(h) === null;
 
-/** lastmod only from an artifact as_of; everything else omits it. */
+/** lastmod only from an artifact as_of; everything else omits it. /paper-trading also shows the desk
+ *  record, which is newer than the fills file, so it omits lastmod too. */
 function lastmod(h: string, f: ReturnType<typeof sitemapFamilies>): Date | undefined {
-  const v = h === "/paper-trading" || h.startsWith("/paper/") ? f.fillsAsOf : h.startsWith("/games/") ? f.gamesAsOf : undefined;
+  const v = h.startsWith("/paper/") ? f.fillsAsOf : h.startsWith("/games/") ? f.gamesAsOf : undefined;
   const d = v ? new Date(v) : undefined;
   return d && !isNaN(d.getTime()) ? d : undefined;
 }
