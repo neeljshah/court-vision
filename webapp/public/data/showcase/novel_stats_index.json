@@ -84,7 +84,7 @@
    "module": "novel_live_clock_fraction",
    "formula": "LCF = decided_clockfrac_median at the non-masked threshold whose decided_frac_of_games is closest to 0.50 (higher = contested later).",
    "prior_art_verdict": "INCREMENTAL_NOVEL",
-   "headline": "mlb stays contested later (LCF 0.737) than soccer_intl (LCF 0.599). (nba comeback-rate cross-check 0.0146)",
+   "headline": "Median share of the game clock gone when a lead was reached and then kept: MLB 0.737 at 3 or more runs (97 of 174 games), international soccer 0.599 at 1 or more goals (12 of 26 games). Lead sizes and clocks differ, so these do not rank the sports.",
    "edge_claimed": false,
    "source_artifacts": [
     "scripts/platformkit/analytics_showcase/out/blowout_dynamics.json",

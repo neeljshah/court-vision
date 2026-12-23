@@ -2,7 +2,7 @@
  "status": "ok",
  "sport": "tennis",
  "caveat": "CALIBRATION only (held-out Brier / Diebold-Mariano test) -- never a market advantage or money claim. vs_close comparison, if any, is stated explicitly per block.",
- "note": "tennis has a served live model but no ingame_grade_joined corpus locally -- this showcase surfaces the two REAL preregistered gate receipts that ARE present (pregame cross-corpus + ingame surface-context detail layer), not a recomputed ingame_grade summary.",
+ "note": "tennis has a served live model but no ingame_grade_joined corpus locally -- this showcase shows the two gate receipts that are present (pregame cross-corpus + ingame surface-context detail layer), not a recomputed ingame_grade summary.",
  "pregame_prior_cross_corpus": {
   "status": "ok",
   "source": "data/frontend/ingame/gate_tennis.json",

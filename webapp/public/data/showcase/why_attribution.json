@@ -2411,7 +2411,7 @@
    "min_support_n": 752
   }
  ],
- "verdict": "Largest calibrated win-prob drop: mlb mid(inn4-6):.8-1 -> late(inn7+):0-.2 = -0.8985 (min support n=1462). Any in-game move decomposes into the adjacent-time bucket transition it crossed.",
+ "verdict": "Largest negative gap in observed win rate between adjacent-time buckets: MLB, innings 4-6 at .8-1 against innings 7+ at 0-.2 = -0.8985 (min support n=1462). Each side is its own group of observations, so a difference is not a change measured within one game.",
  "plot_written": true,
  "as_of": "2026-09-17",
  "corpus": "data/cache/ingame_grade_joined/{mlb_segmented,soccer_intl_segmented}"

@@ -34,7 +34,7 @@
   {
    "id": "blowout_dynamics",
    "title": "Blowout Dynamics",
-   "one_line": "Per game, order score ticks by (game-clock, ts); a margin threshold's point of no return is the first tick from which |home_score-away_score| stays >= threshold to the end. Reads only the score path, not model/market prob.",
+   "one_line": "For each lead size, the first point in the game from which the margin stayed at or above it to the end. Uses only the score, not model or market probabilities.",
    "out_path": "scripts/platformkit/analytics_showcase/out/blowout_dynamics.json",
    "chart_path": "docs/img/blowout_dynamics.png",
    "status": "partial",
@@ -78,7 +78,7 @@
   {
    "id": "calibration_by_market_type",
    "title": "Calibration By Market Type",
-   "one_line": "Brier scored only for market types whose corpora carry resolved outcomes: mlb_moneyline: model Brier 0.1668 vs market 0.1510 (n=27351); soccer_match: model Brier 0.3325 vs market 0.1952 (n=4265). Unscorable market types (no resolved outc...",
+   "one_line": "Brier score by market type, only where outcomes were recorded. MLB moneyline: model 0.1668, market 0.1510 (n=27,351). International soccer match result: model 0.3325, market 0.1952 (n=4,265). Lower is better, so the market was closer in both. MLB totals have no recorded outcomes and are not scored.",
    "out_path": "scripts/platformkit/analytics_showcase/out/calibration_by_market_type.json",
    "chart_path": "docs/img/calibration_by_market_type.png",
    "status": "partial",
@@ -100,7 +100,7 @@
   {
    "id": "calibration_stability",
    "title": "Calibration Stability",
-   "one_line": "mlb/model: 3/10 eligible bins have a calibration-gap 95% CI that excludes 0; 7 within noise. mlb/market: 0/10 eligible bins have a calibration-gap 95% CI that excludes 0; 10 within noise. soccer_intl/model: 8/9 eligible bins have a calib...",
+   "one_line": "Probability bins whose calibration gap has a 95% interval that excludes zero. MLB: model 3 of 10, market 0 of 10. International soccer: model 8 of 9, market 7 of 9, on only 27 games, so read the soccer bins cautiously.",
    "out_path": "scripts/platformkit/analytics_showcase/out/calibration_stability.json",
    "chart_path": "docs/img/calibration_stability.png",
    "status": "partial",
@@ -111,7 +111,7 @@
   {
    "id": "cf_pace_variance",
    "title": "Pace and Variance, Counterfactual",
-   "one_line": "Pace is a real but MODEST variance lever: across the observed NBA pace range (~92-104) the same matchup's upset prob shifts by only a few points -- fewer possessions favor the underdog (sqrt(N) scaling), but the effect is small because r...",
+   "one_line": "A modeled counterfactual: across a pace range of 92 to 104 possessions, an 80% favorite's upset probability is 19.5% at the fastest pace and 20.9% at the slowest. Scoring margin and variance per possession are held fixed.",
    "out_path": "scripts/platformkit/analytics_showcase/out/cf_pace_variance.json",
    "chart_path": "docs/img/cf_pace_variance.png",
    "status": "ok",
@@ -144,7 +144,7 @@
   {
    "id": "comeback_atlas",
    "title": "Comeback Atlas",
-   "one_line": "NBA in-game model probability, market probability and observed win rate for each margin and time bucket.",
+   "one_line": "NBA in-game model probability, market probability and observed win rate for each margin and time bucket. The 0-2 minute and overtime cells are under review because they include ticks recorded after the final buzzer.",
    "out_path": "scripts/platformkit/analytics_showcase/out/comeback_atlas.json",
    "chart_path": "docs/img/comeback_atlas.png",
    "status": "ok",
@@ -166,7 +166,7 @@
   {
    "id": "ctx_lineup_proxy",
    "title": "Lineup Proxy",
-   "one_line": "team win rate with player ACTIVE vs MISSED, inside the player's own tenure window; Wald 95% CI on the win-rate difference. RAPM-free proxy.",
+   "one_line": "NBA team win rate with a player active and with him out, 2025-26, for 408 players. Other absences are not controlled for.",
    "out_path": "scripts/platformkit/analytics_showcase/out/ctx_lineup_proxy.json",
    "chart_path": "docs/img/ctx_lineup_proxy.png",
    "status": "ok",
@@ -188,7 +188,7 @@
   {
    "id": "ctx_team_states",
    "title": "Team Halftime States",
-   "one_line": "halftime margin & second-half margin per team-game from running pbp scores; split each team's games by led/trailed at half",
+   "one_line": "Halftime and second-half margins from 26 NBA games. No team has at least two games leading and two games trailing at half, so no team split is published.",
    "out_path": "scripts/platformkit/analytics_showcase/out/ctx_team_states.json",
    "chart_path": "docs/img/ctx_team_states.png",
    "status": "ok",
@@ -199,7 +199,7 @@
   {
    "id": "cv_tracking_stats",
    "title": "CV Tracking Stats",
-   "one_line": "volume/coverage stats only -- no accuracy/quality claims (MOT metrics unbenchmarked, see JOB_EVIDENCE_PACKET s4)",
+   "one_line": "How many feature rows, games and players the video tracker has produced: 17,254 rows across 241 games and 252 players. These are counts only; tracking accuracy has not been benchmarked.",
    "out_path": "scripts/platformkit/analytics_showcase/out/cv_tracking_stats.json",
    "chart_path": "docs/img/cv_tracking_stats.png",
    "status": "ok",
@@ -276,7 +276,7 @@
   {
    "id": "kernel_transfer",
    "title": "Kernel Transfer",
-   "one_line": "This table's only cross-sport-comparable number is the Murphy reliability component, for 2 of 4 sports where a market-side probability decomposition exists (mlb moneyline, soccer_intl moneyline). CRPS (mlb totals/margin), Brier-without-d...",
+   "one_line": "The only number in this table that can be compared across sports is the Murphy reliability component, for 2 of 4 sports (MLB and international soccer moneyline). In both, the model is less reliable than the market. The other rows are verdict text only.",
    "out_path": "scripts/platformkit/analytics_showcase/out/kernel_transfer.json",
    "chart_path": "docs/img/kernel_transfer.png",
    "status": "ok",
@@ -320,7 +320,7 @@
   {
    "id": "market_disagreement_profile",
    "title": "Market Disagreement Profile",
-   "one_line": "mlb: at largest disagreement (>=.10, n=8530), market usually right (model_closer_rate=0.199, model_brier=0.1778 vs market_brier=0.1298). soccer_intl: at largest disagreement (>=.10, n=2291), market usually right (model_closer_rate=0.105,...",
+   "one_line": "Where model and market differ by 0.10 or more, the market was usually closer to the outcome. MLB: the model was closer 19.9% of the time (n=8,530). International soccer: 10.5% of the time (n=2,291).",
    "out_path": "scripts/platformkit/analytics_showcase/out/market_disagreement_profile.json",
    "chart_path": "docs/img/market_disagreement_profile.png",
    "status": "ok",
@@ -331,7 +331,7 @@
   {
    "id": "market_favorite_longshot",
    "title": "Market Favorite Longshot",
-   "one_line": "Published market-source calibration shows MLB moneyline is essentially efficient, while tennis has only a mild favorite-longshot bias.",
+   "one_line": "Published market-source calibration shows no systematic pattern for MLB moneyline in these bins, while tennis has a mild favorite-longshot bias.",
    "out_path": "scripts/platformkit/analytics_showcase/out/market_favorite_longshot.json",
    "chart_path": null,
    "status": "ok",
@@ -364,7 +364,7 @@
   {
    "id": "mechanism_survival",
    "title": "Mechanism Survival",
-   "one_line": "Survival rate = share of TESTABLE hypotheses whose latest recorded verdict is CONFIRMED_LOCAL / CONFIRMED_LOCAL_incl_2026_OOS / REPLICATED. A NULL or REJECT is honest market-efficiency evidence.",
+   "one_line": "Survival rate = share of testable ledger rows recorded as confirmed or replicated. Repeat runs of one mechanism each count. A NULL or REJECT is honest market-efficiency evidence.",
    "out_path": "scripts/platformkit/analytics_showcase/out/mechanism_survival.json",
    "chart_path": "docs/img/mechanism_survival.png",
    "status": "ok",
@@ -375,7 +375,7 @@
   {
    "id": "micro_absorption",
    "title": "Micro Absorption",
-   "one_line": "pregame per-series consecutive-snapshot |devigged_prob| movement, bucketed by minutes-to-commence, from own scraped line_history",
+   "one_line": "How much pregame market probabilities moved between consecutive snapshots, grouped by time left before the start, from line snapshots captured 2026-06-18 to 2026-07-17.",
    "out_path": "scripts/platformkit/analytics_showcase/out/micro_absorption.json",
    "chart_path": "docs/img/micro_absorption.png",
    "status": "ok",
@@ -408,7 +408,7 @@
   {
    "id": "mlb_descriptive_leaderboards",
    "title": "MLB Descriptive Leaderboards",
-   "one_line": "Descriptive MLB Statcast-derived leaderboards (catcher/umpire out-of-zone strike rate, platoon on-base splits) for a fixed 2022-2023 corpus slice, shown beside two honest nulls -- an unstable park-factor read and a REJECTed umpire-totals...",
+   "one_line": "Descriptive MLB leaderboards from Statcast (catcher and umpire out-of-zone strike rate, platoon on-base splits) for a fixed 2022-2023 slice, shown beside two nulls: a park-factor read too sparse to publish and a rejected umpire-totals test.",
    "out_path": "scripts/platformkit/analytics_showcase/out/mlb_descriptive_leaderboards.json",
    "chart_path": null,
    "status": "ok",
@@ -441,7 +441,7 @@
   {
    "id": "murphy_decomposition",
    "title": "Murphy Decomposition",
-   "one_line": "mlb: model Brier 0.1668 is worse than market 0.1510 (gap=+0.0158); driven mainly by resolution (information, not fixable by recalibration) (reliability_gap=+0.0022, resolution_gap=-0.0149). soccer_intl: model Brier 0.3325 is worse than m...",
+   "one_line": "MLB: model Brier 0.1668 is worse than market 0.1510, mostly in the resolution component. International soccer: model Brier 0.3325 is worse than market 0.1952, mostly in the reliability component. The split does not show what causes either gap.",
    "out_path": "scripts/platformkit/analytics_showcase/out/murphy_decomposition.json",
    "chart_path": null,
    "status": "ok",
@@ -507,7 +507,7 @@
   {
    "id": "novel_line_half_life",
    "title": "Line Half-Life",
-   "one_line": "NBA completes half its pre-game line motion by 4.8h before the start; international soccer not until 2.7h before. Tennis and WNBA complete half more than 6h before the start.",
+   "one_line": "In price data captured from 2026-06-18 to 2026-07-17, not a full season, NBA lines completed half their pre-game movement by 4.8h before the start; international soccer not until 2.7h before. Tennis and WNBA complete half more than 6h before the start.",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_line_half_life.json",
    "chart_path": "docs/img/novel_line_half_life.png",
    "status": "ok",
@@ -518,7 +518,7 @@
   {
    "id": "novel_live_clock_fraction",
    "title": "Novel Live Clock Fraction",
-   "one_line": "mlb stays contested later (LCF 0.737) than soccer_intl (LCF 0.599). (nba comeback-rate cross-check 0.0146)",
+   "one_line": "Median share of the game clock gone when a lead was reached and then kept: MLB 0.737 at 3 or more runs (97 of 174 games), international soccer 0.599 at 1 or more goals (12 of 26 games). Lead sizes and clocks differ, so these do not rank the sports.",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_live_clock_fraction.json",
    "chart_path": "docs/img/novel_live_clock_fraction.png",
    "status": "ok",
@@ -562,7 +562,7 @@
   {
    "id": "novel_pitch_repeat_excess",
    "title": "Novel Pitch Repeat Excess",
-   "one_line": "Across 511,807 adjacent pitch pairs in the 2025 Statcast season a pitcher throws the same pitch type twice in a row 0.3533 of the time against the 0.3166 his own count-conditioned mix implies, an excess of 0.0367 (95 percent interval 0.0...",
+   "one_line": "Across 511,807 adjacent pitch pairs in the 2025 Statcast season a pitcher threw the same pitch type twice in a row 0.3533 of the time, against the 0.3166 his own mix at that count implies: an excess of 0.0367 (95 percent interval 0.0348 to 0.0385).",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_pitch_repeat_excess.json",
    "chart_path": null,
    "status": "ok",
@@ -573,7 +573,7 @@
   {
    "id": "novel_rest_asymmetry",
    "title": "Novel Rest Asymmetry",
-   "one_line": "Across 4793 NBA games the home win frequency rises from 0.4944 when the visitor is the better-rested side by two or more days (n=180) to 0.6409 when the home side is (n=259), a 0.1465 spread, while the two symmetric-congestion groups sho...",
+   "one_line": "Across 4,793 NBA games the home team won 0.4944 of the time when the visitor had two or more extra days of rest (n=180) and 0.6409 when the home side did (n=259). The pattern is not stable from season to season, and travel and opponent strength are not controlled for.",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_rest_asymmetry.json",
    "chart_path": null,
    "status": "ok",
@@ -583,7 +583,7 @@
   },
   {
    "id": "novel_schedule_fatigue_tax",
-   "title": "Schedule Fatigue Tax",
+   "title": "Back-to-Back Schedule Frequency",
    "one_line": "Under review: the published points-per-100 offensive-rating tax uses a scoring-margin receipt. Back-to-back counts and frequencies remain descriptive across 90 team-seasons.",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_schedule_fatigue_tax.json",
    "chart_path": "docs/img/novel_schedule_fatigue_tax.png",
@@ -595,7 +595,7 @@
   {
    "id": "novel_starter_rest_absorption",
    "title": "Novel Starter Rest Absorption",
-   "one_line": "Across 52078 MLB team-starts from 2010 to 2021 the starting pitcher's rotation day barely moves the win frequency: 0.5027 on four days rest (n=24333) against 0.5023 on five (n=18222) and 0.4999 on six or more (n=9014), a...",
+   "one_line": "A null result. Across 52,078 MLB team-starts from 2010 to 2021 the win frequency was 0.5027 on four days of rest, 0.5023 on five and 0.4999 on six or more, and no rest group's gap to the closing reference forecast had an interval that excludes zero.",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_starter_rest_absorption.json",
    "chart_path": null,
    "status": "ok",
@@ -738,7 +738,7 @@
   {
    "id": "soccer_form_stability",
    "title": "Soccer Form Stability",
-   "one_line": "n=153 shared national teams. Spearman rho=0.6419, Pearson r=0.6369 between trailing-10 form win-rate and net-xG strength -- a parallel-forms rank-stability read, NOT a temporal split-half (that series is absent from the store) and NOT a ...",
+   "one_line": "n=153 shared national teams. Spearman rho=0.6419, Pearson r=0.6369 between trailing-10 form win-rate and net-xG strength -- two different measures of the same teams, not a test of whether form lasts over time, and not a predictor.",
    "out_path": "scripts/platformkit/analytics_showcase/out/soccer_form_stability.json",
    "chart_path": "docs/img/soccer_form_stability.png",
    "status": "ok",
@@ -793,7 +793,7 @@
   {
    "id": "tennis_showcase",
    "title": "Tennis Showcase",
-   "one_line": "tennis has a served live model but no ingame_grade_joined corpus locally -- this showcase surfaces the two REAL preregistered gate receipts that ARE present (pregame cross-corpus + ingame surface-context detail layer), not a recomputed i...",
+   "one_line": "Two recorded tennis tests of our own models, with no market price. A pregame prior lowered held-out Brier in both cross-tour directions (REPLICATED); a surface-specific hold prior did not beat the surface-blind one (REJECT).",
    "out_path": "scripts/platformkit/analytics_showcase/out/tennis_showcase.json",
    "chart_path": "docs/img/tennis_showcase.png",
    "status": "ok",
@@ -837,7 +837,7 @@
   {
    "id": "why_attribution",
    "title": "Why Attribution",
-   "one_line": "Largest calibrated win-prob drop: mlb mid(inn4-6):.8-1 -> late(inn7+):0-.2 = -0.8985 (min support n=1462). Any in-game move decomposes into the adjacent-time bucket transition it crossed.",
+   "one_line": "Difference in observed win rate between probability bands in adjacent game-time buckets, for MLB and international soccer. Each side is its own group of observations, so a difference is not a change measured within one game.",
    "out_path": "scripts/platformkit/analytics_showcase/out/why_attribution.json",
    "chart_path": "docs/img/why_attribution.png",
    "status": "partial",
@@ -848,7 +848,7 @@
   {
    "id": "xsport_structure",
    "title": "Cross-Sport Market Structure",
-   "one_line": "Same methodology, per-sport n honest. nba: market ECE=0.006 (n_games=1593), fav_gap=+0.005/dog_gap=-0.001 (favorite-longshot-consistent), comeback~0.015. Not buildable: mlb, soccer, tennis.",
+   "one_line": "One calibration method applied to each sport's market prices. Only the NBA had enough data: market ECE 0.006 over 1,593 games. About half of the source rows were recorded after the final buzzer, so this looks better than live prices alone would. MLB, soccer and tennis could not be computed.",
    "out_path": "scripts/platformkit/analytics_showcase/out/xsport_structure.json",
    "chart_path": "docs/img/xsport_structure.png",
    "status": "ok",

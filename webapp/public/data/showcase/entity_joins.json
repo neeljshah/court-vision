@@ -39,7 +39,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Mouhamed Gueye (delta_winprob +0.3668); raw with/without: Dyson Daniels (delta_win_rate +0.1789); agreement=False",
        "detail": "on/off net rating delta +13.562; n_active=76, n_missed=5",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -66,7 +66,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Day'Ron Sharpe (delta_winprob +0.2669); raw with/without: Ochai Agbaji (delta_win_rate +0.2000); agreement=False",
        "detail": "on/off net rating delta +14.902; n_active=20, n_missed=6",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -93,7 +93,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Luke Kornet (delta_winprob +0.2785); raw with/without: Neemias Queta (delta_win_rate +0.0842); agreement=False",
        "detail": "on/off net rating delta +8.218; n_active=76, n_missed=5",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -120,7 +120,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Moussa Diabat\u00e9 (delta_winprob +0.1505); raw with/without: Brandon Miller (delta_win_rate +0.4543); agreement=False",
        "detail": "on/off net rating delta +7.990; n_active=65, n_missed=17",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -147,7 +147,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Lonzo Ball (delta_winprob +0.3758); raw with/without: Jalen Smith (delta_win_rate +0.3327); agreement=False",
        "detail": "on/off net rating delta +13.374; n_active=53, n_missed=19",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -174,7 +174,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Isaac Okoro (delta_winprob +0.3030); raw with/without: Sam Merrill (delta_win_rate +0.2115); agreement=False",
        "detail": "on/off net rating delta +8.728; n_active=52, n_missed=28",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -201,7 +201,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Dereck Lively II (delta_winprob +0.2878); raw with/without: Naji Marshall (delta_win_rate +0.3378); agreement=False",
        "detail": "on/off net rating delta +9.340; n_active=74, n_missed=5",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -228,7 +228,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Nikola Joki\u0107 (delta_winprob +0.5822); raw with/without: Aaron Gordon (delta_win_rate +0.1818); agreement=False",
        "detail": "on/off net rating delta +23.713; n_active=36, n_missed=44",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -255,7 +255,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Tobias Harris (delta_winprob +0.1447); raw with/without: Duncan Robinson (delta_win_rate +0.3532); agreement=False",
        "detail": "on/off net rating delta +4.139; n_active=77, n_missed=5",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -282,7 +282,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Gui Santos (delta_winprob +0.2378); raw with/without: Moses Moody (delta_win_rate +0.3000); agreement=False",
        "detail": "on/off net rating delta +6.653; n_active=60, n_missed=10",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -309,7 +309,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Steven Adams (delta_winprob +0.2327); raw with/without: JD Davison (delta_win_rate +0.2637); agreement=False",
        "detail": "on/off net rating delta +6.503; n_active=28, n_missed=52",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -336,7 +336,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Pascal Siakam (delta_winprob +0.3872); raw with/without: Pascal Siakam (delta_win_rate +0.2075); agreement=True",
        "detail": "on/off net rating delta +11.457; n_active=62, n_missed=15",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -363,7 +363,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Ivica Zubac (delta_winprob +0.4051); raw with/without: Brook Lopez (delta_win_rate +0.4038); agreement=False",
        "detail": "on/off net rating delta +11.965; n_active=75, n_missed=7",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -390,7 +390,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Dorian Finney-Smith (delta_winprob +0.4656); raw with/without: Rui Hachimura (delta_win_rate +0.2626); agreement=False",
        "detail": "on/off net rating delta +14.944; n_active=68, n_missed=14",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -417,7 +417,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Ja Morant (delta_winprob +0.2731); raw with/without: Santi Aldama (delta_win_rate +0.2752); agreement=False",
        "detail": "on/off net rating delta +8.072; n_active=43, n_missed=6",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -444,7 +444,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Davion Mitchell (delta_winprob +0.2517); raw with/without: Kasparas Jaku\u010dionis (delta_win_rate +0.3061); agreement=False",
        "detail": "on/off net rating delta +8.354; n_active=53, n_missed=9",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -471,7 +471,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Giannis Antetokounmpo (delta_winprob +0.4441); raw with/without: Kyle Kuzma (delta_win_rate +0.3659); agreement=False",
        "detail": "on/off net rating delta +14.231; n_active=69, n_missed=12",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -498,7 +498,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Naz Reid (delta_winprob +0.2092); raw with/without: Jaden McDaniels (delta_win_rate +0.1027); agreement=False",
        "detail": "on/off net rating delta +5.850; n_active=73, n_missed=8",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -525,7 +525,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Zion Williamson (delta_winprob +0.2823); raw with/without: Karlo Matkovi\u0107 (delta_win_rate +0.3038); agreement=False",
        "detail": "on/off net rating delta +15.772; n_active=62, n_missed=12",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -552,7 +552,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Karl-Anthony Towns (delta_winprob +0.2821); raw with/without: Jalen Brunson (delta_win_rate +0.2471); agreement=False",
        "detail": "on/off net rating delta +7.982; n_active=74, n_missed=7",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -579,7 +579,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Shai Gilgeous-Alexander (delta_winprob +0.5171); raw with/without: Ajay Mitchell (delta_win_rate +0.2685); agreement=False",
        "detail": "on/off net rating delta +15.763; n_active=57, n_missed=23",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -606,7 +606,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Franz Wagner (delta_winprob +0.3816); raw with/without: Moritz Wagner (delta_win_rate +0.1833); agreement=False",
        "detail": "on/off net rating delta +13.851; n_active=36, n_missed=5",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -633,7 +633,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Guerschon Yabusele (delta_winprob +0.1371); raw with/without: Jared McCain (delta_win_rate +0.3089); agreement=False",
        "detail": "on/off net rating delta +5.279; n_active=37, n_missed=7",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -660,7 +660,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Monte Morris (delta_winprob +0.2593); raw with/without: Ryan Dunn (delta_win_rate +0.1548); agreement=False",
        "detail": "on/off net rating delta +8.334; n_active=70, n_missed=12",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -687,7 +687,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Jabari Walker (delta_winprob +0.2364); raw with/without: Rayan Rupert (delta_win_rate +0.3988); agreement=False",
        "detail": "on/off net rating delta +7.676; n_active=48, n_missed=7",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -714,7 +714,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Domantas Sabonis (delta_winprob +0.2249); raw with/without: Maxime Raynaud (delta_win_rate +0.1588); agreement=False",
        "detail": "on/off net rating delta +6.611; n_active=74, n_missed=8",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -741,7 +741,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Victor Wembanyama (delta_winprob +0.2781); raw with/without: Carter Bryant (delta_win_rate +0.2433); agreement=False",
        "detail": "on/off net rating delta +11.135; n_active=71, n_missed=11",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -768,7 +768,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Jakob Poeltl (delta_winprob +0.2093); raw with/without: Immanuel Quickley (delta_win_rate +0.1690); agreement=False",
        "detail": "on/off net rating delta +7.751; n_active=70, n_missed=12",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -795,7 +795,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: John Collins (delta_winprob +0.2156); raw with/without: Lauri Markkanen (delta_win_rate +0.3423); agreement=False",
        "detail": "on/off net rating delta +15.371; n_active=42, n_missed=16",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
@@ -822,7 +822,7 @@
       },
       {
        "key": "load_bearing_index",
-       "label": "Load-Bearing Index (most-indispensable player)",
+       "label": "Load-Bearing Index (largest with/without gap on the team; not a ranking of importance)",
        "value": "Elo on/off: Richaun Holmes (delta_winprob +0.2032); raw with/without: Khris Middleton (delta_win_rate +0.2863); agreement=False",
        "detail": "on/off net rating delta +14.126; n_active=34, n_missed=15",
        "source_artifact": "scripts/platformkit/analytics_showcase/out/novel_load_bearing_index.json",
