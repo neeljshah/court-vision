@@ -10,8 +10,8 @@ export type Redirect = { to: string; label: string };
 /** Exact retired routes -> new home. One stub page.tsx exists per key. */
 export const REDIRECTS: Record<string, Redirect> = {
   "/atlas/": { to: "/analytics/players/", label: "Research: entity library" },
-  "/live/": { to: "/games/", label: "Today: games" },
-  "/p6/": { to: "/games/", label: "Today: games" },
+  "/live/": { to: "/games/", label: "Games (archived)" },
+  "/p6/": { to: "/games/", label: "Games (archived)" },
   "/p6/system/": { to: "/desk/health/", label: "Desk: health" },
   "/p6/history/": { to: "/paper-trading/", label: "Desk: paper record" },
   "/bets/": { to: "/desk/", label: "Desk" },
@@ -21,13 +21,13 @@ export const REDIRECTS: Record<string, Redirect> = {
   "/paper/": { to: "/paper-trading/", label: "Desk: paper record" },
   "/system/": { to: "/desk/health/", label: "Desk: health" },
   "/progress/": { to: "/desk/health/", label: "Desk: health" },
-  "/models/": { to: "/desk/health/", label: "Desk: health" },
+  "/models/": { to: "/desk/model-cards/", label: "Desk: model cards" },
   "/evidence/retraction-story/": { to: "/evidence/retractions/", label: "Evidence: retraction record" },
   "/analytics/findings/retraction/": { to: "/evidence/retractions/", label: "Evidence: retraction record" },
   "/lab/": { to: "/analytics/lab/", label: "Research: measurement lab" },
   "/lab/counterfactual/": { to: "/analytics/state-reliability/", label: "Calibration: state reliability" },
   "/lab/microstructure/": { to: "/analytics/lab/", label: "Research: measurement lab" },
-  "/analytics/": { to: "/", label: "Today (home)" },
+  "/analytics/": { to: "/", label: "Home" },
   "/use-it/": { to: "/about/", label: "About" },
 };
 

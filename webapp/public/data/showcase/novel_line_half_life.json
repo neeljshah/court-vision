@@ -197,7 +197,7 @@
    "reason": "timestamp-coverage artifact (all mass in 6h+, mean_abs_move 0.0)"
   }
  ],
- "headline": "soccer_intl completes half its pre-game line motion by 2.7h before tip; nba not until 4.8h. tennis, wnba move most of their line >6h before tip.",
+ "headline": "NBA completes half its pre-game line motion by 4.8h before the start; international soccer not until 2.7h before. Tennis and WNBA complete half more than 6h before the start.",
  "window_caption": "Measured over 2026-06-18 to 2026-07-17 (30 days of scraped line history, 175 daily files) -- a short window, not a season. The move-pair counts are dense snapshots inside it.",
  "index_card": {
   "stat_name": "Line Half-Life",
@@ -205,7 +205,7 @@
   "module": "novel_line_half_life",
   "formula": "bucket_move=n*mean_abs_move per horizon bucket; G(h)=cum far->near / total; half_life = h where G(h)=0.50 (interpolated).",
   "prior_art_verdict": "NOVEL_PACKAGING",
-  "headline": "soccer_intl completes half its pre-game line motion by 2.7h before tip; nba not until 4.8h. tennis, wnba move most of their line >6h before tip.",
+  "headline": "NBA completes half its pre-game line motion by 4.8h before the start; international soccer not until 2.7h before. Tennis and WNBA complete half more than 6h before the start.",
   "edge_claimed": false,
   "observation_window": {
    "start": "2026-06-18",

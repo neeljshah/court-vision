@@ -77,7 +77,7 @@
      "run_ts": null
     }
    ],
-   "one_line": "First NULL_LOCAL on n=9054 (bullpen_relief_chains+savant_full__2023-2025), then CONFIRMED_LOCAL on n=8927 (bullpen_relief_chains+savant_full__2023-2025)."
+   "one_line": "First NULL_LOCAL on n=9054 (bullpen_relief_chains+savant_full__2023-2025), then NULL_LOCAL on n=8897 (bullpen_relief_chains+savant_full__2023-2025), then CONFIRMED_LOCAL on n=8927 (bullpen_relief_chains+savant_full__2023-2025)."
   },
   {
    "sport": "mlb",
@@ -142,7 +142,7 @@
      "run_ts": "2026-07-10T08:23:40Z"
     }
    ],
-   "one_line": "First NULL_LOCAL on n=2087 (savant_full__2023-2025_team_day_pitchcount), then NULL_LOCAL on n=2078 (savant_full__2023-2025_team_day_pitchcount)."
+   "one_line": "First NULL_LOCAL on n=2087 (savant_full__2023-2025_team_day_pitchcount), then CONFIRMED_LOCAL on n=2160 (savant_full__2023-2025_team_day_pitchcount), then NULL_LOCAL on n=2078 (savant_full__2023-2025_team_day_pitchcount)."
   },
   {
    "sport": "tennis",

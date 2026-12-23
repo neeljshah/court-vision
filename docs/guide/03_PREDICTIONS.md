@@ -69,7 +69,7 @@ never sign (a negative divergence is never red).
 
 Per-sport list of game cards (`webapp/app/games/page.tsx`). Each card is one matchup +
 the **one coherent prediction** (probability) + a few key markets + a best-bet chip
-(units + tier, or an honest **NO BET**). Click through to `/games/[sport]/[gameId]`.
+(units + tier, or an honest **NO BET**; the published snapshot shows no chip). Click through to `/games/[sport]/[gameId]`.
 
 ### Card detail -- `/bets/[sport]/[gameId]`
 

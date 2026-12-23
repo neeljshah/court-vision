@@ -409,7 +409,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes, this is the one measured calibration win. Fusing the pregame rating prior with the realized mid-game state improves win-probability Brier from 0.209 to 0.159 in NBA and 0.241 to 0.126 in MLB on real out-of-sample corpora. It measures calibration: a live market source sees the same score, so no market-comparison test applies.",
+    "answer": "Yes, this is the one measured calibration win. Fusing the pregame rating prior with the realized mid-game state improves win-probability Brier from 0.209 to 0.159 in NBA and 0.241 to 0.126 in MLB on real out-of-sample corpora. That gain is measured against a static pregame prior, not against the market: on the same in-game ticks, the MLB and soccer models trail the market price.",
     "source_artifact": "docs/INGAME_PROOF.md",
     "as_of": "unknown"
    },
@@ -1309,7 +1309,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "soccer_intl, at a 2.75-hour half-life, ahead of MLB at 3.67h and NBA at 4.76h. Tennis and WNBA both complete more than half their motion before the 6-hour mark, so they are reported as '>6.0' rather than assigned a number.",
+    "answer": "Tennis and WNBA: both complete more than half their pre-game line motion before the 6-hour mark, so they are reported as '>6.0' rather than assigned a number. Of the three sports whose crossing can be pinned, NBA reaches half first, 4.76 hours before the start (half_life_hours 4.7567, n_move_pairs 182,054); MLB follows at 3.67h and soccer_intl is last at 2.75h.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },
@@ -2954,7 +2954,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Overwhelmingly agents, under one human director. Of 3,224 commits between 2026-03-09 and 2026-07-22, 95.75% are agent-authored and 67.9% carry a Claude co-author trailer. The human decisions were architecture, direction and what may be claimed. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
+    "answer": "Overwhelmingly agents, under one human director. Of 3,224 commits between 2026-03-09 and 2026-07-22, 95.75% are agent-authored and 67.9% carry a Claude co-author trailer. These shares can no longer be recounted from git log, because a later history rewrite changed the author names. The human decisions were architecture, direction and what may be claimed. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
     "source_artifact": "webapp/public/data/showcase/agent_fleet_history.json",
     "as_of": "2026-07-22"
    },
@@ -3014,7 +3014,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Every showcase module is re-executed in a single check run and its status recorded per module with a timestamp and a wall-clock duration -- for example brier_skill_scores.py PASS in 1.44s and aging_curve_lite.py PASS in 0.57s on the 2026-07-25 run. The site manifest carries the aggregate: 96 of 96 checks green.",
+    "answer": "Every showcase module that has a self-check is re-executed in a single check run and its status recorded per module with a timestamp and a wall-clock duration -- for example brier_skill_scores.py PASS in 1.44s and aging_curve_lite.py PASS in 0.57s on the 2026-07-25 run. The site manifest carries the aggregate: 96 of 96 checks green.",
     "source_artifact": "webapp/public/data/showcase/check_all_report.json",
     "as_of": "2026-07-25"
    },
@@ -4867,7 +4867,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Of the five sports measured, soccer_intl settles fastest: half its pre-game line motion is done 2.75 hours before kickoff (half_life_hours 2.7461, n_move_pairs 164,072). MLB follows at 3.67h and NBA at 4.76h.",
+    "answer": "Tennis and WNBA: both complete more than half their pre-game line motion before the 6-hour mark, so they are reported as '>6.0' rather than assigned a number. Of the three sports whose crossing can be pinned, NBA reaches half first, 4.76 hours before the start (half_life_hours 4.7567, n_move_pairs 182,054); MLB follows at 3.67h and soccer_intl is last at 2.75h.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },
@@ -4887,7 +4887,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "4.76 hours (half_life_hours 4.7567) over 182,054 pre-game move pairs -- the slowest of the three sports whose crossing can be pinned. NBA is also the most back-loaded: 32.47% of its total absolute motion lands in the final hour before tip, so the single constant hides a bimodal shape.",
+    "answer": "4.76 hours (half_life_hours 4.7567) over 182,054 pre-game move pairs -- the earliest of the three sports whose crossing can be pinned. NBA is also the most back-loaded: 32.47% of its total absolute motion lands in the final hour before tip, so the single constant hides a bimodal shape.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },
@@ -5008,7 +5008,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It varies more than three-fold across sports: NBA 32.47%, soccer_intl 26.10%, MLB 18.13%, WNBA 11.76%, tennis 10.70%. NBA being the most back-loaded is the reason its single half-life reads misleadingly slow.",
+    "answer": "It varies more than three-fold across sports: NBA 32.47%, soccer_intl 26.10%, MLB 18.13%, WNBA 11.76%, tennis 10.70%. NBA has the largest final-hour share even though it reaches half its motion earliest of the three sports whose crossing can be pinned; its single half-life hides that late spike.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },
@@ -6250,7 +6250,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Wembanyama grabs 13.1 rebounds and scores 27.8 points per 36 minutes while stretching to the three-point line at 34.2 percent -- the 13.1 rebounding rate is the highest among the stars profiled in this pack. The sample is still young at 179 games across three seasons. The rebounding comparison is only against these 20 star players, not the full league.",
+    "answer": "Wembanyama grabs 13.1 rebounds and scores 27.8 points per 36 minutes while stretching to the three-point line at 34.2 percent. The sample is still young at 179 games across three seasons.",
     "source_artifact": "webapp/public/data/insights/entities/nba_players/victor_wembanyama.json",
     "as_of": "2026-04-12"
    },
@@ -6349,15 +6349,15 @@
    "bucket": "players-teams"
   },
   {
-   "q": "How has James Harden's role changed?",
+   "q": "What does James Harden's profile show?",
    "alt_phrasings": [
     "Tell me about James Harden",
-    "Is Harden more of a passer now?",
+    "Does Harden pass or score more?",
     "Harden scoring vs playmaking"
    ],
    "a": {
     "status": "ok",
-    "answer": "Harden's role has shifted toward setup: 8.7 assists per 36 minutes against a 21.7-point scoring rate, and he logs the largest game count in this pack at 219. His 42.4 percent field-goal mark reflects a heavy three-point and drawn-foul diet the raw rate does not separate, and he stays reliable at the line at 87.7 percent. The game-count comparison is only against the 20 stars in this pack.",
+    "answer": "Harden averaged 8.7 assists and 21.7 points per 36 minutes across the seasons covered across 219 games. His 42.4 percent field-goal mark reflects a heavy three-point and drawn-foul diet the raw rate does not separate, and he stays reliable at the line at 87.7 percent.",
     "source_artifact": "webapp/public/data/insights/entities/nba_players/james_harden.json",
     "as_of": "2026-04-12"
    },
@@ -6638,7 +6638,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The stars separate hard at the top -- Victor Wembanyama led the 2025-26 slice at +17.043 per 48 and Jokic was +23.713 the season before -- but the median qualified player sits at just +0.127, so most on/off gaps are noise around zero. That near-zero median is the guardrail: a big on/off figure is rare and easy to misread, because who a player shares the floor with is tangled up with opponent strength and garbage time. It is descriptive only until an earned predictive receipt says otherwise.",
+    "answer": "The stars separate hard at the top -- Victor Wembanyama led the 2025-26 slice at +17.043 per 48 and Jokic was +23.713 the season before -- but the median qualified player sits at just +0.127, while the middle half of players runs from -3.678 to +3.485, so gaps of several points are routine. That spread is the guardrail: a big on/off figure is easy to misread, because who a player shares the floor with is tangled up with opponent strength and garbage time. It is descriptive only until an earned predictive receipt says otherwise.",
     "source_artifact": "webapp/public/data/insights/on_off_showcase.json",
     "as_of": "2024_25 and 2025_26 slices"
    },
@@ -7074,7 +7074,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "In the bulk of regulation states it tracks reality closely: for a 1-to-5 point lead with 24-36 minutes left, the model's mean win probability is 0.6204 across 898 games and teams in that state actually won 62.03 percent of the time. The honest exception is overtime -- with a 1-5 lead in OT the model says 0.7113 while teams actually won 98.3 percent and the market priced 97.6 percent, so it under-rates how decisive a late lead is and the market is better there. This is a calibration exhibit.",
+    "answer": "In the bulk of regulation states it tracks reality closely: for a 1-to-5 point lead with 24-36 minutes left, the model's mean win probability is 0.6204 across 898 games and teams in that state actually won 62.03 percent of the time. The honest exception is overtime -- with a 1-5 lead in OT the model says 0.7113 while teams actually won 98.3 percent and the market priced 97.6 percent, so the market is closer there. That cell averages 78.9 ticks per game, against 4.5 for tied overtime, and appears to be dominated by rows recorded after the game ended and held at the final score, so the gap is not a finding about late leads. This is a calibration exhibit.",
     "source_artifact": "webapp/public/data/insights/comeback_atlas.json",
     "as_of": "2026-09-17"
    },
@@ -7800,7 +7800,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/about covers the project and the person directing it, and /analytics/m/agent_fleet_history has the numbers: 3,224 commits between 2026-03-09 and 2026-07-22, 95.75% agent-authored. The narrative version is at /analytics/explainers/how-ai-agents-built-this. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
+    "answer": "/analytics/about covers the project and the person directing it, and /analytics/m/agent_fleet_history has the numbers: 3,224 commits between 2026-03-09 and 2026-07-22, 95.75% agent-authored. That share can no longer be recounted from git log, because a later history rewrite changed the author names. The narrative version is at /analytics/explainers/how-ai-agents-built-this. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
     "source_artifact": "webapp/public/data/showcase/agent_fleet_history.json",
     "as_of": "2026-07-22"
    },
@@ -8483,7 +8483,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It is a solo human-architected build over an agentic pipeline: across 3,224 commits from 2026-03-09 to 2026-07-22, about 95.75% are agent-authored and 67.9% carry a Claude co-author trailer. The busiest single day logged 275 commits. The honest framing is one human directing the pipeline and owning the ship/reject and validation decisions, not one person hand-typing thousands of commits. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
+    "answer": "It is a solo human-architected build over an agentic pipeline: across 3,224 commits from 2026-03-09 to 2026-07-22, about 95.75% are agent-authored and 67.9% carry a Claude co-author trailer. These shares can no longer be recounted from git log, because a later history rewrite changed the author names. The busiest single day logged 275 commits. The honest framing is one human directing the pipeline and owning the ship/reject and validation decisions, not one person hand-typing thousands of commits. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
     "source_artifact": "webapp/public/data/showcase/agent_fleet_history.json",
     "as_of": "2026-07-22"
    },
@@ -9243,7 +9243,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "About 95.75% of the 3,224 commits are agent-authored, so roughly 4% were hand-authored by the human. Around 67.9% carry a Claude co-author trailer. The honest description is a human architect and director of an agentic build pipeline who owns the engineering judgment and the ship-or-reject decisions. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
+    "answer": "About 95.75% of the 3,224 commits are agent-authored, so roughly 4% were hand-authored by the human. Around 67.9% carry a Claude co-author trailer. These shares can no longer be recounted from git log, because a later history rewrite changed the author names. The honest description is a human architect and director of an agentic build pipeline who owns the engineering judgment and the ship-or-reject decisions. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
     "source_artifact": "webapp/public/data/showcase/agent_fleet_history.json",
     "as_of": "2026-07-22"
    },

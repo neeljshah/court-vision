@@ -20,11 +20,12 @@ import { HomeScoreboard, type Scoreboard } from "@/components/home/HomeScoreboar
 import { Term } from "@/components/evidence";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { snapshotDates } from "@/components/shell/snapshot.server";
+import { githubDoc } from "@/components/shell/nav";
 import { basePath, pageMeta } from "@/lib/seo/meta";
 import { personJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = pageMeta("/", {
-  title: "Calibration Scoreboard",
+  title: "Calibrated sports forecasts, scored in public",
   description:
     "A calibrated sports forecaster that publishes its own scorecard against the market, including losses, nulls and retractions.",
 });
@@ -55,14 +56,17 @@ export default function Home() {
           Pregame vs the devigged close:{" "}
           {figures.map((f) => {
             const q = VERDICT_QUALIFIER[f.verdict as PacketVerdict];
-            return `${f.sport.toUpperCase()} ${f.market} ${f.verdict}${q ? ` (${q})` : ""}`;
+            const words = f.verdict === "TRAILS_CLOSE" ? "trails the close"
+              : f.verdict === "MATCHES_CLOSE" && f.ci95 && f.ci95[0] <= 0 && f.ci95[1] >= 0 ? "cannot tell (interval includes zero; underpowered)"
+              : `${f.verdict}${q ? ` (${q})` : ""}`;
+            return `${f.sport === "soccer" ? "Soccer" : f.sport.toUpperCase()} ${f.market} ${words}`;
           }).join("; ")}.
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
           Each row below is scored by <Term id="brier">Brier score</Term> against the{" "}
           <Term id="devigged-close">devigged close</Term> and carries its sample size, 95% interval,
           as-of date and receipt. To check a number, open its receipt or the truth source,{" "}
-          <span className="font-data">docs/JOB_EVIDENCE_PACKET.md</span>.
+          <a href={githubDoc("docs/JOB_EVIDENCE_PACKET.md")} className="font-data underline underline-offset-2">docs/JOB_EVIDENCE_PACKET.md</a>.
         </p>
         <HomeVerdictRows figures={figures} />
         <HomeForwardStatus desk={desk} />
@@ -94,8 +98,8 @@ export default function Home() {
       </section>
 
       <p className="mt-8 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
-        How to check: the headline figures are read from <span className="font-data">{CANONICAL_PATH}</span> (recompute memo{" "}
-        <span className="font-data">docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md</span>). Reproduce the
+        How to check: the headline figures are read from <a href={githubDoc(CANONICAL_PATH)} className="font-data underline underline-offset-2">{CANONICAL_PATH}</a> (recompute memo{" "}
+        <a href={githubDoc("docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md")} className="font-data underline underline-offset-2">docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md</a>). Reproduce the
         scoreboard with{" "}
         <span className="font-data">python scripts/platformkit/analytics_showcase/check_all.py</span>{" "}
         ({checks

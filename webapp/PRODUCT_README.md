@@ -60,7 +60,7 @@ npm run lint       # next lint
 |-------|----------------------------|
 | `/` (Home) | Front door: hero, the DATA -> ... -> VALIDATION funnel, live status row, honest headline findings + the "calibration, not a market edge" disclaimer. |
 | `/games` | Tonight's **real** slate as cards (`SlateCards`/`GameCard`). Honest-empty per sport when nothing is live -- never a fabricated game. |
-| `/games/[sport]/[gameId]` | One game: `CoherentPrediction` (one anchor spines every market), `GameMarketSurface`, `ValidatedSignalsStrip`, reused `GameReport`/`BestBets`/`InGameNumber`/`ClvScoreboard`. |
+| `/games/[sport]/[gameId]` | One game: `CoherentPrediction` (one pregame probability, separate from the market prices), `GameMarketSurface`, `ValidatedSignalsStrip`, reused `GameReport`/`BestBets`/`InGameNumber`/`ClvScoreboard`. |
 | `/how-it-works` | The funnel + validation discipline in plain language: `FunnelDetail`, `ValidationDiscipline`, `HonestFindings`, `SelfImproveExplainer`, `WhatAmILookingAt`, `LiveExample` (honest-empty or a real pred). |
 | `/risk` | Descriptive portfolio risk in **UNITS**: `PortfolioRiskPanel`, `BestBetRiskCard`, `ExposureLimitsPanel` (joint < naive-sum, capped quarter-Kelly, RoR descriptive). Never money advice. |
 | `/progress` | Honest "getting better" view: `CoverageBars`, `VerdictTrend`, `VerdictTally`, `BacklogBurndown`, `CompletenessStrip`, `WhatsNext`. The model is **STATIC** -- not a live accuracy climb. |

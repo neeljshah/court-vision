@@ -402,6 +402,16 @@ main { overflow-wrap: break-word; }
    analytics.css; the two stylesheets never coexist, so the rule lives in both). */
 .cv-cmdk-overlay { position: fixed; inset: 0; background: rgba(20, 16, 10, .45); z-index: 90; }
 
+/* Edge shadow on a scrolling table: shows there are more columns, hides itself at each end
+   (same recipe as components/analytics/charts/Figure.tsx). */
+.overflow-x-auto:has(> table) {
+  background:
+    linear-gradient(to right, hsl(var(--card)), transparent) left / 36px 100% no-repeat local,
+    linear-gradient(to left, hsl(var(--card)), transparent) right / 36px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, hsl(var(--foreground) / 0.25), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, hsl(var(--foreground) / 0.25), transparent) right / 14px 100% no-repeat scroll;
+}
+
 /* Printing from the dark theme: light-theme inks on white, since browsers drop backgrounds. */
 @media print {
   :root.dark {

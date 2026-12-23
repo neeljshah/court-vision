@@ -409,7 +409,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/about covers the project and the person directing it, and /analytics/m/agent_fleet_history has the numbers: 3,224 commits between 2026-03-09 and 2026-07-22, 95.75% agent-authored. The narrative version is at /analytics/explainers/how-ai-agents-built-this. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
+    "answer": "/analytics/about covers the project and the person directing it, and /analytics/m/agent_fleet_history has the numbers: 3,224 commits between 2026-03-09 and 2026-07-22, 95.75% agent-authored. That share can no longer be recounted from git log, because a later history rewrite changed the author names. The narrative version is at /analytics/explainers/how-ai-agents-built-this. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
     "source_artifact": "webapp/public/data/showcase/agent_fleet_history.json",
     "as_of": "2026-07-22"
    },

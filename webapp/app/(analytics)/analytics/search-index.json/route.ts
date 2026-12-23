@@ -6,7 +6,7 @@ import { inspectorSearchRecords } from "@/lib/analytics/analysisDestinations";
 export const dynamic = "force-static";
 // Site-root pages, listed here once (the palette adds only the papers hub).
 const SITE_PAGES: Array<[string, string]> = [
-  ["/", "Today"], ["/games", "Games"], ["/desk", "Desk"], ["/desk/health", "Desk health"], ["/paper-trading", "Paper record"],
+  ["/", "Home"], ["/games", "Games"], ["/desk", "Desk"], ["/desk/health", "Desk health"], ["/paper-trading", "Paper record"],
   ["/evidence", "Evidence"], ["/evidence/retractions", "Retraction record"], ["/receipts", "Receipts"],
   ["/about", "About"], ["/how-it-works", "How it works"], ["/methodology", "Methodology"], ["/graveyard", "Graveyard"],
   // Plain static pages in public/ (no RSC payload, so a palette jump ends in a full page load).

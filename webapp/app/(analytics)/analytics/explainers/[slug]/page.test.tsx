@@ -55,7 +55,7 @@ describe("ExplainerPage", () => {
       "/analytics/observation-dependence/",
       "/analytics/findings/effective-sample-size/",
       "/analytics/browse/",
-      "/analytics/pitch-sequencing/",
+      "/analytics/pitch-sequencing/", "/methodology/",
       ...analysisDestinations.map((destination) => `${destination.route}/`),
     ]);
     const researchRoutes = new Set(

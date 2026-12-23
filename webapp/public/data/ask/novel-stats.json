@@ -122,7 +122,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Of the five sports measured, soccer_intl settles fastest: half its pre-game line motion is done 2.75 hours before kickoff (half_life_hours 2.7461, n_move_pairs 164,072). MLB follows at 3.67h and NBA at 4.76h.",
+    "answer": "Tennis and WNBA: both complete more than half their pre-game line motion before the 6-hour mark, so they are reported as '>6.0' rather than assigned a number. Of the three sports whose crossing can be pinned, NBA reaches half first, 4.76 hours before the start (half_life_hours 4.7567, n_move_pairs 182,054); MLB follows at 3.67h and soccer_intl is last at 2.75h.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },
@@ -141,7 +141,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "4.76 hours (half_life_hours 4.7567) over 182,054 pre-game move pairs -- the slowest of the three sports whose crossing can be pinned. NBA is also the most back-loaded: 32.47% of its total absolute motion lands in the final hour before tip, so the single constant hides a bimodal shape.",
+    "answer": "4.76 hours (half_life_hours 4.7567) over 182,054 pre-game move pairs -- the earliest of the three sports whose crossing can be pinned. NBA is also the most back-loaded: 32.47% of its total absolute motion lands in the final hour before tip, so the single constant hides a bimodal shape.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },
@@ -256,7 +256,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It varies more than three-fold across sports: NBA 32.47%, soccer_intl 26.10%, MLB 18.13%, WNBA 11.76%, tennis 10.70%. NBA being the most back-loaded is the reason its single half-life reads misleadingly slow.",
+    "answer": "It varies more than three-fold across sports: NBA 32.47%, soccer_intl 26.10%, MLB 18.13%, WNBA 11.76%, tennis 10.70%. NBA has the largest final-hour share even though it reaches half its motion earliest of the three sports whose crossing can be pinned; its single half-life hides that late spike.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },

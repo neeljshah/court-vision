@@ -106,7 +106,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "soccer_intl, at a 2.75-hour half-life, ahead of MLB at 3.67h and NBA at 4.76h. Tennis and WNBA both complete more than half their motion before the 6-hour mark, so they are reported as '>6.0' rather than assigned a number.",
+    "answer": "Tennis and WNBA: both complete more than half their pre-game line motion before the 6-hour mark, so they are reported as '>6.0' rather than assigned a number. Of the three sports whose crossing can be pinned, NBA reaches half first, 4.76 hours before the start (half_life_hours 4.7567, n_move_pairs 182,054); MLB follows at 3.67h and soccer_intl is last at 2.75h.",
     "source_artifact": "webapp/public/data/showcase/novel_line_half_life.json",
     "as_of": "2026-07-25"
    },

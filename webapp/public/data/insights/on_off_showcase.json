@@ -1,7 +1,7 @@
 {
  "id": "on_off_showcase",
  "title": "On/off net rating: huge at the top, near zero in the middle",
- "headline_insight": "In the 2025-26 slice, Victor Wembanyama posts the biggest on/off net-rating swing at +17.043 per 48 -- yet the median qualified player sits at just +0.127, so most on/off gaps are noise around zero.",
+ "headline_insight": "In the 2025-26 slice, Victor Wembanyama posts the biggest on/off net-rating swing at +17.043 per 48 -- yet the median qualified player sits at just +0.127, and the middle half of players runs from -3.678 to +3.485.",
  "what_it_means": "On/off net rating asks how much better a team's point differential is with a player on the floor versus off it. The stars separate hard -- Wembanyama in 2025-26, Jokic at +23.713 the season before -- but the full distribution hugs zero, which is the point: a big on/off number is rare and easy to misread. Who a player shares the floor with is tangled up with coach trust, opponent strength, and garbage-time minutes, so the raw delta flatters bench-anchoring bigs and punishes stars whose backups happen to play easy minutes.",
  "how_to_read": "top_15 and bottom_15 are the extremes of each season's ranking; the distribution block (median, p25, p75) shows how tightly the middle clusters.",
  "why_it_matters": "It is the raw material behind the star-removal counterfactual, and the near-zero median is the guardrail against reading any single on/off figure as a clean impact number.",

@@ -175,11 +175,11 @@ export async function getRealMoneyHeadline(signal?: AbortSignal): Promise<RealMo
 // ---------------------------------------------------------------------------
 
 export const FUNNEL_STAGES = [
-  { key: "data", label: "DATA", blurb: "CV tracking + box/PBP + keyless odds, ingested per game." },
+  { key: "data", label: "DATA", blurb: "Box scores, play-by-play and keyless odds, ingested per game. CV tracking is a research input." },
   { key: "signals", label: "SIGNALS", blurb: "Hundreds of per-player/team signals, leak-free gated." },
-  { key: "models", label: "MODELS", blurb: "Prop XGB + win-prob + MOV-Elo, Shin/Platt calibrated." },
-  { key: "engines", label: "ENGINES", blurb: "Possession Monte-Carlo sim -> coherent markets." },
-  { key: "prediction", label: "ONE PREDICTION", blurb: "One anchor spines every market for a game." },
+  { key: "models", label: "MODELS", blurb: "Prop XGB + win-prob + MOV-Elo, with a recalibration step." },
+  { key: "engines", label: "ENGINES", blurb: "Win, spread and total for a game come from one distribution." },
+  { key: "prediction", label: "ONE PREDICTION", blurb: "One pregame forecast per game." },
   { key: "validation", label: "VALIDATION", blurb: "Walk-forward + parity gate; CLV is the only yardstick." },
 ] as const;
 

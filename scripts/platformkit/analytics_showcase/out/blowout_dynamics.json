@@ -118,7 +118,7 @@
    "reason": "byte-identical duplicate of mlb (per state_conditioned_calibration); not loaded"
   }
  ],
- "story": "mlb (174 games): a 2-runs gap becomes permanent by median inning 5.0 in 75% of games; a 5-runs gap becomes permanent by median inning 6.0 in 32% of games -- later and rarer as the gap grows. soccer_intl (26 games): a 1-goals gap becomes permanent by median minute 37.0 in 46% of games (only threshold above floor). Descriptive game-flow only; no advantage/return/money claim.",
+ "story": "mlb (174 games): a 2-runs gap becomes permanent by median inning 5.0 in 75% of games; a 5-runs gap becomes permanent by median inning 6.0 in 32% of games -- rarer as the gap grows. soccer_intl (26 games): a 1-goals gap becomes permanent by median minute 37.0 in 46% of games (only threshold above floor). Descriptive game-flow only; no advantage/return/money claim.",
  "plot_written": true,
  "as_of": "2026-09-17",
  "corpus": "data/cache/ingame_grade_joined/{mlb_segmented,soccer_intl_segmented}"

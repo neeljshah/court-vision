@@ -155,7 +155,7 @@ def build_story(result):
             parts.append(head + phrase(cfg, cells[0]) + " (only threshold above floor).")
         else:
             parts.append(head + phrase(cfg, cells[0]) + "; " + phrase(cfg, cells[-1])
-                         + " -- later and rarer as the gap grows.")
+                         + " -- rarer as the gap grows.")
     return " ".join(parts) + ' Descriptive game-flow only; no advantage/return/money claim.'
 
 

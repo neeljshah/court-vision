@@ -17186,7 +17186,7 @@
   },
   {
    "id": "module:cv_tracking_stats",
-   "title": "Cv Tracking Stats",
+   "title": "CV Tracking Stats",
    "subtitle": "Analytic",
    "href": "/analytics/m/cv_tracking_stats",
    "type": "module",
@@ -17202,7 +17202,7 @@
   },
   {
    "id": "module:ess_ledger",
-   "title": "Ess Ledger",
+   "title": "ESS Ledger",
    "subtitle": "Analytic",
    "href": "/analytics/m/ess_ledger",
    "type": "module",
@@ -17330,7 +17330,7 @@
   },
   {
    "id": "module:mlb_count_leverage",
-   "title": "Mlb Count Leverage",
+   "title": "MLB Count Leverage",
    "subtitle": "Analytic",
    "href": "/analytics/m/mlb_count_leverage",
    "type": "module",
@@ -17338,7 +17338,7 @@
   },
   {
    "id": "module:mlb_descriptive_leaderboards",
-   "title": "Mlb Descriptive Leaderboards",
+   "title": "MLB Descriptive Leaderboards",
    "subtitle": "Analytic",
    "href": "/analytics/m/mlb_descriptive_leaderboards",
    "type": "module",
@@ -17346,7 +17346,7 @@
   },
   {
    "id": "module:mlb_shrinkage",
-   "title": "Mlb Shrinkage",
+   "title": "MLB Shrinkage",
    "subtitle": "Analytic",
    "href": "/analytics/m/mlb_shrinkage",
    "type": "module",
@@ -17354,7 +17354,7 @@
   },
   {
    "id": "module:mlb_velo_bands",
-   "title": "Mlb Velo Bands",
+   "title": "MLB Velo Bands",
    "subtitle": "Analytic",
    "href": "/analytics/m/mlb_velo_bands",
    "type": "module",
@@ -17370,7 +17370,7 @@
   },
   {
    "id": "module:nba_consistency_profiles",
-   "title": "Nba Consistency Profiles",
+   "title": "NBA Consistency Profiles",
    "subtitle": "Analytic",
    "href": "/analytics/m/nba_consistency_profiles",
    "type": "module",
@@ -17378,7 +17378,7 @@
   },
   {
    "id": "module:nba_form_curves",
-   "title": "Nba Form Curves",
+   "title": "NBA Form Curves",
    "subtitle": "Analytic",
    "href": "/analytics/m/nba_form_curves",
    "type": "module",
@@ -17386,7 +17386,7 @@
   },
   {
    "id": "module:nba_matchup_grid",
-   "title": "Nba Matchup Grid",
+   "title": "NBA Matchup Grid",
    "subtitle": "Analytic",
    "href": "/analytics/m/nba_matchup_grid",
    "type": "module",
@@ -17394,7 +17394,7 @@
   },
   {
    "id": "module:nba_momentum_tested",
-   "title": "Nba Momentum Tested",
+   "title": "NBA Momentum Tested",
    "subtitle": "Analytic",
    "href": "/analytics/m/nba_momentum_tested",
    "type": "module",
@@ -17402,7 +17402,7 @@
   },
   {
    "id": "module:nba_q4_shift",
-   "title": "Nba Q4 Shift",
+   "title": "NBA Q4 Shift",
    "subtitle": "Analytic",
    "href": "/analytics/m/nba_q4_shift",
    "type": "module",
@@ -17522,7 +17522,7 @@
   },
   {
    "id": "module:qa_coverage_stats",
-   "title": "Qa Coverage Stats",
+   "title": "QA Coverage Stats",
    "subtitle": "Analytic",
    "href": "/analytics/m/qa_coverage_stats",
    "type": "module",

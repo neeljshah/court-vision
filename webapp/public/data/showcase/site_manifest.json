@@ -155,7 +155,7 @@
   {
    "id": "cross_sport_scoreboard",
    "title": "Cross Sport Scoreboard",
-   "one_line": "Model beats market only where verdict starts MODEL_SHARPER (still PROVISIONAL pending more data). Most rows are UNDERPOWERED or MARKET_SHARPER -- reported as-is. Some underpowered rows have confidence intervals that exclude zero.",
+   "one_line": "The model scores sharper than the market reference only where the verdict starts MODEL_SHARPER (small samples, still PROVISIONAL, not evidence of an advantage over the market). Most rows are UNDERPOWERED or MARKET_SHARPER -- reported as-is. Some underpowered rows have confidence intervals that exclude zero.",
    "out_path": "scripts/platformkit/analytics_showcase/out/cross_sport_scoreboard.json",
    "chart_path": "docs/img/cross_sport_scoreboard.png",
    "status": "partial",
@@ -198,7 +198,7 @@
   },
   {
    "id": "cv_tracking_stats",
-   "title": "Cv Tracking Stats",
+   "title": "CV Tracking Stats",
    "one_line": "volume/coverage stats only -- no accuracy/quality claims (MOT metrics unbenchmarked, see JOB_EVIDENCE_PACKET s4)",
    "out_path": "scripts/platformkit/analytics_showcase/out/cv_tracking_stats.json",
    "chart_path": "docs/img/cv_tracking_stats.png",
@@ -220,7 +220,7 @@
   },
   {
    "id": "ess_ledger",
-   "title": "Ess Ledger",
+   "title": "ESS Ledger",
    "one_line": "mlb: 78,986 residual rows carry the independent information of at most ~227 games.",
    "out_path": "scripts/platformkit/analytics_showcase/out/ess_ledger.json",
    "chart_path": null,
@@ -396,7 +396,7 @@
   },
   {
    "id": "mlb_count_leverage",
-   "title": "Mlb Count Leverage",
+   "title": "MLB Count Leverage",
    "one_line": "Descriptive only",
    "out_path": "scripts/platformkit/analytics_showcase/out/mlb_count_leverage.json",
    "chart_path": "docs/img/mlb_count_leverage.png",
@@ -407,7 +407,7 @@
   },
   {
    "id": "mlb_descriptive_leaderboards",
-   "title": "Mlb Descriptive Leaderboards",
+   "title": "MLB Descriptive Leaderboards",
    "one_line": "Descriptive MLB Statcast-derived leaderboards (catcher/umpire out-of-zone strike rate, platoon on-base splits) for a fixed 2022-2023 corpus slice, shown beside two honest nulls -- an unstable park-factor read and a REJECTed umpire-totals...",
    "out_path": "scripts/platformkit/analytics_showcase/out/mlb_descriptive_leaderboards.json",
    "chart_path": null,
@@ -418,7 +418,7 @@
   },
   {
    "id": "mlb_shrinkage",
-   "title": "Mlb Shrinkage",
+   "title": "MLB Shrinkage",
    "one_line": "Small-sample rate leaders regress toward the group mean under empirical-Bayes shrinkage; the raw leaderboard overstates them.",
    "out_path": "scripts/platformkit/analytics_showcase/out/mlb_shrinkage.json",
    "chart_path": null,
@@ -429,7 +429,7 @@
   },
   {
    "id": "mlb_velo_bands",
-   "title": "Mlb Velo Bands",
+   "title": "MLB Velo Bands",
    "one_line": "",
    "out_path": "scripts/platformkit/analytics_showcase/out/mlb_velo_bands.json",
    "chart_path": "docs/img/mlb_velo_bands.png",
@@ -451,7 +451,7 @@
   },
   {
    "id": "nba_consistency_profiles",
-   "title": "Nba Consistency Profiles",
+   "title": "NBA Consistency Profiles",
    "one_line": "Descriptive only",
    "out_path": "scripts/platformkit/analytics_showcase/out/nba_consistency_profiles.json",
    "chart_path": "docs/img/nba_consistency_profiles.png",
@@ -462,7 +462,7 @@
   },
   {
    "id": "nba_form_curves",
-   "title": "Nba Form Curves",
+   "title": "NBA Form Curves",
    "one_line": "Descriptive only",
    "out_path": "scripts/platformkit/analytics_showcase/out/nba_form_curves.json",
    "chart_path": "docs/img/nba_form_curves.png",
@@ -473,7 +473,7 @@
   },
   {
    "id": "nba_matchup_grid",
-   "title": "Nba Matchup Grid",
+   "title": "NBA Matchup Grid",
    "one_line": "Descriptive only",
    "out_path": "scripts/platformkit/analytics_showcase/out/nba_matchup_grid.json",
    "chart_path": "docs/img/nba_matchup_grid.png",
@@ -484,8 +484,8 @@
   },
   {
    "id": "nba_momentum_tested",
-   "title": "Nba Momentum Tested",
-   "one_line": "Structural fatigue, rest, and clutch momentum effects in the NBA are confirmed -- and some independently replicated -- while the individual game-to-game hot/cold carryover shapes (a player's own B2B dip, foul-trouble shifts, rest-differe...",
+   "title": "NBA Momentum Tested",
+   "one_line": "Structural fatigue, rest, and clutch momentum effects in the NBA held in our own tests (one, the timeout effect, also replicated) while the individual game-to-game hot/cold carryover shapes (a player's own B2B dip, foul-trouble shifts, rest-differe...",
    "out_path": "scripts/platformkit/analytics_showcase/out/nba_momentum_tested.json",
    "chart_path": null,
    "status": "ok",
@@ -495,7 +495,7 @@
   },
   {
    "id": "nba_q4_shift",
-   "title": "Nba Q4 Shift",
+   "title": "NBA Q4 Shift",
    "one_line": "Descriptive Q4-vs-Q1-Q3 per-36 scoring, rebounding, and assist rate shift per player, from local per-quarter boxes -- not a late-game-skill or predictive claim.",
    "out_path": "scripts/platformkit/analytics_showcase/out/nba_q4_shift.json",
    "chart_path": null,
@@ -507,7 +507,7 @@
   {
    "id": "novel_line_half_life",
    "title": "Novel Line Half Life",
-   "one_line": "soccer_intl completes half its pre-game line motion by 2.7h before tip; nba not until 4.8h. tennis, wnba move most of their line >6h before tip.",
+   "one_line": "NBA completes half its pre-game line motion by 4.8h before the start; international soccer not until 2.7h before. Tennis and WNBA complete half more than 6h before the start.",
    "out_path": "scripts/platformkit/analytics_showcase/out/novel_line_half_life.json",
    "chart_path": "docs/img/novel_line_half_life.png",
    "status": "ok",
@@ -660,7 +660,7 @@
   },
   {
    "id": "qa_coverage_stats",
-   "title": "Qa Coverage Stats",
+   "title": "QA Coverage Stats",
    "one_line": "answer engine: 87/87 regression-bank checks pass (fail-closed statuses graded as PASS); honest coverage 36.6% of answerable questions -- refusals (no_data/not_supported/ambiguous/refused) are the fail-closed design, not a defect",
    "out_path": "scripts/platformkit/analytics_showcase/out/qa_coverage_stats.json",
    "chart_path": "docs/img/qa_coverage_stats.png",

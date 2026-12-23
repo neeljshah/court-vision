@@ -94,7 +94,7 @@
       "alt_phrasings": ["Tell me about Wembanyama", "Wemby rebounding", "How good is Victor Wembanyama already?"],
       "a": {
         "status": "ok",
-        "answer": "Wembanyama grabs 13.1 rebounds and scores 27.8 points per 36 minutes while stretching to the three-point line at 34.2 percent -- the 13.1 rebounding rate is the highest among the stars profiled in this pack. The sample is still young at 179 games across three seasons. The rebounding comparison is only against these 20 star players, not the full league.",
+        "answer": "Wembanyama grabs 13.1 rebounds and scores 27.8 points per 36 minutes while stretching to the three-point line at 34.2 percent. The sample is still young at 179 games across three seasons.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/victor_wembanyama.json",
         "as_of": "2026-04-12"
       },
@@ -145,11 +145,11 @@
       "tags": ["nba", "player", "ja-morant", "availability", "playmaking"]
     },
     {
-      "q": "How has James Harden's role changed?",
-      "alt_phrasings": ["Tell me about James Harden", "Is Harden more of a passer now?", "Harden scoring vs playmaking"],
+      "q": "What does James Harden's profile show?",
+      "alt_phrasings": ["Tell me about James Harden", "Does Harden pass or score more?", "Harden scoring vs playmaking"],
       "a": {
         "status": "ok",
-        "answer": "Harden's role has shifted toward setup: 8.7 assists per 36 minutes against a 21.7-point scoring rate, and he logs the largest game count in this pack at 219. His 42.4 percent field-goal mark reflects a heavy three-point and drawn-foul diet the raw rate does not separate, and he stays reliable at the line at 87.7 percent. The game-count comparison is only against the 20 stars in this pack.",
+        "answer": "Harden averaged 8.7 assists and 21.7 points per 36 minutes across the seasons covered across 219 games. His 42.4 percent field-goal mark reflects a heavy three-point and drawn-foul diet the raw rate does not separate, and he stays reliable at the line at 87.7 percent.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/james_harden.json",
         "as_of": "2026-04-12"
       },
@@ -292,7 +292,7 @@
       "alt_phrasings": ["Is on/off net rating trustworthy?", "How big are most on/off numbers?", "Is on/off noisy?"],
       "a": {
         "status": "ok",
-        "answer": "The stars separate hard at the top -- Victor Wembanyama led the 2025-26 slice at +17.043 per 48 and Jokic was +23.713 the season before -- but the median qualified player sits at just +0.127, so most on/off gaps are noise around zero. That near-zero median is the guardrail: a big on/off figure is rare and easy to misread, because who a player shares the floor with is tangled up with opponent strength and garbage time. It is descriptive only until an earned predictive receipt says otherwise.",
+        "answer": "The stars separate hard at the top -- Victor Wembanyama led the 2025-26 slice at +17.043 per 48 and Jokic was +23.713 the season before -- but the median qualified player sits at just +0.127, while the middle half of players runs from -3.678 to +3.485, so gaps of several points are routine. That spread is the guardrail: a big on/off figure is easy to misread, because who a player shares the floor with is tangled up with opponent strength and garbage time. It is descriptive only until an earned predictive receipt says otherwise.",
         "source_artifact": "webapp/public/data/insights/on_off_showcase.json",
         "as_of": "2024_25 and 2025_26 slices"
       },
@@ -513,7 +513,7 @@
       "alt_phrasings": ["Is the win-prob model calibrated late in games?", "How well does it read game state?", "Late lead win probability accuracy"],
       "a": {
         "status": "ok",
-        "answer": "In the bulk of regulation states it tracks reality closely: for a 1-to-5 point lead with 24-36 minutes left, the model's mean win probability is 0.6204 across 898 games and teams in that state actually won 62.03 percent of the time. The honest exception is overtime -- with a 1-5 lead in OT the model says 0.7113 while teams actually won 98.3 percent and the market priced 97.6 percent, so it under-rates how decisive a late lead is and the market is better there. This is a calibration exhibit.",
+        "answer": "In the bulk of regulation states it tracks reality closely: for a 1-to-5 point lead with 24-36 minutes left, the model's mean win probability is 0.6204 across 898 games and teams in that state actually won 62.03 percent of the time. The honest exception is overtime -- with a 1-5 lead in OT the model says 0.7113 while teams actually won 98.3 percent and the market priced 97.6 percent, so the market is closer there. That cell averages 78.9 ticks per game, against 4.5 for tied overtime, and appears to be dominated by rows recorded after the game ended and held at the final score, so the gap is not a finding about late leads. This is a calibration exhibit.",
         "source_artifact": "webapp/public/data/insights/comeback_atlas.json",
         "as_of": "2026-09-17"
       },

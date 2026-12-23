@@ -541,7 +541,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Overwhelmingly agents, under one human director. Of 3,224 commits between 2026-03-09 and 2026-07-22, 95.75% are agent-authored and 67.9% carry a Claude co-author trailer. The human decisions were architecture, direction and what may be claimed. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
+    "answer": "Overwhelmingly agents, under one human director. Of 3,224 commits between 2026-03-09 and 2026-07-22, 95.75% are agent-authored and 67.9% carry a Claude co-author trailer. These shares can no longer be recounted from git log, because a later history rewrite changed the author names. The human decisions were architecture, direction and what may be claimed. Separately, the public repository counts 6,556 commits as of 2026-10-21 (pinned at 4f033b5a5).",
     "source_artifact": "webapp/public/data/showcase/agent_fleet_history.json",
     "as_of": "2026-07-22"
    },
@@ -598,7 +598,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Every showcase module is re-executed in a single check run and its status recorded per module with a timestamp and a wall-clock duration -- for example brier_skill_scores.py PASS in 1.44s and aging_curve_lite.py PASS in 0.57s on the 2026-07-25 run. The site manifest carries the aggregate: 96 of 96 checks green.",
+    "answer": "Every showcase module that has a self-check is re-executed in a single check run and its status recorded per module with a timestamp and a wall-clock duration -- for example brier_skill_scores.py PASS in 1.44s and aging_curve_lite.py PASS in 0.57s on the 2026-07-25 run. The site manifest carries the aggregate: 96 of 96 checks green.",
     "source_artifact": "webapp/public/data/showcase/check_all_report.json",
     "as_of": "2026-07-25"
    },

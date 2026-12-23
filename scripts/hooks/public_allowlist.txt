@@ -34,6 +34,8 @@
 - docs/sell/
 - docs/operations/
 - docs/direction/
+- docs/WORLD_CLASS_CASE.md
+- docs/models/BUILD_PROMPT.md
 - docs/evidence/tracking/
 + docs/evidence/tracking/*.md
 - docs/evidence/harness/

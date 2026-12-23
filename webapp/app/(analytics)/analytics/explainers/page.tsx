@@ -84,7 +84,7 @@ export default function ExplainersIndexPage() {
       <h1 style={h1}>Guides to the methods</h1>
       <p style={lede}>
         {essays.length} essays on how the possession simulator thinks, what calibration actually
-        means, why the graveyard of null results is the point, and what the on-page
+        means, why the graveyard of null results is the point, and what the Ask
         AI can and cannot tell you. Every number inside traces back to a committed
         artifact &mdash; see each essay&rsquo;s sources at the bottom of the page.
       </p>
