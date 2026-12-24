@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { JoinedFindings } from "./JoinedFindings";
 import { joinedFindingTarget } from "@/lib/analytics/related";
+import atlas from "@/public/data/showcase/atlas_nba_manifest.json";
 
 describe("JoinedFindings", () => {
   const joins = JSON.parse(readFileSync(join(process.cwd(), "public", "data", "showcase", "entity_joins.json"), "utf8"));
@@ -42,8 +43,8 @@ describe("JoinedFindings", () => {
       { n_in_pack: 482, consistency_badge: 0 }, { n_in_pack: 482, consistency_badge: 483 },
       { n_in_pack: 482, consistency_badge: 3.5 }, { n_in_pack: 482, consistency_badge: NaN }]) {
       const { container, unmount } = render(<JoinedFindings pack="nba_players" coverage={counts as Record<string, number>}
-        items={players.kevin_durant.items} />);
-      expect(container).toHaveTextContent("games=215");
+        profile={atlas.entries.find(entry => entry.entity === "Kevin Durant")} items={players.kevin_durant.items} />);
+      expect(container).toHaveTextContent("215 qualifying games");
       expect(container).not.toHaveTextContent(/of \d+ player (profiles|cards)/);
       unmount();
     }

@@ -10,7 +10,7 @@ import type { JoinItem } from "@/lib/analytics/showcaseData";
 import { scheduleFatigueNotice } from "@/lib/analytics/dataIntegrity";
 import { DataIntegrityNotice } from "./DataIntegrityNotice";
 import lineup from "@/public/data/showcase/ctx_lineup_proxy.json";
-import consistency from "@/public/data/showcase/nba_consistency_profiles.json";
+import { PlayerConsistency, type PlayerProfile } from "./PlayerConsistency";
 import form from "@/public/data/showcase/nba_form_curves.json";
 import box from "@/public/data/showcase/box_value_index.json";
 
@@ -19,6 +19,7 @@ export interface JoinedFindingsProps {
   items: JoinItem[];
   coverage: Record<string, number>;
   profilesWithFindings?: number;
+  profile?: PlayerProfile;
 }
 
 function playerCount(count: number | undefined, total: number, description: string) {
@@ -38,11 +39,6 @@ function playerFinding(key: string, coverage: Record<string, number>) {
       return {
         count: playerCount(coverage.with_without, total, "show a team split"),
         context: `${lineup.as_of ? lineup.as_of + ". " : ""}The split covers the games from the player's first through last appearance for the team shown.`,
-      };
-    case "consistency_badge":
-      return {
-        count: playerCount(coverage.consistency_badge, total, "have a consistency badge across the two lists"),
-        context: sourceSeasons(consistency.input_coverage?.seasons),
       };
     case "form_curve_badge":
       return {
@@ -72,7 +68,7 @@ function coverageLine(pack: string, coverage: Record<string, number>, profilesWi
   return `Joined onto ${n} cards in this pack.`;
 }
 
-export function JoinedFindings({ pack, items, coverage, profilesWithFindings }: JoinedFindingsProps) {
+export function JoinedFindings({ pack, items, coverage, profilesWithFindings, profile }: JoinedFindingsProps) {
   if (!items.length) return null;
   const line = coverageLine(pack, coverage, profilesWithFindings);
   const players = pack === "nba_players";
@@ -92,6 +88,10 @@ export function JoinedFindings({ pack, items, coverage, profilesWithFindings }: 
       ) : null}
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         {items.map((item) => {
+          if (players && item.key === "consistency_badge") {
+            const count = playerCount(coverage.consistency_badge, coverage.n_in_pack, "have a consistency badge across the two lists");
+            return <PlayerConsistency key={item.key} item={item} profile={profile} count={count} />;
+          }
           const target = joinedFindingTarget(item.source_artifact);
           const finding = players ? playerFinding(item.key, coverage) : null;
           const withheld = item.key === "schedule_fatigue_tax";

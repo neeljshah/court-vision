@@ -261,7 +261,7 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
           ) : null}
 
           {joinItems.length && joinPack ? <JoinedFindings
-            pack={params.pack} items={joinItems} coverage={joinPack.coverage}
+            pack={params.pack} items={joinItems} coverage={joinPack.coverage} profile={entry}
             profilesWithFindings={params.pack === "nba_players"
               ? Object.values(joinPack.entities).filter(profile => profile.items.length > 0).length
               : undefined}
