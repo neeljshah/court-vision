@@ -7,8 +7,7 @@ import { Receipt } from "./Receipt";
 import Link from "next/link";
 import { joinedFindingTarget } from "@/lib/analytics/related";
 import type { JoinItem } from "@/lib/analytics/showcaseData";
-import { scheduleFatigueNotice } from "@/lib/analytics/dataIntegrity";
-import { DataIntegrityNotice } from "./DataIntegrityNotice";
+import { TeamSchedule } from "./TeamSchedule";
 import { PlayerTeamSplits } from "./PlayerTeamSplits";
 import { PlayerConsistency, type PlayerProfile } from "./PlayerConsistency";
 import { PlayerBoxFinding } from "./PlayerBoxFinding";
@@ -60,6 +59,10 @@ export function JoinedFindings({ pack, items, coverage, profilesWithFindings, pr
       ) : null}
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         {items.map((item) => {
+          if (item.key === "schedule_fatigue_tax") {
+            return <TeamSchedule key={item.key} team={pack === "nba_teams" ? profile?.entity : undefined}
+              historicalSource={item.source_artifact} />;
+          }
           if (pack === "nba_teams" && item.key === "matchup_grid_extremes") {
             return <TeamMatchups key={item.key} team={profile?.entity} source={item.source_artifact} />;
           }
@@ -81,8 +84,7 @@ export function JoinedFindings({ pack, items, coverage, profilesWithFindings, pr
             return <PlayerBoxFinding key={item.key} item={item} profile={profile} count={count} />;
           }
           const target = joinedFindingTarget(item.source_artifact);
-          const withheld = item.key === "schedule_fatigue_tax";
-          const displayedValue = withheld ? "ORtg estimate withheld" : item.value;
+          const displayedValue = item.value;
           const splitAt = players ? displayedValue.indexOf("=") + 1 : 0;
           return (
           <div
@@ -95,19 +97,18 @@ export function JoinedFindings({ pack, items, coverage, profilesWithFindings, pr
             <div style={{ fontWeight: 600, fontSize: "1.05rem", lineHeight: 1.3, margin: "8px 0 6px", color: "var(--ink)", overflowWrap: "anywhere" }}>
               {splitAt ? <>{displayedValue.slice(0, splitAt)}<wbr />{displayedValue.slice(splitAt)}</> : displayedValue}
             </div>
-            {item.detail && !withheld ? (
+            {item.detail ? (
               <div style={{ fontSize: 12.5, color: "var(--ink-3)", marginBottom: 8 }}>{item.detail}</div>
             ) : null}
             {/* The confound is the whole point of this section: always visible, never
                 behind a hover, and never truncated. */}
             <div style={{ fontSize: 12.5, color: "var(--ink-3)", lineHeight: 1.5, marginBottom: 8 }}>
-              {withheld ? "The historical value is under review. Read the analysis for the published schedule counts and frequencies." : item.confound}
+              {item.confound}
             </div>
-            {withheld && <DataIntegrityNotice notices={[scheduleFatigueNotice]} />}
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
               {/* Reserve the receipt's negative-margin hit area before actions wrap. */}
               <div style={{ minWidth: 0, maxWidth: "100%", padding: "10px 3px" }}>
-                <Receipt sourceArtifact={item.source_artifact} verdict="descriptive_only" label={withheld ? "historical source" : "descriptive_only"} value={displayedValue} />
+                <Receipt sourceArtifact={item.source_artifact} verdict="descriptive_only" label="descriptive_only" value={displayedValue} />
               </div>
               {target ? <Link href={target.href} prefetch={false} style={{ display: "inline-flex", alignItems: "center", minHeight: 44, fontSize: 12, fontWeight: 600 }}>Read {target.kind === "analysis" ? "analysis" : "source module"}</Link> : null}
             </div>

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { basketballResearch } from "./researchBasketball";
+import { buildNbaScheduleRows } from "./nbaSchedule";
 import * as labHelpers from "./labHelpers";
 
 const source = (id: string) => JSON.parse(readFileSync(join(process.cwd(), "public/data/showcase", `${id}.json`), "utf8"));
@@ -93,6 +94,36 @@ describe("basketballResearch", () => {
     expect(form.values.delta).toBeCloseTo(form.values.last! - form.values.first!, 12);
     expect(form.values.last_percentile).toBeGreaterThanOrEqual(0);
     expect(form.values.last_percentile).toBeLessThanOrEqual(1);
+  });
+
+  it("keeps schedule count fields and source precision on every team-season", () => {
+    const dataset = datasets.find(d => d.id === "nba-schedule-compression-profile")!;
+    const raw = source("schedule_density").per_team_season_frequencies;
+    expect(dataset.rows).toHaveLength(90);
+    expect(dataset.fields.slice(-3).map(field => field.key)).toEqual(["b2b_games", "games_3in4", "games_4in6"]);
+    dataset.rows.forEach((item, index) => {
+      const original = raw[index];
+      expect([item.id, item.label, item.group]).toEqual([`schedule-${index}`, original.team, original.season]);
+      expect(item.values).toMatchObject({
+        games: original.games, b2b_games: original.b2b_games, b2b: original.b2b_freq,
+        games_3in4: original.games_3in4, three_in_four: original.freq_3in4,
+        games_4in6: original.games_4in6, four_in_six: original.freq_4in6,
+      });
+      expect(item.sourcePaths).toContain(`per_team_season_frequencies[${index}].b2b_games`);
+    });
+  });
+
+  it("keeps zero, missing fields and independently rounded frequencies distinct", () => {
+    const base = { team: "SAS", season: "2024-25", games: 80, b2b_games: 0, b2b_freq: 0,
+      games_3in4: 25, freq_3in4: 0.312, games_4in6: 30, freq_4in6: 0.375 };
+    const values = (patch: object) => buildNbaScheduleRows([{ ...base, ...patch }])[0].values;
+    expect(values({})).toMatchObject({ b2b: 0, b2b_games: 0, three_in_four: 0.312 });
+    expect(values({ b2b_freq: null })).toMatchObject({ b2b: null, b2b_games: 0, compression: null });
+    expect(values({ games_3in4: undefined })).toMatchObject({ games_3in4: null, three_in_four: 0.312 });
+    expect(values({ games_4in6: 81, freq_4in6: Infinity })).toMatchObject({ games_4in6: null, four_in_six: null });
+    expect(values({ b2b_freq: 0.02 })).toMatchObject({ b2b: null, b2b_games: null, compression: null });
+    expect(buildNbaScheduleRows([base, { ...base, games: 82 }])).toEqual([]);
+    for (const games of [null, NaN, 19, 80.5]) expect(buildNbaScheduleRows([{ ...base, games }])).toEqual([]);
   });
 
   it("does not add overlapping schedule frequencies", () => {

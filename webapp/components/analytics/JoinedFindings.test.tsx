@@ -66,11 +66,12 @@ describe("JoinedFindings", () => {
       unmount();
     }
   });
-  it("sends a joined artifact to the analysis that uses its source", () => {
+  it("opens the unfiltered schedule analysis when a historical join has no team profile", () => {
     render(<JoinedFindings pack="nba_teams" coverage={{ n_in_pack: 30, schedule_fatigue_tax: 30 }} items={[{
       key: "schedule_fatigue_tax", label: "Schedule Fatigue Tax", value: "Observed value", source_artifact: "scripts/platformkit/analytics_showcase/out/novel_schedule_fatigue_tax.json", confound: "Raw descriptive rows.",
     }]} />);
-    expect(screen.getByRole("link", { name: "Read analysis" })).toHaveAttribute("href", expect.stringContaining("/analytics/research/"));
+    expect(screen.getByRole("link", { name: "Read analysis" })).toHaveAttribute("href",
+      "/analytics/research/nba-schedule-compression-profile?view=table");
   });
 
   it("does not invent a target when the artifact is not in the public manifest", () => {
