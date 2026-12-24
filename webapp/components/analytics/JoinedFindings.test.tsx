@@ -12,17 +12,18 @@ describe("JoinedFindings", () => {
   const coverage = joins.coverage.nba_players;
 
   it("puts each measure's own coverage and source period on a mixed player profile", () => {
-    const { container } = render(<JoinedFindings pack="nba_players" coverage={coverage} items={players.victor_wembanyama.items} />);
+    const { container } = render(<JoinedFindings pack="nba_players" coverage={coverage}
+      profile={atlas.entries.find(entry => entry.entity === "Victor Wembanyama")} items={players.victor_wembanyama.items} />);
     const split = screen.getByText("Team win rate with/without this player").parentElement!;
     expect(split).toHaveTextContent("330 of 482 player profiles show a team split");
     expect(split).toHaveTextContent("2025-26 regular season (through 2026-04-12)");
     expect(split).toHaveTextContent("first through last appearance for the team shown");
     expect(split).not.toHaveTextContent("2023-24");
-    const form = screen.getByText(/Form curve mover/).parentElement!;
+    const form = screen.getByRole("article", { name: "Change in 10-game form" });
     expect(form).toHaveTextContent("26 of 482 player profiles have a form badge");
     expect(form).toHaveTextContent("2023-24, 2024-25, 2025-26");
     expect(form).not.toHaveTextContent("2026-04-12");
-    const box = screen.getByText(/Box Value Index --/).parentElement!;
+    const box = screen.getByRole("article", { name: "Box Value Index" });
     expect(box).toHaveTextContent("26 of 482 player profiles have a box value badge");
     expect(box).toHaveTextContent("2023-24, 2024-25, 2025-26");
     expect(container).not.toHaveTextContent("Joined onto");

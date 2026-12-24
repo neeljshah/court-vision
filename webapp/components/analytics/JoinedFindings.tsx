@@ -11,8 +11,7 @@ import { scheduleFatigueNotice } from "@/lib/analytics/dataIntegrity";
 import { DataIntegrityNotice } from "./DataIntegrityNotice";
 import { PlayerTeamSplits } from "./PlayerTeamSplits";
 import { PlayerConsistency, type PlayerProfile } from "./PlayerConsistency";
-import form from "@/public/data/showcase/nba_form_curves.json";
-import box from "@/public/data/showcase/box_value_index.json";
+import { PlayerBoxFinding } from "./PlayerBoxFinding";
 
 export interface JoinedFindingsProps {
   pack: string;
@@ -25,29 +24,6 @@ export interface JoinedFindingsProps {
 function playerCount(count: number | undefined, total: number, description: string) {
   if (!Number.isSafeInteger(total) || count === undefined || !Number.isSafeInteger(count) || count < 1 || count > total) return null;
   return `${count} of ${total} player profiles ${description}.`;
-}
-
-function sourceSeasons(seasons: string[] | undefined) {
-  return seasons?.length ? `Source seasons include ${seasons.join(", ")}.` : null;
-}
-
-// The form list uses a different coverage key.
-function playerFinding(key: string, coverage: Record<string, number>) {
-  const total = coverage.n_in_pack;
-  switch (key) {
-    case "form_curve_badge":
-      return {
-        count: playerCount(coverage.form_badge, total, "have a form badge across the risers and fallers lists"),
-        context: sourceSeasons(form.input_coverage?.seasons),
-      };
-    case "box_value_badge":
-      return {
-        count: playerCount(coverage.box_value_badge, total, "have a box value badge"),
-        context: sourceSeasons(box.input_coverage?.seasons),
-      };
-    default:
-      return null;
-  }
 }
 
 function coverageLine(pack: string, coverage: Record<string, number>, profilesWithFindings?: number): string | null {
@@ -91,8 +67,13 @@ export function JoinedFindings({ pack, items, coverage, profilesWithFindings, pr
             const count = playerCount(coverage.consistency_badge, coverage.n_in_pack, "have a consistency badge across the two lists");
             return <PlayerConsistency key={item.key} item={item} profile={profile} count={count} />;
           }
+          if (players && (item.key === "form_curve_badge" || item.key === "box_value_badge")) {
+            const count = item.key === "form_curve_badge"
+              ? playerCount(coverage.form_badge, coverage.n_in_pack, "have a form badge across the risers and fallers lists")
+              : playerCount(coverage.box_value_badge, coverage.n_in_pack, "have a box value badge");
+            return <PlayerBoxFinding key={item.key} item={item} profile={profile} count={count} />;
+          }
           const target = joinedFindingTarget(item.source_artifact);
-          const finding = players ? playerFinding(item.key, coverage) : null;
           const withheld = item.key === "schedule_fatigue_tax";
           const displayedValue = withheld ? "ORtg estimate withheld" : item.value;
           const splitAt = players ? displayedValue.indexOf("=") + 1 : 0;
@@ -110,10 +91,6 @@ export function JoinedFindings({ pack, items, coverage, profilesWithFindings, pr
             {item.detail && !withheld ? (
               <div style={{ fontSize: 12.5, color: "var(--ink-3)", marginBottom: 8 }}>{item.detail}</div>
             ) : null}
-            {(finding?.count || finding?.context) && <p style={{ fontSize: 13, lineHeight: 1.5, color: "var(--ink-2)", marginBottom: 8 }}>
-              {finding.count && <strong>{finding.count} </strong>}
-              {finding.context}
-            </p>}
             {/* The confound is the whole point of this section: always visible, never
                 behind a hover, and never truncated. */}
             <div style={{ fontSize: 12.5, color: "var(--ink-3)", lineHeight: 1.5, marginBottom: 8 }}>

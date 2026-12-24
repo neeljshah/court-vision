@@ -41,7 +41,10 @@ describe("basketball depth research", () => {
     expect(dispersion.values.players).toBe(rawVenue.n_players);
 
     const rawPlayer = source("box_value_index").top_30[0];
-    const role = get("nba-pra-role-composition").rows[0];
+    const analysis = get("nba-pra-role-composition");
+    expect(analysis.scope).toContain("30 of 501 entries with at least 750 pooled minutes");
+    expect(analysis.caveat).toContain("player ID and name");
+    const role = analysis.rows[0];
     const pra = rawPlayer.pts_per36 + rawPlayer.reb_per36 + rawPlayer.ast_per36;
     expect(role.values.pra_per36).toBeCloseTo(pra, 12);
     expect(role.values.scoring_share! + role.values.rebound_share! + role.values.assist_share!).toBeCloseTo(1, 12);
