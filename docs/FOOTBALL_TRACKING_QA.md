@@ -252,14 +252,16 @@ Man City and Chelsea 4-0 Man United those figures still include them. Crystal Pa
 
 ### Why has position accuracy in metres not been scored, and what would it take?
 
-Because there is nothing to score against yet: no test against held-back ground-truth positions has been run
-on these matches. The camera checks compare drawn pitch lines with painted lines, which is not the same as
-where a player's feet are. Two related numbers are not accuracy either: on Chelsea 3-2 Arsenal 99.58% of foot
-points from tracks of 2 seconds or more sit inside the pitch plus 2 m (counted on its earlier cameras), which
-is a sanity count, and on each of two matches a mapped player is within 5 m of the ball on 77% of frames with
-the ball on the map, which is agreement between two detectors that share the same camera solve. Scoring it
-needs hand-marked positions on some matches to compare against. Distances are also likely too high, because
-frame-to-frame jitter adds metres.
+Near the painted lines the map is typically 0.16 m off to the side, and 0.30 m at line crossings, on frames
+the filter kept from six matches used for tuning. That is the map; the error of a player's position is not
+measured. There is nothing to score players against yet: no test against held-back ground-truth positions has
+been run on these matches. The camera checks compare drawn pitch lines with painted lines, which is not the
+same as where a player's feet are. Two related numbers are not accuracy either: on Chelsea 3-2 Arsenal 99.58%
+of foot points from tracks of 2 seconds or more sit inside the pitch plus 2 m (counted on its earlier
+cameras), which is a sanity count, and on each of two matches a mapped player is within 5 m of the ball on 77%
+of frames with the ball on the map, which is agreement between two detectors that share the same camera solve.
+Scoring it needs hand-marked positions on some matches to compare against. Distances are also likely too high,
+because frame-to-frame jitter adds metres.
 
 ### Where does the camera fit fail?
 
@@ -302,12 +304,12 @@ list of next steps, and I have no live result to show.
 
 ### What would you do first with more time?
 
-First, measure position error in metres against hand-marked positions, because it is the number a reader most
-needs and the one I cannot give. Second, find out why the camera is lost on so much of live play and fix it,
-to get positions on more of each broadcast, since coverage limits everything after it. Third, link each player
-across camera cuts using shirt numbers and kit, so more dots carry a name. After that come people checking the
-same samples the AI readers checked, and more matches from more broadcasts and stadiums. These are plans, not
-results.
+First, measure player position error in metres against hand-marked positions on a new match, because it is the
+number a reader most needs and the one I cannot give. Second, find out why the camera is lost on so much of
+live play and fix it, to get positions on more of each broadcast, since coverage limits everything after it.
+Third, link each player across camera cuts using shirt numbers and kit, so more dots carry a name. After that
+come people checking the same samples the AI readers checked, and more matches from more broadcasts and
+stadiums. These are plans, not results.
 
 ### What about other sports?
 

@@ -13,10 +13,10 @@ positions on the pitch. Figures and limits are copied from the football page.
 
 I built a system that turns Premier League TV broadcasts into pitch maps: players by team, the ball, shirt
 numbers and names. It needs only the broadcast, and I trained every network myself. Of seven matches, six have
-player positions, on between 4 and 30 of about 97 to 100 broadcast minutes each, and five have a ball.
-Position error in metres is not measured yet. Upper limit: wide shots with at least three visible pitch
-markings, about 60% of these broadcasts. AI readers sorted random stills to estimate it, on matches I also
-used for tuning.
+player positions, on between 4 and 30 of about 97 to 100 broadcast minutes each, and five have a ball. Near
+the painted lines the map is typically 0.2 to 0.3 m off on the frames it keeps; the error of a player's
+position is not measured yet. Upper limit: wide shots with at least three visible pitch markings, about 60% of
+these broadcasts. AI readers sorted random stills to estimate it, on matches I also used for tuning.
 
 | Match | Minutes with positions | Upper limit (minutes) | Moving map | Ball | Starters named |
 |---|---|---|---|---|---|
@@ -50,11 +50,11 @@ team, shirt and ball results do not show how the system would do on a new broadc
 
 | Step | How it works | Spot check |
 |---|---|---|
-| Find the players | A detector I trained from scratch finds people in the wide shot. | 511 of 556 people (92%) found, 0.80 false finds a frame; in an earlier test 664 of 752 (88%), 1.59 a frame. |
+| Find the players | My detector finds people in the wide shot. | 511 of 556 people (92%) found, 0.80 false finds a frame; in an earlier test 664 of 752 (88%), 1.59 a frame. |
 | Follow them | A tracker links each player from frame to frame within a camera shot. | Not scored on its own yet. |
 | Sort the teams | Kit colour sorts people into the two clubs and, where it can, the officials. | 271 of 286 labels right, one match under my 90% mark; I then made three fixes, tuned on these same matches. |
-| Work out the camera | The painted pitch lines show where the camera points, so each player can be placed on the pitch. | 82 of 90 frames the map filter kept had the drawn pitch lines on the painted ones, three matches. A fourth match got 27 of 80 readings, a fifth 13 of 30 frames. |
-| Read the shirts | A reader I trained finds shirt numbers, and the public team sheet gives the name. | 212 of 215 first shirt reads (one number per player track) right where the AI reader could read it, on four matches. |
+| Work out the camera | The painted pitch lines show where the camera points, so players can be placed. | 82 of 90 frames the map filter kept had the drawn pitch lines on the painted ones, three matches. A fourth match got 27 of 80 readings, a fifth 13 of 30 frames. |
+| Read the shirts | A reader finds shirt numbers, and the public team sheet gives the name. | 212 of 215 first shirt reads (one number per player track) right where the AI reader could read it, on four matches. |
 | Find the ball | A separate network marks the ball. | 276 of 295 drawn marks on the ball; only 10 of 53 and 14 of 65 visible balls marked right, on two matches. |
 
 ## Results
@@ -63,7 +63,8 @@ team, shirt and ball results do not show how the system would do on a new broadc
 |---|---|---|---|---|
 | Player detector | 511 of 556 people (92%) found, 0.80 false finds a frame; in an earlier test 664 of 752 (88%), 1.59 a frame | 45 and 54 unseen frames | Count against AI-drawn boxes | Good on wide shots |
 | Camera map | 82 of 90 frames the map filter kept had the drawn pitch lines on the painted ones, three matches. A fourth match got 27 of 80 readings, a fifth 13 of 30 frames | Tuning matches | AI readers | Good on three, weak on two |
-| Position by pitch zone | 231 of 231 by penalty area or centre circle, 254 of 254 by third, 192 of 192 by near or far side, in clear cases where both readers agreed. A map 2 metres off still passes; error in metres not measured yet | Tuning matches | Two AI readers | Coarse zone check only |
+| Position by pitch zone | 231 of 231 by penalty area or centre circle, 254 of 254 by third, 192 of 192 by near or far side, in clear cases where both readers agreed. A map 2 metres off still passes; a player's error in metres is not measured | Tuning matches | Two AI readers | Coarse zone check only |
+| Map against the painted lines | Lines not used to aim the camera: typically 0.16 m to the side (0.06 to 0.39 by match). Line crossings: 0.30 m (0.10 to 0.50), mostly around the penalty areas | Tuning matches; 413 and 373 of 480 sampled frames the map kept | Measured against the paint | Near painted lines only; players not measured |
 | Teams | 271 of 286 labels right, one match under my 90% mark; I then made three fixes, tuned on these same matches | Tuning matches | Two AI readers | Good before the fixes, one weak match |
 | Officials | 58 of 60 official labels right on three matches, drawn by label; 16 of 18 on a fourth, not used | Tuning matches | Two AI readers | Right when labelled; misses not counted |
 | Shirt numbers | 212 of 215 first shirt reads (one number per player track) right where the AI reader could read it, on four matches | Tuning matches | AI reader | Right when read; many players not named |
@@ -126,7 +127,7 @@ Labels that were right. Each bar is its own sample, checked by two AI readers.
 
 ### 17% of the broadcast minutes are on the map
 
-Tottenham 5-3 Chelsea is left out, because its drawn pitch was mostly off the painted lines.
+Tottenham 5-3 Chelsea is left out: its drawn pitch was mostly off the painted lines.
 
 | Match | Result |
 |---|---|
@@ -142,14 +143,15 @@ Each match is rounded to a tenth of a minute, so the rows can differ from the to
 ## What it does today
 
 - Finds people in wide shots.
-- Sorts them into the two teams by kit colour.
-- Reads shirt numbers where it can see them.
+- Sorts them into two teams by kit colour.
+- Reads shirt numbers it can see.
 - Marks the ball on 5 of the 7 matches.
-- Draws pitch maps, average positions and time on the map for named players.
+- Draws pitch maps, average positions and time for named players.
 
 ## What it does not do yet
 
-- It is not for speed, distance or full-match event data yet.
+- Player position error is not measured: that needs positions marked by people, on a new match.
+- It is not for speed, distance or full-match event data.
 - It loses the camera on many wide shots.
 - A name lasts only until the next camera cut, and it runs on recorded matches, not live.
 - Goalkeepers take their club's colour but are not labelled as goalkeepers. The player on the ball is not
@@ -160,9 +162,9 @@ touchline and camera limits.
 
 ## What comes next
 
-- Measure position error in metres against positions marked by people.
-- Find out why the camera is lost on so much of live play and fix it, for more mapped minutes.
-- Link each player across camera cuts using shirt numbers and kit, so more dots carry a name.
+- Measure player position error in metres on a new match, against positions marked by people.
+- Find out why the camera is lost on so much of live play and fix it.
+- Link each player across camera cuts using shirt numbers and kit.
 - Have people check the same samples the AI readers checked.
 - More matches from more broadcasts and stadiums.
 
@@ -180,14 +182,24 @@ touchline and camera limits.
 
 ### Camera and positions
 
-- The 20-second stretches are chosen spells of unbroken play, not random ones.
-- I do not claim a position error in metres yet, in the sample file or elsewhere. That needs positions marked
-  by people to compare against.
+- The 20-second stretches are chosen spells of unbroken play.
+- I do not claim a player position error in metres yet, in the sample file or elsewhere. That needs positions
+  marked by people to compare against.
+- The metre check used tuning matches, and frames that had passed the map filter; 57% of frames with tracked
+  positions do.
+- It searched for the left-out lines within about 2.5 m of the stored map, without refitting the camera's
+  position, roll or lens.
+- It is not independent of the original camera. With the camera position also refitted the line figure is 0.22
+  m, 90% within 0.75 m.
+- 90% of lines are within 0.66 m, and of crossings within 0.83 m.
+- 67 of 480 frames had too few lines left, and 640 of 2,182 crossings in view could not be measured.
+- Nine in ten crossings are at the penalty and goal areas. I assumed a 105 by 68 m pitch; a painted line is up
+  to 12 cm wide.
 - The camera figure of 82 of 90 (drawn pitch lines on the painted ones) covers three matches: Man United 1-6
   Man City, Chelsea 3-2 Arsenal and Man City 2-1 Liverpool.
 - On Chelsea 5-0 Huddersfield one reader judged 30 frames: 13 on, 14 close, 3 off.
-- Chelsea 4-0 Man United uses an older camera step, so expect rougher positions there. Two AI readers each
-  judged the same 40 mapped frames. Of 80 readings, 27 were on the painted lines, 35 close and 18 off.
+- Chelsea 4-0 Man United uses an older camera step. Two AI readers each judged the same 40 mapped frames. Of
+  80 readings, 27 were on the painted lines, 35 close and 18 off.
 - On Tottenham 5-3 Chelsea, this check found the drawn pitch off the painted lines in 50 of 80 readings, so
   its positions and minutes are left out.
 - For the position check, two AI readers, both the same model, looked at 300 TV pictures, 60 from each of five
@@ -263,7 +275,7 @@ touchline and camera limits.
 - Counted out of the frames the checker could judge.
 - The two matches tested for missed balls are Chelsea 3-2 Arsenal and Chelsea 4-0 Man United. There the figure
   covers only marks the network gave a score of 0.60 or more out of 1.
-- The map also draws some weaker marks, which were checked apart.
+- The map draws some weaker marks, which were checked apart.
 - I also tested a retrained ball finder. It did not reach the gain I had asked for on either of two matches,
   so I kept the old one.
 
