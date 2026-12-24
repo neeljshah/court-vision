@@ -40,12 +40,13 @@ for human labels.
 
 ### How good is the player detector?
 
-On a once-only test of 45 wide-shot frames it never trained on, from two matches, the detector found 511 of
-556 people (92%) at 0.80 false boxes a frame. On 35 close-up frames from the same test it found 21 of 120
-people, so close-ups stay weak. The truth boxes were drawn by AI vision models, two for each batch, and a
-batch was used only when the two agreed and a control check passed. The stadium of one of the two test matches
-also appears in training through other matches. A newer version found 517 of 556 at 0.87 false boxes a frame,
-a difference within noise, so I report the version that ran the matches.
+I tested it on two sets of wide-shot frames it never trained on, two matches each. On the newer 45 frames it
+found 511 of 556 people (92%) at 0.80 false boxes a frame. On the earlier 54 frames it found 664 of 752 (88%)
+at 1.59. On 35 close-ups of the newer test it found 21 of 120, so close-ups stay weak. In both tests the truth
+boxes were drawn by AI vision models, two for each batch. In the newer one a batch was used only when the two
+agreed and a control check passed. The stadium of one of its two matches also appears in training through
+other matches. A newer version found 517 of 556 at 0.87 false boxes a frame, a difference within noise, so I
+report the version that ran the matches.
 
 ### How often is the team on a dot right?
 
@@ -111,11 +112,11 @@ further off. Per match that is 28, 26 and 28 of 30. The map filter is automatic:
 on the nearest sampled frames before and after it in the same shot, at least 95% of the pitch lines the camera
 solve predicts lie within 6 pixels of a painted line. This measures lines against paint, not where a player
 stands, and the cameras were tuned on the same matches they were checked on. In 30-frame checks of the cameras
-now in use, on every match but Tottenham 5-3 Chelsea, frames off the lines range from 0 of 30 to 6 of 30. A
-larger, later check of three matches is in the next answer. A check of that 95% bar, pooled over three matches
-on their earlier cameras, found 1 of 30 passing frames off, against 9 of 30 at 90 to 95% and 15 of 30 at 80 to
-90%. Separately, on Chelsea 4-0 Man United 6 of 30 passing frames were off, so the filter does not catch every
-miss.
+now in use, on every match but Tottenham 5-3 Chelsea, frames off the lines range from 0 of 30 to 6 of 30. On
+Chelsea 5-0 Huddersfield it was 13 on, 14 close, 3 off. A larger, later check of three matches is in the next
+answer. A check of that 95% bar, pooled over three matches on their earlier cameras, found 1 of 30 passing
+frames off, against 9 of 30 at 90 to 95% and 15 of 30 at 80 to 90%. Separately, on Chelsea 4-0 Man United 6 of
+30 passing frames were off, so the filter does not catch every miss.
 
 ### What did the later, larger camera check find?
 
@@ -274,12 +275,12 @@ for the earlier cameras. So the refit keeps only part of its gain on half the fr
 
 ### Which results would carry to an unseen match, and which were tuned on the matches shown?
 
-Only the detector result was a once-only test, on frames it never trained on: 511 of 556 people found; the
-stadium of one of the two test matches also appears in training. The camera solves were tuned on the same
-matches they are checked on, and the position, team, shirt and ball checks were run on those matches too. So
-none of the camera, position, team, number or ball results show how the system would do on a new broadcast.
-All seven matches are Premier League broadcasts with one TV feed each, so I would not assume any result holds
-for other leagues or feeds.
+Only the detector was tested on frames it never trained on: 511 of 556 people found in one test, 664 of 752 in
+an earlier one; the stadium of one of the four test matches also appears in training. The camera solves were
+tuned on the same matches they are checked on, and the position, team, shirt and ball checks were run on those
+matches too. So none of the camera, position, team, number or ball results show how the system would do on a
+new broadcast. All seven matches are Premier League broadcasts with one TV feed each, so I would not assume
+any result holds for other leagues or feeds.
 
 ### How does this compare with commercial tracking?
 
