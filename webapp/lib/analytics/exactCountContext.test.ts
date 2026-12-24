@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import source from "@/public/data/showcase/mlb_count_leverage.json";
+import atlas from "@/public/data/showcase/atlas_mlb_pitch_manifest.json";
 import { buildExactCountContext } from "./exactCountContext";
 
 const validRow = {
@@ -9,6 +10,31 @@ const validRow = {
 };
 
 describe("exact count context", () => {
+  it("matches all 12 atlas shares without changing the exact-count rates or creating sample counts", () => {
+    const result = buildExactCountContext(source, atlas);
+    expect(result.rows.map(({ atlas: _, ...row }) => row)).toEqual(buildExactCountContext(source).rows);
+    for (const row of result.rows) {
+      const entry = atlas.entries.find(item => item.entity === "count:" + row.id)!;
+      expect(row.atlas).toEqual({ allPitchPct: entry.key_numbers.top_pitch_type_pct, cutoff: entry.as_of });
+      expect(row.n).toBe(entry.key_numbers.n_pitches);
+      expect(row.topPitchType).toBe(entry.key_numbers.top_pitch_type);
+    }
+  });
+
+  it("keeps the original row alone on missing, duplicate, inconsistent or refreshed atlas data", () => {
+    const entry = atlas.entries.find(item => item.entity === "count:3-0")!;
+    const mismatches = [
+      { n_pitches: 7458 }, { balls: 1 }, { strikes: 1 }, { top_pitch_type: "SI" },
+      { top_pitch_type_pct: 73 }, { top_pitch_type_pct: null }, { top_pitch_type_pct: -1 },
+    ].map(change => [{ ...entry, key_numbers: { ...entry.key_numbers, ...change } }]);
+    for (const entries of [[], [entry, entry], [{ ...entry, as_of: "2026-09-28" }], ...mismatches]) {
+      const row = buildExactCountContext(source, { entries }).rows.find(item => item.id === "3-0");
+      expect(row?.atlas).toBeUndefined();
+      expect(row?.topPitchPct).toBe(65.12);
+    }
+    expect(buildExactCountContext({ ...source, as_of: null }, atlas).rows.every(row => !row.atlas)).toBe(true);
+  });
+
   it("preserves published zero and null while nulling missing or out-of-range metrics", () => {
     const data = buildExactCountContext({
       status: "ok", as_of: null, by_exact_count: [

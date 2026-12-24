@@ -101,7 +101,8 @@ describe("MLB atlas comparison controls", () => {
     expect(within(share as HTMLElement).getAllByRole("cell").map((cell) => cell.textContent)).toEqual([`${shareA}%`, `${shareB}%`]);
     expect(within(table).getAllByRole("rowheader", { name: /top pitch type/ })).toHaveLength(1);
     expect(table).not.toHaveTextContent(/ranked|percentile gap/i);
-    expect(screen.getByText(sourceA.startsWith("team:") ? /within each pitching team/ : /within each count subset/)).toBeInTheDocument();
+    expect(screen.getByText(sourceA.startsWith("team:") ? /within each pitching team/
+      : /all pitches within each count subset, including those without a recorded type/)).toBeInTheDocument();
     expect(screen.getAllByText("As of 2025-09-28")).toHaveLength(2);
     for (const entry of entries) expect(screen.getAllByText(entry.floors).length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: "raw manifest" })).toHaveAttribute("href", "/data/showcase/atlas_mlb_pitch_manifest.json");

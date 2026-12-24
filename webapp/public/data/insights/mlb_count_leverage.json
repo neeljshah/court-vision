@@ -1,11 +1,11 @@
 {
  "id": "mlb_count_leverage",
  "title": "MLB Count Leverage",
- "headline_insight": "Fall behind 3-0 and the pitcher usually throws a fastball: on a 3-0 count a four-seam fastball is the pitch 65.12% of the time, thrown in the strike zone 62.93% of the time.",
- "what_it_means": "Count state strongly shapes what gets thrown. In a must-throw-a-strike 3-0 hole the four-seam share (65.12%) roughly doubles its ~30% share in even and ahead counts, and the in-zone rate is higher (62.93%). As the pitcher gets ahead the mix broadens toward sliders and changeups and the in-zone rate drops.",
- "how_to_read": "The chart shows pitch-type mix by count-leverage class; the table breaks it down to each exact ball-strike count. Every rate is over its own non-null denominator, not the raw class count.",
- "why_it_matters": "It is a clean descriptive baseline for how leverage drives pitch selection over 693,037 pitches, useful context before any modeling.",
- "caveat": "Descriptive only over the local 2025 Statcast pull; the type==S strike rate conflates called, swinging and foul strikes (no per-pitch swing/take in this corpus). It reports the observed pitch mix rather than a forecast.",
+ "headline_insight": "On 3-0, four-seam fastballs made up 65.12% of pitches with a recorded type. Across all pitch types, 62.93% of 3-0 pitches with a recorded zone were in the strike zone.",
+ "what_it_means": "The two percentages describe different groups of pitches. This snapshot does not show how often four-seamers alone were in the zone on 3-0.",
+ "how_to_read": "Count Context shows the balls and strikes before each pitch. Pitch shares use pitches with a recorded type. Zone rates use pitches with a recorded zone. The exact-count rows omit the sizes of those two groups.",
+ "why_it_matters": "The 693,037 pitches in the sample let you compare which pitch was most common at each count and how often pitches of any type reached the zone.",
+ "caveat": "These figures describe one 2025 Statcast sample. The coded strike rate combines called strikes, swinging strikes and fouls, so it cannot isolate whiffs.",
  "cited": [
   {
    "path": "webapp/public/data/showcase/mlb_count_leverage.json",

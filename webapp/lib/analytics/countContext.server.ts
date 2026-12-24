@@ -9,5 +9,5 @@ export function loadCountContext(): CountContextData {
 
 /** Reads exact-count rows without substituting the broader class denominators. */
 export function loadExactCountContext(): ExactCountData {
-  return buildExactCountContext(snapshot<unknown>("mlb_count_leverage"));
+  return buildExactCountContext(snapshot<unknown>("mlb_count_leverage"), snapshot<unknown>("atlas_mlb_pitch_manifest"));
 }

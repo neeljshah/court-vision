@@ -200,6 +200,8 @@ export function entityMeasurements(pack: string, entry: EntityEntry, slug: strin
       scalars.push({
         key, label, ...formatted(field, value),
         ...(pack === "mlb_batters" && BATTER_NOTES[key] ? { note: BATTER_NOTES[key] } : {}),
+        ...(pack === "mlb_pitch" && entry.entity?.startsWith("count:") && key === "top_pitch_type_pct"
+          ? { note: "Of all pitches at this count, including those without a recorded type." } : {}),
         ...(isPlayerThreePoint(pack, key) ? { publishedRank: true } : {}),
         ...(typeof value === "number" ? percentileFor(pack, key, value, entry, slug, percentilePack, cohortEntries) : {}),
       });

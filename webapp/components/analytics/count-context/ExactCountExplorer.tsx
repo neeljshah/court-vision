@@ -51,7 +51,10 @@ export function ExactCountExplorer({ data }: { data: ExactCountData }) {
       <div><p className="overline">Exact count view</p><h2>What changes before the next pitch?</h2></div>
       <p>Local 2025 Statcast pull. Snapshot {data.asOf ? <time dateTime={data.asOf}>{data.asOf.slice(0, 10)}</time> : "date not published"}. {data.rows.length} of 12 counts available.</p>
     </header>
-    <p className={styles.intro}>Choose the balls-strikes count before a pitch. Each cell shows the selected published measurement; a count cohort is not a rate denominator.</p>
+    <p className={styles.intro}>Choose the balls and strikes before a pitch. {metric === "topPitchPct"
+      ? "Top pitch share counts only pitches with a recorded pitch type."
+      : metric === "inZoneRate" ? "In-zone rate covers all pitch types with a recorded zone."
+      : "Coded strike rate uses pitches with a recorded result, including fouls as strikes."}</p>
 
     <div className={styles.metricGroup} role="group" aria-label="Displayed metric">
       {metrics.map(item => <button key={item.key} type="button" aria-pressed={metric === item.key} onClick={() => setMetric(item.key)}>{item.label}</button>)}
@@ -76,11 +79,21 @@ export function ExactCountExplorer({ data }: { data: ExactCountData }) {
     </div>
 
     <section className={styles.details} aria-live="polite" aria-label={`Count ${selected.id} details`}>
-      <div><p className="overline">Selected count</p><h3>{selected.balls}-{selected.strikes} before pitch</h3><p>{countClass(selected.leverageClass)} count. Balls and strikes are the count before this pitch.</p></div>
+      <div>
+        <p className="overline">Selected count</p><h3>{selected.balls}-{selected.strikes} before pitch</h3>
+        <p>{countClass(selected.leverageClass)} count. The zone rate covers all pitches with a recorded zone, regardless of pitch type.</p>
+        {selected.atlas && <p>
+          The grid excludes missing pitch types from the top pitch share. The{" "}
+          <Link href={`/analytics/players/mlb_pitch/${selected.balls}_${selected.strikes}/`} prefetch={false}
+            style={{ textDecoration: "underline", textUnderlineOffset: 2 }}>{selected.id} profile</Link>{" "}
+          includes all {formatCount(selected.n)} pitches. The latest game in the atlas was {selected.atlas.cutoff}.
+        </p>}
+      </div>
       <dl>
         <DetailValue label="Pitch cohort n">{formatCount(selected.n)}</DetailValue>
         <DetailValue label="Top pitch">{selected.topPitchType || "Not published"}</DetailValue>
-        <DetailValue label="Top pitch share">{formatRate(selected.topPitchPct, "topPitchPct")}</DetailValue>
+        <DetailValue label="Top share of recorded types">{formatRate(selected.topPitchPct, "topPitchPct")}</DetailValue>
+        {selected.atlas && <DetailValue label="Top share of all pitches">{selected.atlas.allPitchPct.toFixed(1)}%</DetailValue>}
         <DetailValue label="In-zone rate">{formatRate(selected.inZoneRate, "inZoneRate")}</DetailValue>
         <DetailValue label="Coded strike rate">{formatRate(selected.strikeRate, "strikeRate")}</DetailValue>
       </dl>
@@ -95,9 +108,9 @@ export function ExactCountExplorer({ data }: { data: ExactCountData }) {
       <small>Descriptive comparison only. It applies no weighting or statistical inference.{metric === "topPitchPct" ? " Top pitch share compares the most-used pitch in each count; it may differ in other snapshots." : ""}</small>
     </section>
 
-    <p className={styles.denominator}>The source does not publish pitch-type, coded-strike, or in-zone rate denominators for exact counts. <strong>n is the count cohort size only; it is not used as a rate denominator.</strong> Coded strikes are Statcast <code>type S</code> (called, swinging, and foul strikes), not whiffs. {pitchCodeKey(data.rows.flatMap(row => row.topPitchType ? [row.topPitchType] : []))}</p>
+    <p className={styles.denominator}>In the count grid, <strong>n is the count cohort size only.</strong> The exact numbers of pitches with a recorded type, result or zone are unpublished for each count. Coded strikes are Statcast <code>type S</code> (called, swinging, and foul strikes). {pitchCodeKey(data.rows.flatMap(row => row.topPitchType ? [row.topPitchType] : []))}</p>
 
-    <details className={styles.tableDetails}><summary>Published count states ({data.rows.length} of 12 available)</summary><div className={styles.tableWrap} role="region" aria-label="Published exact-count values, scrolls sideways" data-scroll-region tabIndex={0}><table><caption>Published exact-count values</caption><thead><tr><th scope="col">Count</th><th scope="col">Class</th><th scope="col">n</th><th scope="col">Top pitch</th><th scope="col">Top share</th><th scope="col">In zone</th><th scope="col">Coded strikes</th></tr></thead><tbody>{data.rows.map(row => <tr key={row.id}><th scope="row">{row.id}</th><td>{countClass(row.leverageClass)}</td><td>{formatCount(row.n)}</td><td>{row.topPitchType || "Not published"}</td><td>{formatRate(row.topPitchPct, "topPitchPct")}</td><td>{formatRate(row.inZoneRate, "inZoneRate")}</td><td>{formatRate(row.strikeRate, "strikeRate")}</td></tr>)}</tbody></table></div></details>
+    <details className={styles.tableDetails}><summary>Published count states ({data.rows.length} of 12 available)</summary><div className={styles.tableWrap} role="region" aria-label="Published exact-count values, scrolls sideways" data-scroll-region tabIndex={0}><table><caption>Published exact-count values</caption><thead><tr><th scope="col">Count</th><th scope="col">Class</th><th scope="col">n</th><th scope="col">Top pitch</th><th scope="col">Top share of recorded types</th><th scope="col">In zone</th><th scope="col">Coded strikes</th></tr></thead><tbody>{data.rows.map(row => <tr key={row.id}><th scope="row">{row.id}</th><td>{countClass(row.leverageClass)}</td><td>{formatCount(row.n)}</td><td>{row.topPitchType || "Not published"}</td><td>{formatRate(row.topPitchPct, "topPitchPct")}</td><td>{formatRate(row.inZoneRate, "inZoneRate")}</td><td>{formatRate(row.strikeRate, "strikeRate")}</td></tr>)}</tbody></table></div></details>
     <footer className={styles.footer}>Source: <Link href="/analytics/m/mlb_count_leverage/">MLB count leverage</Link>. Statcast field definitions: <a href="https://baseballsavant.mlb.com/csv-docs">Baseball Savant CSV documentation</a>. Descriptive published snapshot; no full pitch mix or independent-game totals are inferred.</footer>
   </section>;
 }
