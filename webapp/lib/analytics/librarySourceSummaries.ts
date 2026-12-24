@@ -88,7 +88,15 @@ function adapter(id: string, data: Artifact): Pick<LibrarySourceSummary, "scope"
   switch (id) {
     case "statcast_showcase": return { scope: `${format(data.n_pitches as number)} pitches, ${(data.pitch_type_distribution as unknown[]).length} pitch types`, measurements: measure(data, "n_pitches"), previewRows: rows(data.pitch_type_distribution, ["pitch_type", "n", "pct"]) };
     case "ctx_player_splits": return { scope: `${(data.coverage as Artifact).players_analysed} players, ${(data.coverage as Artifact).seasons} seasons`, measurements: measure(data.coverage as Artifact, "players_analysed", "seasons"), previewRows: rows(data.players, ["player_name", "total_games", "overall_ts_pct", "context_sensitivity_score"]) };
-    case "ctx_lineup_proxy": return { scope: `${format(data.n_qualified as number)} qualified players, 2025-26`, measurements: measure(data, "n_qualified"), previewRows: rows(data.players, ["player_name", "n_active", "delta_win_rate"]) };
+    case "ctx_lineup_proxy": {
+      const records = data.players;
+      if (!Array.isArray(records) || !records.length || records.length !== data.n_qualified ||
+          !records.every(row => Number.isSafeInteger(row?.player_id) && Number.isSafeInteger(row?.team_id))) return null;
+      const players = new Set(records.map(row => row.player_id)).size;
+      return { scope: `${records.length} player-team records for ${players} players`,
+        measurements: [{ label: "Player-team records", value: String(records.length) }, { label: "Players", value: String(players) }],
+        previewRows: rows(records, ["player_name", "team", "n_active", "n_missed", "delta_win_rate"]) };
+    }
     case "on_off_showcase": { const seasons = data.seasons as Artifact; const first = Object.values(seasons)[0] as Artifact; return { scope: `${Object.keys(seasons).length} seasons: ${(first.top_15 as unknown[]).length} top and ${(first.bottom_15 as unknown[]).length} bottom player rows`, measurements: measure(first, "n_considered", "n_ranked"), previewRows: rows(first.top_15, ["player_name", "net_rating_delta", "min_on"]) }; }
     case "comeback_atlas": return { scope: `${format(data.n_buckets_unmasked as number)} published buckets, ${format(data.n_buckets_total as number)} total`, measurements: measure(data, "n_buckets_total", "n_buckets_unmasked", "n_buckets_masked_n_lt_30"), previewRows: rows(data.cells, ["label", "n_games", "model_brier"]) };
     case "schedule_density": return { scope: `${(data.per_team_season_frequencies as unknown[]).length} team-seasons`, measurements: [{ label: "Team seasons", value: String((data.per_team_season_frequencies as unknown[]).length) }], previewRows: rows(data.per_team_season_frequencies, ["team", "season", "games"]) };

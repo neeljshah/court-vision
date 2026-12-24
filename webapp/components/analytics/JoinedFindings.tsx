@@ -9,7 +9,7 @@ import { joinedFindingTarget } from "@/lib/analytics/related";
 import type { JoinItem } from "@/lib/analytics/showcaseData";
 import { scheduleFatigueNotice } from "@/lib/analytics/dataIntegrity";
 import { DataIntegrityNotice } from "./DataIntegrityNotice";
-import lineup from "@/public/data/showcase/ctx_lineup_proxy.json";
+import { PlayerTeamSplits } from "./PlayerTeamSplits";
 import { PlayerConsistency, type PlayerProfile } from "./PlayerConsistency";
 import form from "@/public/data/showcase/nba_form_curves.json";
 import box from "@/public/data/showcase/box_value_index.json";
@@ -31,15 +31,10 @@ function sourceSeasons(seasons: string[] | undefined) {
   return seasons?.length ? `Source seasons include ${seasons.join(", ")}.` : null;
 }
 
-// The join keys and coverage keys differ for the team split and form lists.
+// The form list uses a different coverage key.
 function playerFinding(key: string, coverage: Record<string, number>) {
   const total = coverage.n_in_pack;
   switch (key) {
-    case "ctx_lineup_proxy":
-      return {
-        count: playerCount(coverage.with_without, total, "show a team split"),
-        context: `${lineup.as_of ? lineup.as_of + ". " : ""}The split covers the games from the player's first through last appearance for the team shown.`,
-      };
     case "form_curve_badge":
       return {
         count: playerCount(coverage.form_badge, total, "have a form badge across the risers and fallers lists"),
@@ -88,6 +83,10 @@ export function JoinedFindings({ pack, items, coverage, profilesWithFindings, pr
       ) : null}
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         {items.map((item) => {
+          if (players && item.key === "ctx_lineup_proxy") {
+            const count = playerCount(coverage.with_without, coverage.n_in_pack, "show a team split");
+            return <PlayerTeamSplits key={item.key} profile={profile} count={count} />;
+          }
           if (players && item.key === "consistency_badge") {
             const count = playerCount(coverage.consistency_badge, coverage.n_in_pack, "have a consistency badge across the two lists");
             return <PlayerConsistency key={item.key} item={item} profile={profile} count={count} />;

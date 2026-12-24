@@ -2,6 +2,17 @@ import { describe, expect, it } from "vitest";
 import { summarizeLibrarySource } from "./librarySourceSummaries";
 
 describe("summarizeLibrarySource", () => {
+  it("distinguishes player-team records from distinct players in the active/missed sample", () => {
+    const players = [{ player_id: 1, team_id: 3, team: "ATL" }, { player_id: 1, team_id: 4, team: "GSW" }];
+    const summary = summarizeLibrarySource("ctx_lineup_proxy", { n_qualified: 2, players });
+    expect(summary.measurements).toEqual([{ label: "Player-team records", value: "2" }, { label: "Players", value: "1" }]);
+    expect(summary.previewRows[0]).toContainEqual({ label: "Team", value: "ATL" });
+    for (const incomplete of [[{}], [players[0], { team_id: 4 }]]) {
+      const fallback = summarizeLibrarySource("ctx_lineup_proxy", { n_qualified: 2, players: incomplete });
+      expect(fallback.scope).not.toContain("player-team records");
+      expect(fallback.measurements.map(item => item.label)).not.toContain("Player-team records");
+    }
+  });
   it("adapts the Statcast artifact with named pitch units", () => {
     const summary = summarizeLibrarySource("statcast_showcase", { n_pitches: 693037, pitch_type_distribution: [{ pitch_type: "FF", pitches: 12 }], velo_percentiles_by_pitch_type: [] });
     expect(summary.scope).toBe("693,037 pitches, 1 pitch types");
