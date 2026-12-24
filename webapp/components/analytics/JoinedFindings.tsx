@@ -12,6 +12,7 @@ import { DataIntegrityNotice } from "./DataIntegrityNotice";
 import { PlayerTeamSplits } from "./PlayerTeamSplits";
 import { PlayerConsistency, type PlayerProfile } from "./PlayerConsistency";
 import { PlayerBoxFinding } from "./PlayerBoxFinding";
+import { TeamMatchups, TeamPlayerComparisons } from "./TeamFindings";
 
 export interface JoinedFindingsProps {
   pack: string;
@@ -59,6 +60,12 @@ export function JoinedFindings({ pack, items, coverage, profilesWithFindings, pr
       ) : null}
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         {items.map((item) => {
+          if (pack === "nba_teams" && item.key === "matchup_grid_extremes") {
+            return <TeamMatchups key={item.key} team={profile?.entity} source={item.source_artifact} />;
+          }
+          if (pack === "nba_teams" && item.key === "load_bearing_index") {
+            return <TeamPlayerComparisons key={item.key} team={profile?.entity} source={item.source_artifact} />;
+          }
           if (players && item.key === "ctx_lineup_proxy") {
             const count = playerCount(coverage.with_without, coverage.n_in_pack, "show a team split");
             return <PlayerTeamSplits key={item.key} profile={profile} count={count} />;

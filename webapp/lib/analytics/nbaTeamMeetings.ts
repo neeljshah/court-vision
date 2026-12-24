@@ -38,3 +38,23 @@ export function nbaTeamMeetings(grid: unknown, a?: string, b?: string) {
       ? seasons.join(", ") : null,
   };
 }
+
+/** A missing opponent could change either extreme. Only rank complete, reciprocal team rows. */
+export function nbaScoringExtremes(grid: unknown, team: string, teams: string[]) {
+  if (!teams.includes(team) || teams.length < 3 || new Set(teams).size !== teams.length) return null;
+  const opponents = [];
+  for (const other of teams) {
+    if (other === team) continue;
+    const pair = nbaTeamMeetings(grid, team, other);
+    if (!pair || pair.total === null) return null;
+    opponents.push({ ...pair, total: pair.total });
+  }
+  opponents.sort((a, b) => a.total - b.total || a.b.localeCompare(b.b));
+  const { total: low, seasons, cutoff: date, minimum } = opponents[0];
+  const high = opponents[opponents.length - 1].total;
+  const groups = high === low ? [{ label: "All opponents", total: high, pairs: opponents }] : [
+    { label: "Highest average", total: high, pairs: opponents.filter(row => row.total === high) },
+    { label: "Lowest average", total: low, pairs: opponents.filter(row => row.total === low) },
+  ];
+  return { seasons, cutoff: date, minimum, groups, count: opponents.length };
+}

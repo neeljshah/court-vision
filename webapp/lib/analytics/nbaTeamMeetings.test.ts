@@ -1,11 +1,35 @@
 import { describe, expect, it } from "vitest";
 import grid from "@/public/data/showcase/nba_matchup_grid.json";
 import atlas from "@/public/data/showcase/atlas_nba_teams_manifest.json";
-import { nbaTeamMeetings } from "./nbaTeamMeetings";
+import { nbaScoringExtremes, nbaTeamMeetings } from "./nbaTeamMeetings";
 
 const left = { row: "BOS", col: "DEN", n_meetings: 6, mean_total: 212.33, mean_margin: -2 };
 const right = { ...left, row: "DEN", col: "BOS", mean_margin: 2 };
 const fixture = { pairings: [left, right], mask: { min_meetings: 2 } };
+
+describe("opponent scoring extremes", () => {
+  const teams = ["BOS", "DEN", "ATL"];
+  const other = [{ ...left, col: "ATL", mean_total: 0 }, { ...right, row: "ATL", mean_total: 0 }];
+  const read = (pairings: unknown[]) => nbaScoringExtremes({ ...fixture, pairings }, "BOS", teams);
+
+  it("keeps zero and shows a constant set of totals once in code order", () => {
+    const result = read([...fixture.pairings, ...other]);
+    expect(result?.groups.map(g => g.total)).toEqual([212.33, 0]);
+    expect(result).toMatchObject({ count: 2, cutoff: null, seasons: null });
+    const same = read([...fixture.pairings, ...other].map(r => ({ ...r, mean_total: 0 })));
+    expect(same?.groups).toHaveLength(1);
+    expect(same?.groups[0].pairs.map(p => p.b)).toEqual(["ATL", "DEN"]);
+  });
+
+  it("does not promote a runner-up when even one opponent cannot be verified", () => {
+    for (const changes of [[], [left], [left, right, left], [left, { ...right, mean_total: null }],
+      [left, { ...right, mean_total: 213 }], [left, { ...right, n_meetings: 5 }]]) {
+      expect(read([...other, ...changes])).toBeNull();
+    }
+    expect(nbaScoringExtremes(grid, "DEN", ["DEN", "ATL", "ATL"])).toBeNull();
+    expect(nbaScoringExtremes(grid, "DEN", ["NYK", "ATL", "BOS"])).toBeNull();
+  });
+});
 
 describe("recorded NBA team meetings", () => {
   it("uses the ordered row without doubling the meetings or borrowing the atlas cutoff", () => {
