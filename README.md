@@ -47,7 +47,7 @@ The camera and shirt checks use frames and tracks picked at random, judged by a 
 
 [Football tracking page](https://neeljshah.github.io/court-vision/soccer-tracking/) | [Tracking plan by sport](https://neeljshah.github.io/court-vision/tracking/) | [Write-up](docs/FOOTBALL_TRACKING.md) | [Questions and answers](docs/FOOTBALL_TRACKING_QA.md)
 
-The plan is the same chain for each sport: football has a working sample, the earlier basketball pipeline is paused and a new one has been started with no public result yet, and tennis and baseball are planned.
+The plan is the same chain for each sport: football has a working sample, the earlier basketball pipeline is paused and a new one is in development, with its first checks on the tracking plan page, and tennis and baseball are planned.
 
 [![CourtVision home: pregame verdict rows against the devigged close, the PAPER ONLY forward status, and what is not claimed](docs/img/analytics_home.png)](https://neeljshah.github.io/court-vision/)
 

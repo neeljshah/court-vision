@@ -185,8 +185,9 @@ touchline and camera limits.
 ## Other sports
 
 - Basketball: The earlier basketball pipeline is paused. A new one, built only on my own models, was started
-  in December 2026 and has no public result yet. So far it has a people detector trained on labels drawn by AI
-  readers. Tested on games it never saw, it is close to good enough to use, but not there yet.
+  in December 2026. It is still in development. Placing the court lines passed a check by AI readers on still
+  frames from international (FIBA) and US college courts. That version is not checked on new NBA courts. The
+  people detector draws slightly too many wrong boxes to pass. Finding the ball has not passed.
 - Tennis: Planned, not started.
 - Baseball: Planned, not started.
 - The plan for each sport: https://neeljshah.github.io/court-vision/tracking/

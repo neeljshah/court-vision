@@ -277,7 +277,6 @@ results.
 ### What about other sports?
 
 Football is the working sample, and nothing here shows that another sport works. The earlier basketball
-pipeline is paused. A new one, built only on my own models, was started in December 2026 and has no public
-result yet. So far it has a people detector trained on labels drawn by AI readers; on games it never saw, it
-came close to its bar but has not passed it yet. Tennis and baseball are planned, not started. The plan by
-sport is at https://neeljshah.github.io/court-vision/tracking/ .
+pipeline is paused. A new one, built only on my own models, was started in December 2026 and is still in
+development. Its first checks, passed and failed, are on the plan page. Tennis and baseball are planned, not
+started. The plan by sport is at https://neeljshah.github.io/court-vision/tracking/ .
