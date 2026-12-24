@@ -7,7 +7,7 @@ import { displayMeasurement as display, rankedRows, type LabRow } from "@/lib/an
 import { sourceUrl } from "@/lib/analytics/dashboardTypes";
 import { DistributionSummary, DistributionPlot } from "@/components/analytics/lab/DistributionSummary";
 import { RankedPlot, ScatterPlot } from "@/components/analytics/lab/LabPlot";
-import { useResearchView } from "./useResearchView";
+import { useResearchView, visibleRows } from "./useResearchView";
 import { researchRowMatcher } from "@/lib/analytics/searchText";
 import { LabTable, exportLabCSV } from "@/components/analytics/lab/LabTable";
 import { ResearchProvenance } from "./ResearchProvenance";
@@ -18,7 +18,7 @@ import { MeasurementCoverage } from "./MeasurementCoverage";
 import { BrierPhaseCoveragePanel } from "./BrierPhaseCoveragePanel";
 import { NbaFormCoveragePanel } from "./NbaFormCoveragePanel";
 import { TennisSurfaceFoldPanel } from "./TennisSurfaceFoldPanel";
-import { matchesResearchPopulation, researchComparisonPolicy } from "@/lib/analytics/researchComparisonPolicy";
+import { researchComparisonPolicy } from "@/lib/analytics/researchComparisonPolicy";
 import { noticesForModules } from "@/lib/analytics/dataIntegrity";
 import { DataIntegrityNotice } from "@/components/analytics/DataIntegrityNotice";
 
@@ -37,7 +37,9 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
   const integrityNotices = noticesForModules(sourceIds);
   const groups = Array.from(new Set(a.rows.map(r => r.group)));
   const matches = researchRowMatcher(query);
-  const publishedPopulation = comparison.compatible ? a.rows.filter(r => group === "all" || r.group === group) : showAllRows ? a.rows : activePopulation ? a.rows.filter(r => matchesResearchPopulation(r, activePopulation)) : [];
+  const tableGroupLabel = a.populationDefinition?.tableGroupLabel;
+  const filterGroups = comparison.compatible || !!tableGroupLabel;
+  const publishedPopulation = visibleRows(a, state, comparison);
   const aggregateIds = new Set(comparison.aggregateRows.map(row => row.id));
   const aggregateRows = publishedPopulation.filter(row => aggregateIds.has(row.id));
   const population = publishedPopulation.filter(row => !aggregateIds.has(row.id));
@@ -68,12 +70,19 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
       <TennisGapContext analysis={a} />
       <ResearchSourceContext sources={a.sources} fields={a.fields} />
       <div className="research-panel-title"><div><p className="cv-eyebrow">Published measurements</p><h2>Choose a measurement</h2></div><button className="lab-export" disabled={!rows.length} onClick={() => exportLabCSV(a, rows)}><Download size={14} aria-hidden="true" /> Export CSV</button></div>
-      <div className="lab-controls"><label className="lab-field-label lab-primary-field">Measurement<select value={metric} onChange={e => change({ metric: e.target.value })}>{a.fields.map(f => <option key={f.key} value={f.key}>{f.label}</option>)}</select></label><label className="lab-field-label">Population<select value={comparison.compatible ? group : showAllRows ? "all" : activePopulation?.key || ""} onChange={e => comparison.compatible ? change({ group: e.target.value, row: "" }) : change({ population: e.target.value, row: "" })}>{comparison.compatible ? <><option value="all">All published groups</option>{groups.map(g => <option key={g}>{g}</option>)}</> : <><option value="all">Show all rows (not comparable)</option>{comparison.populations.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}</>}</select></label><label className="lab-field-label">Order<select value={suppressPooledSummaries ? "source" : ascending ? "asc" : "desc"} disabled={suppressPooledSummaries} onChange={e => change({ ascending: e.target.value === "asc" })}>{suppressPooledSummaries ? <option value="source">Published source order</option> : <><option value="desc">Highest first</option><option value="asc">Lowest first</option></>}</select></label></div>
-      {!comparison.compatible && <section className="lab-cohort-notice" aria-label="Population comparison notice"><p>{comparison.reason} {showAllRows ? "All rows are shown without a pooled ranking, median, or percentile." : selectedCompatibility === "unknown" ? "The selected population has no complete published definition, so rankings and summaries are unavailable." : `Showing ${activePopulation?.label || "one population"} by default.`}</p></section>}
+      <div className="lab-controls" style={tableGroupLabel ? { gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))" } : undefined}>
+        <label className="lab-field-label lab-primary-field">Measurement<select value={metric} onChange={e => change({ metric: e.target.value })}>{a.fields.map(f => <option key={f.key} value={f.key}>{f.label}</option>)}</select></label>
+        <label className="lab-field-label">{tableGroupLabel || "Population"}<select value={filterGroups ? group : showAllRows ? "all" : activePopulation?.key || ""} onChange={e => filterGroups ? change({ group: e.target.value, row: "" }) : change({ population: e.target.value, row: "" })}>{filterGroups ? <><option value="all">All published groups</option>{groups.map(g => <option key={g}>{g}</option>)}</> : <><option value="all">Show all rows (not comparable)</option>{comparison.populations.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}</>}</select></label>
+        {!tableGroupLabel && <label className="lab-field-label">Order<select value={suppressPooledSummaries ? "source" : ascending ? "asc" : "desc"} disabled={suppressPooledSummaries} onChange={e => change({ ascending: e.target.value === "asc" })}>{suppressPooledSummaries ? <option value="source">Published source order</option> : <><option value="desc">Highest first</option><option value="asc">Lowest first</option></>}</select></label>}
+      </div>
+      {!comparison.compatible && <section className="lab-cohort-notice" aria-label="Population comparison notice"><p>{comparison.reason} {tableGroupLabel ? null : showAllRows ? "All rows are shown without a pooled ranking, median, or percentile." : selectedCompatibility === "unknown" ? "The selected population has no complete published definition, so rankings and summaries are unavailable." : `Showing ${activePopulation?.label || "one population"} by default.`}</p></section>}
       <BrierPhaseCoveragePanel coverage={a.phaseCoverage} sport={showAllRows ? undefined : activePopulation?.sport} asOf={a.asOf} />
       <TennisSurfaceFoldPanel groups={a.surfaceFolds} />
       <NbaFormCoveragePanel coverage={a.formCoverage} />
-      <div className="research-chart-toolbar"><div className="cv-segment" role="group" aria-label="Measurement visualization">{[["rank", "Ranked bars"], ["scatter", "Scatter plot"], ["table", "Data table"], ["distribution", "Distribution"]].map(([id, label]) => <button key={id} aria-pressed={view === id} onClick={() => change({ view: id })}>{label}</button>)}</div><label className="research-search"><Search size={14} aria-hidden="true" /><span className="sr-only">Search analysis rows</span><input ref={search} value={query} placeholder={a.id.includes("matchup") ? "Find a team or pairing" : "Find a row"} onChange={e => change({ query: e.target.value, row: "" })} /></label></div>
+      <div className="research-chart-toolbar">
+        {!tableGroupLabel && <div className="cv-segment" role="group" aria-label="Measurement visualization">{[["rank", "Ranked bars"], ["scatter", "Scatter plot"], ["table", "Data table"], ["distribution", "Distribution"]].map(([id, label]) => <button key={id} aria-pressed={view === id} onClick={() => change({ view: id })}>{label}</button>)}</div>}
+        <label className="research-search"><Search size={14} aria-hidden="true" /><span className="sr-only">Search analysis rows</span><input ref={search} value={query} placeholder={a.id.includes("matchup") ? "Find a team or pairing" : "Find a row"} onChange={e => change({ query: e.target.value, row: "" })} /></label>
+      </div>
       <p className="cv-muted" role="status">{filtered.length} matching {filtered.length === 1 ? "row" : "rows"}; {ranked.length} {ranked.length === 1 ? "contains" : "contain"} {field.label.toLowerCase()}.</p>
       <div className="research-view-actions"><button className="lab-export" onClick={copyView}><Link2 size={14} aria-hidden="true" /> Copy view link</button><button className="lab-export" onClick={reset}><RotateCcw size={14} aria-hidden="true" /> Reset view</button><span aria-live="polite">{copyStatus}</span></div>
       <p className="cv-footnote">CSV includes {rows.length} matching {rows.length === 1 ? "row" : "rows"}, all fields, and source context; missing measurements stay blank. Published source dates and row provenance are included when available; structured provenance uses JSON cells.</p>

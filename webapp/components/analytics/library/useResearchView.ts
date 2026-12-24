@@ -24,9 +24,10 @@ function legacyComebackGroup(group: string): string | null {
   return negative ? `Home trails ${Number(negative[1])}-${Number(negative[2])}` : null;
 }
 
-function visibleRows(a: ResearchAnalysis, view: View) {
-  const comparison = researchComparisonPolicy(a.rows, a);
-  if (comparison.compatible) return a.rows.filter(row => view.group === "all" || row.group === view.group);
+export function visibleRows(a: ResearchAnalysis, view: View, comparison: ReturnType<typeof researchComparisonPolicy>) {
+  if (comparison.compatible || a.populationDefinition?.tableGroupLabel) {
+    return a.rows.filter(row => view.group === "all" || row.group === view.group);
+  }
   if (view.population === "all") return a.rows;
   const population = comparison.populations.find(item => item.key === view.population);
   return population ? a.rows.filter(row => matchesResearchPopulation(row, population)) : [];
@@ -37,7 +38,7 @@ function validateRow(a: ResearchAnalysis, next: View): View {
   if (!comparison.compatible && next.population !== "all" && !comparison.populations.some(item => item.key === next.population)) next.population = initial.population;
   const matches = researchRowMatcher(next.query);
   const aggregateIds = new Set(comparison.aggregateRows.map(row => row.id));
-  const published = visibleRows(a, next);
+  const published = visibleRows(a, next, comparison);
   const selected = published.find(r => r.id === next.row && (aggregateIds.has(r.id) || matches(r)));
   const total = published.filter(r => !aggregateIds.has(r.id) && matches(r)).length;
   const requestedPage = Number.isSafeInteger(next.page) && next.page > 0 ? next.page : 1;
@@ -64,7 +65,12 @@ function readView(a: ResearchAnalysis): View {
   const requestedPage = p.get("page") || "";
   if (/^[1-9]\d*$/.test(requestedPage)) next.page = Number(requestedPage);
   const restored = validateRow(a, next);
-  if (!hasRequestedView) {
+  if (a.populationDefinition?.tableGroupLabel) {
+    // Saved chart links can still open their statistic, search and inspected row in the table.
+    restored.view = "table";
+    restored.population = "all";
+    restored.ascending = false;
+  } else if (!hasRequestedView) {
     restored.view = defaultChartView(researchComparisonPolicy(a.rows, a), restored.population);
   }
   return restored;

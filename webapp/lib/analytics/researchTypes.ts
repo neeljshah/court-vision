@@ -8,7 +8,12 @@ export type ResearchSource = { id: string; asOf: string; fields?: string[]; rowW
 export type ResearchField = LabField & { sourceId?: string };
 export type ResearchOperandBinding = { operand: string; sourcePath: string; valueKey: string; label: string };
 export type ResearchOperandValue = number | string | null;
-export type ResearchPopulationDefinition = { status: "unpublished"; reason: string };
+export type ResearchPopulationDefinition = {
+  status: "unpublished";
+  reason: string;
+  /** Preserve a group filter on a source-ordered table without enabling pooled comparisons. */
+  tableGroupLabel?: string;
+};
 export type ResearchRow = LabDataset["rows"][number] & {
   sourcePaths?: string[];
   href?: string;
