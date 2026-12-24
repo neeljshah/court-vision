@@ -49,9 +49,9 @@ a difference within noise, so I report the version that ran the matches.
 
 ### How often is the team on a dot right?
 
-In one check, made before the two changes in the next answer, 271 of 286 sampled dots with a label carried the
-right one: 254 of 268 club labels and 17 of 18 referee labels. I drew 300 dots at random, 60 from each of the
-five matches on the moving map, with at most 1 dot from a frame and 2 frames from a camera shot. They come
+In one check, made before the three changes in the next answer, 271 of 286 sampled dots with a label carried
+the right one: 254 of 268 club labels and 17 of 18 referee labels. I drew 300 dots at random, 60 from each of
+the five matches on the moving map, with at most 1 dot from a frame and 2 frames from a camera shot. They come
 from the whole matches, not only from the stretches the page plays. Two AI readers judged each dot without
 being told its label, and they agreed with each other on all 300. They are the same model, so they could share
 a mistake. Per match: 57 of 58 on Man United 1-6 Man City, 57 of 59 on Chelsea 3-2 Arsenal, 54 of 58 on Man
@@ -69,27 +69,38 @@ whole system.
 
 ### What changed after that team check?
 
-Two things, and the moving map now uses both. First, I sorted Chelsea 5-0 Huddersfield again. The old step
-removes grass by its colour, and Huddersfield's yellow shirts were close enough to be removed with it. The new
-step reads the shirt colour from the video: yellow is Huddersfield, blue is Chelsea and dark is an official.
-It changed the label of 208 of 1,930 tracks. I then drew 60 new random dots, all from tracks that were not in
-the first check. Of their labels, 59 of 59 were right and 1 dot could not be judged. Second, all five matches
-now have a goalkeeper rule. It gives a track a club's colour when the track stays mostly in one penalty area,
-its shirt is close to that club's goalkeeper shirt, and that club defends that goal. Over the whole matches it
-covers 404 tracks. Of those, 57 had shown the other club, and 39 of the 57 were Liverpool's goalkeeper shown
-as Manchester City. I checked 60 of its labels, 12 a match: 59 of 59 were right and 1 could not be judged. On
-the moving map the two changes are small. In the 20-second stretches it plays, 29 tracks changed colour (607
-dots), and none of the 57 tracks above is among them. Both checks used two AI readers that are the same model,
-and I set both changes while looking at these same matches, including the dots of the first check. The two
-changes were never checked together on one match. The goalkeeper check scores the labels the rule gives, not
-the goalkeepers it misses. Among 40 other tracks from the penalty areas, which the rule had not labelled, the
-readers named 5 as goalkeepers: 4 had their own club's colour from the first sorting and 1 had none. Some
-faults are left. Some assistant referees still show in a club colour: in the first check, 3 dots on Man City
-2-1 Liverpool and 1 on Chelsea 3-2 Arsenal, and by my own look 4 whole tracks on Chelsea 5-0 Huddersfield. By
-the same look, the new sorting there turned 3 Chelsea tracks (41 dots) into officials by mistake. The rule
-could not learn the shirt of Arsenal's goalkeeper, so if he shows as Chelsea anywhere, that is not corrected.
-Neither change touches tracks of 1 to 2 seconds. Only the colours on the moving map changed: the shares of
-player time with a name and the other figures on the page still use the old labels.
+Three things, and the moving map now uses all of them. First, I sorted Chelsea 5-0 Huddersfield again. The old
+step removes grass by its colour, and Huddersfield's yellow shirts were close enough to be removed with it.
+The new step reads the shirt colour from the video: yellow is Huddersfield, blue is Chelsea and dark is an
+official. It changed the label of 208 of 1,930 tracks. I then drew 60 new random dots, all from tracks that
+were not in the first check. Of their labels, 59 of 59 were right and 1 dot could not be judged. Second, all
+five matches now have a goalkeeper rule. It gives a track a club's colour when the track stays mostly in one
+penalty area, its shirt is close to that club's goalkeeper shirt, and that club defends that goal. Over the
+whole matches it covers 404 tracks. Of those, 57 had shown the other club, and 39 of the 57 were Liverpool's
+goalkeeper shown as Manchester City. I checked 60 of its labels, 12 a match: 59 of 59 were right and 1 could
+not be judged. Third, on Man United 1-6 Man City, Chelsea 3-2 Arsenal and Man City 2-1 Liverpool I picked out
+the match officials by their black shirts, because many of them had shown as a club. That changed 254 of
+10,941 tracks over the whole matches, most of them from a club to official. Another 5 tracks would have
+changed but carry a shirt number, so they keep their old label; by my own look 2 of those 5 are the referee. I
+checked each match on 60 new dots, before those 5 were put back. Of the official labels, 19 of 20, 19 of 20
+and 20 of 20 were right. Of all the labels, 55 of 56, 53 of 56 and 54 of 56 were right. These dots were drawn
+by label, about a third of them officials, so the counts cannot be set beside the 271 of 286. On Chelsea 4-0
+Man United the same step got 16 of 18 official labels right. That is under the 90% mark set before the check,
+so the officials there keep their old labels. On the moving map the three changes are small. In the 20-second
+stretches it plays, 33 tracks changed colour (685 dots). The officials change is 4 of those tracks (78 dots),
+all on Chelsea 3-2 Arsenal. None of the 57 goalkeeper tracks above is among them. All these checks used two AI
+readers that are the same model, and I set all three changes while looking at these same matches, including
+the dots of the first check. No two of the changes were checked together on one match. The goalkeeper check
+scores the labels the rule gives, not the goalkeepers it misses. Among 40 other tracks from the penalty areas,
+which the rule had not labelled, the readers named 5 as goalkeepers: 4 had their own club's colour from the
+first sorting and 1 had none. Some faults are left. Some officials still show in a club colour: 2 dots in the
+new check of Chelsea 3-2 Arsenal, and by my own look 18 assistant tracks and 1 referee track there, 3 tracks
+on Man City 2-1 Liverpool and 4 on Chelsea 5-0 Huddersfield. By the same look, some people became officials by
+mistake: 3 Chelsea tracks (41 dots) on Chelsea 5-0 Huddersfield, and 2 players and 2 tracks of the goalkeeper
+on Chelsea 3-2 Arsenal. The rule could not learn the shirt of Arsenal's goalkeeper, so if he shows as Chelsea
+anywhere, that is not corrected. None of the changes touches tracks of 1 to 2 seconds. Only the colours on the
+moving map changed: the shares of player time with a name and the other figures on the page still use the old
+labels.
 
 ### How good is the camera fit?
 
@@ -123,14 +134,30 @@ Chelsea it removed 40 of 50, but it would drop 71% of that match's mapped frames
 changed. The check compares drawn lines with painted ones. It does not say how many metres a player is from
 his true spot.
 
+### Are the dots in the right part of the pitch?
+
+In one check, yes, on every clear case. I drew 300 TV pictures, 60 from each of the five matches on the moving
+map, and marked one person in each. Two AI readers, who did not see the map, answered three questions about
+where he stood. For people clear of a zone line whom both readers placed the same way, the map agreed each
+time: 231 of 231 on penalty area, centre circle or elsewhere, 254 of 254 on left, middle or right third, and
+192 of 192 on near or far side. People close to a zone line are counted apart, because either answer is fair
+there: 68 of 68, 32 of 32 and 69 of 69. The readers gave the same answer on 99.7%, 95.7% and 93.7% of the
+pictures. On near or far side, both could not tell on 20. This does not give an error in metres. If every
+position were 2 metres off, the hardest question would still score 99.5%, and at 4 metres 94.4%, over the 90%
+pass mark. At 6 metres it would score 88.5% and fail. So the check rules out gross errors, not small ones. It
+also cannot see a map turned right round together with its camera. Pictures were drawn so that penalty areas
+and the centre circle came up more often than they do in play. Both readers are the same model, so they could
+share a mistake, and I tuned the cameras on these same matches. It is not a result for a new broadcast.
+
 ### How good is shirt-number reading?
 
 On four of the five matches with names an AI reader saw eight crops from each of 240 labelled tracks drawn at
 random. It could read the number clearly on 215 and saw the claimed number on 212: 51 of 51 on Chelsea 3-2
 Arsenal, 56 of 58 on Man United 1-6 Man City, 58 of 58 on Man City 2-1 Liverpool and 47 of 48 on Chelsea 5-0
-Huddersfield. These are first reads by my number network. On Chelsea 5-0 Huddersfield the first check, with
-all label types, did not meet the bar when reads with some doubt were counted as readable, so only first reads
-are shown there, checked on a fresh draw. That draw used new tracks, but 5 of its player-and-shot pairs also
+Huddersfield. These are first reads by my number network. A first read is one number for a track, averaged
+over the five shirt pictures the network was surest of. On Chelsea 5-0 Huddersfield the first check, with all
+label types, did not meet the bar when reads with some doubt were counted as readable, so only first reads are
+shown there, checked on a fresh draw. That draw used new tracks, but 5 of its player-and-shot pairs also
 appear in the first draw, so the two draws are not fully independent. The first three matches also show other
 label types, and each extra route was checked on its own, on strips drawn only from that type, counting clear
 reads only: on Man United 1-6 Man City and Man City 2-1 Liverpool the fainter reads (94 of 102) and the
@@ -176,7 +203,13 @@ comes from that rerun. Each drawn match passed a bar set beforehand, the marked 
 City 2-1 Liverpool, 59 of 59 on Chelsea 4-0 Man United and 52 of 60 on Chelsea 5-0 Huddersfield. Chelsea 3-2
 Arsenal and Chelsea 4-0 Man United first failed at 43 of 60 and 45 of 60; both passed a second check limited
 to frames where the ball network's confidence was 0.60 or more. Crystal Palace 0-3 Chelsea failed at 13 of 60,
-so no ball is drawn there. The ball is placed where it meets the grass, so a high ball is drawn too far away.
+so no ball is drawn there. I also trained the network further on 467 labelled frames from two of these
+matches, and tested it once on other wide-shot frames drawn at random from the same two. It had to show the
+ball in the right place at least 10 percentage points more often on both. On Chelsea 3-2 Arsenal it did so on
+14 of the 53 frames where the readers could see the ball, against 10 with the old one. On Chelsea 4-0 Man
+United it was 14 of 65 with both, and the new one made 2 wrong marks where the old one made 0. So I kept the
+old one. These counts also show that the page leaves the ball out on most frames where it can be seen. The
+ball is placed where it meets the grass, so a high ball is drawn too far away.
 
 ### How are players named, and why do only some dots carry a name?
 
@@ -197,23 +230,24 @@ resolved yet.
 
 ### What share of a broadcast gets positions, and why not more?
 
-Positions cover 26% of the Chelsea 3-2 Arsenal broadcast, 31% of Man United 1-6 Man City and 17% of Man City
-2-1 Liverpool. Across six matches, players are placed on the pitch on 99.2 minutes. Tottenham 5-3 Chelsea is
-left out, because its cameras failed the later check described above. Three steps each remove time: only the
-wide shot of live play is mapped, the camera has to be solved on it, and the frame then has to pass the map
-filter. In the first half of Chelsea 3-2 Arsenal, for example, the broadcast is 47.7 minutes, the wide live
-view 34.4, frames with a camera solve 19.0 and frames on the map 11.7. The camera solve holds on some views
-more than others. On Man City 2-1 Liverpool the picture is centred on the middle third in 44% of frames with a
-camera solve but in 17% of frames that pass the filter, so the map under-counts the middle third there. The
-same gap is 18% against 6% on Chelsea 4-0 Man United and 17% against 8% on Chelsea 5-0 Huddersfield, so the
-page marks the middle-third shares of players as too low on all three. The two matches that are not on the
-moving map have the same kind of gap, but the page shows no shares by third for them. Some dots near the
-touchline are not players: in a random sample of dots within a metre of it, two AI readers agreed on 148, and
-114 of those were warm-up substitutes, stewards or assistant referees. The map leaves nearly all of them out.
-On Chelsea 3-2 Arsenal, Man City 2-1 Liverpool, Chelsea 5-0 Huddersfield and Crystal Palace 0-3 Chelsea the
-minutes on the map and the shares of dots with a name leave them out too (a dot with a shirt number is always
-kept); on Man United 1-6 Man City and Chelsea 4-0 Man United those figures still include them. Crystal Palace
-0-3 Chelsea and Tottenham 5-3 Chelsea are not shown on the page's moving map and have no names.
+Positions cover 26% of the Chelsea 3-2 Arsenal broadcast, 31% of Man United 1-6 Man City, 17% of Man City 2-1
+Liverpool, 14% of Chelsea 4-0 Man United, 10% of Chelsea 5-0 Huddersfield and 4% of Crystal Palace 0-3
+Chelsea. Across six matches, players are placed on the pitch on 99.2 minutes. Tottenham 5-3 Chelsea is left
+out, because its cameras failed the later check described above. Three steps each remove time: only the wide
+shot of live play is mapped, the camera has to be solved on it, and the frame then has to pass the map filter.
+In the first half of Chelsea 3-2 Arsenal, for example, the broadcast is 47.7 minutes, the wide live view 34.4,
+frames with a camera solve 19.0 and frames on the map 11.7. The camera solve holds on some views more than
+others. On Man City 2-1 Liverpool the picture is centred on the middle third in 44% of frames with a camera
+solve but in 17% of frames that pass the filter, so the map under-counts the middle third there. The same gap
+is 18% against 6% on Chelsea 4-0 Man United and 17% against 8% on Chelsea 5-0 Huddersfield, so the page shows
+no split by third for players on those three. The two matches that are not on the moving map have the same
+kind of gap, but the page shows no shares by third for them. Some dots near the touchline are not players: in
+a random sample of dots within a metre of it, two AI readers agreed on 148, and 114 of those were warm-up
+substitutes, stewards or assistant referees. The map leaves nearly all of them out. On Chelsea 3-2 Arsenal,
+Man City 2-1 Liverpool, Chelsea 5-0 Huddersfield and Crystal Palace 0-3 Chelsea the minutes on the map and the
+shares of dots with a name leave them out too (a dot with a shirt number is always kept); on Man United 1-6
+Man City and Chelsea 4-0 Man United those figures still include them. Crystal Palace 0-3 Chelsea and Tottenham
+5-3 Chelsea are not shown on the page's moving map and have no names.
 
 ### Why has position accuracy in metres not been scored, and what would it take?
 
@@ -242,10 +276,10 @@ for the earlier cameras. So the refit keeps only part of its gain on half the fr
 
 Only the detector result was a once-only test, on frames it never trained on: 511 of 556 people found; the
 stadium of one of the two test matches also appears in training. The camera solves were tuned on the same
-matches they are checked on, and the team, shirt and ball checks were run on those matches too. So none of the
-camera, team, number or ball results show how the system would do on a new broadcast. All seven matches are
-Premier League broadcasts with one TV feed each, so I would not assume any result holds for other leagues or
-feeds.
+matches they are checked on, and the position, team, shirt and ball checks were run on those matches too. So
+none of the camera, position, team, number or ball results show how the system would do on a new broadcast.
+All seven matches are Premier League broadcasts with one TV feed each, so I would not assume any result holds
+for other leagues or feeds.
 
 ### How does this compare with commercial tracking?
 
