@@ -12,6 +12,7 @@ import { CalibrationComparison } from "./CalibrationComparison";
 import { MetricRow, MinutesLeader, ProfileHeading } from "./CompareResultParts";
 import { ambiguousThreePointZero, isPlayerThreePoint, THREE_POINT_FIELD, THREE_POINT_RANK_NOTE, THREE_POINT_ZERO_NOTE } from "@/lib/analytics/nbaThreePoint";
 import { PlayerMinutes } from "./PlayerMinutes";
+import { TeamMeetings } from "./TeamMeetings";
 import { BatterPitchSpeeds } from "./BatterPitchSpeeds";
 import { ComparableContext } from "./ComparableContext";
 import { sharedPercentileLadder } from "@/lib/analytics/percentileLadder";
@@ -40,6 +41,7 @@ export function ComparisonResults({ pack, a, b, manifest, sport, surface, onSurf
   const uncertain = [a, b].filter(player => ambiguousThreePointZero(pack.key, THREE_POINT_FIELD, player.values[THREE_POINT_FIELD]));
   return <><div className="compare-profiles" aria-label="Compared profiles"><ProfileHeading onPairNavigate={onPairNavigate} entity={a} pack={pack.key} label="Profile A" comparables={pack.comparablesByEntity?.[a.slug]} antipode={pack.antipodeByEntity?.[a.slug]} hasPackComparables={Boolean(pack.comparablesByEntity)} /><div className="compare-versus" aria-hidden="true">vs</div><ProfileHeading onPairNavigate={onPairNavigate} entity={b} pack={pack.key} label="Profile B" comparables={pack.comparablesByEntity?.[b.slug]} antipode={pack.antipodeByEntity?.[b.slug]} hasPackComparables={Boolean(pack.comparablesByEntity)} /></div>
     <ComparableContext pack={pack} />
+    {pack.key === "nba_teams" ? <TeamMeetings a={a.sourceEntity} b={b.sourceEntity} sourceHref={publicPath("nba_matchup_grid.json")} /> : null}
     {pack.key === "nba_players" ? <PlayerMinutes a={a} b={b} sourceHref={publicPath(manifest)} /> : null}
     {batterPitchContext ? <BatterPitchSpeeds a={a} b={b} sourceHref={publicPath(manifest)} /> : null}
     {batterPitchContext ? <p className="compare-note">{MLB_BATTER_SUPPORT_NOTE}</p> : null}

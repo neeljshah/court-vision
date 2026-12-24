@@ -1,0 +1,60 @@
+.panel {
+  margin: 18px 0;
+  border: 1px solid var(--cv-line);
+  border-radius: 10px;
+  padding: 18px;
+  background: var(--cv-surface);
+  color: var(--cv-text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel h2 {
+  margin: 5px 0 14px;
+  font-size: 20px;
+  letter-spacing: -.02em;
+}
+
+.panel dl {
+  margin: 0 0 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--cv-soft);
+  border-radius: 8px;
+}
+
+.panel dl > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
+}
+
+.panel dt, .panel p {
+  color: var(--cv-muted);
+  line-height: 1.55;
+}
+
+.panel dd, .panel dt span, .panel time { white-space: nowrap; }
+
+.panel dd {
+  flex: none;
+  margin: 3px 0 0;
+  font-size: 21px;
+  font-weight: 650;
+}
+
+.panel p { margin: 6px 0; }
+.panel details { border-top: 1px solid var(--cv-line); margin-top: 12px; }
+.panel summary { padding: 12px 0 2px; cursor: pointer; font-weight: 600; }
+.panel a { display: inline-block; margin-right: 16px; padding: 7px 0; text-decoration: underline; text-underline-offset: 3px; }
+.panel button { color: var(--cv-text); padding: 8px; cursor: pointer; text-decoration: underline; }
+
+@media (max-width: 620px) {
+  .panel { padding: 14px; }
+  .panel dl { grid-template-columns: 1fr; }
+  .panel dl > div { flex-direction: row; align-items: center; gap: 8px; padding: 10px; }
+  .panel dl > div + div { border-top: 1px solid var(--cv-line); }
+  .panel dd { margin: 0; font-size: 17px; }
+}
