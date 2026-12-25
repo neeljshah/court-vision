@@ -17,6 +17,7 @@ import { ResearchSourceContext } from "./ResearchSourceContext";
 import { MeasurementCoverage } from "./MeasurementCoverage";
 import { BrierPhaseCoveragePanel } from "./BrierPhaseCoveragePanel";
 import { NbaFormCoveragePanel } from "./NbaFormCoveragePanel";
+import { NbaRimSeasons } from "./NbaRimSeasons";
 import { TennisSurfaceFoldPanel } from "./TennisSurfaceFoldPanel";
 import { researchComparisonPolicy } from "@/lib/analytics/researchComparisonPolicy";
 import { noticesForModules } from "@/lib/analytics/dataIntegrity";
@@ -79,6 +80,8 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
       <BrierPhaseCoveragePanel coverage={a.phaseCoverage} sport={showAllRows ? undefined : activePopulation?.sport} asOf={a.asOf} />
       <TennisSurfaceFoldPanel groups={a.surfaceFolds} />
       <NbaFormCoveragePanel coverage={a.formCoverage} />
+      {a.rimSeasons && <NbaRimSeasons seasons={a.rimSeasons} group={group} query={query}
+        onFilter={(group, query) => change({ group, query, row: "", page: 1 })} />}
       <div className="research-chart-toolbar">
         {!tableGroupLabel && <div className="cv-segment" role="group" aria-label="Measurement visualization">{[["rank", "Ranked bars"], ["scatter", "Scatter plot"], ["table", "Data table"], ["distribution", "Distribution"]].map(([id, label]) => <button key={id} aria-pressed={view === id} onClick={() => change({ view: id })}>{label}</button>)}</div>}
         <label className="research-search"><Search size={14} aria-hidden="true" /><span className="sr-only">Search analysis rows</span><input ref={search} value={query} placeholder={a.id.includes("matchup") ? "Find a team or pairing" : "Find a row"} onChange={e => change({ query: e.target.value, row: "" })} /></label>

@@ -16,7 +16,7 @@ const SINGLE_POPULATION = [
   "nba-player-venue-dispersion", "nba-pra-role-composition", "nba-context-ts-dominant-gap", "mlb-velocity-band-concentration",
   "mlb-shrinkage-displacement", "soccer-minute-calibration-support", "tennis-surface-prior-brier-delta", "nba-on-off-net-rating-by-player",
   "nba-team-profile-pace-fragility-fatigue-halftime", "nba-player-context-consistency-q4-venue-onoff",
-  "nba-lineup-expectation-reversals", "nba-rim-two-axis-pressure",
+  "nba-lineup-expectation-reversals",
   "nba-form-endpoint-elasticity", "nba-schedule-compression-profile", "nba-matchup-profile-contrast", "mlb-velocity-shape",
   "mlb-pitch-mix-concentration", "mlb-count-contrast", "tennis-surface-support", "tennis-surface-spread", "tennis-surface-balance",
   "soccer-venue-outcome-balance", "soccer-tournament-venue-support", "soccer-form-strength-alignment",
@@ -29,7 +29,7 @@ const MULTI_POPULATION = [
   "observed-cohort-shift", "cluster-interval-width", "calibration-support-concentration", "verdict-mix-entropy", "verdict-friction-share",
 ];
 // Population identity or the complete eligible population is unavailable; pooling is disabled.
-const UNIDENTIFIED = ["nba-q4-role-redistribution", "nba-variability-imbalance", "answer-evidence-coverage", "soccer-trailing-attack-defense", "soccer-home-away-trailing-form-gap", "soccer-team-atlas-measurements", "mlb-platoon-support-balance", "tennis-clay-hard-match-support", "tennis-grass-overall-match-support", "mlb-catcher-out-of-zone-strike-rate"];
+const UNIDENTIFIED = ["nba-rim-two-axis-pressure", "nba-q4-role-redistribution", "nba-variability-imbalance", "answer-evidence-coverage", "soccer-trailing-attack-defense", "soccer-home-away-trailing-form-gap", "soccer-team-atlas-measurements", "mlb-platoon-support-balance", "tennis-clay-hard-match-support", "tennis-grass-overall-match-support", "mlb-catcher-out-of-zone-strike-rate"];
 // Rates whose own published explanation says they answer different questions.
 const QA_RATE_ANALYSES = ["answer-evidence-coverage", "verdict-mix-entropy", "verdict-friction-share"];
 
