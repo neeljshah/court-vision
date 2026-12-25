@@ -4,6 +4,8 @@ const PITCH_NAMES: Record<string, string> = {
   CU: "Curveball", KC: "Knuckle Curve", CH: "Changeup", FS: "Splitter",
 };
 
+export const pitchName = (code: string) => PITCH_NAMES[code] || code;
+
 const COUNT_CLASSES: Record<string, { label: string; definition: string }> = {
   all: { label: "All counts", definition: "Every published transition, at any count." },
   behind: { label: "Pitcher behind", definition: "Balls outnumber strikes when the next pitch is thrown." },

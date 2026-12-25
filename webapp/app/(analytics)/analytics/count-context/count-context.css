@@ -20,6 +20,13 @@
 .cc-table-wrap th { color: var(--ink-3); font-size: 11px; font-weight: 700; }
 .cc-table-wrap th:first-child { text-align: left; }
 .cc-table-wrap small { display: block; color: var(--ink-3); font-size: 10px; font-weight: 400; }
+.cc-mix .cc-table-wrap table { min-width: 0; }
+.cc-mix .cc-table-wrap th, .cc-mix .cc-table-wrap td { white-space: normal; }
+@media (max-width: 560px) {
+  .cc-mix .cc-table-wrap th, .cc-mix .cc-table-wrap td { padding: 10px 6px; }
+  .cc-mix .cc-table-wrap th:first-child { width: 34%; }
+  .cc-mix .cc-table-wrap caption { padding: 12px 8px; }
+}
 .cc-remainder { background: var(--paper-tint); }
 .cc-remainder th { color: var(--signal-ink); }
 .cc-note code { font-family: var(--font-mono); font-size: .9em; }

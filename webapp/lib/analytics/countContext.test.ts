@@ -14,6 +14,21 @@ describe("count context data", () => {
     expect(row.remainderPct).toBe(55.56);
   });
 
+  it("does not invent remainders for absent, partial, duplicated or inconsistent count lists", () => {
+    const group = fixture.by_leverage_class[0], item = group.pitch_mix_top[0];
+    for (const patch of [
+      { pitch_type_n: null }, { pitch_type_n: 0 }, { pitch_type_n: 11 },
+      { pitch_mix_top: [] }, { pitch_mix_top: [item, null] }, { pitch_mix_top: [item, item] },
+      { pitch_mix_top: [{ ...item, n: null }] }, { pitch_mix_top: [{ ...item, n: 10 }] },
+      { pitch_mix_top: [{ ...item, pct: 12 }] },
+    ]) {
+      const row = buildCountContext({ by_leverage_class: [{ ...group, ...patch }] }).classes[0];
+      expect(row).toMatchObject({ remainderN: null, remainderPct: null });
+    }
+    const all = { ...group, pitch_mix_top: [{ ...item, n: 9, pct: 100 }] };
+    expect(buildCountContext({ by_leverage_class: [all] }).classes[0]).toMatchObject({ remainderN: 0, remainderPct: 0, missingN: 1 });
+  });
+
   it("loads all five count classes, their overlap flags, and the published denominators", () => {
     const data = loadCountContext();
     expect(data.classes.map(item => item.id)).toEqual(["behind", "even", "ahead", "two_strike", "three_ball"]);
@@ -23,6 +38,8 @@ describe("count context data", () => {
     expect(data.classes.map(item => item.outcomes.nZone)).toEqual([181462, 304924, 204107, 206876, 56216]);
     expect(data.classes.map(item => item.overlapping)).toEqual([false, false, false, true, true]);
     expect(data.classes.map(item => item.pitchMix[0]?.pct)).toEqual([35.25, 31.3, 29.8, 31.98, 41.93]);
-    expect(data.classes.map(item => item.remainderPct)).toEqual([0.47, 0.47, 0.43, 0.37, 0.34]);
+    expect(data.classes.map(item => item.missingN)).toEqual([1580, 788, 176, 225, 590]);
+    expect(data.classes.map(item => item.remainderN)).toEqual([829, 1443, 874, 765, 191]);
+    expect(data.classes.map(item => item.remainderPct)).toEqual([0.46, 0.47, 0.43, 0.37, 0.34]);
   });
 });

@@ -4,6 +4,7 @@ export interface CountPitchMix {
   pitchType: string;
   n: number | null;
   pct: number;
+  sourceIndex?: number;
 }
 
 /** Outcome rates remain source fractions; display consumers convert them to percentages. */
@@ -23,7 +24,10 @@ export interface CountContextClass {
   n: number | null;
   pitchTypeN: number | null;
   pitchMix: CountPitchMix[];
-  remainderPct: number;
+  sourceIndex?: number;
+  remainderPct: number | null;
+  remainderN: number | null;
+  missingN: number | null;
   outcomes: CountOutcomeProxies;
 }
 
@@ -49,21 +53,41 @@ function outcomesFrom(value: unknown): CountOutcomeProxies {
   };
 }
 
-function classFrom(value: unknown): CountContextClass | null {
+function validCount(value: number | null): value is number {
+  return value !== null && Number.isSafeInteger(value) && value >= 0;
+}
+
+/** Use classified pitch counts before rounding. An incomplete list cannot give a remainder. */
+function remainder(mix: CountPitchMix[], total: number | null, length: number) {
+  if (!validCount(total) || total === 0 || !length || length !== mix.length) return null;
+  const seen = new Set<string>();
+  let sum = 0;
+  for (const { pitchType, n, pct } of mix) {
+    if (!pitchType.trim() || seen.has(pitchType) || !validCount(n) || Math.abs(100 * n / total - pct) > 0.005) return null;
+    seen.add(pitchType);
+    sum += n;
+  }
+  return sum <= total ? total - sum : null;
+}
+
+function classFrom(value: unknown, sourceIndex: number): CountContextClass | null {
   const raw = record(value);
   const id = typeof raw?.class === "string" ? raw.class : null;
   if (!raw || !id) return null;
-  const pitchMix = Array.isArray(raw.pitch_mix_top) ? raw.pitch_mix_top.map(item => {
+  const pitchMix = Array.isArray(raw.pitch_mix_top) ? raw.pitch_mix_top.map((item, index): CountPitchMix | null => {
     const pitch = record(item);
     const pct = numberOrNull(pitch?.pct);
     return pitch && typeof pitch.pitch_type === "string" && pct !== null
-      ? { pitchType: pitch.pitch_type, n: numberOrNull(pitch.n), pct } : null;
+      ? { sourceIndex: index, pitchType: pitch.pitch_type, n: numberOrNull(pitch.n), pct } : null;
   }).filter((item): item is CountPitchMix => item !== null) : [];
-  const publishedTotal = pitchMix.reduce((total, item) => total + item.pct, 0);
+  const n = numberOrNull(raw.n), pitchTypeN = numberOrNull(raw.pitch_type_n);
+  const missingN = validCount(n) && validCount(pitchTypeN) && pitchTypeN <= n ? n - pitchTypeN : null;
+  const remainderN = missingN === null ? null : remainder(pitchMix, pitchTypeN, Array.isArray(raw.pitch_mix_top) ? raw.pitch_mix_top.length : 0);
   return {
     id, definition: typeof raw.definition === "string" ? raw.definition : "Not published",
-    overlapping: raw.overlapping === true, n: numberOrNull(raw.n), pitchTypeN: numberOrNull(raw.pitch_type_n),
-    pitchMix, remainderPct: Number((100 - publishedTotal).toFixed(6)), outcomes: outcomesFrom(raw.outcome_proxies),
+    sourceIndex, overlapping: raw.overlapping === true, n, pitchTypeN, missingN,
+    pitchMix, remainderN, remainderPct: remainderN !== null && pitchTypeN ? Number((100 * remainderN / pitchTypeN).toFixed(2)) : null,
+    outcomes: outcomesFrom(raw.outcome_proxies),
   };
 }
 

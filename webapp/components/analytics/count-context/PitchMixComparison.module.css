@@ -1,0 +1,62 @@
+.samples, .shares {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.samples { margin: 20px 0; }
+.samples div {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  padding: 12px;
+  background: var(--paper-raised);
+}
+.samples span, .samples strong { display: block; line-height: 1.5; }
+.samples span { color: var(--ink-2); font-size: 13px; }
+.samples strong { color: var(--ink); font-size: 15px; }
+.actions, .actions label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.actions { justify-content: space-between; }
+.actions label { font-size: 14px; font-weight: 600; }
+.actions select, .actions button {
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-btn);
+  padding: 8px 12px;
+  cursor: pointer;
+  min-height: 44px;
+  max-width: 100%;
+}
+.actions button:hover { border-color: var(--ink); }
+.actions :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.list { list-style: none; margin: 18px 0; padding: 0; border-block: 1px solid var(--rule); }
+.list li {
+  display: grid;
+  grid-template-columns: 1.1fr 2fr 1.5fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  color: var(--ink);
+}
+.list li + li { border-top: 1px solid var(--rule); }
+.list li:nth-child(odd) { background: var(--paper-raised); }
+.list h3 { font: 600 15px/1.35 var(--font-sans); }
+.list small, .shares dt { color: var(--ink-2); font: 500 12px/1.5 var(--font-sans); }
+.list h3 small { font-family: var(--font-mono); }
+.shares small { display: block; }
+.shares { text-align: center; }
+.shares dd, .gap { font: 600 14px/1.55 var(--font-mono); font-variant-numeric: tabular-nums; }
+.shares dd { overflow-wrap: anywhere; }
+.gap { display: flex; gap: 10px; justify-content: end; align-items: center; }
+.gap > span:last-child { min-width: 9ch; text-align: right; }
+.track { background: var(--rule); height: 7px; position: relative; flex: 1; }
+.track::after { content: ""; position: absolute; left: 50%; top: -4px; width: 1px; height: 15px; background: var(--ink); }
+.track span { position: absolute; background: var(--accent); height: 100%; }
+@media (max-width: 760px) {
+  .list li { grid-template-columns: minmax(0, 1fr); padding: 14px 8px; gap: 8px; }
+  .samples div { padding: 8px 5px; text-align: center; }
+  .samples span { font-size: 12px; }
+  .samples strong { font-size: 14px; }
+  .shares dd { font-size: 13px; }
+}
