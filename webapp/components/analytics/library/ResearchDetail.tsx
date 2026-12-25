@@ -21,6 +21,7 @@ import { NbaRimSeasons } from "./NbaRimSeasons";
 import { NbaVenueGaps } from "./NbaVenueGaps";
 import { NbaPraComposition } from "./NbaPraComposition";
 import { MlbVelocityMonths } from "./MlbVelocityMonths";
+import { MlbShrinkageWeights } from "./MlbShrinkageWeights";
 import { TrueShootingSplits } from "./TrueShootingSplits";
 import { NbaLineupSigns } from "./NbaLineupSigns";
 import { TennisSurfaceFoldPanel } from "./TennisSurfaceFoldPanel";
@@ -46,6 +47,7 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
   const tableGroupLabel = a.populationDefinition?.tableGroupLabel;
   const shooting = a.id === "nba-context-ts-dominant-gap";
   const pra = a.id === "nba-pra-role-composition";
+  const shrinkage = a.id === "mlb-shrinkage-displacement";
   const filterGroups = comparison.compatible || !!tableGroupLabel;
   const publishedPopulation = visibleRows(a, state, comparison);
   const aggregateIds = new Set(comparison.aggregateRows.map(row => row.id));
@@ -56,7 +58,11 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
   // A population that may not be pooled keeps published source order; only a compatible one is ranked.
   const rows = suppressPooledSummaries ? filtered : [...ranked, ...filtered.filter(r => r.values[metric] === null || !Number.isFinite(r.values[metric]))];
   const selected = publishedPopulation.find(r => r.id === state.row && (aggregateIds.has(r.id) || matches(r)));
-  const inspect = (r: LabRow) => { trigger.current = document.activeElement; change({ row: r.id }); };
+  const inspect = (r: LabRow) => {
+    trigger.current = document.activeElement;
+    change({ row: r.id });
+    if (selected?.id === r.id) inspector.current?.focus();
+  };
   const close = () => {
     const target = trigger.current;
     change({ row: "" });
@@ -83,7 +89,10 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
         <label className="lab-field-label">{shooting ? "Widest split" : tableGroupLabel || "Population"}<select value={filterGroups ? group : showAllRows ? "all" : activePopulation?.key || ""} onChange={e => filterGroups ? change({ group: e.target.value, row: "" }) : change({ population: e.target.value, row: "" })}>{filterGroups ? <><option value="all">All published groups</option>{groups.map(g => <option key={g}>{g}</option>)}</> : <><option value="all">All rows (not comparable)</option>{comparison.populations.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}</>}</select></label>
         {!tableGroupLabel && <label className="lab-field-label">Order<select value={suppressPooledSummaries ? "source" : ascending ? "asc" : "desc"} disabled={suppressPooledSummaries} onChange={e => change({ ascending: e.target.value === "asc" })}>{suppressPooledSummaries ? <option value="source">Published source order</option> : <><option value="desc">Highest first</option><option value="asc">Lowest first</option></>}</select></label>}
       </div>
-      {a.id === "nba-venue-box-profile" ? <section className="lab-cohort-notice" aria-label="Population comparison notice">
+      {shrinkage ? <section className="lab-cohort-notice" aria-label="Population comparison notice">
+        <p>{showAllRows ? "All three groups appear in source order. Choose one population to compare rates within that group."
+          : `${activePopulation?.label} in 2022-2023. The snapshot lists the ${population.length} largest shifts in this group. Each group has its own fitted prior.`}</p>
+      </section> : a.id === "nba-venue-box-profile" ? <section className="lab-cohort-notice" aria-label="Population comparison notice">
         <p>{showAllRows ? "All windows are shown in source order. The pooled sample overlaps each season, so there is no combined ranking."
           : `Showing ${activePopulation?.label}. Choose another window under Population or view all windows together in the table.`}</p>
       </section> : !comparison.compatible && <section className="lab-cohort-notice" aria-label="Population comparison notice"><p>{comparison.reason} {tableGroupLabel ? null : showAllRows ? "All rows are shown without a pooled ranking, median, or percentile." : selectedCompatibility === "unknown" ? "The selected population has no complete published definition, so rankings and summaries are unavailable." : `Showing ${activePopulation?.label || "one population"} by default.`}</p></section>}
@@ -101,7 +110,7 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
       {a.rows[0]?.lineup && <NbaLineupSigns rows={visibleRows(a, { ...state, sign: undefined }, comparison).filter(matches)}
         sign={state.sign} onSelect={sign => change({ sign, row: "", page: 1 })} />}
       <div className="research-chart-toolbar">
-        {!tableGroupLabel && <div className="cv-segment" role="group" aria-label="Measurement visualization">{[["rank", pra ? "PRA mix" : "Ranked bars"], ["scatter", "Scatter plot"], ["table", "Data table"], ["distribution", "Distribution"]].map(([id, label]) => <button key={id} aria-pressed={view === id} onClick={() => change({ view: id })}>{label}</button>)}</div>}
+        {!tableGroupLabel && !(shrinkage && showAllRows) && <div className="cv-segment" role="group" aria-label="Measurement visualization">{[["rank", pra ? "PRA mix" : shrinkage ? "Rate weights" : "Ranked bars"], ["scatter", "Scatter plot"], ["table", "Data table"], ["distribution", "Distribution"]].map(([id, label]) => <button key={id} aria-pressed={view === id} onClick={() => change({ view: id })}>{label}</button>)}</div>}
         <label className="research-search"><Search size={14} aria-hidden="true" /><span className="sr-only">Search analysis rows</span><input ref={search} value={query} placeholder={a.id.includes("matchup") ? "Find a team or pairing" : "Find a row"} onChange={e => change({ query: e.target.value, row: "" })} /></label>
       </div>
       <p className="cv-muted" role="status">{filtered.length} matching {filtered.length === 1 ? "row" : "rows"}{a.rows[0]?.lineup && metric === "reversal"
@@ -109,10 +118,7 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
         : `; ${ranked.length} ${ranked.length === 1 ? "contains" : "contain"} ${field.label.toLowerCase()}.`}</p>
       <div className="research-view-actions"><button className="lab-export" onClick={copyView}><Link2 size={14} aria-hidden="true" /> Copy view link</button><button className="lab-export" onClick={reset}><RotateCcw size={14} aria-hidden="true" /> Reset view</button><span aria-live="polite">{copyStatus}</span></div>
       <p className="cv-footnote">CSV includes {rows.length} matching {rows.length === 1 ? "row" : "rows"}, all fields, and source context; missing measurements stay blank. Published source dates and row provenance are included when available; structured provenance uses JSON cells.</p>
-      {a.id === "mlb-velocity-band-concentration" && <MlbVelocityMonths rows={rows} onSelect={row => {
-        inspect(row);
-        if (selected?.id === row.id) inspector.current?.focus();
-      }} />}
+      {a.id === "mlb-velocity-band-concentration" && <MlbVelocityMonths rows={rows} onSelect={inspect} />}
       {view === "scatter" && <label className="lab-field-label lab-second-axis">Vertical measurement<select value={second} onChange={e => change({ second: e.target.value })}>{a.fields.map(f => <option key={f.key} value={f.key}>{f.label}</option>)}</select></label>}
       {!suppressPooledSummaries && view !== "scatter" && <DistributionSummary rows={filtered} field={field} />}
       {!suppressPooledSummaries && <MeasurementCoverage rows={population} fields={a.fields} selectedKey={metric} populationLabel={comparison.compatible ? group === "all" ? "All published groups" : group : activePopulation?.label || "Selected population"} onSelect={key => change({ metric: key })} />}
@@ -120,6 +126,7 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
         {shooting ? <TrueShootingSplits row={selected} /> : <dl>{a.fields.map(f => <div key={f.key}><dt>{f.label}</dt><dd>{display(selected.values[f.key], f)}</dd></div>)}</dl>}
         {selected.note && <p>{selected.note}</p>}{selected.href && <Link className="research-entity-link" href={selected.href} prefetch={false}>Open entity card <ArrowUpRight size={14} aria-hidden="true" /></Link>}{!suppressPooledSummaries && !aggregateIds.has(selected.id) && <MeasurementPosition rows={population} field={field} selected={selected} populationLabel={comparison.compatible ? group === "all" ? "All published groups" : group : activePopulation?.label || "Selected population"} />}<ResearchProvenance analysis={a} row={selected} fields={a.fields} resultField={field} /></section>}
       {!filtered.length ? <div className="cv-empty">No published rows match this search and population.</div> : suppressPooledSummaries && view !== "table" ? <div className="cv-empty">Rankings, distributions, and relative positions require a complete published population. The data table remains available.</div> : view === "table" ? <LabTable key={JSON.stringify([a.id, state.population, group, query, metric, ascending])} dataset={a} rows={rows} onSelect={inspect} page={state.page} onPageChange={page => change({ page })} /> : view === "distribution" ? <DistributionPlot rows={filtered} field={field} /> : view === "scatter" ? <ScatterPlot rows={filtered} x={field} y={y} onSelect={inspect} />
+        : shrinkage ? <MlbShrinkageWeights rows={rows} field={field} onSelect={inspect} />
         : pra ? <NbaPraComposition rows={rows} field={field} onSelect={inspect} />
         : ranked.length ? <RankedPlot rows={ranked} field={field} onSelect={inspect} /> : <div className="cv-empty">This measurement is unavailable for the selected population. The data table preserves missing values.</div>}
       {aggregateRows.length > 0 && <section className="research-whole-corpus" aria-label="Whole-corpus estimates"><div><p className="cv-eyebrow">Published aggregate</p><h3>Whole-corpus estimates</h3><p className="cv-footnote">These estimates cover the full published sport corpus. They are shown separately from game phases and are not ranked with them. Row search filters the phases; these full-corpus estimates remain available for the selected population.</p></div><LabTable key={`aggregate-${state.population}`} dataset={a} rows={aggregateRows} onSelect={inspect} /></section>}

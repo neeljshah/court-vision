@@ -2,13 +2,13 @@ import type { ResearchAnalysis } from "./researchTypes";
 import { field as f, labRows, snapshot, type SourceRow } from "./labHelpers";
 import { safeDivide } from "./researchMultisportHelpers";
 import { buildTennisSurfaceFolds } from "./tennisSurfaceFolds";
+import { mlbShrinkageAnalysis } from "./researchMlbShrinkage";
 import { velocityMonths, velocityWindow, type VelocitySnapshot } from "./mlbVelocityMonths";
 
 const MLB = [
   { title: "MLB Statcast velocity glossary", url: "https://www.mlb.com/glossary/statcast/velocity" },
   { title: "Baseball Savant pitch fields", url: "https://baseballsavant.mlb.com/csv-docs" },
 ];
-const SHRINKAGE = [{ title: "Efron (2014), Two Modeling Strategies for Empirical Bayes Estimation", url: "https://arxiv.org/abs/1409.2677" }];
 const SCORING = [{ title: "Gneiting & Raftery (2007), Strictly Proper Scoring Rules", url: "https://doi.org/10.1198/016214506000001437" }];
 
 const analysis = (base: Omit<ResearchAnalysis, "novelty">): ResearchAnalysis => ({ ...base, novelty: "Derived analysis" });
@@ -28,16 +28,11 @@ function mlbDepth(): ResearchAnalysis[] {
       f(month.toLowerCase() + "_n", month + " pitches", "number", 0),
     ]),
   ];
-  const shrinkage = snapshot<{ observation_window: { as_of: string; seasons: string }; groups: Array<{ label: string; biggest_regressors: Array<{ name: string; n: number; raw_rate: number; shrunk_rate: number; regression: number }> }> }>("mlb_shrinkage");
   const bands = velo.velo_band_shares_by_pitch_type.map(row => {
     const largest = Object.entries(row.band_share_pct).reduce((best, item) => item[1] > best[1] ? item : best, ["unavailable", 0]);
     const largestShare = rounded(largest[1] / 100);
     return { ...row, label: row.pitch_type, largest_band: largest[0], largest_share: largestShare, largest_band_pitch_estimate: rounded(row.n * largestShare), published_band_count: Object.keys(row.band_share_pct).length };
   });
-  const regressors = shrinkage.groups.flatMap(group => group.biggest_regressors.map(row => {
-    const regression = rounded(row.shrunk_rate - row.raw_rate);
-    return { ...row, label: row.name, group: group.label, regression, absolute_regression: rounded(Math.abs(regression)) };
-  }));
   return [
     analysis({
       id: "mlb-velocity-band-concentration", title: "Pitch Velocity Band Concentration", sport: "mlb",
@@ -58,7 +53,7 @@ function mlbDepth(): ResearchAnalysis[] {
       interpretation: "A larger share means a greater concentration in one speed band. The signed change compares endpoints. The range captures fluctuations in between. Both comparisons require all six monthly medians.",
       references: MLB,
     }),
-    analysis({ id: "mlb-shrinkage-displacement", title: "Published Shrinkage Displacement", sport: "mlb", category: "Rate support", source: "mlb_shrinkage", description: "Shows how far the published empirical-Bayes rate moves from the raw rate for the snapshot's listed largest regressors.", scope: `Fixed ${shrinkage.observation_window.seasons.replace("_", "-")} source slice; listed largest regressors from ${shrinkage.groups.length} public rate groups, not every eligible entity.`, caveat: "The source's selected regressors and prior are retained. Movement toward a pooled mean is a presentation of the published shrinkage, not proof that a raw rate is wrong or a future estimate.", status: "Descriptive subset", fields: [f("absolute_regression", "Absolute movement", "pp"), f("regression", "Shrunk minus raw", "pp"), f("raw_rate", "Raw rate", "percent"), f("shrunk_rate", "Shrunk rate", "percent"), f("n", "Source events", "number", 0)], rows: labRows(regressors, [f("absolute_regression", "Absolute movement", "pp"), f("regression", "Shrunk minus raw", "pp"), f("raw_rate", "Raw rate", "percent"), f("shrunk_rate", "Shrunk rate", "percent"), f("n", "Source events", "number", 0)], "label", row => String(row.group)), formula: "derived shift = shrunk rate - raw rate; absolute movement = abs(derived shift)", interpretation: "The sign shows whether the derived shrunk-minus-raw difference is upward or downward; the absolute value shows its size without discarding either rate.", references: SHRINKAGE, asOf: shrinkage.observation_window.as_of }),
+    mlbShrinkageAnalysis(),
   ];
 }
 

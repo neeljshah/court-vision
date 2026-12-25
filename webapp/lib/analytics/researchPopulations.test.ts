@@ -14,7 +14,7 @@ const SINGLE_POPULATION = [
   "tennis-clay-recent-career-shift", "tennis-grass-recent-career-shift", "tennis-clay-gap-window-shift", "tennis-grass-gap-window-shift", "pace-variance-favorite-probability", "star-removal-team-win-probability",
   "lineup-proxy-active-missed-record", "comeback-rates-deficit-time", "nba-venue-shooting-gap",
   "nba-player-venue-dispersion", "nba-pra-role-composition", "nba-context-ts-dominant-gap", "mlb-velocity-band-concentration",
-  "mlb-shrinkage-displacement", "soccer-minute-calibration-support", "tennis-surface-prior-brier-delta", "nba-on-off-net-rating-by-player",
+  "soccer-minute-calibration-support", "tennis-surface-prior-brier-delta", "nba-on-off-net-rating-by-player",
   "nba-team-profile-pace-fragility-fatigue-halftime", "nba-player-context-consistency-q4-venue-onoff",
   "nba-form-endpoint-elasticity", "nba-schedule-compression-profile", "nba-matchup-profile-contrast", "mlb-velocity-shape",
   "mlb-pitch-mix-concentration", "mlb-count-contrast", "tennis-surface-support", "tennis-surface-spread", "tennis-surface-balance",
@@ -22,7 +22,7 @@ const SINGLE_POPULATION = [
 ];
 // More than one population: the reader must pick one before anything is pooled.
 const MULTI_POPULATION = [
-  "nba-venue-box-profile",
+  "nba-venue-box-profile", "mlb-shrinkage-displacement",
   "calibration-by-game-checkpoint", "calibration-by-probability-band", "market-disagreement-brier-by-bucket",
   "information-arrival-brier-by-checkpoint", "market-convergence-by-checkpoint", "brier-skill-score-by-game-phase",
   "hypothesis-survival-by-mechanism", "devigged-movement-by-time-to-close", "brier-relative-gap", "signed-calibration-direction",

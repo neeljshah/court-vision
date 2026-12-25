@@ -24,7 +24,10 @@ const SPORT_TOKENS = ["basketball_nba", "soccer_intl", "wnba", "nba", "mlb", "nh
 
 export const researchSportLabel = (sport: string) => SPORT_LABELS[sport] || sport.toUpperCase();
 
-type Identity = { sport?: string; partition?: string; phase?: string; known: boolean };
+type Identity = { sport?: string; partition?: string; phase?: string; known: boolean; label?: string };
+const shrinkageLabels = new Map([
+  ["catcher_ooz", "Catchers"], ["umpire_ooz", "Umpires"], ["platoon_vs_lhp", "Batters vs LHP"],
+]);
 const UNKNOWN: Identity = { known: false };
 
 function fromPath(path: string, analysisId?: string): Identity | null {
@@ -53,6 +56,11 @@ function sportFromText(row: ResearchRow): string | undefined {
 
 export function researchRowIdentity(row: ResearchRow, context?: ResearchPopulationContext): Identity {
   if (context?.populationDefinition?.status === "unpublished") return UNKNOWN;
+  if (context?.id === "mlb-shrinkage-displacement") {
+    const key = row.bindingValues?.group_key;
+    return typeof key === "string" && shrinkageLabels.has(key)
+      ? { partition: key, label: shrinkageLabels.get(key), known: true } : UNKNOWN;
+  }
   const paths = row.sourcePaths || [];
   const found = paths.map(path => fromPath(path, context?.id)).filter((value): value is Identity => value !== null);
   if (found.length) {
@@ -75,6 +83,7 @@ function identityKey(identity: Identity, withPartition: boolean) {
 
 function identityLabel(identity: Identity, groups: Set<string>) {
   if (!identity.known) return UNKNOWN_POPULATION_LABEL;
+  if (identity.label) return identity.label;
   if (identity.sport) return researchSportLabel(identity.sport);
   if (groups.size === 1) return [...groups][0];
   const partition = identity.partition || "";

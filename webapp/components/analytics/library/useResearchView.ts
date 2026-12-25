@@ -67,6 +67,17 @@ function readView(a: ResearchAnalysis): View {
   next.row = p.get("row") || "";
   const requestedPage = p.get("page") || "";
   if (/^[1-9]\d*$/.test(requestedPage)) next.page = Number(requestedPage);
+  if (a.id === "mlb-shrinkage-displacement") {
+    // Older links selected a rate group by its full label, or searched all three groups.
+    if (!p.has("population")) {
+      const row = a.rows.find(r => r.id === next.row) ?? a.rows.find(r => r.group === next.group);
+      const populations = researchComparisonPolicy(a.rows, a).populations;
+      if (row) next.population = populations.find(item => matchesResearchPopulation(row, item))?.key ?? "all";
+      else if (next.query || next.page > 1) next.population = "all";
+    }
+    next.group = "all";
+    if (next.population === "all") next.view = "table";
+  }
   const restored = validateRow(a, next);
   if (a.populationDefinition?.tableGroupLabel) {
     // Saved chart links can still open their statistic, search and inspected row in the table.
@@ -102,6 +113,8 @@ export function useResearchView(a: ResearchAnalysis) {
     const state = snapshot.view;
     const url = new URL(window.location.href), initial = defaults(a);
     initial.view = defaultChartView(researchComparisonPolicy(a.rows, a), state.population);
+    // Distinguish a search in the default group from an older cross-group search.
+    if (a.id === "mlb-shrinkage-displacement" && state.query) initial.population = "";
     for (const key of Object.keys(parameters) as (keyof View)[]) {
       if (key === "sign" && !a.rows[0]?.lineup) continue;
       if (state[key] === initial[key]) url.searchParams.delete(parameters[key]);
