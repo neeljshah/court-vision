@@ -39,6 +39,28 @@ export function nbaTeamMeetings(grid: unknown, a?: string, b?: string) {
   };
 }
 
+// Rounding a mean to hundredths permits at most games / 200 points of error in its sum.
+// Below 100 games, at most one integer can be within that distance. Check in hundredths.
+function wholePointSum(mean: number | null, games: number): number | null {
+  if (mean === null || !Number.isFinite(mean)) return null;
+  const cents = Math.round(mean * 100);
+  if (cents / 100 !== mean || !Number.isSafeInteger(cents * games)) return null;
+  const points = Math.round(cents * games / 100);
+  return 2 * Math.abs(100 * points - cents * games) <= games ? points : null;
+}
+
+/** Derive team points across the meetings only when both rounded source rates admit one whole-point split. */
+export function matchupScoring({ games, total, margin }: NonNullable<ReturnType<typeof nbaTeamMeetings>>) {
+  if (!Number.isSafeInteger(games) || games < 2 || games >= 100) return null;
+  const combined = wholePointSum(total, games);
+  const difference = wholePointSum(margin, games);
+  if (combined === null || difference === null || Math.abs(difference) > combined) return null;
+  const first = (combined + difference) / 2;
+  const second = (combined - difference) / 2;
+  if (!Number.isInteger(first) || !Number.isInteger(second)) return null;
+  return { first, second, firstAverage: first / games, secondAverage: second / games };
+}
+
 /** A missing opponent could change either extreme. Only rank complete, reciprocal team rows. */
 export function nbaScoringExtremes(grid: unknown, team: string, teams: string[]) {
   if (!teams.includes(team) || teams.length < 3 || new Set(teams).size !== teams.length) return null;

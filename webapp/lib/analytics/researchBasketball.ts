@@ -1,4 +1,4 @@
-import type { LabField, LabRow } from "./labTypes";
+import { buildMatchupResearch } from "./researchNbaMatchups";
 import { field as f, snapshot, type SourceRow } from "./labHelpers";
 import type { ResearchAnalysis, ResearchReference } from "./researchTypes";
 import { buildNbaFormCoverage } from "./nbaFormCoverage";
@@ -13,13 +13,6 @@ const NBA: ResearchReference[] = [
   { title: "NBA Stats glossary", url: "https://www.nba.com/stats/help/glossary" },
   { title: "NBA statistical minimums", url: "https://www.nba.com/stats/help/statminimums" },
 ];
-const n = (value: unknown): number | null => typeof value === "number" && Number.isFinite(value) ? value : null;
-const calc = (values: Array<number | null>, fn: (...xs: number[]) => number): number | null => {
-  if (!values.every(v => v !== null)) return null;
-  const result = fn(...values as number[]);
-  return Number.isFinite(result) ? result : null;
-};
-const row = (id: string, label: string, group: string, values: Record<string, number | null>, note?: string): LabRow => ({ id, label, group, values, note });
 const analysis = (base: Omit<ResearchAnalysis, "sport" | "references" | "novelty">): ResearchAnalysis => ({
   ...base, sport: "nba", references: NBA, novelty: "Derived analysis",
 });
@@ -45,14 +38,8 @@ export function basketballResearch(): ResearchAnalysis[] {
     f("games_4in6", "4-in-6 games", "number", 0),
   ];
 
-  const matchups = snapshot<{ input_coverage: { games_total: number; date_max: string }; mask: { min_meetings: number; pairings_kept: number }; pairings: SourceRow[] }>("nba_matchup_grid");
   const teamAtlas = snapshot<{ entries: { entity: string; key_numbers: { team_full_name: string } }[] }>("atlas_nba_teams_manifest");
   const teamNames = new Map(teamAtlas.entries.map(entry => [entry.entity, entry.key_numbers.team_full_name]));
-  const uniquePairs = matchups.pairings.filter(r => String(r.row) < String(r.col));
-  const totalMeetings = uniquePairs.reduce((sum, r) => sum + (n(r.n_meetings) ?? 0), 0);
-  const leagueTotal = uniquePairs.reduce((sum, r) => sum + (n(r.mean_total) ?? 0) * (n(r.n_meetings) ?? 0), 0) / totalMeetings;
-  const matchupFields = [f("total_vs_pool", "Total vs pooled matchup mean"), f("mean_total", "Mean combined points"), f("mean_margin", "Mean row-team margin"), f("absolute_margin", "Absolute mean margin"), f("meetings", "Meetings", "number", 0), f("pool_mean", "Pooled matchup mean")];
-  const matchupRows = uniquePairs.map((r, i) => { const total = n(r.mean_total); const margin = n(r.mean_margin); const rowCode = String(r.row), colCode = String(r.col); const rowName = teamNames.get(rowCode), colName = teamNames.get(colCode); return row(`matchup-${i}`, `${rowCode} vs ${colCode}`, "Historical matchup profile", { total_vs_pool: calc([total, leagueTotal], (a, b) => a - b), mean_total: total, mean_margin: margin, absolute_margin: calc([margin], Math.abs), meetings: n(r.n_meetings), pool_mean: leagueTotal }, rowName && colName ? `${rowName} vs ${colName}` : undefined); });
 
   return [
     consistency,
@@ -70,6 +57,6 @@ export function basketballResearch(): ResearchAnalysis[] {
       formula: "Each frequency divides the category count by recorded team games that season. The source rounds each share to three decimals. Equal-weight compression index = (back-to-back frequency + 3-in-4 frequency + 4-in-6 frequency) / 3.",
       interpretation: "A back-to-back counts the second game on consecutive days. The other counts mark games that end stretches of at least three games in four calendar days or four games in six. Each window includes the game being counted and stays within one season.",
     }),
-    analysis({ id: "nba-matchup-profile-contrast", title: "Which historical matchups run high or close?", category: "Matchup explorer", source: "nba_matchup_grid", description: "Contrasts each unique team pairing's historical combined scoring with the meeting-weighted pool and keeps directional margin separate.", scope: `${uniquePairs.length} unique pairings from ${matchups.input_coverage.games_total} games, 2023-24 through ${matchups.input_coverage.date_max}; at least ${matchups.mask.min_meetings} meetings per pairing. Full-name search aliases come from atlas_nba_teams_manifest.`, caveat: "Raw historical means pool seasons and venues, and do not adjust rosters, opponent strength or recency. They are not forecasts.", status: "Descriptive", fields: matchupFields, rows: matchupRows, formula: "Total contrast = pairing mean total - meeting-weighted mean across unique pairings; closeness = abs(mean row-team margin).", interpretation: "Use total contrast and absolute margin as separate historical style lenses; the signed margin retains which alphabetically listed row team led on average.", asOf: matchups.input_coverage.date_max }),
+    buildMatchupResearch(snapshot("nba_matchup_grid"), teamNames),
   ];
 }

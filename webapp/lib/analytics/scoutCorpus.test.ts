@@ -98,9 +98,12 @@ describe("loadScoutCorpus", () => {
 
   it("retrieves a derived formula with its source and denominator limits", () => {
     const result = resolveQuestion("Which historical matchups run high or close?", corpus);
+    const current = resolveQuestion("How do scoring averages differ across NBA matchups?", corpus);
+    expect(current).toMatchObject({ kind: "direct", entry: { a: { explore_path: "/analytics/research/nba-matchup-profile-contrast/" } } });
     expect(result).toMatchObject({ kind: "direct", entry: { bucket: "public-derived-analysis", a: { status: "ok", source_artifact: "webapp/public/data/showcase/nba_matchup_grid.json" } } });
     if (result?.kind === "direct" && result.entry) {
       expect(result.entry.a.answer).toContain("meeting-weighted");
+      expect(result.entry.a.answer).toContain("cannot tell us how close individual games were");
       expect(result.entry.a.answer).toContain("not forecasts");
       expect(result.entry.a.explore_path).toBe("/analytics/research/nba-matchup-profile-contrast/");
       expect(result.followUps).toContain("What does the NBA Matchup Grid analytics module cover?");

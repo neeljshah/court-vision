@@ -6,6 +6,7 @@
 .research-view-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 8px}.research-view-actions>span{font-size:11px;color:var(--cv-muted)}.research-measurements .lab-inspector{scroll-margin-top:90px;outline-offset:4px}.research-measurements .lab-inspector:focus-visible{outline:2px solid var(--cv-blue)}
 .research-whole-corpus{margin-top:24px;padding-top:20px;border-top:1px solid var(--rule)}.research-whole-corpus h3{font-size:18px;margin:5px 0}.research-whole-corpus>.cv-table-scroll{margin-top:14px}
 .research-measurements .lab-inspector>.cv-eyebrow{padding-right:26px;overflow-wrap:anywhere}
+@media(max-width:600px){.research-measurements .lab-controls{grid-template-columns:minmax(0,1fr)}}
 .research-entity-link{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:8px 11px;background:var(--accent);color:var(--paper)!important;border-radius:var(--radius-chip);font-size:12px;font-weight:600}.research-entity-link:hover{text-decoration:none;filter:brightness(.92)}.research-entity-link svg{flex-shrink:0}
 .research-provenance{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
 .lab-inspector .research-provenance dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:8px}

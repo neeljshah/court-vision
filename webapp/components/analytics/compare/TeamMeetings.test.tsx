@@ -23,10 +23,15 @@ it("loads the grid only once and reverses the margin with the selected teams", a
   await waitFor(() => expect(panel()).toHaveTextContent("212.33"));
   expect(panel()).toHaveTextContent("Recorded meetings6");
   expect(panel()).toHaveTextContent("BOS minus DEN-2.00");
+  expect(panel()).toHaveTextContent("BOS points per game105.17631 points in all");
+  expect(panel()).toHaveTextContent("DEN points per game107.17643 points in all");
   expect(panel()).toHaveTextContent("2023-24, 2024-25, 2025-26");
   expect(panel()).toHaveTextContent("2026-04-12");
   fireEvent.click(screen.getByRole("button", { name: "Swap profile A and profile B" }));
   expect(panel()).toHaveTextContent("DEN minus BOS+2.00");
+  expect(within(panel()).getAllByRole("term")[0]).toHaveTextContent("DEN points per game");
+  expect(panel()).toHaveTextContent("DEN points per game107.17643 points in all");
+  expect(panel()).toHaveTextContent("BOS points per game105.17631 points in all");
   expect(panel()).toHaveTextContent("212.33");
   expect(panel()).toHaveTextContent("Recorded meetings6");
   expect(fetcher.mock.calls.filter(([url]) => url === sourceHref)).toHaveLength(1);
@@ -42,6 +47,8 @@ it("uses the latest selection on a delayed response and preserves an observed ze
   rerender(<TeamMeetings a="ATL" b="GSW" sourceHref={sourceHref} />);
   await act(async () => finish(response(grid)));
   expect(panel()).toHaveTextContent("ATL minus GSW0.00");
+  expect(panel()).toHaveTextContent("ATL points per game120.67724 points in all");
+  expect(panel()).toHaveTextContent("GSW points per game120.67724 points in all");
   expect(panel()).toHaveTextContent("241.33");
   expect(panel()).not.toHaveTextContent("212.33");
   rerender(<TeamMeetings a="DEN" b="unknown" sourceHref={sourceHref} />);
@@ -56,5 +63,7 @@ it("reports a failed grid separately and retries without inventing a missing mar
   fireEvent.click(await screen.findByRole("button", { name: "Retry matchup" }));
   expect(await within(panel()).findByText("212.33")).toBeVisible();
   expect(panel()).toHaveTextContent("BOS minus DENUnavailable");
+  expect(panel()).toHaveTextContent("do not establish separate scoring averages");
+  expect(panel()).not.toHaveTextContent("points in all");
   expect(panel()).not.toHaveTextContent("margin is zero");
 });
