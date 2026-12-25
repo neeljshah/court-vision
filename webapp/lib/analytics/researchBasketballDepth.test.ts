@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import * as helpers from "./labHelpers";
 import { researchComparisonPolicy } from "./researchComparisonPolicy";
+import { resolveResearchOperands } from "./researchOperandBindings";
 import { getBasketballDepthResearch } from "./researchBasketballDepth";
 
 const source = (id: string) => JSON.parse(readFileSync(join(process.cwd(), "public/data/showcase", `${id}.json`), "utf8"));
@@ -103,6 +104,45 @@ describe("basketball depth research", () => {
     const pra = rawPlayer.pts_per36 + rawPlayer.reb_per36 + rawPlayer.ast_per36;
     expect(role.values.pra_per36).toBeCloseTo(pra, 12);
     expect(role.values.scoring_share! + role.values.rebound_share! + role.values.assist_share!).toBeCloseTo(1, 12);
+  });
+
+  it("keeps the original PRA entries, game records, names and exact input paths in source order", () => {
+    const box = source("box_value_index");
+    const analysis = get("nba-pra-role-composition");
+    analysis.rows.forEach((row, i) => {
+      const entry = box.top_30[i];
+      expect(row).toMatchObject({ id: `role-${i}`, label: entry.player_name, bindingValues: { source_rank: entry.rank },
+        values: { games: entry.games, minutes: entry.total_min } });
+      const rates = [entry.pts_per36, entry.reb_per36, entry.ast_per36];
+      const total = rates.reduce((a, b) => a + b, 0);
+      expect(row.values.pra_per36).toBe(total);
+      expect(["scoring_share", "rebound_share", "assist_share"].map(k => row.values[k])).toEqual(rates.map(v => v / total));
+      const operands = resolveResearchOperands(analysis, row);
+      expect(operands.map(v => v.value)).toEqual([...rates, entry.rank]);
+      expect(operands.map(v => v.rowSourcePath)).toEqual(["pts_per36", "reb_per36", "ast_per36", "rank"].map(k => `top_30[${i}].${k}`));
+      expect(row.sourcePaths).toContain(`top_30[${i}].games`);
+      expect(row.sourcePaths).toContain(`top_30[${i}].total_min`);
+    });
+    expect(analysis.rows.filter(r => r.note?.includes("removing accents")).map(r => r.bindingValues?.source_rank))
+      .toEqual([1, 2, 5, 10, 11, 20]);
+    expect(analysis.rows[27].values.pra_per36).toBe(analysis.rows[28].values.pra_per36);
+    expect(analysis.rows[27].values.scoring_share).not.toBe(analysis.rows[28].values.scoring_share);
+  });
+
+  it("distinguishes a missing component, zero total and a real zero share", () => {
+    const box = source("box_value_index");
+    box.top_30[0].pts_per36 = null;
+    Object.assign(box.top_30[1], { pts_per36: 0, reb_per36: 0, ast_per36: 0 });
+    box.top_30[2].ast_per36 = 0;
+    const original = helpers.snapshot;
+    const mock = vi.spyOn(helpers, "snapshot").mockImplementation(id => id === "box_value_index" ? box : original(id));
+    try {
+      const [missing, empty, zero] = getBasketballDepthResearch()[3].rows;
+      expect(missing.values.pra_per36).toBeNull();
+      expect(empty.values.pra_per36).toBe(0);
+      for (const row of [missing, empty]) expect(row.values).toMatchObject({ scoring_share: null, rebound_share: null, assist_share: null });
+      expect(zero.values.assist_share).toBe(0);
+    } finally { mock.mockRestore(); }
   });
 
   it("retains context direction, cell support, and finite-or-missing contracts", () => {

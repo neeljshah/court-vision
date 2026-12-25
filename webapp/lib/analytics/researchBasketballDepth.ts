@@ -1,5 +1,6 @@
 import { field as f, snapshot, type SourceRow } from "./labHelpers";
 import { trueShootingResearch, type ShootingContextSource } from "./researchNbaTrueShooting";
+import { searchText } from "./searchText";
 import type { LabRow } from "./labTypes";
 import type { ResearchAnalysis, ResearchReference, ResearchRow } from "./researchTypes";
 
@@ -14,8 +15,8 @@ const calc = (xs: Array<number | null>, fn: (...v: number[]) => number): number 
   return Number.isFinite(result) ? result : null;
 };
 const row = (id: string, label: string, group: string, values: Record<string, number | null>, note?: string): LabRow => ({ id, label, group, values, note });
-const analysis = (base: Omit<ResearchAnalysis, "sport" | "references" | "novelty">): ResearchAnalysis => ({
-  ...base, sport: "nba", references: REFERENCES, novelty: "Derived analysis",
+const analysis = (base: Omit<ResearchAnalysis, "sport" | "references" | "novelty">, references = REFERENCES): ResearchAnalysis => ({
+  ...base, sport: "nba", references, novelty: "Derived analysis",
 });
 type VenueStat = { home_mean: number | null; away_mean: number | null; delta: number | null; rel_delta_pct: number | null };
 const fraction = (v: number | null | undefined) => calc([n(v)], x => x / 100);
@@ -90,12 +91,27 @@ export function getBasketballDepthResearch(): ResearchAnalysis[] {
   }, "Each player has at least 15 games at home and 15 away in that season."); });
 
   const box = snapshot<{ methodology: { minutes_floor_total: number; seasons_pooled: string[] }; input_coverage: { players_meeting_minutes_floor: number }; top_30: SourceRow[] }>("box_value_index");
-  const roleRows = box.top_30.map((r, i) => { const pts = n(r.pts_per36), reb = n(r.reb_per36), ast = n(r.ast_per36); const total = calc([pts, reb, ast], (a, b, c) => a + b + c); return row(`role-${i}`, String(r.player_name), "Published box-index top 30", {
-    scoring_share: calc([pts, total], (a, b) => b === 0 ? NaN : a / b), rebound_share: calc([reb, total], (a, b) => b === 0 ? NaN : a / b),
-    assist_share: calc([ast, total], (a, b) => b === 0 ? NaN : a / b), pra_per36: total, pts_per36: pts, reb_per36: reb, ast_per36: ast,
-    minutes: n(r.total_min), games: n(r.games),
-  }, "Role shares describe the PTS+REB+AST total only; they are not shares of possessions or player value."); });
-
+  const roleRows = box.top_30.map((r, i): ResearchRow => {
+    const pts = n(r.pts_per36), reb = n(r.reb_per36), ast = n(r.ast_per36);
+    const total = calc([pts, reb, ast], (a, b, c) => Math.min(a, b, c) < 0 ? NaN : a + b + c);
+    const share = (rate: number | null) => calc([rate, total], (value, sum) => sum > 0 ? value / sum : NaN);
+    const label = String(r.player_name);
+    const variants = box.top_30.filter(other => other !== r && searchText(String(other.player_name)) === searchText(label));
+    const rank = n(r.rank);
+    const note = rank === null ? "Box index rank unavailable." : `Box index rank ${rank}.`;
+    return {
+      id: `role-${i}`, label, group: "Published box-index top 30",
+      values: {
+        scoring_share: share(pts), rebound_share: share(reb), assist_share: share(ast),
+        pra_per36: total, pts_per36: pts, reb_per36: reb, ast_per36: ast, minutes: n(r.total_min), games: n(r.games),
+      },
+      note: variants.length ? `${note} Separate entries with matching names after removing accents include ${variants.map(v => v.player_name).join(", ")}. Samples are kept separate.`
+        : `${note} Shares describe only this entry's points, rebounds and assists.`,
+      bindingValues: { source_rank: rank },
+      sourcePaths: ["player_name", "rank", "pts_per36", "reb_per36", "ast_per36", "total_min", "games"]
+        .filter(key => key in r).map(key => `top_30[${i}].${key}`),
+    };
+  });
   const venueScope = `${venue.input_coverage.rows_valid.toLocaleString("en-US")} valid player-games across ${venue.input_coverage.seasons_with_venue_flag.join(", ")}.`;
   return [
     analysis({ id: "nba-venue-shooting-gap", title: "How does shooting percentage differ by venue?", category: "Venue context", source: "home_away_anatomy", description: "Keeps home and away shooting percentages beside their signed difference for each season.", scope: `${venueScope} ${shootingRows.length} season-by-shot-type rows.`, caveat: "Raw completed-game splits do not adjust players, minutes, opponent, rest, pace or shot quality. Player-game support is not the percentage denominator.", status: "Descriptive", fields: [f("gap", "Home minus away", "pp", 3), f("home_pct", "Home", "percent", 3), f("away_pct", "Away", "percent", 3), f("home_rows", "Home player-games", "number", 0), f("away_rows", "Away player-games", "number", 0)], rows: shootingRows, formula: "venue shooting gap = pooled home makes/home attempts - pooled away makes/away attempts", interpretation: "Positive values mean the observed home shooting percentage was higher in that season and shot category." }),
@@ -113,7 +129,25 @@ export function getBasketballDepthResearch(): ResearchAnalysis[] {
       interpretation: "Positive gaps mean a higher average at home. Use the relative gap to compare categories with different scales. Pooled means count each appearance once, so seasons with more appearances carry more weight.",
     }),
     analysis({ id: "nba-player-venue-dispersion", title: "How dispersed are player home-road scoring splits?", category: "Venue context", source: "home_away_anatomy", description: "Shows the center and middle 80% of qualified players' home-minus-away points-per-game differences by season.", scope: `${venueScope} Player floor is 15 games on each side within season.`, caveat: "The qualified population changes by season. Extreme player splits can reflect role, roster, opponent mix and sampling variation; this is not home-court skill.", status: "Descriptive", fields: [f("middle_80_span", "P90-P10 span"), f("p10", "10th percentile"), f("median", "Median"), f("p90", "90th percentile"), f("mean", "Mean"), f("std", "Standard deviation"), f("positive_share", "Positive share", "percent"), f("players", "Qualified players", "number", 0)], rows: dispersionRows, formula: "player gap = home PPG - away PPG; middle-80 span = P90 gap - P10 gap", interpretation: "The span describes between-player dispersion while the median and positive share retain direction." }),
-    analysis({ id: "nba-pra-role-composition", title: "How is each published player's PRA composed?", category: "Player roles", source: "box_value_index", description: "Shows how points, rebounds and assists contribute to the per-36 total for each published Box Value Index entry.", scope: `Published top 30 of ${box.input_coverage.players_meeting_minutes_floor} entries with at least ${box.methodology.minutes_floor_total} pooled minutes, ${box.methodology.seasons_pooled.join(", ")}.`, caveat: "The index groups records by player ID and name. Alternate spellings can split a player across entries, as with Jokic. This selected list cannot represent the league.", status: "Descriptive subset", fields: [f("scoring_share", "Scoring share of PRA", "percent"), f("rebound_share", "Rebound share of PRA", "percent"), f("assist_share", "Assist share of PRA", "percent"), f("pra_per36", "PRA / 36"), f("pts_per36", "PTS / 36"), f("reb_per36", "REB / 36"), f("ast_per36", "AST / 36"), f("minutes", "Minutes"), f("games", "Game records", "number", 0)], rows: roleRows, formula: "PRA/36 = PTS/36 + REB/36 + AST/36; each role share = role rate / PRA/36", interpretation: "Shares describe how the three box-score components divide the published PRA total, without assigning value weights." }),
+    analysis({
+      id: "nba-pra-role-composition", title: "How is each published player's PRA composed?", category: "Player roles",
+      source: "box_value_index", status: "Descriptive subset",
+      description: "Compare how points, rebounds and assists (PRA) add up per 36 minutes. Each bar shows one entry from the published Box Value Index.",
+      scope: `Published top ${roleRows.length} of ${box.input_coverage.players_meeting_minutes_floor} entries with at least ${box.methodology.minutes_floor_total} pooled minutes, ${box.methodology.seasons_pooled.join(", ")}.`,
+      caveat: "The source groups records by player ID and name. Accent variants can split one player across entries. The public list omits IDs and represents a selected subset.",
+      fields: [f("scoring_share", "Scoring share of PRA", "percent"), f("rebound_share", "Rebound share of PRA", "percent"),
+        f("assist_share", "Assist share of PRA", "percent"), f("pra_per36", "PRA / 36"), f("pts_per36", "PTS / 36"),
+        f("reb_per36", "REB / 36"), f("ast_per36", "AST / 36"), f("minutes", "Minutes"), f("games", "Game records", "number", 0)],
+      rows: roleRows,
+      formula: "PRA/36 = PTS/36 + REB/36 + AST/36. Each share divides that component by the sum of the three published rates.",
+      interpretation: "The box index uses its own weights to select entries. PRA gives each point, rebound and assist equal weight. Shares describe the mix of those counts. The published rates are rounded to two decimals.",
+      bindings: [
+        { operand: "PTS/36", valueKey: "pts_per36", label: "Points per 36", sourcePath: "top_30[].pts_per36" },
+        { operand: "REB/36", valueKey: "reb_per36", label: "Rebounds per 36", sourcePath: "top_30[].reb_per36" },
+        { operand: "AST/36", valueKey: "ast_per36", label: "Assists per 36", sourcePath: "top_30[].ast_per36" },
+        { operand: "Box index rank", valueKey: "source_rank", label: "Box index rank", sourcePath: "top_30[].rank" },
+      ],
+    }, [REFERENCES[0], { title: "NBA player stats per 36 minutes", url: "https://www.nba.com/stats/players/traditional?PerMode=Per36" }]),
     trueShootingResearch(snapshot<ShootingContextSource>("ctx_player_splits")),
   ];
 }
