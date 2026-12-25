@@ -20,6 +20,7 @@ import { NbaFormCoveragePanel } from "./NbaFormCoveragePanel";
 import { NbaRimSeasons } from "./NbaRimSeasons";
 import { NbaVenueGaps } from "./NbaVenueGaps";
 import { NbaPraComposition } from "./NbaPraComposition";
+import { MlbVelocityMonths } from "./MlbVelocityMonths";
 import { TrueShootingSplits } from "./TrueShootingSplits";
 import { NbaLineupSigns } from "./NbaLineupSigns";
 import { TennisSurfaceFoldPanel } from "./TennisSurfaceFoldPanel";
@@ -41,7 +42,7 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
   const sourceIds = [...new Set([a.source, ...(a.sources || []).map(source => source.id)])];
   const integrityNotices = noticesForModules(sourceIds);
   const groups = Array.from(new Set(a.rows.map(r => r.group)));
-  const matches = researchRowMatcher(query);
+  const matches = researchRowMatcher(query, a.id);
   const tableGroupLabel = a.populationDefinition?.tableGroupLabel;
   const shooting = a.id === "nba-context-ts-dominant-gap";
   const pra = a.id === "nba-pra-role-composition";
@@ -108,6 +109,10 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
         : `; ${ranked.length} ${ranked.length === 1 ? "contains" : "contain"} ${field.label.toLowerCase()}.`}</p>
       <div className="research-view-actions"><button className="lab-export" onClick={copyView}><Link2 size={14} aria-hidden="true" /> Copy view link</button><button className="lab-export" onClick={reset}><RotateCcw size={14} aria-hidden="true" /> Reset view</button><span aria-live="polite">{copyStatus}</span></div>
       <p className="cv-footnote">CSV includes {rows.length} matching {rows.length === 1 ? "row" : "rows"}, all fields, and source context; missing measurements stay blank. Published source dates and row provenance are included when available; structured provenance uses JSON cells.</p>
+      {a.id === "mlb-velocity-band-concentration" && <MlbVelocityMonths rows={rows} onSelect={row => {
+        inspect(row);
+        if (selected?.id === row.id) inspector.current?.focus();
+      }} />}
       {view === "scatter" && <label className="lab-field-label lab-second-axis">Vertical measurement<select value={second} onChange={e => change({ second: e.target.value })}>{a.fields.map(f => <option key={f.key} value={f.key}>{f.label}</option>)}</select></label>}
       {!suppressPooledSummaries && view !== "scatter" && <DistributionSummary rows={filtered} field={field} />}
       {!suppressPooledSummaries && <MeasurementCoverage rows={population} fields={a.fields} selectedKey={metric} populationLabel={comparison.compatible ? group === "all" ? "All published groups" : group : activePopulation?.label || "Selected population"} onSelect={key => change({ metric: key })} />}

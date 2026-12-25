@@ -37,7 +37,7 @@ export function visibleRows(a: ResearchAnalysis, view: View, comparison: ReturnT
 function validateRow(a: ResearchAnalysis, next: View): View {
   const comparison = researchComparisonPolicy(a.rows, a), initial = defaults(a);
   if (!comparison.compatible && next.population !== "all" && !comparison.populations.some(item => item.key === next.population)) next.population = initial.population;
-  const matches = researchRowMatcher(next.query);
+  const matches = researchRowMatcher(next.query, a.id);
   const aggregateIds = new Set(comparison.aggregateRows.map(row => row.id));
   const published = visibleRows(a, next, comparison);
   const selected = published.find(r => r.id === next.row && (aggregateIds.has(r.id) || matches(r)));
