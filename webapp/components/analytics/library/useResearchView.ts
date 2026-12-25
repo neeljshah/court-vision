@@ -5,7 +5,7 @@ import type { ResearchAnalysis } from "@/lib/analytics/researchTypes";
 import { LAB_TABLE_PAGE_SIZE } from "@/components/analytics/lab/LabTable";
 import { researchRowMatcher } from "@/lib/analytics/searchText";
 
-type View = { metric: string; second: string; group: string; population: string; query: string; ascending: boolean; view: string; row: string; page: number };
+type View = { metric: string; second: string; group: string; population: string; query: string; ascending: boolean; view: string; row: string; page: number; sign?: string };
 function defaultChartView(comparison: ReturnType<typeof researchComparisonPolicy>, population: string): string {
   return comparison.compatible || comparison.populations.some(item => item.key === population && item.compatibility === "compatible") ? "rank" : "table";
 }
@@ -14,7 +14,7 @@ const defaults = (a: ResearchAnalysis): View => {
   const population = comparison.compatible ? "all" : comparison.populations.find(item => item.compatibility === "compatible")?.key || "all";
   return { metric: a.fields[0].key, second: a.fields[1]?.key || a.fields[0].key, group: "all", population, query: "", ascending: false, view: defaultChartView(comparison, population), row: "", page: 1 };
 };
-const parameters = { metric: "metric", second: "y", group: "group", population: "population", query: "q", ascending: "order", view: "view", row: "row", page: "page" } as const;
+const parameters = { metric: "metric", second: "y", group: "group", population: "population", query: "q", ascending: "order", view: "view", row: "row", page: "page", sign: "sign" } as const;
 
 function legacyComebackGroup(group: string): string | null {
   if (group === "lead_00") return "Tied score";
@@ -26,7 +26,8 @@ function legacyComebackGroup(group: string): string | null {
 
 export function visibleRows(a: ResearchAnalysis, view: View, comparison: ReturnType<typeof researchComparisonPolicy>) {
   if (comparison.compatible || a.populationDefinition?.tableGroupLabel) {
-    return a.rows.filter(row => view.group === "all" || row.group === view.group);
+    return a.rows.filter(row => (view.group === "all" || row.group === view.group)
+      && (!view.sign || row.lineup?.sign === view.sign));
   }
   if (view.population === "all") return a.rows;
   const population = comparison.populations.find(item => item.key === view.population);
@@ -56,6 +57,8 @@ function readView(a: ResearchAnalysis): View {
     if (mappedGroup && a.rows.some(r => r.group === mappedGroup)) next.group = mappedGroup;
   }
   if (p.get("population")) next.population = p.get("population")!;
+  const sign = p.get("sign");
+  if (sign && a.rows.some(row => row.lineup?.sign === sign)) next.sign = sign;
   next.query = p.get("q") || "";
   next.ascending = p.get("order") === "asc";
   const requestedView = p.get("view");
@@ -100,6 +103,7 @@ export function useResearchView(a: ResearchAnalysis) {
     const url = new URL(window.location.href), initial = defaults(a);
     initial.view = defaultChartView(researchComparisonPolicy(a.rows, a), state.population);
     for (const key of Object.keys(parameters) as (keyof View)[]) {
+      if (key === "sign" && !a.rows[0]?.lineup) continue;
       if (state[key] === initial[key]) url.searchParams.delete(parameters[key]);
       else url.searchParams.set(parameters[key], key === "ascending" ? "asc" : String(state[key]));
     }

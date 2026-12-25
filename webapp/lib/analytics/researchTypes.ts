@@ -16,6 +16,7 @@ export type ResearchPopulationDefinition = {
   tableGroupLabel?: string;
 };
 export type ResearchRow = LabDataset["rows"][number] & {
+  lineup?: { selection: string; sign: string };
   sourcePaths?: string[];
   href?: string;
   bindingValues?: Record<string, ResearchOperandValue>;
