@@ -18,6 +18,7 @@ import { MeasurementCoverage } from "./MeasurementCoverage";
 import { BrierPhaseCoveragePanel } from "./BrierPhaseCoveragePanel";
 import { NbaFormCoveragePanel } from "./NbaFormCoveragePanel";
 import { NbaRimSeasons } from "./NbaRimSeasons";
+import { NbaVenueGaps } from "./NbaVenueGaps";
 import { NbaLineupSigns } from "./NbaLineupSigns";
 import { TennisSurfaceFoldPanel } from "./TennisSurfaceFoldPanel";
 import { researchComparisonPolicy } from "@/lib/analytics/researchComparisonPolicy";
@@ -77,10 +78,19 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
         <label className="lab-field-label">{tableGroupLabel || "Population"}<select value={filterGroups ? group : showAllRows ? "all" : activePopulation?.key || ""} onChange={e => filterGroups ? change({ group: e.target.value, row: "" }) : change({ population: e.target.value, row: "" })}>{filterGroups ? <><option value="all">All published groups</option>{groups.map(g => <option key={g}>{g}</option>)}</> : <><option value="all">All rows (not comparable)</option>{comparison.populations.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}</>}</select></label>
         {!tableGroupLabel && <label className="lab-field-label">Order<select value={suppressPooledSummaries ? "source" : ascending ? "asc" : "desc"} disabled={suppressPooledSummaries} onChange={e => change({ ascending: e.target.value === "asc" })}>{suppressPooledSummaries ? <option value="source">Published source order</option> : <><option value="desc">Highest first</option><option value="asc">Lowest first</option></>}</select></label>}
       </div>
-      {!comparison.compatible && <section className="lab-cohort-notice" aria-label="Population comparison notice"><p>{comparison.reason} {tableGroupLabel ? null : showAllRows ? "All rows are shown without a pooled ranking, median, or percentile." : selectedCompatibility === "unknown" ? "The selected population has no complete published definition, so rankings and summaries are unavailable." : `Showing ${activePopulation?.label || "one population"} by default.`}</p></section>}
+      {a.id === "nba-venue-box-profile" ? <section className="lab-cohort-notice" aria-label="Population comparison notice">
+        <p>{showAllRows ? "All windows are shown in source order. The pooled sample overlaps each season, so there is no combined ranking."
+          : `Showing ${activePopulation?.label}. Choose another window under Population or view all windows together in the table.`}</p>
+      </section> : !comparison.compatible && <section className="lab-cohort-notice" aria-label="Population comparison notice"><p>{comparison.reason} {tableGroupLabel ? null : showAllRows ? "All rows are shown without a pooled ranking, median, or percentile." : selectedCompatibility === "unknown" ? "The selected population has no complete published definition, so rankings and summaries are unavailable." : `Showing ${activePopulation?.label || "one population"} by default.`}</p></section>}
       <BrierPhaseCoveragePanel coverage={a.phaseCoverage} sport={showAllRows ? undefined : activePopulation?.sport} asOf={a.asOf} />
       <TennisSurfaceFoldPanel groups={a.surfaceFolds} />
       <NbaFormCoveragePanel coverage={a.formCoverage} />
+      {a.id === "nba-venue-box-profile" && <NbaVenueGaps rows={a.rows} populations={comparison.populations}
+        onInspect={(row, population) => {
+          trigger.current = document.activeElement;
+          if (selected?.id === row.id) inspector.current?.focus();
+          change({ population, metric: "relative_gap", row: row.id, query: "", page: 1 });
+        }} />}
       {a.rimSeasons && <NbaRimSeasons seasons={a.rimSeasons} group={group} query={query}
         onFilter={(group, query) => change({ group, query, row: "", page: 1 })} />}
       {a.rows[0]?.lineup && <NbaLineupSigns rows={visibleRows(a, { ...state, sign: undefined }, comparison).filter(matches)}

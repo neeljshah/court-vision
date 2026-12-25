@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import * as helpers from "./labHelpers";
+import { researchComparisonPolicy } from "./researchComparisonPolicy";
 import { getBasketballDepthResearch } from "./researchBasketballDepth";
 
 const source = (id: string) => JSON.parse(readFileSync(join(process.cwd(), "public/data/showcase", `${id}.json`), "utf8"));
@@ -13,16 +15,69 @@ describe("basketball depth research", () => {
       "nba-venue-shooting-gap", "nba-venue-box-profile", "nba-player-venue-dispersion",
       "nba-pra-role-composition", "nba-context-ts-dominant-gap",
     ]);
-    expect(data.map(item => item.rows.length)).toEqual([9, 15, 3, 30, 50]);
+    expect(data.map(item => item.rows.length)).toEqual([9, 60, 3, 30, 50]);
     expect(data.every(item => item.asOf === undefined)).toBe(true);
     expect(data.every(item => item.references.every(ref => ref.url.startsWith("https://www.nba.com/")))).toBe(true);
     expect(get("nba-venue-shooting-gap").rows.map(row => row.label).slice(0, 3)).toEqual(["Field goal", "Three-point", "Free throw"]);
     expect(get("nba-venue-shooting-gap").rows.every(row => !row.label.includes("_pct"))).toBe(true);
-    expect(get("nba-venue-box-profile").rows.map(row => row.label)).toEqual([
+    expect(get("nba-venue-box-profile").rows.slice(0, 15).map(row => row.label)).toEqual([
       "Points", "Rebounds", "Offensive rebounds", "Defensive rebounds", "Assists", "Steals", "Blocks", "Turnovers",
       "Personal fouls", "Field-goal attempts", "Three-point attempts", "Free-throw attempts", "Field goals made",
       "Three-pointers made", "Free throws made",
     ]);
+  });
+
+  it("keeps pooled and seasonal values, paths and support separate, including independent rounding", () => {
+    const raw = source("home_away_anatomy");
+    const analysis = get("nba-venue-box-profile");
+    const policy = researchComparisonPolicy(analysis.rows, analysis);
+    expect(policy.populations.map(p => [p.key, p.rowCount])).toEqual(
+      ["pooled", ...Object.keys(raw.by_season)].map(window => [`partition=${window}`, 15]));
+    for (const p of policy.populations) {
+      const window = p.key.split("=")[1];
+      const season = raw.by_season[window];
+      const rows = analysis.rows.filter(row => p.rowIds.includes(row.id));
+      expect(researchComparisonPolicy(rows, analysis).compatible).toBe(true);
+      for (const row of rows) {
+        const key = row.id.slice(window.length + 1);
+        expect(key).not.toBe("min");
+        const stat = (season ?? raw.pooled).league_deltas[key];
+        const values = [stat.rel_delta_pct, stat.delta, stat.home_mean, stat.away_mean,
+          season ? season.coverage.n_home : raw.input_coverage.n_home_rows,
+          season ? season.coverage.n_away : raw.input_coverage.n_away_rows];
+        expect(row.sourcePaths?.map(path => path.split(".").reduce((o, k) => o[k], raw))).toEqual(values);
+        expect(analysis.fields.map(f => row.values[f.key])).toEqual([values[0] / 100, ...values.slice(1)]);
+      }
+    }
+    const mixed = { ...analysis.rows[0], sourcePaths: ["pooled.league_deltas.pts.delta", "by_season.2023-24.coverage.n_home"] };
+    expect(researchComparisonPolicy([mixed], analysis).compatibility).toBe("unknown");
+  });
+
+  it("keeps missing gaps and suppressed seasons null while retaining appearance counts", () => {
+    const raw = source("home_away_anatomy");
+    raw.pooled.league_deltas.pts.rel_delta_pct = null;
+    const a = raw.by_season["2023-24"], b = raw.by_season["2024-25"];
+    a.coverage.n_home = 499;
+    b.coverage.meets_league_floor = false;
+    b.league_deltas = b.league_shooting_pct = null;
+    b.player_distribution = { n_players: 0, p10_delta: null, p90_delta: null, mean_delta: null, std_delta: null,
+      median_delta: null, share_positive: null };
+    raw.by_season["2025-26"].league_shooting_pct.ft_pct = { home_pct: null, away_pct: 0, delta_pp: null };
+    const original = helpers.snapshot;
+    const mock = vi.spyOn(helpers, "snapshot").mockImplementation(id => id === "home_away_anatomy" ? raw : original(id));
+    try {
+      const [shooting, box, dispersion] = getBasketballDepthResearch();
+      expect(shooting.rows.find(r => r.id === "2025-26-ft_pct")?.values).toMatchObject({ home_pct: null, away_pct: 0, gap: null });
+      expect(dispersion.rows.find(r => r.label === "2024-25")?.values.middle_80_span).toBeNull();
+      const rows = box.rows;
+      expect(rows[0].values.relative_gap).toBeNull();
+      expect(rows[0].values.raw_gap).toBe(raw.pooled.league_deltas.pts.delta);
+      for (const [index, s] of [[15, a], [30, b]] as const) {
+        expect(rows[index].values).toEqual({ relative_gap: null, raw_gap: null, home_mean: null, away_mean: null,
+          home_rows: s.coverage.n_home, away_rows: s.coverage.n_away });
+        expect(rows[index].sourcePaths).toHaveLength(2);
+      }
+    } finally { mock.mockRestore(); }
   });
 
   it("converts source percentage points to field fractions without changing operands", () => {

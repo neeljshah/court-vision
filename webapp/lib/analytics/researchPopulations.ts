@@ -14,7 +14,7 @@ export type ResearchRowPopulation = {
   aggregate: boolean;
   known: boolean;
 };
-export type ResearchPopulationContext = { sport?: string; populationDefinition?: ResearchPopulationDefinition };
+export type ResearchPopulationContext = { id?: string; sport?: string; populationDefinition?: ResearchPopulationDefinition };
 
 export const UNKNOWN_POPULATION_KEY = "missing-definition";
 export const UNKNOWN_POPULATION_LABEL = "Population not published";
@@ -27,7 +27,13 @@ export const researchSportLabel = (sport: string) => SPORT_LABELS[sport] || spor
 type Identity = { sport?: string; partition?: string; phase?: string; known: boolean };
 const UNKNOWN: Identity = { known: false };
 
-function fromPath(path: string): Identity | null {
+function fromPath(path: string, analysisId?: string): Identity | null {
+  if (analysisId === "nba-venue-box-profile") {
+    // Overall coverage and means live under separate keys. Never rank them with the seasons they include.
+    if (/^(pooled\.league_deltas\.|input_coverage\.n_(home|away)_rows$)/.test(path)) return { partition: "pooled", known: true };
+    const season = path.match(/^by_season\.(\d{4}-\d{2})\.(league_deltas|coverage)\./);
+    return season ? { partition: season[1], known: true } : null;
+  }
   const grain = path.match(/(?:^|\.)sports\.([^.[\]]+)\.grains\.([^.[\]]+)/);
   if (grain) return { partition: "sports", sport: grain[1], phase: grain[2], known: true };
   const keyed = path.match(/(?:^|\.)(sports|checkpoints)\.([^.[\]]+)/);
@@ -48,11 +54,12 @@ function sportFromText(row: ResearchRow): string | undefined {
 export function researchRowIdentity(row: ResearchRow, context?: ResearchPopulationContext): Identity {
   if (context?.populationDefinition?.status === "unpublished") return UNKNOWN;
   const paths = row.sourcePaths || [];
-  const found = paths.map(fromPath).filter((value): value is Identity => value !== null);
+  const found = paths.map(path => fromPath(path, context?.id)).filter((value): value is Identity => value !== null);
   if (found.length) {
     const distinct = new Set(found.map(value => `${value.partition}|${value.sport}|${value.phase}`));
     return found.length === paths.length && distinct.size === 1 ? found[0] : UNKNOWN;
   }
+  if (context?.id === "nba-venue-box-profile") return UNKNOWN;
   if (context?.sport && context.sport !== "all") return { sport: context.sport, known: true };
   const sport = sportFromText(row);
   return sport ? { sport, known: true } : UNKNOWN;

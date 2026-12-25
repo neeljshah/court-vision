@@ -12,7 +12,7 @@ describe("research analysis integration", () => {
     const ids = analyses.map((analysis) => analysis.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.every((id) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))).toBe(true);
-    expect(analyses.reduce((total, analysis) => total + analysis.rows.length, 0)).toBe(4832);
+    expect(analyses.reduce((total, analysis) => total + analysis.rows.length, 0)).toBe(4877);
     for (const analysis of analyses) {
       const fieldKeys = analysis.fields.map((field) => field.key);
       expect(fieldKeys.length).toBeGreaterThan(0);
