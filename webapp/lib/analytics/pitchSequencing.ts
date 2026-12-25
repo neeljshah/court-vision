@@ -8,7 +8,7 @@ export interface PitchSequencingClass {
   transitionsInClass: number | null;
   transitionsInMatrix: number | null;
   rowNFrom: Array<number | null>;
-  rowBelowFloor: boolean[];
+  rowBelowFloor: Array<boolean | null>;
   countMatrix: Array<Array<number | null>>;
   probabilityMatrix: Array<Array<number | null>>;
 }
@@ -58,7 +58,7 @@ function classFrom(value: unknown, size: number): PitchSequencingClass | null {
     transitionsInClass: countOrNull(raw.n_transitions_in_class),
     transitionsInMatrix: countOrNull(raw.n_in_matrix),
     rowNFrom: Array.isArray(raw.row_n_from) ? raw.row_n_from.slice(0, size).map(numberOrNull) : [],
-    rowBelowFloor: Array.isArray(raw.row_below_floor) ? raw.row_below_floor.slice(0, size).map(item => item === true) : [],
+    rowBelowFloor: Array.isArray(raw.row_below_floor) ? raw.row_below_floor.slice(0, size).map(item => typeof item === "boolean" ? item : null) : [],
     countMatrix: matrix(raw.count_matrix, size),
     probabilityMatrix: matrix(raw.prob_matrix, size),
   };
@@ -76,6 +76,20 @@ export function buildPitchSequencing(value: unknown): PitchSequencingData {
     rowMinN: numberOrNull(floors?.row_min_n),
     asOf: typeof raw?.as_of === "string" ? raw.as_of : null,
   };
+}
+
+/** Count next pitches outside the displayed columns without estimating from rounded shares. */
+export function outsidePitchCount(data: PitchSequencingData, group: PitchSequencingClass, row: number): number | null {
+  const denominator = countOrNull(group.rowNFrom[row]);
+  const cells = group.countMatrix[row];
+  if (group.rowBelowFloor[row] !== false || denominator === null || cells?.length !== data.pitchTypes.length) return null;
+  let remaining = denominator;
+  for (const cell of cells) {
+    const n = countOrNull(cell);
+    if (n === null || n > remaining) return null;
+    remaining -= n;
+  }
+  return remaining;
 }
 
 /** Returns one published row/column intersection; the probability is never renormalized. */

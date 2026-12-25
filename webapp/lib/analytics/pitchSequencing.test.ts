@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { loadPitchSequencing } from "./pitchSequencing.server";
-import { buildPitchSequencing, pitchCell } from "./pitchSequencing";
+import { buildPitchSequencing, outsidePitchCount, pitchCell } from "./pitchSequencing";
 
 const fixture = {
   as_of: "2026-07-25", floors: { row_min_n: 200 }, pitch_types: ["FF", "SL"],
@@ -37,6 +37,45 @@ describe("pitch sequencing data", () => {
   it("keeps row and column axes aligned to their published pitch types", () => {
     const data = buildPitchSequencing(fixture);
     expect(pitchCell(data, data.classes[0], 0, 1)).toMatchObject({ from: "FF", to: "SL", count: 3, denominator: 10, probability: 0.3 });
+  });
+
+  it("reconciles covered and omitted next pitches against each published row denominator", () => {
+    const data = loadPitchSequencing();
+    const all = data.classes.find(group => group.id === "all")!;
+    let offGrid = 0;
+    for (const group of data.classes) {
+      let onGrid = 0;
+      data.pitchTypes.forEach((_, row) => {
+        const other = outsidePitchCount(data, group, row);
+        expect(other).not.toBeNull();
+        const shown = group.countMatrix[row].reduce<number>((n, cell) => n + cell!, 0);
+        expect(shown + other!).toBe(group.rowNFrom[row]);
+        onGrid += shown;
+        if (group === all) offGrid += other!;
+      });
+      expect(onGrid).toBe(group.transitionsInMatrix);
+    }
+    expect(offGrid).toBe(9248);
+    expect(all.transitionsInClass! - all.transitionsInMatrix! - offGrid).toBe(14006);
+  });
+
+  it("suppresses masked, partial and impossible remainders while preserving zero", () => {
+    const data = buildPitchSequencing(fixture);
+    const group = data.classes[0];
+    expect(outsidePitchCount(data, group, 0)).toBe(5);
+    expect(outsidePitchCount(data, group, 1)).toBeNull();
+    expect(outsidePitchCount(data, { ...group, countMatrix: [[4, 6]] }, 0)).toBe(0);
+    for (const cells of [[2], [2, null], [3, -1], [0.3, 3], [7, 4]]) {
+      expect(outsidePitchCount(data, { ...group, countMatrix: [cells] }, 0)).toBeNull();
+    }
+    expect(outsidePitchCount(data, { ...group, rowNFrom: [null] }, 0)).toBeNull();
+  });
+
+  it("does not interpret an unknown row mask as explicit clearance", () => {
+    const partial = { ...fixture.by_class[0], row_below_floor: [null] };
+    const data = buildPitchSequencing({ ...fixture, by_class: [partial] });
+    expect(data.classes[0].rowBelowFloor).toEqual([null]);
+    expect(outsidePitchCount(data, data.classes[0], 0)).toBeNull();
   });
 
   it("marks a masked source row without hiding its published denominator", () => {

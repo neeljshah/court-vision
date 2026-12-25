@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { Figure } from "@/components/analytics/charts/Figure";
 import { pitchSequencingViewSearch, readPitchSequencingViewState, type PitchSequencingViewState } from "@/lib/analytics/inspectorViewState";
 import { pitchCell, type PitchSequencingData } from "@/lib/analytics/pitchSequencing";
 import { sequentialInk } from "@/lib/analytics/chartInk";
 import { countClassDefinition, countClassLabel, pitchCodeKey } from "@/components/analytics/pitchLabels";
+import { PitchPairComparison } from "./PitchPairComparison";
 
 function percent(value: number | null): string {
   return value === null ? "Not published" : `${(value * 100).toFixed(1)}%`;
@@ -43,9 +44,32 @@ export function PitchSequencing({ data }: { data: PitchSequencingData }) {
     window.history.replaceState(window.history.state, "", `${url.pathname}${search ? `?${search}` : ""}${url.hash}`);
   }, [data, restored, view]);
 
+  function moveCell(event: KeyboardEvent<SVGGElement>, r: number, c: number) {
+    if (event.altKey || event.metaKey || event.shiftKey) return;
+    const last = data.pitchTypes.length - 1;
+    switch (event.key) {
+      case "ArrowUp": r--; break;
+      case "ArrowDown": r++; break;
+      case "ArrowLeft": c--; break;
+      case "ArrowRight": c++; break;
+      case "Home": c = 0; if (event.ctrlKey) r = 0; break;
+      case "End": c = last; if (event.ctrlKey) r = last; break;
+      case "Enter": case " ": break;
+      default: return;
+    }
+    event.preventDefault();
+    if (r < 0 || c < 0 || r > last || c > last) return;
+    const next = event.currentTarget.ownerSVGElement?.querySelector<SVGGElement>(`[data-pair="${r}-${c}"]`);
+    if (!next) return;
+    next.focus();
+    setView(current => ({ ...current, from: data.pitchTypes[r], to: data.pitchTypes[c] }));
+  }
+
   if (!selectedClass || !data.pitchTypes.length) return <p className="ps-empty">No published pitch-sequencing rows are available in this snapshot.</p>;
 
   return <section className="ps-shell" aria-label="Pitch sequencing matrix">
+    <PitchPairComparison data={data} row={row} column={column}
+      onChange={(from, to) => setView(current => ({ ...current, from, to }))} />
     <div className="ps-controls" role="group" aria-label="Count class selector">
       {data.classes.map(item => <button key={item.id} type="button" aria-pressed={item.id === selectedClass.id} onClick={() => setView(current => ({ ...current, classId: item.id }))}>{countClassLabel(item.id)}</button>)}
     </div>
@@ -53,14 +77,14 @@ export function PitchSequencing({ data }: { data: PitchSequencingData }) {
     <p className="ps-coverage">Published axis coverage: {percent(selectedClass.coverage)}</p>
     <p className="ps-partition">Behind, even, and ahead are disjoint classes. Two-strike and three-ball are overlapping views, not additive classes.</p>
     <p className="ps-partition">{pitchCodeKey(data.pitchTypes)}</p>
-    <Figure source="public/data/showcase/pitch_sequencing.json" asOf={data.asOf || "Published snapshot"} dateKind="snapshot" denominator={`Class transitions: ${count(selectedClass.transitionsInClass)}; displayed-matrix transitions: ${count(selectedClass.transitionsInMatrix)}`} title="Previous pitch to next pitch" subtitle="Rows are the previous pitch type; columns are the next pitch type. Select a cell for its published details." note="Each probability uses the complete published row denominator. Rows can total below 100% because next-pitch types outside the displayed axis remain off-axis.">
+    <Figure source="public/data/showcase/pitch_sequencing.json" asOf={data.asOf || "Published snapshot"} dateKind="snapshot" denominator={`Class transitions: ${count(selectedClass.transitionsInClass)}; displayed-matrix transitions: ${count(selectedClass.transitionsInMatrix)}`} title="Previous pitch to next pitch" subtitle="Rows show the previous pitch and columns show the next. Select a cell or use the arrow keys to move between pairs." note="Each probability uses the complete published row denominator. Rows can total below 100% because next-pitch types outside the displayed axis remain off-axis.">
       <p className="ps-scale-legend">Sequential scale: 0.0% to {percent(probabilityMaximum)}{selectedClass.rowBelowFloor.some(Boolean) ? "; hatched cells: below published floor" : ""}.</p>
       <div className="ps-matrix-wrap">
         <svg className="ps-matrix" viewBox={`0 0 ${116 + data.pitchTypes.length * 76} ${98 + data.pitchTypes.length * 58}`} role="group" aria-label={`${countClassLabel(selectedClass.id)} pitch sequencing heatmap`} data-testid="pitch-sequencing-heatmap">
           <defs><pattern id="ps-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--chart-missing)" /><line x1="0" x2="0" y2="7" stroke="var(--rule-strong)" strokeWidth="2" /></pattern></defs>
-          <text className="ps-axis-label" x="10" y="17">Previous pitch</text>
+          <text className="ps-axis-label" x="102" textAnchor="end" y="17">Previous</text>
           <text className="ps-axis-label" x="116" y="17">Next pitch</text>
-          {data.pitchTypes.map((type, column) => <text key={`column-${type}`} className="ps-axis" x={126 + column * 76} y="44" textAnchor="middle">{type}</text>)}
+          {data.pitchTypes.map((type, column) => <text key={`column-${type}`} className="ps-axis" x={143 + column * 76} y="44" textAnchor="middle">{type}</text>)}
           {data.pitchTypes.map((from, row) => <g key={from}>
             <text className="ps-axis" x="102" y={82 + row * 58} textAnchor="end">{from}</text>
             {data.pitchTypes.map((to, column) => {
@@ -69,7 +93,9 @@ export function PitchSequencing({ data }: { data: PitchSequencingData }) {
               const step = cell.probability === null ? 0 : scaleStep(cell.probability, probabilityMaximum);
               const selectedCell = view.from === from && view.to === to;
               const activate = () => setView({ classId: selectedClass.id, from, to });
-              return <g key={to} role="button" tabIndex={selectedCell ? 0 : -1} aria-pressed={selectedCell} aria-label={`${from} to ${to}: ${cell.masked ? "masked row" : percent(cell.probability)}`} onClick={activate} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activate(); } }}>
+              return <g key={to} role="button" data-pair={`${row}-${column}`} tabIndex={selectedCell ? 0 : -1}
+                aria-pressed={selectedCell} aria-label={`${from} to ${to}: ${cell.masked ? "masked row" : percent(cell.probability)}`}
+                onClick={activate} onKeyDown={event => moveCell(event, row, column)}>
                 <rect className={`ps-cell ${cell.masked ? "ps-cell-missing" : `ps-cell-seq-${step}`} ${selectedCell ? "ps-selected" : ""}`} x={108 + column * 76} y={58 + row * 58} width="70" height="52" rx="4" fill={cell.masked ? "url(#ps-hatch)" : undefined} />
                 {!cell.masked && <text className="ps-value" data-ink={sequentialInk(step)} x={143 + column * 76} y={88 + row * 58} textAnchor="middle">{percent(cell.probability)}</text>}
               </g>;
