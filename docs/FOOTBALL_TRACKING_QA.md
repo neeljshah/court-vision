@@ -28,8 +28,9 @@ come from the public team sheet, not from a model.
 
 ### How were the checks made, and why did no person check them?
 
-Every check was read by an AI vision model, never by a person. For the camera, ball and shirt checks, frames
-or tracks were drawn at random and the reader saw only the images, not what the system claimed. A different
+The checks were read by AI vision models or measured by code, never by a person. For the camera, ball and
+shirt checks, frames or tracks were drawn at random and the reader was not told the answer. In the camera
+check and the check of drawn ball marks, the reader did see the system's drawing on the picture. A different
 model instance read each check and I did not measure how strict each was, so counts across matches are not a
 ranking. Pass marks were fixed before these checks: at least 22 of 30 frames on the painted lines with none
 off for a refitted camera, 85% of judgeable frames for the ball, and 90% for the extra shirt-number routes. No
@@ -99,9 +100,9 @@ new check of Chelsea 3-2 Arsenal, and by my own look 18 assistant tracks and 1 r
 on Man City 2-1 Liverpool and 4 on Chelsea 5-0 Huddersfield. By the same look, some people became officials by
 mistake: 3 Chelsea tracks (41 dots) on Chelsea 5-0 Huddersfield, and 2 players and 2 tracks of the goalkeeper
 on Chelsea 3-2 Arsenal. The rule could not learn the shirt of Arsenal's goalkeeper, so if he shows as Chelsea
-anywhere, that is not corrected. None of the changes touches tracks of 1 to 2 seconds. Only the colours on the
-moving map changed: the shares of player time with a name and the other figures on the page still use the old
-labels.
+anywhere, that is not corrected. None of the changes touches tracks of 1 to 2 seconds. The new colours are
+used on the moving map and in the counts of club players and unbroken paths. The shares of player time with a
+name and the other figures still use the old labels.
 
 ### How good is the camera fit?
 
@@ -137,18 +138,20 @@ his true spot.
 
 ### Are the dots in the right part of the pitch?
 
-In one check, yes, on every clear case. I drew 300 TV pictures, 60 from each of the five matches on the moving
-map, and marked one person in each. Two AI readers, who did not see the map, answered three questions about
-where he stood. For people clear of a zone line whom both readers placed the same way, the map agreed each
-time: 231 of 231 on penalty area, centre circle or elsewhere, 254 of 254 on left, middle or right third, and
-192 of 192 on near or far side. People close to a zone line are counted apart, because either answer is fair
-there: 68 of 68, 32 of 32 and 69 of 69. The readers gave the same answer on 99.7%, 95.7% and 93.7% of the
-pictures. On near or far side, both could not tell on 20. This does not give an error in metres. If every
-position were 2 metres off, the hardest question would still score 99.5%, and at 4 metres 94.4%, over the 90%
-pass mark. At 6 metres it would score 88.5% and fail. So the check rules out gross errors, not small ones. It
-also cannot see a map turned right round together with its camera. Pictures were drawn so that penalty areas
-and the centre circle came up more often than they do in play. Both readers are the same model, so they could
-share a mistake, and I tuned the cameras on these same matches. It is not a result for a new broadcast.
+In one check, yes, on every clear case where the two readers agreed. I drew 300 TV pictures, 60 from each of
+the five matches on the moving map, and marked one person in each. Two AI readers, who did not see the map,
+answered three questions about where he stood. For people clear of a zone line whom both readers placed the
+same way, the map agreed each time: 231 of 231 on penalty area, centre circle or elsewhere, 254 of 254 on
+left, middle or right third, and 192 of 192 on near or far side. Four more clear cases are left out because
+the readers differed; each time one of them disagreed with the map. People close to a zone line are counted
+apart, because either answer is fair there: 68 of 68, 32 of 32 and 69 of 69. The readers gave the same answer
+on 99.7%, 95.7% and 93.7% of the pictures. On near or far side, both could not tell on 20. This does not give
+an error in metres. If every position were 2 metres off, the hardest question would still score 99.5%, and at
+4 metres 94.4%, over the 90% pass mark. At 6 metres it would score 88.5% and fail. So the check rules out
+gross errors, not small ones. It also cannot see a map turned right round together with its camera. Pictures
+were drawn so that penalty areas and the centre circle came up more often than they do in play. Both readers
+are the same model, so they could share a mistake, and I tuned the cameras on these same matches. It is not a
+result for a new broadcast.
 
 ### How good is shirt-number reading?
 
@@ -167,9 +170,10 @@ City 2-1 Liverpool labels carried across a short gap (33 of 34, with only 34 of 
 of that sample could not be checked); on Chelsea 3-2 Arsenal labels where two reading methods agree (45 of
 46). Each passed the 90% bar fixed beforehand, so a weak result could not be called good after the check. On
 Chelsea 3-2 Arsenal the fainter reads (36 of 41), every-frame reads (37 of 46) and labels carried across a
-track break (22 of 25) all fell under that bar, so they are not used on their own. This check does not test
-whether a track switches player between crops; a separate look at the crops on Man United 1-6 Man City found 1
-switch and 3 unsure out of 60.
+track break (22 of 25) all fell under that bar, so they are not used on their own. On Man United 1-6 Man City
+the carried labels got 16 of 18, also under the bar, with only 18 of 60 strips readable, so they are not used.
+This check does not test whether a track switches player between crops; a separate look at the crops on Man
+United 1-6 Man City found 1 switch and 3 unsure out of 60.
 
 ### How was Chelsea 4-0 Man United checked, and what is held back there?
 
@@ -202,15 +206,15 @@ ball is drawn on five of them, and on those five it was then re-run on every fra
 comes from that rerun. Each drawn match passed a bar set beforehand, the marked spot on the ball in at least
 85% of judgeable frames: 58 of 59 on Chelsea 3-2 Arsenal, 54 of 58 on Man United 1-6 Man City, 53 of 59 on Man
 City 2-1 Liverpool, 59 of 59 on Chelsea 4-0 Man United and 52 of 60 on Chelsea 5-0 Huddersfield. Chelsea 3-2
-Arsenal and Chelsea 4-0 Man United first failed at 43 of 60 and 45 of 60; both passed a second check limited
-to frames where the ball network's confidence was 0.60 or more. Crystal Palace 0-3 Chelsea failed at 13 of 60,
-so no ball is drawn there. I also trained the network further on 467 labelled frames from two of these
-matches, and tested it once on other wide-shot frames drawn at random from the same two. It had to show the
-ball in the right place at least 10 percentage points more often on both. On Chelsea 3-2 Arsenal it did so on
-14 of the 53 frames where the readers could see the ball, against 10 with the old one. On Chelsea 4-0 Man
-United it was 14 of 65 with both, and the new one made 2 wrong marks where the old one made 0. So I kept the
-old one. These counts also show that the page leaves the ball out on most frames where it can be seen. The
-ball is placed where it meets the grass, so a high ball is drawn too far away.
+Arsenal and Chelsea 4-0 Man United first failed, with 43 and 45 right of the 60 frames drawn for each; both
+passed a second check limited to frames where the ball network's confidence was 0.60 or more. Crystal Palace
+0-3 Chelsea failed at 13 of 60, so no ball is drawn there. I also trained the network further on 467 labelled
+frames from two of these matches, and tested it once on other wide-shot frames drawn at random from the same
+two. It had to show the ball in the right place at least 10 percentage points more often on both. On Chelsea
+3-2 Arsenal it did so on 14 of the 53 frames where the readers could see the ball, against 10 with the old
+one. On Chelsea 4-0 Man United it was 14 of 65 with both, and the new one made 2 wrong marks where the old one
+made 0. So I kept the old one. These counts also show that the page leaves the ball out on most frames where
+it can be seen. The ball is placed where it meets the grass, so a high ball is drawn too far away.
 
 ### How are players named, and why do only some dots carry a name?
 
@@ -243,17 +247,20 @@ solve but in 17% of frames that pass the filter, so the map under-counts the mid
 is 18% against 6% on Chelsea 4-0 Man United and 17% against 8% on Chelsea 5-0 Huddersfield, so the page shows
 no split by third for players on those three. The two matches that are not on the moving map have the same
 kind of gap, but the page shows no shares by third for them. Some dots near the touchline are not players: in
-a random sample of dots within a metre of it, two AI readers agreed on 148, and 114 of those were warm-up
-substitutes, stewards or assistant referees. The map leaves nearly all of them out. On Chelsea 3-2 Arsenal,
-Man City 2-1 Liverpool, Chelsea 5-0 Huddersfield and Crystal Palace 0-3 Chelsea the minutes on the map and the
-shares of dots with a name leave them out too (a dot with a shirt number is always kept); on Man United 1-6
-Man City and Chelsea 4-0 Man United those figures still include them. Crystal Palace 0-3 Chelsea and Tottenham
-5-3 Chelsea are not shown on the page's moving map and have no names.
+a random sample of dots within a metre of it, two AI readers agreed on 148 of 180, and 114 of those were
+warm-up substitutes, stewards or assistant referees. The map leaves nearly all of them out. On Chelsea 3-2
+Arsenal, Man City 2-1 Liverpool, Chelsea 5-0 Huddersfield and Crystal Palace 0-3 Chelsea the minutes on the
+map and the shares of dots with a name leave them out too (a dot with a shirt number is always kept); on Man
+United 1-6 Man City and Chelsea 4-0 Man United those figures still include them. Crystal Palace 0-3 Chelsea
+and Tottenham 5-3 Chelsea are not shown on the page's moving map and have no names.
 
 ### Why has position accuracy in metres not been scored, and what would it take?
 
 Near the painted lines the map is typically 0.16 m off to the side, and 0.30 m at line crossings, on frames
-the filter kept from six matches used for tuning. That is the map; the error of a player's position is not
+the filter kept from six matches used for tuning. By match the first figure runs from 0.06 to 0.39 m and the
+second from 0.10 to 0.50 m; 90% are within 0.66 m and 0.83 m. Nine in ten of the crossings are at the penalty
+and goal areas. The check is not independent of the original camera, and only 57% of frames with tracked
+positions pass the filter. That is the map near the painted lines; the error of a player's position is not
 measured. There is nothing to score players against yet: no test against held-back ground-truth positions has
 been run on these matches. The camera checks compare drawn pitch lines with painted lines, which is not the
 same as where a player's feet are. Two related numbers are not accuracy either: on Chelsea 3-2 Arsenal 99.58%
@@ -279,10 +286,10 @@ for the earlier cameras. So the refit keeps only part of its gain on half the fr
 
 Only the detector was tested on frames it never trained on: 511 of 556 people found in one test, 664 of 752 in
 an earlier one; the stadium of one of the four test matches also appears in training. The camera solves were
-tuned on the same matches they are checked on, and the position, team, shirt and ball checks were run on those
-matches too. So none of the camera, position, team, number or ball results show how the system would do on a
-new broadcast. All seven matches are Premier League broadcasts with one TV feed each, so I would not assume
-any result holds for other leagues or feeds.
+tuned on the same matches they are checked on, and the tracker, position, team, shirt and ball checks were run
+on those matches too. So none of the camera, tracker, position, team, number or ball results show how the
+system would do on a new broadcast. All seven matches are Premier League broadcasts with one TV feed each, so
+I would not assume any result holds for other leagues or feeds.
 
 ### How does this compare with commercial tracking?
 
