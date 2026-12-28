@@ -1,5 +1,6 @@
 import type { ComparisonEntity } from "./comparisonData";
 import type { LabRow } from "./labTypes";
+import type { ResearchRow } from "./researchTypes";
 
 // Match Latin accents without changing punctuation, stored labels or identifiers.
 export function searchText(value: string): string {
@@ -7,6 +8,16 @@ export function searchText(value: string): string {
 }
 
 export function researchRowMatcher(query: string, analysisId?: string) {
+  if (analysisId === "soccer-minute-calibration-support") {
+    const match = /^(?:minute\s+)?(\d+)(?:\s*(?:minutes?|min))?$/i.exec(query.trim());
+    if (match) {
+      const minute = Number(match[1]);
+      return (row: ResearchRow) => {
+        const { minute_lo: lo, minute_hi: hi } = row.bindingValues ?? {};
+        return typeof lo === "number" && typeof hi === "number" && lo <= minute && minute < hi;
+      };
+    }
+  }
   // Pitch codes such as ST and CH also occur inside "Largest" and "pitches".
   if (analysisId === "mlb-velocity-band-concentration" && /^[a-z]{2}$/i.test(query.trim())) {
     const code = query.trim().toUpperCase();

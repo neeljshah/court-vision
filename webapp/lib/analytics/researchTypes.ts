@@ -37,6 +37,7 @@ export type ResearchAnalysis = Omit<LabDataset, "rows" | "fields"> & {
   surfaceFolds?: TennisSurfaceFoldGroup[];
   formCoverage?: NbaFormCoverage;
   rimSeasons?: RimSeason[];
+  minuteSummary?: { coverage: string; weightedGap: number | null };
   asOf?: string;
   novelty: "Derived analysis" | "Experimental formulation";
 };

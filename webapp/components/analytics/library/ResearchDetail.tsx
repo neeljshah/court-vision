@@ -22,6 +22,7 @@ import { NbaVenueGaps } from "./NbaVenueGaps";
 import { NbaPraComposition } from "./NbaPraComposition";
 import { MlbVelocityMonths } from "./MlbVelocityMonths";
 import { MlbShrinkageWeights } from "./MlbShrinkageWeights";
+import { SoccerMinuteGaps } from "./SoccerMinuteGaps";
 import { TrueShootingSplits } from "./TrueShootingSplits";
 import { NbaLineupSigns } from "./NbaLineupSigns";
 import { TennisSurfaceFoldPanel } from "./TennisSurfaceFoldPanel";
@@ -111,13 +112,14 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
         sign={state.sign} onSelect={sign => change({ sign, row: "", page: 1 })} />}
       <div className="research-chart-toolbar">
         {!tableGroupLabel && !(shrinkage && showAllRows) && <div className="cv-segment" role="group" aria-label="Measurement visualization">{[["rank", pra ? "PRA mix" : shrinkage ? "Rate weights" : "Ranked bars"], ["scatter", "Scatter plot"], ["table", "Data table"], ["distribution", "Distribution"]].map(([id, label]) => <button key={id} aria-pressed={view === id} onClick={() => change({ view: id })}>{label}</button>)}</div>}
-        <label className="research-search"><Search size={14} aria-hidden="true" /><span className="sr-only">Search analysis rows</span><input ref={search} value={query} placeholder={a.id.includes("matchup") ? "Find a team or pairing" : "Find a row"} onChange={e => change({ query: e.target.value, row: "" })} /></label>
+        <label className="research-search"><Search size={14} aria-hidden="true" /><span className="sr-only">Search analysis rows</span><input ref={search} value={query} placeholder={a.minuteSummary ? "Find a minute or range" : a.id.includes("matchup") ? "Find a team or pairing" : "Find a row"} onChange={e => change({ query: e.target.value, row: "" })} /></label>
       </div>
       <p className="cv-muted" role="status">{filtered.length} matching {filtered.length === 1 ? "row" : "rows"}{a.rows[0]?.lineup && metric === "reversal"
         ? `. Both rates available for ${ranked.length}. ${ranked.filter(row => row.values.reversal === 1).length} crossed zero.`
         : `; ${ranked.length} ${ranked.length === 1 ? "contains" : "contain"} ${field.label.toLowerCase()}.`}</p>
       <div className="research-view-actions"><button className="lab-export" onClick={copyView}><Link2 size={14} aria-hidden="true" /> Copy view link</button><button className="lab-export" onClick={reset}><RotateCcw size={14} aria-hidden="true" /> Reset view</button><span aria-live="polite">{copyStatus}</span></div>
       <p className="cv-footnote">CSV includes {rows.length} matching {rows.length === 1 ? "row" : "rows"}, all fields, and source context; missing measurements stay blank. Published source dates and row provenance are included when available; structured provenance uses JSON cells.</p>
+      {a.minuteSummary && <SoccerMinuteGaps summary={a.minuteSummary} rows={a.rows} visible={filtered} onSelect={inspect} />}
       {a.id === "mlb-velocity-band-concentration" && <MlbVelocityMonths rows={rows} onSelect={inspect} />}
       {view === "scatter" && <label className="lab-field-label lab-second-axis">Vertical measurement<select value={second} onChange={e => change({ second: e.target.value })}>{a.fields.map(f => <option key={f.key} value={f.key}>{f.label}</option>)}</select></label>}
       {!suppressPooledSummaries && view !== "scatter" && <DistributionSummary rows={filtered} field={field} />}

@@ -3,6 +3,7 @@ import { field as f, labRows, snapshot, type SourceRow } from "./labHelpers";
 import { safeDivide } from "./researchMultisportHelpers";
 import { buildTennisSurfaceFolds } from "./tennisSurfaceFolds";
 import { mlbShrinkageAnalysis } from "./researchMlbShrinkage";
+import { minuteAnalysis, type MinutePack } from "./researchSoccerMinutes";
 import { velocityMonths, velocityWindow, type VelocitySnapshot } from "./mlbVelocityMonths";
 
 const MLB = [
@@ -57,12 +58,6 @@ function mlbDepth(): ResearchAnalysis[] {
   ];
 }
 
-function soccerDepth(): ResearchAnalysis[] {
-  const soccer = snapshot<{ as_of?: string; n_rows: number; minute_ece: { n: number; buckets: Array<{ minute_lo: number; minute_hi: number; n: number; mean_p: number; mean_y: number; ece: number }> } }>("soccer_calibration_pack");
-  const rows = soccer.minute_ece.buckets.map(row => ({ ...row, label: `${row.minute_lo}-${row.minute_hi} minutes`, support_share: rounded(safeDivide(row.n, soccer.minute_ece.n) ?? 0), signed_gap: rounded(row.mean_y - row.mean_p) }));
-  return [analysis({ id: "soccer-minute-calibration-support", title: "Minute-Bucket Calibration Support", sport: "soccer", category: "Outcome calibration", source: "soccer_calibration_pack", description: "Places each published minute bucket's support beside its mean forecast-outcome gap and recorded calibration error.", scope: `${soccer.minute_ece.n.toLocaleString("en-US")} published rows across minute buckets from a ${soccer.n_rows.toLocaleString("en-US")}-row soccer snapshot.`, caveat: "Rows can be repeated observations within matches. These bucket summaries are recorded calibration diagnostics, not independent samples, a causal time effect, or a performance conclusion.", status: "Descriptive", fields: [f("signed_gap", "Outcome minus forecast", "pp"), f("support_share", "Share of bucket rows", "percent"), f("mean_p", "Mean forecast", "percent"), f("mean_y", "Mean outcome", "percent"), f("ece", "Published absolute calibration error", "pp"), f("n", "Rows", "number", 0)], rows: labRows(rows, [f("signed_gap", "Outcome minus forecast", "pp"), f("support_share", "Share of bucket rows", "percent"), f("mean_p", "Mean forecast", "percent"), f("mean_y", "Mean outcome", "percent"), f("ece", "Published absolute calibration error", "pp"), f("n", "Rows", "number", 0)], "label", "Published minute buckets"), formula: "support share = bucket rows / all minute-bucket rows; signed gap = mean outcome - mean forecast", interpretation: "Use support to judge how much each bucket contributes to the snapshot; signed gap preserves direction while the source ECE remains an absolute-error summary.", references: SCORING, asOf: soccer.as_of })];
-}
-
 function tennisDepth(): ResearchAnalysis[] {
   const tennis = snapshot<{ ingame_surface_context: { tours: Record<string, { n_states_joined: number; pooled_brier_h0_blind: number; pooled_brier_h1_surface: number; pooled_delta_h1_minus_h0: number; n_folds: Array<{ n_test: number; brier_h0: number; brier_h1: number }> }> } }>("tennis_showcase");
   const rows: SourceRow[] = Object.entries(tennis.ingame_surface_context.tours).map(([tour, row]) => { const higherErrorFolds = row.n_folds.filter(fold => fold.brier_h1 > fold.brier_h0).length; return { label: tour.toUpperCase(), n: row.n_states_joined, blind_brier: row.pooled_brier_h0_blind, surface_brier: row.pooled_brier_h1_surface, delta: row.pooled_delta_h1_minus_h0, higher_error_folds: higherErrorFolds, n_folds: row.n_folds.length, fold_test_states: row.n_folds.reduce((sum, fold) => sum + fold.n_test, 0), fold_positive_share: rounded(safeDivide(higherErrorFolds, row.n_folds.length) ?? 0) }; });
@@ -70,5 +65,5 @@ function tennisDepth(): ResearchAnalysis[] {
 }
 
 export function getMultisportDepthResearch(): ResearchAnalysis[] {
-  return [...mlbDepth(), ...soccerDepth(), ...tennisDepth()];
+  return [...mlbDepth(), minuteAnalysis(snapshot<MinutePack>("soccer_calibration_pack")), ...tennisDepth()];
 }
