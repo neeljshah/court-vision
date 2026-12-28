@@ -219,8 +219,8 @@ touchline and camera limits.
 - On Crystal Palace 0-3 Chelsea, 38 of 80 readings were on the painted lines, 38 close and 4 off.
 - For the position check, two AI readers, both the same model, looked at 300 TV pictures, 60 from each of five
   matches. In each they said where one marked person stood.
-- The map agreed on every person clear of a zone line whom both readers placed the same way. Four clear cases
-  are left out because the readers differed; each time one of them disagreed with the map.
+- The map agreed on every person clear of a zone line whom both readers placed the same way. Five clear cases
+  are left out: in four a reader disagreed with the map, in one a reader abstained.
 - A map drawn 2 metres off would still pass, and one 4 metres off could. The check would miss a map turned
   right round.
 - 99.2 of 587 broadcast minutes on six matches have player positions (17%).

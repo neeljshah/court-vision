@@ -142,16 +142,16 @@ In one check, yes, on every clear case where the two readers agreed. I drew 300 
 the five matches on the moving map, and marked one person in each. Two AI readers, who did not see the map,
 answered three questions about where he stood. For people clear of a zone line whom both readers placed the
 same way, the map agreed each time: 231 of 231 on penalty area, centre circle or elsewhere, 254 of 254 on
-left, middle or right third, and 192 of 192 on near or far side. Four more clear cases are left out because
-the readers differed; each time one of them disagreed with the map. People close to a zone line are counted
-apart, because either answer is fair there: 68 of 68, 32 of 32 and 69 of 69. The readers gave the same answer
-on 99.7%, 95.7% and 93.7% of the pictures. On near or far side, both could not tell on 20. This does not give
-an error in metres. If every position were 2 metres off, the hardest question would still score 99.5%, and at
-4 metres 94.4%, over the 90% pass mark. At 6 metres it would score 88.5% and fail. So the check rules out
-gross errors, not small ones. It also cannot see a map turned right round together with its camera. Pictures
-were drawn so that penalty areas and the centre circle came up more often than they do in play. Both readers
-are the same model, so they could share a mistake, and I tuned the cameras on these same matches. It is not a
-result for a new broadcast.
+left, middle or right third, and 192 of 192 on near or far side. Five more clear cases are left out because
+the readers differed: in four, one reader disagreed with the map; in the fifth, one could not tell. People
+close to a zone line are counted apart, because either answer is fair there: 68 of 68, 32 of 32 and 69 of 69.
+The readers gave the same answer on 99.7%, 95.7% and 93.7% of the pictures. On near or far side, both could
+not tell on 20. This does not give an error in metres. If every position were 2 metres off, the hardest
+question would still score 99.5%, and at 4 metres 94.4%, over the 90% pass mark. At 6 metres it would score
+88.5% and fail. So the check rules out gross errors, not small ones. It also cannot see a map turned right
+round together with its camera. Pictures were drawn so that penalty areas and the centre circle came up more
+often than they do in play. Both readers are the same model, so they could share a mistake, and I tuned the
+cameras on these same matches. It is not a result for a new broadcast.
 
 ### How good is shirt-number reading?
 
