@@ -9,9 +9,13 @@ export function safeDivide(numerator: unknown, denominator: unknown): number | n
 
 export function velocityShape(row: { p10?: unknown; p50?: unknown; p90?: unknown }) {
   const low = finite(row.p10), middle = finite(row.p50), high = finite(row.p90);
-  if (low === null || middle === null || high === null) return { spread: null, asymmetry: null, upperShare: null };
-  const spread = high - low;
-  return { spread, asymmetry: high + low - 2 * middle, upperShare: safeDivide(high - middle, spread) };
+  if (low === null || middle === null || high === null || low < 0 || low > middle || middle > high) {
+    return { spread: null, asymmetry: null, upperShare: null };
+  }
+  // The source publishes tenths of a mph. Keep equal distances tied when sorting.
+  const lower = Math.round(middle * 10) - Math.round(low * 10);
+  const upper = Math.round(high * 10) - Math.round(middle * 10);
+  return { spread: (lower + upper) / 10, asymmetry: (upper - lower) / 10, upperShare: safeDivide(upper, lower + upper) };
 }
 
 export function supportRate(qualifying: unknown, snapshot: unknown) {

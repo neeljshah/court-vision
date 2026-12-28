@@ -21,6 +21,7 @@ import { NbaRimSeasons } from "./NbaRimSeasons";
 import { NbaVenueGaps } from "./NbaVenueGaps";
 import { NbaPraComposition } from "./NbaPraComposition";
 import { MlbVelocityMonths } from "./MlbVelocityMonths";
+import { MlbVelocityRanges } from "./MlbVelocityRanges";
 import { MlbShrinkageWeights } from "./MlbShrinkageWeights";
 import { SoccerMinuteGaps } from "./SoccerMinuteGaps";
 import { TrueShootingSplits } from "./TrueShootingSplits";
@@ -49,6 +50,7 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
   const shooting = a.id === "nba-context-ts-dominant-gap";
   const pra = a.id === "nba-pra-role-composition";
   const shrinkage = a.id === "mlb-shrinkage-displacement";
+  const velocity = a.id === "mlb-velocity-shape";
   const filterGroups = comparison.compatible || !!tableGroupLabel;
   const publishedPopulation = visibleRows(a, state, comparison);
   const aggregateIds = new Set(comparison.aggregateRows.map(row => row.id));
@@ -111,8 +113,8 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
       {a.rows[0]?.lineup && <NbaLineupSigns rows={visibleRows(a, { ...state, sign: undefined }, comparison).filter(matches)}
         sign={state.sign} onSelect={sign => change({ sign, row: "", page: 1 })} />}
       <div className="research-chart-toolbar">
-        {!tableGroupLabel && !(shrinkage && showAllRows) && <div className="cv-segment" role="group" aria-label="Measurement visualization">{[["rank", pra ? "PRA mix" : shrinkage ? "Rate weights" : "Ranked bars"], ["scatter", "Scatter plot"], ["table", "Data table"], ["distribution", "Distribution"]].map(([id, label]) => <button key={id} aria-pressed={view === id} onClick={() => change({ view: id })}>{label}</button>)}</div>}
-        <label className="research-search"><Search size={14} aria-hidden="true" /><span className="sr-only">Search analysis rows</span><input ref={search} value={query} placeholder={a.minuteSummary ? "Find a minute or range" : a.id.includes("matchup") ? "Find a team or pairing" : "Find a row"} onChange={e => change({ query: e.target.value, row: "" })} /></label>
+        {!tableGroupLabel && !(shrinkage && showAllRows) && <div className="cv-segment" role="group" aria-label="Measurement visualization">{[["rank", pra ? "PRA mix" : shrinkage ? "Rate weights" : velocity ? "Speed ranges" : "Ranked bars"], ["scatter", "Scatter plot"], ["table", "Data table"], ["distribution", "Distribution"]].map(([id, label]) => <button key={id} aria-pressed={view === id} onClick={() => change({ view: id })}>{label}</button>)}</div>}
+        <label className="research-search"><Search size={14} aria-hidden="true" /><span className="sr-only">Search analysis rows</span><input ref={search} value={query} placeholder={velocity ? "Codes, e.g. CH, FS" : a.minuteSummary ? "Find a minute or range" : a.id.includes("matchup") ? "Find a team or pairing" : "Find a row"} onChange={e => change({ query: e.target.value, row: "" })} /></label>
       </div>
       <p className="cv-muted" role="status">{filtered.length} matching {filtered.length === 1 ? "row" : "rows"}{a.rows[0]?.lineup && metric === "reversal"
         ? `. Both rates available for ${ranked.length}. ${ranked.filter(row => row.values.reversal === 1).length} crossed zero.`
@@ -129,6 +131,7 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
         {selected.note && <p>{selected.note}</p>}{selected.href && <Link className="research-entity-link" href={selected.href} prefetch={false}>Open entity card <ArrowUpRight size={14} aria-hidden="true" /></Link>}{!suppressPooledSummaries && !aggregateIds.has(selected.id) && <MeasurementPosition rows={population} field={field} selected={selected} populationLabel={comparison.compatible ? group === "all" ? "All published groups" : group : activePopulation?.label || "Selected population"} />}<ResearchProvenance analysis={a} row={selected} fields={a.fields} resultField={field} /></section>}
       {!filtered.length ? <div className="cv-empty">No published rows match this search and population.</div> : suppressPooledSummaries && view !== "table" ? <div className="cv-empty">Rankings, distributions, and relative positions require a complete published population. The data table remains available.</div> : view === "table" ? <LabTable key={JSON.stringify([a.id, state.population, group, query, metric, ascending])} dataset={a} rows={rows} onSelect={inspect} page={state.page} onPageChange={page => change({ page })} /> : view === "distribution" ? <DistributionPlot rows={filtered} field={field} /> : view === "scatter" ? <ScatterPlot rows={filtered} x={field} y={y} onSelect={inspect} />
         : shrinkage ? <MlbShrinkageWeights rows={rows} field={field} onSelect={inspect} />
+        : velocity ? <MlbVelocityRanges rows={rows} allRows={a.rows} field={field} onSelect={inspect} />
         : pra ? <NbaPraComposition rows={rows} field={field} onSelect={inspect} />
         : ranked.length ? <RankedPlot rows={ranked} field={field} onSelect={inspect} /> : <div className="cv-empty">This measurement is unavailable for the selected population. The data table preserves missing values.</div>}
       {aggregateRows.length > 0 && <section className="research-whole-corpus" aria-label="Whole-corpus estimates"><div><p className="cv-eyebrow">Published aggregate</p><h3>Whole-corpus estimates</h3><p className="cv-footnote">These estimates cover the full published sport corpus. They are shown separately from game phases and are not ranked with them. Row search filters the phases; these full-corpus estimates remain available for the selected population.</p></div><LabTable key={`aggregate-${state.population}`} dataset={a} rows={aggregateRows} onSelect={inspect} /></section>}

@@ -15,7 +15,7 @@ const PITCH_NAMES: Record<string, string> = {
   FF: "four-seam fastball", SI: "sinker", FC: "cutter", CH: "changeup", SL: "slider",
   ST: "sweeper", CU: "curveball", KC: "knuckle curve", FS: "splitter", SV: "slurve",
 };
-const pitchLabel = (code: string): string => PITCH_NAMES[code] ? `${code} (${PITCH_NAMES[code]})` : code;
+export const pitchLabel = (code: string): string => PITCH_NAMES[code] ? `${code} (${PITCH_NAMES[code]})` : code;
 
 const entry = (value: unknown): value is Entry =>
   value !== null && typeof value === "object" && !Array.isArray(value);
