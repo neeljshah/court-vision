@@ -1,8 +1,4 @@
-// Plain names for the Statcast pitch codes and count-class ids that the MLB pages show.
-const PITCH_NAMES: Record<string, string> = {
-  FF: "Four-Seam Fastball", SI: "Sinker", FC: "Cutter", SL: "Slider", ST: "Sweeper", SV: "Slurve",
-  CU: "Curveball", KC: "Knuckle Curve", CH: "Changeup", FS: "Splitter",
-};
+import { commonPitchNames as PITCH_NAMES } from "@/lib/analytics/pitchTypeSearch";
 
 export const pitchName = (code: string) => PITCH_NAMES[code] || code;
 

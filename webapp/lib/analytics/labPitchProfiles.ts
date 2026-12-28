@@ -1,5 +1,6 @@
 import { field as f, snapshot, sourceAsOf } from "./labHelpers";
 import type { LabDataset, LabDefinition, LabRow } from "./labTypes";
+import { commonPitchNames } from "./pitchTypeSearch";
 
 type Source = {
   sport?: unknown;
@@ -11,11 +12,8 @@ type Source = {
 type Entry = Record<string, unknown>;
 
 // Names for the common Statcast codes only; every other code keeps its bare published form.
-const PITCH_NAMES: Record<string, string> = {
-  FF: "four-seam fastball", SI: "sinker", FC: "cutter", CH: "changeup", SL: "slider",
-  ST: "sweeper", CU: "curveball", KC: "knuckle curve", FS: "splitter", SV: "slurve",
-};
-export const pitchLabel = (code: string): string => PITCH_NAMES[code] ? `${code} (${PITCH_NAMES[code]})` : code;
+export const pitchLabel = (code: string): string =>
+  Object.hasOwn(commonPitchNames, code) ? `${code} (${commonPitchNames[code].toLowerCase()})` : code;
 
 const entry = (value: unknown): value is Entry =>
   value !== null && typeof value === "object" && !Array.isArray(value);

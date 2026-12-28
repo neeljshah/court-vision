@@ -1,0 +1,38 @@
+.picker {
+  margin: 10px 0;
+  border-block: 1px solid var(--rule);
+  font: 400 13px/1.5 var(--font-sans);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.picker summary {
+  padding: 12px 1px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+.picker summary span, .picker a { color: var(--cv-blue); }
+.picker p { margin: 0 0 12px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 6px;
+}
+.picker button {
+  min-height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: var(--ink);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.grid b { display: inline-block; min-width: 42px; color: var(--cv-blue); }
+.picker button:is(:hover, [aria-pressed="true"]) { border-color: var(--cv-blue); background: var(--paper-tint); }
+.grid button[aria-pressed="true"] { box-shadow: inset 4px 0 var(--cv-blue); font-weight: 600; }
+.picker button:disabled { cursor: default; opacity: 0.55; }
+.picker :is(summary, a, button):focus-visible { outline: 2px solid var(--cv-blue); outline-offset: 2px; }
+.footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.footer a { text-decoration: underline; }

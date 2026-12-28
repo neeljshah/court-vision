@@ -1,6 +1,7 @@
 import type { ComparisonEntity } from "./comparisonData";
 import type { LabRow } from "./labTypes";
 import type { ResearchRow } from "./researchTypes";
+import { pitchMatcher } from "./pitchTypeSearch";
 
 // Match Latin accents without changing punctuation, stored labels or identifiers.
 export function searchText(value: string): string {
@@ -18,15 +19,8 @@ export function researchRowMatcher(query: string, analysisId?: string) {
       };
     }
   }
-  // Pitch codes such as ST and CH also occur inside "Largest" and "pitches".
-  if (analysisId === "mlb-velocity-shape") {
-    const codes = query.toUpperCase().split(",").map(term => term.trim());
-    if (codes.every(code => /^[A-Z]{2}$/.test(code))) return (row: LabRow) => codes.includes(row.label);
-  }
-  if (analysisId === "mlb-velocity-band-concentration" && /^[a-z]{2}$/i.test(query.trim())) {
-    const code = query.trim().toUpperCase();
-    return (row: LabRow) => row.label === code;
-  }
+  const pitch = pitchMatcher(query, analysisId);
+  if (pitch) return pitch;
   const terms = searchText(query).trim().split(/\s+/).filter(Boolean);
   return (row: LabRow) => {
     if (!terms.length) return true;

@@ -9,6 +9,8 @@ import { DistributionSummary, DistributionPlot } from "@/components/analytics/la
 import { RankedPlot, ScatterPlot } from "@/components/analytics/lab/LabPlot";
 import { useResearchView, visibleRows } from "./useResearchView";
 import { researchRowMatcher } from "@/lib/analytics/searchText";
+import { isPitchTypeView } from "@/lib/analytics/pitchTypeSearch";
+import { PitchTypePicker } from "../PitchTypePicker";
 import { LabTable, exportLabCSV } from "@/components/analytics/lab/LabTable";
 import { ResearchProvenance } from "./ResearchProvenance";
 import { MeasurementPosition } from "../lab/MeasurementPosition";
@@ -51,6 +53,7 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
   const pra = a.id === "nba-pra-role-composition";
   const shrinkage = a.id === "mlb-shrinkage-displacement";
   const velocity = a.id === "mlb-velocity-shape";
+  const pitches = isPitchTypeView(a.id);
   const filterGroups = comparison.compatible || !!tableGroupLabel;
   const publishedPopulation = visibleRows(a, state, comparison);
   const aggregateIds = new Set(comparison.aggregateRows.map(row => row.id));
@@ -114,8 +117,9 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
         sign={state.sign} onSelect={sign => change({ sign, row: "", page: 1 })} />}
       <div className="research-chart-toolbar">
         {!tableGroupLabel && !(shrinkage && showAllRows) && <div className="cv-segment" role="group" aria-label="Measurement visualization">{[["rank", pra ? "PRA mix" : shrinkage ? "Rate weights" : velocity ? "Speed ranges" : "Ranked bars"], ["scatter", "Scatter plot"], ["table", "Data table"], ["distribution", "Distribution"]].map(([id, label]) => <button key={id} aria-pressed={view === id} onClick={() => change({ view: id })}>{label}</button>)}</div>}
-        <label className="research-search"><Search size={14} aria-hidden="true" /><span className="sr-only">Search analysis rows</span><input ref={search} value={query} placeholder={velocity ? "Codes, e.g. CH, FS" : a.minuteSummary ? "Find a minute or range" : a.id.includes("matchup") ? "Find a team or pairing" : "Find a row"} onChange={e => change({ query: e.target.value, row: "" })} /></label>
+        <label className="research-search"><Search size={14} aria-hidden="true" /><span className="sr-only">Search analysis rows</span><input ref={search} value={query} placeholder={pitches ? "Pitch name or code" : a.minuteSummary ? "Find a minute or range" : a.id.includes("matchup") ? "Find a team or pairing" : "Find a row"} onChange={e => change({ query: e.target.value, row: "" })} /></label>
       </div>
+      {pitches && <PitchTypePicker rows={population} query={query} onChange={query => change({ query, row: "" })} />}
       <p className="cv-muted" role="status">{filtered.length} matching {filtered.length === 1 ? "row" : "rows"}{a.rows[0]?.lineup && metric === "reversal"
         ? `. Both rates available for ${ranked.length}. ${ranked.filter(row => row.values.reversal === 1).length} crossed zero.`
         : `; ${ranked.length} ${ranked.length === 1 ? "contains" : "contain"} ${field.label.toLowerCase()}.`}</p>

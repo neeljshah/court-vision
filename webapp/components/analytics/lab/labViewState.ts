@@ -1,6 +1,7 @@
 import type { Sport } from "@/lib/analytics/dashboardTypes";
 import { labComparisonPolicy, matchesLabCohort } from "@/lib/analytics/labComparisonPolicy";
-import type { LabData } from "@/lib/analytics/labTypes";
+import type { LabData, LabRow } from "@/lib/analytics/labTypes";
+import { pitchMatcher } from "@/lib/analytics/pitchTypeSearch";
 
 export type LabViewState = {
   id: string;
@@ -28,6 +29,11 @@ export function defaultLabMode(comparison: ReturnType<typeof labComparisonPolicy
   return allCohorts || cohort?.compatibility !== "compatible" ? "table" : "rank";
 }
 
+export function labRowMatcher(query: string, id: string) {
+  return pitchMatcher(query, id) ??
+    ((row: LabRow) => `${row.label} ${row.group} ${row.note || ""}`.toLowerCase().includes(query.toLowerCase()));
+}
+
 export function readLabViewState(search: string, data: LabData): LabViewState {
   const params = new URLSearchParams(search);
   const sport = sports.has(params.get("sport") as Sport) ? params.get("sport") as Sport : "all";
@@ -47,7 +53,7 @@ export function readLabViewState(search: string, data: LabData): LabViewState {
   const safeGroup = group === "all" || rows.some(row => row.group === group) ? group || "all" : "all";
   const cohortRows = cohort ? rows.filter(row => matchesLabCohort(row, comparison.cohorts.find(item => item.key === cohort)!)) : rows;
   const baseRows = comparison.compatibility === "compatible" ? rows.filter(row => safeGroup === "all" || row.group === safeGroup) : allCohorts ? rows : cohortRows;
-  const visible = baseRows.filter(row => `${row.label} ${row.group} ${row.note || ""}`.toLowerCase().includes(query.toLowerCase()));
+  const visible = baseRows.filter(labRowMatcher(query, dataset.id));
   const requestedRow = params.get("row");
   return { id: dataset.id, sport, fieldKey, otherKey, mode, query, group: safeGroup, ascending: params.get("order") === "asc", selectedId: visible.some(row => row.id === requestedRow) ? requestedRow : null, cohort, allCohorts };
 }

@@ -9,7 +9,9 @@ import { MeasurementPosition } from "./MeasurementPosition";
 import { RankedPlot, ScatterPlot } from "./LabPlot";
 import { LabTable, exportLabCSV } from "./LabTable";
 import { Empty } from "@/components/analytics/workspace/Primitives";
-import { defaultLabMode, labViewSearch, readLabViewState, type LabViewState } from "./labViewState";
+import { defaultLabMode, labRowMatcher, labViewSearch, readLabViewState, type LabViewState } from "./labViewState";
+import { isPitchTypeView } from "@/lib/analytics/pitchTypeSearch";
+import { PitchTypePicker } from "../PitchTypePicker";
 import { LabComparisonContext } from "./LabComparisonContext";
 import { labComparisonPolicy, matchesLabCohort } from "@/lib/analytics/labComparisonPolicy";
 import { integrityRegistrySummary, noticesForModules } from "@/lib/analytics/dataIntegrity";
@@ -38,7 +40,8 @@ export default function MeasurementLab({ data }: { data: LabData }) {
   const cohortRows = showAllCohorts ? sportRows : activeCohort ? sportRows.filter(row => matchesLabCohort(row, activeCohort)) : sportRows;
   const groups = Array.from(new Set(sportRows.map(r => r.group)));
   const groupRows = comparison.compatibility === "compatible" ? sportRows.filter(r => group === "all" || r.group === group) : cohortRows;
-  const filtered = groupRows.filter(r => `${r.label} ${r.group} ${r.note || ""}`.toLowerCase().includes(query.toLowerCase()));
+  const pitches = isPitchTypeView(id);
+  const filtered = groupRows.filter(labRowMatcher(query, id));
   const ranked = rankedRows(filtered, field.key, ascending);
   const selectedCompatibility = showAllCohorts ? "unknown" : activeCohort?.compatibility || "unknown";
   const suppressPooledSummaries = selectedCompatibility !== "compatible";
@@ -93,7 +96,8 @@ export default function MeasurementLab({ data }: { data: LabData }) {
       <div className="lab-chart-controls"><div><div className="cv-segment" role="group" aria-label="Measurement visualization">{[{ id: "rank", label: "Ranked bars" }, { id: "scatter", label: "Scatter plot" }, { id: "table", label: "Data table" }, { id: "distribution", label: "Distribution" }].map(m => <button key={m.id} aria-pressed={mode === m.id} onClick={() => update({ mode: m.id as LabViewState["mode"] })}>{m.label}</button>)}</div><p className="lab-readout"><b>{field.label}</b><span>{rowLabel(filtered.length)}; {ranked.length} numeric</span></p></div><button className="lab-export" onClick={() => exportLabCSV(dataset, filtered)} disabled={!filtered.length}><Download size={14} aria-hidden="true" /> Export rows</button></div>
       <LabComparisonContext rows={filtered} />
       {censoredLabels.length > 0 && <p className="lab-censored-labels">Published censored half-life rows retained in the table: {censoredLabels.join("; ")}. They are excluded from numeric ranking.</p>}
-      <label className="cv-search"><Search size={16} aria-hidden="true" /><input aria-label="Search measurement rows" placeholder="Find a player, team, or group in this dataset" value={query} onChange={e => update({ query: e.target.value, selectedId: null })} /></label>
+      <label className="cv-search"><Search size={16} aria-hidden="true" /><input aria-label="Search measurement rows" placeholder={pitches ? "Pitch name or code" : "Find a player, team, or group in this dataset"} value={query} onChange={e => update({ query: e.target.value, selectedId: null })} /></label>
+      {pitches && <PitchTypePicker rows={groupRows} query={query} onChange={query => update({ query, selectedId: null })} />}
       <p className="cv-result-count" role="status" aria-live="polite">{query ? `${filtered.length} of ${groupRows.length} rows match "${query}"` : `${groupRows.length} ${groupRows.length === 1 ? "row" : "rows"}`}</p>
       {mode === "scatter" && <label className="lab-field-label lab-second-axis">Vertical measurement<select aria-label="Vertical measurement" value={other.key} onChange={e => update({ otherKey: e.target.value })}>{dataset.fields.map(f => <option key={f.key} value={f.key}>{f.label}</option>)}</select></label>}
       {!suppressPooledSummaries && mode !== "scatter" && <DistributionSummary rows={filtered} field={field} />}
