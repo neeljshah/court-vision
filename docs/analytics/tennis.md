@@ -1,5 +1,8 @@
 # Tennis Analytics Playbook
 
+> **Status (2026-12-30): a dated sheet,** made in July 2026. The files behind it are private and were not recounted.
+> Labels such as `VALIDATED_CLAIM` are explained in [README.md](README.md); they do not mean that a number predicts anything.
+
 Read [README.md](README.md) first for the pipeline and rules -- this file is
 sport-specific detail only.
 
@@ -18,7 +21,7 @@ sport-specific detail only.
 Biggest known gap: point-by-point data is now on disk in bulk, but true
 pressure-point splits (deuce points, break-point-as-actually-played
 sequences, tiebreak sequencing) are still unbuilt -- no claim family reads
-`sackmann_pbp` for those yet. No closed classes for tennis.
+`sackmann_pbp` for those yet. No class has been closed for tennis.
 
 ## Attribute catalog (`domains/tennis/profiles/attribute_registry.py`)
 
@@ -31,6 +34,9 @@ DESCRIPTIVE), `rally_tolerance` (**BLOCKED**, see below), and
 `surface_splits_{serve,return}_{Hard,Clay,Grass}` -- 6 concrete DESCRIPTIVE
 attributes (career serve/return win rate per surface, generated from one
 family spec, not hand-duplicated).
+
+On the size of the break-point effect below: -0.021 means about two points in a hundred on the server's own rate. It is a small,
+repeated average over many players, not a verdict on any one of them.
 
 Note the registry's status enum is deliberately narrow: only `pressure_serve`
 carries `VALIDATED_MECHANISM` (its sign/significance replicated across two
@@ -48,7 +54,7 @@ already-verified claims family under a different name).
   **REPLICATED** verdict (n=18,255). This is the mechanism directly behind
   `pressure_serve`.
 
-## Honest NULLs and kills
+## Tested and not confirmed
 
 - **H2: serve-return interaction** (`serve_str:return_str`) -- does serve
   strength x return strength jointly predict the point outcome beyond

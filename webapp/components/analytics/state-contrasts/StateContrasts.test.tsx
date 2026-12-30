@@ -4,9 +4,9 @@ import { StateContrasts } from "./StateContrasts";
 import type { StateContrastSport } from "@/lib/analytics/stateContrasts";
 
 const sports: StateContrastSport[] = [
-  { sport: "mlb", adjacentTimePairs: [{ id: "early__mid", fromTime: "early", toTime: "mid" }, { id: "mid__late", fromTime: "mid", toTime: "late" }], contrasts: [
-    { sport: "mlb", from: { time: "early", probabilityBand: ".2-.4", meanOutcomeFrequency: 0.35, n: 100 }, to: { time: "mid", probabilityBand: ".2-.4", meanOutcomeFrequency: 0.48, n: 120 }, winprobDelta: 0.13, minSupportN: 100 },
-    { sport: "mlb", from: { time: "mid", probabilityBand: ".6-.8", meanOutcomeFrequency: 0.70, n: 80 }, to: { time: "late", probabilityBand: ".6-.8", meanOutcomeFrequency: 0.28, n: 90 }, winprobDelta: -0.42, minSupportN: 80 },
+  { sport: "mlb", adjacentTimePairs: [{ id: "early(inn1-3)__mid(inn4-6)", fromTime: "early(inn1-3)", toTime: "mid(inn4-6)" }, { id: "mid(inn4-6)__late(inn7+)", fromTime: "mid(inn4-6)", toTime: "late(inn7+)" }], contrasts: [
+    { sport: "mlb", from: { time: "early(inn1-3)", probabilityBand: ".2-.4", meanOutcomeFrequency: 0.35, n: 100 }, to: { time: "mid(inn4-6)", probabilityBand: ".2-.4", meanOutcomeFrequency: 0.48, n: 120 }, winprobDelta: 0.13, minSupportN: 100 },
+    { sport: "mlb", from: { time: "mid(inn4-6)", probabilityBand: ".6-.8", meanOutcomeFrequency: 0.70, n: 80 }, to: { time: "late(inn7+)", probabilityBand: ".6-.8", meanOutcomeFrequency: 0.28, n: 90 }, winprobDelta: -0.42, minSupportN: 80 },
   ] },
   { sport: "soccer_intl", adjacentTimePairs: [{ id: "45-60__60-75", fromTime: "45-60", toTime: "60-75" }, { id: "60-75__75-90", fromTime: "60-75", toTime: "75-90" }], contrasts: [
     { sport: "soccer_intl", from: { time: "45-60", probabilityBand: ".4-.6", meanOutcomeFrequency: 0.39, n: 109 }, to: { time: "60-75", probabilityBand: ".4-.6", meanOutcomeFrequency: 1, n: 41 }, winprobDelta: 0.61, minSupportN: 41 },
@@ -17,10 +17,10 @@ const sports: StateContrastSport[] = [
 describe("StateContrasts", () => {
   it("filters rows when the adjacent time bucket changes", () => {
     render(<StateContrasts sports={sports} />);
-    fireEvent.change(screen.getByLabelText("Adjacent time buckets"), { target: { value: "mid__late" } });
+    fireEvent.change(screen.getByLabelText("Adjacent time buckets"), { target: { value: "mid(inn4-6)__late(inn7+)" } });
     const table = screen.getByRole("table");
-    expect(within(table).getByText("mid / .6-.8")).toBeInTheDocument();
-    expect(within(table).queryByText("early / .2-.4")).not.toBeInTheDocument();
+    expect(within(table).getByText("innings 4-6, forecast 60% to 80%")).toBeInTheDocument();
+    expect(within(table).queryByText("innings 1-3, forecast 20% to 40%")).not.toBeInTheDocument();
   });
 
   it("prints the artifact date and says where the observation counts are", () => {
@@ -32,7 +32,7 @@ describe("StateContrasts", () => {
   it("keeps all forecast-band contrasts behind an explicit control", () => {
     render(<StateContrasts sports={sports} />);
     const control = screen.getByLabelText("Forecast band");
-    expect(within(control).getByRole("option", { name: "All forecast-band contrasts" })).toBeInTheDocument();
+    expect(within(control).getByRole("option", { name: "All forecast ranges" })).toBeInTheDocument();
     fireEvent.change(control, { target: { value: "all" } });
     expect(screen.getByRole("table")).toBeInTheDocument();
   });
@@ -41,8 +41,8 @@ describe("StateContrasts", () => {
     render(<StateContrasts sports={sports} />);
     fireEvent.change(screen.getByLabelText("State contrast sport"), { target: { value: "soccer_intl" } });
     const table = screen.getByRole("table");
-    expect(within(table).getByText("45-60 / .4-.6")).toBeInTheDocument();
-    expect(within(table).getByText("60-75 / .4-.6")).toBeInTheDocument();
+    expect(within(table).getByText("minutes 45-60, forecast 40% to 60%")).toBeInTheDocument();
+    expect(within(table).getByText("minutes 60-75, forecast 40% to 60%")).toBeInTheDocument();
     expect(within(table).getByText("109")).toBeInTheDocument();
     expect(within(table).getAllByText("41")[0]).toBeInTheDocument();
   });
@@ -54,12 +54,12 @@ describe("StateContrasts", () => {
     fireEvent.change(bandControl, { target: { value: ".4-.6" } });
     fireEvent.change(screen.getByLabelText("Adjacent time buckets"), { target: { value: "60-75__75-90" } });
     expect(bandControl).toHaveValue("same");
-    expect(within(screen.getByRole("table")).getByText("60-75 / .6-.8")).toBeInTheDocument();
+    expect(within(screen.getByRole("table")).getByText("minutes 60-75, forecast 60% to 80%")).toBeInTheDocument();
   });
 
   it("states the definition that rules out transition and paired-game readings without an independence claim", () => {
     render(<StateContrasts sports={sports} />);
-    const definition = screen.getByText(/BETWEEN-BUCKET differences in outcome frequency/i);
+    const definition = screen.getByText(/differences BETWEEN GROUPS of forecasts/);
     expect(definition).toHaveTextContent("not transition frequencies and not paired movements within individual games");
     expect(definition).toHaveTextContent("does not follow identical games");
     expect(screen.queryByText(/independent published populations/i)).not.toBeInTheDocument();
@@ -68,11 +68,11 @@ describe("StateContrasts", () => {
   it("keeps both populations and the difference together in compact cards, with a full-table control", () => {
     const { container } = render(<StateContrasts sports={sports} />);
     const compact = screen.getByRole("list", { name: "MLB compact state contrasts" });
-    expect(within(compact).getByText("From state: early / .2-.4")).toBeInTheDocument();
-    expect(within(compact).getByText("To state: mid / .2-.4")).toBeInTheDocument();
+    expect(within(compact).getByText("Earlier phase: innings 1-3, forecast 20% to 40%")).toBeInTheDocument();
+    expect(within(compact).getByText("Later phase: innings 4-6, forecast 20% to 40%")).toBeInTheDocument();
     expect(within(compact).getByText((_, element) => Boolean(element?.classList.contains("sc-compact-values") && element.textContent === "Outcome frequency 35.00% | Forecast observations 100"))).toBeInTheDocument();
     expect(within(compact).getByText((_, element) => Boolean(element?.classList.contains("sc-compact-values") && element.textContent === "Outcome frequency 48.00% | Forecast observations 120"))).toBeInTheDocument();
-    expect(within(compact).getByText((_, element) => Boolean(element?.classList.contains("sc-compact-delta") && element.textContent === "Difference +13.00 pp | Minimum support 100"))).toBeInTheDocument();
+    expect(within(compact).getByText((_, element) => Boolean(element?.classList.contains("sc-compact-delta") && element.textContent === "Difference +13.00 pp | Smaller group 100"))).toBeInTheDocument();
     const control = screen.getByRole("button", { name: "Full table" });
     expect(container.querySelector(".sc-full-table-open")).toBeNull();
     fireEvent.click(control);

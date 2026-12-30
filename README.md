@@ -33,12 +33,12 @@ AI readers and code scored every check; no person has. Only the people finder wa
 - **Shirt-number reader:** an AI reader could read 215 of 240 sampled players' tracks on four matches, and my reader agreed on 212. A first check on a fifth match got 40 of 45, under my 90% pass mark.
 - **Ball finder:** it marked 10 of 53 visible balls on one match and 14 of 65 on another. Of the marks it drew, 276 of 295 were on the ball (not blind: the readers were shown the marks; on two matches only its higher-scoring marks were sampled).
 
-[Football tracking page](https://neeljshah.github.io/court-vision/soccer-tracking/) | [Tracking plan by sport](https://neeljshah.github.io/court-vision/tracking/) | [Write-up](docs/FOOTBALL_TRACKING.md) | [Questions and answers](docs/FOOTBALL_TRACKING_QA.md) | [Sample coordinates (CSV)](webapp/public/soccer-tracking/sample_output.csv)
+[Football tracking page](https://neeljshah.github.io/court-vision/soccer-tracking/) | [Tracking plan by sport](https://neeljshah.github.io/court-vision/tracking/) | [Write-up](docs/FOOTBALL_TRACKING.md) | [Questions and answers](docs/FOOTBALL_TRACKING_QA.md) | [Basketball write-up (in development)](docs/BASKETBALL_TRACKING.md) | [Sample coordinates (CSV)](webapp/public/soccer-tracking/sample_output.csv)
 
 ## Results
 
 The Brier score is the mean squared error of a probability forecast: lower is better. A positive difference means my model is worse.
-Closing prices have the bookmaker's margin removed (Shin's method for the NBA row, proportional for MLB and soccer).
+Closing prices have the bookmaker's margin removed (Shin's method for the NBA row, proportional for MLB and soccer). The NBA price comes from saved ESPN odds, and it is not established that it is the final one.
 **Known fault in the soccer row, found 2026-12-27 and not yet rerun:** the model's league goal average was updated match by match, so a forecast could use results of matches played earlier on the same day. A private diagnostic of 2026-12-27 that removes this moved the model's Brier score by -0.0002 (95% interval -0.0008 to +0.0004); the gap to the close stayed at about +0.0074. Read the row as provisional until the corrected run is published.
 
 | Market | Games | Model Brier | Compared with | Difference (95% interval) | What it shows |
@@ -90,21 +90,23 @@ python scripts/platformkit/analytics_showcase/check_all.py
 ```
 
 This re-checks saved results; it recomputes no Brier figure. The public check runs on
-Python 3.11 and takes under a minute. The last two lines should look like this (my run of 2026-12-30); zero failures is what matters:
+Python 3.11 and takes under a minute. The last two lines should look like this; zero failures is what matters:
 
 ```
-total 110  pass 95  fail 0  no_check 15  runtime <N>s
+total 111  pass 100  fail 0  no_check 11  runtime <N>s
 wrote <path to your clone>/scripts/platformkit/analytics_showcase/out/check_all_report.json
 ```
 
 [![Site build](https://github.com/neeljshah/court-vision/actions/workflows/deploy-demo.yml/badge.svg)](https://github.com/neeljshah/court-vision/actions/workflows/deploy-demo.yml)
 [![Site checks](https://github.com/neeljshah/court-vision/actions/workflows/webapp-qa.yml/badge.svg)](https://github.com/neeljshah/court-vision/actions/workflows/webapp-qa.yml)
 [![Saved-result checks](https://github.com/neeljshah/court-vision/actions/workflows/proof.yml/badge.svg)](https://github.com/neeljshah/court-vision/actions/workflows/proof.yml)
+[![Soccer row recomputed](https://github.com/neeljshah/court-vision/actions/workflows/verify.yml/badge.svg)](https://github.com/neeljshah/court-vision/actions/workflows/verify.yml)
 
 ## What is public, what is private
 
-- **Public:** the evidence files, the [website source](webapp/), the [validation code](scripts/platformkit/eval_gate/) and the [saved results and their checks](scripts/platformkit/analytics_showcase/).
+- **Public:** the evidence files, the [website source](webapp/), the [validation code](scripts/platformkit/eval_gate/), the [saved results and their checks](scripts/platformkit/analytics_showcase/) and the [paper order and fee code](scripts/platformkit/execution/).
 - **Private:** the forecasting engine, the tracking code, the raw data and the trained models. Reviewers can request read access.
+- [Every part of the system, with the public files that show it](docs/INDEX.md#every-part-of-the-system-and-the-public-files-that-show-it).
 - All rights reserved: ask before reusing anything ([license](LICENSE)).
 
 ## Where to go next

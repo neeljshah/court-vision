@@ -1,18 +1,32 @@
 # Hire Package -- Neel Shah
 
+> **Status:** current, figures checked 2026-12-30. In one line: no model here scored better than the closing price, and
+> the work I would show first is how that was measured.
+
 > **A systems engineer with three years of data-science coursework at the University of Iowa, who builds
-> end-to-end CV -> ML -> full-stack -> agentic systems, and builds the validation harnesses that prove what
-> is real and reject what is not -- including catching his own inflated numbers.** Solo human architect /
-> director of an agentic build pipeline; the work and the self-audit trail are the credential.
+> end-to-end CV -> ML -> full-stack -> agentic systems, and builds the tests that separate what
+> holds up from what does not -- including catching his own inflated numbers.** Solo human architect /
+> director of an agentic build pipeline; the work and the record of its corrections are below.
 >
-> One-line: *I built a 4-sport calibrated forecasting platform AND the leak-free harnesses that
-> prove it matches or trails efficient closing lines, measure an in-game-conditioning calibration gain
-> against a static prior, and REJECT every candidate signal -- catching my own overclaims before any
-> recruiter could.*
+> One-line: *I built a 4-sport calibrated forecasting platform and the tests that
+> show it trails the closing price in baseball and soccer, cannot be told apart from it in a small NBA sample,
+> and gained nothing from any candidate signal. The same tests caught my own inflated numbers.*
 
 Honesty truth-source (every number here reconciles to it; the retracted-figure list lives there,
 never here): [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md). Open gaps:
 [docs/KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+
+**On this page:** [Five things to open first](#five-things-to-open-first) - [1. What I built (lead with the engineering)](#1-what-i-built-lead-with-the-engineering) - [2. How I test my own work](#2-how-i-test-my-own-work) - [3. Reproduce it on a fresh public clone (about 5 minutes, no private data)](#3-reproduce-it-on-a-fresh-public-clone-about-5-minutes-no-private-data) - [4. What I am and where I fit](#4-what-i-am-and-where-i-fit)
+
+## Five things to open first
+
+| If you have | Open | Why |
+|---|---|---|
+| 1 minute | [the football tracking page](https://neeljshah.github.io/court-vision/soccer-tracking/) | broadcast video turned into a moving map of the players I could see |
+| 3 minutes | [the results in a few short tables](scoreboard.md) | every main comparison with its interval, the bad ones included |
+| 5 minutes | [what I got wrong](evidence/retraction-story.md) | six withdrawn figures and how each was caught |
+| 10 minutes | [verify_public.py](../scripts/platformkit/eval_gate/verify_public.py) | run it and score one published result again |
+| 20 minutes | [the evidence packet](JOB_EVIDENCE_PACKET.md) | every claim, its file, and a list of what I do not claim |
 
 ---
 
@@ -35,10 +49,10 @@ Broadcast NBA video -> court coordinates -> behavioral features, on a single con
 - **OSNet omni-scale re-ID** reimplemented in PyTorch with a layered inference backend
   (TensorRT -> torchreid -> standalone -> MobileNetV2 -> HSV-histogram fallback chain).
 - Built the step that assigns anonymous tracker slots to NBA player identities and ran it on 241 games
-  (per-player attribution is about 4% accurate; the count is volume, not accuracy).
+  (that counts assignments made, not correct ones).
 
-*(Honest scope: per-player CV attribution is ~4% in production and CV-feature SHAP ~0 today --
-documented, not hidden. CV is the engineering lineage, not a claimed predictive moat.)*
+*(Scope: an early estimate put correct per-player attribution at about 4%, with no published scored sample. The re-ID
+network ran with ImageNet weights, and the matcher in use was a colour histogram. No forecast gain from tracking was shown.)*
 
 Football broadcast tracking (December 2026) is a separate work sample; the error of a player's
 position is not measured yet: [write-up](FOOTBALL_TRACKING.md).
@@ -66,19 +80,18 @@ position is not measured yet: [write-up](FOOTBALL_TRACKING.md).
 - Authored a **multi-agent build/validation loop**: a planner model orchestrates cheaper
   executor models under hard ship gates, parallel branch-isolated, crash-safe, unattended --
   without corrupting the repo.
-- An LLM-free signal proposer enumerates thousands of candidate transforms; an adversarial ship
+- An LLM-free signal proposer enumerates thousands of candidate transforms; a strict ship
   gate (walk-forward + permutation null + ablation-vs-full-model + Benjamini-Hochberg FDR)
   decides. Most candidates are correctly REJECTED, by design.
 
 ---
 
-## 2. The differentiator: validation rigor that proves what is real and rejects what is not
+## 2. How I test my own work
 
-This is the part a hiring manager actually wants. I do not just build models -- I build the
-instruments that try to refute them, and I report the negative result as the deliverable.
+I build the models, then the tests that try to refute them, and I publish the negative results.
 
-### A. The 4-sport market-efficiency proof (leak-free, real data)
-I ran a real-data edge hunt across **4 sports and 6 independent price corpora**. The honest result
+### A. Four sports against the closing price
+I compared forecasts with prices in **4 sports, on 6 separate price data sets**. The result
 (recomputed 2026-09-24 with game-clustered intervals): my own calibrated model is **indistinguishable
 from the devigged close on NBA moneyline at an underpowered n=372, and trails it by small,
 interval-resolved margins on MLB moneyline and soccer O/U 2.5**. Nothing beats the close.
@@ -88,27 +101,26 @@ interval-resolved margins on MLB moneyline and soccer O/U 2.5**. Nothing beats t
 | NBA | moneyline | Brier | 372 | 0.1735 | 0.1672 | MATCHES_CLOSE (CI includes 0; underpowered, MDE 0.0150) |
 | MLB | moneyline | Brier | 13,992 | 0.2429 | 0.2390 | TRAILS_CLOSE (95% CI [+0.0028, +0.0051]) |
 | Soccer | O/U-2.5 | Brier | 7,558 | 0.2465 | 0.2390 | TRAILS_CLOSE (95% CI [+0.0059, +0.0092]) |
-| NBA | total O/U | RMSE | 372 | 19.17 | 18.11 | BEHIND (freshness) |
-| MLB | total O/U | RMSE | 1,679 | 4.72 | 4.44 | BEHIND (freshness) |
-| Tennis (ATP) | match-win | Brier | 7,374 | 0.2177 | 0.2028 | BEHIND (freshness) |
+| NBA | total O/U | RMSE | 372 | 19.17 | 18.11 | BEHIND |
+| MLB | total O/U | RMSE | 1,679 | 4.72 | 4.44 | BEHIND |
+| Tennis (ATP) | match-win | Brier | 7,374 | 0.2177 | 0.2028 | BEHIND |
 
 The NBA close above is the proportional-devig close printed on the proof page; the Shin-devigged
-close is 0.1666 (gap +0.0069, 95% CI [-0.0038, +0.0175]). Totals / ATP also trail, by the
-freshness data the market prices (injuries, lineups, weather, park, starting pitcher) that a box
-model structurally cannot see. Nothing beats the close pregame, and that is the correct outcome. Writeup:
+close is 0.1666 (gap +0.0069, 95% CI [-0.0038, +0.0175]). Totals and tennis trail by more.
+Late news (injuries, lineups, weather, starting pitcher) may explain part of that; I did not isolate how much.
+The soccer result is provisional: a forecast could use results of matches played earlier the same day. A diagnostic without them still trails the close, and a corrected run is pending ([known limitations](KNOWN_LIMITATIONS.md)). Write-up:
 [docs/MARKET_EFFICIENCY_PROOF.md](MARKET_EFFICIENCY_PROOF.md), intervals in the
 [2026-09-24 recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md).
 
-### B. Every candidate edge REJECTED -- and I caught my own overfits
-Every schedule / fatigue / form / h2h / totals / CLV candidate scored through the REAL leak-free
-gate across >=2 independent corpora REJECTED. The load-bearing self-audit: signals that looked
-positive on the full sample **SIGN-FLIPPED** across the held-out calendar half -- the overfit
-signature the gate is built to catch.
+### B. No candidate signal was shipped, and some had fooled the full sample
+None of 60 candidate signal classes was shipped. Only the verdicts were saved, not each test's statistic, so the 60
+cannot be tested as one family ([memo](evidence/MULTIPLICITY_MEMO_2026-09-22.md)). The most useful check: several NBA schedule
+signals looked positive on the full season and **changed sign** between its two halves, which is what overfitting looks like.
 
 | Candidate (sample) | Corpora | Verdict | Overfit signature |
 |---|---|---|---|
 | NBA b2b / rest / 3-in-4 / travel diff | 2026 H1/H2 | REJECT | sign flips H1<->H2 |
-| NBA altitude / home-court probe | 2026 H1/H2 | REJECT | HCA fully in the devig |
+| NBA altitude / home-court probe | 2026 H1/H2 | REJECT | altitude consistently worse (BSS -0.0014, p 0.162); home court already in the price |
 | MLB rest / streak / h2h x3 | NL + AL | REJECT | reject on BOTH leagues |
 | MLB totals slice | NL + AL | REJECT | the close beats us |
 | open->close CLV capture | MLB NL + AL | REJECT | NL/AL sign disagree |
@@ -119,42 +131,36 @@ p=0.0010, N=27,975) but a leak-free open-time model has ~0 correlation with the 
 The scoreboard that prints this table runs in the private tree; its recorded output is in
 [MARKET_EFFICIENCY_PROOF.md](MARKET_EFFICIENCY_PROOF.md).
 
-### C. The one measured WIN: in-game conditioning (calibration, scoped honestly)
-The genuine, measured, calibrated advantage is **IN-GAME conditioning** -- fusing the pregame
-intelligence prior with the realized mid-game state sharpens the win-prob forecaster:
+### C. During the game: better than my own pregame forecast, behind the live price
+Knowing the score improves on a fixed pregame forecast. Brier score, lower is better ([stricter re-run of 2026-09-04](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md)):
 
-- NBA win-prob Brier **0.209 -> 0.159** (real private corpus, leak-free OOS).
-- MLB win-prob Brier **0.241 -> 0.126**.
-- The first published values did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
+| Sport | Games | Pregame forecast only | Score only | Score plus pregame ratings |
+|---|---:|---:|---:|---:|
+| NBA | 1,313 | 0.2188 | 0.1724 | 0.1632 |
+| MLB | 23,279 | 0.2490 | 0.1282 | 0.1280 |
 
-Most of this is the score itself: a score-only forecaster reaches 0.172 (NBA) and 0.128 (MLB), so the
-pregame prior adds about 0.014 in NBA and 0.001 in MLB ([INGAME_PROOF.md](INGAME_PROOF.md)).
+Most of the gain is the score itself. My ratings add 0.0091 in NBA and 0.00023 in MLB ([INGAME_PROOF.md](INGAME_PROOF.md)).
+The first published values (NBA 0.209 to 0.159, MLB 0.241 to 0.126) did not reproduce.
 
-This is FORECASTER QUALITY / calibration against a STATIC prior, **not a dollar edge** -- a live
-book also sees the score, and against the contemporaneous Kalshi in-play price the in-game models
-are BEHIND (Gate A-0, 2026-09-14: MLB Brier 0.2377 vs 0.2067, 227 games); `edge_claimed = False`.
-That corpus later failed the project's own join-integrity check (126 of 227 MLB files mixed more than
-one game). The segmented revision keeps 178 MLB games and the market reference is still closer, but the
-paired test has been re-run only on a separately cleaned MLB corpus (177 games, +0.0170, CI [0.0083, 0.0254], still BEHIND), not on the segmented one (gate G2 in [GO_LIVE_GATES.md](GO_LIVE_GATES.md), open).
-Scoped honestly: the
-real-corpus OOS result is the win; on the committed synthetic fixture the NBA row prints
-no-improvement (a SYNTHETIC ANCHOR ARTIFACT, not a refutation), and the
-MLB/Soccer/Tennis rows reproduce on a fixture kept with the engine in the private repository, not on
-this public tree; the NBA row needs the private corpus.
+A live market also sees the score, and against the live Kalshi price I am **behind**: on 177 cleaned MLB games my
+model trailed by 0.0170 Brier (95% interval 0.0083 to 0.0254;
+[file](evidence/harness/S541_gate_a0_rederive_2026-09-29.md)). The first run (MLB 0.2377 vs 0.2067, 227 files) was
+also behind, but 126 of those files turned out to mix more than one game. The paired test on the split-up files is
+still open (gate G2 in [GO_LIVE_GATES.md](GO_LIVE_GATES.md)). No dollar edge is claimed.
 
 ### D. I caught and retracted my own inflated numbers (the strongest signal)
 The same harnesses that grade the market were pointed inward and fired on me:
 - A headline pregame "ROI" was a **market-follow artifact** (the grader bet the book's own
   devigged favorite, the model was never read, at a flat -110 fiction with in-sample-tuned
   filters). I root-caused it to specific lines of code and retired the claim.
-- An in-play win-prob "win" was inflated by a **fourth-quarter look-ahead leak**; an in-play ROI
+- An in-play win-probability result was inflated by a **fourth-quarter look-ahead leak**; an in-play ROI
   was an **L5-proxy ceiling**, not realized edge.
 - A grid-search showed 0.79 CV R^2 vs 0.06 leak-free holdout -- I hard-coded the corrective
   regularization so it cannot silently reappear.
 
 Every one of those retracted figures lives, in full retraction context, in
 [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) -- and nowhere as a current result.
-Building the instrument that disproves your own hype is the senior-engineering signal here.
+The full story of each is in [the retraction page](evidence/retraction-story.md).
 
 ---
 
@@ -162,6 +168,7 @@ Building the instrument that disproves your own hype is the senior-engineering s
 
 ```
 pip install "numpy>=1.24" "pandas>=2.0" "matplotlib>=3.8" pytest
+python -m scripts.platformkit.eval_gate.verify_public                     # VERIFY: 1 recomputed and equal, 5 not recomputable, 0 different
 python scripts/platformkit/analytics_showcase/check_all.py                 # 0 FAIL is the bar
 python -m scripts.platformkit.eval_gate.claim_consistency --repo-root .   # claim_consistency: 0 finding(s)
 python -m pytest scripts/platformkit/eval_gate/test_shin.py -q            # the Shin devig: 7 passed
@@ -185,9 +192,9 @@ proof-module index: [docs/PROOFS.md](PROOFS.md).
   adversarial, ground-truth-rich grader that punishes self-deception immediately. The
   transferable product is the CV pipeline, the calibrated multi-sport forecaster, the systems
   breadth, and the validation methodology. I make **no dollar-edge / ROI / +EV / picks claim**;
-  "the market is efficient; I match or trail the close; the self-audit is the result" is the honest pitch.
-- **Honest gaps (volunteered):** real-corpus OOS-vs-close on a fresh clone is human-gated
-  (VALIDATION_PENDING); cross-team-process maturity is the thing solo work cannot demonstrate,
+  "my models match or trail the close, and I can show how I know" is the pitch.
+- **Gaps:** on a public clone only the soccer row can be scored again, and a full rebuild of any row needs
+  private data. Cross-team-process maturity is the thing solo work cannot demonstrate,
   and is exactly why I want a team.
 
 Contact: [neeljshah22@gmail.com](mailto:neeljshah22@gmail.com) -

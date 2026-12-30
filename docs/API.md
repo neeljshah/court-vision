@@ -1,6 +1,6 @@
 # API Reference — CourtVision
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+> **Status:** reference written 2026-07-15 for the private API, partly checked 2026-12-30 (claim wording and the figures I searched for, not every line). Its endpoints were not called again on that date, and example responses show the shape of an answer, not measurements. **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 > FastAPI backend serving the full prediction, analytics, and dashboard surface.
 > For the model layer backing these endpoints see [`docs/ML_MODELS.md`](ML_MODELS.md).
@@ -23,7 +23,7 @@ There are **two API surfaces** in this repo, by design:
 `python -m predict_service.app` (port via `PREDICT_SERVICE_PORT`, default `8099`).
 
 This is the single source of truth the React panel and the paper-trading engine
-both read. It consolidates and supersedes the M1 stopgap `frontend/serve.py`. Every
+both read. It consolidates and supersedes an earlier stopgap, `frontend/serve.py`. Every
 read goes through `predict_service.store` (the one canonical store); every response
 field is **real or the explicit `unavailable` sentinel** — never fabricated.
 
@@ -38,8 +38,8 @@ Its dataclasses make the honesty rails structural, not a convention:
   ratio, *not* a dollar amount) — and that is all the money-adjacent data there is.
 - `edge_claimed` is stamped **`false`** on the deep edge/bestbets views. Markets are
   efficient; this is calibrated decision-support, not a profit claim.
-- CLV ("better-number-than-close") is the only honest yardstick and is computed
-  downstream by the vetted `scripts.platformkit.clv_ledger` — never reimplemented
+- Closing-line value (CLV) is computed downstream by
+  `scripts.platformkit.clv_ledger`; no reading exists yet. It is never reimplemented
   or stored here as a money edge. Proxy closes are surfaced as `clv_is_proxy=true`,
   never hidden.
 - Every envelope carries an `honest_note` string repeating the above.
@@ -444,7 +444,7 @@ Calls `stack_predict()` from `src/prediction/prop_model_stack.py`; falls back to
 }
 ```
 
-**Honest note:** STL R²=0.18 — do not size aggressively. BLK R²=0.16. The
+**Limits:** the model explains little of steals (R² 0.18) and blocks (R² 0.16). The
 v2 models (`props_{stat}_v2.json`) are active; v1 files retained as fallback.
 
 ### GET `/edge/{game_id}`
@@ -480,7 +480,8 @@ Pregame win probability from `src/prediction/win_probability.py`.
 }
 ```
 
-Honest metric: 0.709 accuracy / 0.193 Brier (3-fold walk-forward).
+Recorded score: 0.709 accuracy / 0.193 Brier (3-fold walk-forward, no comparison with a market price;
+[packet](JOB_EVIDENCE_PACKET.md)). It is optimistic: the blend weights were fitted on the scored games ([model card](evidence/model_cards/nba_winprob_nnls_stack.md)).
 Do not cite the endQ3 Brier 0.1191 — that figure is retracted (Q4 feature leak).
 
 ### GET `/lineup/{team}`
@@ -631,8 +632,8 @@ In-game win probability from spatial momentum features.
 
 ### GET `/predictions/player-impact`
 
-Player EPA per 100 possessions. Returns 503 until 20+ CV games are trained
-(Phase 6 requirement).
+Player EPA per 100 possessions. Returns 503: it needs a model
+trained on at least 20 tracked games, and that work is paused.
 
 ---
 
@@ -686,7 +687,7 @@ Raw tracking coordinates for a frame range.
 
 ### GET `/analytics/lineup-stats`
 
-Returns **503** until Phase 6 (requires 20+ full games of CV data).
+Returns **503**: it needs at least 20 fully tracked games, and that work is paused.
 
 ---
 
@@ -779,8 +780,8 @@ Multi-book line scanner. Reads consolidated per-book CSVs via
 }
 ```
 
-`best_combined_edge` = max implied-probability spread across books (larger =
-more line-shopping value). Computed via `_american_to_implied` from
+`best_combined_edge` = max implied-probability spread across books. It compares
+quotes with each other, not with a forecast, and does not show that both could be taken. Computed via `_american_to_implied` from
 `api._courtvision_odds`.
 
 ### GET `/scan`
@@ -971,7 +972,7 @@ same in-process cache; a Redis layer is not currently wired.
 | 401 | Missing or invalid auth token (risk endpoints) |
 | 404 | Player not found |
 | 500 | Internal error (model load failure, DB error) |
-| 503 | Feature not available (lineup-stats, player-impact before Phase 6 CV data) |
+| 503 | Feature not available (lineup-stats and player-impact, which need tracking data) |
 
 ---
 
@@ -994,17 +995,22 @@ SENTRY_DSN=<dsn>            # optional error tracking
 DK_WS_ENABLED=1             # optional DK WebSocket feed
 ```
 
-**CI:** 3 GitHub Actions workflows — test + coverage gate, scheduled scrape.
-Coverage floor enforced at 30%; core betting-math tests always required to pass.
+**CI:** the private repository had its own workflows for this API (tests with a 30%
+coverage floor, and a scheduled scrape); they are not public and were not checked again.
+The public repository runs four others, and none of them tests this API:
+[verify](../.github/workflows/verify.yml) recomputes one published result,
+[proof-harness](../.github/workflows/proof.yml) runs the saved-result checks,
+[webapp QA](../.github/workflows/webapp-qa.yml) tests the site and
+[Deploy demo](../.github/workflows/deploy-demo.yml) publishes it.
 
 ---
 
-## Known Issues
+## Known Issues (as listed 2026-07-15)
 
 | Issue | Endpoint affected | Status |
 |-------|-------------------|--------|
-| `verify_production_mae.py` crashes (85 vs 129 feature mismatch) | `POST /backtest/{stat}` | Open |
-| `verify_winprob.py` reads uncommitted cache — fails fresh clone | `GET /win-prob/{game_id}` | Open |
+| `verify_production_mae.py` crashed (85 vs 129 feature mismatch) | `POST /backtest/{stat}` | Fixed 2026-07-20 ([packet](JOB_EVIDENCE_PACKET.md), section 4) |
+| `verify_winprob.py` read an uncommitted cache and failed on a fresh clone | `GET /win-prob/{game_id}` | Fixed 2026-07-20 (same source) |
 | DK/Caesars/MGM scrapers IP-blocked in production | `/api/lines/scan`, `/sse/live_edges` | Live coverage subset |
 | PostgreSQL migration pending | All DB-backed endpoints use SQLite | ISSUE-021 |
 | `/stitch` prefix doubles (router path + mount prefix) | `api/stitch_router.py` routes | Known |

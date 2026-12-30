@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { figure } from "@/lib/canonicalFigures.server";
 import AboutPage from "./page";
 import { COMMIT_COUNTS, COMMIT_COUNT_COMMANDS, COMMIT_COUNT_RECEIPT, COMMIT_HISTORY_URL, agentShare } from "./commitCounts";
 
@@ -59,11 +60,24 @@ describe("About page", () => {
     const text = (container.textContent ?? "").replace(/\s+/g, " ");
     expect(text).toContain("the former headline return figure was withdrawn once its grader was found never to read the model.");
     expect(screen.getByRole("heading", { name: "What is next" })).toBeTruthy();
-    expect(text).toContain("The published forward paper record ends 2026-10-22. No verdict is given until each cell reaches its 30-game floor. The in-game models fitted to NBA data also need a new dated pre-registration before they can be scored. The earlier basketball tracking pipeline stays paused; a new one, built on my own models, was started in December 2026 and has no public result yet. Football tracking is the active work.");
+    expect(text).toContain("The published forward paper record ends 2026-10-22. No verdict is given until each cell reaches its 30-game floor. The in-game models fitted to NBA data also need a new dated pre-registration before they can be scored. The earlier basketball tracking pipeline stays paused; a new one, built on my own models, was started in December 2026. Its partial checks on short clips are public, and it has no full-game result yet. Football tracking is the active work.");
     expect(screen.getByTestId("about-why").textContent).toBe("The aim is a forecaster whose every number someone else can check against the market.");
     const open = screen.getByTestId("open-to");
     expect(open.textContent!.trim()).toBe("Open to data-science / forecasting, quant-research, ML-engineering and analytics-engineering roles.");
     expect(open.nextElementSibling!.textContent).toMatch(/^\s*Built by Neel Shah, who has three years of data-science coursework/);
+  });
+
+  it("gives one card per sport from the canonical figures, and says where a sport has none", () => {
+    render(<AboutPage />);
+    const cards = [...screen.getByTestId("sport-table").children].map((c) => c.textContent!);
+    expect(cards).toHaveLength(4);
+    const mlb = figure("mlb_ml_pregame_vs_close")!;
+    expect(cards[0]).toContain(`${mlb.n!.toLocaleString("en-US")} games`);
+    expect(cards[0]).toContain(`+${mlb.gap!.toFixed(4)}`);
+    expect(cards[1]).toMatch(/Provisional\..*Not re-established since a data repair/);
+    expect(cards[2]).toMatch(/not established as the final price/);
+    expect(cards[2]).toMatch(/cannot tell, sample too small.*No live-price comparison/);
+    expect(cards[3]).toMatch(/^Tennis.*No comparison with the closing price/);
   });
 
   it("points to the tracking work as plain static pages, with no numbers", () => {

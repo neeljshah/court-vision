@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
@@ -79,6 +79,22 @@ describe("ExplainerPage", () => {
         destination.href
       ).toBe(true);
     }
+  });
+
+  it("shows a guide's subject as a chart from the paper on it, with a link to that paper", () => {
+    const papers = new Set(readdirSync(join(process.cwd(), "public", "data", "papers")).map((file) => file.replace(/\.json$/, "")));
+    const shown = readEssays().filter((essay) => {
+      const { unmount } = render(<ExplainerPage params={{ slug: essay.slug }} />);
+      const block = screen.queryByTestId("worked-figure");
+      if (block) {
+        expect(within(block).getByTestId("paper-key-figure")).toHaveTextContent("Sample.");
+        const slug = within(block).getByRole("link", { name: "Read the paper behind this figure" }).getAttribute("href")!.split("/").filter(Boolean).pop()!;
+        expect(papers.has(slug), slug).toBe(true);
+      }
+      unmount();
+      return Boolean(block);
+    });
+    expect(shown).toHaveLength(9);
   });
 
   it("gives each new inspector guide a concrete inspector destination", () => {

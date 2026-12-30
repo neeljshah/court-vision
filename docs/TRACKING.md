@@ -1,19 +1,42 @@
-# Multi-sport broadcast tracking — status and evidence
+# Tracking players from TV footage: where each sport stands
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+> **Status (2026-12-30):** two parts. The first table is current. Everything from "The September 2026 audit" down is a
+> frozen record of earlier work, with its figures as they were written.
+>
+> **Repository layout note.** The tracking code and the footage are private, so nothing on this page runs on a public
+> clone. The write-ups, drawings and result figures are public. What does run is in [REPRODUCE.md](../REPRODUCE.md).
 
-> **Notice:** the table below is the frozen September 2026 audit of the earlier generation of
-> tracking work. The December 2026 football broadcast sample
-> (https://neeljshah.github.io/court-vision/soccer-tracking/) is newer work that has not
-> been run through this audit and has no metre-accuracy score yet.
+## Where each sport stands
 
-**Frozen audit, updated 2026-09-01.** Tracking here is a **training-only teacher**: it exists to
-label footage so models can learn from it. It is never used live and never
-serves data at inference. That contract shapes every decision below — an honest
+| Sport | What exists | Best and weakest figure | Read more |
+|---|---|---|---|
+| Football (soccer) | Seven full broadcasts run, six kept. The map is on for 99.2 of their 587 minutes (17%) | Best: 511 of 556 people found in wide shots. Weakest: the map had 45 of 586 sampled outfield sightings (8%) | [write-up](FOOTBALL_TRACKING.md), [questions](FOOTBALL_TRACKING_QA.md), [live page](https://neeljshah.github.io/court-vision/soccer-tracking/) |
+| Basketball | Short clips and stills only. No full game has gone through it | Best: 98 of 102 judged tracks stayed on one person. Weakest: 47 of 138 readable shirts read right | [write-up](BASKETBALL_TRACKING.md), [checks one by one](BASKETBALL_TRACKING_CHECKS.md), [live page](https://neeljshah.github.io/court-vision/tracking/basketball/) |
+| Tennis | Planned for the new method. An older tracker passed none of its checks | See the audit below | [plan by sport](https://neeljshah.github.io/court-vision/tracking/) |
+| Baseball | Planned for the new method. An older try at placing the whole field failed | See the audit below | [plan by sport](https://neeljshah.github.io/court-vision/tracking/) |
+| American football | Earlier tries only. The field could not be placed in the frames tried | 13 of 74 field-view frames cleared the number check; 30 were needed | [yard-number report](evidence/tracking/FOOTBALL_WAVE6H_OCR_REPORT.md) |
+
+How to read it:
+
+- AI readers and code judged these checks. No person has marked the test pictures yet.
+- Most checks used matches or games that also helped to tune the system, so they do not show how it does on a new broadcast.
+- How far a mapped player is from the true spot is not measured in any sport.
+- The map covers wide shots of live play. The figures say nothing about close-ups or replays.
+- None of this feeds a forecast on this site. The earlier basketball pipeline ([CV_TRACKING.md](CV_TRACKING.md)) has been
+  paused since 2026-09-17, and no forecast gain from it was ever shown.
+
+## The September 2026 audit (frozen)
+
+> **Notice:** the rest of this page is the frozen September 2026 audit of the earlier generation of tracking work. The
+> football and basketball work in the table above is newer and has not been through this audit.
+
+**Frozen audit, updated 2026-09-01.** Tracking here was a **training-only teacher**: it existed to
+label footage so models could learn from it. It was never used live and never
+served data at inference. That contract shaped every decision below: an honest
 empty output beats a plausible fabricated one, because fabricated labels poison
 the models downstream.
 
-## The coordinate contract
+### The coordinate contract
 
 Every tracking row declares what its coordinates are
 (`coordinate_space` / `observation` / `calibration`, defined in
@@ -34,7 +57,7 @@ homography for 131 of 132 "accepted" frames; another fitted a broadcast graphic
 as a court line. All of that is removed. The gates were never loosened —
 producers were fixed or made to fail closed.
 
-## Per-sport status (measured, reference footage)
+### Per-sport status in September 2026 (reference footage)
 
 | Sport | Calibration | Output | Harness | Notes |
 |---|---|---|---|---|
@@ -48,7 +71,7 @@ producers were fixed or made to fail closed.
 five sports** — every row declared, every game correctly rejected for scoring.
 Zero fabricated positions.
 
-## How quality is measured
+### How quality was measured
 
 - `scripts/platformkit/tracking_harness.py` — per-game gates (coverage, oob,
   jump_p95, ball_valid, liveness). Thresholds are never moved to make output
@@ -63,17 +86,21 @@ Zero fabricated positions.
   court features at their true coordinates (e.g. a held-out line landing at its
   real distance) before any harness number counts.
 
-## Demo evidence
+### Demo evidence
 
 See `docs/evidence/tracking/` — short clips rendered directly from pipeline
 output: image-pixel overlays for preserved-corpus sports, and a top-down
 court-feet animation for the calibrated tennis output (historical research output that
 did not pass the harness; see the RETRACTED, no pass row above).
 
-## Architecture (one paragraph)
+### Architecture in September 2026 (one paragraph)
 
 Footage is downloaded on a residential connection (datacenter IPs are blocked
 by the source), a 16-minute mid-game slice at 720p (~12x less transfer than
 full games), uploaded via atomic rename to a GPU pod, and tracked by a
 concurrency-capped daemon with per-job timeouts, a PID-file watchdog and a
 verdict-carrying ledger. Every stage was measured before it was tuned.
+
+---
+<!-- nav-footer -->
+**Navigate:** [Up: full doc map](INDEX.md) - [Home](../README.md) - [Glossary](GLOSSARY.md)

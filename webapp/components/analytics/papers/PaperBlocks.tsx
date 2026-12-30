@@ -6,6 +6,7 @@ import { Figure } from "@/components/analytics/charts/Figure";
 import { paperFigure } from "@/lib/analytics/papers.server";
 import { getPublishedChartPresentation } from "@/lib/analytics/publishedChartPresentation";
 import type { PaperBlock } from "@/lib/analytics/papers";
+import { chartSample } from "./PaperKeyFigure";
 
 function isNumericCell(cell: string): boolean {
   return /^[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:%|x)?$/.test(cell.trim());
@@ -15,7 +16,7 @@ function TableBlock({ block }: { block: Extract<PaperBlock, { type: "table" }> }
   return (
     <figure className="paper-table">
       <figcaption className="paper-caption">{block.caption}</figcaption>
-      <p className="paper-scroll-hint" aria-hidden="true">Scroll horizontally to see all columns.</p>
+      <p className="paper-scroll-hint" data-wide={block.columns.length > 5} aria-hidden="true">Scroll horizontally to see all columns.</p>
       <div className="paper-scroll" role="region" tabIndex={0} aria-label={`${block.caption}, scroll horizontally for all columns`}>
         <table>
           <thead>
@@ -46,9 +47,9 @@ function FigureBlock({ block }: { block: Extract<PaperBlock, { type: "figure" }>
   if (published?.chartSrc && presentation.approved) {
     return (
       <div className="paper-figure">
-        <Figure source={published.source} asOf={published.asOf} dateKind={published.dateKind} title={published.title} verdict="descriptive_only">
+        <Figure source={published.source} asOf={published.asOf} dateKind={published.dateKind} denominator={chartSample(block.module)} title={published.title} verdict="descriptive_only">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={published.chartSrc} alt={`${published.title} chart`} style={{ width: "100%", height: "auto", display: "block" }} />
+          <a href={published.chartSrc} aria-label={`Open the ${published.title} chart at full size`}><img src={published.chartSrc} alt={`${published.title} chart: ${block.caption}`} style={{ width: "100%", height: "auto", display: "block" }} /></a>
         </Figure>
         <p className="paper-caption">{block.caption}</p>
       </div>
@@ -57,7 +58,7 @@ function FigureBlock({ block }: { block: Extract<PaperBlock, { type: "figure" }>
   if (published?.chartSrc) {
     return (
       <div className="paper-figure">
-        <Figure source={published.source} asOf={published.asOf} dateKind={published.dateKind} title={published.title} note={presentation.reason} verdict="descriptive_only">
+        <Figure source={published.source} asOf={published.asOf} dateKind={published.dateKind} denominator={chartSample(block.module)} title={published.title} note={presentation.reason} verdict="descriptive_only">
           <div data-testid="published-data-figure" style={{ border: "1px solid var(--rule)", borderRadius: "var(--radius-card)", background: "var(--paper-tint)", padding: 12 }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-mono)", fontSize: 12 }}>
               <thead><tr>{published.fallback.headers.map(header => <th scope="col" key={header} style={{ color: "var(--ink-3)", textAlign: "left", padding: "6px 4px" }}>{header.replaceAll("_", " ")}</th>)}</tr></thead>
@@ -69,7 +70,7 @@ function FigureBlock({ block }: { block: Extract<PaperBlock, { type: "figure" }>
       </div>
     );
   }
-  return (
+  const card = (
     <Link href={`/analytics/m/${block.module}/`} className="paper-figure-card" prefetch={false}>
       <span className="overline">Source module</span>
       <strong>{published?.title || block.module.replace(/_/g, " ")}</strong>
@@ -77,6 +78,10 @@ function FigureBlock({ block }: { block: Extract<PaperBlock, { type: "figure" }>
       <span className="paper-figure-hint">No chart is published for this source. Open the module page for its table of measurements.</span>
     </Link>
   );
+  // The Murphy file holds the bins behind the reliability curves; the curves are drawn on the calibration page.
+  return block.module === "murphy_decomposition"
+    ? <>{card}<p className="paper-note"><Link href="/analytics/calibration/#reliability-h" prefetch={false}>See the reliability curves on the calibration page</Link></p></>
+    : card;
 }
 
 export function PaperBlockView({ block }: { block: PaperBlock }) {

@@ -1,5 +1,7 @@
 # Kalshi on this desk: fees, maker versus taker, and why the desk is paper only
 
+Status: current as of the last published desk summary (2026-10-22); fees as read on 2026-09-01, not re-checked since.
+
 PAPER ONLY. No order has ever been placed on any venue, and no live order path exists in this
 repository. Calibration and execution-quality language only. Definitions of markout and fill realism
 are on [CLV_AND_MARKOUT.md](CLV_AND_MARKOUT.md).
@@ -45,16 +47,17 @@ ticks, game-clustered bootstrap CI (2,000 resamples); the source prints five dec
 | Sport | Model Brier | Kalshi price Brier | Delta | CI | Games | Reading |
 |---|---|---|---|---|---|---|
 | MLB win probability | 0.2377 | 0.2067 | +0.0310 | [0.0170, 0.0454] | 227 | BEHIND: the market is closer to the outcome |
+| MLB, cleaned data (2026-09-29) | 0.1691 | 0.1522 | +0.0170 | [0.0083, 0.0254] | 177 | BEHIND ([S541](evidence/harness/S541_gate_a0_rederive_2026-09-29.md)) |
 | Soccer (international) | 0.2279 | 0.1427 | +0.0852 | [0.0488, 0.1270] | 51 | BEHIND |
 
-Caveat carried from [QUANT_BRIEF.md](QUANT_BRIEF.md): both corpora later failed the join-integrity
+The first and third rows are the original run of 2026-09-14. Both of its data sets later failed the join-integrity
 check; the per-game segmented MLB revision (178 games) keeps the verdict, and 27 of the 51 soccer
-files were kept after segmentation.
+files were kept after segmentation. On cleaned soccer data only 11 games remain, too few for a verdict.
 
 ## 4. Why maker-side, and why paper only
 
 - The in-game model trails the live price (section 3), so no taker strategy built on it is justified;
-  the only question the desk can study honestly is execution quality of resting quotes.
+  what the desk can study is execution quality of resting quotes.
 - Forward record: to 2026-10-22 the paper desk has 0 qualified games in any sport (some nights
   unknown), 903 TTL-30 credited paper fills on unqualified tape (unknown on
   7 nights), and every pooled cell is INSUFFICIENT ([cumulative/2026-10-22.md](evidence/forward/cumulative/2026-10-22.md)).

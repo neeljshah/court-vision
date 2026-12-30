@@ -1,9 +1,14 @@
 # Tests: where they live and how to run one
 
+**Status (2026-12-30): current for the public repository; the counts for the private tree are of 2026-10-20.**
+
 **On the public repository** this folder holds two checks:
 [staged private paths](platform/test_no_leak_paths_staged.py) and the
 [pre-push guard](platformkit/ops/test_prepush_guard.py). Published claims are checked by
 [test_claim_consistency.py](../scripts/platformkit/eval_gate/test_claim_consistency.py).
+More public tests sit next to the code they cover: see the READMEs of
+[eval_gate](../scripts/platformkit/eval_gate/README.md), [execution](../scripts/platformkit/execution/) and
+[intel_validation](../scripts/platformkit/intel_validation/README.md) for the ones that run without private data.
 The rest of this page describes the full private tree.
 
 Counts below are as of 2026-10-20, on the full tree (master), from the command shown.
@@ -69,7 +74,7 @@ python -m pytest scripts/platformkit/eval_gate/test_claim_consistency.py -q
 python scripts/platformkit/analytics_showcase/check_all.py   # 0 FAIL is the bar
 ```
 
-It re-verifies each showcase artifact and rewrites
+It runs the check of each showcase script that has one (some recompute a result, others only read the saved file) and rewrites
 `scripts/platformkit/analytics_showcase/out/check_all_report.json`. See [REPRODUCE.md](../REPRODUCE.md).
 
 ## Webapp QA workflow

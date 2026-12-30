@@ -2,6 +2,10 @@
 
 Neel Shah, CourtVision. Calibration readout; paper only. Generated 2026-10-06.
 
+> **Status (2026-12-30): current, with one open fault.** The 7,558 soccer forecasts are provisional. The league goal average
+> behind them could include results from earlier that day, and one average served all six divisions. Rescoring the saved
+> forecasts preserves that fault. See section 9 and the [known limitations](../KNOWN_LIMITATIONS.md).
+
 **Summary.** Can a pregame model built only from public results data match the devigged sportsbook
 close? I scored online-rating forecasters against the close on the later chronological half of each
 overlap: MLB moneyline (13,992 games), soccer O/U 2.5 against the Pinnacle close (7,558 matches from
@@ -11,10 +15,12 @@ MLB and soccer read TRAILS_CLOSE: the gaps are small, and both intervals exclude
 MATCHES_CLOSE (underpowered): the interval includes zero, so I cannot tell, and an MLB-sized deficit
 would not be visible at n=372. No row is sharper than the close.
 
-The result is the point of this paper. What I want to show is the measurement discipline: leak-free
-walk-forward models, a stated devig, game-clustered intervals, a verdict rule fixed in advance, and
-a published correction when an earlier label did not survive an interval. The soccer per-game file
-and its scorer are in this repository, so the soccer row reproduces in one command (section 8). Whether the
+What I want to show is the way of measuring: ratings updated only after a result, a stated devig,
+game-clustered intervals, a verdict rule fixed in advance, and
+a published correction when an earlier label did not survive an interval. The soccer model broke the first of
+these within a match day (section 9). The soccer per-game file
+and its scorer are in this repository, so the soccer row can be scored again in one command (section 8); the
+forecasts themselves cannot be rebuilt from public files. Whether the
 derived devigged file may stay published is still an open owner check on licence ledger row 7
 (football-data.co.uk: all rights reserved; no redistribution right is granted).
 
@@ -40,7 +46,7 @@ The close is the right benchmark for three reasons.
 - **It is scored on the same outcomes.** Each game gets one model probability and one devigged
   close probability, and both are scored against the same result. A paired comparison removes the
   game-to-game variance that dominates any single Brier score.
-- **It cannot flatter the model.** Accuracy against outcomes alone is easy to make look good: pick
+- **It is hard to flatter a model with it.** Accuracy against outcomes alone is easy to make look good: pick
   the easy games, report the favourable split, or compare against a weak baseline. Measuring the gap
   to the close answers the question a pricing desk actually asks: does this forecaster add anything
   to the price that was already available?
@@ -100,6 +106,10 @@ The private corpora behind all three rows are pinned by sha256 in the recompute 
   first chronological half only and applied to the second.
   `scripts/platformkit/proof_soccer/beat_the_close_ou.py`.
 - **NBA**: a margin-of-victory Elo, `_walk_forward_elo` in `scripts/platformkit/proof_nba/ml_accuracy.py`.
+
+**A correction to the heading, for soccer (found 2026-12-27).** The team ratings used earlier matches only, but the
+league goal average was updated match by match. A forecast could therefore use matches played earlier on the same day. The
+row has not been run again (section 9).
 
 In all three the closing price is a comparison forecaster only. It is never a model input. The
 recompute (`scripts/platformkit/eval_gate/dm_recompute_pregame.py`) calls each harness's own
@@ -185,14 +195,14 @@ corpora; the fixture tests in section 8 need none).
 | Sport | Market | Devig | n (holdout) | Model Brier | Close Brier | Gap | 95% CI | DM p | MDE | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
 | MLB | moneyline | proportional | 13,992 | 0.2429 | 0.2390 | +0.0039 | [+0.0028, +0.0051] | 3.6e-12 | 0.0016 | TRAILS_CLOSE |
-| Soccer | O/U 2.5 | proportional | 7,558 | 0.2465 | 0.2390 | +0.0076 | [+0.0059, +0.0092] | 1.1e-19 | 0.0023 | TRAILS_CLOSE |
+| Soccer | O/U 2.5 | proportional | 7,558 | 0.2465 | 0.2390 | +0.0076 | [+0.0059, +0.0092] | 1.1e-19 | 0.0023 | TRAILS_CLOSE (provisional, section 9) |
 | NBA | moneyline | Shin | 372 | 0.1735 | 0.1666 | +0.0069 | [-0.0038, +0.0175] | 0.20 | 0.0152 | MATCHES_CLOSE |
 | NBA | moneyline | proportional | 372 | 0.1735 | 0.1672 | +0.0063 | [-0.0042, +0.0168] | 0.237 | 0.0150 | MATCHES_CLOSE |
 
 In words:
 
 - On MLB moneyline the pregame model trails the devigged close by +0.0039 Brier (95% CI [+0.0028, +0.0051], DM p 3.6e-12, n=13,992).
-- On soccer O/U 2.5 the pregame model trails the devigged close by +0.0076 Brier (95% CI [+0.0059, +0.0092], DM p 1.1e-19, n=7,558).
+- On soccer O/U 2.5 the pregame model trails the devigged close by +0.0076 Brier (95% CI [+0.0059, +0.0092], DM p 1.1e-19, n=7,558). The soccer forecasts are provisional (section 9).
 - On NBA moneyline the gap to the Shin-devigged close, +0.0069 Brier (95% CI [-0.0038, +0.0175], DM p 0.20, n=372), is indistinguishable from zero and underpowered (MDE 0.0152).
 
 The MLB and soccer gaps are about 2.5 and 3.3 times their MDEs (memo, plain-English reading), so the close is measurably sharper
@@ -405,10 +415,16 @@ counts, not a verdict. No markout level is published yet (definitions in
 
 ## 8. Reproduce in five minutes
 
+The shortest check, added after this paper was written, is
+`python -m scripts.platformkit.eval_gate.verify_public`: it recomputes the soccer row from its per-game file and names the
+rows that need private data. It scores the saved forecasts again; it does not rebuild them, so it cannot find the same-day
+fault. The table below is the original list.
+
 With Python 3.10+, numpy and pytest, from the repository root. Commands 1 to 4 are from
 [`docs/QUANT_BRIEF.md` section 6](../QUANT_BRIEF.md) and their files are on the public allowlist;
 they were run for this paper on 2026-10-06 on this (private) checkout, with the outputs shown
-(7, 4 and 7 passed), not from a fresh public clone.
+(7, 4 and 7 passed), not from a fresh public clone. Test files have grown since, so a newer clone
+may print a larger number of passed tests.
 Command 5, the scorer on the soccer CSV, also runs
 from this repository.
 
@@ -437,9 +453,15 @@ figures check do.
 
 ## 9. Limitations
 
+- **Same-day results reached the soccer forecasts (found 2026-12-27).** The league goal average was updated match by match,
+  so a forecast could include results from earlier that day, and one average served six divisions. A private diagnostic
+  that removes the same-day part moved the model's Brier score by -0.0002 (95% interval -0.0008 to +0.0004). The gap stayed
+  at about +0.0074 on the same 7,558 matches (intervals drawn by match day), so the verdict stays: the model trails. The
+  published row and the per-game file still hold the first run. The diagnostic is private, and a corrected run replaces the
+  row when it is done ([known limitations](../KNOWN_LIMITATIONS.md)).
 - **One chronological split, not rolling folds.** Each row is a single n // 2 split of the
   chronological overlap. The ratings are online (MLB and NBA Elo; soccer exponentially weighted
-  Poisson), so each pregame probability uses only earlier results, but there is one train/test
+  Poisson), so each pregame probability is meant to use only earlier results (soccer: see the point above), but there is one train/test
   boundary per sport, no rolling or expanding walk-forward folds, and no purge or embargo. The
   soccer Platt recalibration is fitted once on the first half. A different split point could move
   the gaps; that sensitivity was not run.

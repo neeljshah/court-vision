@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 export function FindingsBackLink() {
   if (/\/analytics\/findings\/?$/.test(usePathname() ?? "")) return null;
   return (
-    <p style={{ maxWidth: 1120, margin: "0 auto", padding: "16px 24px 0", fontSize: 14, fontWeight: 600 }}>
+    <p className="wrap" style={{ paddingTop: 16, fontSize: 14, fontWeight: 600 }}>
       <Link href="/analytics/findings/">Findings</Link>
     </p>
   );

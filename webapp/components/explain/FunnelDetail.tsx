@@ -28,14 +28,14 @@ export function FunnelDetail() {
               <PanelHead
                 title={s.label}
                 right={
-                  <span className="font-data text-[11px] text-muted-foreground">
+                  <span className="font-data text-xs text-muted-foreground">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 }
               />
               <div className="p-4">
-                <p className="text-xs italic text-muted-foreground">{s.essence}</p>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{s.detail}</p>
+                <p className="text-sm italic text-muted-foreground">{s.essence}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.detail}</p>
                 {s.tips && s.tips.length > 0 && (
                   <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="microlabel text-muted-foreground/70">terms:</span>
@@ -44,7 +44,7 @@ export function FunnelDetail() {
                     ))}
                   </div>
                 )}
-                <p className="mt-2 border border-border bg-surface-2 px-2.5 py-1.5 text-[11px] leading-relaxed text-muted-foreground">
+                <p className="mt-2 border border-border bg-surface-2 px-2.5 py-1.5 text-xs leading-relaxed text-muted-foreground">
                   <span className="microlabel text-foreground/80">discipline: </span>
                   {s.discipline}
                 </p>

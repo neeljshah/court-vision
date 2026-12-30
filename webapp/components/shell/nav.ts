@@ -14,7 +14,7 @@ export const SITE_NAV: readonly Section[] = [
     note: "whether a 60% forecast comes true about 60% of the time",
     match: /^\/analytics\/(calibration|state-reliability|state-contrasts|forecaster|score-decomposition|residual-anatomy|observation-dependence|cross-sport-comparability)(\/|$)/,
   },
-  { label: "Evidence", href: "/evidence/", match: /^\/(start|evidence|receipts|analytics\/evidence)(\/|$)/, note: "each claim with the file behind it, and what I withdrew" },
+  { label: "Evidence", href: "/evidence/", match: /^\/(start|verify|evidence|receipts|analytics\/evidence)(\/|$)/, note: "each claim with the file behind it, and what I withdrew" },
   {
     label: "Research",
     href: "/analytics/",
@@ -22,7 +22,7 @@ export const SITE_NAV: readonly Section[] = [
     match: /^\/(graveyard|analytics\/(papers|compare|ask|findings|novel|lab|players|browse|research|m|the-loop|blowout-timing|pitch-sequencing|count-context))(\/|$)/,
   },
   { label: "Desk", href: "/desk/", match: /^\/(desk|paper-trading|paper)(\/|$)/, note: "the paper-only record, no real orders" },
-  { label: "About", href: "/about/", match: /^\/(about|how-it-works|methodology|analytics\/(about|explainers))(\/|$)/, note: "who built this, how, and how to reach me" },
+  { label: "About", href: "/about/", match: /^\/(about|faq|changelog|how-it-works|methodology|analytics\/(about|explainers))(\/|$)/, note: "who built this, how, and how to reach me" },
 ];
 
 export const GITHUB = "https://github.com/neeljshah/court-vision";
@@ -52,6 +52,8 @@ export function sectionFor(raw: string | null | undefined): Section | null {
 // Segment labels where humanizing the slug reads badly.
 const LABELS: Record<string, string> = {
   start: "Five-minute tour",
+  faq: "Questions",
+  verify: "Check a result",
   "paper-trading": "Paper record",
   "how-it-works": "How it works",
   "model-cards": "Model cards",

@@ -1,7 +1,7 @@
 # Direction A "Amber Console" -- design spec for the pages under app/(terminal)
 
 The analytics pages under `app/(analytics)/` have their own styles in
-`analytics.css` and do not follow this spec.
+`analytics.css` and do not follow this spec: see "Analytics pages" at the end.
 
 The user picked this direction (2026-07-15). Reference mockup: amber terminal
 on cool near-black. Tokens are LIVE in `app/globals.css`; primitives in
@@ -34,3 +34,32 @@ on cool near-black. Tokens are LIVE in `app/globals.css`; primitives in
    honest "unavailable" states (never fabricate). ASCII only in source.
 9. Keep data-fetch logic untouched unless broken; this is a reskin, not a
    rewrite. <=300 LOC per file.
+
+## Analytics pages (app/(analytics))
+
+1. Page frame: every page root is `--page-max` (1200px) wide with a
+   `--page-pad` (16px) gutter, the same line as the site header. One rule in
+   `analytics.css` sets it for all roots. A new page uses `className="wrap"`;
+   a page sheet sets only its top and bottom padding.
+2. Type: one h1 size, `clamp(2rem, 4vw, 2.75rem)`, in the display serif at
+   weight 500. Section h2 is 24px serif. Body is 14 to 17px. No text under
+   11px; that size is for labels only.
+3. Section: `.an-section` with an h2 that asks a question or states a result.
+   Running text stays under 72 characters a line (`.an-lede`).
+4. Contents list: `.an-toc`, a wrapping row of links near the top.
+5. Link card: `.an-cards` (a list) with `.an-card` items: one link, one
+   sentence, and `.an-meta` for a count or a date. The whole card opens the
+   link and the focus ring goes round the card. One link per card only.
+6. Result panel: `.an-panel`: the finding as an h3, one or two sentences, the
+   chart, `.an-note` (axis, unit, limit), `.an-meta` (sample and date), then
+   `.an-more` with one link.
+7. Chart colours: `--series-1` to `--series-6` from `lib/palette.ts`, set for
+   both themes in `analytics.css`. The model is slot 1, the market slot 2; the
+   market line is also dashed, so colour is never the only difference. Text
+   never wears a series colour.
+8. A chart has a title that states its finding, its unit, its sample and a
+   text alternative. A figure without a published interval says so.
+9. Tables use tabular figures and scroll inside their own box
+   (`data-scroll-region`).
+10. No page scrolls sideways at 375px. A row that holds a name, a drawing and
+    a value puts the drawing on its own line there.

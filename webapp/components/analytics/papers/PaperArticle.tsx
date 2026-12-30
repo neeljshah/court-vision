@@ -10,18 +10,30 @@ import { DataIntegrityNotice } from "@/components/analytics/DataIntegrityNotice"
 import { OpeningLines } from "@/components/analytics/OpeningLines";
 import { WordsUsed } from "@/components/analytics/WordsUsed";
 import { PAPER_OPENINGS } from "./paperOpenings";
+import { PaperKeyFigure } from "./PaperKeyFigure";
 
 const kindLabels: Record<string, string> = {
   inspector: "Inspector", analysis: "Analysis", module: "Source module", paper: "Paper", finding: "Finding",
 };
+
+/** One entry per data file: a paper that cites a file twice lists it once, with both sets of fields. */
+export function mergedEvidence(paper: Paper): Paper["evidence"] {
+  const files = new Map<string, Paper["evidence"][number]>();
+  for (const entry of paper.evidence) {
+    const key = `${entry.path || "showcase"}/${entry.artifact}/${entry.asOf}`;
+    const seen = files.get(key);
+    files.set(key, seen ? { ...seen, fields: [...new Set([...seen.fields, ...entry.fields])] } : entry);
+  }
+  return [...files.values()];
+}
 
 function EvidenceBox({ paper }: { paper: Paper }) {
   return (
     <section className="paper-box" aria-labelledby="paper-evidence">
       <h2 id="paper-evidence">Evidence</h2>
       <ol className="paper-evidence">
-        {paper.evidence.map(entry => (
-          <li key={`${entry.artifact}-${entry.module}`}>
+        {mergedEvidence(paper).map(entry => (
+          <li key={`${entry.path}-${entry.artifact}-${entry.asOf}`}>
             <span className="mono paper-artifact">{entry.artifact}</span>
             <span className="paper-note">{entry.asOf ? `as_of ${entry.asOf}` : "date not published"}</span>
             {entry.module ? <Link href={`/analytics/m/${entry.module}/`} prefetch={false}>Source path: /analytics/m/{entry.module}/</Link> : <span className="paper-note">Source file: /data/{entry.path || "showcase"}/{entry.artifact} (no module page)</span>}
@@ -76,6 +88,7 @@ export function PaperArticle({ paper }: { paper: Paper }) {
       </header>
 
       {opening ? <OpeningLines {...opening} /> : <MobileResult paper={paper} />}
+      <PaperKeyFigure slug={paper.slug} />
       <WordsUsed text={JSON.stringify([paper.abstract, paper.sections, paper.limitations])} />
 
       <section className="paper-abstract" aria-labelledby="paper-abstract-heading">

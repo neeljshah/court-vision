@@ -19,6 +19,7 @@ git clone --depth 1 https://github.com/neeljshah/court-vision.git
 cd court-vision
 pip install "numpy>=1.24" "pandas>=2.0" "matplotlib>=3.8" pytest
 python scripts/platformkit/analytics_showcase/check_all.py
+python -m scripts.platformkit.eval_gate.verify_public
 python -m pytest scripts/platformkit/eval_gate/test_shin.py -q
 ```
 

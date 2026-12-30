@@ -76,6 +76,7 @@ export function AskAnswerEnvelope({ entry, result, query, onAsk, excludedQuestio
           {result.compareOffer ? <Link href={result.compareOffer.href} style={chipLink}>{result.compareOffer.label}</Link> : null}
           {explorePath ? <Link href={explorePath} style={chipLink}>{destinationLabel}</Link> : null}
           <Receipt {...receiptFor(entry.a)} />
+          <span style={{ fontSize: 12, color: "var(--ink-3)", overflowWrap: "anywhere" }}>Source file: {entry.a.source_artifact}</span>
           <a href={`${BASE_PATH}${sourceHref}`} target="_blank" rel="noreferrer" style={{ fontSize: 12, color: "var(--accent)" }}>{publicArtifact ? "Open published source" : "Open published answer record"}</a>
         </div>
         {followUps.length > 0 ? (

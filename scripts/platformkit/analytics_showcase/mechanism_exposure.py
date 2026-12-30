@@ -4,6 +4,7 @@ This artifact computes NO new statistics -- it is a relevance join over rows
 that already passed their own validation. It is DESCRIPTIVE_ONLY: the sheet
 only reports whether declared schedule conditions are live for a game.
 """
+import argparse
 import json
 import re
 from datetime import datetime, timezone
@@ -62,7 +63,11 @@ def load_schedule(path: Path) -> pd.DataFrame:
     """Load the complete schedule at its declared game/date/team grain."""
     if not path.exists():
         raise FileNotFoundError(f"required schedule input is absent: {path}")
-    schedule = pd.read_parquet(path, columns=["date", "home_team", "away_team"]).copy()
+    return _with_game_ids(pd.read_parquet(path, columns=["date", "home_team", "away_team"]).copy())
+
+
+def _with_game_ids(schedule: pd.DataFrame) -> pd.DataFrame:
+    """Sort a date/home/away frame into the saved game order and number the games."""
     schedule["date"] = pd.to_datetime(schedule["date"]).dt.normalize()
     schedule = schedule.drop_duplicates(["date", "home_team", "away_team"]).sort_values(
         ["date", "away_team", "home_team"], kind="stable").reset_index(drop=True)
@@ -157,6 +162,10 @@ def sport_rollup(mechanisms: list[dict], sheets: list[dict] | None = None,
             "pct_games_with_live_mechanism": round(100.0 * live / len(sheets), 3) if sheets else 0.0}
 
 
+def _examples(sheets: list[dict]) -> list[dict]:
+    return sorted(sheets, key=lambda row: (not bool(row["exposures"]), row["date"], row["game_id"]))[:3]
+
+
 def build(root: Path = REPO_ROOT) -> dict:
     """Build the declared-input artifact and fail before writing on any guard breach."""
     confirmed = {}
@@ -173,7 +182,6 @@ def build(root: Path = REPO_ROOT) -> dict:
     by_game = mechanism_wiring.column_exposures(sorted(set(index.values())), root)
     sheets = game_sheets(schedule, confirmed["basketball_nba"],
                          {key: by_game[game] for key, game in index.items() if by_game.get(game)})
-    examples = sorted(sheets, key=lambda row: (not bool(row["exposures"]), row["date"], row["game_id"]))[:3]
     return {"label": "DESCRIPTIVE_ONLY", "edge_claimed": False,
             "as_of": schedule.date.max().strftime("%Y-%m-%d"), "generated_at": datetime.now(timezone.utc).isoformat(),
             "no_new_numbers_claim": NO_NEW_NUMBERS,
@@ -182,7 +190,7 @@ def build(root: Path = REPO_ROOT) -> dict:
                                              "ledger_confirmed": ledger_counts[sport]} for sport in SPORTS},
             "per_sport": {sport: sport_rollup(confirmed[sport], sheets if sport == "basketball_nba" else [],
                                               sport) for sport in SPORTS},
-            "example_game_sheets": examples, "game_sheets": sheets}
+            "example_game_sheets": _examples(sheets), "game_sheets": sheets}
 
 
 def main() -> None:
@@ -194,5 +202,48 @@ def main() -> None:
         print(sport, "wired", values["wired"], "not_wired", len(values["not_wired"]))
 
 
+def check() -> None:
+    """Check the saved artifact using public files only.
+
+    The schedule is read back from the saved sheets. Game ids, order, rest-based rows, examples and
+    rollups are recomputed. The rows based on as-of columns come from private tables, so they are
+    read back from the file under test: each is tested against its declared column, source and
+    threshold, but a missing row, or a changed value that still passes its threshold, is NOT found.
+    """
+    saved = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+    sheets, mechanisms, columns = saved["game_sheets"], {}, {}
+    for sheet in sheets:
+        for hit in sheet["exposures"]:
+            slug, evidence = slugify(hit["mechanism"]), hit["trigger_evidence"]
+            row = mechanisms.setdefault(slug, {"slug": slug, "ledger_quote": None, **hit})
+            if "source_artifact" not in evidence:
+                row["ledger_quote"] = hit["ledger_quote"]
+                continue
+            spec = mechanism_wiring.WIRING[slug]
+            declared = (spec["expr"], spec["source"], spec["threshold"])
+            assert (evidence["name"], evidence["source_artifact"], evidence["threshold"]) == declared, slug
+            assert abs(evidence["value"]) >= spec["threshold"], f"{sheet['game_id']}: {slug} below threshold"
+            key = (sheet["date"], sheet["home_team"], sheet["away_team"])
+            columns.setdefault(key, []).append({"slug": slug, "trigger_evidence": evidence})
+    schedule = _with_game_ids(pd.DataFrame(sheets)[["date", "home_team", "away_team"]].copy())
+    assert game_sheets(schedule, list(mechanisms.values()), columns) == sheets, "game sheets differ"
+    assert saved["example_game_sheets"] == _examples(sheets), "example sheets differ"
+    assert saved["as_of"] == schedule.date.max().strftime("%Y-%m-%d"), "as_of differs"
+    ledger = json.loads((OUT_JSON.parent / "mechanism_ledger_export.json").read_text(encoding="utf-8"))
+    for sport in SPORTS:
+        declared = [{"slug": slug, "mechanism": slug} for slug in mechanism_wiring.WIRING_BY_SPORT[sport]]
+        rollup = sport_rollup(declared, sheets if sport == "basketball_nba" else [], sport)
+        assert saved["per_sport"][sport] == rollup, f"{sport}: rollup differs"
+        assert saved["ledger_cross_check"][sport] == {
+            "parsed_confirmed": len(declared),
+            "ledger_confirmed": ledger["by_sport"][sport]["counts"]["confirmed"]}, f"{sport}: ledger count differs"
+    total, read_back = sum(len(sheet["exposures"]) for sheet in sheets), sum(map(len, columns.values()))
+    print(f"OK: {len(sheets)} game sheets: game ids, order, {total - read_back} rest-based rows, examples and "
+          f"{len(SPORTS)} sport rollups recomputed; {read_back} column-based rows only read back and tested "
+          "against their thresholds (private inputs): a missing one would not be found")
+
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="check the saved JSON, write nothing")
+    check() if parser.parse_args().check else main()

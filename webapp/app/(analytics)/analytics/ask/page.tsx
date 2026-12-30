@@ -1,8 +1,12 @@
 // Public Scout retrieval with a separately documented local MCP integration.
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AskBox, type AskTour } from "@/components/analytics/AskBox";
+import type { AskTour } from "@/components/analytics/AskBox";
+import { AskSearch } from "@/components/analytics/workspace/AskSearch";
+import { AskTopics } from "@/components/analytics/workspace/AskTopics";
 import type { AskEntry } from "@/lib/analytics/askSearch";
+import { askCorpusUrl } from "@/lib/analytics/askCorpusClient";
+import { askCoverage } from "@/lib/analytics/askTopics";
 import { loadScoutCorpus } from "@/lib/analytics/scoutCorpus.server";
 import "../workspace.css";
 import styles from "./ask.module.css";
@@ -12,13 +16,15 @@ export const metadata: Metadata = pageMeta("/analytics/ask/", {
   title: "Ask Scout",
   description: "Search CourtVision's prepared answers about player profiles, metrics, and research results. Every answer is quoted with its source; nothing is generated.",
 });
-const BUCKETS = [
-  { key: "calibration-market", label: "Calibration & the market" },
-  { key: "players-teams", label: "Players & teams" },
-  { key: "system-honesty", label: "How the system works" },
+// Starter questions, quoted from the prepared answers; one that is no longer there is dropped.
+const TOURS: AskTour[] = [
+  { label: "Calibration & the market", questions: ["How does forecast calibration compare with the closing reference?", "Do you publish your failed hypotheses?"] },
+  { label: "Players & teams", questions: ["What kind of player is Nikola Jokic, statistically?", "What can you show me about soccer?"] },
+  { label: "How the system works", questions: ["How does this system grade itself?", "Do you cover the NFL?"] },
 ];
 function buildTours(entries: AskEntry[]): AskTour[] {
-  return BUCKETS.map(b => ({ label: b.label, questions: entries.filter(e => e.bucket === b.key).slice(0, 2).map(e => e.q) })).filter(t => t.questions.length > 0);
+  const published = new Set(entries.map(entry => entry.q));
+  return TOURS.map(tour => ({ ...tour, questions: tour.questions.filter(question => published.has(question)) })).filter(tour => tour.questions.length > 0);
 }
 const MCP_CONFIG = `{
   "mcpServers": {
@@ -48,9 +54,13 @@ export default function AskPage() {
     </div></header>
     <div className={styles.coverage} role="group" aria-label="Search coverage">
       <span><b>{entries.length.toLocaleString("en-US")}</b> searchable entries</span>
-      <span><b>{sportCount}</b> sports</span><span>Historical snapshots</span><span>Search runs in your browser</span><span>No model, nothing generated</span>
+      <span><b>{sportCount}</b> sports</span><span>Historical snapshots</span><span>Search runs in your browser</span>
     </div>
-    <AskBox entries={entries} tours={buildTours(entries)} />
+    <nav className={styles.contents} aria-label="On this page"><a href="#search">Search</a><a href="#topics">Answers by topic</a><a href="#answers">Read the answers</a><a href="#scout-next">Look closer</a><a href="#connect">Connect from Claude</a></nav>
+    <noscript><p className={styles.noscript}>The search needs JavaScript. Without it, read one answer per topic below, or open <a href={askCorpusUrl()}>all {entries.length.toLocaleString("en-US")} answers as one JSON file</a>.</p></noscript>
+    <div id="search"><AskSearch tours={buildTours(entries)} total={entries.length} /></div>
+    <p className={styles.noscript}><b>Known fault, not yet rerun:</b> read every answer about the pregame soccer over/under 2.5 result as provisional. In that run a forecast could use results of matches played earlier on the same day. The answers are shown as they were written. <a href="https://github.com/neeljshah/court-vision#results">The note beside the result</a></p>
+    <AskTopics coverage={askCoverage(entries)} />
     <section className={styles.next} aria-labelledby="scout-next">
       <h2 id="scout-next">Look closer</h2>
       <div className={styles.tierGrid}>
@@ -59,7 +69,7 @@ export default function AskPage() {
         <Link href="/analytics/evidence/"><span>03 / Inspect</span><h3>Open the chart gallery</h3><p>Explore published visualizations alongside their methods and source artifacts.</p></Link>
       </div>
     </section>
-    <details className={styles.connect}>
+    <details id="connect" className={styles.connect}>
       <summary>Developer integration: how the CourtVision MCP server connects (private distribution)</summary>
       <div className={styles.connectBody}>
         <div><p className="cv-eyebrow">Documented integration / Requires private access</p>

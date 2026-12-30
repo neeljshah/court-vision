@@ -8,7 +8,7 @@ import { plainDay } from "@/components/shell/snapshot.server";
 import { loadChanges } from "./homeData.server";
 
 const SHOWN = 5; // newest first; the rest are one click away in the changelog
-const H2 = "m-0 text-lg font-semibold text-foreground";
+const H2 = "m-0 scroll-mt-20 text-lg font-semibold text-foreground";
 const A = "inline-flex min-h-[44px] items-center text-foreground underline underline-offset-2";
 
 export function HomeRecord() {

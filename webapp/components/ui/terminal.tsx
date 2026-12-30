@@ -65,7 +65,7 @@ export function TrustPill({ tier }: { tier: string | null | undefined }) {
   return (
     <span
       className={cn(
-        "border px-1.5 py-px text-[10px] font-bold tracking-wider",
+        "border px-1.5 py-px text-[11px] font-bold tracking-wider",
         TRUST_STYLES[key] ?? TRUST_STYLES.WATCH,
       )}
     >

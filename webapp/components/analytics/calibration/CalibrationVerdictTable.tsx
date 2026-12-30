@@ -20,7 +20,7 @@ export const LATENCY_PAPER_HREF = "https://github.com/neeljshah/court-vision/blo
 // The repaired corpora: webapp/public/data/showcase/calibration_by_market_type.json.
 const { mlb_moneyline: MLB_AFTER, soccer_match: SOCCER_AFTER } = byMarket.market_types;
 /** Soccer in-play row: same corpus as the failed join-integrity check, never re-established. */
-export const SOCCER_JOIN_NOTE = `Measured before the join-integrity repair; not re-established after it. On the ${SOCCER_AFTER.n_files} games kept by the repair, the Brier scores are ${f4(SOCCER_AFTER.model_brier)} for the model and ${f4(SOCCER_AFTER.market_brier)} for the market, with no interval published. Both rose partly because fewer drawn games remain, and a draw is scored as 0.5.`;
+export const SOCCER_JOIN_NOTE = `Measured before the join-integrity repair; not re-established after it. On the ${SOCCER_AFTER.n_files} games kept by the repair, the Brier scores are ${f4(SOCCER_AFTER.model_brier)} for the model and ${f4(SOCCER_AFTER.market_brier)} for the market, with no interval published.`;
 /** Tick counts of the two in-play rows, before the repair (webapp/public/data/audits/mlb-ingame-integrity.json). */
 const INGAME_TICKS: Record<string, number> = { mlb_ingame_vs_kalshi_mid: integrity.per_sport.mlb.ticks, soccer_ingame_vs_kalshi_mid: integrity.per_sport.soccer_intl.ticks };
 /** A constant 50% forecast scores 0 on a draw graded 0.5; drawShare.server.ts reads the draw share before the repair. */
@@ -29,7 +29,14 @@ const DRAW_BASELINE: Record<string, string> = { soccer_ingame_vs_kalshi_mid: f4(
 const NOTES: Record<string, { id: string; mark: string }> = {
   mlb_ingame_vs_kalshi_mid: { id: "ingame-join-caveat", mark: "*" },
   soccer_ingame_vs_kalshi_mid: { id: "soccer-join-note", mark: "**" },
+  soccer_ou25_pregame_vs_close: { id: "soccer-provisional-note", mark: "(1)" },
+  nba_ml_pregame_vs_close_shin: { id: "nba-price-note", mark: "(2)" },
+  nba_ml_pregame_vs_close_proportional: { id: "nba-price-note", mark: "(2)" },
 };
+/** The known fault in the soccer total-goals row, as README.md ("Results") states it. */
+export const SOCCER_PROVISIONAL = "Provisional. The model's league goal average was updated match by match, so a forecast could use results of matches played earlier on the same day. No corrected run is published yet.";
+/** As the published NBA answer in public/data/ask/corpus.json states it. */
+export const NBA_PRICE_NOTE = "NBA reference price: its capture time is unverified, so it may not be the last price before the start.";
 
 export const isVerdictRow = (f: CanonicalFigure) => f.metric === "Brier" && f.model != null && f.close != null;
 
@@ -45,14 +52,14 @@ export function CalibrationVerdictTable({ figures }: { figures: CanonicalFigure[
   const rows = verdictRows(figures);
   if (!rows.length) return <p>docs/evidence/CANONICAL_FIGURES.json is not staged on this clone.</p>;
   return (
-    <div className="calibration-table-wrap" role="region" aria-label="Verdict table" data-scroll-region tabIndex={0}>
-      {/* Under 1140px each row stacks into labelled cells (calibration.css); the explicit roles keep
+    <div className="calibration-table-wrap" role="region" aria-label="Model against market, scrollable table" data-scroll-region tabIndex={0}>
+      {/* Under 900px each row stacks into labelled cells (calibration.css); the explicit roles keep
           the table semantics that display: grid drops. */}
       <table className="calibration-table cal-verdicts" role="table">
         <caption>Model against the market reference, Brier (lower is better). Pregame rows are one per game.</caption>
         <thead>
           <tr>
-            <th scope="col">Sport</th><th scope="col">Market</th><th scope="col">Checkpoint</th><th scope="col">Reference</th><th scope="col">n games</th>
+            <th scope="col">Forecast</th><th scope="col">Reference</th><th scope="col">n games</th>
             <th scope="col">Brier model</th><th scope="col">Brier market</th><th scope="col">Brier baseline</th><th scope="col">Gap (model minus market), 95% CI</th>
             <th scope="col">Verdict</th><th scope="col">As of</th>
           </tr>
@@ -65,10 +72,8 @@ export function CalibrationVerdictTable({ figures }: { figures: CanonicalFigure[
             const verdict = f.verdict as PacketVerdict;
             return (
               <tr key={f.key} className="metric" data-key={f.key} role="row">
-                <td role="cell" data-label="Sport">{SPORT[f.sport] ?? f.sport}</td>
-                <td role="cell" data-label="Market">{f.market}</td>
-                <td role="cell" data-label="Checkpoint">{ingame ? "in-play ticks" : "pregame"}</td>
-                <td role="cell" data-label="Reference">{ingame ? "Kalshi in-play mid" : `${f.devig ?? ""} devigged close`.trim()}{NOTES[f.key] && <sup data-role="caveat-ref"><a href={`#${NOTES[f.key].id}`} aria-label="Join-integrity caveat">{NOTES[f.key].mark}</a></sup>}</td>
+                <th scope="row" role="rowheader">{SPORT[f.sport] ?? f.sport} <span>{f.market}</span> <small>{ingame ? "in-play ticks" : "pregame"}</small></th>
+                <td role="cell" data-label="Reference">{ingame ? "Kalshi in-play mid" : `${f.devig ?? ""} devigged close`.trim()}{NOTES[f.key] && <sup data-role="caveat-ref"><a href={`#${NOTES[f.key].id}`} aria-label={`Note ${NOTES[f.key].mark}`}>{NOTES[f.key].mark}</a></sup>}</td>
                 <td role="cell" data-label="n games">
                   <span data-role="n">{f.n?.toLocaleString("en-US")}</span>
                   {ingame && <> <small>({INGAME_TICKS[f.key] ? `${INGAME_TICKS[f.key].toLocaleString("en-US")} ticks` : "ticks not published"})</small></>}
@@ -107,6 +112,8 @@ export function CalibrationVerdictTable({ figures }: { figures: CanonicalFigure[
       {rows.some((f) => f.key === "soccer_ingame_vs_kalshi_mid") && (
         <p id="soccer-join-note" data-role="caveat"><small>** {SOCCER_JOIN_NOTE}</small></p>
       )}
+      {rows.some((f) => f.key === "soccer_ou25_pregame_vs_close") && <p id="soccer-provisional-note" data-role="caveat"><small>(1) {SOCCER_PROVISIONAL}</small></p>}
+      {rows.some((f) => NOTES[f.key]?.id === "nba-price-note") && <p id="nba-price-note" data-role="caveat"><small>(2) {NBA_PRICE_NOTE}</small></p>}
     </div>
   );
 }

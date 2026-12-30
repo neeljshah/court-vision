@@ -10,7 +10,7 @@ Fifteen short answers. Each links the file behind it. The truth source for forec
 The large majority of commits were written by AI agents under my direction. The engineering judgment, the
 ship or reject decisions and the validation methods are mine. A split of who wrote each file or each
 statistic is not recorded. See [how the agents are directed](BUILT_WITH_CLAUDE.md) and
-[packet section 4](JOB_EVIDENCE_PACKET.md#4-do-not-claim-list-never-put-these-in-front-of-a-recruiter).
+[packet section 4](JOB_EVIDENCE_PACKET.md#4-retired-figures-retracted-or-unverifiable-not-claimed-anywhere-in-this-repository).
 
 ### 2. What are the pregame models?
 
@@ -68,7 +68,7 @@ circle. See [the story](evidence/retraction-story.md) and
 Each was rejected at the gate. I kept the verdicts and not each signal's statistics, so the 60 cannot be
 re-tested as a group. Whether each one could be rebuilt and run again from the private tree is not recorded.
 See [the list of 60](../scripts/platformkit/eval_gate/spa_catalog_report.txt) and
-[packet section 4](JOB_EVIDENCE_PACKET.md#4-do-not-claim-list-never-put-these-in-front-of-a-recruiter).
+[packet section 4](JOB_EVIDENCE_PACKET.md#4-retired-figures-retracted-or-unverifiable-not-claimed-anywhere-in-this-repository).
 
 ## Checking it
 
@@ -85,12 +85,16 @@ One caution: the model's league goal average was updated match by match, so a fo
 python -m scripts.platformkit.eval_gate.score_vs_close --csv docs/evidence/pregame_vs_close/soccer_ou25_holdout.csv --devig proportional
 ```
 
+`python -m scripts.platformkit.eval_gate.verify_public` runs the same scoring, compares it with the stated figures and
+names the rows it cannot recompute. A [workflow](../.github/workflows/verify.yml) runs it on every push to `master`.
+
 ### 11. What is private, and why?
 
 The forecasting engine, the tracking code, the raw data and the trained models are private by design, and
 reviewers can ask for read access. Some per-game files are also held back because their licence does not
 allow publication or has not been read. The evidence files, the website source and the validation code are
-public. See [CONTRIBUTING](../CONTRIBUTING.md) and
+public. See [the table of every part](INDEX.md#every-part-of-the-system-and-the-public-files-that-show-it),
+[CONTRIBUTING](../CONTRIBUTING.md) and
 [the paper, section 2](papers/PREGAME_VS_CLOSE_2026.md#2-data-and-licences).
 
 ## Football tracking

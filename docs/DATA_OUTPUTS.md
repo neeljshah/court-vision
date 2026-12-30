@@ -1,6 +1,8 @@
 # Data Outputs
 
-Data categories and fields the NBA system was designed to produce. This is a design list, not an inventory: several tracking-based items (screen coverage, defensive rotations, passing networks) are not computed today, and basketball tracking has been paused since 2026-09-17. The columns that exist are in [data_schema.md](data_schema.md). The data itself is private.
+> **Status:** design list of spring 2026, checked 2026-12-30. It is not an inventory of what exists.
+
+Data categories and fields the NBA system was designed to produce. Several tracking-based items (screen coverage, defensive rotations, passing networks) are not computed today, and the earlier basketball tracking pipeline has been paused since 2026-09-17. The columns that exist are in [data_schema.md](data_schema.md). The data itself is private.
 
 ---
 

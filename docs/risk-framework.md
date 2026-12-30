@@ -1,16 +1,27 @@
-Status: last reviewed 2026-06-18. Several sections below describe Phase 16, 30, and 37
-requirements that are still unimplemented (marked inline) -- read this as the target
-design, not a description of what currently runs.
-
 # Risk Framework
+
+> **Status:** target design of spring 2026, checked 2026-12-30. Several sections describe parts that are not built (marked inline). Paper only: no real money has been placed, and the bar for changing that is [GO_LIVE_GATES.md](GO_LIVE_GATES.md).
+
+**On this page:** [Position Sizing Rules](#position-sizing-rules) - [Circuit Breakers](#circuit-breakers) - [Tail Risk Reporting](#tail-risk-reporting) - [Factor Exposure and Hedging (Phase 30)](#factor-exposure-and-hedging-phase-30) - [Live Capital Gate (Phase 19)](#live-capital-gate-phase-19)
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 This document specifies the position sizing constraints, circuit breakers, tail risk
-reporting, and factor hedging rules for CourtVision's betting portfolio. All thresholds
-cited here are specified in ROADMAP Phase 16 (automation and circuit breakers) and
-Phase 37 (tail risk reporting). No live capital is deployed until all Phase 16 circuit
-breakers are implemented and the Phase 19 paper-trading gate passes.
+reporting, and factor hedging rules designed for CourtVision's paper portfolio. "Phase" numbers
+refer to the build plan of spring 2026. No model here scored better than the closing price
+([scoreboard.md](scoreboard.md)), so these rules limit losses; they do not protect a known advantage.
+
+### What is built and what is not
+
+| Part | State |
+|---|---|
+| Quarter-Kelly sizing with a 4% cap per bet, 20 open bets and a 15% drawdown stop | in the private code; the constants below were read from it on 2026-12-30 |
+| Live betting switch, off by default | in the private code |
+| Correlation penalty | in the code, but its matrix is unpopulated, so it has no effect |
+| In-play breaker and API kill switch that fail closed | built and tested ([GO_LIVE_GATES.md](GO_LIVE_GATES.md), gate G4) |
+| Portfolio optimizer in `src/prediction/`, per-game and per-player caps | not built there; a separate research script exists |
+| Bet-level filters and intraday breakers | not built |
+| Daily risk report, monthly packet, stress tests, factor hedging | not built |
 
 ---
 
@@ -41,7 +52,7 @@ Fractional Kelly multiplier *k* varies by market maturity:
 When the QP optimizer is active (Phase 15.7), it further scales stakes by:
 - 0.25× for edge 4–6%
 - 0.50× for edge 6–10%
-- Capped at 0.25× for edge > 10% (high-edge bets are likely stale-line traps)
+- Capped at 0.25× for edge > 10% (a gap that large is more likely a stale line or a model error)
 
 ### Drawdown-adaptive scaling
 
@@ -94,8 +105,8 @@ it is never enabled autonomously.
 ## Circuit Breakers
 
 The circuit breakers below are non-negotiable requirements before `LIVE_BETTING=1`.
-They are Phase 16 target requirements; only the `LIVE_BETTING=0` enforcement and
-alert logging exist in `scripts/daily_run.sh` today. The bet-level filters and
+In this design they are target requirements; only the `LIVE_BETTING=0` enforcement and
+alert logging exist in `scripts/daily_run.sh`. The newer in-play breaker and API kill switch are separate (table above). The bet-level filters and
 intraday breakers below (ensemble spread, stale-line classifier, DNP guard,
 consecutive-loss multipliers, drawdown halt) are not yet coded and must not be
 treated as running before any bet_selector output is executed.
@@ -166,8 +177,7 @@ adverse scenarios:
 
 3. **Model breakdown.** CLV drops to zero for two consecutive weeks. Simulates a
    regime shift (rule change, market efficiency increase, data vendor degradation)
-   that invalidates the edge. Measures maximum sustained drawdown and capital
-   preservation under zero-edge conditions.
+   that breaks the model. Measures maximum sustained drawdown when there is no advantage at all.
 
 ---
 
@@ -198,9 +208,7 @@ historical data), the optimizer adds a small opposing bet (typically a game tota
 reduce net exposure. Risk parity reweighting then adjusts all position sizes so each
 factor contributes equally to total portfolio variance.
 
-**Target:** 25% portfolio variance reduction vs naive Kelly at same expected return.
-Required for external capital allocation (where allocators expect factor-neutral P&L
-decomposition).
+**Target at the time:** 25% less portfolio variance than plain Kelly at the same expected return. It has not been tested.
 
 ---
 
@@ -222,10 +230,9 @@ All six must pass simultaneously. Partial passes do not unlock live capital.
 The gate is **default-deny and human-gated**: `LIVE_BETTING=0` is hard-enforced
 in `src/prediction/bet_selector.py` (it exits non-zero otherwise), and flipping
 the flag is a human action taken only after all six conditions hold. The
-load-bearing condition is **CLV beat rate**, not ROI: CLV (holding a better
-number than the close, scored by `src/betting/clv.py`) is the honest edge
-yardstick; ROI inflates from small-sample variance and is reported for
-diagnostics only. No real money has been placed.
+condition that matters most is **CLV beat rate**, not ROI: CLV (holding a better
+number than the close, scored by `src/betting/clv.py`) settles sooner; ROI swings widely
+in small samples and is a diagnostic only. Neither has a reading yet. No real money has been placed.
 
 ---
 

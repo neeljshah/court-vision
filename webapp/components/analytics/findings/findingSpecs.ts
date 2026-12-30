@@ -3,45 +3,10 @@
 // verdict is read from the artifact at build time; the text here never retypes a published number.
 // Verdict slots take only packet labels (lib/packetVerdicts); artifact words outside that set are
 // dropped, and a finding with none renders "no packet verdict" rather than inventing one.
-type R = Record<string, any>;
+import { fmt, sum, claims, corporaOf, replicated, SINGLE, SHRINKAGE_ROWS, CHECKS_FILE, type R, type FindingSpec } from "./findingSpecHelpers";
 
-export type FindingSpec = {
-  title: string;
-  /** The three opening sentences: what was asked, what was found (claim), and the limit. */
-  asked: string;
-  claim: string;
-  limit: string;
-  /** Distinct games or matches behind the finding; set only when the artifact publishes that count. */
-  games?: (a: R) => number;
-  /** Showcase artifact id; source + reproduce default from it. */
-  artifactId: string;
-  source?: string;
-  reproduce?: string;
-  /** What the printed command does when it cannot rebuild the result from a clone; the default command then runs --check. */
-  reproduceNote?: string;
-  verdicts?: (a: R) => unknown[];
-  n: (a: R) => string;
-  interval?: string;
-  test: { gate: string; corpora: string | ((a: R) => string); folds: string | ((a: R) => string) };
-  replication: string | ((a: R) => string);
-  inspector?: { href: string; label: string };
-  limitations: [string, string, string, ...string[]];
-};
-
-const fmt = (v: unknown) => (typeof v === "number" ? v.toLocaleString("en-US") : String(v ?? "not published"));
-const sum = (xs: unknown[] = []) => xs.reduce<number>((t, x) => t + (typeof x === "number" ? x : 0), 0);
-const claims = (a: R): R[] => ((a.groups ?? a.stories ?? []) as R[]).flatMap((g) => (g.claims ?? []) as R[]);
-const corporaOf = (a: R) => [...new Set(claims(a).map((c) => c.corpus).filter(Boolean))].join("; ") || "not recorded";
-const replicated = (a: R) => {
-  const r = claims(a).filter((c) => c.verdict === "REPLICATED").length;
-  return r ? `${r} of ${claims(a).length} claims carry REPLICATED (a second season or a separate slice of years); the rest are single corpus.` : "single corpus";
-};
-const SINGLE = "single corpus";
-/** What one row is in each mlb_shrinkage group (the artifact publishes only the key). */
-export const SHRINKAGE_ROWS: Record<string, string> = {
-  catcher_ooz: "catcher rows", umpire_ooz: "umpire rows", platoon_vs_lhp: "hitter rows against left-handed pitching",
-};
-const CHECKS_FILE = "The source data is not in the public repository. This command checks the published file; it does not rebuild it.";
+export { SHRINKAGE_ROWS } from "./findingSpecHelpers";
+export type { FindingSpec } from "./findingSpecHelpers";
 
 export const FINDING_SPECS: Record<string, FindingSpec> = {
   "bookmaker-accuracy": {
@@ -99,7 +64,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
   "forecast-life": {
     title: "The life of a forecast",
     asked: "When does new information reach the market price, before and during a game?",
-    claim: "Published prices absorb information gradually before a game and step with the score during it.",
+    claim: "In three of the five sports half of the recorded pre-game price movement came in the last few hours before the start; during the game the market's error shrinks from the first inning to the ninth in baseball but not over a soccer match.",
     limit: "This page traces both curves and tests nothing.",
     artifactId: "novel_line_half_life",
     n: (a) => `${fmt(sum(((a.results ?? []) as R[]).map((r) => r.n_move_pairs)))} pre-game move pairs across ${fmt((a.results ?? []).length)} results`,
@@ -272,7 +237,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     title: "Home advantage in international football",
     asked: "Do national teams do better at home than at a neutral venue?",
     claim: "In this sample, the designated home side won more often and had a higher average goal difference at home than at neutral venues.",
-    limit: "The split held in a local leak-free test and has not been replicated on an independent corpus.",
+    limit: "Neutral games are not a random set, since most come from final tournaments, and the gap has not been checked on independent data.",
     artifactId: "soccer_home_advantage",
     reproduceNote: CHECKS_FILE,
     verdicts: (a) => [a.receipt?.verdict],

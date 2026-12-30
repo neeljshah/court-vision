@@ -71,7 +71,7 @@ export function ValidationDiscipline() {
     <Panel>
       <PanelHead title="eight checks, and why most signals are rejected" />
       <div className="flex flex-col gap-3 p-4">
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           Markets are efficient, so most candidate signals carry no real information once
           you stop fooling yourself. Eight stacked controls each remove one way to fool
           yourself. A signal must clear ALL of them to ship -- and an honest{" "}
@@ -81,24 +81,24 @@ export function ValidationDiscipline() {
         <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {CONTROLS.map((c, i) => (
             <li key={c.name} className="flex gap-3 border border-border bg-surface-1 p-3">
-              <span className="mt-0.5 font-data text-[11px] font-semibold text-muted-foreground">
+              <span className="mt-0.5 font-data text-xs font-semibold text-muted-foreground">
                 {`0${i + 1}`}
               </span>
               <div>
-                <div className="flex items-center gap-1 text-xs font-semibold tracking-tight text-foreground">
+                <div className="flex items-center gap-1 text-sm font-semibold tracking-tight text-foreground">
                   {c.name}
                   {c.plain && (
                     <InfoTip text={c.plain} ariaLabel={`${c.name} explained simply`} />
                   )}
                 </div>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
+                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                   <span className="text-foreground/70">guards against:</span> {c.guards}
                 </p>
               </div>
             </li>
           ))}
         </ol>
-        <p className="border border-info/40 bg-info/5 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
+        <p className="border border-info/40 bg-info/5 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
           Only a signal that survives every control becomes a CALIBRATION prior or scouting
           note -- and even then,{" "}
           <span className="font-semibold text-foreground">vs_close stays UNPROVEN</span> until

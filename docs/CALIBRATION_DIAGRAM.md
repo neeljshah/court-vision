@@ -1,5 +1,7 @@
 # Reliability diagram and Murphy Brier decomposition: a worked example on a withdrawn corpus
 
+> **Status:** kept as a worked example of the method, checked 2026-12-30; its figures come from a withdrawn data set and are not current. For current values see [CALIBRATION_RECORD.md](CALIBRATION_RECORD.md).
+
 > **READ-ONLY calibration artifact + methodology demo.** Computed over already-settled (predicted probability, binary outcome) pairs. No model is trained, loaded, or re-predicted here; this only re-scores outcomes that are already final. `edge_claimed = False` -- this is forecaster calibration, not a dollar/ROI/edge claim. On these same 78,986 rows the live market price scores better than the model: Brier 0.2067 against 0.2377, verdict BEHIND ([Gate A-0](evidence/ingame/GATE_A0_2026-09-14.md)).
 
 > **What this diagram is (read this first).** The rows below are the in-game model's probabilities from the joined MLB tick corpus, the same rows that [Gate A-0](evidence/ingame/GATE_A0_2026-09-14.md) scores as the in-game model. The large gaps are that model's calibration error on this corpus. An earlier version of this page called the rows a static pregame baseline that a later step corrects; that was wrong. The 0.241 -> 0.126 result in [INGAME_PROOF.md](INGAME_PROOF.md) is a separate test, scored after innings 3, 5 and 7, and does not describe these rows. This page demonstrates the reliability and decomposition tool (`scripts/platformkit/calibration_diagram.py`, private repository).

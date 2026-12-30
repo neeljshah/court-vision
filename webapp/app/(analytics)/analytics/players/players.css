@@ -1,0 +1,64 @@
+.pl-search{width:100%;max-width:440px;font-family:var(--font-sans);font-size:15px;color:var(--ink);background:var(--paper-raised);border:1px solid var(--rule-strong);border-radius:var(--radius-pill,999px);padding:11px 18px;min-height:44px;margin:22px 0 6px}
+.pl-search::placeholder{color:var(--ink-3)}
+.pl-filter-info{display:flex;align-items:center;flex-wrap:wrap;column-gap:14px;font-size:14px;color:var(--ink-2)}
+.pl-filter-info button{min-height:44px;font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pl-notes{margin-top:26px}
+.pl-notes h3{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:650;margin-bottom:12px}
+.pl-notes h3 span{width:8px;height:8px;border-radius:50%}
+/* Each group is a sideways strip: two rows on a wide screen, one on a phone. In a plain grid the
+   notes ran to about sixty rows at 1024 px before the first table. */
+.pl-marq{display:grid;grid-auto-flow:column;grid-auto-columns:290px;grid-template-rows:repeat(2,auto);gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 12px}
+.pl-card{scroll-snap-align:start}
+.pl-card{display:flex;flex-direction:column;color:var(--ink-3);background:var(--paper-raised);border:1px solid var(--rule);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:18px;transition:box-shadow var(--dur-base) var(--ease-ui),border-color var(--dur-base) var(--ease-ui)}
+.pl-card:hover{box-shadow:var(--shadow-raise);border-color:var(--accent);text-decoration:none}
+.pl-card b{font-weight:600;font-size:18px;line-height:1.25;color:var(--ink)}
+.pl-card p{color:var(--ink-2);font-size:14px;line-height:1.5;margin:8px 0 14px}
+.pl-card div{margin-top:auto}
+.pl-card strong{font-family:var(--font-display);font-weight:500;font-size:1.9rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.pl-card div span{font-size:13px}
+.pl-card small{font-size:12px;line-height:1.45;margin-top:10px;padding-top:9px;border-top:1px solid var(--rule)}
+@media(max-width:640px){.pl-marq{grid-template-rows:auto;grid-auto-columns:min(270px,82%)}}
+/* What it measures, smallest sample, worked example; the spread chart sits beside them. */
+.pl-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 34px;margin:14px 0 18px;padding:18px 20px;border:1px solid var(--rule);border-radius:var(--radius-card);background:var(--paper-raised)}
+.pl-guide dl{display:grid;gap:12px;align-content:start}
+.pl-guide dt{font-size:12px;font-weight:700;color:var(--ink-3)}
+.pl-guide dd{font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:68ch}
+.pl-spread figcaption{font-size:15px;font-weight:600;line-height:1.35;margin-bottom:12px}
+.pl-spread svg{display:block;width:100%;height:96px;border-bottom:1px solid var(--rule-strong)}
+.pl-spread rect{fill:var(--null)}
+.pl-spread rect.on{fill:var(--accent)}
+.pl-spread p,.pl-axis{font-size:12px;line-height:1.5;color:var(--ink-3)}
+.pl-axis{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;margin:4px 0 6px}
+/* pack-jump chips: the atlas is ~1,549 rows across 7 packs; without a shortcut a
+   phone visitor finger-scrolls past ~482 NBA rows to reach MLB/soccer/tennis.
+   Anchor links (section ids already exist), not sticky -- a pinned bar would eat
+   the viewport the nav fix just reclaimed. 44px min touch target. */
+.pl-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.pl-jump a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--ink-2);border:1px solid var(--rule-strong);border-radius:var(--radius-pill,999px);padding:6px 14px;white-space:nowrap;background:var(--paper-raised)}
+.pl-jump a:hover{border-color:var(--accent);color:var(--ink);text-decoration:none}
+.pl-jump a .n{color:var(--ink-3);margin-left:7px;font-variant-numeric:tabular-nums}
+/* Edge-fade scroll cue (same recipe as charts/Figure.tsx scrollFrame): a paper
+   fade + soft shadow at each edge that self-hides at the scroll start/end via the
+   local-vs-scroll background-attachment mix. The sticky Entity column made the
+   overflowing stat columns look like the whole table; this "more this way" hint
+   tells a phone reader to swipe. Charts + Forecaster tables already wear it. */
+.pl-tblwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius-card);
+  background-color:var(--paper);
+  background-image:linear-gradient(to right,var(--paper),rgba(0,0,0,0)),linear-gradient(to left,var(--paper),rgba(0,0,0,0)),radial-gradient(farthest-side at 0 50%,rgba(40,30,20,.16),rgba(0,0,0,0)),radial-gradient(farthest-side at 100% 50%,rgba(40,30,20,.16),rgba(0,0,0,0));
+  background-position:left center,right center,left center,right center;
+  background-repeat:no-repeat;
+  background-size:36px 100%,36px 100%,14px 100%,14px 100%;
+  background-attachment:local,local,scroll,scroll}
+.pl-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.pl-tbl th{text-align:left;vertical-align:bottom;font-weight:650;font-size:12px;line-height:1.35;color:var(--ink-3);padding:11px 12px;border-bottom:1px solid var(--rule-strong);min-width:92px;background:var(--paper)}
+.pl-tbl th+th,.pl-tbl td+td{text-align:right}
+.pl-tbl td{padding:10px 14px;border-bottom:1px solid var(--rule);color:var(--ink-2);white-space:nowrap}
+.pl-tbl td+td{font-family:var(--font-mono);font-feature-settings:'tnum' 1;color:var(--ink)}
+.pl-tbl tbody tr:hover td{background:var(--paper-tint)}
+.pl-tbl a{font-weight:500;display:inline-block;padding:4px 0;margin:-4px 0}
+/* pin the Entity column so scrolling right to read stats never loses the name.
+   opaque bg covers the columns sliding under it; a hairline marks the pinned edge. */
+.pl-tbl th:first-child,.pl-tbl td:first-child{position:sticky;left:0;z-index:1;background:var(--paper-raised);box-shadow:1px 0 0 var(--rule)}
+.pl-tbl th:first-child{background:var(--paper);z-index:2}
+/* The site header stays pinned at every viewport width. */
+.pl-anchor{scroll-margin-top:80px}

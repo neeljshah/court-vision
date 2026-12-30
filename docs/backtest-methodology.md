@@ -1,11 +1,13 @@
-Status: a design document written 2026-04-23, with later corrections dated in the text. The engine code, scripts and data files it names are in the private repository and do not run from a public clone; what does run is listed in [REPRODUCE.md](../REPRODUCE.md). No closing-line value has been measured against a Pinnacle close as of 2026-10-19.
-
 # Backtest Methodology
+
+> **Status:** design document of 2026-04-23 with later corrections, checked 2026-12-30. The engine code, scripts and data files it names are in the private repository; what runs on a public clone is in [REPRODUCE.md](../REPRODUCE.md). No closing-line value against a Pinnacle close had been measured as of 2026-10-23.
+
+**On this page:** [Walk-Forward Harness](#walk-forward-harness) - [CLV Labeling](#clv-labeling) - [Shin Devig on Closing Lines](#shin-devig-on-closing-lines) - [What Counts as a Settled Bet](#what-counts-as-a-settled-bet) - [Paper Trading vs Historical Backtest](#paper-trading-vs-historical-backtest) - [Reproducibility Hashing (planned, never built)](#reproducibility-hashing-planned-never-built) - [Leak-free construction -- the four guarantees, enforced in code](#leak-free-construction----the-four-guarantees-enforced-in-code) - [CLV over ROI -- why, and how the gate treats unmeasurable CLV](#clv-over-roi----why-and-how-the-gate-treats-unmeasurable-clv) - [Full-System Backtester (Phase 18.5)](#full-system-backtester-phase-185)
 
 This document describes how CourtVision backtests prop models and CLV. It covers the
 walk-forward harness, bet labeling, closing-line sourcing, and the distinction between
-historical backtest and live paper trading. Every claim cites a source file or a
-ROADMAP phase number.
+historical backtest and live paper trading. "Phase" numbers refer to the build plan of
+spring 2026; a phase named here is not proof that the step was built.
 
 ---
 
@@ -26,7 +28,7 @@ known at tip-off. This requires three guarantees:
    `add_rolling_features` function in
    src/features/feature_engineering.py *(private repository)*.
 
-3. **Season purge.** Any game from the same team within 48 hours of the test game is
+3. **Purge window.** Any game from the same team within 48 hours of the test game is
    dropped from the training window. This prevents same-series autocorrelation leakage
    (see [docs/quant-methodology.md](quant-methodology.md)).
 
@@ -48,15 +50,15 @@ $$\text{CLV}_i = p_{\text{devig, close}} - p_{\text{devig, open}}$$
 For over/under prop bets, "toward the bet" means the line moved in the direction that
 benefits the bettor after the bet was placed.
 
-**Why CLV over ROI.** On 312 settled bets, realized ROI has a standard error of
-roughly 5% — it cannot distinguish a 3.8% edge from noise. CLV against Pinnacle's close
-is approximately unbiased because Pinnacle's closing line is the best available
-estimate of the game's true probability at tip-off. CLV converges to the edge at
-roughly 5× the rate of ROI on typical bet counts.
+**Why CLV over ROI.** At -110 prices the return on one bet has a standard deviation of about
+0.95 units, so on 312 settled bets realized ROI has a standard error of about 5.4% -- it cannot
+tell a return of a few percent from noise. CLV moves far less from bet to bet, so it settles
+sooner. It rests on one assumption: that the sharp close is a fair estimate of the true
+probability. An earlier version said CLV converges "5x faster"; no saved measurement backs that figure.
 
 **Source:** Closing lines are fetched from Pinnacle by `src/data/line_monitor.py`
-and recorded with a `recorded_at` timestamp. Only lines recorded within 5 minutes of
-tip-off are used for CLV; stale lines (> 5 min pre-tip) are excluded.
+and recorded with a `recorded_at` timestamp. By design only lines recorded within 5 minutes of
+tip-off count for CLV. As of 2026-10-23 no such reading existed ([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)).
 
 ---
 
@@ -114,24 +116,24 @@ decisions that the backtest cannot replicate.
 
 ---
 
-## Reproducibility Hashing
+## Reproducibility Hashing (planned, never built)
 
-Release v0.14.0-80g (private repository; none of these files is in the public tree, so this check cannot be run from a public clone) contains:
+**Correction, 2026-12-30:** this section describes a release (v0.14.0-80g) that does not exist. Neither the
+folder `data/release/` nor `scripts/reproduce.py` is in the private repository, so there is nothing to
+reproduce here. What can be recomputed today is in [REPRODUCE.md](../REPRODUCE.md). The plan was:
 - `data/release/v0.14/game_list.json` — ordered list of 80 game IDs used in the holdout
 - `data/release/v0.14/seeds.json` — random seeds for Monte Carlo and model training
 - `data/release/v0.14/pod_config.json` — RunPod instance spec used for the CV run
 - `data/release/v0.14/output_hashes.txt` — SHA256 of every tracking JSON and model file
 
-A reviewer with access to the source video files can run:
+A reviewer with the source video files would then have run:
 
 ```bash
 python scripts/reproduce.py --seed 42 --games data/release/v0.14/game_list.json
 sha256sum -c data/release/v0.14/output_hashes.txt
 ```
 
-and reproduce the headline Results table bit-exactly. The SHA256 manifest is the
-primary reproducibility artifact; it makes the claims falsifiable without trusting
-any intermediate representation.
+and compared the hashes. Neither command works today.
 
 ---
 
@@ -161,20 +163,20 @@ SHIP/REJECT/DEFER verdict policy.
 
 ## CLV over ROI -- why, and how the gate treats unmeasurable CLV
 
-ROI on a few hundred settled bets has a standard error of ~3-4%; it cannot distinguish a
-small real edge from noise. CLV against the Shin-devigged sharp close is approximately
-unbiased and converges to the edge ~5x faster than ROI. Two binding rules follow:
+ROI on 250 to 600 settled bets at -110 has a standard error of about 4 to 6%; it cannot tell a
+small real effect from noise. CLV against the Shin-devigged sharp close varies far less per bet. Two
+binding rules follow:
 
 1. **CLV is measured FORWARD, never claimed retrospectively.** A retrospective open-time
    model has ~0 correlation with the realized open->close move (corr +0.0038, CI95
    [-0.046, +0.055] = zero); the move is the market's own sharpening, not ours to harvest
    (see [docs/MARKET_EFFICIENCY_PROOF.md](MARKET_EFFICIENCY_PROOF.md) section 3).
 2. **Unmeasurable CLV is NON-BLOCKING, never a false fail.** When no captured closing line
-   exists yet (still the case as of 2026-10-19) `clv_check` returns `(None, True)` so the
+   exists yet (still the case as of 2026-10-23) `clv_check` returns `(None, True)` so the
    ledger records CLV as pending rather than failing the gate on absent data
    (`src/loop/gate.py::clv_check`).
 
-The full-season walk-forward shows CLV ~ 0 (corr-with-outcome 0.001); its season Brier pair was
+The full-season walk-forward of June 2026 showed CLV ~ 0 (corr-with-outcome 0.001; a private run with no public row-level file); its season Brier pair was
 withdrawn 2026-09-14 (no artifact). The separate MOV-Elo held-out test gives Brier 0.1735 vs 0.1666
 for the Shin-devigged close (n=372, CI includes 0, underpowered). "Well-calibrated
 but does not beat the close" is the correct, honest output of the framework -- not a defect.
@@ -187,12 +189,12 @@ retraction context in [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) and
 ## Full-System Backtester (Phase 18.5)
 
 The historical backtest in `src/prediction/prop_backtester.py` operates at the model
-level — it tests whether the model predictions are accurate, not whether the full
+level — it tests how close the model predictions are, not whether the full
 daily stack (lineup refresh → bet_selector → portfolio optimizer → simulated fill)
 behaves correctly end-to-end.
 
-Phase 18.5 adds a full-system replay engine (`scripts/backtest_system.py`) that
-replays the complete daily flow including:
+Phase 18.5 added a replay script (`scripts/backtest_system.py`, private repository). Its design
+covers the complete daily flow. I publish no result from it. The design includes:
 
 - Simulated slippage and fill-price friction (modeled from historical spread data)
 - Book repricing after large bets (adverse market impact)
@@ -200,8 +202,8 @@ replays the complete daily flow including:
 - P&L output metrics: total ROI, CLV beat rate, max drawdown, Sharpe, bet count,
   per-book and per-stat breakdown
 
-This becomes a regression test: run after every model change to catch P&L regressions
-before deploy.
+The intended use is a regression test after each model change. Any profit figure such a replay
+prints is simulated and is not a result of this project.
 
 ---
 

@@ -25,8 +25,8 @@ describe("ScoreDecomposition", () => {
 
   it("shows the signed six-decimal reconstruction remainder", () => {
     render(<ScoreDecomposition sports={sports} />);
-    expect(screen.getByText((_, element) => element?.textContent === "0.293529 - 0.227887 = 0.065642")).toBeInTheDocument();
-    expect(screen.getByText("0.065642")).toBeInTheDocument();
+    // published minus rebuilt: 0.227887 - 0.293529, the sign of Table 1 in the Brier paper
+    expect(screen.getByText("-0.065642")).toBeInTheDocument();
   });
 
   it("keeps the published populations separate", () => {

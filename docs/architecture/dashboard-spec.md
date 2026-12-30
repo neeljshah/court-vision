@@ -1,11 +1,14 @@
-# Dashboard Specification — Bloomberg Terminal for Sports Betting
+# Dashboard Specification — the First Design
+
+> **Status:** design of May 2026, **never built in this form**; kept as a record, checked 2026-12-30. The public site is a static analytics site, described in [ANALYTICS_SITE.md](../ANALYTICS_SITE.md). Sample figures in the panels are layout examples, not results.
+
+**On this page:** [Reconciliation with the shipped contract (honesty rails)](#reconciliation-with-the-shipped-contract-honesty-rails) - [Design Philosophy](#design-philosophy) - [Tech Stack](#tech-stack) - [Panel Specifications](#panel-specifications) - [Layout](#layout)
 
 *Design specification for the real-time monitoring interface.*
 
-> This is an **aspirational design spec**, not a description of shipped behavior.
-> For what actually ships today, see [`docs/FRONTEND_OVERVIEW.md`](../FRONTEND_OVERVIEW.md)
-> (the React + shadcn/ui decision-support panel) and [`docs/API.md`](../API.md)
-> (the Auto-API contract that backs it).
+> "Shipped" on this page means the private decision-support panel
+> ([`docs/FRONTEND_OVERVIEW.md`](../FRONTEND_OVERVIEW.md)) and the API behind it
+> ([`docs/API.md`](../API.md)), as they stood in June 2026.
 
 ---
 
@@ -20,7 +23,7 @@ and do **not** expose any of that:
 | P&L / ROI / Sharpe / bankroll curve | **No `$` / `roi` / `pnl` / `profit` / `bankroll` field exists** in the Auto-API contract (`predict_service/contracts.py`). `EdgeRow` carries `model_prob`, `market_prob`, and probability-space `ev` only. |
 | "Your prob − book implied" Edge % | Shipped as `edge = model_prob - market_prob` (probability space), with `edge_claimed` stamped **`false`**. |
 | Recommended Kelly **bet amount** ($) | Shipped as **units only** (`flat_unit` + capped quarter-Kelly **units**) via `/api/v1/bestbets/*`; never a dollar stake. |
-| Realized-edge / profit framing | The only money-adjacent yardstick is **CLV** ("better-number-than-close"), from the vetted `clv_ledger`, flagged `clv_is_proxy` where the close is a proxy. Markets are efficient; this is calibrated decision-support. |
+| Realized-edge / profit framing | The only money-adjacent yardstick is **CLV** ("better-number-than-close"), from the vetted `clv_ledger`, flagged `clv_is_proxy` where the close is a proxy. No reading exists yet. |
 | "Execute / place bet" | **Paper only.** `executed` is always `false`; `/api/intent` logs a non-binding manual record; there is no sportsbook connection. |
 
 Read every dollar figure in the panels below as design intent superseded by the
@@ -45,14 +48,14 @@ Real-time delivery uses **SSE (`/api/stream/*`) with a 30s poll fallback**
 
 ## Design Philosophy
 
-No existing tool (OddsJam, Unabated, Pikkit, Betstamp) combines:
+The design set out to combine in one screen (I did not make a full comparison with existing tools):
 - Custom model signals with CV-derived features
 - Portfolio-level risk management (real-time correlation, not just position tracking)
 - Bet tracking with CLV (not just P&L)
 - Account health monitoring across multiple books
 - System health monitoring with data freshness alerts
 
-The goal: an integrated quant betting terminal. Dense information, no wasted space, sub-second updates for live odds. Think Bloomberg terminal — not a betting app.
+The goal was one dense monitoring screen with sub-second updates for live odds.
 
 ---
 
@@ -84,7 +87,7 @@ The goal: an integrated quant betting terminal. Dense information, no wasted spa
 
 ### Panel 1: Live Opportunity Feed (Primary View)
 
-Real-time ranked list of +EV bets across all books.
+Ranked list of the largest gaps between model and price, across all books.
 
 **Columns:**
 | Column | Description |
@@ -208,15 +211,14 @@ Per-book cards showing:
 
 **Rolling CLV by time window:**
 - 7-day, 30-day, 90-day, full history
-- Plotted as time series — should show positive trend if edge is real
+- Plotted as time series, with its interval
 
 **By market type breakdown:**
-- Which prop types have best CLV (size up there)
-- Which have worst CLV (reduce or stop)
+- Which prop types have the best and the worst CLV, with sample sizes
 
 **CLV vs ROI comparison:**
-- If CLV positive but ROI negative: variance → run more volume
-- If both negative: model problem → investigate
+- If they disagree: the sample is probably too small to say
+- If both are negative: treat it as a model problem
 
 **Edge decay alert:** If 30-day CLV drops below 5-day trailing CLV by > 10 bps: flag edge decay. This is the signal to check feature importance drift.
 

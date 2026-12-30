@@ -1,23 +1,22 @@
 # CourtVision -- Front-End Product README
 
-A calibrated, multi-sport prediction **product** (NBA / MLB / soccer, with tennis
-honest-empty in the offseason). One pipeline turns raw game data into a single
-coherent, calibrated prediction per market, and this webapp is the cohesive,
-honest reader for it.
-
-> **Honest by construction.** UNITS / probability only -- there is **no `$`
-> field anywhere**. The honest win is **calibration, not a market edge**. The
-> self-improve loop is **READY but INERT** (human-gated OFF). Real money is
-> **DENY** (paper only). `vs_close` is **UNPROVEN** where no liquid in-play price
-> exists. The UI never fabricates a game or a number; missing data degrades to an
-> explicit EMPTY / Stale / Degraded / Unavailable state, **never green-on-missing**.
-
-> **Status: this file describes the local product build of June 2026.** The public
+> **Status (2026-12-30): superseded, kept as a record of the local build of June 2026.** The public
 > site is now a static export on GitHub Pages; its map is
 > [docs/ANALYTICS_SITE.md](../docs/ANALYTICS_SITE.md). `/risk`, `/progress`, `/system`
 > and `/p6` are now redirects, and the panels listed for them below were removed,
 > as were `AppShell`, `Nav`, `ProductStatusBadges` and `lib/config.ts`.
 > `scripts\view_local.ps1` and the Python services are not in the public repository.
+
+A calibrated, multi-sport prediction web app (NBA / MLB / soccer, with tennis
+empty in the offseason). One pipeline turns raw game data into a single
+calibrated prediction per market, and this app shows it.
+
+> **Rules of the build.** UNITS / probability only -- there is **no `$`
+> field anywhere**. What it shows is **calibration, not a market edge**. The
+> self-improve loop is **READY but INERT** (human-gated OFF). Real money is
+> **DENY** (paper only). `vs_close` is **UNPROVEN** where no liquid in-play price
+> exists. The UI never fabricates a game or a number; missing data degrades to an
+> explicit EMPTY / Stale / Degraded / Unavailable state, **never green-on-missing**.
 
 ---
 
@@ -113,8 +112,8 @@ The product is honest by construction. Three gates are human-gated and remain
 
 No signal ships: 0 of 60 candidate classes. **Soccer corners** is kept as an
 unshipped **CALIBRATION** proposal, not a market edge, and it is not counted as
-surviving the multiplicity correction. A REJECT is recorded as a
-SUCCESS (markets are efficient). The retracted artifact numbers
+surviving the multiplicity correction. A rejection is recorded as a
+result. The retracted artifact numbers
 (+18.38% / 0.119 / +54% / 78.11) are never printed as current.
 
 ---

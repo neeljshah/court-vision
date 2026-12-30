@@ -1,9 +1,11 @@
 # Deploy to Railway — make the dashboard truly always-on
 
+> **Status:** superseded; an older recipe (spring 2026) for a private dashboard, kept for reference. The public site is a static export on GitHub Pages: see [ANALYTICS_SITE.md](ANALYTICS_SITE.md) and [webapp/README.md](../webapp/README.md). Prices, plan limits and screens on Railway and Fly.io were not checked again.
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 End state: a permanent URL like `https://courtvision-live.railway.app`
-that updates 24/7 without your laptop being on. About **10 minutes** of
+that is meant to keep updating without your laptop being on. About **10 minutes** of
 clicks the first time, then `git push` for every update.
 
 Railway gives you ~$5/mo of free execution credit, plenty for one
@@ -17,7 +19,10 @@ always-on Python process.
    If it isn't there yet:
    ```bash
    cd C:\Users\you\nba-ai-system
-   git init && git add . && git commit -m "init"
+   git init
+   git add <each file or folder the app needs, by name>
+   git status      # read the list first: no data/, no vault/, no keys
+   git commit -m "init"
    gh repo create courtvision-live --private --source=. --push
    ```
 
@@ -59,8 +64,9 @@ always-on Python process.
 
 6. **Save** — Railway redeploys with the new env vars (~30 sec).
 
-7. Open the URL. You should see the pregame card + EV+ bets within a
-   few seconds.
+7. Open the URL. You should see the pregame card, and the estimates the page labels
+   EV+, within a few seconds. They are model estimates: no forecast here has
+   beaten the closing price ([BETTING.md](BETTING.md)).
 
 ---
 
@@ -84,7 +90,9 @@ LIVE_V2_GAME_IDS=0042500315,0042500316
 
 Standard git flow:
 ```bash
-git add . && git commit -m "tweak" && git push
+git add <the files you changed>
+git commit -m "tweak"
+git push
 ```
 
 Railway auto-redeploys on every push to the default branch.

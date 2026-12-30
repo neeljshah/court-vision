@@ -2,16 +2,18 @@
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
-> **Status: historical and paused.** This document describes the earlier basketball
+> **Status: historical and paused, checked 2026-12-30.** This document describes the earlier basketball
 > broadcast pipeline as designed and run through mid-2026. The program has been paused
 > since 2026-09-17: the frozen audit accepted no game as coordinate-quality evidence,
-> and tracked features carry no measured forecast lift. Nothing below is a validated
-> accuracy claim. The current tracking work is the football broadcast sample at
-> https://neeljshah.github.io/court-vision/soccer-tracking/
+> and no forecast gain from its features was measured. Nothing below is a checked quality
+> figure. Current work: the [football sample](FOOTBALL_TRACKING.md) and a new basketball pipeline in
+> development ([checks so far](BASKETBALL_TRACKING.md)); both use other code and their own networks.
+
+**On this page:** [What it was for](#what-it-does-and-why-it-matters) - [Architecture](#pipeline-architecture) - [Failure modes](#known-failure-modes-per-stage) - [Artifact flow](#artifact-flow-lineage-not-edge) - [Limits](#honest-limitations) - [Running it](#running-the-pipeline) - [Targets never reached](#roadmap-targets-not-yet-achieved)
 
 > Deep-dive on the broadcast-video → court-coordinate pipeline.
 > For system-level context see [`ARCHITECTURE.md`](../ARCHITECTURE.md).
-> For honest accuracy numbers and limitations see
+> For what was and was not measured see
 > [`docs/JOB_EVIDENCE_PACKET.md`](JOB_EVIDENCE_PACKET.md).
 
 ---
@@ -31,13 +33,14 @@ special camera hardware. Everything ran on a single consumer RTX 4060 GPU.
 
 The gap exists because commercial systems use dedicated arena camera rigs and
 proprietary software. This pipeline was designed to extract spatial features from the
-broadcast feed alone at a several-orders-of-magnitude lower cost; the quality of
-those features was not validated.
+broadcast feed alone at a lower compute cost. The two are not equal products: the
+quality of these features was never checked against the true positions.
 
 **State when paused:** CV-derived features (defender distance, spacing, fatigue
-proxy) were wired into the production prop models and were assigned SHAP
-importance ≈ 0.0 in production. The CV layer was running plumbing — it was not
-a demonstrated predictive edge. See `docs/JOB_EVIDENCE_PACKET.md §4`.
+proxy) were wired towards the prop models, but no forecast gain was measured.
+Earlier versions of this page gave their importance as 0.0. The lift file behind
+that says `has_cv_data: false`: the comparison held no tracking data and the
+retrain never ran, so the importance is unknown, not zero. See `docs/JOB_EVIDENCE_PACKET.md §4`.
 
 ---
 
@@ -351,9 +354,8 @@ confirmed slot persisted in data/nba_ai.db
 **Scale achieved:** `cv_features` table: 17,254 rows across 241 games,
 252 distinct real NBA player IDs resolved.
 
-**Honest limitation:** per-player attribution accuracy is early-stage.
-The `docs/JOB_EVIDENCE_PACKET.md` cites ~4% accurate per-player CV attribution
-in the initial implementation. Jersey OCR on broadcast footage is a well-known
+**Honest limitation:** about 4% of players were attributed correctly, by an early
+estimate with no published sample ([packet](JOB_EVIDENCE_PACKET.md)). Jersey OCR on broadcast footage is a well-known
 noise wall: numbers are often occluded, rotated, or covered by overlay graphics.
 
 ---
@@ -480,10 +482,10 @@ comments and the audit packet, not aspirational.
 |---|---|---|---|
 | 1 Homography | Broadcast graphic overlay or single-frame replay corrupts M | Every downstream court coord wrong | 2-frame confirmation gate; EMA blend; `is_replay=True` suspension; drift re-anchor at align < 0.35 |
 | 1 Homography | Wide-angle / close panorama breaks SIFT keypoints | Degraded or rejected M; silent spatial corruption | Inlier-count tiers (`<8` reject, `8-39` blend, `>=40` reset); fall back to last valid M |
-| 2 Ball | `ball_valid_pct = 0%` on some games (`ball_track_suspended` stuck True) | Events fire on degraded ball signal | EventDetector falls back to last-known possessor coords; ~8% of games degrade to imputed means (triage queued at 80 games) |
+| 2 Ball | `ball_valid_pct = 0%` on some games (`ball_track_suspended` stuck True) | Events fire on degraded ball signal | EventDetector falls back to last-known possessor coords; ~8% of games degrade to imputed means (a resume probe was added to the code in May 2026; no re-run of those games is recorded) |
 | 3 Tracking | Re-ID creates stationary "ghost" slots near stars (pass frame-count, fail motion) | Phantom players / mis-attributed positions | Phantom-slot eviction at `FREEZE_AGE=20`; physical-validity speed caps; `MAX_2D_JUMP=250` |
 | 3 Tracking | 10-slot ceiling; subs collapse players via mode-jersey vote | Only ~5-6 stable slots on broadcast | Documented; full 10-player tracking not yet demonstrated |
-| 4 Identity | Jersey OCR noise wall (occlusion, rotation, overlay graphics) | ~4% per-player attribution accuracy | Dual-pass crop + 3-frame majority vote; the frozen audit accepted no game as coordinate-quality evidence, so neither aggregate team/position nor per-player features are validated |
+| 4 Identity | Jersey OCR noise wall (occlusion, rotation, overlay graphics) | about 4% of players attributed correctly, by an early estimate with no published sample | Dual-pass crop + 3-frame majority vote; the frozen audit accepted no game as coordinate-quality evidence, so neither aggregate team/position nor per-player features are validated |
 | 5 Events | EventDetector perimeter-calibrated; center-paint shots missed | Ghost / missed shot events | PBP fallback anchoring (gated on scoreboard-clock OCR) |
 | 6 Scoreboard | Per-quarter `scoreboard_period` NaN / percentile-filled | Per-quarter signals defeated | Confidence = fraction of 5 primary fields read; last-known caching on skip |
 | 7 Features | Pixel-vs-feet unit confusion when M is wrong | Silently corrupted spatial features | ~10 documented sentinel-leak guards (`Bug 30/31/34/...`); auto-rescale + validity caps |
@@ -494,14 +496,12 @@ These are lineage notes, **not** a reason to claim a CV edge — see below.
 
 ```
 broadcast.mp4  ->  tracking_data.csv  ->  cv_features (data/nba_ai.db)  ->  prop models
-                       (Stage 1-6)            (Stage 7)                       (SHAP ~ 0.0)
+                       (Stage 1-6)            (Stage 7)                    (effect not measured)
 ```
 
-The CV features are correctly *plumbed all the way through* to the production prop
-models and are correctly assigned **SHAP importance ~ 0.0** there
-(`cv_lift_report.json: has_cv_data: false`). The honest read: the lineage is real and
-complete; the predictive lift is unproven. This is engineering provenance, **not** a
-predictive moat — do not infer one.
+The code path from video to the model inputs exists. What it adds to a forecast was
+never measured: `cv_lift_report.json` says `has_cv_data: false`. Read this as a record
+of the engineering, not as an advantage.
 
 ## Honest Limitations
 
@@ -511,7 +511,7 @@ predictive moat — do not infer one.
 | Re-ID accuracy ~91% | Not reproduced. OSNet ships with ImageNet weights; production appearance model is the HSV histogram. |
 | Ball tracking valid % | Known issue: `ball_valid_pct = 0%` on some games. |
 | 10-player tracking at 15fps | Not reproduced. Observed ~5–7 fps end-to-end; ~5–6 stable slots on calibration clip. |
-| CV features = predictive edge | CV features are wired into prop models; SHAP importance ≈ 0.0 in production. Complete plumbing, not a demonstrated advantage. No CV predictive-moat claim is made. |
+| CV features = predictive edge | CV features are wired into prop models; their effect was never measured (no tracking data in the comparison, no retrain). No advantage is claimed. |
 
 ---
 
@@ -548,8 +548,8 @@ python scripts/validate/check_tracking.py --video data/videos/clip.mp4
 
 These are engineering targets, not current metrics:
 
-- **YOLOv8-pose ankle keypoints** at every active frame (reduces foot coord
-  error from ~±18" to ~±4"; unlocks contest arm angle for xFG v2)
+- **YOLOv8-pose ankle keypoints** at every active frame (the hope was a
+  steadier foot point; the inch figures quoted earlier had no measurement behind them)
 - **NBA-fine-tuned OSNet weights** (ImageNet pretrain → domain adaptation on
   broadcast jersey crops)
 - **Full MOT benchmarking** (MOTA/IDF1/IDP) on labeled ground-truth game segments

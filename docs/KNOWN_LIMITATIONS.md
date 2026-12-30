@@ -1,12 +1,14 @@
 # Known Limitations
 
-Known gaps of CourtVision. Operational observations date from June 2026 unless marked otherwise; later dates are corrections to the text, and current service status was not checked. Changelog 2026-10-20: stale 2026-06 operational statements re-dated or corrected (daemon count, polarity-bug CLV estimate, scraper status, CV counts); sections not re-measured since 2026-06-11 are marked as such. This file is kept honest so
+**Status:** current; last corrected 2026-12-30. Known gaps of CourtVision. Operational observations date from June 2026 unless marked otherwise; later dates are corrections to the text, and current service status was not checked. Changelog 2026-10-20: stale 2026-06 operational statements re-dated or corrected (daemon count, polarity-bug CLV estimate, scraper status, CV counts); sections not re-measured since 2026-06-11 are marked as such. This file is kept honest so
 that the README and ARCHITECTURE don't have to litter their headline sections with caveats.
 Audit trail of fixes: [`../CHANGELOG.md`](../CHANGELOG.md). Live operational state:
 `CLAUDE-state.md` *(private repository)*.
 
 The philosophy: surface the gaps explicitly so external readers (interviewers, collaborators,
 future contributors) can calibrate trust. Nothing is hidden; nothing is sugar-coated.
+
+**On this page:** [Retracted numbers — the discipline headline](#retracted-numbers--the-discipline-headline) - [Validation gaps](#validation-gaps) - [Data coverage limits](#data-coverage-limits) - [Model limitations](#model-limitations) - [Open technical gaps](#open-technical-gaps) - [Operational fragility](#operational-fragility) - [Commercial readiness](#commercial-readiness) - [Communication policy](#communication-policy)
 
 ---
 
@@ -21,7 +23,7 @@ written here and the inflated one was retired.
 | **+18.38% ROI vs real closing lines** | Market-follow grading artifact: grader bets the market's own devigged direction, never reads the model; priced at flat -110 fiction; filters in-sample tuned | The NBA moneyline Brier gap to the devigged close is not resolved (372 games, underpowered); MLB moneyline and soccer over/under 2.5 trail the close. The assists claim was RETRACTED 2026-07-21 as regime-dependent. No return figure is claimed (this cell earlier gave a break-even-minus-vig range of ~-2% to -5%, which cites no run and is withdrawn) |
 | **endQ3 Brier 0.1191 "Pinnacle-class"** | Two features computed from Q4 data (`halftime_pace_shift`, `trailing_team_q4_usg_hhi`) cause the model to peek at the quarter it predicts; cited source file actually reads 0.1354 | Leak-free ~0.141 after removing the Q4-derived features (a walk-forward estimate from the leak investigation, not the 0.1233 fixed-checkpoint row in [RECEIPTS.md](../RECEIPTS.md)) |
 | **In-play +54% ROI and 78% hit rate on 55,073 bets** | Settled against an L5 rolling-average line proxy, not real sharp closes | L5-proxy model-quality ceiling only; no realized-ROI estimate quoted (no closing-line-value reading existed as of 2026-10-23; [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5) |
-| **Full-season spread/total edge** | Full-season WF backtest (truncation-invariance proven): CLV ≈ 0 (corr-with-outcome = 0.001; explains 0.13%/0.29% of the move; private June 2026 run, no public row-level artifact) | That June comparison did not reproduce; use the September held-out Brier results ([recompute](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)). Every candidate, including assists, was rejected or retracted — no ROI edge claimed |
+| **Full-season spread/total edge** | Full-season WF backtest (truncation-invariance tested): CLV ≈ 0 (corr-with-outcome = 0.001; explains 0.13%/0.29% of the move; private June 2026 run, no public row-level artifact) | That June comparison did not reproduce; use the September held-out Brier results ([recompute](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)). Every candidate, including assists, was rejected or retracted — no ROI edge claimed |
 | **In-series win-prob edge** | PBP Finals replay (G1–G3): pooled win-prob Brier **0.34–0.40** (worse than a coin flip) | Three games in progress, with no market comparison. It says nothing about pregame (this cell earlier read a ~47–50% pregame coin flip into it; withdrawn) |
 
 Full proof artifacts and source-code root causes: **[JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)**.
@@ -93,7 +95,7 @@ are checked on **structure**, not profit:
   occlusions; aggregate team-level / position-level CV features are not validated either
   (the later frozen audit accepted no game as coordinate-quality evidence, [CV_TRACKING.md](CV_TRACKING.md))
 
-### CV signal lift in production — SHAP ≈ 0
+### <a id="cv-signal-lift-in-production--shap--0"></a>Forecast lift from tracking features: not measured
 
 I found no measured forecast lift from CV features. Earlier text gave this as **SHAP importance ≈ 0.0** for every CV
 feature; the private lift file it cites (`cv_lift_report.json: has_cv_data: false`) says that no CV data was present,
@@ -191,10 +193,10 @@ on small-N stats (BLK/STL) where the q10 floors at zero.
   [REPRODUCE.md](../REPRODUCE.md). It re-checks committed artifacts, not the private corpora.
 - Training data is gitignored.
 
-### Kelly correlation matrix unpopulated
+### Kelly correlation penalty has no effect <a id="kelly-correlation-matrix-unpopulated"></a>
 
-`src/prediction/betting_portfolio.py` Kelly correlation matrix is empty. Until populated via
-`python scripts/compute_kelly_corr.py`, Kelly sizing treats selections as independent.
+The saved correlation matrix (`data/models/prop_corr_matrix.json`, private, 2026-06-07) holds seven by seven values, but the bet selector calls the sizing function in `src/prediction/betting_portfolio.py` without the open exposure, so the penalty is multiplied by zero
+and Kelly sizing treats selections as independent. Until 2026-12-30 this section said the matrix was empty and named a script that does not exist; a reading of the code that day corrected it.
 How far, and in which direction, that misstates risk on correlated slates is not measured (this line earlier said it
 overstates max-loss risk).
 

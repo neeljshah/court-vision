@@ -1,5 +1,7 @@
 # CourtVision MCP -- Quickstart (zero to connected)
 
+> **Status:** current for the private repository; tool count checked 2026-12-30. No public server address is published.
+
 > **Repository layout note (2026-09-17).** The public repository is the evidence surface: the analytics site, the documentation, the evidence artifacts, the eval gate and the sport-blind kernel. The production engine, adapters, API, operational tooling and bulk corpora (`src/`, `api/`, `domains/`, most of `scripts/` and `tests/`, `data/`) are kept in a private repository; reviewers can request read access. A path cited below that is not in this tree resolves there at tag `pre-minimize-2026-09-17`.
 
 > The MCP server itself ships with the private distribution (it reads the private data lake and resolver ledgers). This page documents its interface and contract.
@@ -18,6 +20,8 @@ dollar edge -- an honest `NO_DATA` is a correct answer, not a failure. See
 > Replace `<REPO_ROOT>` below with the absolute path to your clone of the private repository
 > (e.g. `C:\Users\you\nba-ai-system` or `/home/you/nba-ai-system`).
 
+**On this page:** [0. Fastest path -- remote connector (no clone, no install)](#0-fastest-path----remote-connector-no-clone-no-install) - [1. Clone + Python env](#1-clone--python-env) - [2. Claude Code (CLI)](#2-claude-code-cli) - [3. Claude Desktop](#3-claude-desktop) - [4. First 5 questions (with expected envelope shapes)](#4-first-5-questions-with-expected-envelope-shapes) - [5. Troubleshooting](#5-troubleshooting) - [6. What works without the data lake vs. what stays NO_DATA (honest)](#6-what-works-without-the-data-lake-vs-what-stays-no_data-honest)
+
 ---
 
 ## 0. Fastest path -- remote connector (no clone, no install)
@@ -30,7 +34,7 @@ connector) using the URL the owner gives you (no public URL is published):
 https://<current-tunnel-host>.trycloudflare.com/mcp
 ```
 
-Same nine tools, same fail-closed envelopes, served over the MCP
+The same tools, same fail-closed envelopes, served over the MCP
 streamable-HTTP transport (`scripts/platformkit/mcp_server/http_server.py`).
 The URL rotates per hosting session -- if it does not respond, ask for a
 fresh link or use the local install below.
@@ -91,7 +95,7 @@ Code auto-loads it when you launch `claude` from the repo root):
 `PYTHONPATH=.` lets `python -m scripts...` resolve the package; **launch `claude`
 from `<REPO_ROOT>`** so the relative path anchors correctly (see the cwd
 troubleshooting row). Verify with `/mcp` inside Claude Code -- `courtvision`
-should list 9 tools.
+should list 14 tools.
 
 ---
 
@@ -209,8 +213,7 @@ per tool, instead of faking it.
 - `matchup_preview` -- overall `status: ok`, but its sub-blocks report
   `blocks_absent` for the missing data pieces.
 
-This is by design: the demo proves the **fail-closed contract** (honest
-`NO_DATA` beats a confident guess). To light up the data tools you must build or
+This is by design: an honest `NO_DATA` is better than a confident guess. To light up the data tools you must build or
 sync the local `data/` lake -- which is intentionally not part of any
 clone.
 

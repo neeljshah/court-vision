@@ -46,4 +46,10 @@ step runs in counts-only mode with no markout series, so G3 is still partial and
 **Correction (appended 2026-12-22):** the fill-realism receipts do carry fee-netted markout cells, and every
 one is INSUFFICIENT ([JOB_EVIDENCE_PACKET.md section 4](JOB_EVIDENCE_PACKET.md)). No gate status has changed.
 
+**Update (appended 2026-12-30):** the in-game comparison was repeated on 2026-09-29 with cleaned data. On 177 MLB games the
+model still trailed the live price, by 0.0170 Brier (95% interval 0.0083 to 0.0254;
+[S541](evidence/harness/S541_gate_a0_rederive_2026-09-29.md)). The cleaned soccer sample, 11 games, is too small for a verdict.
+Gate G2 asks for the paired test on the per-game segmented data; that is a different data set and the gate stays open. In the
+last published summary, to 2026-10-22, no game had passed the data-quality check (0 of 61 judged). No gate status has changed.
+
 **Navigate:** [Evidence index](../EVIDENCE.md) - [README](../README.md) - [Doc map](INDEX.md)

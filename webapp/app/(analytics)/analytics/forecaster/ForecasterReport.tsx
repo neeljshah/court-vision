@@ -2,6 +2,8 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { VerdictDot } from "@/components/analytics/VerdictDot";
 import { PageAnswer } from "@/components/charts/PageAnswer";
+import { Depth, PageContents } from "@/components/charts/PageDepth";
+import { RowChart } from "@/components/charts/RowChart";
 import { count, pct } from "@/components/charts/answerMath";
 import type { ForecasterArm, ForecasterArms, RerunRow } from "./forecaster.server";
 
@@ -62,6 +64,7 @@ export function ForecasterReport({ data, rerun = [] }: { data: ForecasterArms; r
         sample={<>{rerun.map((row) => `${row.sport} ${count(row.games)} games; 95% interval on the rating's part ${pct(row.ratingShareCi[0])} to ${pct(row.ratingShareCi[1])}`).join(". ")}. From the <a href={RERUN_URL}>stricter re-run of 2026-09-04</a>.</>}
         notShown={<>A market comparison. Against live market prices the in-game win-probability models are behind on MLB and international soccer; on NBA they are behind at the end of the first quarter and unresolved at the later checkpoints. See the <Link href="/analytics/calibration/">calibration page</Link> and section B of <a href="https://github.com/neeljshah/court-vision/blob/master/EVIDENCE.md">EVIDENCE.md</a>.</>}
       /> : <p style={lede}>This is not a market comparison. The re-run record is not available in this build.</p>}
+      <PageContents items={rerun.length ? [["steps-h", "Three forecasts, one chart"], ["rating-h", "What the rating adds"], ["rerun-h", "Stricter re-run"], ["first-h", "First published figures"], ["split-h", "Where the improvement comes from"]] : [["first-h", "First published figures"], ["split-h", "Where the improvement comes from"]]} />
       <p style={lede}>
         The page compares three versions of our own forecast. Static uses only the pregame team ratings. Score-only uses only the game state. Combined uses both.
       </p>
@@ -70,6 +73,22 @@ export function ForecasterReport({ data, rerun = [] }: { data: ForecasterArms; r
         <p style={{ marginTop: 6 }}>Start here: <Link href="/analytics/calibration/">Calibration reliability</Link></p>
         <p style={{ marginTop: 4 }}>Next: <Link href="/analytics/state-reliability/">State reliability</Link></p>
       </section>
+
+      {rerun.length ? <>
+        <Depth id="steps-h" title="Three forecasts, one chart">
+          <RowChart id="three-forecasts" axisLabel="Brier score (lower is better)" format={(value) => value.toFixed(3)}
+            title={rerun.every((row) => row.staticBrier - row.scoreOnlyBrier > row.scoreOnlyBrier - row.combinedBrier) ? "Knowing the score does most of the work in both sports" : "How each step changes the score"}
+            rows={rerun.map((row) => ({ key: row.sport, label: row.sport, sub: `${count(row.games)} games`, points: [
+              { name: "Static", value: row.staticBrier, tone: "third" as const }, { name: "Score-only", value: row.scoreOnlyBrier, tone: "market" as const }, { name: "Combined", value: row.combinedBrier, tone: "model" as const }] }))}
+            caption="From the stricter re-run. Static is our pregame forecast, score-only uses just the game state, combined uses both. No mark here is a market price. Compare the marks inside a row, not the two sports with each other: their pregame forecasts start from different scores." />
+        </Depth>
+        <Depth id="rating-h" title="What the pregame rating adds">
+          <RowChart id="rating-share" axisLabel="Part of the drop in Brier score that comes from the rating" format={(value) => pct(value)}
+            title={`The rating supplies ${rerun.map((row) => `${pct(row.ratingShare)} of the drop in ${row.sport}`).join(" and ")}`}
+            rows={rerun.map((row) => ({ key: row.sport, label: row.sport, sub: `${count(row.games)} games`, ci: row.ratingShareCi, points: [{ name: "Part from the rating", value: row.ratingShare }] }))}
+            caption="The rest of the drop comes from the score itself, which any viewer can see. The axis is a fraction: 0.1 is 10%. The intervals are the ones published with the re-run." />
+        </Depth>
+      </> : null}
 
       {rerun.length ? <section style={{ ...sec, marginTop: 32 }} aria-labelledby="rerun-h">
         <h2 id="rerun-h" style={h2}>The stricter re-run</h2>
@@ -89,7 +108,7 @@ export function ForecasterReport({ data, rerun = [] }: { data: ForecasterArms; r
 
       <section style={sec}>
         <div style={eye}>First published figures, not reproduced exactly</div>
-        <h2 style={h2}>The first published figures</h2>
+        <h2 id="first-h" style={h2}>The first published figures</h2>
         <p style={lede}>{data.measurement?.identity || "not published"}</p>
         <p style={lede}>Both results come from one public data file. The analysis scripts it names are not in the public repository. Most of the improvement comes from the score itself, as the method document explains: <a href="https://github.com/neeljshah/court-vision/blob/master/docs/INGAME_PROOF.md">docs/INGAME_PROOF.md</a>.</p>
         {data.arms.length ? (
@@ -101,7 +120,7 @@ export function ForecasterReport({ data, rerun = [] }: { data: ForecasterArms; r
 
       <section style={sec}>
         <div style={eye}>First published figures, not reproduced exactly</div>
-        <h2 style={h2}>Where the improvement comes from</h2>
+        <h2 id="split-h" style={h2}>Where the improvement comes from</h2>
         <div aria-label="In-game conditioning measurements" data-scroll-region tabIndex={0} role="region" style={{ marginTop: 20, overflowX: "auto" }}>
           <table style={{ borderCollapse: "collapse", minWidth: 720, width: "100%" }}>
             <thead><tr><th scope="col" style={th}>Sport</th><th scope="col" style={th}>Static</th><th scope="col" style={th}>Score-only</th><th scope="col" style={th}>Combined</th><th scope="col" style={th}>From the score alone</th><th scope="col" style={th}>Added by the rating</th><th scope="col" style={th}>Receipt</th></tr></thead>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getResearchAnalyses } from "@/lib/analytics/researchData";
 import ResearchDetail from "@/components/analytics/library/ResearchDetail";
+import { AnalysisRanges } from "@/components/analytics/lab/AnalysisRanges";
 import { RelatedReading } from "@/components/analytics/RelatedReading";
 import { researchMeta } from "@/lib/seo/families";
 import "../../workspace.css";
@@ -19,5 +20,5 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
 export default function ResearchPage({ params }: { params: { id: string } }) {
   const analyses = getResearchAnalyses(), analysis = analyses.find(a => a.id === params.id);
   if (!analysis) notFound();
-  return <><ResearchDetail analysis={analysis} related={[]} /><div className="cv-workspace"><div className="cv-workspace-inner"><RelatedReading kind="analysis" id={analysis.id} /></div></div></>;
+  return <><ResearchDetail analysis={analysis} related={[]} /><div className="cv-workspace"><div className="cv-workspace-inner"><AnalysisRanges analysis={analysis} /><RelatedReading kind="analysis" id={analysis.id} /></div></div></>;
 }

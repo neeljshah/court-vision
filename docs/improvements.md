@@ -1,8 +1,14 @@
 # Improvements Log
 
-Log of system improvements, bug fixes, and quality upgrades from the early CV/tracking build (2026-03). Most recent first. This file was last updated 2026-03-18; it predates the multi-sport in-game/CLV work and is not kept current -- see .planning/NOW.md *(private repository)* for what the system is doing now.
+> **Status:** historical log of the first basketball build, 12 to 18 March 2026; kept as a record, checked 2026-12-30. Not current: that video pipeline has been paused since 2026-09-17, and what changed since is in [CHANGELOG.md](../CHANGELOG.md).
 
-The vault-based session log this file used to point to has since been archived: `_vault_legacy_archive/Improvements/Tracker Improvements Log.md`. Current session/decision history lives in Claude's auto-memory, not the vault.
+**On this page:** [2026-03-18](#2026-03-18) - [2026-03-17](#2026-03-17) - [2026-03-16](#2026-03-16) - [2026-03-12](#2026-03-12) - [Planned Improvements (Priority Order)](#planned-improvements-priority-order)
+
+Bug fixes and additions, most recent first. The last entry is from 2026-03-18.
+
+**Read the "Impact" percentages with care.** Team separation, ball detection, jersey reading, identity and position
+figures were estimates from watching clips. No labelled truth existed, so none is a measured result. A later check of the
+same pipeline found that per-player attribution did not work ([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)).
 
 ---
 
@@ -35,7 +41,7 @@ All data sources that Phase 4.6 features depend on have been fetched and cached.
 
 ---
 
-### FEAT: CLV backtest baseline established
+### FEAT: winner-prediction baseline (logged as a "CLV backtest"; no closing line was used)
 
 - Method: predict winner from win probability model vs. actual outcomes
 - Result: 70.7% correct winner, MAE=10.2 pts, 3,685 games
@@ -94,7 +100,9 @@ this log are unaudited too.
 
 **Fix:** Dropped imgsz from 1280 → 640. YOLOv8n does not benefit from high input resolution (it was designed for 640). Only YOLOv8x gains meaningful accuracy at 1280+.
 
-**Impact:** +12% processing speed (5.1 → 5.7 fps after additional embedding fix).
+**Impact:** 2.0 → 5.1 fps from the smaller input, then 5.7 fps (+12%) after the embedding fix. **Later finding:** a
+2026-09-04 test on 15 frames of one clip looked for 143 players located by an AI model: 73 were found within 100 pixels at the full
+1920-pixel input against 25 at 640, so the smaller input cost many detections ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4).
 
 ---
 
@@ -213,7 +221,7 @@ Self-improving data collection loop for player statistics:
 - `8-39 inliers` → EMA blend
 - `≥40 inliers` → hard-reset
 
-**Impact:** Court mapping stable over 20+ minute clips.
+**Impact:** Court mapping looked stable over clips of 20 minutes and more (watched, not measured).
 
 ---
 
@@ -249,7 +257,7 @@ Self-improving data collection loop for player statistics:
 
 ## Planned Improvements (Priority Order)
 
-**Status as of 2026-03-18, untracked since:** none of the Phase 2.5/4.6/6 items below were ever marked done or dropped in this doc. The build has since moved on to multi-sport in-game models, CLV tracking, and claim validation (see .planning/NOW.md *(private repository)*) -- treat this section as a historical snapshot, not a live backlog.
+**Status as of 2026-03-18, untracked since:** none of the Phase 2.5/4.6/6 items below were ever marked done or dropped in this doc. The build has since moved on to multi-sport in-game models, CLV tracking, and claim validation -- treat this section as a historical snapshot, not a live backlog.
 
 ### Phase 2.5 (Active)
 

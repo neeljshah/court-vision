@@ -1,19 +1,21 @@
 # 03 - How To See Predictions
 
+> **Status (2026-12-30): partly superseded.** It describes the private web app and API of mid-2026. On the public site several of
+> these pages are now redirects; the current site map is [ANALYTICS_SITE.md](../ANALYTICS_SITE.md).
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
-This guide shows where the system's predictions actually surface -- the web pages, the
+This guide shows where the system's predictions appear -- the web pages, the
 JSON APIs behind them, and the one-shot CLI -- and explains **every number you will see**
 on screen.
 
 Read this first so the framing is clear:
 
-- This is a **calibrated predictor**, not a betting-edge product. The honest, defensible
-  result is "**match the devigged closing line within noise**" on team-strength markets (measured: NBA moneyline indistinguishable at an underpowered n=372; MLB moneyline and soccer O/U 2.5 TRAIL the close with 95% CIs above zero; corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24).
-  Markets are efficient pregame; we do **not** claim to beat them.
-- The one **measured** win is **in-game conditioning**: fusing the pre-game prior with the
-  realized mid-game score sharpens the live win-probability forecast (a **calibration**
-  gain, not a dollar edge -- a live book sees the score too).
+- This is a **calibrated predictor**, not a betting product. Pregame it trails the devigged closing line on MLB moneyline and
+  soccer O/U 2.5, and 372 NBA games are too few to tell (recomputed 2026-09-24).
+  The soccer row is provisional ([known limitations](../KNOWN_LIMITATIONS.md)). I do **not** claim to beat the close.
+- **In-game**, adding the realized score improves a static pregame forecast ([stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA Brier 0.2188 -> 0.1632, MLB 0.2490 -> 0.1280).
+  Most of the gain is the score itself, and the live MLB price is still closer to the outcome ([cleaned MLB comparison](../evidence/harness/S541_gate_a0_rederive_2026-09-29.md)).
 - Everything is **units / probability only -- there is no dollar figure anywhere**, paper
   mode only, and real-money execution is **default-DENY**. (Truth source for any claim:
   `docs/JOB_EVIDENCE_PACKET.md`.)
@@ -47,9 +49,9 @@ On the public site `/bets` now redirects to `/desk/` and `/p6` to `/games/`
 ### `/bets` -- Best Bets card board
 
 The flagship view (`webapp/app/(terminal)/bets/page.tsx`). Cards are grouped into **Live / Pregame /
-Done** sections and ranked by **calibrated model-vs-market divergence + confidence + CLV**.
-A "no bet" result (model matches the efficient close) is rendered as a **calibration
-success**, not a failure. Backed by `GET /api/bestbets/board`.
+Done** sections and ordered by model-vs-market divergence, confidence and closing-line value.
+That order is not evidence that the top card is right: a large divergence is often a stale price or a
+model error. A "no bet" result is a normal outcome and is shown as one. Backed by `GET /api/bestbets/board`.
 
 Each card (its component is no longer in the tree) shows:
 
@@ -86,7 +88,7 @@ expanded with the multi-book line comparison and per-prop line-move history.
 The operator dashboard (`webapp/app/(terminal)/p6/page.tsx`), read-only over the Auto-API. Panels
 include the slate browser, a live CLV scoreboard, the parity grid (cross-sport
 coverage/loop health -- a broken cell goes **red** and fails the gate), the self-improve
-ratchet (shipped **READY but INERT**, human-gated OFF), the in-game panel, ops/health, and
+ratchet (off until its switch file exists; `go.ps1` creates it, see [07](07_RUN_AND_MONITOR.md)), the in-game panel, ops/health, and
 the paper trail streamed over SSE. It **reads** canonical values; it never recomputes them.
 
 ---
@@ -119,7 +121,7 @@ own calibrated probability; and `edge_vs_market = model_prob - market_prob`.
 ## The CLI -- `predict-matchup`
 
 For a one-off forecast without the web stack, use the `predict-matchup` skill, which wraps
-the single buyer-facing entrypoint `scripts/platformkit/predict_matchup.py`:
+the one-matchup command `scripts/platformkit/predict_matchup.py`:
 
 ```bash
 # pregame
@@ -141,7 +143,7 @@ public clone. On a private clone with no local corpus it prints an
 ## How in-game predictions update live
 
 A pregame number is static for a matchup. The **live** number is produced by feeding the
-realized score state through the validated in-game repricer + recalibrator
+realized score state through the in-game repricer + recalibrator
 (`src/prediction/live_engine.py`; CLI path `_ingame_block` in `predict_matchup.py`). On the
 pages, the in-game payload comes from `GET /api/ingame/{sport}/{game_id}/full` and updates
 via the per-game SSE stream:
@@ -155,8 +157,8 @@ via the per-game SSE stream:
         +------ SSE  /api/stream/game/{sport}/{gid}  ----> /p6 InGamePanel, card detail
 ```
 
-The conditioned forecast is sharper than the static prior (the measured calibration win),
-but it is **still calibration, not a dollar edge** -- a live book sees the same score. When
+The conditioned forecast is sharper than the static prior. That is calibration, **not a dollar edge**:
+a live book sees the same score, and on MLB its price was closer to the outcome. When
 no live in-play closing price exists (e.g. NBA offseason), **CLV shows
 `INSUFFICIENT_DATA`** rather than a fabricated value.
 
@@ -164,17 +166,16 @@ no live in-play closing price exists (e.g. NBA offseason), **CLV shows
 
 ## Reading CLV honestly
 
-CLV (closing-line value) = did we get a **better number than the close**. It is the only
-honest yardstick of edge, and it is shown carefully:
+CLV (closing-line value) asks whether the recorded price was **better than the close**
+([definition](../CLV_AND_MARKOUT.md)). It is shown carefully:
 
 - `clv = null` -> renders `CLV: INSUFFICIENT_DATA` (amber, **never green**). This is the
   common case today because liquid in-play closing prices are not yet captured.
 - A numeric CLV is coloured by sign and flagged `(proxy)` when computed against a
   last-seen pre-tip line rather than a true close (`clv_is_proxy`).
 
-Do **not** read the divergence column or the units number as profit. The full-season
-leak-free backtest shows pregame CLV approximately **0** against real closing lines -- the
-market is efficient, and that honest finding is the point.
+Do **not** read the divergence column or the units number as profit. No qualifying closing-line-value
+reading exists yet. An earlier private backtest reported a value near **0**; no public file supports it.
 
 ---
 
@@ -187,7 +188,7 @@ market is efficient, and that honest finding is the point.
 - `webapp/lib/api.ts` -- product-status / honest-findings layer on top of `p5api`.
 - `webapp/lib/types.ts` -- the wire types (`model_prob`, `line`, `tier`, CLV fields).
 - `predict_service/frontend/paper_predictions_routes.py` -- the `market_prob = 1/fair_odds` contract.
-- `scripts/platformkit/predict_matchup.py` -- the buyer-facing pregame + in-game CLI.
+- `scripts/platformkit/predict_matchup.py` -- the pregame + in-game command.
 - `.claude/skills/predict-matchup/SKILL.md` -- how to invoke that CLI.
 - `src/prediction/live_engine.py` -- the in-game projection / repricer.
 - `api/main.py` -- the FastAPI surface (~99 endpoints across 12 routers) behind the Auto-API.

@@ -242,7 +242,7 @@ const itemS: CSSProperties = {
   display: "flex", alignItems: "center", gap: 10, padding: "8px 16px", cursor: "pointer", fontSize: 14,
 };
 const typeTagS: CSSProperties = {
-  color: "var(--ink-3)", fontSize: 10, border: "1px solid var(--rule)",
+  color: "var(--ink-3)", fontSize: 11, border: "1px solid var(--rule)",
   borderRadius: "var(--radius-chip, 4px)", padding: "1px 6px",
 };
 const emptyS: CSSProperties = { padding: "24px 18px", color: "var(--ink-3)", fontSize: 14 };

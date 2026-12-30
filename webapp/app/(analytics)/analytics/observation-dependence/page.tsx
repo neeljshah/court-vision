@@ -6,6 +6,8 @@ import { Receipt } from "@/components/analytics/Receipt";
 import { buildObservationDependence } from "@/lib/analytics/observationDependence";
 import { loadArtifact, type Artifact } from "@/lib/showcase.server";
 import { PageAnswer } from "@/components/charts/PageAnswer";
+import { PageContents } from "@/components/charts/PageDepth";
+import { IntervalWidths } from "@/components/analytics/observation-dependence/IntervalWidths";
 import { count, sportInText, sportName } from "@/components/charts/answerMath";
 import { mlbTickShares } from "@/lib/analytics/dataIntegrity";
 import "./observation-dependence.css";
@@ -47,7 +49,9 @@ export default function ObservationDependencePage() {
       }).join("; ")}. That is the spread between games; no confidence interval is published.</>}
       notShown={<>An exact number of independent observations, or which forecast is better. The safe reading is to count games, not ticks.</>}
     />
+    <PageContents items={[["widths-h", "What it does to an interval"], ["od-meaning", "What the measure says"], ...sports.map(({ sport }) => [`od-${sport}`, `${sportName(sport)}, game by game`] as const), ["od-summary-title", "Summary table"]]} />
     <p className="od-lede">During a game the win probability is recorded many times; each recording is a tick. This page measures how similar the forecast error at one tick is to the error at the tick before it, game by game, for our model and for the market price.</p>
+    <IntervalWidths />
     <section className="od-explanation" aria-labelledby="od-meaning">
       <h2 id="od-meaning">What the measure says</h2>
       <p>The technical name is lag-1 residual autocorrelation. It compares each forecast error in a game with the one just before it. A value near 1 means neighbouring ticks carry almost the same information: the probability moves slowly while the final result stays fixed.</p>

@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import index from "@/public/data/showcase/evidence_index.json";
-import { ADDRESSED_TO_HIRERS, CLAIM_BRIEF_SLUGS, claimBrief, restOfDocument } from "../claimBrief.server";
+import { ADDRESSED_TO_HIRERS, restOfDocument } from "@/components/evidence/claimDocument.server";
+import { CLAIM_BRIEF_SLUGS, claimBrief } from "../claimBrief.server";
 import { RETRACTED_TOKENS } from "../packetVerdicts";
 
 const ROOT = join(process.cwd(), "..");

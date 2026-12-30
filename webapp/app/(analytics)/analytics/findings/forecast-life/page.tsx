@@ -95,9 +95,8 @@ export default function ForecastLifePage() {
   return (
     <FindingTemplate slug="forecast-life" artifact={halfLife}>
       <p style={lede}>
-        A published price reference absorbs information continuously, not all at once. This traces that process twice: how the
-        pre-game line finishes moving before tip, and how in-game Brier scores change as the game resolves toward its
-        outcome. The page reports the published line-movement and Brier measurements.
+        This page follows market prices twice: when the pre-game price does most of its moving, and how the in-game
+        Brier score changes as the game goes on. It measures movement and error; it does not say what caused either.
       </p>
 
       <p style={sectionH}>Before tip: when the line stops moving</p>

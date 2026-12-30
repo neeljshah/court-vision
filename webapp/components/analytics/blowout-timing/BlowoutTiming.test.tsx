@@ -14,8 +14,8 @@ describe("BlowoutTiming", () => {
   it("renders incidence and conditional timing panels for each sport", () => {
     render(<BlowoutTiming sports={sports} />);
     const mlb = screen.getByRole("heading", { name: "MLB" }).closest("section");
-    expect(within(mlb as HTMLElement).getByRole("heading", { name: "Incidence" })).toBeInTheDocument();
-    expect(within(mlb as HTMLElement).getByRole("heading", { name: "Conditional timing" })).toBeInTheDocument();
+    expect(within(mlb as HTMLElement).getByRole("heading", { name: "How often" })).toBeInTheDocument();
+    expect(within(mlb as HTMLElement).getByRole("heading", { name: "When" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "International soccer" })).toBeInTheDocument();
   });
 

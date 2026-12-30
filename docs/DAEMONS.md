@@ -1,8 +1,8 @@
 # The Always-On Daemon Fleet
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+> **Status:** description of the private service fleet as of July 2026, partly checked 2026-12-30 (claim wording, not every figure). "Always-on" is the design: the desk computer was off or asleep for long stretches in October 2026 ([packet](JOB_EVIDENCE_PACKET.md), section 5), and rows marked "not yet running" had not started. Intervals are targets. **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
-This is the process layer nobody sees in a demo: 45 long-lived Python loops
+This is the process layer nobody sees in a demo: 45 process definitions, mostly long-lived Python loops,
 that boot alongside the FastAPI/Next.js stack and keep capturing lines,
 repricing live games, settling paper bets, and re-gating candidate signals
 with zero chat session attached. None of it claims a dollar edge -- every
@@ -10,7 +10,7 @@ daemon below is PAPER (`executed=False`), UNITS not `$`, and the honest
 result on most cycles is an empty scan or a REJECT logged to a ledger. This
 doc catalogs what actually runs, how the supervisor decides a daemon is
 alive vs. merely running, and the liveness machinery that grew out of three
-real production incidents.
+incidents in the private fleet.
 
 Source: `supervisor/stack_specs.py` (the 45-`ProcSpec` inventory),
 `supervisor/manifest.py` (the DAG + readiness types), `supervisor/_restart.py`
@@ -112,7 +112,7 @@ verdict: the supervisor kills the hung child and arms a fresh backoff window
 via `arm_backoff`. The breaker's own cooldown (default 60s) is the natural
 rate cap so a slow-to-recover daemon isn't restart-hammered.
 
-### 3. Crash-rate breaker (C7) and the HTTP wedge reaper (M33)
+### 3. Crash-rate breaker and the HTTP wedge reaper
 
 Per-spec backoff paces *individual* relaunches, but says nothing about a
 spec that is **chronically** broken -- flapping at the backoff cap forever
@@ -133,7 +133,7 @@ than that single targeted kill.
 
 ### 4. The cross-process rate governor (shared Kalshi ceiling)
 
-Two production daemons (`m2_inplay_capture` and the pregame line-snapshot
+Two daemons (`m2_inplay_capture` and the pregame line-snapshot
 daemon) both hit Kalshi's keyless-tier endpoint with no shared budget --
 1,678 unpaced 429s/day on the unpaced side vs. 197 on the paced side, per the
 diagnosis in `docs/research/organization-sprint/PROPOSED_kalshi_rate_governor_2026-07-05.md`.

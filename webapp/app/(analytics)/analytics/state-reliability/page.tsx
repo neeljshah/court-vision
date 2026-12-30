@@ -6,6 +6,9 @@ import { InspectorReadingTrail } from "@/components/analytics/InspectorReadingTr
 import { loadStateReliability } from "@/lib/analytics/stateReliability.server";
 import { PageAnswer } from "@/components/charts/PageAnswer";
 import { BUCKET_KEY, count, phaseName, sportInText, sportName, weightedGap } from "@/components/charts/answerMath";
+import { PageContents, PlainTable, Depth } from "@/components/charts/PageDepth";
+import { WidestPhase } from "@/components/analytics/state-reliability/WidestPhase";
+import { BrierByPhase } from "@/components/analytics/state-reliability/BrierByPhase";
 import { snapshot } from "@/lib/analytics/labHelpers";
 import "./state-reliability.css";
 import { pageMeta } from "@/lib/seo/meta";
@@ -39,11 +42,27 @@ export default function StateReliabilityPage() {
       sample={<>{answers.map(({ sport, total }) => `${count(total.n_files)} ${sportInText(sport)} games`).join(" and ")}. No interval is published for these cells, so I cannot say the phases differ by more than chance.</>}
       notShown={<>A like-for-like test against the market. Each source is grouped by its own probability, so a model cell and a market cell with the same label can hold different moments.</>}
     />
+    <PageContents items={[["phase-brier-h", "Score by phase, model and market"], ["widest-h", "The widest phase"], ["phase-sample-h", "Forecasts in each phase"], ["phase-grid-h", "Gap in every cell"]]} />
     <p className="sr-lede">Gap means the distance between the average forecast and how often the outcome happened, in percentage points, averaged over the cells by number of observations. In international soccer a drawn match counts as half in the observed frequency.</p>
     <p className="sr-lede">For aggregate reliability bins and bootstrap intervals, see <Link href="/analytics/calibration">Calibration reliability</Link>. Those bins summarize a different published grouping.</p>
     <p className="sr-artifact-date">Artifact date: {artifactDate || "date not published"}</p>
     <InspectorReadingTrail id="state-reliability" />
-    <p className="pa-reading">{BUCKET_KEY}</p>
+    <BrierByPhase />
+    <WidestPhase sports={sports} />
+    <Depth id="phase-sample-h" title="Forecasts in each phase">
+      <p>How many forecasts each phase holds in the cells below, for the model&apos;s and the market&apos;s own grouping. Games are published per sport, not per phase.</p>
+      {sports.map(({ sport, rows, timeBuckets, nForecastObservations, nSkippedNoStateField }) => {
+        const total = (time: string, source: string) => rows.filter((row) => row.timeBucket === time && row.source === source).reduce((sum, row) => sum + row.n, 0);
+        const smallest = (time: string) => Math.min(...rows.filter((row) => row.timeBucket === time && row.source === "model").map((row) => row.n));
+        return <div key={sport}>
+          <PlainTable title={`${sportName(sport)}: ${count(published[sport]?.n_files)} games, ${count(nForecastObservations)} forecasts`}
+            head={["Phase", "Forecasts, model cells", "Forecasts, market cells", "Smallest model cell"]}
+            rows={timeBuckets.map((time) => [phaseName(time), count(total(time, "model")), count(total(time, "market")), count(smallest(time))])} />
+          <p className="pa-reading">{count(nSkippedNoStateField)} more forecasts carry no game state and are left out.</p>
+        </div>;
+      })}
+    </Depth>
+    <Depth id="phase-grid-h" title="Gap in every cell"><p>{BUCKET_KEY}</p></Depth>
     <StateReliability sports={sports} />
     <div className="sr-receipt"><Receipt sourceArtifact="public/data/showcase/state_conditioned_calibration.json" label="descriptive_only" verdict="descriptive_only" /></div>
   </div>;

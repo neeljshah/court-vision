@@ -17,6 +17,7 @@ fits your time.
 3. [Evidence packet](JOB_EVIDENCE_PACKET.md): sections 3 to 5 hold the numbers, the retired figures and the paper record.
 4. [Known limitations](KNOWN_LIMITATIONS.md).
 5. [Football tracking](FOOTBALL_TRACKING.md): a separate work sample, with its checks and limits.
+   [Basketball tracking](BASKETBALL_TRACKING.md) is in development, with no full-game result.
 
 ## A code review
 
@@ -28,7 +29,10 @@ fits your time.
 4. [Removing the bookmaker's margin](../scripts/platformkit/eval_gate/shin.py) and
    [its test](../scripts/platformkit/eval_gate/test_shin.py).
 5. [The check that stops documents disagreeing](../scripts/platformkit/eval_gate/claim_consistency.py).
-6. [Run the public checks](../REPRODUCE.md).
+6. [Run the public checks](../REPRODUCE.md). [One of them](../scripts/platformkit/eval_gate/verify_public.py) recomputes a results row.
+
+Looking for one part of the system? [This table](INDEX.md#every-part-of-the-system-and-the-public-files-that-show-it)
+lists each part, the public files that show it, and what is private.
 
 The forecasting engine, the tracking code, the data and the trained models are private. Reviewers can ask for
 read access: [neeljshah22@gmail.com](mailto:neeljshah22@gmail.com).

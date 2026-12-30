@@ -10,6 +10,9 @@ import { findingsIndex } from "@/lib/analytics/findingsIndex";
 import { pageMeta } from "@/lib/seo/meta";
 import { findingHref } from "@/lib/analytics/findingHref";
 import { EXPLORATORY_NOTE } from "@/components/analytics/findings/FindingTemplate";
+import { FINDING_SPECS } from "@/components/analytics/findings/findingSpecs";
+import { loadArtifact } from "@/lib/showcase.server";
+import integrity from "@/public/data/audits/mlb-ingame-integrity.json";
 
 export const metadata: Metadata = pageMeta("/analytics/findings/", {
   title: "Findings: short exhibits and failed tests",
@@ -47,6 +50,10 @@ const card: CSSProperties = {
 // Findings with their own page here; the retraction entry links to /evidence/retractions/ and is not counted.
 const pageCount = findingsIndex.filter((f) => findingHref(f.slug) === `/analytics/findings/${f.slug}/`).length;
 
+const groups = Object.keys(SPORT)
+  .map((sport) => ({ sport, items: findingsIndex.filter((f) => f.sport === sport) }))
+  .filter((g) => g.items.length);
+
 export default function FindingsIndexPage() {
   return (
     <div className="wrap" style={{ paddingTop: 48, paddingBottom: 64 }}>
@@ -59,22 +66,37 @@ export default function FindingsIndexPage() {
       </p>
       <p style={lede} data-role="exploratory">{EXPLORATORY_NOTE}</p>
 
-      <div style={{ display: "grid", gap: 16, marginTop: 32, gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}>
-        {findingsIndex.map((f) => (
-          // prefetch={false}: static export has no RSC prefetch payload, so the
-          // default hover/viewport prefetch only 404s -- disable it on these cards.
-          <Link key={f.slug} href={findingHref(f.slug)} style={card} prefetch={false}>
-            <div className="serif" style={{ fontWeight: 500, fontSize: 21, color: "var(--ink)", marginBottom: 8 }}>
-              {f.title}
-            </div>
-            <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--ink-2)" }}>{f.dek}</p>
-            <p className="mono" style={{ marginTop: 12, fontSize: 12, color: "var(--ink-3)" }}>
-              {f.asOf ? `as of ${f.asOf.slice(0, 10)}` : "date not published"} / {SPORT[f.sport] ?? f.sport}
-            </p>
-            <p className="mono" style={{ marginTop: 4, fontSize: 12, color: "var(--ink-3)" }}>{f.artifactStatus}</p>
-          </Link>
-        ))}
-      </div>
+      <nav aria-label="Findings by sport" style={{ display: "flex", flexWrap: "wrap", gap: "4px 20px", marginTop: 20 }}>
+        {groups.map((g) => <a key={g.sport} href={`#${g.sport}`} style={{ padding: "10px 0" }}>{SPORT[g.sport] ?? g.sport} ({g.items.length})</a>)}
+      </nav>
+
+      {groups.map((g) => (
+        <section key={g.sport} id={g.sport} aria-labelledby={`${g.sport}-h`} style={{ marginTop: 36, scrollMarginTop: 76 }}>
+          <h2 id={`${g.sport}-h`} className="serif" style={{ fontSize: 25, fontWeight: 500, color: "var(--ink)" }}>{SPORT[g.sport] ?? g.sport}</h2>
+          <div style={{ display: "grid", gap: 16, marginTop: 14, gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,320px),1fr))" }}>
+            {g.items.map((f) => {
+              const spec = FINDING_SPECS[f.slug];
+              const artifact = spec && loadArtifact(spec.artifactId);
+              const review = integrity.derived_artifacts_under_review.find((entry) => f.artifactIds.includes(entry.artifact));
+              return (
+                // prefetch={false}: static export has no RSC prefetch payload, so the
+                // default hover/viewport prefetch only 404s -- disable it on these cards.
+                <Link key={f.slug} href={findingHref(f.slug)} style={card} prefetch={false}>
+                  <h3 className="serif" style={{ fontWeight: 500, fontSize: 21, color: "var(--ink)", marginBottom: 8 }}>{f.title}</h3>
+                  <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--ink-2)" }}>{spec?.claim ?? f.dek}</p>
+                  {spec ? <p style={{ marginTop: 8, fontSize: 13.5, lineHeight: 1.5, color: "var(--ink-3)" }}>Limit: {spec.limit}</p> : null}
+                  {review ? <p style={{ marginTop: 8, fontSize: 13.5, lineHeight: 1.5, color: "var(--ink)" }}><strong>Under review.</strong> {review.note}</p> : null}
+                  {artifact ? <p style={{ marginTop: 8, fontSize: 13.5, lineHeight: 1.5, color: "var(--ink-2)" }}>Sample: {spec.n(artifact)}</p> : null}
+                  <p className="mono" style={{ marginTop: 12, fontSize: 12, color: "var(--ink-3)" }}>
+                    {f.asOf ? `as of ${f.asOf.slice(0, 10)}` : "date not published"} / {SPORT[f.sport] ?? f.sport}
+                  </p>
+                  <p className="mono" style={{ marginTop: 4, fontSize: 12, color: "var(--ink-3)" }}>{f.artifactStatus}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

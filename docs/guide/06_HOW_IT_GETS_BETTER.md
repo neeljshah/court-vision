@@ -1,12 +1,16 @@
 # 06 - How the AI Gets Better
 
+> **Status (2026-12-30): describes the private recalibration loop; its counts are of 2026-07-15.** The loop was not rerun for
+> this page. What the gates check today is in the public folder `scripts/platformkit/eval_gate/`.
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
-This is the honest story of how the predictor improves over time. The short
-version: it learns from **real, settled game outcomes**, proposes a recalibrated
-forecaster, and ships it **only** when a panel of strict validation gates agrees
-it is genuinely better -- otherwise it honestly reports "no candidate" and holds
-the current model. Most cycles ship nothing. That is by design.
+This page explains how the predictor is meant to improve. The short
+version: the loop reads **real, settled game outcomes**, proposes a recalibrated
+forecaster, and accepts it **only** when a set of checks agree;
+otherwise it reports "no candidate" and holds
+the current model. Of 4,132 recorded cycles, 504 got a `SHIP` verdict (as of 2026-07-15). A verdict is not a
+promotion: with the switch off, nothing changes in the served model.
 
 Throughout: **calibration is not edge.** A lower Brier score means our
 probabilities are better-calibrated, **not** that we beat the closing line or
@@ -35,7 +39,7 @@ the self-improve loop runs in **measurement-only** mode until a human flips it o
    +--------+-----------------------------+
    |        |              |               |
   SHIP     HOLD          REJECT     INSUFFICIENT_DATA
- (rare)  (no gain)   (regressed/leak)   (cold start)
+ (verdict)(no gain)  (regressed/leak)   (cold start)
             |
             v
   append-only improve_ledger.jsonl  -->  /models page
@@ -112,7 +116,7 @@ Diebold-Mariano test, and it can only ratchet forward.
 ### The four verdicts
 
 - **SHIP** -- gates pass with no regression/leak **and** Brier improves past a
-  pre-registered tolerance (~0.005). Only here do we move forward. Rare.
+  pre-registered tolerance (~0.005). Only this verdict can lead to a change, and only with the switch on.
 - **HOLD** -- gates pass but there is no meaningful improvement (already
   well-calibrated). Honest, not a failure.
 - **REJECT** -- the candidate regresses versus the frozen baseline, or the leak
@@ -126,8 +130,8 @@ Every verdict is appended to `data/frontend/improve_ledger.jsonl`.
 
 To ever ship, the ratchet wants **two independent corpora** agreeing. The second
 one is built from settled games in `scripts/platformkit/improve/clv_corpus.py`,
-and the honesty crux is this: a close-corpus fold passes **only** if the candidate
-**beats the close on out-of-sample outcome Brier** -- never merely by sitting
+and the rule is strict: a fold passes **only** if the candidate
+**scores a lower outcome Brier than the close out of sample** -- never merely by sitting
 "closer to the close." A pure shrink-toward-the-market candidate (divergence
 collapsed, outcome Brier flat) yields **no corpus at all**. CLV here is a
 **do-no-harm guard, not a ship-maximizer**; the ship objective stays held-out
@@ -137,20 +141,24 @@ lines land. This whole layer is **inert** unless a human creates the
 
 ---
 
-## What is actually happening right now (the honest status)
+## What the ledger holds (as of 2026-07-15)
 
-This is the part most projects hide. The live ledger
-(`data/frontend/improve_ledger.jsonl`) has grown to **4,132 cycles**, and as of
-2026-07-15 it holds **504 `SHIP` verdicts** (the first landed 2026-06-21), with the
-rest split across `HOLD`, `REJECT`, and `INSUFFICIENT_DATA`. Each `SHIP` is a
-leak-free calibration ratchet -- a Brier improvement over the frozen baseline that
-survived every gate -- **not** a dollar edge or a betting result. The
-recalibration/CLV pipeline is built and tested but remains **measurement-only /
-flag-OFF** until a human enables it.
+The private ledger (`data/frontend/improve_ledger.jsonl`) had **4,132 cycles**, of which **504 were `SHIP`
+verdicts** (the first on 2026-06-21). The rest are
+`INSUFFICIENT_DATA` (most) and `HOLD`; no cycle was recorded as `REJECT`.
 
-That is the intended behavior: a `SHIP` verdict only fires when every gate agrees
-the candidate is genuinely better on held-out calibration; `HOLD` and
-`INSUFFICIENT_DATA` cycles are still common and are a success, not a bug.
+How to read 504:
+
+- It counts **gate verdicts on candidates**, one per cycle. It does not count 504 improvements of the served model.
+- Nothing published shows how many cycles shared the same settled games, so the verdicts must not be treated as
+  independent of each other.
+- A verdict says that a candidate's Brier score improved on the frozen raw model and passed the checks. It says nothing
+  about the market.
+- The recalibration path stays measurement-only unless a person creates its switch file. The runbook
+  ([page 07](07_RUN_AND_MONITOR.md)) explains that `go.ps1` creates this file at start, so "armed" and "changing the
+  model" must be read separately; `n_promoted` is the count of real version changes.
+
+An earlier version of this page said both "most cycles ship nothing" and gave 504 without this explanation.
 
 ---
 

@@ -1,7 +1,7 @@
 // Home (/) -- the front door (DESIGN_BRIEF section 4, DESIGN_PRINCIPLES P2.1-P2.4).
 // First screen: what this is, the three pregame results in one plain line each (n and
 // interval), the football tracking sample, exactly two primary actions, byline. Below it:
-// tour, what I withdrew, what changed, then the same results as full receipt blocks, the
+// contents, tour, twenty seconds of tracked players, tracking by sport, what I withdrew, what changed, then the same results as full receipt blocks, the
 // forward paper series, what this is not, the in-game scoreboard and how to check.
 // Figures are read from docs/evidence/CANONICAL_FIGURES.json. Build-time only; no client fetch.
 import type { Metadata } from "next";
@@ -16,6 +16,11 @@ import { HomeForwardStatus } from "@/components/home/HomeForwardStatus";
 import { HomeNotClaimed } from "@/components/home/HomeNotClaimed";
 import { HomeByline } from "@/components/home/HomeByline";
 import { HomeTour } from "@/components/home/HomeTour";
+import { HomePlayers } from "@/components/home/HomePlayers";
+import { HomeTrackingSports } from "@/components/home/HomeTrackingSports";
+import { matchTitle } from "@/components/home/sampleTrails.server";
+import { SoccerFault } from "@/components/home/SoccerFault";
+import { OnThisPage } from "@/components/home/OnThisPage";
 import { HomeRecord } from "@/components/home/HomeRecord";
 import { HomeScoreboard, type Scoreboard } from "@/components/home/HomeScoreboard";
 import { Term } from "@/components/evidence";
@@ -64,8 +69,8 @@ export default function Home() {
           <HomeResultLines figures={figures} />
           <p className="text-xs leading-relaxed text-muted-foreground">
             Gap: my model&apos;s average squared error (Brier score) minus the closing price&apos;s. Lower is better, so a
-            plus means my model is worse.{asOf ? ` Measured ${plainDay(asOf)}.` : ""}{" "}
-            <a href="#results" className="text-foreground underline underline-offset-2">Scores and sources</a>
+            plus means my model is worse. In the chart, the dot is the gap and the bar its 95% interval.{asOf ? ` Measured ${plainDay(asOf)}.` : ""}{" "}
+            <a href="#results" className="text-foreground underline underline-offset-2">Scores and sources</a>. <SoccerFault />
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <a href={`${basePath()}/soccer-tracking/`} className={PRIMARY}>Explore football tracking</a>
@@ -83,7 +88,7 @@ export default function Home() {
           </p>
           <a href={`${basePath()}/soccer-tracking/`} className="mt-3 block text-sm font-semibold text-foreground underline underline-offset-2">
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain file in public/ */}
-            <img src={`${basePath()}/tracking/frame.svg`} width={960} height={710} className="h-auto w-full rounded-md border border-border" alt="One frame of the football tracking output: player dots on a pitch map with shirt numbers and names, Man United 1-6 Man City" />
+            <img src={`${basePath()}/tracking/frame.svg`} width={960} height={710} className="h-auto w-full rounded-md border border-border" alt={`One frame of the football tracking output: player dots on a pitch map with shirt numbers and names, ${matchTitle()}`} />
             <span className="mt-2 block">See the map and its checks</span>
           </a>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -94,7 +99,17 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="mt-8">
+        <OnThisPage stops={[
+          { href: "#tour-h", label: "Where to start" }, { href: "#players-h", label: "Players on the map" },
+          { href: "#sports-h", label: "Tracking by sport" }, { href: "#withdrew-h", label: "What I withdrew" },
+          { href: "#results", label: "Results in detail" }, { href: "#scoreboard-h", label: "In-game scoreboard" },
+        ]} />
+      </div>
+
       <HomeTour />
+      <HomePlayers />
+      <HomeTrackingSports />
       <HomeRecord />
 
       <section id="results" aria-label="Pregame results in detail" className="mt-10 scroll-mt-20 space-y-3">

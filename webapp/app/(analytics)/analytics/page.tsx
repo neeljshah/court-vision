@@ -1,17 +1,20 @@
 // /analytics/ -- the index of every analytics page, grouped by the question it answers.
-// The list is static. The two blocks from StartHere read their counts from published files.
+// The list is static. The results band (IndexResults), the three findings (StartHere) and the counts on
+// the cards are read from published files at build time.
 // page.test.tsx fails when a fixed page in this folder is missing here.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo/meta";
-import { RejectedStrip, StartFindings } from "@/components/analytics/StartHere";
+import { FINDING_SPECS } from "@/components/analytics/findings/findingSpecs";
+import { IndexResults } from "@/components/analytics/IndexResults";
+import { StartFindings } from "@/components/analytics/StartHere";
+import { loadPapers } from "@/lib/analytics/papers.server";
+import { loadArtifact } from "@/lib/showcase.server";
 
 export const metadata: Metadata = pageMeta("/analytics/", {
   title: "Analytics by question",
   description: "A guide to the analytics pages: forecast scores against the market, findings, rejected ideas, papers, player cards and measurement tools.",
 });
-
-const TESTED = "What was tested, and what failed?";
 
 const GROUPS: Array<{ title: string; pages: Array<[href: string, label: string, note: string]> }> = [
   { title: "How good are the forecasts?", pages: [
@@ -23,7 +26,7 @@ const GROUPS: Array<{ title: string; pages: Array<[href: string, label: string, 
     ["/analytics/cross-sport-comparability/", "Comparing sports", "Which sports share a reliability measure, and why the others need separate comparisons."],
     ["/analytics/observation-dependence/", "Repeated observations", "How closely one forecast error follows the previous error in the same game."],
   ] },
-  { title: TESTED, pages: [
+  { title: "What was tested, and what failed?", pages: [
     ["/graveyard/", "Rejected ideas", "Ideas tested, with the ones that failed. None of the candidate signal classes has shipped."],
     ["/analytics/the-loop/", "How an idea is tested", "The research loop, and each recorded verdict."],
     ["/evidence/retractions/", "Retraction record", "Figures withdrawn, and the wording that replaced them."],
@@ -50,29 +53,54 @@ const GROUPS: Array<{ title: string; pages: Array<[href: string, label: string, 
   ] },
 ];
 
+const slug = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+
+const PACKS = ["nba", "nba_teams", "mlb_batters", "mlb_pitch", "soccer", "tennis"];
+
+/** How much a page holds, counted from its own files; a card without a count shows none. */
+function holdings(): Record<string, string> {
+  const measures = loadArtifact("novel_stats_index")?.n_stats;
+  const cards = PACKS.reduce((sum, id) => sum + Number(loadArtifact(`atlas_${id}_manifest`)?.n_entries ?? 0), 0);
+  return {
+    "/analytics/papers/": `${loadPapers().length} papers`,
+    "/analytics/findings/": `${Object.keys(FINDING_SPECS).length} findings`,
+    ...(cards ? { "/analytics/players/": `${cards.toLocaleString("en-US")} player, team and pitch cards` } : {}),
+    ...(typeof measures === "number" ? { "/analytics/novel/": `${measures} measures` } : {}),
+  };
+}
+
 export default function AnalyticsIndexPage() {
+  const holds = holdings();
   return (
     <div className="wrap" style={{ paddingTop: 40, paddingBottom: 56 }}>
-      <h1 className="serif" style={{ fontWeight: 500, fontSize: "clamp(2rem,4vw,2.75rem)", lineHeight: 1.1 }}>Analytics by question</h1>
-      <p style={{ maxWidth: 680, marginTop: 12, fontSize: 17, lineHeight: 1.6, color: "var(--ink-2)" }}>
-        These pages show how the forecasts scored, what was tested and rejected, and the measurements behind both.
-        They are dated snapshots, not live data.
+      <h1 className="serif an-title">Analytics by question</h1>
+      <p className="an-lede an-lede-top">
+        No model here scored better than the closing price. These pages show by how much, what else was tested and
+        rejected, and the measurements behind both. They are dated snapshots, not live data.
       </p>
+      <nav aria-label="On this page" className="an-toc">
+        <a href="#results">The results</a>
+        <a href="#start">Three findings</a>
+        {GROUPS.map((g) => <a key={g.title} href={`#${slug(g.title)}`}>{g.title}</a>)}
+      </nav>
+      <IndexResults />
       <StartFindings />
-      {GROUPS.map((g) => (
-        <section key={g.title} style={{ marginTop: 32 }}>
-          <h2 className="serif" style={{ fontWeight: 500, fontSize: 24 }}>{g.title}</h2>
-          {g.title === TESTED ? <RejectedStrip /> : null}
-          <ul style={{ listStyle: "none", margin: "10px 0 0", padding: 0, display: "grid", gap: "12px 28px", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>
-            {g.pages.map(([href, label, note]) => (
-              <li key={href} style={{ borderTop: "1px solid var(--rule)", paddingTop: 10 }}>
-                <Link href={href} prefetch={false} style={{ fontWeight: 600 }}>{label}</Link>
-                <p style={{ margin: "4px 0 0", fontSize: 14, lineHeight: 1.5, color: "var(--ink-2)" }}>{note}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <div data-testid="index-sections">
+        {GROUPS.map((g) => (
+          <section key={g.title} id={slug(g.title)} aria-labelledby={`${slug(g.title)}-h`} className="an-section">
+            <h2 id={`${slug(g.title)}-h`}>{g.title}</h2>
+            <ul className="an-cards">
+              {g.pages.map(([href, label, note]) => (
+                <li key={href} className="an-card">
+                  <Link href={href} prefetch={false}>{label}</Link>
+                  <p>{note}</p>
+                  {holds[href] ? <p className="an-meta">{holds[href]}</p> : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

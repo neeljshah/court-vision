@@ -15,10 +15,12 @@ import { join } from "node:path";
 import Link from "next/link";
 import { PRODUCT_NAME } from "@/lib/api";
 import { Panel, PanelHead, Num } from "@/components/ui/terminal";
+import { OnThisPage } from "@/components/depth/OnThisPage";
+import { IntervalChart } from "./IntervalChart";
 import { githubDoc } from "@/components/shell/nav";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
-import { DELTA_HEADER, CELL_FLOOR, modelMinusMarketCell, underFloor, verdictCounts, verdictWords } from "./ledger";
+import { DELTA_HEADER, CELL_FLOOR, FAILED_CORPUS, modelMinusMarketCell, underFloor, verdictCounts, verdictWords } from "./ledger";
 
 export const metadata: Metadata = pageMeta("/receipts/", {
   title: "Receipts: every scored comparison",
@@ -94,7 +96,8 @@ export default function ReceiptsPage() {
           Brier and CRPS are error scores: lower is better, and 0 would mean no error. Each row is one
           scored comparison between a forecast and the market price, with the file it was read from. All rows look back at past games.
           MODEL_SHARPER_PROVISIONAL marks a small-sample diagnostic, not a result against the
-          market; in the MLB in-game rows the market price can be up to 10 minutes old. No return
+          market; in the MLB in-game rows the market price can be up to 10 minutes old.
+          The MLB and soccer in-game rows use {FAILED_CORPUS}. No return
           or profit is claimed. The difference column is model minus market;
           RECEIPTS.md stores it as market minus model, so its signs are reversed. Full history:{" "}
           <a className="font-data text-foreground underline" href={githubDoc("RECEIPTS.md")}>RECEIPTS.md</a> in the repo
@@ -116,7 +119,14 @@ export default function ReceiptsPage() {
         </Panel>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <OnThisPage links={[["receipts-chart", "Every comparison as a chart"], ["receipts-batch", "Batch and rejected ideas"], ["receipts-ledger", "The ledger table"]]} />
+          <div id="receipts-chart" className="scroll-mt-28">
+            <Panel>
+              <PanelHead title="every comparison as a chart" asOf={data.generated_at} />
+              <IntervalChart rows={data.rows} />
+            </Panel>
+          </div>
+          <div id="receipts-batch" className="grid scroll-mt-28 grid-cols-1 gap-4 sm:grid-cols-2">
             <Panel>
               <PanelHead title="batch" asOf={data.generated_at} />
               <div className="p-3">
@@ -142,6 +152,7 @@ export default function ReceiptsPage() {
           </div>
 
           <Panel>
+            <span id="receipts-ledger" className="block scroll-mt-28" />
             <PanelHead title="calibration ledger" asOf={data.generated_at} />
             <div role="region" aria-label="Calibration ledger" tabIndex={0} className="overflow-x-auto">
               <table className="w-full border-collapse text-sm">

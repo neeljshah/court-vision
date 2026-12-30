@@ -20,6 +20,11 @@ function sample(value: number | null, label = "n"): string {
   return value === null ? "n not published" : `${label}=${value.toLocaleString("en-US")}`;
 }
 
+/** Published Brier minus the rebuilt one, the sign the Brier paper uses; the loader stores the opposite. */
+export function directRemainder(row: DecompositionRow): number | null {
+  return row.remainder === null ? null : 0 - row.remainder;
+}
+
 function rowId(sport: string, row: DecompositionRow): string {
   return `${sport}-${row.side}`;
 }
@@ -32,6 +37,7 @@ function ComponentChart({ sports }: { sports: DecompositionSport[] }) {
   const height = 316;
   const sy = linear(0, maximum, 242, 38);
   return <svg className="sd-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Murphy decomposition components by sport and population. Exact values are in the Published Brier reconstruction audit table below." data-testid="score-decomposition-chart">
+    <text className="sd-axis" x="58" y="18">Component size in Brier points</text>
     {[0, maximum / 2, maximum].map(value => <g key={value}><line x1="58" x2={width - 24} y1={sy(value)} y2={sy(value)} className="sd-grid" /><text x="48" y={sy(value) + 4} textAnchor="end">{value.toFixed(3)}</text></g>)}
     {rows.map(({ sport, row }, index) => {
       const start = 76 + index * 150;
@@ -60,18 +66,18 @@ export function ScoreDecomposition({ sports, asOf = null }: { sports: Decomposit
       <table className="sd-table">
         <caption>Published Brier reconstruction audit</caption>
         <thead><tr>
-          {["Sport", "Sport n rows", "Population", "Population n", ...COMPONENTS.map(component => component.label), "Brier", "Reconstructed Brier (derived)", "Signed remainder (derived)"].map(label => <th scope="col" key={label}>{label}</th>)}
+          {["Sport", "Sport n rows", "Population", "Population n", ...COMPONENTS.map(component => component.label), "Brier", "Reconstructed Brier (derived)", "Remainder (derived)"].map(label => <th scope="col" key={label}>{label}</th>)}
         </tr></thead>
         <tbody>{sports.flatMap(item => item.rows.map(row => <tr key={rowId(item.sport, row)}>
           <td>{sportLabel(item.sport)}</td><td>{sample(item.nRows, "n rows")}</td><td>{sideLabel(row.side)}</td><td>{sample(row.n)}</td>
           {COMPONENTS.map(component => <td key={component.key}>{formatDecompositionValue(row[component.key])}</td>)}
           <td>{formatDecompositionValue(row.brier)}</td><td>{formatDecompositionValue(row.reconstructedBrier)}</td>
-          <td>{formatDecompositionValue(row.reconstructedBrier)} - {formatDecompositionValue(row.brier)} = <strong>{formatDecompositionValue(row.remainder)}</strong></td>
+          <td><strong>{formatDecompositionValue(directRemainder(row))}</strong></td>
         </tr>))}</tbody>
       </table>
     </div>
-    <p className="sd-note">Reconstructed Brier = reliability - resolution + uncertainty. The reconstruction is computed from ten probability bins. A binned reconstruction can differ from the published Brier. For MLB the difference is under 0.002, from spread inside the bins. For international soccer it is about 0.035, mostly because drawn games are scored as 0.5 while this formula assumes every outcome is 0 or 1, so read the soccer split as approximate.</p>
-    <p className="sd-source-fields">Source fields: murphy_decomposition.json -&gt; sports[sport].n_rows; model_prob and market_prob: n, brier, reliability, resolution, uncertainty, reconstructed_brier. Reconstructed Brier and signed remainder are shown as derived values; remainder = reconstructed_brier - brier.</p>
+    <p className="sd-note">Published Brier = reliability - resolution + uncertainty + remainder. Reconstructed Brier is the first three together. The reconstruction is computed from ten probability bins. A binned reconstruction can differ from the published Brier. For MLB the difference is under 0.002, from spread inside the bins. For international soccer it is about 0.035, mostly because drawn games are scored as 0.5 while this formula assumes every outcome is 0 or 1, so read the soccer split as approximate.</p>
+    <p className="sd-source-fields">Source fields: murphy_decomposition.json -&gt; sports[sport].n_rows; model_prob and market_prob: n, brier, reliability, resolution, uncertainty, reconstructed_brier. Reconstructed Brier and signed remainder are shown as derived values; remainder = brier - reconstructed_brier.</p>
   </section>;
 }
 

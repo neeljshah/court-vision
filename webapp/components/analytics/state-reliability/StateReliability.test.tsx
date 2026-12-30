@@ -34,8 +34,11 @@ describe("StateReliability", () => {
     expect(modelHeaders()).toEqual(["Time", ...buckets]);
     expect(within(screen.getByTestId("model-early-0-.2")).getByText("not published")).toBeInTheDocument();
     expect(screen.getByText((_, element) => element?.tagName === "P" && (element.textContent || "").includes("174 forecast observations across 5 cells; 26 more were skipped without a state field."))).toBeInTheDocument();
-    expect(screen.getByText(/signed gap scale/i)).toBeInTheDocument();
-    expect(screen.getByText(/support scale/i)).toBeInTheDocument();
+    expect(screen.getByText("Forecast too low")).toBeInTheDocument();
+    expect(screen.queryByText(/of the largest count/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Support (n)" }));
+    expect(screen.getAllByText(/of the largest count/)).toHaveLength(3);
+    expect(screen.queryByText("Forecast too low")).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("State reliability sport"), { target: { value: "soccer_intl" } });
     expect(modelHeaders()).toEqual(["Time", ...buckets]);
   });

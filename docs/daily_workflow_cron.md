@@ -1,5 +1,9 @@
 # Daily Workflow — Cron / Task Scheduler
 
+> **Status:** guide to the NBA daily workflow of May to July 2026, checked 2026-12-30. Paper only. The forward paper series that has run since 2026-10-06 uses a different schedule ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5).
+
+**On this page:** [CLI quick reference](#cli-quick-reference) - [Where artifacts land](#where-artifacts-land) - [Reading the log](#reading-the-log) - [Windows Task Scheduler](#windows-task-scheduler) - [crontab (Linux / WSL / macOS)](#crontab-linux--wsl--macos) - [Verifying it's working](#verifying-its-working) - [Catch-up after a missed day](#catch-up-after-a-missed-day) - [Safety guarantees](#safety-guarantees)
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 `scripts/daily_workflow.py` is a single Python entry point that wraps the
@@ -13,8 +17,8 @@ two operational stages a human would otherwise run by hand each day:
 
 The orchestrator is intentionally side-effect-isolated: every step is
 exception-trapped, a failed step never aborts the rest, and a critical
-alert fires per failed step via the R21_N3 layered alert path (vault
-markdown + critical stack JSON + Discord if configured).
+alert fires per failed step (a Markdown log, a JSON file of critical
+alerts, and Discord if configured).
 
 ## CLI quick reference
 
@@ -187,7 +191,7 @@ yesterday in one invocation. Each writes its own log entry.
 
 - `--dry-run` writes **nothing** — vault log, snapshot file, dashboard
   cache, and alert paths are all skipped.
-- The orchestrator NEVER places real bets — it only reads from the
+- The orchestrator has no path that places a real bet — it only reads from the
   prediction cache + ledger and writes operator artifacts.
 - Subprocess invocations are list-form (no `shell=True`), so there's
   no shell-injection surface even if the schedule is fed a malformed

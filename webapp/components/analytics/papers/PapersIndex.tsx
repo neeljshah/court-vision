@@ -14,7 +14,7 @@ const START_HERE_SLUGS = [
 
 // Accepts full papers (tests, live mode) or PaperCard projections (the static page
 // passes cards so the serialised props stay small -- see lib/analytics/papers.ts).
-export default function PapersIndex({ papers }: { papers: PaperListItem[] }) {
+export default function PapersIndex({ papers }: { papers: (PaperListItem & { sample?: string })[] }) {
   const [viewState, setViewState] = useState<PaperViewState>({ sport: "any", keyword: "any" });
   const [ready, setReady] = useState(false);
   const sports = paperSports(papers);
@@ -123,6 +123,7 @@ export default function PapersIndex({ papers }: { papers: PaperListItem[] }) {
                   <h2 className="serif">{paper.title}</h2>
                   <p className="paper-card-sub">{paper.subtitle}</p>
                   <p className="paper-card-abstract">{excerpt(paper.abstract)}</p>
+                  {paper.sample ? <p className="paper-card-sample">Sample: {paper.sample}</p> : null}
                 </Link>
               ))}
             </div>

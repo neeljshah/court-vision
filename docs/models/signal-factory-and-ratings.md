@@ -1,5 +1,7 @@
 # Signal Factory, Signal Registry, and Role-Aware Ratings
 
+> **Status:** current description of the private code, written 2026-07 and checked 2026-12-30. The registry lists 86 definitions; none has been compared with a market price. The 60 classes that were compared, and rejected, are in [signal-inventory.md](../signal-inventory.md#the-60-tested-classes-by-sport).
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
 This page covers the two layers that sit underneath every per-sport model: the **signal
@@ -14,7 +16,7 @@ that governs every number produced downstream of these builders.
 
 ---
 
-## The signal registry — spine of the signal layer
+## The signal registry
 
 **Builder:** `scripts/signals/build_signal_registry.py` *(private repository)*
 **Outputs:**
@@ -50,7 +52,8 @@ definitions" becomes "hundreds of columns per entity" in practice.
 ### What's in the registry today (NBA)
 
 The current `DEFS` table (as of the builder script) enumerates **86 signal definitions**
-across 3 entities x ~15 domains:
+across 3 entities x ~15 domains. Of the 86, 72 are built and 14 are deferred, and the coverage column is empty for
+all of them ([JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md) section 4):
 
 - **Player (59 defs):** scoring, playmaking, rebounding, defense, movement (CV-derived —
   currently `deferred`, thin CV coverage), usage, situational, durability, form,

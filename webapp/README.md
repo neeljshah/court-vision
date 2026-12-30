@@ -1,5 +1,7 @@
 # webapp -- the CourtVision site and the local dashboard UI (:3000)
 
+**Status (2026-12-30): current.** The public site is the live part; the local dashboard needs private services.
+
 **Open the site:** [home](https://neeljshah.github.io/court-vision/) -
 [football tracking](https://neeljshah.github.io/court-vision/soccer-tracking/)
 ([sample coordinates](public/soccer-tracking/sample_output.csv), [limits](../docs/FOOTBALL_TRACKING.md)) -

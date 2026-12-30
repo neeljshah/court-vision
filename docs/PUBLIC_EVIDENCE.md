@@ -1,4 +1,7 @@
-# Public Evidence — 60-Second Funnel Scan
+# Public evidence: a short scan, stage by stage
+
+> **Status (2026-12-30):** current summary, with dated updates where noted. It covers the private NBA system and the other
+> sports. Most code named here is private; what you can run is in the table below.
 
 > **See it first, then read this.** One public site:
 > **[neeljshah.github.io/court-vision/](https://neeljshah.github.io/court-vision/)**
@@ -17,6 +20,20 @@
 
 **The funnel:** `DATA → SIGNALS → MODELS → ENGINES → PREDICTIONS → INTELLIGENCE`, with an
 agentic loop that re-validates every stage. Each stage refines the one above it.
+
+**On this page:** [check it yourself](#check-it-yourself) - [updates](#september-1-evidence-update) - [summary](#summary) -
+[evidence by stage](#evidence-by-funnel-stage) - [what was retracted](#what-was-retracted-the-discipline-headline) - [where to go next](#where-to-go-next)
+
+## Check it yourself
+
+| Public item | What it holds | How to check |
+|---|---|---|
+| Soccer over/under 2.5 forecasts | 7,558 forecasts, closing prices and results | `python -m scripts.platformkit.eval_gate.verify_public` |
+| Saved results behind the analytics site | One self-check per module | `python scripts/platformkit/analytics_showcase/check_all.py` |
+| Pregame intervals | Three markets, clustered by game | read the [recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md) |
+| Live MLB comparison | 177 cleaned games | read the [paired test](evidence/harness/S541_gate_a0_rederive_2026-09-29.md) |
+| October paper record | 13 nightly receipts and their files | [day by day](PAPER_DESK_RECORD.md) |
+| Football tracking | Drawings, checks and limits | [write-up](FOOTBALL_TRACKING.md), [live page](https://neeljshah.github.io/court-vision/soccer-tracking/) |
 
 ---
 
@@ -99,10 +116,11 @@ produce.
   2026-07-20 by `scripts/verify_production_mae.py`, which fail-closes on >0.02 drift):
   **PTS ~4.83 / REB ~1.92 / AST ~1.39 / FG3M ~0.89**.
   Accuracy only; no market comparison exists for these.
-- Win-prob 5-way NNLS stack: **0.709 acc / 0.193 Brier** (3-fold WF).
+- Win probability from five blended models: **0.709 acc / 0.193 Brier** (3-fold WF). This is optimistic: the blend weights were
+  fitted on the scored games ([model card](evidence/model_cards/nba_winprob_nnls_stack.md)). No market comparison.
 - In-play endQ3 residual heads cut MAE ~46% vs pregame (mostly mechanical; **~26% over a naive
   carry-forward baseline**, WF-validated, leak-clean).
-- **The one measured calibration win: in-game conditioning, versus a static pregame prior**
+- **The one measured gain: updating during the game, against my own fixed pregame forecast**
   -- conditioning on realized mid-game state sharpens win-prob calibration against a
   static prior. In the stricter re-run of 2026-09-04: **Brier 0.219 -> 0.163 (NBA, 1,313 games), 0.249 -> 0.128
   (MLB, 23,279 games)**, real-corpus OOS, `edge_claimed=False` (a live book sees the score too)
@@ -144,7 +162,9 @@ produce.
 - **Against real closing lines, the market is efficient.** NBA held-out pregame win probability
   against the Shin-devigged close: model Brier **0.1735** vs **0.1666**, gap +0.0069, 95% CI
   [-0.0038, +0.0175], DM p 0.20, n=372 scored; `MATCHES_CLOSE` (underpowered, MDE 0.0152); MLB moneyline
-  and soccer O/U trail with intervals excluding 0 ([recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)). Private artifact:
+  and soccer O/U trail with intervals excluding 0 ([recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)). The soccer
+  row is provisional: the published run let a forecast use results from earlier on the same day. A private diagnostic without
+  that still trails by about 0.0074; a corrected run is pending ([known limitations](KNOWN_LIMITATIONS.md)). Private artifact:
   `data/cache/kalshi_complete/own_lines_backtest_nba.json`; public record:
   [NBA model card](evidence/model_cards/nba_pregame_mov_elo.md) (with the proportional devig the close reads 0.1672).
   (The older 0.208 vs 0.198 pair was corrected 2026-09-14 -- no artifact on disk, did not
@@ -233,7 +253,7 @@ Full do-not-claim list with source-code root causes: **[JOB_EVIDENCE_PACKET.md](
 | The data/feature ceiling analysis | [CEILING.md](CEILING.md) |
 | CV pipeline deep-dive | [CV_TRACKING.md](CV_TRACKING.md) |
 
-*Forward counts through October 22, 2026; corrections through December 29, 2026 (neither date is a fresh run). Numbers reconciled to the leak-free audited figures in JOB_EVIDENCE_PACKET.md.
+*Forward counts through October 22, 2026; corrections through December 30, 2026 (neither date is a fresh run). Numbers reconciled to the leak-free audited figures in JOB_EVIDENCE_PACKET.md.
 Reconciliation note: the pregame Brier pair in section 5 was reconciled to the packet's 2026-09-14 correction
 (0.1735 vs 0.1666, n=372 scored, `MATCHES_CLOSE` under the 2026-09-24 recompute, underpowered; MLB and soccer `TRAILS_CLOSE`); the in-game gain in section 3 is labelled as versus a static prior,
 with the Gate A-0 result versus the contemporaneous market price stated alongside it.*

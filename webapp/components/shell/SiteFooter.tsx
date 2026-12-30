@@ -11,6 +11,9 @@ const EVIDENCE_LINKS: Array<{ label: string; href: string; external?: boolean; s
   { label: "Evidence packet", href: githubDoc("docs/JOB_EVIDENCE_PACKET.md"), external: true },
   { label: "Receipts", href: "/receipts/" },
   { label: "Reproduce", href: githubDoc("REPRODUCE.md"), external: true },
+  { label: "Check a result yourself", href: "/verify/" },
+  { label: "Questions a reviewer asks", href: "/faq/" },
+  { label: "What changed", href: "/changelog/" },
   { label: "Retraction record", href: "/evidence/retractions/" },
   { label: "Model cards", href: "/desk/model-cards/" },
   { label: "Methodology", href: "/methodology/" },
@@ -22,6 +25,8 @@ const EVIDENCE_LINKS: Array<{ label: string; href: string; external?: boolean; s
   { label: "About", href: "/about/" },
   { label: "Football tracking", href: "/soccer-tracking/", static: true },
   { label: "Football tracking: the numbers in depth", href: "/soccer-tracking/details/", static: true },
+  { label: "Football tracking: the players", href: "/soccer-tracking/players/", static: true },
+  { label: "Football tracking: match by match", href: "/soccer-tracking/matches/", static: true },
   { label: "Tracking plan by sport", href: "/tracking/", static: true },
   { label: "Basketball tracking: every check", href: "/tracking/basketball/", static: true },
 ];

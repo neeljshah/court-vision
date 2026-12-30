@@ -1,5 +1,8 @@
 # MLB Analytics Playbook
 
+> **Status (2026-12-30): a dated sheet,** made in July 2026. The files behind it are private and were not recounted.
+> Labels such as `VALIDATED_CLAIM` are explained in [README.md](README.md); they do not mean that a number predicts anything.
+
 Read [README.md](README.md) first for the pipeline and rules -- this file is
 sport-specific detail only.
 
@@ -21,7 +24,7 @@ sport-specific detail only.
 Biggest known gap: the pre-2022 odds corpus (2010-2021) and the pitch-level
 Statcast corpus (2022-2026) are disjoint -- no historical odds exist for the
 statcast era, so pitch-derived families cannot be market-joined historically.
-Closed classes (do not re-attempt): `ingame_sp_velo_fatigue`,
+Classes tested and closed: `ingame_sp_velo_fatigue`,
 `mlb_pregame_stack_L3`.
 
 ## Attribute catalog (17 base attributes / 121 total incl. grid expansions, `domains/mlb/profiles/attribute_registry.py`)
@@ -69,7 +72,7 @@ formulas are in the registry file.
   **REPLICATED** on savant_2023 (n=124,280, p=0.0409, effect=-0.056). Backs
   `clutch_baseout`.
 
-## Honest NULLs and kills
+## Tested and not confirmed
 
 - **Starter velo-band x TTO** (`above_avg_velo:tto3`) -- the natural causal
   mechanism behind `TTO_durability`: SURVIVES_PREREG (n=366,080,
@@ -86,7 +89,8 @@ formulas are in the registry file.
 - **Launch-angle tightness x park factor**: NULL on both 2023 (p=0.371) and
   2024 (p=0.837).
 - **Catcher framing x count leverage**: NULL (n=111,713, p=0.885), then
-  FAILED_REPLICATION (n=107,528, p=0.0021).
+  FAILED_REPLICATION (n=107,528, p=0.0021). The small second p-value does not rescue it: the rule needs the first
+  test to pass too, and that one was null.
 - **BLOCKED**: bullpen fatigue-chain x leverage (no `leverage_index`
   column, no proxy invented), catcher framing x pitch location (isolating
   called-strikes needs a separate leak-safe build, not run this pass),

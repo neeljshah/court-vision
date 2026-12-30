@@ -1,5 +1,7 @@
 # Ingest pipelines: how data gets in, at what cadence -- CourtVision
 
+> **Status:** as of July 2026; whether each feed runs today was not checked.
+
 > **Repository layout note.** This page describes the full private tree as it stood in July 2026. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 > Every prediction, paper bet, and CLV number downstream of this page is only as
@@ -13,6 +15,8 @@ All feeds are keyless public endpoints, fetched politely (descriptive
 User-Agent, request pacing, exponential backoff), append-only on disk, and
 error-isolated per game/ticker/provider -- one bad fetch never sinks a pass.
 Nothing here claims an edge; this is measurement infrastructure.
+
+**On this page:** [The map](#the-map) - [1. MLB GUMBO live poller -- scripts/platformkit/ingame/gumbo_mlb_poller.py](#1-mlb-gumbo-live-poller----scriptsplatformkitingamegumbo_mlb_pollerpy) - [2. In-play price capture -- scripts/platformkit/odds_provider/inplay_snapshot_daemon.py](#2-in-play-price-capture----scriptsplatformkitodds_providerinplay_snapshot_daemonpy) - [3. Kalshi order-book depth -- scripts/platformkit/odds_provider/depth_capture.py](#3-kalshi-order-book-depth----scriptsplatformkitodds_providerdepth_capturepy) - [4. Pregame odds history -- data/cache/line_history/<sport>/<date>.jsonl](#4-pregame-odds-history----datacacheline_historysportdatejsonl) - [5. NBA player boxes -- domains/basketball_nba/ingest_espn_player_box.py](#5-nba-player-boxes----domainsbasketball_nbaingest_espn_player_boxpy) - [6. Finals and outcome labels -- scripts/platformkit/autonomy/label_finals_refresh.py](#6-finals-and-outcome-labels----scriptsplatformkitautonomylabel_finals_refreshpy) - [7. Feed health -- scripts/platformkit/odds_provider/feed_health.py](#7-feed-health----scriptsplatformkitodds_providerfeed_healthpy) - [Failure modes and the guard that catches each](#failure-modes-and-the-guard-that-catches-each)
 
 ---
 

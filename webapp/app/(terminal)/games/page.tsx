@@ -11,6 +11,8 @@
 import Link from "next/link";
 import { SlateCards } from "./SlateCards";
 import { GAME_SPORTS, sportLabel } from "./card-utils";
+import { OnThisPage } from "@/components/depth/OnThisPage";
+import { BoardTables } from "@/components/games_depth/BoardTables";
 import { CardLegend } from "@/components/games_depth/CardLegend";
 import { SportVerdicts } from "@/components/games_depth/SportVerdicts";
 import { HONEST_DISCLAIMER } from "@/lib/api";
@@ -37,6 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function GamesPage() {
   const manifest = await readManifest();
   const captured = await capturedDay();
+  const sports = GAME_SPORTS.map((s) => ({ sport: s, label: sportLabel(s) }));
   const publishedGames = isSnapshotMode ? manifest?.games ?? [] : undefined;
 
   return (
@@ -64,10 +67,16 @@ export default async function GamesPage() {
         </p>
       ) : null}
 
-      <SportVerdicts sports={GAME_SPORTS.map((s) => ({ sport: s, label: sportLabel(s) }))} />
+      {captured ? (
+        <OnThisPage links={[["sport-verdicts", "How good are these forecasts"], ["board-cards", "Game cards"], ["board-tables", "Every game in tables"]]} />
+      ) : null}
+      <SportVerdicts sports={sports} />
       {captured ? <CardLegend /> : null}
 
-      <SlateCards publishedGames={publishedGames} slateAsOf={manifest?.generated_at ?? null} />
+      <div id="board-cards" className="scroll-mt-28">
+        <SlateCards publishedGames={publishedGames} slateAsOf={manifest?.generated_at ?? null} />
+      </div>
+      {captured ? <BoardTables sports={sports} /> : null}
 
       <footer className="mt-4 text-center font-data text-[11px] text-faint">
         {HONEST_DISCLAIMER}

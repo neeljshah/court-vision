@@ -27,7 +27,7 @@ function PlateauHeadline() {
   return (
     <Panel>
       <PanelHead title="the depth plateau (the honest finding)" />
-      <p className="p-4 text-xs leading-relaxed text-muted-foreground">
+      <p className="p-4 text-sm leading-relaxed text-muted-foreground">
         Adding deeper data mostly did not improve on the base model. These gates score
         against the base model, not the devigged close. Across the nine layers listed below:{" "}
         <span className="font-semibold text-foreground font-data">{rejects} recorded REJECTs</span>{" "}
@@ -53,7 +53,7 @@ function SurvivorCard() {
         }
       />
       <div className="p-4">
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           One signal passed the two-corpus, base-skill and planted-null checks, but is not counted
           as passing the multiple-testing control: the as-of corners differential
           (<span className="font-data text-foreground/80">diff_corners_asof</span>) improved
@@ -63,7 +63,7 @@ function SurvivorCard() {
           exploratory; not counted as surviving the multiplicity correction.
           It is kept as a proposal and is not added to any prediction.
         </p>
-        <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <dl className="mt-2 grid gap-2 sm:grid-cols-3">
           {[
             { k: "deciding stat", v: "diff_corners_asof" },
             { k: "replicated on", v: "E0/E1 + SP1/I1" },
@@ -71,11 +71,11 @@ function SurvivorCard() {
           ].map((s) => (
             <div key={s.k} className="border border-border bg-surface-2 px-2 py-1.5">
               <dt className="microlabel">{s.k}</dt>
-              <dd className="m-0 mt-0.5 font-data text-[11px] text-foreground">{s.v}</dd>
+              <dd className="m-0 mt-0.5 font-data text-xs text-foreground">{s.v}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-2 border border-warning/40 bg-warning/5 px-2.5 py-1.5 text-[11px] leading-relaxed text-muted-foreground">
+        <p className="mt-2 border border-warning/40 bg-warning/5 px-2.5 py-1.5 text-xs leading-relaxed text-muted-foreground">
           <span className="font-semibold uppercase tracking-wider text-warning">vs_close: </span>
           {SURVIVOR.vsClose}
         </p>
@@ -89,7 +89,7 @@ function VerdictTable() {
     <Panel>
       <PanelHead title="gate verdicts by sport" />
       <div role="region" aria-label="Gate verdicts table, scrolls sideways" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-        <table className="w-full text-left text-[11px]">
+        <table className="w-full text-left text-xs">
           <thead>
             <tr className="whitespace-nowrap">
               <th scope="col" className="microlabel px-3 py-1.5">sport</th>
@@ -127,7 +127,7 @@ export function HonestFindings() {
       <PlateauHeadline />
       <SurvivorCard />
       <VerdictTable />
-      <p className="text-[11px] leading-relaxed text-muted-foreground">
+      <p className="text-xs leading-relaxed text-muted-foreground">
         Source: the recorded deep-data gate artifacts. For system health, use the
         Desk health page and its as-of date.
       </p>

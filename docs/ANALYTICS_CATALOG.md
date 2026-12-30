@@ -1,6 +1,6 @@
 # Analytics Catalog
 
-Every analytic this system actually computes, with its artifact path, its chart (if any), and
+**Status:** current, checked 2026-12-30. Every analytic this system computes, with its artifact path, its chart (if any), and
 its honest caveat. This is a **descriptive index**, not a claims sheet: numbers here are copied
 from artifacts on disk, each carries the caveat that limits it, and none is an edge/ROI/$ claim.
 
@@ -28,7 +28,7 @@ convergence, calibration by market type, Murphy decomposition, state-conditioned
 residual anatomy, residual autocorrelation, information arrival and over/underreaction. Read their
 current values in the artifact each row names, or in the before/after tables of
 [mlb-ingame-regeneration.json](../webapp/public/data/audits/mlb-ingame-regeneration.json)
-and [mlb-ingame-timing-regeneration.json](../webapp/public/data/audits/mlb-ingame-timing-regeneration.json).
+and [mlb-ingame-timing-regeneration.json](../webapp/public/data/audits/mlb-ingame-timing-regeneration.json); the main ones are in the table at the end of section 1.
 
 ---
 
@@ -57,6 +57,35 @@ an advantage over the market.
 | Market convergence (gap + entropy over game time) | Two OUTCOME-FREE properties of the forecast pair per checkpoint: disagreement gap `mean\|model_prob-market_prob\|` and predictive sharpness (Bernoulli entropy, bits) for market + model | `analytics_showcase/out/market_convergence.json` | `docs/img/market_convergence.png` | DESCRIPTIVE_ONLY, `edge_claimed: false` -- ignores outcome entirely, a forecast-agreement/uncertainty view. Floors: n>=30 rows/checkpoint. mlb (10 checkpoints): gap 0.070->0.279 (widens), market entropy 0.967->0.876 bits. soccer_intl (10 checkpoints): gap 0.155->0.106 (narrows), market entropy 0.821->0.439 bits. Entropy collapse late-game is expected, reported as context not a finding. **Novelty: STANDARD_INSTRUMENT** -- textbook forecaster-agreement + entropy-decay measures, application only. |
 | Calibration by market type | For each LABELED market type with resolved outcomes (MLB moneyline, soccer match result): n + model/market Brier + 10-bin ECE. For the UNLABELED type (MLB totals, rescued Kalshi quote-tracks, no outcome): n + model-vs-market divergence only, Brier disclosed null | `analytics_showcase/out/calibration_by_market_type.json` | `docs/img/calibration_by_market_type.png` | DESCRIPTIVE_ONLY, `edge_claimed: false`. mlb_moneyline model Brier 0.2377 vs market 0.2067 (n=78,986); soccer_match model 0.2279 vs market 0.1427 (n=9,003); mlb_total UNSCORED (n=2,113 rows / 21 quote-tracks, divergence median 0.116, no resolved outcome -- disclosed not fabricated). Floors: n>=30/type; `mlb_clean` byte-dup excluded. |
 | MLB pitch-sequencing transition matrices | Within-plate-appearance P(next pitch type \| previous), one matrix per count-leverage class (unconditional `all` + behind/even/ahead + two_strike/three_ball overlapping lenses), over the top-8 league pitch types | `analytics_showcase/out/pitch_sequencing.json` | `docs/img/pitch_sequencing.png` | DESCRIPTIVE_ONLY, `edge_claimed: false`, no market/ROI/$ claim -- pitch pairs already thrown, not a Markov predictor. 512,289 transitions from 690,493 classified pitches of 693,037 raw. Strict adjacency (pitch_number diff==1, same PA/pitcher) -- mid-PA pitching changes sever pairs, never bridge. `all`-class matrix coverage 95.5%. Floors: ROW_MIN_N=200/prev-type row, CLASS_MIN_TRANS=2000/class. |
+
+### Current values of the rows in sections 1, 2 and 8 that changed
+
+A lower Brier score or calibration error is better. The first column of figures is withdrawn; the second is
+the current one, after ticks from mixed games were removed. Copied by code from the two receipts,
+[calibration](../webapp/public/data/audits/mlb-ingame-regeneration.json) and
+[timing](../webapp/public/data/audits/mlb-ingame-timing-regeneration.json) (measured 2026-09-16 and 09-17).
+
+| Analytic | Withdrawn (revision 1) | Current (revision 2) |
+|---|---|---|
+| Calibration over time | MLB 2026-07 Brier: model 0.2357, market 0.1938 | MLB 2026-07 Brier: model 0.16, market 0.1428 |
+| Market-disagreement profile | at disagreement >=.10 the model is closer 0.3773 of the time (Brier 0.282705 vs 0.210258) | at disagreement >=.10 the model is closer 0.1994 of the time (Brier 0.177763 vs 0.129824) |
+| Soccer calibration pack | soccer Brier: model 0.227887, market 0.142726 | soccer Brier: model 0.332522, market 0.195157 |
+| Brier Skill Score | MLB Brier skill score against the market, all grains: -0.1502 | MLB Brier skill score against the market, all grains: -0.1043 |
+| Reliability-bin intervals | MLB reliability bins whose gap interval excludes zero: model 4 of 10, market 0 of 10 | MLB reliability bins whose gap interval excludes zero: model 3 of 10, market 0 of 10 |
+| Market convergence | MLB disagreement between the model and the market widens from 0.07 at inning 1 to 0.2791 at inning 10; reference entropy falls 0.9669 to 0.8761 bits. | MLB disagreement between the model and the market widens from 0.0839 at inning 1 to 0.2067 at inning 10; reference entropy falls 0.9553 to 0.8488 bits. |
+| Calibration by market type | MLB moneyline Brier: model 0.237684, market 0.206653 | MLB moneyline Brier: model 0.166759, market 0.151008 |
+| Murphy decomposition | MLB model reliability 0.012701, resolution 0.023628 | MLB model reliability 0.005619, resolution 0.087187 |
+| State-conditioned calibration | MLB n-weighted calibration error: model 0.079, market 0.0591 | MLB n-weighted calibration error: model 0.0494, market 0.0397 |
+| Residual anatomy | largest segment absolute-residual mass 6063.25 over 12344 rows (MLB early(inn1-3), .4-.6) | largest segment absolute-residual mass 2812.37 over 5754 rows (MLB early(inn1-3), .4-.6) |
+| Residual autocorrelation | MLB median within-game lag-1 residual autocorrelation: model 0.9809 over 222 games | MLB median within-game lag-1 residual autocorrelation: model 0.9713 over 173 games |
+| Information arrival | market-minus-model Brier widens to -0.0902 by the 9th inning | market-minus-model Brier narrows to -0.001 by the 9th inning |
+| Over/underreaction | MLB 0-1pt moves: moved-to price minus outcome rate 0.0689 | MLB 0-1pt moves: moved-to price minus outcome rate 0.0302 |
+| Blowout dynamics | MLB (178 games): a 2-run gap becomes permanent by a median inning 6.0 in 75 percent of games; a 5-run gap by a median inning 7.5 in 27 percent. Soccer (29 games): a 1-goal gap by a median minute 39.5 in 48 percent. | MLB (174 games): a 2-run gap becomes permanent by a median inning 5.0 in 75 percent of games; a 5-run gap by a median inning 6.0 in 32 percent. Soccer (26 games): a 1-goal gap by a median minute 37.0 in 46 percent. |
+
+What to read from it: the market's price is still the better forecast, by 0.0158 Brier on MLB
+moneyline (0.166759 against 0.151008 over 178 game files). These are descriptive scores without a paired
+test; the paired test ran on a separately cleaned set of 177 games and also favours the market
+([record](evidence/harness/S541_gate_a0_rederive_2026-09-29.md)).
 
 Evidence pages: [calibration-decomposition](evidence/calibration-decomposition.md) -
 [devig-stack](evidence/devig-stack.md) - [ingame-conditioning](evidence/ingame-conditioning.md).
@@ -213,7 +242,7 @@ Gallery + reproduce commands: [ATLAS](ATLAS.md). Served at query time by the fai
 
 ---
 
-## 10. True-intelligence wave (counterfactual - context-conditioned - microstructure - claim scoreboard - cross-sport)
+## 10. Why and what-if analytics (counterfactual - context - microstructure - claim scoreboard - cross-sport)
 
 Ten analytics that ask *why* and *what-if*, not just *how well calibrated*. Every one carries
 `edge_claimed: false`; roster-confounded and underpowered reads are labelled as such, and the
@@ -254,14 +283,14 @@ retraction framing (see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) and
 result of any analytic catalogued above:
 
 - the retracted pregame-ROI headline (a market-follow artifact; the model's own number is
-  break-even-minus-vig)
+  a small loss)
 - the retracted end-of-Q3 win-prob Brier (a Q4 feature leak; the leak-free walk-forward number
   is ~0.141)
 - the retracted in-play "edge" / in-play accuracy figures (an L5-proxy ceiling, not realized)
 - any other figure on the packet's retraction list
 
 No analytic in this catalog produces a dollar, ROI, bankroll, or profit figure. Accuracy is not
-edge; the market is efficient; we match or honestly trail the close.
+edge: no forecast here scored better than the closing price.
 
 ---
 <!-- nav-footer -->

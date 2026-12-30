@@ -27,6 +27,8 @@ it("has one h1, five stops with one link each, and reads its figures from the ca
     for (const v of [f.model, f.close, f.gap]) expect(screen.getByTestId(id).textContent).toContain(v.toFixed(4));
   }
   expect(RETRACTED_FIGURE.test(container.textContent ?? "")).toBe(false);
+  // After the stops: four kinds of work, two links each.
+  expect(screen.getByTestId("by-role").querySelectorAll("a")).toHaveLength(8);
   // The command is the README's.
   expect(readFileSync(join(root, "README.md"), "utf-8")).toContain(container.querySelector("pre code")!.textContent!.split("\n").pop()!);
   expect(metadata.alternates?.canonical).toMatch(/\/start\/$/);

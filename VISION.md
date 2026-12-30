@@ -2,7 +2,7 @@
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](REPRODUCE.md).
 
-> This page holds the aims. What is measured is in the [evidence packet](docs/JOB_EVIDENCE_PACKET.md), the order of work is in the [roadmap](docs/ROADMAP.md), and the technical design is in [ARCHITECTURE.md](ARCHITECTURE.md).
+> This page holds the aims. What is measured is in the [evidence packet](docs/JOB_EVIDENCE_PACKET.md), what has to happen next is [near the end](#what-has-to-happen-next), and the technical design is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ---
 
@@ -52,7 +52,7 @@ The aim is that every answer comes from a stored fact with its source, and that 
 
 The loop (`src/loop/`, private) has two arms. One turns model errors into candidate signals and tests each: an expanding walk-forward in which every fold must improve, a shuffled control (z ≥ 3), the added value over the full model, and a false-discovery correction across the family. The other writes derived findings back into the player dossiers and marks what is unknown.
 
-None of the 60 candidate signal classes shipped. My audits withdrew the inflated headline figures, assists among them. I kept only the verdicts of those 60, not each signal's statistics, so they cannot yet be tested as one family; that is on the [roadmap](docs/ROADMAP.md).
+None of the 60 candidate signal classes shipped. My audits withdrew the inflated headline figures, assists among them. I kept only the verdicts of those 60, not each signal's statistics, so they cannot yet be tested as one family.
 
 **What would show the aim is met:** a signal that passes the family test and then holds on games played after it was written down. A loop that never finds one is an acceptable answer.
 

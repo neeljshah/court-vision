@@ -1,5 +1,5 @@
 // One long-form explainer (editorial reading column, DESIGN Sec 2). Static
-// export: generateStaticParams emits the 6 slugs from explainers.json; an
+// export: generateStaticParams emits the slugs from explainers.json; an
 // unknown slug 404s (dynamicParams=false), matching the terminal's
 // evidence/[claim] pattern. body_md is light markdown (paragraphs, one bullet
 // block, `code`, **bold**, *italic*) rendered with a small inline parser --
@@ -11,13 +11,29 @@
 // any edge/ROI-worded corpus question excluded, per the no-edge rail).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ScoutQuestions } from "@/components/analytics/ScoutQuestions";
 import { typeset } from "@/lib/analytics/format";
 import { explainerMeta } from "@/lib/seo/families";
+import { PaperKeyFigure } from "@/components/analytics/papers/PaperKeyFigure";
+import { renderBody } from "./renderBody";
+import "../../papers/papers.css";
+
+// The guides whose subject has a chart in a research paper: guide slug -> paper slug.
+const WORKED_FIGURE: Record<string, string> = {
+  "what-calibration-means": "calibration-over-time-and-market-type",
+  "the-graveyard": "the-graveyard-what-null-results-teach",
+  "how-ai-agents-built-this": "how-proposed-signals-survive-testing",
+  "how-to-read-a-reliability-diagram": "calibration-reliability-by-sport-and-state",
+  "what-a-brier-score-can-and-cannot-tell-you": "brier-decomposition-reliability-resolution",
+  "reading-a-score-decomposition-receipt": "what-carries-across-sports",
+  "why-repeated-ticks-are-not-repeated-evidence": "repeated-observations-and-effective-support",
+  "reading-residual-anatomy-by-state": "where-forecast-errors-live",
+  "reading-blowout-timing": "lasting-leads-mlb-soccer",
+};
 
 type Essay = {
   slug: string;
@@ -90,58 +106,6 @@ function scoutQuestionsFor(e: Essay): string[] {
   return scored.slice(0, 3).map((s) => s.en.q);
 }
 
-// Minimal inline-markdown renderer: `code`, **bold**, *italic*. Order matters --
-// the double-asterisk alternative is tried before the single one.
-function renderInline(text: string): ReactNode[] {
-  return text
-    .split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g)
-    .map((seg, i) => {
-      if (!seg) return null;
-      if (seg.startsWith("`") && seg.endsWith("`")) {
-        return (
-          <code key={i} className="mono" style={inlineCode}>
-            {seg.slice(1, -1)}
-          </code>
-        );
-      }
-      if (seg.startsWith("**") && seg.endsWith("**")) {
-        return (
-          <strong key={i} style={{ color: "var(--ink)", fontWeight: 600 }}>
-            {seg.slice(2, -2)}
-          </strong>
-        );
-      }
-      if (seg.startsWith("*") && seg.endsWith("*")) {
-        return <em key={i}>{seg.slice(1, -1)}</em>;
-      }
-      return <span key={i}>{typeset(seg)}</span>;
-    })
-    .filter(Boolean);
-}
-
-function renderBody(body: string): ReactNode[] {
-  return body.split(/\n\n+/).map((block, i) => {
-    const trimmed = block.trim();
-    if (/^- /.test(trimmed)) {
-      const items = trimmed.split(/\n/).map((l) => l.replace(/^- /, ""));
-      return (
-        <ul key={i} style={ulStyle}>
-          {items.map((it, j) => (
-            <li key={j} style={liStyle}>
-              {renderInline(it)}
-            </li>
-          ))}
-        </ul>
-      );
-    }
-    return (
-      <p key={i} style={pStyle}>
-        {renderInline(trimmed)}
-      </p>
-    );
-  });
-}
-
 function publicArtifactHref(cited: string): string | null {
   const artifact = cited.split(" -> ", 1)[0];
   const publicPrefix = "webapp/public/";
@@ -168,13 +132,6 @@ export function generateMetadata({
   return explainerMeta({ slug: essay.slug, title: essay.title, dek: essay.dek });
 }
 
-const inlineCode: CSSProperties = {
-  fontSize: "0.88em",
-  background: "var(--paper-tint)",
-  padding: "1px 5px",
-  borderRadius: 4,
-  color: "var(--ink)",
-};
 const h1: CSSProperties = {
   fontFamily: "var(--font-display)",
   fontWeight: 500,
@@ -190,20 +147,6 @@ const dekStyle: CSSProperties = {
   color: "var(--ink-2)",
   marginTop: 16,
 };
-const pStyle: CSSProperties = {
-  fontSize: 19,
-  lineHeight: 1.62,
-  color: "var(--ink-2)",
-  marginTop: 22,
-};
-const ulStyle: CSSProperties = {
-  marginTop: 22,
-  paddingLeft: 22,
-  display: "flex",
-  flexDirection: "column",
-  gap: 8,
-};
-const liStyle: CSSProperties = { fontSize: 19, lineHeight: 1.5, color: "var(--ink-2)" };
 const backLink: CSSProperties = { fontSize: 13, fontWeight: 600, color: "var(--accent)" };
 const sourcesWrap: CSSProperties = {
   marginTop: 48,
@@ -254,6 +197,15 @@ export default function ExplainerPage({ params }: { params: { slug: string } }) 
         <p style={dekStyle}>{typeset(essay.dek)}</p>
 
         <div>{renderBody(essay.body_md)}</div>
+
+        {WORKED_FIGURE[essay.slug] ? (
+          <div data-testid="worked-figure">
+            <PaperKeyFigure slug={WORKED_FIGURE[essay.slug]} />
+            <p style={{ marginTop: 10 }}>
+              <Link href={`/analytics/papers/${WORKED_FIGURE[essay.slug]}/`} style={backLink} prefetch={false}>Read the paper behind this figure</Link>
+            </p>
+          </div>
+        ) : null}
 
         {essay.inspector ? (
           <div style={inspectorWrap}>

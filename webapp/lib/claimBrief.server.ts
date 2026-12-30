@@ -3,14 +3,10 @@
 // that prints the same number from a clone. Text is written here; every number is read from the
 // named file at build time, never typed. A missing file or field THROWS: a page must not open
 // with a blank where a number was promised.
-// It also returns the sections of docs/evidence/<slug>.md that lib/evidence.server does not render.
 // Server-only (node:fs).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { COMMIT_COUNTS, COMMIT_COUNT_COMMANDS, agentShare } from "@/app/(terminal)/about/commitCounts";
-import { rewriteEvidenceLinks } from "@/lib/evidenceLinks";
-import { listClaimSlugs, omittedHeadings, RETRACTION_SLUG } from "@/lib/evidence.server";
-import { RETRACTED_TOKENS } from "@/lib/packetVerdicts";
 
 const ROOT = join(process.cwd(), "..");
 const SHOWCASE = "scripts/platformkit/analytics_showcase";
@@ -55,7 +51,7 @@ const PRIVATE_CODE = "The code behind this page is private, and no public data f
 const SPECS: Record<string, Spec> = {
   "agent-fleet-direction": {
     title: "How one person built this with AI agents",
-    says: "I directed AI coding agents; they wrote most of the commits, and I set the checks and made the keep-or-reject decisions.",
+    says: "I directed AI coding agents that wrote much of the code, and I set the checks and made the keep-or-reject decisions.",
     file: "webapp/app/(terminal)/about/commitCounts.ts",
     limit: "The trailer names an agent only when the commit message carries it, so the share is a lower bound. Older counts on this page were taken before the history was rewritten and no longer reproduce.",
   },
@@ -280,33 +276,3 @@ export function claimBrief(slug: string): ClaimBrief | null {
 }
 
 export const CLAIM_BRIEF_SLUGS = Object.keys(SPECS);
-
-export type DocSection = { heading: string; md: string };
-/** Text written to a hirer, not to a reader checking a claim; it stays in the source document. */
-export const ADDRESSED_TO_HIRERS = /hire signal|hiring|recruiter|interview|\bemployer|teams hire/i;
-
-/**
- * The sections of the claim's document that buildClaimPage drops (most of the tables live there).
- * `kept` holds back a section that quotes a withdrawn figure or is addressed to a hirer: the page
- * names it and links the document. Images and figure captions are cut: the page shows them itself.
- */
-export function restOfDocument(slug: string): { sections: DocSection[]; kept: string[] } {
-  if (!/^[a-z0-9-]+$/.test(slug)) return { sections: [], kept: [] };
-  const file = join(ROOT, "docs", "evidence", `${slug}.md`);
-  if (!existsSync(file)) return { sections: [], kept: [] };
-  const body = rewriteEvidenceLinks(
-    readFileSync(file, "utf-8").replace(/\r\n/g, "\n").split("<!-- nav-footer -->")[0],
-    new Set([...listClaimSlugs(), RETRACTION_SLUG]), process.env.NEXT_PUBLIC_BASE_PATH || "");
-  const sections: DocSection[] = [];
-  const kept: string[] = [];
-  const parts = body.split(/^## +(.+)$/m);
-  const wanted = new Set(omittedHeadings(body));
-  for (let i = 1; i < parts.length; i += 2) {
-    const heading = parts[i].trim();
-    if (!wanted.has(heading)) continue;
-    const md = parts[i + 1].replace(/!\[[^\]]*\]\([^)]+\)/g, "").replace(/\*Figure:[\s\S]*?\*(?=\s*(?:\n\n|$))/g, "").trim();
-    if (ADDRESSED_TO_HIRERS.test(`${heading} ${md}`) || RETRACTED_TOKENS.some((t) => md.includes(t))) kept.push(heading);
-    else sections.push({ heading, md });
-  }
-  return { sections, kept };
-}

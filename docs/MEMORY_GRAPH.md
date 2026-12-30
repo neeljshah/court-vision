@@ -1,12 +1,16 @@
 # Memory Graph — Multi-Sport Obsidian Intelligence Graph
 
+> **Status:** describes a private build of June 2026; the notes themselves are not public. File lists are in [MEMORY_GRAPH_LAYOUT.md](MEMORY_GRAPH_LAYOUT.md).
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 > **What this is:** a sport-blind, reproducible, PERSON-FREE Obsidian knowledge
 > graph generated from real corpora. It models playstyles, archetypes, team
 > patterns, and tactical dimensions — NOT individual athletes. No edge or
 > betting-product claims are made; the signal catalogs run candidates through
-> the real leak-free gate and all REJECT (markets are efficient).
+> the leak-free gate, and none was shipped.
+
+**On this page:** [Overview](#overview) - [Note Types](#note-types) - [Node / Edge Schema](#node--edge-schema) - [How the Graph Is Queried](#how-the-graph-is-queried) - [How to (Re)Build](#how-to-rebuild) - [Code Layout](#code-layout) - [Invariants](#invariants) - [Honest Signal Framing](#honest-signal-framing) - [Adding a Fifth Sport](#adding-a-fifth-sport) - [Vault Layout (after a full build)](#vault-layout-after-a-full-build)
 
 ---
 
@@ -149,7 +153,7 @@ The graph is consumed three ways, in increasing structure:
    counts), `_Archetype_Taxonomy.md` (theme link counts), and `_Signals_Hub.md` (REJECT/DEFER/SHIP
    tallies) into one synthesis note — a deterministic, regex-driven read over the graph's own tables.
 3. **Grounded LLM access (NBA brain).** `ai_chat_facts.json` + `ai_chat_index.json` (see
-   [INTELLIGENCE.md](INTELLIGENCE.md) section 9) route a topic to the right artifact so an LLM
+   [INTELLIGENCE_INVENTORY.md](INTELLIGENCE_INVENTORY.md#9-ai-chat-surface--how-the-llm-accesses-the-intelligence) section 9) route a topic to the right artifact so an LLM
    answers from pre-extracted facts rather than free-associating.
 
 All build-time queries are **read-only over the emitted markdown** and re-derivable; nothing in the
@@ -196,46 +200,7 @@ All builders are idempotent: rerunning overwrites with identical content.
 
 ## Code Layout
 
-```
-scripts/platformkit/atlas/          # cross-sport drivers + meta generators
-    build_all.py                 # main entry; _SPORT_MANIFEST, _EXTRA_GENS, _META_GENS
-    obsidian_emit.py             # shared primitives: slug(), frontmatter(), write_note(), md_table()
-    graph_report.py              # build_graph_report()
-    signals_hub.py               # build_signals_hub()
-    archetype_taxonomy.py        # build_taxonomy()
-    intelligence_overview.py     # build_intelligence_overview()
-    graph_health.py              # build_graph_health()
-    world_model.py               # build_world_model()
-    base_rates.py                # build_base_rates()
-    calibration_segments.py      # build_calibration_segments()
-
-domains/<sport>/                 # per-sport adapter modules
-    atlas.py                     # build_atlas() — entry point called by build_all
-    atlas_render.py              # rendering helpers (used by atlas.py)
-    atlas_h2h.py                 # build_h2h()
-    atlas_playstyles.py          # build_playstyles()  (soccer, MLB, tennis)
-    atlas_style_matchups.py      # build_style_matchups()
-    atlas_style_trends.py        # build_style_trends()
-    atlas_scouting.py            # build_scouting()
-    atlas_seasons.py             # build_seasons()  (soccer, MLB)
-    atlas_scheme_transitions.py  # build_scheme_transitions()  (soccer)
-    atlas_home_environment.py    # build_home_environment()  (MLB)
-
-domains/basketball_nba/          # NBA uses memory_atlas* prefix (pre-platform naming)
-    memory_atlas.py              # build_atlas()
-    memory_atlas_archetypes.py   # build_archetypes()
-    memory_atlas_seasons.py      # build_seasons()
-    memory_atlas_trends.py       # build_trends()
-    memory_atlas_data.py         # shared data-loading helpers
-    memory_atlas_render.py       # rendering helpers
-
-tests/platform/
-    test_graph_invariants.py     # regression guards for PERSON-FREE + LINK-INTEGRITY
-    test_generators_person_free.py  # per-generator invariant tests (hermetic, tmp_path)
-    test_graph_report.py
-    test_graph_health.py
-    test_obsidian_emit.py
-```
+The generator files are listed in [MEMORY_GRAPH_LAYOUT.md](MEMORY_GRAPH_LAYOUT.md#code-layout).
 
 ---
 
@@ -284,92 +249,34 @@ The GRAPH-INTEGRITY verdict is PASS when fixable dangling count is 0.
 ## Honest Signal Framing
 
 Each sport can generate a `vault/Sports/<Sport>/Signals/_Catalog.md` containing
-a verdict table of candidate signals run through the real, leak-free gate.
+a verdict table of candidate signals run through the leak-free gate.
 
-**Observed result across all four sports: all REJECT.**
+**Observed result across all four sports: none was shipped.**
 
-The `_Signals_Hub.md` meta-note aggregates these verdicts. A REJECT is the
-honest success criterion: it confirms the gate functions correctly and that no
-spurious lift has been claimed. The graph is descriptive scouting intelligence,
+The `_Signals_Hub.md` meta-note aggregates these verdicts. A REJECT means that the
+signal did not improve the forecast in that test. The graph is descriptive scouting intelligence,
 not a betting product.
 
 If the hub ever shows a SHIP verdict, it is flagged as an **unverified
 candidate** requiring multi-fold walk-forward, independent corpus, CLV grading,
 and cross-season holdout before any edge claim is permitted.
 
-**Measured-lift honesty.** This graph — like the NBA atlas/intelligence layer it links — is a
-**descriptive scouting + correlation asset**. Its measured point-accuracy lift on the served
-predictor is **~0 today**, and against devigged closing lines CLV is **~0** (markets are
-efficient). Every count, density, and base-rate on these notes is a **descriptive / calibration**
+**No measured forecast gain.** This graph — like the NBA atlas/intelligence layer it links — is a
+**descriptive scouting + correlation asset**. No gain in the served
+forecasts has been measured from it. Every count, density, and base-rate on these notes is a **descriptive / calibration**
 statistic; none is a dollar edge. The graph models playstyles and schemes, **never people**.
 
 ---
 
 ## Adding a Fifth Sport
 
-1. Create `domains/<sport>/` with a `build_atlas(out_dir, corpus_dir)` function.
-2. Add a row to `_SPORT_MANIFEST` in `scripts/platformkit/atlas/build_all.py`.
-3. Optionally add `_EXTRA_GENS` rows for the optional builders you implement.
-4. Ensure all emitted notes pass `test_generators_person_free` and
-   `test_graph_invariants`.
-
-No changes to `kernel/`, `src/`, or any other sport's code are required.
+The steps are in [MEMORY_GRAPH_LAYOUT.md](MEMORY_GRAPH_LAYOUT.md#adding-a-fifth-sport).
 
 ---
 
 ## Vault Layout (after a full build)
 
-```
-vault/Sports/
-    _Hub.md
-    _GraphStats.md
-    _Signals_Hub.md
-    _Archetype_Taxonomy.md
-    _Intelligence_Overview.md
-    _Graph_Health.md
-    _World_Model.md
-    _Base_Rates.md
-    _Calibration_Segments.md
-    Tennis/
-        _Index.md
-        Surfaces/{Hard,Clay,Grass}.md
-        Matchups/…
-        Tournaments/…
-        Seasons/…
-        Playstyles/…
-        StyleMatchups/…
-        StyleTrends/…
-        Scouting/…
-    Soccer/
-        _Index.md
-        Teams/…
-        Leagues/…
-        Matchups/…
-        Seasons/…
-        Playstyles/…
-        StyleMatchups/…
-        StyleTrends/…
-        SchemeTransitions/…
-        Scouting/…
-    MLB/
-        _Index.md
-        Teams/…
-        Leagues/…
-        Matchups/…
-        Seasons/…
-        Playstyles/…
-        StyleMatchups/…
-        StyleTrends/…
-        HomeEnvironment/…
-        Scouting/…
-    Basketball_NBA/
-        _Index.md
-        Teams/…
-        Archetypes/…
-        Seasons/…
-        Trends/…
-        Scouting/…
-```
+The folder tree is in [MEMORY_GRAPH_LAYOUT.md](MEMORY_GRAPH_LAYOUT.md#vault-layout-after-a-full-build).
 
 ---
 

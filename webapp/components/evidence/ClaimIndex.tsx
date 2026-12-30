@@ -20,12 +20,15 @@ const HEADING: Record<string, string> = {
   "Frontier measurements": "Exploratory measurements",
 };
 
+export const bucketHeading = (name: string) => HEADING[name] ?? name;
+export const bucketId = (name: string) => bucketHeading(name).toLowerCase().replace(/[^a-z]+/g, "-");
+
 export function ClaimIndex({ data }: { data: ClaimIndexData }) {
   return (
     <div className="flex flex-col gap-6">
       {data.buckets.map((bucket) => (
-        <Panel key={bucket.name}>
-          <PanelHead title={HEADING[bucket.name] ?? bucket.name} />
+        <div key={bucket.name} id={bucketId(bucket.name)} className="scroll-mt-20"><Panel>
+          <PanelHead title={bucketHeading(bucket.name)} />
           <ul className="divide-y divide-border" role="list">
             {bucket.claims.map((c) => {
               const brief = claimBrief(c.slug);
@@ -39,6 +42,11 @@ export function ClaimIndex({ data }: { data: ClaimIndexData }) {
                     <div className="mt-1 text-[13px] text-foreground">
                       <span className="font-data tabular-nums">{brief.number.number}</span>{" "}
                       <span className="text-muted-foreground">{brief.number.of}</span>
+                    </div>
+                  )}
+                  {brief && (
+                    <div className="mt-1 text-xs text-muted-foreground" data-role="check">
+                      {brief.commands ? "You can check this in a public clone" : "Private code or data: you can read it, not re-run it"}
                     </div>
                   )}
                   {/* Receipt labels alone do not identify a gate-ledger source. */}
@@ -61,7 +69,7 @@ export function ClaimIndex({ data }: { data: ClaimIndexData }) {
               );
             })}
           </ul>
-        </Panel>
+        </Panel></div>
       ))}
     </div>
   );

@@ -1,6 +1,8 @@
 # Glossary
 
-> Every term used across the docs, defined once. Navigation: [Index](INDEX.md) - [Home](../README.md)
+> **Status:** current, last edited 2026-12-30. Terms used across the docs, defined once. Navigation: [Index](INDEX.md) - [Home](../README.md)
+
+**On this page:** [Honesty / proof vocabulary](#honesty--proof-vocabulary) - [Validation vocabulary](#validation-vocabulary) - [Scoring metrics](#scoring-metrics) - [Modeling vocabulary](#modeling-vocabulary) - [Markets / betting vocabulary](#markets--betting-vocabulary) - [Data / venue vocabulary](#data--venue-vocabulary) - [Architecture vocabulary](#architecture-vocabulary) - [Platform / execution vocabulary (2026-07)](#platform--execution-vocabulary-2026-07)
 
 ## Honesty / proof vocabulary
 
@@ -16,6 +18,13 @@
 - **Evidence tiers** -- how a candidate edge is labeled: **HYPOTHESIS** (plausible, unmeasured) ->
   **CALIBRATION-PROVEN** (sharper than the line OOS, leak-free) -> **CLV-PROVEN** (forward CLV
   accrues at sample size) -> **REJECTED**. A tier is a label, not a permission; see Paper trading.
+- **MATCHES_CLOSE** -- the interval of the difference from the closing price includes zero. With a small sample this
+  means "not resolved", not "equal".
+- **TRAILS_CLOSE / BEHIND** -- the forecast scored worse than the price it was compared with. The first is used when the
+  interval excludes zero before a game; the second also for older rows judged on the gap alone.
+- **UNDERPOWERED / INSUFFICIENT** -- too few games to decide. Not a pass and not a fail.
+- **REJECT / NULL / NOT_TESTABLE** -- REJECT: a signal failed the test. NULL: no effect was found. NOT_TESTABLE: the
+  data needed does not exist here.
 - **Paper trading** -- recording bets and grading them without real money. The system is paper-only;
   all six pre-registered gates in [GO_LIVE_GATES](GO_LIVE_GATES.md) must pass before a separate human decision.
 
@@ -28,8 +37,8 @@
 - **Purge / embargo** -- dropping (purging) training rows whose outcome window overlaps the test
   set, and skipping (embargoing) a gap after it, to reduce adjacent-in-time leakage. The walk-forward guard here
   excludes same-team games within 48 hours and the same matchup within three days; it cannot show that every input is safe.
-- **Truncation-invariance** -- a feature at time T is byte-identical whether or not later events
-  exist in the data; a strong leak test.
+- **Truncation-invariance** -- a feature at time T has the same value whether or not later events
+  exist in the data. The saved test checks one mid-game cut of one game.
 - **OOS (out-of-sample)** -- measured on data not used to fit the model.
 - **Multi-corpus / replication** -- a result must hold on **>=2 independent** data sets; a single
   good fold is treated as a probable artifact.
@@ -108,7 +117,7 @@
   accounts for informed-trader bias.
 - **EV (expected value)** -- `p * payout - 1`; the per-unit expected return of a bet.
 - **Kelly / fractional / quarter-Kelly** -- bankroll-optimal bet sizing; the system caps at a
-  fraction (quarter-Kelly). Its correlation matrix is empty, so selections are treated as independent.
+  fraction (quarter-Kelly). Its correlation penalty has no effect (the open exposure is not passed), so selections are treated as independent.
 - **Tier floors (A / B / C)** -- minimum EV thresholds a bet must clear to be surfaced; below the
   floor = **no bet**. Output is in **units, never dollars**.
 - **Line shopping** -- comparing the same bet across books to take the best available price.
@@ -119,7 +128,7 @@
 
 - **Keyless source** -- a feed usable without an API key (ESPN site API, MLB StatsAPI, Sackmann,
   football-data); preferred for resilience and zero cost.
-- **Kalshi / Polymarket** -- regulated / on-chain **prediction markets** A quoted price
+- **Kalshi / Polymarket** -- regulated / on-chain **prediction markets**. A quoted price
   can differ from one you can trade at: spreads, available depth and fees matter. The system quotes them paper-only; no calibration advantage
   against them has been shown.
 - **DFS feeds (Underdog / PrizePicks / FanDuel / DraftKings)** -- daily-fantasy / sportsbook prop

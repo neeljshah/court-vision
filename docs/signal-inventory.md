@@ -1,18 +1,20 @@
-Status: current as of 2026-07-15.
-
 # Signal Inventory
+
+> **Status:** catalog written 2026-04 to 2026-07, checked 2026-12-30. Sections 1 to 7 list the inputs built for the NBA player models; section 8 is the test result: 60 candidate classes tested, none used.
+
+**On this page:** [1. API Box-Score Features](#1-api-box-score-features) - [2. API Derived Features](#2-api-derived-features) - [3. CV Spatial Features](#3-cv-spatial-features) - [4. CV Temporal Features](#4-cv-temporal-features) - [5. CV Biomechanical Features](#5-cv-biomechanical-features) - [6. Market Microstructure Features](#6-market-microstructure-features) - [7. Sentiment / NLP Features](#7-sentiment--nlp-features) - [8. Discovered Signals — the SHIP / REJECT verdict catalog](#8-discovered-signals--the-ship--reject-verdict-catalog) - [Feature Count Summary](#feature-count-summary)
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
-Exhaustive catalog of features used by CourtVision's prop models. Features are
+Catalog of features built for CourtVision's NBA player models. Features are
 grouped by data source tier. "Wired" means the feature is in the current training
-set for at least one prop model. Feature counts are approximate; exact column lists
+set for at least one prop model. Feature counts are counted from the tables below; the exact column lists
 are in src/features/feature_engineering.py *(private repository)*.
 
 > **Honesty banner.** "Wired" and SHAP numbers below describe **accuracy / calibration**, not a
-> dollar edge. Against devigged closing lines the market is efficient (CLV ~= 0); the descriptive
-> intelligence/atlas layer that feeds many of these features carries a **measured point-accuracy
-> lift of ~0 on the served model today**. No betting edge is claimed here. The single truth source
+> dollar edge. No model here scored better than the devigged closing price
+> ([scoreboard.md](scoreboard.md)). The descriptive intelligence/atlas layer that feeds many of these features
+> has shown no gain on the served model. No betting edge is claimed here. The single truth source
 > for any number is [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md); retracted figures listed
 > there are never reprinted as current. Sibling docs:
 > [INTELLIGENCE.md](INTELLIGENCE.md) - [PLAYER_INTELLIGENCE.md](PLAYER_INTELLIGENCE.md) -
@@ -44,7 +46,7 @@ are in src/features/feature_engineering.py *(private repository)*.
 | per_100_pts | Points per 100 possessions | `add_per100_features` | ✅ |
 | per_100_reb | Rebounds per 100 possessions | `add_per100_features` | ✅ |
 
-**Total: ~20 box-score features.**
+**Total: 41 columns.**
 
 ---
 
@@ -71,7 +73,7 @@ Functions: `add_context_features`, `add_external_player_features`,
 | load_mgmt_flag | Load management probability | `load_management.py` | ✅ |
 | schedule_strength | SOS over next 7 days | `add_context_features` | Partial |
 
-**Total: ~12 API derived features.**
+**Total: 14 columns.**
 
 ---
 
@@ -94,16 +96,15 @@ carry imputed means for non-CV games.
 | spacing_advantage | Own team spacing minus opponent spacing (ft²) | `add_momentum_features` | Partial |
 | nearest_opponent | Distance to nearest opponent player (ft) | `compute_spatial_features` | Partial |
 | nearest_teammate | Distance to nearest teammate (ft) | `compute_spatial_features` | Partial |
-| handler_isolation | Ratio of ball-handler space to court average | `compute_spatial_features` | Partial |
+| handler_isolation | Distance from the ball-handler to the nearest opponent | `compute_spatial_features` | Partial |
 | team_centroid_x | X-position of team centroid relative to basket | `compute_spatial_features` | Partial |
 
-**Total: ~8 CV spatial features. SHAP contribution on pts model: ~0.0 for every
-CV-prefixed feature in the current production model** (`data/models/props_pts_shap_report.json`;
-see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)). The plumbing is complete; the lift is
-unproven — do not claim a CV predictive edge until the 80-game retrain clears.
+**Total: 8 columns. No measured gain.** Earlier text gave these columns a model importance (SHAP) of about 0.
+The private file behind it says that no video data was present when the model was trained, so it is not a reading
+per feature ([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)). The retrain that was to test them did not run.
 
-defender_distance, spacing_score, and legs_fatigue are the intended CV moat once that
-lift is demonstrated. Their signal is not replicated by any public NBA dataset.
+defender_distance, spacing_score and legs_fatigue were the columns the project hoped would add most. That
+hope has not been tested, and no court position behind them was checked against labelled truth.
 
 ---
 
@@ -125,9 +126,8 @@ src/features/feature_engineering.py *(private repository)*.
 | team_velocity_mean | Mean team movement speed (ft/frame) | frame-level | ✅ |
 | opp_velocity_mean | Opponent mean movement speed | frame-level | ✅ |
 
-**Total: ~12 CV temporal features. All available for any game processed through the
-CV pipeline, including games without valid homography (velocity features survive
-without court registration).**
+**Total: 17 columns, available only for games that went through the paused video pipeline.** Distances and speeds
+need a working court map; event counts do not.
 
 ---
 
@@ -145,9 +145,7 @@ without court registration).**
 | body_lean | Torso lean angle at shot release | `add_pose_features` | Partial |
 | contact_indicator | Binary: defensive contact detected | `add_pose_features` | Partial |
 
-**Total: ~6 CV biomechanical features. Phase 10.5 code complete; feature availability
-depends on pose model quality per game. Not used in current betting stack (wired but
-not in active feature set).**
+**Total: 7 columns. The code exists; the columns are not in the active feature set.**
 
 ---
 
@@ -165,9 +163,7 @@ not in active feature set).**
 | vig_differential | Vig gap between Pinnacle and soft book | `betting_edge.py` | Partial |
 | sharp_pct | % of money (not bets) on one side | `action_network.py` | Not in model |
 
-**Total: ~6 microstructure features. Currently used in `bet_selector.py` as a filter
-rather than as model features. Phase 14.7 wires the Pinnacle no-vig probability into
-the bet_selector triangulation gate; Phase 16.7 adds the timing optimizer.**
+**Total: 6 columns, used in `bet_selector.py` as filters for paper selections, not as model inputs.**
 
 ---
 
@@ -184,7 +180,7 @@ the bet_selector triangulation gate; Phase 16.7 adds the timing optimizer.**
 | dnp_probability | Probability of DNP (did not play) | `dnp_predictor.py` | ✅ |
 | load_signal | NLP-detected load management language in pregame reports | `nlp_models.py` | Partial |
 
-**Total: ~5 NLP features. Phase 9 wired; coverage is partial because beat reporter
+**Total: 5 columns. Coverage is partial because beat reporter
 data collection is not fully automated. `dnp_predictor.py` (AUC 0.979, from a private metrics file, not checkable here) is the most
 complete NLP model.**
 
@@ -207,29 +203,45 @@ A candidate must clear, in order:
    permuted-null distribution, not just zero.
 3. **Benjamini-Hochberg FDR** — across the whole candidate batch, controlling false-discovery rate
    so one lucky candidate in a large sweep is not mistaken for signal.
-4. **>=2 independent corpora** — single-fold lifts are treated as artifacts (see
-   `feedback_single_fold_lifts_are_artifacts.md`), not promotions.
+4. **>=2 independent corpora** — single-fold lifts are treated as artifacts, not promotions.
 
 ### Verdict vocabulary
 
 | Verdict | Meaning |
 |---|---|
-| **REJECT** | No lift survives the gate. **This is the honest success criterion** — it confirms the gate works and that markets are efficient. The expected and observed outcome. |
+| **REJECT** | No lift survives the gate. Recorded, not hidden. It is the outcome of every class tested so far. |
 | **DEFER** | The source data is not yet available (a builder is named that would unblock it); no claim either way. |
 | **VARIANCE_ONLY** | Moves interval width / volatility, not the central prediction — display-only, never a Kelly signal. |
 | **SHIP** | Lift survived this stage. **Still an UNVERIFIED CANDIDATE, not a claimed edge** — requires multi-fold WF, independent corpus, CLV grading, and cross-season hold-out before any edge language is permitted. |
 
+### The 60 tested classes, by sport
+
+Every class below was compared with the devigged closing price and rejected. The names are the class names in
+the code: `Elo` is the team or player rating, `B2B` a game on consecutive days, `H2H` earlier meetings, `Lam`
+expected goals, `Bo5` best of five sets, `Surf` the court surface.
+
+| Sport | Classes | Used | Tested classes |
+|---|---:|---:|---|
+| NBA | 16 | 0 | `EloIdentity`, `AbsRestDiff`, `RestDiffSigned`, `HomeB2BIndicator`, `AwayB2BIndicator`, `RollingWin10Home`, `EloMismatchMagnitude`, `RestBucket`, `EloXRestDiff`, `EloXHomeB2B`, `B2BDifferential`, `Win10XElo`, `EloClosenessXRest`, `AbsRestDiffXEloMismatch`, `Win10XRestDiff`, `EloRatioXB2BDiff` |
+| MLB | 14 | 0 | `EloMismatchMagnitude`, `H2HResidual`, `RestDiffSigned`, `AbsRestDiff`, `EloDiffXH2HInteraction`, `EloHomeAdvantage`, `RestDiffXEloDiffInteraction`, `EloH2HProduct`, `RestWeightedElo`, `EloSumRestDiff`, `H2HXRestDiff`, `EloRatioH2H`, `AbsRestDiffXEloDiff`, `EloClosenessSqH2H` |
+| Soccer | 15 | 0 | `AttackingImbalance`, `LamTotalDeviation`, `SignedRestDiff`, `HomeAttackShare`, `LamTotalRestInteraction`, `AbsRestDiff`, `LowScoringFlag`, `LamDiffRestDiffProduct`, `LamTotalAbsRestDiff`, `LamRatio`, `HighVolumeAttackImbalance`, `HomeAttackShareRestDiff`, `LamDiffSquared`, `SignedLamDiffRestDiff`, `LamWeightedRestDiff` |
+| Tennis | 15 | 0 | `AbsRestDiff`, `SurfVsOverallElo`, `EloGapMagnitude`, `BestOf5`, `RestSurfaceInteraction`, `SurfSpecialistFlag`, `SignedRestDiff`, `EloRestInteraction`, `SurfDiffEloDamped`, `Bo5EloDiff`, `SignedRestEloDiff`, `SurfEloAbsDiff`, `RestCloseMatch`, `EloSurfProduct`, `RestAsymmetryBo5` |
+| **All** | **60** | **0** | |
+
+Source: [retro_correction_report.txt](../scripts/platformkit/eval_gate/retro_correction_report.txt). I kept the
+verdicts and not each class's statistics, so the 60 cannot be re-tested as one family
+([spa_catalog_report.txt](../scripts/platformkit/eval_gate/spa_catalog_report.txt)).
+
 ### Observed verdicts (honest)
 
 - **Cross-sport platform signal catalogs (NBA / MLB / soccer / tennis):** the systematic sweeps
-  through this gate are **REJECT-first — all REJECT across the four sports** (aggregated in the
-  graph's `_Signals_Hub.md`). Markets are efficient; no edge is claimed.
+  through this gate ended in **REJECT for every class in all four sports** (table above). No edge is claimed.
 - **NBA prop-model signals (qualitative):** no candidate edge is claimed.
   The earlier **AST** (assists) edge claim was **RETRACTED 2026-07-21** as
   regime-dependent: it broke in the playoffs (see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)).
   An earlier BLK over->under-only segment filter is not claimed as an edge either. Most point-feature additions **REJECT** (a long run
-  of feature-add reverts), and momentum-aligned signals performed **worse than random**. CV
-  behavioral features sit at **SHAP ~= 0** in production (lift gated on the 80-game retrain).
+  of feature-add reverts), and momentum-aligned signals did worse than random in that private run. Video
+  features have shown no gain (section 3).
 
 These are reported qualitatively where an exact figure would risk reprinting a retracted artifact.
 The discipline: record honest rejects; never fabricate a dollar ROI.
@@ -238,16 +250,22 @@ The discipline: record honest rejects; never fabricate a dollar ROI.
 
 ## Feature Count Summary
 
-| Class | Count | Status |
-|-------|-------|--------|
-| API box-score | ~20 | ✅ Fully wired |
-| API derived | ~12 | ✅ Fully wired |
-| CV spatial | ~8 | Partial (7 full-feature / 85 tracked; 80 CLEAN was the target before the pause) |
-| CV temporal | ~12 | ✅ Fully wired |
-| CV biomechanical | ~6 | Partial (not in betting stack) |
-| Market microstructure | ~6 | Partial (filter only) |
-| Sentiment / NLP | ~5 | Partial |
-| **Total** | **~69** | |
+Counted from the tables above; a feature listed over several windows counts once per window. Earlier
+versions of this page gave rounded totals that did not match its own tables.
+
+| Class | Columns listed | State in those tables |
+|---|---:|---|
+| Box score (NBA API) | 41 | 41 wired |
+| Derived from schedule, line-ups, referees | 14 | 13 wired, 1 partial |
+| Video, spatial | 8 | 8 partial |
+| Video, over time | 17 | 17 wired |
+| Video, body pose | 7 | 7 partial |
+| Market prices | 6 | 2 partial, 4 not in the model |
+| Injury and news text | 5 | 4 partial, 1 wired |
+| **Total** | **98** | |
+
+"Wired" means the column reaches the feature code. It does not mean that the column improves a forecast: the video
+columns were empty for games without video, and that pipeline has been paused since 2026-09-17.
 
 **Siblings:** [INTELLIGENCE.md](INTELLIGENCE.md) (151-file manifest + build mechanism) ·
 [PLAYER_INTELLIGENCE.md](PLAYER_INTELLIGENCE.md) (dossier showcase + scope) ·

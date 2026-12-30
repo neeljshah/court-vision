@@ -2,22 +2,20 @@
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
-> **Honesty rail (read first).** Everything below is a **calibration / sharpness /
-> coverage** story, never a dollar edge. The market is efficient pregame: our
-> calibrated forecasts *match or trail* the devigged closing line (indistinguishable on NBA
-> moneyline at n=372, behind on MLB moneyline and soccer O/U 2.5), and we never claim to *beat* it. The one measured win is
-> **in-game conditioning** (calibration only). PAPER / UNITS only -- no real money.
-> The single truth source for any number is
-> [JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md). Retracted figures listed
-> there are never reprinted here as current.
+> **Status (2026-12-30): a description of the private data layer, mid-2026; results updated.** Row counts are the ones
+> recorded then and were not recounted. The model trails the devigged close on MLB moneyline and soccer O/U 2.5 (soccer
+> provisional, [known limitations](../KNOWN_LIMITATIONS.md)) and cannot be separated from it on 372 NBA games. In-game conditioning improves a static
+> forecast and is behind the live MLB price. Paper units only, no real money. The record for any number is
+> [JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md); withdrawn figures are listed
+> there and are not repeated here. What the public repository holds is in [the data page](../DATA.md) and
+> [the intelligence manifest](../INTELLIGENCE.md).
 
 This is the bottom of the funnel's input stack: **DATA -> SIGNALS -> INTELLIGENCE**.
 It covers what we ingest per sport, the signal factory that turns raw data into
 candidate features, the person-free intelligence graph, the earlier
 computer-vision tracking pipeline, and -- most importantly -- the validation discipline that decides
-which signals are real. The headline of this whole layer is counter-intuitive:
-**an honest REJECT is a success.** Most candidate signals are correctly thrown
-away, and that is exactly what proves the gate works.
+which signals to keep. Most candidates are thrown
+away. A rejection is a result: it says what did not hold up. It does not by itself show that the gate would pass a real signal.
 
 ---
 
@@ -56,9 +54,9 @@ No paid odds-API key is needed for the default slate. Prices come from ESPN
 (republishing one book's line), Kalshi, and Polymarket. Every provider degrades
 to an explicit `UNAVAILABLE` sentinel on failure -- **we never fabricate a price.**
 
-**Track 1 (CV)** -- see section 4 -- added spatial/behavioral features
-on a consumer RTX 4060 (paused since 2026-09-17). It is fully plumbed but currently carries SHAP ~= 0 in the
-production models (a credible thesis, not yet a demonstrated advantage).
+**Track 1 (video)** -- see section 4 -- added position and behaviour features
+on a consumer RTX 4060 (paused since 2026-09-17). They reach the model input table; no forecast lift from
+them has been measured.
 
 ### Leak-free by construction
 
@@ -77,7 +75,7 @@ walk-forward, truncation-invariant.
 
 The features in `src/features/feature_engineering.py` (~69 across 7 classes: box-score,
 derived, CV spatial/temporal/biomechanical, market microstructure, NLP) are the
-*engineered* inputs. On top of that sits the **signal factory**: the self-improving
+*engineered* inputs. On top of that sits the **signal factory**: the recurring
 loop's ARM-A enumerates **candidate signals** -- pure transforms of proof-validated
 leak-free features plus >=2-column algebraic interactions -- inexhaustibly and with
 no LLM required (`src/loop/discovery.py`). The factory's job is to propose; the gate's
@@ -108,7 +106,7 @@ vault/Sports/          <- multi-sport platform graph, PERSON-FREE by default
 ```
 
 The graph models **playstyles, archetypes, schemes, and team compositions -- never
-people.** Enforcement is mechanical, not aspirational: `graph_health._is_person_bearing()`
+people.** (Not to be confused with the per-player dossiers in the private tree, which are a separate store.) Enforcement is mechanical, not aspirational: `graph_health._is_person_bearing()`
 flags any note carrying `[[Players/...]]` links, `player_name:`/`display_name:`
 frontmatter, or `## Roster`/`## Squad` headers, and two test suites
 (`test_graph_invariants`, `test_generators_person_free`) guard the invariant on
@@ -117,39 +115,39 @@ is passed. Each NBA atlas section subclasses one `AtlasSection` contract that ba
 in leak-safety: `build(entity_id, as_of)` may only read rows with
 `game_date <= as_of`, a sample-size -> confidence ladder stamps each fact, and the
 builder **DEFERs rather than invents** when a source count is missing. The graph is a
-descriptive scouting + correlation asset -- its measured point-accuracy lift on the
-served predictor is ~0 today, and CLV vs the close is ~0. (See
+descriptive scouting asset. No lift on the served predictor is claimed from it, and no
+closing-line value has been read. (See
 [MEMORY_GRAPH.md](../MEMORY_GRAPH.md).)
 
 ---
 
 ## 4. The earlier CV tracking pipeline
 
-The computer-vision pipeline converts NBA broadcast video into player court
-coordinates and behavioral features end-to-end on a single consumer GPU. It is built
-from primitives, not a black-box wrapper: a custom-trained YOLOv8n ball detector,
-classical-CV court homography (HSV masking -> HoughLinesP -> `getPerspectiveTransform`)
-hardened for broadcast footage (inlier gating, EMA smoothing, replay/scene-cut
+The earlier pipeline turned NBA broadcast video into player court
+coordinates and behaviour features on a single consumer GPU. Its parts were a YOLOv8n ball detector I trained,
+court homography from classical image processing (HSV masking -> HoughLinesP -> `getPerspectiveTransform`)
+adapted to broadcast footage (inlier gating, EMA smoothing, replay/scene-cut
 suspension), a 6D constant-velocity **Kalman filter** for motion plus the **Hungarian
-algorithm** for globally-optimal frame-to-frame ID assignment, and an OSNet omni-scale
-re-ID network reimplemented in PyTorch.
+algorithm** for frame-to-frame ID assignment, and appearance features. The production appearance model was a
+colour histogram; an OSNet network reimplemented in PyTorch was also tried, with ImageNet weights rather
+than weights trained to tell players apart.
 
-**The honest CV status (earlier basketball pipeline, paused since 2026-09-17; the newer football sample is in [FOOTBALL_TRACKING.md](../FOOTBALL_TRACKING.md)):** how many of the 10 players the detector finds is not established, and the tracker maintains
+**Status of the video pipeline (earlier basketball pipeline, paused since 2026-09-17; the newer football sample is in [FOOTBALL_TRACKING.md](../FOOTBALL_TRACKING.md)):** how many of the 10 players the detector finds is not established, and the tracker maintains
 ~5-6 stable slots per frame on the calibration clip -- reliable 10-player broadcast
-tracking is *not yet demonstrated*. Re-ID resolves anonymous slots to **252 distinct
-real NBA player IDs across 241 games** (`data/nba_ai.db` `cv_features`, 17,254 rows),
-but per-player CV attribution is ~4% accurate and no ground-truth labels exist, so
-MOTA/IDF1/positional-RMSE are **not benchmarked** -- only self-consistency gates. CV
-features carry **SHAP ~= 0** in production (`cv_lift_report.json: has_cv_data = false`).
-The moat thesis is the **cost barrier** (about $0.48/game at ~6 hours of compute, an estimate that was not re-measured, vs six/seven-figure optical-tracking
-contracts), not a demonstrated predictive edge. (See [DATA.md](../DATA.md),
+tracking is *not yet demonstrated*. Re-ID wrote **252 distinct
+NBA player IDs across 241 games** to a private table (`data/nba_ai.db` `cv_features`, 17,254 rows). That counts what was
+written, not what was right: an early estimate put correct attribution at about 4% of players, with no published sample.
+No ground-truth labels existed, so MOTA, IDF1 and positional error were **not benchmarked**. The private lift file says
+`has_cv_data = false`, so the "SHAP ~0" quoted in earlier versions was not a measurement of these features.
+A cost argument that stood here (about $0.48 per game, never re-measured, against paid tracking contracts) is withdrawn:
+the contract prices had no source. (See [DATA.md](../DATA.md),
 [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).)
 
 ---
 
-## 5. The validation discipline (why claims are trustworthy)
+## 5. The validation discipline
 
-This is the senior-grade differentiator. A candidate signal must clear, **in order**:
+The rule is that a candidate signal clears these, **in order**:
 
 ```
 candidate signal
@@ -178,25 +176,31 @@ Backing primitives, all enforced in code:
 
 ### What the gate actually found
 
-- **4-sport / 6-corpus edge hunt:** the calibrated model **is indistinguishable from the
+- **Search across 4 sports and 6 corpora:** the calibrated model **is indistinguishable from the
   devigged close on NBA moneyline (underpowered, n=372) and TRAILS it on MLB moneyline and soccer
   O/U 2.5** (95% intervals exclude zero, 2026-09-24 recompute); totals/ATP also trail.
-  This is the expected result for an efficient market.
+  The soccer row is provisional ([known limitations](../KNOWN_LIMITATIONS.md)).
   (`scripts/platformkit/edge_hunt_scoreboard.py`, `beat_the_close_scoreboard.py`.)
-- **Every candidate signal REJECTED across >= 2 corpora.** Signals that looked positive
-  full-sample then **sign-flipped** out-of-sample -- the overfit signature, caught.
-- **The one measured win is in-game conditioning** (calibration, not $): fusing the
-  pregame rating prior with realized mid-game state sharpens the win-prob forecaster
-  (NBA Brier 0.209 -> 0.159, MLB 0.241 -> 0.126; the first published values did not reproduce in the [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128), scoped real-corpus-only with
-  `edge_claimed=False`. A live book sees the score too -- this is sharpness, not edge.
-- **Self-caught leaks ARE the strength:** a 0.79-CV-vs-0.06-holdout overfit, hard-corrected;
-  a full-season walk-forward with CLV ~= 0 (its Brier pair was withdrawn 2026-09-14, no artifact);
+- **0 of 60 candidate signal classes shipped.** Some looked positive on the full sample and
+  **changed sign** out of sample. Only verdicts were archived, so the family-wide test cannot be computed.
+- **In-game conditioning improves a static forecast** (calibration, not money). [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA Brier 0.2188 -> 0.1632 on
+  1,313 games, MLB 0.2490 -> 0.1280 on 23,279, mostly from the score itself. The first published values
+  (NBA 0.209 -> 0.159, MLB 0.241 -> 0.126) did not reproduce. Against the live price the model is
+  behind: [cleaned MLB comparison](../evidence/harness/S541_gate_a0_rederive_2026-09-29.md), 0.1691 vs 0.1522 on 177 games.
+- **Errors I found in my own work:** a 0.79-CV-vs-0.06-holdout overfit, corrected;
+  a full-season walk-forward whose Brier pair was withdrawn 2026-09-14 because no artifact supports it;
   the separate MOV-Elo held-out test gives Brier 0.1735 vs 0.1666 for the Shin-devigged close
   (n=372, CI includes 0, underpowered), so the model does **not** beat the close.
 
-The pitch this layer makes: *we build ambitious data + signal machinery, then build the
-instruments that disprove our own hype.* That is what makes every surviving claim worth
-trusting.
+## 6. What you can open today
+
+| Question | Public file |
+|---|---|
+| Which candidates were tried, and what happened to them? | [signal-inventory.md](../signal-inventory.md), `scripts/platformkit/eval_gate/spa_catalog_report.txt` |
+| What does the gate check, step by step? | `scripts/platformkit/eval_gate/README.md` |
+| Which verdicts are on file per sport? | `domains/<sport>/knowledge/validation_ledger.jsonl` for NBA, MLB, soccer and tennis (291 rows in total; the saved export has 287, [why](../domains/README.md)) |
+| Can I recompute one result? | `python -m scripts.platformkit.eval_gate.verify_public` recomputes the soccer row |
+| How do the analytics claims work? | `scripts/platformkit/intel_validation/README.md` and the [analytics pages](../analytics/README.md) |
 
 ---
 

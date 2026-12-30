@@ -15,6 +15,8 @@ import { ClaimHistory } from "@/components/analytics/claim-history/ClaimHistory"
 import { pickQuestions } from "@/lib/analytics/askPicks";
 import { claimFamilyId, flipDestinations } from "@/lib/analytics/claimHistory";
 import { loadClaimHistory } from "@/lib/analytics/claimHistory.server";
+import { loadLoopCounts } from "@/lib/analytics/researchLoopCounts.server";
+import { LoopCountCharts, RejectionCharts } from "./LoopCounts";
 import { PageAnswer } from "@/components/charts/PageAnswer";
 import { count } from "@/components/charts/answerMath";
 import "./the-loop.css";
@@ -47,8 +49,6 @@ interface Graveyard {
   full_history_row_count?: number;
   latest_per_signal_graveyard_count?: number;
   reject_row_count?: number;
-  rejects_by_reason_category?: Record<string, number>;
-  cumulative_rejects_over_time?: Array<{ date: string; cumulative_rejects: number }>;
 }
 interface Honesty { headline?: string; generated_at?: string; sports?: Array<{ sport: string; total: number; not_testable: number }> }
 
@@ -60,12 +60,6 @@ function verdictOf(s: string): Verdict {
   if (u.includes("PROVISIONAL")) return "pending";
   return "null";
 }
-// Plain names for the test-stage keys of reject_graveyard.py; an unlisted key prints as is.
-const STAGE_NAME: Record<string, string> = {
-  asof_reclaim_sweep: "repeated re-tests using only data available at the time",
-  prescreen_delta: "held-out pre-screen",
-  wf_ablation: "walk-forward folds or ablation",
-};
 function shortVerdict(s: string): string {
   return s.replace(/_/g, " ");
 }
@@ -73,7 +67,7 @@ function shortVerdict(s: string): string {
 const countText = (n?: number) => n?.toLocaleString("en-US") ?? "not available";
 const day = (iso?: string) => (iso ? iso.slice(0, 10) : undefined);
 
-const wrap: CSSProperties = { maxWidth: 1120, margin: "0 auto", padding: "0 24px" };
+const wrap: CSSProperties = { maxWidth: "var(--page-max)", margin: "0 auto", padding: "0 var(--page-pad)" };
 const h2: CSSProperties = { fontFamily: "var(--font-display)", fontWeight: 500, fontSize: 30, letterSpacing: "-.01em", color: "var(--ink)" };
 const lede: CSSProperties = { fontSize: 15.5, lineHeight: 1.6, color: "var(--ink-2)", maxWidth: 660 };
 
@@ -112,9 +106,7 @@ export default function TheLoopPage() {
   const sbAsOf = day(claimLedger.asOf || undefined);
 
   const oc = ml?.overall_counts || {};
-  const topReasons = Object.entries(gv?.rejects_by_reason_category || {}).sort((a, b) => b[1] - a[1]).slice(0, 3);
-  const cumulative = gv?.cumulative_rejects_over_time || [];
-  const gvLast = cumulative[cumulative.length - 1];
+  const counts = loadLoopCounts(claimLedger);
 
   const fwdChip = (extra: Partial<ReceiptData>): ReceiptData => ({
     sourceArtifact: `${OUT}/fwd_claim_scoreboard.json`,
@@ -150,7 +142,7 @@ export default function TheLoopPage() {
       <header style={{ maxWidth: 720 }}>
         <div className="overline" style={{ marginBottom: 12 }}>The research loop</div>
         <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(2.4rem,5.5vw,3.8rem)", lineHeight: 1.05, letterSpacing: "-.02em", color: "var(--ink)", marginBottom: 16 }}>
-          How proposed signals survive testing.
+          How proposed signals are tested.
         </h1>
       </header>
       {families ? <PageAnswer
@@ -163,16 +155,18 @@ export default function TheLoopPage() {
         <p style={{ ...lede, maxWidth: 620 }}>
           CourtVision proposes signals, tests them under a leak-free gate (no information from after the forecast time), and keeps every null, not-testable, and
           retraction in the same ledger it confirms from. &ldquo;Confirmed&rdquo; means the effect held in our own
-          test; it does not mean the signal shipped. None of the 60 candidate signal classes has shipped.
+          test; it does not mean the signal shipped. {counts.catalog ? `Of ${count(counts.catalog.tested)} candidate signal classes, ${count(counts.catalog.shipped)} shipped.` : "The count of shipped signals is not available."}
         </p>
         <VerdictLegend style={{ marginTop: 22 }} />
       </div>
+      <nav className="loop-contents" aria-label="On this page"><a href="#counts">Tested, rejected, shipped</a><a href="#the-loop">The steps</a><a href="#scoreboard">Latest results</a><a href="#flips">Changed verdicts</a><a href="#rejected">Rejected ideas</a><a href="#ledger">Every claim</a></nav>
+      <LoopCountCharts counts={counts} artifactOnly={artifactOnly} />
 
-      <section aria-label="The loop" style={{ marginBottom: 56 }}>
+      <section id="the-loop" aria-label="The loop" style={{ marginBottom: 56 }}>
         <LoopDiagram stats={stats} />
       </section>
 
-      <section aria-label="Scoreboard" style={{ marginBottom: 56 }}>
+      <section id="scoreboard" aria-label="Scoreboard" style={{ marginBottom: 56 }}>
         <h2 style={{ ...h2, marginBottom: 18 }}>The count, by latest result</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 1, background: "var(--rule)", border: "1px solid var(--rule)", borderRadius: 12 }}>
           <StatCell num={families.toLocaleString("en-US")} label="claim families tracked" chip={fwdChip({ value: String(families), label: "self-grading scoreboard" })} />
@@ -188,7 +182,7 @@ export default function TheLoopPage() {
           <p key={claimFamilyId(family)} style={{ ...lede, marginTop: 18 }}>
             One of the verified families is not a finding: <strong style={{ color: "var(--ink)" }}>{family.hypothesis.replace(/_/g, " ")}</strong> ({SPORT[family.sport] || family.sport}).
             Its verdict, ARTIFACT CONFIRMED, records that the pattern came from how the paper orders were selected and did
-            not replicate on a second corpus. The confirmed counts below include it too.
+            not replicate on a second corpus. The confirmed counts on this page include it too.
           </p>
         ))}
         <p style={{ ...lede, marginTop: 18, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 10px" }}>
@@ -206,7 +200,7 @@ export default function TheLoopPage() {
         </p>
       </section>
 
-      <section aria-label="Verdict flips" style={{ marginBottom: 56 }}>
+      <section id="flips" aria-label="Verdict flips" style={{ marginBottom: 56 }}>
         <h2 style={{ ...h2, marginBottom: 8 }}>{stats.flips} claim families changed verdict.</h2>
         <p style={{ ...lede, marginBottom: 20 }}>
           The scoreboard records multiple runs for {repeated} families. These {stats.flips} had more than one
@@ -226,7 +220,7 @@ export default function TheLoopPage() {
             };
             return (
               <div key={`${f.sport}-${f.hypothesis}`} style={{ background: "var(--paper-raised)", border: "1px solid var(--rule)", borderRadius: "var(--radius-card)", boxShadow: "var(--shadow-card)", padding: "14px 16px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 16px" }}>
-                <span style={{ fontWeight: 700, fontSize: 10, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--accent)", flex: "0 0 46px" }}>{SPORT[f.sport] || f.sport}</span>
+                <span style={{ fontWeight: 700, fontSize: 11, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--accent)", flex: "0 0 46px" }}>{SPORT[f.sport] || f.sport}</span>
                 <span style={{ fontFamily: "var(--font-display)", fontSize: 17, color: "var(--ink)", flex: "1 1 200px", minWidth: 0 }}>{f.hypothesis.replace(/_/g, " ")}</span>
                 <span style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                   {f.verdictSequence.map((v, i) => (
@@ -249,7 +243,7 @@ export default function TheLoopPage() {
         </div>
       </section>
 
-      <section aria-label="The graveyard" style={{ marginBottom: 56 }}>
+      <section id="rejected" aria-label="The graveyard" style={{ marginBottom: 56 }}>
         <h2 style={{ ...h2, marginBottom: 8 }}>Rejected ideas stay on the record</h2>
         <p style={{ ...lede, marginBottom: 20 }}>
           Every reject and defer is recorded, categorized, and counted. A rejected signal is a result
@@ -260,20 +254,10 @@ export default function TheLoopPage() {
           <StatCell num={countText(gv?.latest_per_signal_graveyard_count)} label="distinct signals on a reject verdict now" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "latest-verdict graveyard", value: gv?.latest_per_signal_graveyard_count?.toString(), verdict: "null" }} />
           <StatCell num={countText(gv?.full_history_row_count)} label="total verdict rows across all reruns" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "full verdict history", value: gv?.full_history_row_count?.toString(), verdict: "descriptive_only" }} />
         </div>
-        <p style={{ ...lede, marginTop: 16 }}>
-          Rejects by test stage, largest three:{" "}
-          {topReasons.length ? null : "not available."}
-          {topReasons.map(([k, v], i) => (
-            <span key={k}>
-              {i > 0 ? "; " : ""}
-              <strong style={{ color: "var(--ink)" }}>{v}</strong> {STAGE_NAME[k] || k.replace(/_/g, " ")}
-            </span>
-          ))}
-          {gvLast ? <span style={{ color: "var(--ink-3)" }}>{` \u00b7 cumulative reaches ${gvLast.cumulative_rejects} by ${gvLast.date}.`}</span> : null}
-        </p>
+        <RejectionCharts counts={counts} />
       </section>
 
-      <ClaimHistory ledger={claimLedger} />
+      <div id="ledger"><ClaimHistory ledger={claimLedger} /></div>
 
       <ScoutNote envelope={scout} />
       <ScoutQuestions questions={questions} heading="Ask Scout about the loop" />

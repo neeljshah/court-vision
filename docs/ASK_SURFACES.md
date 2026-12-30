@@ -1,11 +1,11 @@
 # Ask the system anything (it only answers what it can prove)
 
+> **Status:** current description of a private tool, partly checked 2026-12-30 (claim wording, not every line). **Repository layout note.** The modules and data stores this page names are in the private repository, so its commands do not run on a public clone; reviewers can request read access. The public counterpart is [Ask Scout](https://neeljshah.github.io/court-vision/analytics/ask/).
+
 > **Funnel position:** this sits downstream of stage 6 (INTELLIGENCE) -- it is the read-only
 > question-answering surface over the VERIFIED claim corpus described in
 > [docs/INTELLIGENCE.md](INTELLIGENCE.md) and the claims-factory pipeline. See
 > [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) for what "VERIFIED" is allowed to mean.
-
-> **Repository layout note.** The modules and data stores this page names are in the private repository, so its commands do not run on a public clone; reviewers can request read access. The public counterpart is [Ask Scout](https://neeljshah.github.io/court-vision/analytics/ask/).
 
 Most "ask the AI a question" surfaces work by handing the question to an LLM and trusting
 whatever comes back. This one does the opposite. The router is deterministic keyword/regex
@@ -29,7 +29,7 @@ return; this layer is built so that it can't.
 `ask()` in `ask.py` is the front door for the first three families; `compose_best` and
 `compose_profile` are invoked internally by `ask()` when a question matches their pattern, and
 can also be called directly. `paper_analytics.py` is intentionally a **separate** module -- it
-answers from a live, unvalidated ledger (`data/frontend/clv_ledger.jsonl`), not from the VERIFIED
+answers from a live ledger that has not been checked (`data/frontend/clv_ledger.jsonl`), not from the VERIFIED
 claim corpus, and the module docstring says so up front so the two surfaces are never confused.
 
 ## The VERIFIED-only contract

@@ -1,5 +1,7 @@
 # Live Engine v2 — web deployment runbook
 
+> **Status:** private software, written in spring 2026; not a running service. The public website is a different app, described in [ANALYTICS_SITE.md](ANALYTICS_SITE.md).
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 > **Paper only.** The bets this dashboard shows are paper recommendations.
@@ -26,6 +28,8 @@ Everything runs in one Python process on the backend (orchestrator
 one Next.js process on the frontend. Vercel hosts the frontend for
 free; the backend needs a persistent process so it goes on Railway
 (free tier) or Fly.io.
+
+**On this page:** [Quickstart — fully local](#quickstart--fully-local) - [Backend env vars](#backend-env-vars) - [API surface](#api-surface) - [WebSocket message envelope](#websocket-message-envelope) - ["Why" engine — what each section shows](#why-engine--what-each-section-shows) - [Deployment — Vercel + Railway](#deployment--vercel--railway) - [Auth model](#auth-model) - [Mobile](#mobile) - [Cost & limits](#cost--limits) - [Troubleshooting](#troubleshooting) - [File map](#file-map)
 
 ## Quickstart — fully local
 
@@ -135,12 +139,11 @@ for the blend and the per-layer held-out-Brier gate, and
 distribution being repriced.
 
 > **HONESTY RAIL:** the "Why" drawer explains forecaster QUALITY, not a betting edge.
-> A live book sees the same state. In-game conditioning is a measured CALIBRATION gain over a
-> static pregame prior (NBA Brier ~0.209 -> ~0.159, a first published value that did not reproduce in the
-> [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): 0.219 -> 0.163; leak-free endQ3 Brier ~0.141); against the
-> live market price the in-game models are behind (MLB 0.2377 vs 0.2067, 227 games, on a corpus that
-> later failed a join-integrity check; the segmented 178-game revision is still behind;
-> [EVIDENCE.md](../EVIDENCE.md) section C). The `edge_claimed` field on
+> A live book sees the same state. Against a fixed pregame
+> forecast, in-game Brier fell from 0.219 to 0.163 in NBA ([stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md);
+> the first published values, 0.209 to 0.159, did not reproduce). Against the live market price the in-game
+> models are behind: by 0.0170 Brier on 177 cleaned MLB games, 95% interval 0.0083 to 0.0254
+> ([file](evidence/harness/S541_gate_a0_rederive_2026-09-29.md)). The first run read 0.2377 vs 0.2067 over 227 files, some of which mixed games. The `edge_claimed` field on
 > graded output is always `False`. Truth source for any number:
 > [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) / [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 

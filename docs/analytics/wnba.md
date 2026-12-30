@@ -1,5 +1,8 @@
 # WNBA Analytics Playbook
 
+> **Status (2026-12-30): a dated sheet,** made in July 2026. The files behind it are private and were not recounted.
+> Labels such as `VALIDATED_CLAIM` are explained in [README.md](README.md); they do not mean that a number predicts anything.
+
 Read [README.md](README.md) first for the pipeline and rules -- this file is
 sport-specific detail only.
 
@@ -63,10 +66,10 @@ landed 2026-07-08, at parity with the NBA corpus that produced its own
 replicated mechanisms. Running the same preregistered hypothesis battery
 against the new WNBA keystone is the natural next step, not yet done.
 
-## Honest NULLs and kills
+## Tested and not confirmed
 
-None logged -- because no hypothesis has been tested against WNBA data yet
-(see above). This is an honest gap, not a hidden one: do not assume WNBA
+None logged, because no hypothesis had been tested against WNBA data in July 2026
+(see above). Do not assume WNBA
 attributes carry the same causal backing as their NBA analogues just because
 the underlying keystone pipeline is now built at parity.
 
@@ -90,7 +93,7 @@ Status:     VALIDATED_CLAIM -- claims re-verified against source data
 
 ## What would make this deeper
 
-- Run the same preregistered mechanism battery already validated on NBA
+- Run the same preregistered tests already run on NBA
   (stint continuity x DREB, spacing x transition, spacing x late-clock)
   against the new WNBA lineup keystone -- the data now exists at parity, the
   tests have not been run.

@@ -1,10 +1,15 @@
 # Closing-line comparison, CLV and maker markout: the methods page
 
-PAPER ONLY. Calibration and execution-quality language only. This page defines the measurement
-vocabulary a desk reviewer will use on this repository, names the code that implements each term,
-and says for each one what is measured today (with the file that shows it) or that it is not yet
-measured. Every figure here is also in [CANONICAL_FIGURES.json](evidence/CANONICAL_FIGURES.json) and
-is checked against the other public pages by `python -m scripts.platformkit.eval_gate.claim_consistency --repo-root .`.
+> **Status:** current methods page, checked 2026-12-30. Paper only. Measured: the pregame comparison with the close. Not measured: closing-line value and any fee-adjusted markout.
+
+This page defines the terms a trading desk would use on this repository, names the code behind each
+one, and says what is measured today (with the file that shows it) or that it is not yet measured.
+The three pregame rows are also in [CANONICAL_FIGURES.json](evidence/CANONICAL_FIGURES.json), and
+`python -m scripts.platformkit.eval_gate.claim_consistency --repo-root .` compares the configured
+claims on selected pages with it. It does not check every number here: the fill counts come from the
+roll-up file linked beside them.
+
+**Contents:** [1. Devig](#1-devig-from-quoted-prices-to-a-fair-probability) - [2. Scoring against the close](#2-scoring-a-forecaster-against-the-close) - [3. CLV](#3-clv-price-improvement-against-the-devigged-close) - [4. Markout and fills](#4-maker-markout-and-fill-realism-in-play-paper-desk) - [5. Claimed and not claimed](#5-what-is-and-is-not-claimed)
 
 "Public" below means the file is in the public export allowlist (`scripts/hooks/public_allowlist.txt`);
 "private tree" means the code exists in the full repository but is not in the public export.
@@ -16,7 +21,8 @@ is checked against the other public pages by `python -m scripts.platformkit.eval
 | Proportional devig | p_home = imp_home / (imp_home + imp_away), where imp is the implied probability of each quoted price | the pregame harnesses (`scripts/platformkit/proof_mlb/`, `proof_soccer/`, `proof_nba/`), called by `scripts/platformkit/eval_gate/dm_recompute_pregame.py` | recompute script public; harnesses private tree |
 | Shin devig | Shin (1992) insider-share model, solved by bisection on z; rows whose booksum is below 1 have no valid Shin price and are dropped | `scripts/platformkit/eval_gate/shin.py` (`shin_devig`, `shin_devig_decimal`) | public |
 
-The closing price used is the last pregame quote in each corpus. The 2026-09-24 recompute reports
+The closing price used is the last pregame quote in each corpus. For NBA it comes from saved ESPN
+odds, and it is not established that this is the final quote. The 2026-09-24 recompute reports
 both devig methods; no verdict changes between them
 ([DM_RECOMPUTE_2026-09-24.md](evidence/pregame/DM_RECOMPUTE_2026-09-24.md), sensitivity table).
 
@@ -37,6 +43,8 @@ both devig methods; no verdict changes between them
 | MLB moneyline, proportional devig | 13,992 | +0.0039 | [+0.0028, +0.0051] | 3.6e-12 | TRAILS_CLOSE |
 | Soccer O/U 2.5, proportional devig | 7,558 | +0.0076 | [+0.0059, +0.0092] | 1.1e-19 | TRAILS_CLOSE |
 | NBA moneyline, Shin devig | 372 | +0.0069 | [-0.0038, +0.0175] | 0.20 | MATCHES_CLOSE (underpowered, MDE 0.0152) |
+
+The soccer row is provisional: a forecast in that run could use results of matches played earlier the same day. A private diagnostic that removes this still trails the close, and the corrected run is not published yet ([known limitations](KNOWN_LIMITATIONS.md)).
 
 Reading: the close is measurably sharper on MLB moneyline and soccer O/U 2.5. On NBA moneyline the
 gap cannot be told apart from zero, and a gap the size of the MLB one could not have been detected at
@@ -69,7 +77,9 @@ How each receipt is produced: the nightly paper run writes one fill-realism rece
 `docs/evidence/forward/cumulative/<date>.md`. A missing or unreadable receipt is counted as unknown,
 never as zero.
 
-**Latest roll-up, to 2026-10-22** ([cumulative/2026-10-22.md](evidence/forward/cumulative/2026-10-22.md)): 24 nights with any receipt (7 COMPLETE), 0 qualified games in any sport, 903 TTL-30 and 247 TTL-5 credited paper fills on unqualified tape (each unknown on 7 nights).
+**Latest roll-up, to 2026-10-22** ([cumulative/2026-10-22.md](evidence/forward/cumulative/2026-10-22.md)): 24 nights with any receipt (7 COMPLETE), 0 qualified games in any sport, 903 TTL-30 and 247 TTL-5 credited paper fills on unqualified tape (each unknown on 7 nights). This roll-up starts on
+2026-09-22. The [evidence packet](JOB_EVIDENCE_PACKET.md), section 5, counts 188 (5 s) and 732 (30 s)
+fills because it covers only 10-08 to 10-22.
 
 **Earlier snapshot, to 2026-10-04** ([cumulative/2026-10-04.md](evidence/forward/cumulative/2026-10-04.md)):
 10 nights with any receipt (2 COMPLETE), 0 qualified games in any sport, 136 TTL-30 and 48 TTL-5
@@ -80,8 +90,9 @@ published**; the exec_quality receipts carry engine statistics labelled INSUFFIC
 ## 5. What is and is not claimed
 
 - Claimed: the pregame model trails the devigged close on MLB moneyline and soccer O/U 2.5 by the
-  intervals above, and is indistinguishable from it on NBA moneyline at an underpowered n=372.
-- Claimed: the instruments above exist and are tested; the scoring instruments (eval_gate) and the fee
+  intervals above (soccer provisional), and is indistinguishable from it on NBA moneyline at an
+  underpowered n=372, which shows neither a match nor a gap.
+- Claimed: the instruments above exist and have tests; the scoring instruments (eval_gate) and the fee
   module run on a public clone (the five commands in [QUANT_BRIEF.md section 6](QUANT_BRIEF.md)).
 - Not claimed: that any forecaster is sharper than the close or the live market; any CLV reading;
   any markout level; any statement about returns. A markout is a microstructure diagnostic, and a

@@ -1,35 +1,39 @@
 # Architecture Guide
 
+> **Status (2026-12-30): partly current.** How the private system was laid out in mid-2026. Results were updated on this
+> date; process counts and routes were not recounted. The current short version is [architecture.md](../architecture.md).
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
 This document describes the system's structural layout: how data flows in,
 how it is transformed into calibrated predictions, and what runs in production.
-Every claim is verified against the repo.
+The public tree holds only part of it: `kernel/`, the gate code and the evidence files. The last table says where each piece lives.
 
-**Honest framing up front.** This is a calibrated prediction platform, not a
-betting-edge product. Pregame sports markets are efficient: our model MATCHES
-the devigged closing line within noise only on NBA moneyline (underpowered) and TRAILS it on MLB moneyline and soccer O/U 2.5 (corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24). The decisive,
-measured calibration win is in-game conditioning against a static pregame prior. No dollar edge, ROI, or
-profit is claimed anywhere in this document or the codebase. See
+**Results in one paragraph.** This is a calibrated prediction platform, not a
+betting product. Pregame, the model TRAILS the devigged close on MLB moneyline and soccer O/U 2.5 (soccer provisional, [known limitations](../KNOWN_LIMITATIONS.md)),
+and 372 NBA games are too few to tell (recomputed 2026-09-24). In-game conditioning improves a
+static pregame prior and is behind the live MLB price. No dollar edge, ROI, or
+profit is claimed anywhere in this document. See
 `docs/JOB_EVIDENCE_PACKET.md` for the full truth source.
 
 ---
 
 ## The Core Thesis
 
-The NBA engine took months of work to reach production quality. The key insight
-was that the hard, compounding machinery is sport-agnostic:
+The NBA engine came first. Building it showed that much of the work was not about
+basketball:
 
 - Walk-forward validation with assertion-level leak guards
 - Multi-corpus calibration acceptance gates
 - Monte Carlo simulation parameterized by sport-specific transition matrices
 - Self-improving signal discovery loop
 
-None of that belongs to basketball. It belongs to the infrastructure layer.
+That part belongs in the shared layer.
 The sport-specific pieces (data connectors, event taxonomy, stat definitions)
 are thin adapters.
 
-**Result: four sports follow one adapter contract, checked by a fail-closed parity matrix.**
+**Where that stands:** four sports follow one adapter contract, checked by a parity matrix that fails on any broken cell.
+Much of the shared code still lives in `src/` and `scripts/platformkit/`; see section 2.
 
 ---
 
@@ -54,22 +58,22 @@ RAW INPUTS
          v                                 v
 +--------+---------------------------------+
 |           KERNEL/  (sport-blind)         |
+|  [reserved] = a name with no code yet    |
+|  kernel/validation/   scoring metrics    |
+|                        (Brier, ECE,      |
+|                        calibration)      |
 |                                          |
-|  kernel/validation/   walk-forward CV    |
-|                        + truncation-inv  |
-|                        leak guard        |
-|                                          |
-|  kernel/sim_framework/ JointDistribution |
+|  kernel/sim_framework/ [reserved]        |
 |                        MC path runner    |
 |                                          |
-|  kernel/decision/      devig (Shin+3)    |
-|                        shadow log        |
+|  kernel/decision/      [reserved]        |
+|                        devig, shadow log |
 |                        calibration gate  |
 |                                          |
-|  kernel/loop/          signal discovery  |
+|  kernel/loop/          [reserved]        |
 |                        proposer + gate   |
 |                                          |
-|  kernel/brain/         agent orch        |
+|  kernel/brain/         [reserved]        |
 +------------------+-----------------------+
                    |
                    | consumes via SportContext
@@ -130,7 +134,7 @@ updating the current game. This is the primary leak-prevention contract.
 
 ### 2. The Sport-Blind Kernel
 
-`kernel/` is the planned home of the validated machinery; in the public tree several of its
+`kernel/` is the planned home of the shared machinery; in the public tree several of its
 packages are still empty placeholders. An AST-level import guard
 (`scripts/platformkit/check_import_contract.py`) enforces two rules at
 static-analysis time:
@@ -145,14 +149,14 @@ loaded, and adding sport B cannot silently depend on sport A's data.
 Key kernel modules (`sim_framework`, `decision`, `loop` and `calibration` are reserved package names
 with no code in the public tree; that logic still lives in the sport adapters, `src/` and `scripts/platformkit/`):
 
-- `kernel/validation/proof_metrics.py` -- Brier, RMSE, ECE computed
-  sport-blind; used by all four sport scoreboards
-- `kernel/sim_framework/` -- Monte Carlo path runner; sports provide
+- `kernel/validation/proof_metrics.py` -- Brier, ECE, reliability slope, isotonic
+  calibration and two-sided devig, with no sport named; this one has code
+- `kernel/sim_framework/` -- planned: Monte Carlo path runner; sports provide
   transition matrices; the kernel runs the simulation paths and returns
   a `JointDistribution`
-- `kernel/decision/` -- Shin (1992) de-vig (stable bisection solver),
+- `kernel/decision/` -- planned: Shin (1992) de-vig (stable bisection solver),
   shadow logging, calibration tracker
-- `kernel/loop/` -- signal discovery: LLM-free proposer -> cheap screen
+- `kernel/loop/` -- planned: signal discovery: LLM-free proposer -> cheap screen
   -> walk-forward gate -> ship/reject verdict
 - `kernel/testing/conformance.py` -- `check_sport_context()` validates a
   domain's `SportContext` mechanically; returns human-readable violations
@@ -166,7 +170,7 @@ Each adapter lives at `domains/<sport>/` and exposes exactly two surfaces:
 - `live_read.predict_live(...)` -- in-game repricer; fuses the pregame
   prior with realized score state
 
-The five shipped adapters:
+The five adapters (four sports; soccer has a club one and an international one):
 
 | Domain | Path | Model |
 |---|---|---|
@@ -185,9 +189,8 @@ emits a raw probability. A per-sport leak-free recalibrator (Platt /
 temperature / isotonic) maps it to a single calibrated `p(win)`. The
 Monte Carlo engine is then bisected so its match-win marginal equals
 that anchor. Totals, spreads, and props fall out of the same MC paths
-and therefore cannot disagree with the moneyline. This is what makes
-the surface auditable: there is exactly one place a probability can be
-wrong.
+and therefore cannot disagree with the moneyline. So there is one
+place to look first when a probability is wrong.
 
 ### 4. The Possession Monte Carlo Sim (NBA)
 
@@ -198,8 +201,8 @@ wrong.
 - Each possession is consumed by exactly one of the five on-court players
   (the "shared scoring pie")
 - Teammate scoring correlations **emerge** from the mechanics rather than
-  being hand-tuned -- measured teammate rho is approximately -0.10 vs
-  realized, vs. a prior naive implementation's +0.65
+  being hand-tuned. An early build printed a teammate correlation of about -0.10,
+  against +0.65 for a simpler earlier version; no output file for either is published
 - Defense is parameterized by per-player interior/perimeter ratings;
   make-probability is suppressed against strong defenses via calibrated
   slope constants
@@ -211,140 +214,49 @@ The plan is for `kernel/sim_framework/` to hold the sport-blind path runner
 and `JointDistribution` type. In the public tree it is a reserved name with no
 code, and the basketball sim runs on its own.
 
-### 5. The predict_service Store
+## Layers 5 to 8: serving
 
-`predict_service/` is the canonical data layer between the prediction
-models and everything that reads them. It never recomputes; it only serves.
-
-- `predict_service/scheduler.py` runs the producer loop: calls each
-  sport's `cohesive_read.predict()`, assembles a `SnapshotEnvelope`, and
-  writes `latest.json` atomically (tmp + replace)
-- `predict_service/contracts.py` defines the frozen schema (currently
-  v1.2.0): `SnapshotEnvelope` -> `PredictionRecord`s -> `EdgeRow`s
-- An `EdgeRow` carries one model probability and one market probability
-  and **no dollar field** -- `ev` is a probability-space quantity, never
-  a stake
-- A missing or torn read degrades to an `unavailable` sentinel; the API
-  never fabricates a value
-
-### 6. The API Layer (:8099 and :8098)
-
-**Auto-API (:8099)** -- `predict_service/app.py`, a FastAPI app that
-serves the canonical store read-only:
-
-- `GET /health` -- liveness
-- `GET /api/sports` -- active sports + capabilities
-- `GET /api/predict/{sport}` -- full SnapshotEnvelope
-- `GET /api/predict/{sport}/{game_id}` -- single game record
-
-Additional guarded routers are mounted via `core_mounts`, `extra_mounts`,
-and `ingame_mounts`; an import failure degrades that path to a 503 rather
-than crashing the app.
-
-**Legacy boards API (:8098)** -- `scripts/platformkit/frontend/serve.py`
-serves the UI board data.
-
-**The legacy FastAPI app** at `api/main.py` provides ~99 routes across
-16 tag groups (analytics, backtest, betting, clv, courtvision, dashboard,
-devig, health, lines, lineup, live, predictions, props, risk, simulation,
-stitch) plus 4 WebSocket/SSE endpoints. This is the full research surface
-and CV-era legacy; the canonical serving path is predict_service above.
-
-### 7. The 45-Service Supervised Stack
-
-`supervisor/manifest.py` defines a topologically-sorted process inventory.
-`base_specs()` (`supervisor/stack_specs.py`) returns 45 `ProcSpec` entries,
-numbered `m1_producer` through `m41_public_splits` with gaps at `m3` and
-`m28` (verified: `from supervisor.stack_specs import base_specs;
-len(base_specs())` == 45). The table below is a representative slice, not
-the full roster:
-
-| Process | Port | Role |
-|---|---|---|
-| `m1_producer` | -- | Produces calibrated envelopes per sport |
-| `m1_api_paper` | 8099 | Auto-API (read-only predict store) |
-| `m1_api_boards` | 8098 | Boards API for the UI |
-| `m1_ui` | 3000 | Next.js dashboard |
-| `m1_paper` | -- | Paper-trading loop |
-| `m1_line_daemon` | -- | Closing-line snapshot capture for CLV |
-| `m6_ingame_loop` | -- | In-game repricer loop |
-| `m2_inplay` | -- | In-play odds capture |
-| `m4_selfimprove` | -- | Self-improve ratchet |
-| `m7_ingame_refresh` | -- | In-game state refresh |
-| `m5_autonomy_monitor` | -- | Autonomy health monitor |
-| `m8_ci_cadence` | -- | CI cadence runner |
-| `m2_inplay_capture` | -- | In-play state capture |
-| `m10_best_bets_compute` | -- | Best-bets computation |
-| `m11_ingame_pred_tick` | -- | In-game prediction tick |
-| `m12_pm_paper_tick` | -- | Paper-trading tick |
-| `m13_props_pred_tick` | -- | Props prediction tick |
-
-Readiness probes decide when a process is READY (not merely alive):
-`tcp-port-open`, `http-200`, `heartbeat-file-fresh`, or `none`. Restart
-policy is capped exponential backoff. The capture / in-game / self-improve
-daemons are independent branches with no `depends_on` edges: a dead feed
-is one red status entry, and the rest of the stack keeps running.
-
-`boot.ps1` brings up the full local stack. Before launching the supervisor
-it runs a fail-closed governance preflight (honesty linter, provenance,
-concurrency, pkl integrity, leak audit, parity). The preflight is
-decision-only: it never authorizes a bet and never moves money. Real-money
-placement is **default-DENY** and requires a separate explicit human flip.
-
-### 8. The Parity Matrix
-
-`scripts/platformkit/parity_matrix.py` is a fail-closed green/red grid
-over `SPORTS x {census, manifest, feature_spec}`. It runs in seconds
-with no torch and no app boot.
-
-Current state:
-
-```
-                 census     manifest   feature_spec
-basketball_nba   green      green      green
-mlb              green      green      green
-soccer           green      green      green
-soccer_intl      green      green      green
-tennis           green      green      green
-                 ------------------------------
-PARITY: GREEN (0 red cells)
-```
-
-A dimension a sport has not built yet is `n/a` (gray) and does NOT fail
-the gate. A dimension that is present-but-broken is red and DOES fail
-(`parity_matrix.py:131-163`).
+The prediction store, the APIs, the 45 supervised processes and the parity matrix are on their own page:
+[01b Serving and the supervised stack](01b_SERVING_AND_STACK.md).
 
 ---
 
-## Key Honest Numbers
+## Key numbers
 
-The following calibration numbers are from `docs/PLATFORM.md` and
-`docs/JOB_EVIDENCE_PACKET.md`. These are calibration/sharpness metrics
+The following numbers are from
+`docs/JOB_EVIDENCE_PACKET.md` and the two saved records linked below. These are calibration/sharpness metrics
 (lower Brier = sharper forecast). They are not edge or profit claims.
 
 **Pregame -- beat-the-close (leak-free OOS, held-out 2nd half):**
 
 | Sport / market | Model | Devigged close | Verdict |
 |---|---|---|---|
-| NBA moneyline (Brier) | 0.1735 | 0.1672 | MATCHES_CLOSE (underpowered, n=372) |
+| NBA moneyline (Brier) | 0.1735 | 0.1672 | cannot tell: MATCHES_CLOSE (underpowered, n=372) |
 | MLB moneyline (Brier) | 0.2429 | 0.2390 | TRAILS_CLOSE (95% CI [+0.0028, +0.0051]; recompute 2026-09-24) |
-| Soccer O/U-2.5 (Brier) | 0.2465 | 0.2390 | TRAILS_CLOSE (95% CI [+0.0059, +0.0092]; recompute 2026-09-24) |
-| Tennis ATP ml (Brier) | 0.2177 | 0.2028 | BEHIND (market very efficient) |
+| Soccer O/U-2.5 (Brier) | 0.2465 | 0.2390 | TRAILS_CLOSE (95% CI [+0.0059, +0.0092]; recompute 2026-09-24); provisional, see below |
+| Tennis ATP ml (Brier) | 0.2177 | 0.2028 | BEHIND |
 
-**In-game conditioning (static -> conditional Brier):**
+The soccer row is provisional: the league goal average could include results from earlier the same day, and one average served six divisions ([known limitations](../KNOWN_LIMITATIONS.md)). A private diagnostic removed the same-day part; the gap stayed near +0.0074 and the model still trails.
 
-| Sport | Result | Corpus |
+**In-game conditioning (Brier, lower is better), from the [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md):**
+
+| Sport | Games | Static prior | Score only | Ratings and score |
+|---|---|---|---|---|
+| NBA | 1,313 | 0.2188 | 0.1724 | 0.1632 |
+| MLB | 23,279 | 0.2490 | 0.1282 | 0.1280 |
+
+**First published values, kept as history.** The NBA and MLB rows did not reproduce; soccer and tennis have not been re-run.
+
+| Sport | Result | Where the direction was checked |
 |---|---|---|
-| NBA (end Q1/Q2/Q3) | 0.209 -> 0.159 | real-corpus; VALIDATION_PENDING on fixture |
-| MLB (inning 3/5/7) | 0.241 -> 0.126 | direction reproduces on the fixture |
-| Soccer 1X2 (half-time) | 0.626 -> 0.502 | direction reproduces on the fixture |
-| Tennis (after set 1) | 0.219 -> 0.151 | direction reproduces on the fixture |
+| NBA (end Q1/Q2/Q3) | 0.209 -> 0.159 | private games; not on the fixture |
+| MLB (inning 3/5/7) | 0.241 -> 0.126 | also on the fixture |
+| Soccer 1X2 (half-time) | 0.626 -> 0.502 | also on the fixture |
+| Tennis (after set 1) | 0.219 -> 0.151 | also on the fixture |
 
-The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
-
-The thesis: pregame matches (NBA moneyline) or trails (MLB moneyline, soccer O/U 2.5) the efficient close.
-In-game conditioning is the one measured calibration gain, against a static pregame prior; against the live market price, measured on MLB and soccer, it is behind. It works by fusing
-the pregame intelligence prior with the realized score state.
+In short: pregame, the model trails the close or cannot be separated from it. In-game, adding the realized score improves
+a static prior, mostly because of the score itself. Against the live MLB price the model is behind: 0.1691 vs 0.1522 on
+177 games ([cleaned MLB comparison](../evidence/harness/S541_gate_a0_rederive_2026-09-29.md)).
 
 Retracted numbers (+18.38% pregame ROI, endQ3 Brier 0.119, +54% in-play)
 are documented measurement artifacts. They appear only inside explicit
@@ -357,9 +269,9 @@ retraction context in `docs/JOB_EVIDENCE_PACKET.md` and
 
 | What you want to see | Where |
 |---|---|
-| Sport-blind kernel | `kernel/` (loop, sim_framework, validation, decision, brain, config) |
+| Sport-blind kernel | `kernel/` (public; code in `config`, `testing` and `validation`, the rest are reserved names: [kernel page](../kernel/README.md)) |
 | NBA basketball sim | `src/sim/basketball_sim.py` |
-| Kernel sim framework | `kernel/sim_framework/` |
+| Kernel sim framework | `kernel/sim_framework/` (reserved name, no code) |
 | Domain adapters (all 4 sports) | `domains/{basketball_nba,mlb,soccer,tennis}/predictor.py` |
 | Adapter conformance contract | `kernel/testing/conformance.py` + `kernel/config/context.py` |
 | Feature train==inference seam | `scripts/platformkit/feature_spec_core.py` |
@@ -381,4 +293,4 @@ retraction context in `docs/JOB_EVIDENCE_PACKET.md` and
 
 ---
 <!-- nav-footer -->
-**Navigate:** [Up: guide index](00_OVERVIEW.md) - [Home](../../README.md)
+**Navigate:** [Up: guide index](README.md) - [Home](../../README.md)

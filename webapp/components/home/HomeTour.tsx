@@ -11,7 +11,7 @@ export function HomeTour() {
   const c = tourCounts();
   return (
     <section aria-labelledby="tour-h" className="mt-10" data-testid="tour">
-      <h2 id="tour-h" className="text-lg font-semibold text-foreground">Three pages to open first</h2>
+      <h2 id="tour-h" className="scroll-mt-20 text-lg font-semibold text-foreground">Three pages to open first</h2>
       <ol className="m-0 mt-2 grid list-none gap-3 p-0 text-sm leading-relaxed text-muted-foreground md:grid-cols-3">
         <li className="border border-border bg-card p-3">
           {/* A plain HTML page in public/, outside the router. */}

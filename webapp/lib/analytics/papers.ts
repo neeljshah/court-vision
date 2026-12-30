@@ -200,9 +200,13 @@ export type PaperCard = Pick<Paper, "slug" | "title" | "subtitle" | "date" | "re
 /** Either shape works for the index helpers below; the card is the lighter one. */
 export type PaperListItem = Paper | PaperCard;
 
+/** Data files a paper cites: a file cited twice counts once. */
+const citedFiles = (paper: Pick<Paper, "evidence">): number =>
+  new Set(paper.evidence.map(entry => `${entry.path || "showcase"}/${entry.artifact}`)).size;
+
 export function toPaperCard(paper: Paper): PaperCard {
   const { slug, title, subtitle, date, revised, sport, keywords, abstract } = paper;
-  return { slug, title, subtitle, date, ...(revised ? { revised } : {}), sport, keywords, abstract, minutes: readingMinutes(paper), artifacts: paper.evidence.length };
+  return { slug, title, subtitle, date, ...(revised ? { revised } : {}), sport, keywords, abstract, minutes: readingMinutes(paper), artifacts: citedFiles(paper) };
 }
 
 export function cardMinutes(item: PaperListItem): number {
@@ -210,7 +214,7 @@ export function cardMinutes(item: PaperListItem): number {
 }
 
 export function cardArtifacts(item: PaperListItem): number {
-  return "artifacts" in item ? item.artifacts : item.evidence.length;
+  return "artifacts" in item ? item.artifacts : citedFiles(item);
 }
 
 export function paperKeywords(papers: Array<Pick<Paper, "keywords">>): string[] {

@@ -20,6 +20,8 @@ import { canonicalFigures, CANONICAL_PATH } from "@/lib/canonicalFigures.server"
 import { PageAnswer } from "@/components/charts/PageAnswer";
 import { HowToReadReliability, ReliabilityReading } from "@/components/charts/HowToReadReliability";
 import { count } from "@/components/charts/answerMath";
+import { PageContents } from "@/components/charts/PageDepth";
+import { CalibrationMonths, CalibrationSamples, MarketGapSection } from "@/components/analytics/calibration/CalibrationDepth";
 import { MarketComparisonGuide, SampleSizeTable, VerdictWords } from "./ComparisonGuide";
 import { drawBaselines } from "./drawShare.server";
 import "./calibration.css";
@@ -54,18 +56,20 @@ export default function CalibrationPage() {
   const asOf = rows.map((f) => f.as_of).sort().pop() ?? null;
   const soccerInplay = rows.find((f) => f.key === "soccer_ingame_vs_kalshi_mid");
   const nba = pregame.filter((f) => f.sport === "nba");
-  const resolved = rows.filter((f) => f.ci95 && f.ci95[0] > 0);
-  const unresolved = rows.filter((f) => f.ci95 && f.ci95[0] <= 0 && f.ci95[1] >= 0);
+  const resolved = pregame.filter((f) => f.ci95 && f.ci95[0] > 0);
+  const unresolved = pregame.filter((f) => f.ci95 && f.ci95[0] <= 0 && f.ci95[1] >= 0);
   const sports = Array.from(new Set(series.map((s) => s.sport)));
 
   return <div className="calibration-page">
     <h1 className="calibration-title">Calibration against the market</h1>
     <PageAnswer
       question="Do these forecasts score better than the market price?"
-      answer={<>No. In {resolved.length} of {rows.length} comparisons the model scores worse than the market and the 95% interval on the gap excludes zero.{unresolved.length ? <> In the other {unresolved.length}{unresolved.every((f) => f.sport === nba[0]?.sport && f.n === nba[0]?.n) ? <> (the same {count(nba[0]?.n)} NBA games, counted under two ways of removing the bookmaker margin)</> : null} the interval includes zero, so the sample cannot tell.</> : null}</>}
-      sample={<>{rows.filter((f, i) => rows.findIndex((g) => g.sport === f.sport && g.market === f.market) === i).map((f) => `${SPORT[f.sport] ?? f.sport} ${f.market} ${count(f.n)}`).join("; ")} games. Each row of the <a href="#verdicts-h">table below</a> prints its gap and 95% interval.</>}
-      notShown={<>Whether any forecast could be used against a market. The two in-play rows were measured before a data repair; the notes under the table say what changed.</>}
+      answer={<>No. In {resolved.length} of the {pregame.length} comparisons made before the game ({resolved.map((f) => `${SPORT[f.sport] ?? f.sport} ${f.market}${f.key === "soccer_ou25_pregame_vs_close" ? ", provisional" : ""}`).join("; ")}) the model scores worse than the closing price and the 95% interval on the gap excludes zero.{unresolved.length ? <> In the other {unresolved.length}{unresolved.every((f) => f.sport === nba[0]?.sport && f.n === nba[0]?.n) ? <> (the same {count(nba[0]?.n)} NBA games, counted under two ways of removing the bookmaker margin)</> : null} the interval includes zero, so the sample cannot tell.</> : null} During the game, on the repaired recordings, the model also scores worse than the market ({markets.filter(([, row]) => row.scored).map(([id, row]) => `${sportFor(id)} ${score(row.model_brier)} against ${score(row.market_brier)}, ${count(row.n_files)} games`).join("; ")}), with no interval published. The {rows.length - pregame.length} older in-play rows in the verdict table come from recordings that later failed a data check, so they are not counted here.</>}
+      sample={<>Before the game: {pregame.filter((f, i) => pregame.findIndex((g) => g.sport === f.sport && g.market === f.market) === i).map((f) => `${SPORT[f.sport] ?? f.sport} ${f.market} ${count(f.n)}`).join("; ")} games. Each row of the <a href="#verdicts-h">table below</a> prints its gap and 95% interval.</>}
+      notShown={<>Whether any forecast could be used against a market. The soccer O/U 2.5 row is provisional, and the capture time of the NBA price is unverified: see the notes under the table.</>}
     />
+    <PageContents items={[["gaps-h", "Gaps to the market"], ["verdicts-h", "Verdict table"], ["samples-h", "Samples by sport"], ["reliability-h", "Reliability diagrams"], ["months-h", "Month by month"], ["decomp-h", "Brier decomposition"], ["sharp-h", "Sharpness"], ["market-h", "Summary by market"], ["limits-h", "Limitations and sources"]]} />
+    <MarketGapSection />
     <CalibrationIntro figures={canonicalFigures()} />
     <p className="cal-status" data-testid="status-line">
       Status: <VerdictLabel verdict="TRAILS_CLOSE" qualifier={false} /> on {trails} of {pregame.length} pregame rows,{" "}
@@ -75,21 +79,25 @@ export default function CalibrationPage() {
 
     <section className="calibration-section" aria-labelledby="verdicts-h">
       <h2 id="verdicts-h">Verdict table</h2>
-      <p><Term id="brier">Brier</Term> is the mean squared error of the probability; lower is better. The 0.2500 baseline is a constant 50% forecast. On international soccer, drawn games are graded 0.5, so the same constant forecast scores about {drawBaselines().before.toFixed(4)} on the {count(soccerInplay?.n)}-game in-play row, and the model&apos;s {soccerInplay?.model?.toFixed(4) ?? "score"} is worse than that. That row was measured before the join repair. After the repair, on the {soccerAfter ?? "kept"} games in the <a href="#market-h">summary by market</a>, the same constant forecast scores {baselineFor("soccer_match")}: fewer drawn observations remain, which raises its error. <VerdictLabel verdict="MATCHES_CLOSE" qualifier={false} /> carries <VerdictLabel verdict="UNDERPOWERED" qualifier={false} /> where the measured gap is smaller than the row&apos;s <Term id="mde">minimum detectable effect</Term>: not resolved, not parity. The two NBA rows are the same {count(nba[0]?.n)} games under two ways of removing the vig.</p>
+      <p><Term id="brier">Brier</Term> is the mean squared error of the probability; lower is better. The 0.2500 baseline is a constant 50% forecast. On international soccer, drawn games are graded 0.5, so the same constant forecast scores about {drawBaselines().before.toFixed(4)} on the {count(soccerInplay?.n)}-game in-play row, and the model&apos;s {soccerInplay?.model?.toFixed(4) ?? "score"} is worse than that. That row was measured before the join repair. After the repair, on the {soccerAfter ?? "kept"} games in the <a href="#market-h">summary by market</a>, the same constant forecast scores {baselineFor("soccer_match")}: fewer drawn observations remain, which raises its error. <VerdictLabel verdict="MATCHES_CLOSE" qualifier={false} /> carries <VerdictLabel verdict="UNDERPOWERED" qualifier={false} /> where the interval includes zero and the measured gap is smaller than the row&apos;s <Term id="mde">minimum detectable effect</Term>: not resolved, not parity. The two NBA rows are the same {count(nba[0]?.n)} games under two ways of removing the vig.</p>
       <CalibrationVerdictTable figures={canonicalFigures()} />
       <MarketComparisonGuide rows={rows} />
       <SampleSizeTable rows={rows} />
       <VerdictWords rows={rows} />
     </section>
 
+    <CalibrationSamples />
+
     <section className="calibration-section" aria-labelledby="reliability-h">
       <h2 id="reliability-h">Reliability diagrams with game-cluster intervals</h2>
-      <p>Each point is one probability bin: mean forecast against observed frequency, with the diagonal as the calibrated reference. Intervals use {meta?.nBoot?.toLocaleString("en-US") || "unpublished"} bootstrap resamples clustered by {meta?.clusterUnit === "game_id" ? "game" : meta?.clusterUnit || "the published cluster unit"} ({ci[0] ?? "?"}% to {ci[1] ?? "?"}%). Bins under the {meta?.minGamesPerBinFloor ?? "published"}-game floor are hollow and marked below floor. n counts ticks; the table gives games per bin.</p>
+      <p>Each point is one probability bin: mean forecast against observed frequency, with the diagonal as the calibrated reference. Intervals use {meta?.nBoot?.toLocaleString("en-US") || "unpublished"} bootstrap resamples clustered by {meta?.clusterUnit === "game_id" ? "game" : meta?.clusterUnit || "the published cluster unit"} ({ci[0] ?? "?"}% to {ci[1] ?? "?"}%). Bins under the {meta?.minGamesPerBinFloor ?? "published"}-game floor are hollow and marked below floor. The strip under the chart prints how many ticks and how many games each bin holds.</p>
       <HowToReadReliability series={series} />
       <InspectorReadingTrail id="calibration" />
       <CalibrationReliability series={series} />
       <ReliabilityReading series={series} />
     </section>
+
+    <CalibrationMonths />
 
     <section className="calibration-section" aria-labelledby="decomp-h">
       <h2 id="decomp-h">Brier decomposition</h2>
@@ -133,7 +141,7 @@ export default function CalibrationPage() {
       <h2 id="limits-h">Limitations</h2>
       <ul>
         <li>Sample and independence: reliability n counts ticks; ticks within a game are not independent, which is why intervals are clustered by game.</li>
-        <li>Scope: reliability bins cover MLB and international soccer only; the pregame verdicts come from one recompute memo dated 2026-09-24. In-game checkpoint comparisons for NBA win probability, MLB total runs and soccer win probability are not in the verdict table; they are listed in section B of <a href="https://github.com/neeljshah/court-vision/blob/master/EVIDENCE.md">EVIDENCE.md</a>.</li>
+        <li>Scope: reliability bins cover MLB and international soccer only; the pregame verdicts come from one recompute memo dated 2026-09-24. In-game checkpoint comparisons for NBA win probability, MLB run totals and margins, and soccer win probability are not in the verdict table; the win-probability ones are in the first chart, and section B of <a href="https://github.com/neeljshah/court-vision/blob/master/EVIDENCE.md">EVIDENCE.md</a> discusses the main ones.</li>
         <li>What this does not establish: a calibrated forecast that trails or matches the market is not a reason to trade against it.</li>
       </ul>
       <h3>Reproduce</h3>
@@ -144,6 +152,7 @@ export default function CalibrationPage() {
       <QuotedOnList artifact="docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md" />
       <QuotedOnList artifact="calibration_stability.json" />
       <h3>Change log</h3>
+      <p>2026-12-30: added the chart of the gaps to the market, the samples by sport, the month-by-month chart and the count strip under the reliability diagram; the verdict table now keeps its columns down to 900 px.</p>
       <p>2026-12-30: added the short answer, the guide to market comparisons, the sample-size table and the chart-reading guide.</p>
       <p>2026-12-22: corrected the soccer baseline, the underpowered rule and the notes on scope and reproduction.</p>
       <p>2026-10-20: rebuilt the page with a verdict table, the Brier decomposition, and sharpness and coverage sections.</p>

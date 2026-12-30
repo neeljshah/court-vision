@@ -109,7 +109,10 @@ describe("PaperTradingPage (server) first render", () => {
     const rows = seed.trail?.trail ?? [];
     const settled = rows.filter((r) => r.graded && r.status !== "open").length;
 
-    render(<PaperTradingPage />);
+    const { container } = render(<PaperTradingPage />);
+    const toc = [...container.querySelectorAll('nav[aria-label="On this page"] a')];
+    expect(toc).toHaveLength(4);
+    for (const a of toc) expect(container.querySelector(a.getAttribute("href")!), a.textContent ?? "").not.toBeNull();
 
     const intro = screen.getByTestId("paper-record-intro");
     expect(intro).toHaveTextContent(`ledger as of ${asOf}`);

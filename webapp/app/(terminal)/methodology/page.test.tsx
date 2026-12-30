@@ -66,6 +66,23 @@ describe("Methodology page", () => {
       .toMatch(/forward track record, or execution quality; simulated fill counts are counts, not results/);
   });
 
+  it("says beside each rule what it caught, and draws the join audit from its public file", () => {
+    const { container } = render(<MethodologyPage />);
+    for (const e of METHOD_ENTRIES) {
+      expect(container.querySelector(`[data-caught="${e.id}"]`)!.textContent!.length, e.id).toBeGreaterThan(40);
+    }
+    const audit = JSON.parse(readFileSync(join(WEBAPP, "public/data/audits/mlb-ingame-integrity.json"), "utf-8"));
+    const mlb = audit.per_sport.mlb;
+    const text = screen.getByTestId("join-audit").textContent!;
+    for (const a of audit.derived_artifacts_under_review) expect(text).toContain(`(${a.artifact})`);
+    expect(container.querySelector('[data-caught="two-corpus"]')!.textContent).toMatch(/not\s+counted as passing the multiple-testing control.*not tested, for lack of data/s);
+    expect(text).toContain(`${mlb.mixed_files.toLocaleString("en-US")} of ${mlb.files.toLocaleString("en-US")}`);
+    expect(text).toContain(`${mlb.mismatched_ticks.toLocaleString("en-US")} of ${mlb.ticks.toLocaleString("en-US")}`);
+    for (const a of screen.getByRole("navigation", { name: "On this page" }).querySelectorAll("a")) {
+      expect(container.querySelector(a.getAttribute("href")!)).not.toBeNull();
+    }
+  });
+
   it("reads the same check_all report as the home page, with its as-of", () => {
     render(<MethodologyPage />);
     const c = loadChecks();

@@ -27,9 +27,9 @@ const ROOTS = [
   "/analytics/browse", "/analytics/pitch-sequencing", "/analytics/blowout-timing", "/analytics/count-context",
   "/analytics/ask", "/analytics/explainers", "/analytics/the-loop",
   "/analytics/evidence", "/evidence", "/evidence/retractions", "/receipts",
-  "/about", "/how-it-works", "/methodology",
+  "/about", "/how-it-works", "/methodology", "/faq", "/verify", "/changelog",
   "/graveyard", "/desk/execution", "/desk/ingame", "/desk/model-cards",
-  "/soccer-tracking", "/soccer-tracking/details", "/tracking", "/tracking/basketball",
+  "/soccer-tracking", "/soccer-tracking/details", "/soccer-tracking/players", "/soccer-tracking/matches", "/tracking", "/tracking/basketball",
 ];
 
 /** True when a page.tsx in either route group, or a plain public/<route>/index.html, backs this route. */

@@ -1,5 +1,9 @@
 # Possession / Sequence Monte Carlo Simulators — Across Every Sport
 
+> **Status:** current method page for the private code, written 2026-07 and checked 2026-12-30. It explains how each simulator works; it reports no result against the market except by link.
+
+**On this page:** [NBA — possession-level engine (two implementations)](#nba--possession-level-engine-two-implementations) - [MLB — pitch-level engine (domains/mlb/pitch_engine/)](#mlb--pitch-level-engine-domainsmlbpitch_engine) - [Soccer — bivariate-Poisson scoreline engine](#soccer--bivariate-poisson-scoreline-engine) - [Tennis — point-level Monte Carlo engine (domains/tennis/point_engine/ + match_engine.py)](#tennis--point-level-monte-carlo-engine-domainstennispoint_engine--match_enginepy) - [Cross-sport comparison](#cross-sport-comparison) - [Related](#related)
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
 Every sport in this platform is ultimately priced by a **sequence-level Monte Carlo
@@ -34,8 +38,9 @@ A data-driven, player-level Monte Carlo where each possession is "used" by exact
 the five on-court players (the shared scoring pie), with **on-court lineups sampled from
 real stint minutes** — so teammate scoring competes for the same possessions and the
 correct (slightly negative) teammate correlation *emerges* rather than being imposed by a
-correlation matrix. The module docstring names this explicitly as the fix for an earlier
-simulator's teammate-correlation bug (measured 0.645 vs. a real -0.011).
+correlation matrix. The module docstring names this as the fix for an earlier
+simulator, which gave +0.645 where it records a real value of -0.011. An early build of the new engine gave
+about -0.10; no result file carries that number ([KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md)).
 
 Every mechanic is parameterized from `data/cache/team_system/{player_rates.parquet,
 team_rates.json}` (built from box scores + play-by-play — no broadcast computer-vision
@@ -85,8 +90,8 @@ A cell-based possession model built for the kernel/adapter split:
   repricer baseline, and checkpoint win-probability Brier against both a mechanism-ladder
   logistic and the live market. Results are written as JSON scoreboards
   (`data/frontend/ops/nba_sim2_validation.json`), not a pass/fail gate object — a human or
-  agent adjudicates whether the sim beats its baselines, and a null result (it doesn't) is
-  recorded honestly rather than discarded. `validate_v3.py` runs the same panels paired
+  agent adjudicates whether the sim beats its baselines, and a null result is
+  recorded rather than discarded. `validate_v3.py` runs the same panels paired
   against v2 to test specifically whether the composite conditioner sharpens three named
   worst-performing v2 buckets.
 
@@ -202,7 +207,7 @@ simulated match-win rate matches the calibrated Elo-anchor win-probability withi
 MC-noise-aware tolerance. `markets_from_engine()` then reads match-win, straight-sets
 probability, and game/set totals off the resulting joint distribution — all coherent with
 the single anchored number by construction (MC-approximate, not an analytic identity; the
-docstring quantifies the residual noise at under 0.05 at 20,000 simulations). A declared
+sampling error of a win rate over 20,000 simulated matches is about 0.35 percentage points at most; earlier text gave a bound of 0.05). A declared
 simplification: 6-6 tiebreaks are modeled as a flat 50/50 regardless of server strength.
 `match_engine_holds.py` is a variant that seeds `base_hold` from each player's own as-of
 hold-rate (instead of a flat constant) while still bisecting the shared delta to the same

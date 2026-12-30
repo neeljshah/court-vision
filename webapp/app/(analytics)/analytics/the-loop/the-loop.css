@@ -1,2 +1,42 @@
 /* The ledger owns its controls; this hook keeps the page-level section in normal flow. */
 .ch-ledger { margin-top: 8px; }
+/* Contents list and the count charts (LoopCounts.tsx). Colour repeats what the words say. */
+.loop-contents { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 40px; font-size: 14px; }
+.loop-contents a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
+[id="counts"], [id="by-sport"], [id="the-loop"], [id="scoreboard"], [id="flips"], [id="rejected"], [id="ledger"] { scroll-margin-top: 84px; }
+.lc { margin-bottom: 56px; }
+.lc h2 { font-family: var(--font-display); font-weight: 500; font-size: 30px; letter-spacing: -.01em; margin-bottom: 8px; }
+.lc h3 { font-family: var(--font-display); font-weight: 500; font-size: 20px; margin-bottom: 14px; }
+.lc-lede { font-size: 15.5px; color: var(--ink-2); max-width: 660px; margin-bottom: 18px; }
+.lc figure { background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--radius-card); padding: 22px; margin-top: 18px; }
+.lc figcaption { font-size: 13px; line-height: 1.6; color: var(--ink-3); margin-top: 16px; max-width: 760px; overflow-wrap: anywhere; }
+.lc ul { list-style: none; }
+.lc-rows { display: grid; gap: 22px; }
+.lc-row > p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; font-size: 14.5px; }
+.lc-row > p span { color: var(--ink-3); font-size: 13px; }
+.lc-bar { display: flex; gap: 2px; height: 22px; margin: 7px 0 8px; }
+.lc-bar i { min-width: 3px; border-radius: 2px; flex-basis: 0; }
+.lc-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--ink-2); }
+.lc-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.lc-key b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.lc-held { background: var(--confirmed); }
+.lc-shipped { background: var(--accent); }
+.lc-failed { background: var(--null); }
+.lc-untestable { background: var(--not-testable); }
+.lc-withdrawn { background: var(--reject); }
+.lc-undecided { background: var(--rule-strong); }
+.lc-stages { display: grid; gap: 9px; }
+.lc-stages li { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr) 44px; gap: 14px; align-items: center; font-size: 13.5px; }
+.lc-stages i { height: 12px; }
+.lc-stages b { display: block; height: 100%; border-radius: 2px; background: var(--null); }
+.lc-stages strong { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.lc svg { display: block; width: 100%; max-width: 760px; }
+.lc svg line { stroke: var(--rule); }
+.lc svg path { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.lc svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--font-mono); }
+@media (max-width: 640px) {
+  .lc figure { padding: 16px; }
+  .lc-stages li { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; }
+  .lc-stages i { grid-column: 1 / -1; grid-row: 2; }
+  .lc svg text { font-size: 17px; }
+}

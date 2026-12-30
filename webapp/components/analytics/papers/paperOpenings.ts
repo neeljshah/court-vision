@@ -1,6 +1,6 @@
 // paperOpenings.ts -- the three opening sentences of each paper, keyed by slug. DATA module.
 // Written from the paper's own abstract and first limitation. No figure is typed here: the
-// abstract below the opening carries the numbers and names their files (paperOpenings.test.ts).
+// abstract below the opening carries the numbers and names their files (components/analytics/openings.test.tsx).
 import type { Opening } from "@/components/analytics/OpeningLines";
 
 export const PAPER_OPENINGS: Record<string, Opening> = {
@@ -11,8 +11,8 @@ export const PAPER_OPENINGS: Record<string, Opening> = {
   },
   "brier-decomposition-reliability-resolution": {
     asked: "What is the in-game Brier score made of, and do its published parts add back up to it?",
-    found: "In baseball the parts add up to almost the whole score; in international soccer more is left over, mostly because a draw is scored as a half.",
-    limit: "Only baseball and international soccer moneylines are covered, and the baseball model scores worse than the market throughout the game.",
+    found: "In both sports the model scored worse than the market; the parts add up almost exactly in baseball and less well in soccer, mostly because a draw is scored as a half.",
+    limit: "Only baseball and international soccer match winners are covered, and the soccer sample is small.",
   },
   "calibration-over-time-and-market-type": {
     asked: "Does in-game calibration hold steady from month to month and across market types?",
@@ -21,18 +21,18 @@ export const PAPER_OPENINGS: Record<string, Opening> = {
   },
   "calibration-reliability-by-sport-and-state": {
     asked: "Where do the model's in-game win probabilities match what happened, and where do they miss?",
-    found: "In baseball some of the model's probability ranges miss by more than chance would explain, while none of the market's do.",
+    found: "In baseball some of the model's probability ranges clearly miss and none of the market's do; in soccer both miss often, on few games.",
     limit: "More than half of the recorded in-game rows were set aside after a data defect, so this describes a smaller set of games.",
   },
   "catchers-umpires-and-hard-contact-mlb": {
     asked: "What do three published baseball leaderboards on catchers, umpires and hard contact measure?",
-    found: "Each one ranks a recorded rate above a stated minimum sample, and the umpire rate was rejected as a way to forecast game totals.",
-    limit: "The rates mix teammates, opponents and seasons, so they do not measure the skill of one catcher, umpire or batter.",
+    found: "They rank what was recorded, from out-of-zone strikes to exit speed, and the umpire rate was rejected as a way to forecast game totals.",
+    limit: "Batters' swings, teammates, opponents and seasons are mixed in, so none of them measures the skill of one catcher, umpire or batter.",
   },
   "closing-reference-movement-measured": {
     asked: "How do the market prices I compare against move, before and during games?",
-    found: "In baseball the in-game market price said more about the result than the score alone at every checkpoint measured.",
-    limit: "The comparison uses one simple score-only model, so part of the market's lead may be that model's weakness, and no cause is given for any movement.",
+    found: "In baseball the in-game market price said more about the result than a simple score-only model at every checkpoint measured.",
+    limit: "Part of the market's lead may be the weakness of that one model, and no cause is given for any movement.",
   },
   "comebacks-by-deficit-and-time": {
     asked: "How often does an NBA team that is behind go on to win, by size of deficit and time left?",
@@ -51,8 +51,8 @@ export const PAPER_OPENINGS: Record<string, Opening> = {
   },
   "halftime-margins-and-the-second-half-nba": {
     asked: "Does an NBA team's halftime margin say anything about its second half?",
-    found: "In this small sample, teams that led at halftime went on to win the second half by a little on average.",
-    limit: "The sample is too small to say anything about any one team, and it uses the score only.",
+    found: "Teams that led at halftime won the second half by a little on average, but the sample is too small to establish the pattern.",
+    limit: "No single team has enough games to be read at all, and only the score is used, not lineups or pace.",
   },
   "home-and-away-taken-apart": {
     asked: "Which parts of an NBA box score differ between home and away games?",
@@ -61,7 +61,7 @@ export const PAPER_OPENINGS: Record<string, Opening> = {
   },
   "how-accurate-is-the-reference-forecast": {
     asked: "How good are the closing prices that every forecast on this site is compared with?",
-    found: "Prices from different sources score almost the same, and a favorite-longshot pattern shows up only in tennis.",
+    found: "Prices from different sources score almost the same, and of the two sports checked a mild favorite-longshot pattern shows up in tennis but not in baseball.",
     limit: "No interval is published on the gaps between sources, and the evidence on prices improving toward the start is thin and mixed.",
   },
   "how-proposed-signals-survive-testing": {
@@ -80,8 +80,8 @@ export const PAPER_OPENINGS: Record<string, Opening> = {
     limit: "The last season is only partly covered, and no other league is measured the same way.",
   },
   "lasting-leads-mlb-soccer": {
-    asked: "Once a team opens a lead of a given size, how often does it keep it to the end?",
-    found: "In most of the baseball games recorded, a two-run lead became permanent, typically by the middle innings.",
+    asked: "In how many games did the margin reach a given size and stay there to the end, and when did that stretch begin?",
+    found: "In most of the baseball games recorded the margin reached two runs and stayed there, and that stretch typically began in the middle innings.",
     limit: "The end means the last score recorded, not a checked final score, and the soccer sample is small.",
   },
   "lineups-on-off-and-the-active-missed-proxy": {
@@ -91,12 +91,12 @@ export const PAPER_OPENINGS: Record<string, Opening> = {
   },
   "nba-rest-asymmetry": {
     asked: "Does being better rested than the opponent matter in the NBA, and does the market already know it?",
-    found: "Home teams won more often the more rest they had relative to the visitor, and the market forecast showed no measurable miss on it.",
-    limit: "The pattern is weak in the latest season, nothing else is controlled, and the market check uses that season only.",
+    found: "Home teams won more often the better rested they were, but only the longest rest advantage stands clear of equal rest, and no miss by the market was measured.",
+    limit: "The pattern is close to absent in the latest season, which is the only one the market check covers, so that check says little.",
   },
   "pace-star-removal-and-momentum-nba": {
     asked: "What do three NBA measures say about pace, losing a star, and momentum?",
-    found: "Changing the pace barely moves a favorite's modeled chance, removing a top on/off player moves it a lot, and the momentum tests are mixed.",
+    found: "Changing the pace barely moves a favorite's modeled chance, removing a top on/off player moves it much more, and the momentum tests are mixed.",
     limit: "The first two are outputs of simple models with stated assumptions, not measured effects.",
   },
   "pitch-velocity-shape-by-type": {
@@ -107,7 +107,7 @@ export const PAPER_OPENINGS: Record<string, Opening> = {
   "repeated-observations-and-effective-support": {
     asked: "How many separate games sit behind a table that counts thousands of in-game rows?",
     found: "Far fewer than the row counts suggest, because each row is close to the one before it in the same game.",
-    limit: "Part of the ledger was computed before a data correction and has not been recomputed.",
+    limit: "The ledger of effective sample sizes was computed before a data correction and has not been recomputed.",
   },
   "rest-load-and-outcomes-nba": {
     asked: "What do two published measures say about rest and player absence in the NBA?",
@@ -121,7 +121,7 @@ export const PAPER_OPENINGS: Record<string, Opening> = {
   },
   "starter-rest-and-the-reference-forecast-mlb": {
     asked: "Does the number of days a starting pitcher has rested change how often his team wins?",
-    found: "No difference was measured, either in win rate or against the closing market forecast.",
+    found: "No difference clear of zero was measured, either in win rate or against the closing market forecast.",
     limit: "The data can rule out a large effect but not a small one, and starts on very short rest are few.",
   },
   "surface-transfer-and-form-stability": {
@@ -136,7 +136,7 @@ export const PAPER_OPENINGS: Record<string, Opening> = {
   },
   "the-graveyard-what-null-results-teach": {
     asked: "What do the ideas that failed look like when they are counted beside the ones that held?",
-    found: "Null results outnumber confirmed ones, and most recorded rejections come from one bulk re-check.",
+    found: "Null results outnumber confirmed ones about two to one, and most recorded rejections come from one bulk re-check.",
     limit: "The reasons for rejection were sorted by a text rule, not by hand.",
   },
   "what-carries-across-sports": {

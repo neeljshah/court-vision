@@ -221,6 +221,8 @@ export function verifyExport(out, basePath = BASE_PATH) {
   const searchIndexFile = join(OUT, "analytics", "search-index.json");
   let records = [];
   if (!existsSync(searchIndexFile)) failures.push("required analytics search index is missing");
+  // The Ask page fetches its corpus after load (2026-12-30): without this file the search cannot answer.
+  if (!existsSync(join(OUT, "analytics", "ask", "corpus.json"))) failures.push("required Ask corpus (analytics/ask/corpus.json) is missing");
   else {
     try {
       const parsed = JSON.parse(readFileSync(searchIndexFile, "utf8"));

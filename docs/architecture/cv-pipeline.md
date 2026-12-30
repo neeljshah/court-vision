@@ -1,5 +1,9 @@
 # CV Pipeline — YOLO to Court-Coordinate Features
 
+> **Status:** the basketball video pipeline, **paused since 2026-09-17**; kept as a technical record, checked 2026-12-30. The current tracking work is the [football sample](../FOOTBALL_TRACKING.md), which uses other code and its own networks.
+
+**On this page:** [Honest framing (read first)](#honest-framing-read-first) - [Pipeline Overview](#pipeline-overview) - [Stage Detail](#stage-detail) - [Real Algorithms + Constants (per stage)](#real-algorithms--constants-per-stage) - [Known Failure Modes](#known-failure-modes) - [Performance Characteristics](#performance-characteristics) - [Data Quality Gates](#data-quality-gates) - [Output Format](#output-format) - [Planned Extensions (as of spring 2026; on hold with the pipeline)](#planned-extensions-as-of-spring-2026-on-hold-with-the-pipeline)
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
 *Full CV layer — YOLO detection through court-coordinate feature extraction.*
@@ -13,16 +17,17 @@
 ## Honest framing (read first)
 
 Status 2026-12-14: this is the earlier basketball pipeline, paused since 2026-09-17; the newer football
-sample is in [FOOTBALL_TRACKING.md](../FOOTBALL_TRACKING.md). The CV layer was **real plumbing that ran** on **one consumer GPU**, at an estimated ~$0.48 per game in compute (about 6 hours at $0.08 an hour; not re-measured; [CV_TRACKING](../CV_TRACKING.md)), against ~$10k-$100k+ for Sportradar / Second Spectrum. But the
-CV-derived features carry **SHAP importance ~ 0.0** in the production prop models
-today (`cv_lift_report.json: has_cv_data: false`). They are wired end-to-end; the
-predictive lift is unproven. Treat the spatial features below as **lineage, not a
-moat** — there is no CV predictive-edge claim. (Earlier versions of this file called
-them the "primary model moat"; that was the original engineering intent, not a measured result.)
+sample is in [FOOTBALL_TRACKING.md](../FOOTBALL_TRACKING.md). The CV layer was **real plumbing that ran** on **one consumer GPU**, at an estimated ~$0.48 per game in compute (about 6 hours at $0.08 an hour; not re-measured; [CV_TRACKING](../CV_TRACKING.md)). Commercial systems use fixed cameras in the arena and are not a like-for-like
+comparison (an earlier version priced them at about $10k to $100k and more, with no source recorded). The features have shown **no measured gain** in the player models: no video data was present when those
+were trained (`cv_lift_report.json: has_cv_data: false`). A frozen audit accepted no game as evidence of coordinate quality.
+
+**What a later check found (2026-09-04, one clip, one camera shot, judged by AI models):** about one kept detection in five sat on
+a player's feet, about 18% sat on broadcast graphics, and about a tenth of on-court steps implied motion no player could make.
+That check used the research version of this pipeline ([JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md) section 4).
 
 ## Pipeline Overview
 
-The CV pipeline transforms raw broadcast video into per-frame, per-player position data in court coordinates, with player identities resolved via re-identification. The output feeds the feature engineering layer which computes the spatial features (defender_distance, spacing_score, legs_fatigue) — wired into the prop models, SHAP ~ 0.0.
+The CV pipeline transforms raw broadcast video into per-frame, per-player position data in court coordinates, with player identities resolved via re-identification. The output feeds the feature engineering layer which computes the spatial features (defender_distance, spacing_score, legs_fatigue).
 
 ```
 Broadcast video (H.264, ~30fps)
@@ -43,7 +48,7 @@ Broadcast video (H.264, ~30fps)
     Consistent track IDs across frames
         │
         ▼
-[5] OSNet re-ID (512-dim embeddings)
+[5] Re-ID (colour histogram; OSNet as the second choice)
     Track ID → Player identity (jersey + color + appearance)
         │
         ▼
@@ -96,7 +101,7 @@ Implementation: `src/tracking/advanced_tracker.py` *(private repository)* — `A
 
 ### Stage 5: OSNet Re-ID
 
-512-dimensional appearance embeddings computed per player crop. Gallery built from clean first-half frames; re-identification by cosine similarity against gallery. Assignment to player roster via jersey number OCR correlation.
+Design: an appearance embedding per player crop, compared by cosine similarity with a gallery of earlier crops, then matched to the roster by jersey number. **In use:** the colour histogram, not this network (see the caveat below). The project's own OSNet gives 256 numbers per crop; the library version gives 512.
 
 Implementation: `src/tracking/osnet_reid.py` *(private repository)*
 
@@ -104,7 +109,7 @@ Team color tracking for primary assignment: `src/tracking/color_reid.py` *(priva
 
 ### Stage 6: EasyOCR Jersey Number
 
-Reads jersey numbers from player crops, used to corroborate OSNet assignments. Handles partial occlusion, rotated numbers, and compressed video quality. Secondary check only; OSNet is primary.
+Reads jersey numbers from player crops, used to corroborate OSNet assignments. Occlusion, rotated numbers and compression defeat it often: attribution to the right player was estimated at about 4%. Secondary check only.
 
 ### Stage 7: EventDetector
 
@@ -122,11 +127,11 @@ Joins tracking data with event records on `(game_id, event_id, player_id)`. Comp
 
 | Feature | Computation | Notes |
 |---------|-------------|-------|
-| `defender_distance` | Distance (meters) from shooter to nearest defender in court coords at shot release frame | Primary spatial feature (SHAP ~ 0 today) |
+| `defender_distance` | Distance (meters) from shooter to nearest defender in court coords at shot release frame | Primary spatial feature (no measured gain) |
 | `spacing_score` | Convex hull area of 4 off-ball offensive players, normalized to half-court | Ball-handler excluded from hull |
 | `legs_fatigue` | Cumulative running distance over last 6 minutes, exponentially decayed (λ=0.02/min) | Uses full track history |
 | `nearest_opponent` | Distance to nearest opponent across all frames of possession | Different from shot-release distance |
-| `handler_isolation` | Euclidean distance from ball-handler to nearest teammate | Isolation play detection |
+| `handler_isolation` | Distance from ball-handler to nearest opponent | Isolation play detection |
 | `contest_pct` | Fraction of possession frames where defender within 2m | Sustained pressure metric |
 
 Implementation: `src/features/feature_engineering.py` *(private repository)* — `compute_spatial_features`
@@ -141,7 +146,7 @@ Verified constants from `src/tracking/advanced_tracker.py` and the pipeline:
 | Stage | Algorithm (real) | Key constants |
 |---|---|---|
 | 1 Decode | decord/NVDEC → PyAV CPU fallback; background prefetch queue | prefetch queue size 8; `_VRAM_FLUSH_INTERVAL=3000` (never 100) |
-| 2 Detect | YOLOv8n (`yolov8n.pt`), class 0 = person; ball: YOLOv8n-ball → Hough circles → Lucas-Kanade | conf 0.35; 640×640 input; Hough `param1=50, param2=8, r=8..25` |
+| 2 Detect | YOLOv8n (`yolov8n.pt`), class 0 = person; ball: YOLOv8n-ball → Hough circles → Lucas-Kanade | conf 0.22 to keep a box, 0.3 to count as strong; 640×640 input; Hough `param1=50, param2=8, r=8..25` |
 | 3 Homography | HSV line mask → `HoughLinesP` → `getPerspectiveTransform`; 3-tier SIFT acceptance + drift re-anchor | `_SIFT_INTERVAL=300` (RunPod GPU saturation), `_H_RESET_INLIERS=40`, `_REANCHOR_INTERVAL=60` (court stable), `_REANCHOR_ALIGN_MIN=0.35` |
 | 4 Track | Kalman (state `[cx,cy,vx,vy,w,h]`, constant-velocity) + Hungarian (`scipy.linear_sum_assignment`); ByteTrack-style 2-stage when lap available | `COST_GATE=0.80`, `APPEARANCE_W=0.25` (0.35 similar-color), `MAX_LOST=90`, `MAX_2D_JUMP=250` |
 | 5 Re-ID | **Production: 96-dim L1 HSV histogram** + EMA; OSNet-x0.25 (256-dim L2) structurally complete but **ImageNet weights, not domain-adapted** | `REID_THRESH=0.45`, `REID_TIE_BAND=0.05`, `APPEAR_ALPHA=0.70`, `GALLERY_TTL=300`, `HIST_BINS=32` |
@@ -149,8 +154,7 @@ Verified constants from `src/tracking/advanced_tracker.py` and the pipeline:
 | 7 Events | EventDetector: parabola-fit shot arc, displacement-threshold pass, y-minimum dribble | pass displacement > 200px/frame |
 | 8 Features | convex-hull spacing, min-distance defender, season-baseline fatigue proxy | ~10 sentinel-leak guards (pixel/feet auto-rescale, speed > 30 ft/frame reject) |
 
-**Re-ID caveat (load-bearing):** despite the "512-dim OSNet embeddings" framing in
-the stage detail above, the **active appearance model in production is the HSV
+**Re-ID caveat:** the **active appearance model in production is the HSV
 histogram**. OSNet is reimplemented and runnable but ships with ImageNet-pretrained
 weights (no NBA fine-tune) and is the secondary backend. Do not cite an OSNet re-ID
 accuracy number — none is reproduced.
@@ -166,6 +170,9 @@ accuracy number — none is reproduced.
 | Features | unit confusion / silent corruption when M wrong | `Bug 30/31/34/...` sentinel guards |
 
 ## Performance Characteristics
+
+Noted in spring 2026 on rented GPUs, not re-measured; [tracking_pipeline.md](../tracking_pipeline.md) gives a different figure for the 4090.
+On my own RTX 4060 a full run did about 5 to 7 frames a second.
 
 | Config | Aggregate fps | Bottleneck |
 |--------|--------------|-----------|
@@ -222,7 +229,7 @@ See runpod-runbook.md *(private repository)* for full pod configuration.
 
 ---
 
-## Planned Extensions
+## Planned Extensions (as of spring 2026; on hold with the pipeline)
 
 | Extension | Edge # | Status | Estimated build |
 |-----------|--------|--------|----------------|
@@ -239,8 +246,7 @@ See runpod-runbook.md *(private repository)* for full pod configuration.
 
 The Edge # column above tracks engineering intent for richer spatial features.
 None of these is a demonstrated betting edge; they are extraction targets. The
-honest status of any CV predictive lift remains SHAP ~ 0.0 until the 80-clean-game
-retrain clears (see [`docs/KNOWN_LIMITATIONS.md`](../KNOWN_LIMITATIONS.md)).
+retrain that was to measure any gain did not run (see [`docs/KNOWN_LIMITATIONS.md`](../KNOWN_LIMITATIONS.md)).
 
 ---
 

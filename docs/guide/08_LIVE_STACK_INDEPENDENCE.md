@@ -2,14 +2,15 @@
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
-> **Summary:** The stack runs unattended. One command (`boot.ps1`) starts 45
-> supervised processes in dependency order, gates each one on a readiness probe
-> before unblocking its dependents, then auto-restarts any process that dies or
-> whose heartbeat goes stale -- with capped exponential backoff and a per-daemon
-> rate limit of three restarts per hour. A governance preflight runs first; if it
-> fails, the paper stack boots anyway but real money stays default-DENY. Claude is
-> not involved in any of this at runtime. **Everything below has been verified
-> against the source files listed at the bottom of this document.**
+> **Status (2026-12-30): a design description of the private stack, mid-2026.** The process list was read from the source files
+> named at the end; it was not counted again for this date. The design restarts what dies. It did not prevent gaps: 9 of 13
+> October night receipts are PARTIAL ([paper desk record](../PAPER_DESK_RECORD.md)).
+>
+> **Summary:** One command (`boot.ps1`) starts 45
+> supervised processes in dependency order, holds each one until the processes it depends on are ready, and restarts any
+> process that dies or stops reporting, waiting longer after each attempt. Checks run first; if they
+> fail, the paper stack still boots and real money stays default-DENY. No AI assistant takes part at
+> runtime.
 
 ---
 
@@ -18,9 +19,9 @@
 A live sports-intelligence platform has a short expiry window: odds move, games
 start, and a human who has to manually restart five processes every morning is a
 single point of failure. The design goal here is that the operator runs one
-command, then does nothing -- a dead process restarts itself, a hung process
-(alive but frozen, writing no heartbeat) is reaped and relaunched, and an ops
-dashboard always shows exactly what is green and what is not.
+command and the stack looks after itself: a dead process is restarted, a hung process
+(alive but frozen, writing no heartbeat) is stopped and relaunched, and a status
+page shows what is running and what is not.
 
 ---
 
@@ -58,7 +59,7 @@ topologically (Kahn's algorithm) and launches processes in that order. A process
 not launch until every process it depends on has passed its readiness probe.
 
 **Readiness probes.** Each spec carries one of three probe kinds, implemented in
-`supervisor/health.py`:
+`supervisor/health.py`, or none (then "alive" is enough, as for `m1_producer`):
 
 | Kind | What it checks |
 |---|---|
@@ -85,8 +86,8 @@ a slightly wider policy (base=3s, cap=90s) because npm startup is slower.
 **Failure isolation.** A failed non-critical process does not sink the rest.
 The supervisor marks it `FAILED` and keeps all other processes running. The one
 canonical status document (`data/frontend/ops/supervisor_status.json`) is
-rewritten atomically on every supervise tick so the ops dashboard always has a
-fresh view -- never a stale-green.
+rewritten atomically on every supervise tick, so the status page reads one whole, recent
+file.
 
 **Graceful drain.** `-Stop` calls `Supervisor.drain()`, which terminates processes
 in reverse dependency order (dependents first, then the things they depend on),
@@ -117,8 +118,8 @@ m1_producer -> m1_api_paper -> m1_api_boards -> m1_ui
 | `m1_producer` | `predict_service.scheduler` | -- | alive | Produces a calibrated SnapshotEnvelope per active sport every 10 min (NBA), 15 min (MLB), 20 min (soccer) and writes `data/frontend/predict_service/_heartbeat.json`. This is the always-on data producer; the API degrades gracefully (status: unavailable) until the first cycle lands. |
 | `m1_api_paper` | `predict_service.app` | 8099 | HTTP 200 `/health` | The Auto-API. Serves `/api/predict/{sport}`, `/api/paper/trail`, `/api/paper/clv`, and `/health`. Starts only after `m1_producer` is alive. |
 | `m1_api_boards` | `platformkit.frontend.serve` | 8098 | TCP connect | The legacy boards API (existing predictions dashboard). Starts after `m1_api_paper` is ready. |
-| `m1_ui` | `npm run dev` (in `court-visions/`) | 3000 | TCP connect | The Next.js live dashboard. Skipped in `-NoUI` mode. |
-| `m1_paper` | `pm_trading.auto_loop --forever` | -- | heartbeat | The self-improving paper loop. One honest cycle: paper-trade today's real games -> grade finished games via CLV -> recalibrate (gated by eval-gate) -> line snapshot. Cadence ~20 min. Beats `data/cache/daemon_heartbeats/m1_paper.txt`; a stale beat reads NOT-READY. |
+| `m1_ui` | `npm run start` when booted by `go.ps1`, otherwise the dev server (in `webapp/`) | 3000 | TCP connect | The Next.js live dashboard. Skipped in `-NoUI` mode. |
+| `m1_paper` | `pm_trading.auto_loop --forever` | -- | heartbeat | The paper loop. One cycle: paper-trade today's real games -> grade finished games via CLV -> recalibrate (gated by eval-gate) -> line snapshot. Cadence ~20 min. Beats `data/cache/daemon_heartbeats/m1_paper.txt`; a stale beat reads NOT-READY. |
 
 ### 4b. Independent branches (no `depends_on`; failure is one red entry, not a cascade) -- 12 of 40 total documented here
 
@@ -127,11 +128,11 @@ m1_producer -> m1_api_paper -> m1_api_boards -> m1_ui
 | `m1_line_daemon` | `odds_provider.line_snapshot_daemon` | 900 s slow / 60 s near-tip | `m1_line_daemon.txt` | Phase-aware line and close capture. Slows down (900 s) when no game is near tip; accelerates to 60 s within 45 min of tip to guarantee a snapshot inside the close window for CLV settlement. |
 | `m6_ingame_loop` | `ingame.live_loop` | 20 s live / 120 s idle | `ingame/_heartbeat.json` | The in-game spine. Per tick: fetch live ESPN scoreboard -> ingest game states -> reprice each live game using the pregame prior -> write a per-game snapshot atomically (`data/frontend/ingame/<sport>/<game_id>.json`). A down feed degrades to empty, never fabricated. |
 | `m2_inplay` | `odds_provider.inplay_runner` | 20 s live / idle varies | `m2_inplay.txt` | Supervised wrapper for `inplay_snapshot_daemon.serve_inplay_forever`. Per-sport isolation inside the loop: one bad feed never stops the others. Paper / measurement only. |
-| `m2_inplay_capture` | `ingame.inplay_capture_runner` | 20 s live / 120 s idle | `m2_inplay_capture.txt` | W4 in-play capture daemon. Per live game per tick: captures (model_prob, devigged-price) pair -> appends to `data/cache/ingame_grade/<sport>/<game_id>.jsonl`, paper-decides in UNITS (executed=False), stamps held-out home_win label on FINAL. Paper-only; no flag flip. |
-| `m4_selfimprove` | `improve.selfimprove_runner` | 60 s | `m4_selfimprove.txt` | P4 supervised self-improve wrapper. Checkpoint-resumable (`data/cache/improve/checkpoint.json`): the cursor only ever advances, so a restart never reprocesses settled games. Default wiring is measurement-only -- `recalibrate_fn` returns `None` (NO_CANDIDATE) unless a real recalibrator module is present. Nothing ships, no flag flips. |
-| `m7_ingame_refresh` | `ingame.ingame_refresh_runner_svc` | 3600 s | `m7_ingame_refresh.txt` | P7 living in-game refresh loop. Hourly: folds newly-settled in-season finals -> re-gates -> re-fits the served in-game model, with honest swap or downgrade of provenance. Per-sport isolated. Paper / measurement only. |
+| `m2_inplay_capture` | `ingame.inplay_capture_runner` | 20 s live / 120 s idle | `m2_inplay_capture.txt` | In-play capture. Per live game per tick: captures (model_prob, devigged-price) pair -> appends to `data/cache/ingame_grade/<sport>/<game_id>.jsonl`, paper-decides in UNITS (executed=False), stamps held-out home_win label on FINAL. Paper-only; no flag flip. |
+| `m4_selfimprove` | `improve.selfimprove_runner` | 60 s | `m4_selfimprove.txt` | Wrapper for the recalibration loop. Checkpoint-resumable (`data/cache/improve/checkpoint.json`): the cursor only ever advances, so a restart never reprocesses settled games. Default wiring is measurement-only -- `recalibrate_fn` returns `None` (NO_CANDIDATE) unless a real recalibrator module is present. Nothing ships, no flag flips. |
+| `m7_ingame_refresh` | `ingame.ingame_refresh_runner_svc` | 3600 s | `m7_ingame_refresh.txt` | In-game refresh loop. Hourly: folds newly-settled in-season finals -> re-gates -> re-fits the served in-game model, and labels which model version is served. Per-sport isolated. Paper / measurement only. |
 | `m5_autonomy_monitor` | `autonomy.autonomy_monitor_runner` | 60 s | `m5_autonomy_monitor.txt` | Composes the ONE canonical autonomy status object every ~60 s and atomically publishes `data/frontend/ops/autonomy_status.json`. A dead monitor is itself RED (stale heartbeat), never silently absent. Ships nothing, flips no flag. |
-| `m8_ci_cadence` | `progress.ci_cadence_runner` | hourly-light | `m8_ci_cadence.txt` | W4 continuous-improvement cadence. Each tick: refresh backlog -> enqueue one measurement kind -> auto-gate (INERT: NO_CANDIDATE while the pipeline-enabled sentinel is absent) -> survivor re-check -> append one progress row. Beats at boot and on every sleep boundary so a hung tick ages out as NOT-READY. |
+| `m8_ci_cadence` | `progress.ci_cadence_runner` | hourly-light | `m8_ci_cadence.txt` | Regular measurement run. Each tick: refresh backlog -> enqueue one measurement kind -> auto-gate (INERT: NO_CANDIDATE while the pipeline-enabled sentinel is absent) -> survivor re-check -> append one progress row. Beats at boot and on every sleep boundary so a hung tick ages out as NOT-READY. |
 | `m10_best_bets_compute` | `bestbets.bestbets_compute_runner` | 120 s | `m10_best_bets_compute.txt` | Re-ranks calibrated model-vs-market divergence cards across sports every 120 s and atomically writes `data/frontend/best_bets.json`. UNITS not dollars; calibration not edge; no flag flip. A compute failure degrades to `overall=degraded` in the output envelope -- the heartbeat still advances so the supervisor can distinguish "alive but unhappy" from "dead". |
 | `m11_ingame_pred_tick` | `ingame.ingame_pred_tick_runner` | 20 s live / 120 s idle | `m11_ingame_pred_tick.txt` | Phase-aware in-game prediction tick. Writes `data/frontend/ingame/live_pred_<game_id>.json` per live game. CLV reads `INSUFFICIENT_DATA` when no liquid in-play prices are available. Measurement only. |
 | `m12_pm_paper_tick` | `pm_trading.pm_paper_tick_runner` | 60 s | `m12_pm_paper_tick.txt` | Captures Kalshi / Polymarket model-vs-price pairs and appends canonical rows to `data/frontend/clv_ledger.jsonl`. UNITS not dollars; `is_pm=True`, `executed=False`; no flag flip; real-money default-DENY. Dollar-field keys are stripped before any row is written. |
@@ -202,9 +203,9 @@ The watchdog itself runs in a tmux session started by
 
 ---
 
-## 7. Why the stack runs without Claude
+## 7. What keeps it running without an AI assistant
 
-At runtime Claude is not in the loop at all. The autonomous behavior comes from:
+Claude helped write this code; it takes no part at runtime. The behaviour comes from:
 
 - **The supervisor** (`supervisor/supervisor.py`): stdlib-only, no external deps, runs forever via `run_forever()`.
 - **Heartbeat files** (`data/cache/daemon_heartbeats/*.txt`): each daemon writes a UTC timestamp; the supervisor and watchdog read mtime to decide health, with no network calls.
@@ -212,14 +213,13 @@ At runtime Claude is not in the loop at all. The autonomous behavior comes from:
 - **The paper loop** (`m1_paper` / `auto_loop.py --forever`): cycles through paper-trade -> grade -> recalibrate -> line-capture on its own cadence. Recalibration is gated by `eval_gate`; nothing ships unless the gate approves.
 - **Failure isolation**: no critical-path dependency on any single independent daemon. A dead feed produces empty output, not an exception that propagates.
 
-A human is required for exactly two things: initial `boot.ps1` invocation, and the explicit flip needed to enable real-money execution (which defaults to DENY and requires a signed token). Everything else runs unattended.
+By design a person does two things: start the stack, and decide about real-money mode (default DENY, signed token needed, and the six gates of [GO_LIVE_GATES.md](../GO_LIVE_GATES.md) first). In practice a person also repaired outages, power losses and feed changes, as the [paper desk record](../PAPER_DESK_RECORD.md) shows.
 
 ---
 
-## 8. Calibration and honesty rails baked into the daemons
+## 8. Rules the processes follow
 
-Every daemon in the stack observes the same rails, enforced in each module's
-docstring as a binding contract rather than a comment:
+The same rules are written at the top of each module. Some are also enforced in code, as noted:
 
 - **UNITS not dollars:** no `dollar_pnl`, `roi`, `profit`, or `dollar` field appears in any output JSON. Dollar-field keys are stripped by `pm_paper_tick_runner` before any row is written.
 - **Calibration not edge:** `best_bets.json` ranks calibrated model-vs-market divergence cards. The word "edge" does not appear in the ranking logic.
@@ -243,14 +243,14 @@ docstring as a binding contract rather than a comment:
 | `ops/liveness.py` | `heartbeat()` (atomic write), `is_live()`, `liveness_snapshot()` |
 | `ops/service_registry.py` | Maps ProcSpec names to liveness components and freshness sources for the health aggregator |
 | `ops/health_aggregator.py` | Composes the ops status page from liveness + freshness readings |
-| `scripts/platformkit/ingame/live_loop.py` | M6: in-game spine loop (ingest -> reprice -> snapshot, 20 s live / 120 s idle) |
-| `scripts/platformkit/improve/selfimprove_runner.py` | M4: checkpoint-resumable self-improve wrapper |
-| `scripts/platformkit/ingame/ingame_refresh_runner_svc.py` | M7: living in-game refresh (hourly, folds settled finals -> re-gate -> re-fit) |
-| `scripts/platformkit/bestbets/bestbets_compute_runner.py` | M10: best-bets compute (120 s, UNITS not dollars, stale-never-green) |
-| `scripts/platformkit/pm_trading/pm_paper_tick_runner.py` | M12: PM paper-trade tick (60 s, dollar-fields stripped, executed=False) |
-| `scripts/platformkit/props/props_pred_tick_runner.py` | M13: props prediction tick (300 s, writes props_snapshot.json) |
-| `scripts/platformkit/pm_trading/auto_loop.py` | M1 paper loop: paper-trade -> grade -> self-improve -> line-capture cycle |
+| `scripts/platformkit/ingame/live_loop.py` | In-game spine loop (ingest -> reprice -> snapshot, 20 s live / 120 s idle) |
+| `scripts/platformkit/improve/selfimprove_runner.py` | Recalibration wrapper that resumes from a checkpoint |
+| `scripts/platformkit/ingame/ingame_refresh_runner_svc.py` | In-game refresh (hourly, folds settled finals -> re-gate -> re-fit) |
+| `scripts/platformkit/bestbets/bestbets_compute_runner.py` | Best-bets compute (120 s, UNITS not dollars, stale-never-green) |
+| `scripts/platformkit/pm_trading/pm_paper_tick_runner.py` | Prediction-market paper tick (60 s, dollar-fields stripped, executed=False) |
+| `scripts/platformkit/props/props_pred_tick_runner.py` | Props prediction tick (300 s, writes props_snapshot.json) |
+| `scripts/platformkit/pm_trading/auto_loop.py` | Paper loop: paper-trade -> grade -> recalibrate -> line-capture cycle |
 
 ---
 <!-- nav-footer -->
-**Navigate:** [Up: full doc map](../INDEX.md) - [Home](../../README.md)
+**Navigate:** [Up: guide index](README.md) - [Full doc map](../INDEX.md) - [Home](../../README.md)

@@ -150,6 +150,32 @@ describe("plain words on every desk page", () => {
   });
 });
 
+describe("charts on the desk pages", () => {
+  it("the models page draws every Brier figure that has an interval, with its sample size", () => {
+    render(<DeskModelsPage />);
+    const figs = loadDesk()!.models!.cards.flatMap((c) => c.figures).filter((f) => f.metric === "Brier" && f.ci95);
+    const items = within(screen.getByTestId("intervals-Brier")).getAllByRole("listitem");
+    expect(items).toHaveLength(figs.length);
+    figs.forEach((f, i) => expect(items[i].textContent).toContain(`n=${f.n!.toLocaleString("en-US")}`));
+  });
+
+  it("the models chart counts its own rows and marks the provisional one", () => {
+    render(<DeskModelsPage />);
+    const chart = screen.getByTestId("intervals-Brier");
+    const items = within(chart).getAllByRole("listitem");
+    expect(screen.getByRole("heading", { name: `The ${items.length} comparisons on these cards` })).toBeTruthy();
+    expect(items.filter((i) => /O\/U 2\.5.*provisional/.test(i.textContent ?? ""))).toHaveLength(1);
+    expect(chart.querySelector("figcaption")!.textContent).toMatch(/join-integrity check[\s\S]*not published yet/);
+  });
+
+  it.each([["record", DeskRecordPage], ["execution", DeskExecutionPage], ["health", DeskHealthPage],
+    ["models", DeskModelsPage]] as const)("the %s page links each part it lists", (_n, Page) => {
+    const { container } = render(<Page />);
+    const links = within(screen.getByRole("navigation", { name: "On this page" })).getAllByRole("link");
+    for (const a of links) expect(container.querySelector(a.getAttribute("href")!), a.textContent ?? "").not.toBeNull();
+  });
+});
+
 describe("source rails", () => {
   it("desk sources never read the viewer clock", () => {
     for (const f of ["app/(terminal)/desk/page.tsx", "app/(terminal)/desk/health/page.tsx",

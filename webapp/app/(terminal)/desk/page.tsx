@@ -11,6 +11,8 @@ import { ScoreboardCompact } from "@/components/desk/ScoreboardCompact";
 import { StatusCard, CensusSummary, DeskNotClaimed } from "@/components/desk/DeskStatus";
 import { CENSUS, CENSUS_SRC, loadUptime, receiptHref } from "@/components/desk/deskExtras.server";
 import { PaperSummary } from "@/components/desk/PaperSummary";
+import { LedgerNightsChart } from "@/components/desk/NightCharts";
+import { OnThisPage } from "@/components/depth/OnThisPage";
 import { LEDGER_REL, loadPaperLedger } from "@/components/desk/paperLedger.server";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
@@ -40,22 +42,31 @@ export default function DeskRecordPage() {
 
   return (
     <DeskShell desk={desk} title="Paper desk record" active="/desk">
-      <Section title="The paper record in short" asOf={published?.[published.length - 1]?.date} source={LEDGER_REL}
+      <OnThisPage links={[["short", "In short"], ["nights", "Night by night"], ["scoreboard", "Scoreboard"], ["coverage", "Coverage"],
+        ["census", "Why no game qualifies"], ["ledger", "Ledger"], ["refusals", "Refusals"], ["night-receipts", "Night receipts"]]} />
+
+      <Section id="short" title="The paper record in short" asOf={published?.[published.length - 1]?.date} source={LEDGER_REL}
         verdict="INSUFFICIENT">
         <PaperSummary ledger={published} sb={sb} />
+      </Section>
+
+      <Section id="nights" title="Simulated fills, night by night" asOf={published?.[published.length - 1]?.date} source={LEDGER_REL}
+        verdict="INSUFFICIENT">
+        {published?.length ? <LedgerNightsChart ledger={published} />
+          : <p className="px-3 py-2 text-xs text-stale">The published paper ledger could not be read when this page was built, so there is no chart.</p>}
       </Section>
 
       <Section title="Status" asOf={desk?.date} source="webapp/public/data/desk/latest.json">
         <StatusCard desk={desk} uptime={uptime} />
       </Section>
 
-      <Section title="In-game scoreboard, one row per sport and arm" asOf={sb?.date} verdict="INSUFFICIENT"
+      <Section id="scoreboard" title="In-game scoreboard, one row per sport and arm" asOf={sb?.date} verdict="INSUFFICIENT"
         source={sb ? `${SRC}/scoreboard/${sb.date}.json` : null}>
         {sb ? <ScoreboardCompact sb={sb} arms={desk?.models?.scoreboard_arms ?? null} />
           : <NotAvailable refusals={refusalsFor(desk, "scoreboard")} />}
       </Section>
 
-      <Section title="Coverage per sport" asOf={cov?.date} source={cov ? `${SRC}/coverage/${cov.date}.json` : null}>
+      <Section id="coverage" title="Coverage per sport" asOf={cov?.date} source={cov ? `${SRC}/coverage/${cov.date}.json` : null}>
         {cov ? (
           <>
             <T head={["sport", "listed", "selected", "served", "qualified PASS / FAIL", "scored ticks (arm A)"]}
@@ -67,12 +78,12 @@ export default function DeskRecordPage() {
         ) : <NotAvailable refusals={refusalsFor(desk, "coverage")} />}
       </Section>
 
-      <Section title="Qualification census: why no game qualifies" asOf={CENSUS.asOf} source={CENSUS_SRC}
+      <Section id="census" title="Qualification census: why no game qualifies" asOf={CENSUS.asOf} source={CENSUS_SRC}
         verdict="INSUFFICIENT">
         <CensusSummary />
       </Section>
 
-      <Section title="Ledger per night (counts only)" asOf={ledgerEnd} source={`${SRC}/paper_result/LEDGER.jsonl`}>
+      <Section id="ledger" title="Ledger per night (counts only)" asOf={ledgerEnd} source={`${SRC}/paper_result/LEDGER.jsonl`}>
         {rec ? (
           <T head={["night", "quote life s", "fills", "settled", "unsettled", "contracts", "note"]}
             rows={ledger.map((r) => [r.date, r.quote_life_s ?? "-", r.fills ?? "-",
@@ -85,7 +96,7 @@ export default function DeskRecordPage() {
         </p>
       </Section>
 
-      <Section title="Refusals in this export" asOf={desk?.date} source="webapp/public/data/desk/latest.json">
+      <Section id="refusals" title="Refusals in this export" asOf={desk?.date} source="webapp/public/data/desk/latest.json">
         <p className="px-3 pt-2 text-xs text-muted-foreground">
           A refusal is a tick, game or section the scorer declined to use, with the receipt&apos;s reason code.
           Refused rows are counted, never dropped silently.
@@ -95,7 +106,7 @@ export default function DeskRecordPage() {
         {desk && desk.refusals.length > 0 && <NotAvailable refusals={desk.refusals} />}
       </Section>
 
-      <Section title="Night receipts on GitHub" asOf={desk?.date} source={`${SRC}/nights/`}>
+      <Section id="night-receipts" title="Night receipts on GitHub" asOf={desk?.date} source={`${SRC}/nights/`}>
         <p className="px-3 pt-2 text-xs text-muted-foreground">
           A night is linked when its receipt is in the public repository; the others are named only.
         </p>

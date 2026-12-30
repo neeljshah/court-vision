@@ -27,7 +27,7 @@ function ThresholdLabel({ row, unit }: { row: BlowoutTimingThreshold; unit: stri
 
 function Eligibility({ sport }: { sport: BlowoutTimingSport }) {
   return <p className="bt-eligibility">
-    Published eligibility: <span className="mono">{sport.nGamesRaw === null ? "raw game count not published" : `${sport.nGamesRaw.toLocaleString("en-US")} raw games`}</span>,
+    Games used: <span className="mono">{sport.nGamesRaw === null ? "raw game count not published" : `${sport.nGamesRaw.toLocaleString("en-US")} raw games`}</span>,
     {" "}<span className="mono">{sport.nGamesUsable === null ? "usable game count not published" : `${sport.nGamesUsable.toLocaleString("en-US")} usable games`}</span> with at least
     {" "}<span className="mono">{sport.minTicksFloor.toLocaleString()} parseable score ticks</span>; each threshold
     needs <span className="mono">{sport.minGamesPerThreshold?.toLocaleString() || "the published floor"} decided games</span>{" "}
@@ -37,8 +37,8 @@ function Eligibility({ sport }: { sport: BlowoutTimingSport }) {
 
 function IncidencePanel({ sport }: { sport: BlowoutTimingSport }) {
   return <section className="bt-panel" aria-labelledby={`bt-incidence-${sport.sport}`}>
-    <h3 id={`bt-incidence-${sport.sport}`}>Incidence</h3>
-    <p className="bt-panel-copy">Games in which this margin became permanent, out of the eligible games for each threshold.</p>
+    <h3 id={`bt-incidence-${sport.sport}`}>How often</h3>
+    <p className="bt-panel-copy">Games with at least this margin at the last record, out of all usable games.</p>
     <p className="bt-unit-line">Margin unit: <span className="mono">{sport.unit}</span> | Clock field: <span className="mono">{sport.clockField}</span></p>
     <div className="bt-rows" role="list" aria-label={`${sportLabel(sport.sport)} incidence by threshold`}>
       {sport.thresholds.map(row => <div className={`bt-row${row.masked ? " bt-is-masked" : ""}`} key={row.threshold} role="listitem" data-masked={row.masked || undefined}>
@@ -54,8 +54,8 @@ function IncidencePanel({ sport }: { sport: BlowoutTimingSport }) {
 function TimingPanel({ sport }: { sport: BlowoutTimingSport }) {
   const domain = timingDomain(sport.thresholds);
   return <section className="bt-panel" aria-labelledby={`bt-timing-${sport.sport}`}>
-    <h3 id={`bt-timing-${sport.sport}`}>Conditional timing</h3>
-    <p className="bt-panel-copy">P25, median, and P75 of the clock only among games where the threshold became permanent.</p>
+    <h3 id={`bt-timing-${sport.sport}`}>When</h3>
+    <p className="bt-panel-copy">Only games that kept the margin to the last record. The bar holds the middle half of them; the dot is the median.</p>
     <p className="bt-unit-line">Margin unit: <span className="mono">{sport.unit}</span> | Clock field: <span className="mono">{sport.clockField}</span></p>
     <div className="bt-rows" role="list" aria-label={`${sportLabel(sport.sport)} conditional timing by threshold`}>
       {sport.thresholds.map(row => {

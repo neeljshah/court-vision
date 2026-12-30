@@ -32,7 +32,7 @@ function ModePill({ status }: { status: ProductStatus | null }) {
   // INERT/unknown read amber-neutral, never green; only an actual ENABLE reads green.
   const tone = mode === "ENABLED" ? "border-tier-a text-tier-a" : "border-warning text-warning";
   return (
-    <span className={`border px-1.5 py-px font-data text-[10px] uppercase tracking-wider ${tone}`}>
+    <span className={`border px-1.5 py-px font-data text-[11px] uppercase tracking-wider ${tone}`}>
       {label}
     </span>
   );
@@ -55,7 +55,7 @@ export function SelfImproveExplainer() {
     <Panel>
       <PanelHead title="the self-improvement loop -- built, switched off" right={isSnapshotMode ? undefined : <ModePill status={status} />} />
       <div className="p-4">
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           The system can grade its own predictions and propose a recalibration, but the
           loop is <span className="font-semibold text-foreground">measurement-only</span>:{" "}
           it is built and switched off. A change to calibration would have to pass the same
@@ -63,13 +63,13 @@ export function SelfImproveExplainer() {
         </p>
         <ol className="mt-3 flex flex-col gap-2">
           {STEPS.map((s, i) => (
-            <li key={i} className="flex gap-3 text-[11px] leading-relaxed text-muted-foreground">
+            <li key={i} className="flex gap-3 text-xs leading-relaxed text-muted-foreground">
               <span className="font-data font-semibold text-muted-foreground">{`0${i + 1}`}</span>
               <span>{s}</span>
             </li>
           ))}
         </ol>
-        <p className="mt-3 border border-warning/40 bg-warning/5 px-2.5 py-1.5 text-[11px] leading-relaxed text-muted-foreground">
+        <p className="mt-3 border border-warning/40 bg-warning/5 px-2.5 py-1.5 text-xs leading-relaxed text-muted-foreground">
           Real-money execution is default-DENY (paper mode only). The loop only ever
           improves CALIBRATION -- it can never manufacture a market edge.
         </p>

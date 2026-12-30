@@ -12,16 +12,16 @@ I turned TV footage into a map of the players I could see.
 ## What goes in and what comes out
 
 The TV camera follows the ball. Players slip out of view, and every camera cut breaks their paths. I built a
-moving pitch map from Premier League broadcasts and trained every network in it myself. My detector found 511
-of 556 people (92%) in wide shots it had not trained on, judged against boxes an AI model drew. My
-shirt-number read, one number per track, agreed with an AI reader on 212 of the 215 tracks it could read
-clearly. I ran seven full broadcasts. Tottenham 5-3 Chelsea failed my camera check, so I left it out. On the
-other six the map is on for 99.2 of their 587 minutes (17%), with at least one person placed, and never all
-22. In sampled wide shots the map had 45 of 586 outfield player sightings (8%). On frames I kept, the median
-gap between my drawn pitch and the paint was 0.16 m sideways to a line and 0.30 m at a crossing. I have not
-measured how far a player is from his true spot. Potential minutes are an upper estimate from random stills
-sorted by AI readers: the time I mapped, plus unused wide shots with at least three visible pitch markings.
-Both together are about 60% of these six broadcasts.
+moving pitch map from Premier League broadcasts and trained every network in it myself. I ran seven full
+broadcasts. Tottenham 5-3 Chelsea failed my camera check, so I left it out. On the other six the map is on for
+99.2 of their 587 minutes (17%), with at least one person placed, and never all 22. In sampled wide shots the
+map had 45 of 586 outfield player sightings (8%). My detector found 511 of 556 people (92%) in wide shots it
+had not trained on, judged against boxes an AI model drew. My shirt-number read, one number per track, agreed
+with an AI reader on 212 of the 215 tracks it could read clearly. On frames I kept, the median gap between my
+drawn pitch and the paint was 0.16 m sideways to a line and 0.30 m at a crossing. I have not measured how far
+a player is from his true spot. Potential minutes are an upper estimate from random stills sorted by AI
+readers: the time I mapped, plus unused wide shots with at least three visible pitch markings. Those markings
+do not mean my camera step would work there. Both together are about 60% of these six broadcasts.
 
 | Match | Minutes with at least one person | Potential minutes (estimate) | On the moving map | Ball marks shown | Starters named |
 |---|---|---|---|---|---|
@@ -30,8 +30,8 @@ Both together are about 60% of these six broadcasts.
 | Man City 2-1 Liverpool | 16.9 | 63 | yes | yes | 17 |
 | Chelsea 4-0 Man United | 13.5 | 55 | yes | yes | 16 |
 | Chelsea 5-0 Huddersfield | 9.5 | 55 | yes | yes | 8 |
-| Crystal Palace 0-3 Chelsea | 4.1 | 58 | no | no | no |
-| Tottenham 5-3 Chelsea | not used | - | no | no | no |
+| Crystal Palace 0-3 Chelsea | 4.1 | 58 | no | no | no names |
+| Tottenham 5-3 Chelsea | not used | - | no | no | not used |
 
 Starters named: how many of the 22 had their name on the map for 30 seconds or more in total. Substitutes are
 not counted.
@@ -54,14 +54,14 @@ The sample covers only the wide shots of live play.
 
 ## How it works
 
-| Step | How it works |
-|---|---|
-| Find the players | I look for people in the wide shots, the main camera view of live play, and box each one I find. |
-| Follow them | I link the boxes from frame to frame. One linked run is a track. It ends when I lose the person or the camera cuts. |
-| Sort the teams | I use shirt colours to tell the two clubs and, where I can, the officials apart. |
-| Work out the camera | I match the painted lines to a pitch drawing (camera calibration) and place the people on it. Where my line check fails, the map is off. Some poor fits still get through. |
-| Read the shirts | For my first read, I average shirt-number scores from up to five pictures per track. I trained the reader on shirts I drew in code. |
-| Find the ball | A separate network finds the ball. |
+| Step | How it works | Measured |
+|---|---|---|
+| Find the players | I look for people in the wide shots, the main camera view of live play, and box each one I find. | 511 of 556 people found in unseen wide shots |
+| Follow them | I link the boxes from frame to frame. One linked run is a track. It ends when I lose the person or the camera cuts. | 481 of 586 outfield player sightings had a track within 30 pixels |
+| Sort the teams | I use shirt colours to tell the two clubs and, where I can, the officials apart. | 271 of 286 club and referee labels right in my first check |
+| Work out the camera | I match painted lines to a pitch drawing (camera calibration) to place people. The map is off where my check fails. Some poor fits get through. | 82 of 90 frames on the lines, best three matches |
+| Read the shirts | For my first read, I average shirt-number scores from up to five pictures per track. I trained the reader on shirts I drew in code. | 212 of 215 clearly readable tracks read right |
+| Find the ball | A separate network finds the ball. It misses most of the balls a viewer can see. | 10 of 53 and 14 of 65 visible balls marked, on two matches |
 
 ## Results
 
@@ -108,10 +108,10 @@ frames read twice.
 | Crystal Palace 0-3 Chelsea | 38 on, 38 close, 4 off, of 80 readings |
 | Tottenham 5-3 Chelsea | 6 on, 24 close, 50 off, of 80 readings |
 
-### Did I put the player in the right part of the pitch?
+### Clear pitch zones in selected pictures: did my dot match two AI readings?
 
-On five matches I asked which zone a player stood in. Here I count cases where my dot was clear of a zone line
-and two AI readings agreed.
+On five matches I asked three questions about the same pictures, and marked areas were favoured. Here I count
+cases where my dot was clear of a zone line and two AI readings agreed.
 
 | Question | Result |
 |---|---|
@@ -157,6 +157,161 @@ I mapped six matches, for 4 to 30 minutes each. Tottenham 5-3 Chelsea is left ou
 | Crystal Palace 0-3 Chelsea | 4.1 min of 97.5 |
 
 Each match is rounded to a tenth of a minute, so the rows can differ from the total by a tenth.
+
+## Which players could I name?
+
+A row is one player named for 30 seconds or more in total. The time is how long I saw and named him, not how
+long he played, and the shares by third are shares of that time. Where I missed too much midfield play I show
+no shares. Names come from the shirt number and the public team sheet, and I did not check them separately.
+These are matches I also used for tuning.
+
+### Man United 1-6 Man City, from 30.1 of 97.0 broadcast minutes
+
+| Club | Player | Shirt | Time named (min:sec) | Own / middle / attacking third |
+|---|---|---|---|---|
+| Manchester City | David Silva | 21 | 15:40 | 29% / 52% / 20% |
+| Manchester City | Yaya Toure | 42 | 15:32 | 31% / 59% / 10% |
+| Manchester City | Gareth Barry | 18 | 14:26 | 37% / 55% / 8% |
+| Manchester City | Sergio Aguero | 16 | 7:23 | 13% / 46% / 41% |
+| Manchester City | Mario Balotelli | 45 | 6:47 | 13% / 37% / 50% |
+| Manchester City | James Milner | 7 | 4:57 | 39% / 32% / 29% |
+| Manchester City | Joleon Lescott | 6 | 4:55 | 86% / 7% / 7% |
+| Manchester City | Gael Clichy | 22 | 3:58 | 61% / 21% / 19% |
+| Manchester City | Edin Dzeko | 10 | 2:45 | 21% / 50% / 30% |
+| Manchester City | Vincent Kompany | 4 | 2:28 | 86% / 11% / 4% |
+| Manchester City | Samir Nasri | 19 | 2:20 | 18% / 51% / 31% |
+| Manchester City | Micah Richards | 2 | 1:41 | 57% / 16% / 27% |
+| Manchester United | Wayne Rooney | 10 | 14:28 | 20% / 51% / 29% |
+| Manchester United | Darren Fletcher | 24 | 13:25 | 18% / 66% / 16% |
+| Manchester United | Danny Welbeck | 19 | 8:11 | 9% / 50% / 41% |
+| Manchester United | Anderson | 8 | 7:15 | 26% / 45% / 29% |
+| Manchester United | Ashley Young | 18 | 6:56 | 29% / 46% / 25% |
+| Manchester United | Nani | 17 | 5:41 | 20% / 41% / 39% |
+| Manchester United | Chris Smalling | 12 | 4:08 | 52% / 22% / 27% |
+| Manchester United | Patrice Evra | 3 | 2:26 | 36% / 49% / 15% |
+| Manchester United | Rio Ferdinand | 5 | 2:14 | 95% / 5% / 0% |
+| Manchester United | Javier Hernandez | 14 | 1:14 | 8% / 45% / 48% |
+| Manchester United | Phil Jones | 4 | 0:49 | 36% / 37% / 27% |
+
+- Manchester City, named for under 30 seconds in total: Aleksandar Kolarov (shirt 13) 0:05, Joe Hart (shirt
+  25) 0:01.
+- Manchester United, named for under 30 seconds in total: Jonny Evans (shirt 6) 0:28.
+- Manchester United, starters I never named: David De Gea (shirt 1).
+
+### Chelsea 3-2 Arsenal, from 25.1 of 97.3 broadcast minutes
+
+| Club | Player | Shirt | Time named (min:sec) | Own / middle / attacking third |
+|---|---|---|---|---|
+| Arsenal | Matteo Guendouzi | 29 | 10:32 | 53% / 44% / 3% |
+| Arsenal | Mesut Ozil | 10 | 8:59 | 22% / 56% / 22% |
+| Arsenal | Shkodran Mustafi | 20 | 7:25 | 85% / 14% / 2% |
+| Arsenal | Nacho Monreal | 18 | 7:20 | 57% / 32% / 11% |
+| Arsenal | Granit Xhaka | 34 | 6:14 | 35% / 56% / 9% |
+| Arsenal | Alex Iwobi | 17 | 6:02 | 51% / 32% / 17% |
+| Arsenal | Henrikh Mkhitaryan | 7 | 1:32 | 25% / 31% / 44% |
+| Arsenal | Hector Bellerin | 2 | 1:07 | 57% / 26% / 17% |
+| Arsenal | Aaron Ramsey | 8 | 0:55 | 31% / 40% / 28% |
+| Arsenal | Pierre-Emerick Aubameyang | 14 | 0:44 | 16% / 55% / 29% |
+| Chelsea | Alvaro Morata | 29 | 9:31 | 3% / 25% / 72% |
+| Chelsea | Cesar Azpilicueta | 28 | 5:49 | 24% / 60% / 16% |
+| Chelsea | Willian | 22 | 5:44 | 19% / 36% / 45% |
+| Chelsea | David Luiz | 30 | 5:28 | 45% / 51% / 4% |
+| Chelsea | Eden Hazard | 10 | 1:56 | 10% / 40% / 51% |
+| Chelsea | Antonio Rudiger | 2 | 1:42 | 45% / 46% / 9% |
+| Chelsea | Marcos Alonso | 3 | 0:59 | 61% / 39% / 0% |
+| Chelsea | Ross Barkley | 8 | 0:53 | 8% / 42% / 50% |
+| Chelsea | N'Golo Kante | 7 | 0:47 | 45% / 25% / 31% |
+| Chelsea | Olivier Giroud | 18 | 0:41 | 0% / 59% / 41% |
+
+- Arsenal, named for under 30 seconds in total: Alexandre Lacazette (shirt 9) 0:13.
+- Arsenal, starters I never named: Petr Cech (shirt 1), Sokratis Papastathopoulos (shirt 5).
+- Chelsea, named for under 30 seconds in total: Mateo Kovacic (shirt 17) 0:23, Pedro (shirt 11) 0:20.
+- Chelsea, starters I never named: Kepa Arrizabalaga (shirt 1), Jorginho (shirt 5).
+
+### Man City 2-1 Liverpool, from 16.9 of 100.4 broadcast minutes
+
+| Club | Player | Shirt | Time named (min:sec) | Own / middle / attacking third |
+|---|---|---|---|---|
+| Manchester City | Bernardo Silva | 20 | 8:39 | not shown |
+| Manchester City | Fernandinho | 25 | 7:02 | not shown |
+| Manchester City | Sergio Aguero | 10 | 6:36 | not shown |
+| Manchester City | David Silva | 21 | 6:22 | not shown |
+| Manchester City | Leroy Sane | 19 | 5:34 | not shown |
+| Manchester City | Danilo | 3 | 3:02 | not shown |
+| Manchester City | Ilkay Gundogan | 8 | 2:25 | not shown |
+| Manchester City | Aymeric Laporte | 14 | 2:02 | not shown |
+| Manchester City | John Stones | 5 | 1:36 | not shown |
+| Manchester City | Raheem Sterling | 7 | 0:39 | not shown |
+| Liverpool | Jordan Henderson | 14 | 7:49 | not shown |
+| Liverpool | Sadio Mane | 10 | 6:53 | not shown |
+| Liverpool | Trent Alexander-Arnold | 66 | 4:23 | not shown |
+| Liverpool | Mohamed Salah | 11 | 3:33 | not shown |
+| Liverpool | Andy Robertson | 26 | 3:26 | not shown |
+| Liverpool | Roberto Firmino | 9 | 2:04 | not shown |
+| Liverpool | Georginio Wijnaldum | 5 | 1:37 | not shown |
+| Liverpool | Dejan Lovren | 6 | 1:06 | not shown |
+| Liverpool | Xherdan Shaqiri | 23 | 1:01 | not shown |
+| Liverpool | Fabinho | 3 | 0:30 | not shown |
+
+- Manchester City, named for under 30 seconds in total: Ederson (shirt 31) 0:20, Vincent Kompany (shirt 4)
+  0:03, Nicolas Otamendi (shirt 30) 0:03.
+- Liverpool, named for under 30 seconds in total: Daniel Sturridge (shirt 15) 0:20, Virgil van Dijk (shirt 4)
+  0:11, Alisson Becker (shirt 13) 0:04, James Milner (shirt 7) 0:02.
+
+### Chelsea 4-0 Man United, from 13.5 of 97.0 broadcast minutes
+
+| Club | Player | Shirt | Time named (min:sec) | Own / middle / attacking third |
+|---|---|---|---|---|
+| Chelsea | Nemanja Matic | 21 | 5:29 | not shown |
+| Chelsea | David Luiz | 30 | 3:18 | not shown |
+| Chelsea | Eden Hazard | 10 | 3:13 | not shown |
+| Chelsea | Cesar Azpilicueta | 28 | 2:45 | not shown |
+| Chelsea | Gary Cahill | 24 | 2:42 | not shown |
+| Chelsea | Victor Moses | 15 | 2:16 | not shown |
+| Chelsea | Diego Costa | 19 | 1:50 | not shown |
+| Chelsea | Nathaniel Chalobah | 29 | 1:29 | not shown |
+| Chelsea | Pedro | 11 | 1:06 | not shown |
+| Chelsea | Willian | 22 | 0:51 | not shown |
+| Manchester United | Marcus Rashford | 19 | 4:13 | not shown |
+| Manchester United | Antonio Valencia | 25 | 2:32 | not shown |
+| Manchester United | Paul Pogba | 6 | 2:20 | not shown |
+| Manchester United | Daley Blind | 17 | 1:47 | not shown |
+| Manchester United | Ander Herrera | 21 | 1:45 | not shown |
+| Manchester United | Marouane Fellaini | 27 | 1:44 | not shown |
+| Manchester United | Chris Smalling | 12 | 1:32 | not shown |
+| Manchester United | Jesse Lingard | 14 | 1:00 | not shown |
+| Manchester United | Juan Mata | 8 | 0:40 | not shown |
+
+- Chelsea, named for under 30 seconds in total: N'Golo Kante (shirt 7) 0:13, Michy Batshuayi (shirt 23) 0:10,
+  Marcos Alonso (shirt 3) 0:01.
+- Chelsea, starters I never named: Thibaut Courtois (shirt 13).
+- Manchester United, named for under 30 seconds in total: Zlatan Ibrahimovic (shirt 9) 0:16, Eric Bailly
+  (shirt 3) 0:09, Marcos Rojo (shirt 5) 0:05.
+- Manchester United, starters I never named: David de Gea (shirt 1).
+
+### Chelsea 5-0 Huddersfield, from 9.5 of 97.8 broadcast minutes
+
+| Club | Player | Shirt | Time named (min:sec) | Own / middle / attacking third |
+|---|---|---|---|---|
+| Huddersfield Town | Aaron Mooy | 10 | 2:28 | not shown |
+| Huddersfield Town | Christopher Schindler | 26 | 1:16 | not shown |
+| Huddersfield Town | Adama Diakhaby | 11 | 1:13 | not shown |
+| Huddersfield Town | Karlan Grant | 16 | 1:04 | not shown |
+| Huddersfield Town | Steve Mounie | 24 | 0:48 | not shown |
+| Chelsea | Eden Hazard | 10 | 2:02 | not shown |
+| Chelsea | David Luiz | 30 | 1:18 | not shown |
+| Chelsea | Willian | 22 | 1:17 | not shown |
+| Chelsea | Andreas Christensen | 27 | 0:59 | not shown |
+| Chelsea | Cesar Azpilicueta | 28 | 0:40 | not shown |
+
+- Huddersfield Town, named for under 30 seconds in total: Chris Lowe (shirt 15) 0:26, Alex Pritchard (shirt
+  21) 0:17, Isaac Mbenza (shirt 18) 0:12.
+- Huddersfield Town, starters I never named: Jonas Lossl (shirt 1), Terence Kongolo (shirt 5), Tommy Smith
+  (shirt 2), Philip Billing (shirt 8), Juninho Bacuna (shirt 7), Elias Kachunga (shirt 9).
+- Chelsea, named for under 30 seconds in total: Mateo Kovacic (shirt 17) 0:16, Ruben Loftus-Cheek (shirt 12)
+  0:13, Gonzalo Higuain (shirt 9) 0:13, Jorginho (shirt 5) 0:12, Ross Barkley (shirt 8) 0:10, Callum
+  Hudson-Odoi (shirt 20) 0:03, Marcos Alonso (shirt 3) 0:03.
+- Chelsea, starters I never named: Kepa Arrizabalaga (shirt 1), N'Golo Kante (shirt 7).
 
 ## What it does today
 
@@ -281,7 +436,7 @@ touchline and camera limits.
 - On Man City 2-1 Liverpool the ball was in midfield for 16% of its mapped ball time. I often missed it there,
   so I show no split.
 - On Man City 2-1 Liverpool, Chelsea 4-0 Man United and Chelsea 5-0 Huddersfield the middle third is too low
-  for players too. I show only total time there, for up to eight players a club.
+  for players too. I show only total time there.
 - The average positions leave out players named for under 30 seconds.
 
 ### Teams

@@ -1,4 +1,8 @@
-# Feature Inventory — All Signals in the Stack
+# Feature Inventory — What Was Built for the NBA Models
+
+> **Status:** NBA feature page of spring 2026, partly updated 2026-07-15, corrected 2026-12-30. A list of what was built or planned, not of what helps. The column-level catalog and the 60 tested signals are in [signal-inventory.md](../signal-inventory.md).
+
+**On this page:** [Summary](#summary) - [Class 1: API Box-Score Features](#class-1-api-box-score-features) - [Class 2: API Derived Features](#class-2-api-derived-features) - [Class 3: CV Spatial Features](#class-3-cv-spatial-features) - [Class 4: CV Temporal Features](#class-4-cv-temporal-features) - [Class 5: CV Biomechanical Features](#class-5-cv-biomechanical-features) - [Class 6: Market Microstructure Features](#class-6-market-microstructure-features) - [Class 7: Sentiment / NLP Features](#class-7-sentiment--nlp-features) - [How the Prop Feature Stack Is Built (and what the gate rejected)](#how-the-prop-feature-stack-is-built-and-what-the-gate-rejected) - [Feature Lineage and Timestamping](#feature-lineage-and-timestamping)
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
@@ -18,7 +22,8 @@
 | Market microstructure | Pinnacle no-vig line, line velocity, steam flag, public% | ~6 | Partial |
 | Sentiment / NLP | Injury severity, beat reporter credibility, lineup freshness | ~5 | Partial |
 
-**Total wired features:** ~50 (API + CV temporal). **Partial/planned:** ~27.
+**By these rounded counts:** about 44 wired (API and CV temporal) and about 25 partial or not deployed. Earlier text said 50 and 27, which
+does not add up to the table. "Wired" CV columns are filled only for games that went through the paused video pipeline.
 
 ---
 
@@ -49,7 +54,7 @@ Computed by `src/features/feature_engineering.py` *(private repository)* — `ad
 | `home_pts_avg` | Home/away split — points | Home games only |
 | `b2b_flag` | Back-to-back game indicator | — |
 
-**SHAP note:** Team total and pace collectively contribute ~38% of SHAP mass on the pts model. Per-game season averages contribute ~20%. Individual rolling windows add marginal predictive power above the 10-game window.
+**Importance note:** a development run gave team total and pace about 38% of the points model's importance (SHAP), and season averages about 20%. No saved file backs these shares.
 
 ---
 
@@ -79,7 +84,7 @@ Computed from combinations of NBA API data and external sources.
 
 Source: `src/pipeline/unified_pipeline.py` → `src/features/feature_engineering.py`.
 
-These features come from the earlier basketball video pipeline (paused since 2026-09-17). They carry about zero measured weight (SHAP ~0) in the production models.
+These features come from the earlier basketball video pipeline (paused since 2026-09-17). No gain from them has been measured ([KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md)). The code works in feet; the metres in this table are from the first design.
 
 | Feature | Description | Unit | Status |
 |---------|-------------|------|--------|
@@ -87,7 +92,7 @@ These features come from the earlier basketball video pipeline (paused since 202
 | `spacing_score` | Convex hull area of 4 off-ball offensive players | m² | BUILT |
 | `legs_fatigue` | Cumulative running distance, last 6 min, exp-decayed | m × decay | BUILT |
 | `nearest_opponent` | Distance to nearest opponent (any time) | Meters | BUILT |
-| `handler_isolation` | Distance from ball-handler to nearest teammate | Meters | BUILT |
+| `handler_isolation` | Distance from ball-handler to nearest opponent | Meters | BUILT |
 | `contest_pct` | Fraction of possession frames with defender within 2m | 0–1 | BUILT |
 | `closeout_speed` | Defender velocity toward shooter at catch | m/s | Planned |
 | `paint_density` | Players within paint polygon per frame | Count | Planned |
@@ -96,9 +101,9 @@ These features come from the earlier basketball video pipeline (paused since 202
 | `off_ball_movement` | Total off-ball player distance per possession | Meters | Planned |
 | `shot_release_angle` | Angle of ball trajectory at release | Degrees | Planned |
 
-**SHAP contribution (combined CV spatial):** about 0 in the production models. An earlier version of this page gave a large SHAP share and an R² gain from a small development sample; neither is a current result.
+**Importance (combined CV spatial):** no reading. No video data was present when the production models were trained. An earlier version of this page gave a large SHAP share and an R² gain from a small development sample; neither is a current result.
 
-**Current state (2026-07-15):** `data/output/cv_lift_report.json` reports `has_cv_data: false` — zero games currently have CV features in use for production predictions (confirmed at `src/prediction/prop_pergame.py:204`, SHAP ~= 0.0). The 29-game figure (9 CLEAN + 20 PARTIAL of 75 attempted) is a historical artifact from earlier development, not the current deployment status. CV infrastructure is present but not active; bootstrap CIs on defender_distance/spacing_score from that earlier corpus were wide enough on tail markets to overlap zero at 95%. Retrain at N=80 CLEAN games before reconsidering deployment.
+**Current state (2026-07-15):** `data/output/cv_lift_report.json` reports `has_cv_data: false` — zero games currently have CV features in use for production predictions. The 29-game figure (9 CLEAN + 20 PARTIAL of 75 attempted) is a historical artifact from earlier development, not the current deployment status. On that small sample the 95% intervals for defender distance and spacing included zero in the tail markets. A retrain at 80 complete games was planned and did not run.
 
 ---
 
@@ -169,7 +174,7 @@ These features enter the pipeline as bet-selector filters rather than model inpu
 The prop feature vector is assembled in order by
 `src/prediction/prop_pergame.py::feature_columns()`. The *served* root/q50 model
 artifacts slice the first **85 columns**; the full enumerated surface grows past
-**~190 columns** once every wired block and the iter-wave additions are counted.
+**~190 columns** once every wired block and later addition is counted.
 The order is load-bearing - artifacts are sliced positionally, so a re-order is a
 silent train/inference parity bug (see the `_BBREF_REORDER_FIX` note below).
 
@@ -185,15 +190,15 @@ silent train/inference parity bug (see the `_BBREF_REORDER_FIX` note below).
 | BBRef advanced | `bbref_{key}` (base) | Basketball-Reference advanced |
 | Contracts / ratios | `contract_{key}`, ratio keys | motivation + derived ratios |
 | BBRef extra | `bbref_{orb_pct, drb_pct, trb_pct, bpm, ws}` | slots 80-84 (legacy) / 85-89 (fix) |
-| Defender matchup | `_DMATCH_KEYS` (7) | wave-2b matchup context |
-| Player profile | `_PROF_KEYS` (12) | wave-2b archetype/profile |
+| Defender matchup | `_DMATCH_KEYS` (7) | matchup context |
+| Player profile | `_PROF_KEYS` (12) | archetype/profile |
 
 ### Leak-free walk-forward verdicts per candidate block
 
 Most feature ideas are **rejected** by the walk-forward gate - the gate is built
 to refute, and a recorded reject is a success, not a failure. The blocks below are
 present in the code as infrastructure but **disabled** because they regressed on
-walk-forward (all values from the `prop_pergame.py` cycle comments):
+walk-forward (values are from comments in `prop_pergame.py`, private repository; the runs were not saved as public files):
 
 | Candidate block | Verdict | Evidence |
 |-----------------|---------|----------|
@@ -203,7 +208,7 @@ walk-forward (all values from the `prop_pergame.py` cycle comments):
 | PTS `log1p` transform | **REJECT** | Per-fold MAE sign-flipped (-0.021..+0.027); `sqrt`+Huber shipped instead |
 | FG3M Huber-on-`log1p` | **SHIP** | Only the 6 log1p stats tested; FG3M cleanly 4/4 folds |
 | REB LGB-q50 backend | **SHIP** | XGB-q50 was 3/4 folds (failed dual gate); LGB-q50 4/4 + -0.0051 single-split MAE |
-| CV spatial features (all) | **DEFER** | SHAP ~= 0.0 in production today (`cv_lift_report.json: has_cv_data: false`); plumbing complete, lift unproven until the 80-CLEAN-game retrain |
+| CV spatial features (all) | **DEFER** | No video data in production (`cv_lift_report.json: has_cv_data: false`); the retrain that was to test them did not run |
 
 The pattern is the discipline: a single good fold, or a single-split MAE win, is
 treated as a selection artifact until **all** walk-forward folds agree. The
@@ -213,25 +218,25 @@ of the same gate — see [`../ML_MODELS.md`](../ML_MODELS.md) "How the Prop Mode
 Work" for the modeling side.
 
 > **Honesty rail.** Feature work here improves *accuracy/calibration*, never a
-> demonstrated $ edge. The CV-spatial "moat" is wired in as a future thesis with
-> complete plumbing and **zero measured predictive value today** (SHAP ~= 0). Do
-> not represent it as a current advantage.
+> demonstrated $ edge. The CV-spatial features are an untested idea with working
+> code and **no measured predictive value**.
 
 ---
 
 ## Feature Lineage and Timestamping
 
-Every feature in the store is stamped with its ingestion time. The walk-forward harness uses this timestamp to reconstruct "what was known at tip-off" for any game in the training set:
+The design stamps each feature with its ingestion time, so that the walk-forward harness can rebuild "what was known at tip-off":
 
 ```python
 feature_store.get_features(game_id, as_of=tipoff_timestamp)
 ```
 
-This prevents any future-game information from leaking into training features — the single most common source of inflated backtest results in sports analytics.
+This guards against future information in training features, a common cause of inflated backtests. It guards only what is stamped: the project
+still found leaks of its own ([how I found the errors](../evidence/retraction-story.md)).
 
 ---
 
-*See [model-registry.md](model-registry.md) for which models use which feature classes. See [cv-pipeline.md](../architecture/cv-pipeline.md) for how CV features are computed. The competitive context of each feature class is in the internal edge-taxonomy corpus (local-only).*
+*See [model-registry.md](model-registry.md) for which models use which feature classes. See [cv-pipeline.md](../architecture/cv-pipeline.md) for how CV features are computed.*
 
 
 ---

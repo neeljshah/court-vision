@@ -7,12 +7,21 @@ import { FIGURES } from "@/lib/figures";
 export const DELTA_HEADER = "model minus market (95% CI); positive = model worse";
 export const CELL_FLOOR = FIGURES.forward_cell_floor_games.value;
 
+/** Files scored on the tick corpus that later failed the join-integrity check (RECEIPTS.md; EVIDENCE.md, section B). */
+export const onFailedCorpus = (src: string) => /last_run_ingame_(mlb|soccer)\.json$/.test(src);
+export const FAILED_CORPUS = "a set of recorded ticks that later failed the project's join-integrity check, and they were not re-run on the repaired set";
+
 const fmt = (v: number) => (v >= 0 ? "+" : "") + v.toFixed(4);
 
-/** "x [lo, hi]" (market minus model) -> "+d [+lo, +hi]" (model minus market); anything else as is. */
-export function modelMinusMarketCell(deltaCi: string): string {
+/** "x [lo, hi]" (market minus model) as numbers, model minus market; null for anything else. */
+export function parseDelta(deltaCi: string) {
   const m = /^\s*(-?[\d.]+)\s*\[\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\]\s*$/.exec(deltaCi);
-  const d = m ? modelMinusMarket(Number(m[1]), [Number(m[2]), Number(m[3])]) : null;
+  return m ? modelMinusMarket(Number(m[1]), [Number(m[2]), Number(m[3])]) : null;
+}
+
+/** The same as text, "+d [+lo, +hi]"; a cell that is not a number and its interval stays as is. */
+export function modelMinusMarketCell(deltaCi: string): string {
+  const d = parseDelta(deltaCi);
   return d ? `${fmt(d.delta)} [${fmt(d.ci[0])}, ${fmt(d.ci[1])}]` : deltaCi;
 }
 

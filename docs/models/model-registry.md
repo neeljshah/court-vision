@@ -1,6 +1,33 @@
-# Model Registry — 56 Models, What Each Does and Its Status
+# Model Registry — 56 Named NBA Models and Their Status
 
-*56 models organized by data-requirement tier, with current performance metrics. (No fixed platform-wide model count — see `.planning/CANONICAL_VALUES.md`; this is the tally of models named in this doc's tiers below.)*
+> **Status:** NBA model list of spring 2026, corrected 2026-12-30. Kept as a record of what was built, stubbed or planned. Of the 56 names, 24 were trained and in use at the time; the video, news and sequence tiers were never finished.
+
+**On this page:** [Architecture](#architecture) - [Tier 1 — NBA API Only (13 models, SHIPPED)](#tier-1--nba-api-only-13-models-shipped) - [Tier 2 — Shot Chart Data (5 models, SHIPPED)](#tier-2--shot-chart-data-5-models-shipped) - [Tier 2B — Lifecycle + Betting Signals (6 models, SHIPPED)](#tier-2b--lifecycle--betting-signals-6-models-shipped) - [Tier 3 — 20+ CV Games (10 models, RETRAIN AT 80 GAMES)](#tier-3--20-cv-games-10-models-retrain-at-80-games) - [Tier 4 — 50+ CV Games (8 models, RETRAIN AT 80 GAMES)](#tier-4--50-cv-games-8-models-retrain-at-80-games) - [Tier 5 — NLP / Feedback Loop (7 models, PHASE 9)](#tier-5--nlp--feedback-loop-7-models-phase-9) - [Tier 6 — 200+ CV Games (7 models, PHASE 33)](#tier-6--200-cv-games-7-models-phase-33) - [Artifact Inventory - files on disk, by role](#artifact-inventory---files-on-disk-by-role) - [Model Serving](#model-serving)
+
+*Grouped by the data each needs. 56 is the number of names on this page, not of models in use. The model files and code are in the private repository.*
+
+**What stands today:** the player-stat errors in [JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md) section 3. The win-probability run below has a saved result
+file, but its combined figures are optimistic, for the reason given under the table. R² and ECE values in
+the tier tables are development figures with no saved result file.
+
+### The win-probability model, fold by fold
+
+Five base models train on earlier games. They are then combined with weights fitted on the games being scored. Lower Brier is better.
+
+| Fold | Games trained on | Games scored | Winner picked, combined (optimistic) | Brier, combined (optimistic) | XGBoost | LightGBM | Logistic | Neural net | Naive Bayes |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 982 | 491 | 0.737 | 0.1861 | 0.1888 | 0.1883 | 0.2342 | 0.2174 | 0.3588 |
+| 3 | 1,473 | 491 | 0.676 | 0.2049 | 0.2176 | 0.2165 | 0.2131 | 0.2161 | 0.3070 |
+| 4 | 1,964 | 491 | 0.715 | 0.1880 | 0.1977 | 0.1929 | 0.2020 | 0.1940 | 0.2674 |
+| **Mean** | | | **0.709** | **0.1930** | | | | | |
+
+**Read the combined column as optimistic.** The five base models train on earlier games only, but the weights that combine
+them are fitted on the same 491 games the fold is scored on, and XGBoost and LightGBM also stop training on those games. A lower
+combined score than each single model is therefore expected from the fit; it is not evidence that combining helps on new games.
+No separate test games were kept. The [model card](../evidence/model_cards/nba_winprob_nnls_stack.md) says the same about the weights.
+
+Source: [winprob_walk_forward_results.json](../../results/winprob_walk_forward_results.json). The file holds no market price. The comparison with the
+close uses another model, a rating system, and is in [scoreboard.md](../scoreboard.md).
 
 ---
 
@@ -24,13 +51,13 @@ The 56 models are organized into 6 data-requirement tiers. Tier determines when 
 
 ## Tier 1 — NBA API Only (13 models, SHIPPED)
 
-The foundational layer. Trained on 6+ seasons of NBA API data. These are the models that established the baseline before any CV data was available.
+Trained on NBA API data only.
 
 | Model | Target | R² | MAE | ECE | Notes |
 |-------|--------|-----|-----|-----|-------|
-| pts_prop | Points O/U | 0.41 (holdout) | 4.12 | 0.021 | Primary betting model |
+| pts_prop | Points O/U | 0.41 (holdout) | 4.12 | 0.021 | Largest sample |
 | reb_prop | Rebounds O/U | 0.40 | 2.1 | 0.028 | Solid; reb is noisier than pts |
-| ast_prop | Assists O/U | 0.46 | 1.7 | 0.024 | Strong signal |
+| ast_prop | Assists O/U | 0.46 | 1.7 | 0.024 | |
 | fg3m_prop | 3PM O/U | 0.28 | 1.0 | 0.035 | 3PM has high variance |
 | tov_prop | Turnovers O/U | 0.25 | 1.1 | 0.041 | Moderate signal |
 | blk_prop | Blocks O/U | 0.18 | 0.6 | 0.056 | Low R²; rare event |
@@ -44,7 +71,7 @@ The foundational layer. Trained on 6+ seasons of NBA API data. These are the mod
 
 **These are older development figures, not the current holdout.** The audited production-model holdout (20,354 player-games) is MAE PTS 4.83, REB 1.92, AST 1.39, FG3M 0.89, STL 0.71, BLK 0.44, TOV 0.89; see [JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md) section 3.
 
-**Stl note:** R²=0.09 is not a data problem — it's a target-noise problem. Steals are Poisson-distributed with mean < 1 per game. The zero-inflated specification is required, not more data. Model ships because the Monte Carlo needs a distribution, not because it's predictive. Do not bet stl markets until a proper zero-inflated model is validated.
+**Steals note:** the low R² (0.09) is expected for a count that averages under one a game: most of the variation is chance. The model is kept because the simulator needs a distribution for steals, not because it predicts them well.
 
 ---
 
@@ -77,11 +104,10 @@ Trained but not yet generating standalone betting signal at volume. They filter 
 
 ## Tier 3 — 20+ CV Games (10 models, RETRAIN AT 80 GAMES)
 
-These models incorporate CV spatial features. Trained on the current CV corpus (7 full-feature / 85 tracked games; `docs/CLAUDE-state.md`, private repository); R² values below are on this limited sample. All will be retrained when the 80-CLEAN-game gate completes.
+These models were meant to add features from video. Seven games had complete video features, out of about 85 tracked (June 2026), which is too few to
+judge anything. The planned retrain at 80 games did not run: the pipeline has been paused since 2026-09-17. The R² columns are development figures and targets.
 
-**Target after retrain:** pts R² ≥ 0.55.
-
-| Model | Target | Current R² | Target R² | Key CV features |
+| Model | Target | R² noted then | Target R² | Key CV features |
 |-------|--------|------------|-----------|----------------|
 | pts_cv | Points (with spatial) | 0.47* | ≥ 0.55 | defender_distance, spacing_score |
 | reb_cv | Rebounds (with spatial) | 0.40* | ≥ 0.48 | paint_density, off-ball movement |
@@ -94,7 +120,7 @@ These models incorporate CV spatial features. Trained on the current CV corpus (
 | catch_shoot_3p | C&S 3P% | — | — | catch_shoot_flag |
 | fatigue_decay | Performance vs legs_fatigue | — | — | legs_fatigue |
 
-*Reflects the current CV corpus (7 full-feature / 85 tracked games; `docs/CLAUDE-state.md`, private repository); upper bound of current CV contribution.
+*Same small sample. Rebounds, assists and threes equal the values without video in Tier 1; points differ (0.47 against 0.41), on a sample too small to read.
 
 **No Tier 3–4 model is added to live sizing until a CV A/B test confirms Δ R² ≥ +0.05 on holdout.**
 
@@ -143,7 +169,7 @@ Trained stubs requiring larger CV sample for meaningful training.
 | spatial_sequence | Spatial-temporal possession sequence | STGNN |
 | fatigue_sequence | Player fatigue trajectory | LSTM on running distance |
 
-These require 200+ CV games for meaningful LSTM sequence training. Code is scaffolded (`data/models/live_win_prob_lstm.pt` is a placeholder). Training begins after the 80-game run completes and Tier 3–4 models are validated.
+These require 200+ CV games for meaningful LSTM sequence training. Code is scaffolded (`data/models/live_win_prob_lstm.pt` is a placeholder). None has been trained.
 
 ---
 
@@ -164,7 +190,7 @@ metrics). The load-bearing artifacts the serving graph actually reads:
 | Over/under win-prob calib | `calibration_win_{stat}.joblib` | `CalibrationLayer.train_win_prob()` | `CalibrationLayer.win_prob()` |
 | Cohort calibrator | `cohort_calibrator.pkl` | `train_cohort_calibration()` | `_get_cohort_calibrator()` |
 | Segment Platt | `segment_calibrator.pkl` | `SegmentCalibrator.save()` | `SegmentCalibrator.calibrate()` |
-| Edge isotonic | `edge_isotonic_*.joblib` (per-stat, iter-34) | edge calibration | `betting_edge` |
+| Edge isotonic | `edge_isotonic_*.joblib` (per stat) | edge calibration | `betting_edge` |
 | Quarantine state | `quarantine_state.json` | monitoring loop | `stack_predict()` |
 | xFG | `xfg_v1.pkl`, `xfg_cv_stack.pkl` (CV-gated) | xFG trainer | shot-prob endpoint |
 | OOF predictions | `data/cache/pregame_oof.parquet` (byte-identical to calibration frame) | walk-forward | MAE verification |
@@ -177,10 +203,8 @@ metrics). The load-bearing artifacts the serving graph actually reads:
   fully populated. Until then, calibration runs largely as identity passthrough
   and Kelly assumes a diagonal (independent-bet) covariance.
 - The `live_win_prob_lstm.pt` (Tier 6) is a **placeholder**, not a trained model.
-- Tier 3-5 R^2 values are on the current CV corpus (7 full-feature / 85 tracked
-  games; `docs/CLAUDE-state.md`, private repository) and CV features carry **SHAP ~= 0** in
-  production. They retrain at the 80-CLEAN gate;
-  none enters live sizing until a CV A/B confirms delta R^2 >= +0.05 on holdout.
+- Tier 3 R^2 values come from the small video sample described above, and no gain
+  from video features has been measured.
 
 > **Honesty rail.** Registry counts and R^2 values are model-quality / calibration
 > metrics. They are not edge or ROI claims, and several headline figures (the
@@ -194,7 +218,7 @@ metrics). The load-bearing artifacts the serving graph actually reads:
 
 All Tier 1–2B models are registered in `data/models/model_registry.json` and served via `api/main.py` *(private repository)*.
 
-**API endpoints:**
+**API endpoints** (private service; the public site has no server behind it):
 - `POST /predict/player-props` — batch prediction for a slate
 - `GET /predict/win-probability` — game win probability
 - `GET /predict/game-total` — over/under for game

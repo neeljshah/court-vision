@@ -57,7 +57,7 @@ export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
   const count = (prefix: string) => rows.filter((r) => r.verdict.startsWith(prefix)).length;
   return (
     <section aria-labelledby="scoreboard-h" className="mt-10">
-      <h2 id="scoreboard-h" className="microlabel">In-game scoreboard: model minus market</h2>
+      <h2 id="scoreboard-h" className="scroll-mt-20 microlabel">In-game scoreboard: model minus market</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground" data-testid="scoreboard-reading">
         How to read it: {count("UNDERPOWERED")} of {rows.length} rows have too few games for a verdict,{" "}
         {count("MARKET_SHARPER")} favours the market, and {count("MODEL_SHARPER")} favour the model on small

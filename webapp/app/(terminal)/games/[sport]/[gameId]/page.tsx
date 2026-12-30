@@ -1,3 +1,5 @@
+import { loadBoard } from "@/components/games_depth/boardTables.server";
+import { fmtPct } from "@/lib/utils";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Suspense } from "react";
@@ -57,6 +59,9 @@ export default async function GamePage({
   const g = slateGame(params.sport, params.gameId);
   const matchup = g?.home && g?.away ? `${g.away} @ ${g.home}` : null;
   const capturedAt = isSnapshotMode ? (await readManifest())?.generated_at?.slice(0, 10) ?? null : null;
+  const row = capturedAt ? loadBoard(params.sport).rows.find((r) => r.id === params.gameId && r.model.home !== null) : undefined;
+  const chances = row ? ([[row.home, row.model.home], ["draw", row.model.draw], [row.away, row.model.away]] as const)
+    .flatMap(([name, p]) => (p === null ? [] : [`${name} ${fmtPct(p, false)}`])).join(", ") : null;
   return (
     <Suspense
       fallback={
@@ -65,6 +70,12 @@ export default async function GamePage({
           <p className="text-xs text-muted-foreground">
             {capturedAt ? `Archived on ${capturedAt} and not updated. ` : ""}Loading the forecast and market prices.
           </p>
+          {chances ? (
+            <p className="text-sm text-foreground">
+              The model&apos;s chances before the start: {chances}. {row?.shared ? "Another game has the same numbers, so read them as no information. " : ""}Paper
+              only: nothing was traded on this game.
+            </p>
+          ) : null}
         </div>
       }
     >

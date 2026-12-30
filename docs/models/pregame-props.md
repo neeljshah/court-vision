@@ -1,11 +1,15 @@
 # Pregame Player-Prop Models — Cross-Sport Pricing Chain
 
+> **Status:** current method page for the private code, written 2026-07 and checked 2026-12-30. NBA errors on the holdout: points 4.83, rebounds 1.92, assists 1.39, threes 0.89 ([JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md) section 3). No player model here is claimed to be better than the market.
+
+**On this page:** [NBA — the deepest prop chain](#nba--the-deepest-prop-chain) - [Soccer — Poisson/NegBinom prop engine](#soccer--poissonnegbinom-prop-engine) - [MLB — rate x exposure prop engine](#mlb--rate-x-exposure-prop-engine) - [Cross-sport pattern summary](#cross-sport-pattern-summary) - [Related](#related)
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
 Player-prop pricing follows the same shape in every sport: a **rate** (per-possession,
 per-plate-appearance, per-90-minutes) times an **exposure estimate** (minutes, batters
 faced, expected playing time) produces a mean, a **dispersion model** turns that mean into a
-full count distribution, and a **calibration layer** maps model output to a trustworthy
+full count distribution, and a **calibration layer** maps model output to a calibrated
 `P(over)`. This page is the cross-sport index; the NBA chain is the deepest and is described
 first in full, followed by the sport-specific variants.
 
@@ -101,15 +105,15 @@ Negative-Binomial when a `dispersion` parameter is supplied (see below). `p_over
 player/stat degrades to `status: "unknown"` rather than fabricating a number.
 
 **`dispersion.py`** is the soccer-specific dispersion calibrator: it estimates a per-stat
-overdispersion ratio `phi = variance/mean` from real data (shots ~1.35, shots-on-target
-~1.25, fouls ~1.20, via a `_PRIOR_PHI` table), converts to a row-specific Negative-Binomial
+overdispersion ratio `phi = variance/mean` from data where there is enough, and otherwise uses set starting
+values (shots ~1.35, shots-on-target ~1.25, fouls ~1.20, in a `_PRIOR_PHI` table), converts to a row-specific Negative-Binomial
 size parameter `r = lambda/(phi-1)`, and is the mechanism that prevents Poisson's
 under-dispersion from fabricating false tail confidence on prop markets.
 
 **`prop_recal.py`** performs per-stat isotonic recalibration (with a pure-Python PAVA
 fallback if scikit-learn is unavailable), requiring a 150-pair minimum sample per stat or
 falling back to identity — explicitly flagged in the code as "THIN" given the current corpus
-size (~24 World Cup matches at time of writing).
+size (about 24 World Cup matches).
 
 **`prop_settle.py`** grades a settled prop against realized ESPN per-player stats, with a
 specific correctness fix worth noting: it distinguishes a *genuine* zero from a *missing*
@@ -132,7 +136,7 @@ Poisson by default or Negative-Binomial when a dispersion `r` is supplied. Like 
 engine, it degrades to `status: "unknown"` rather than raising or fabricating.
 
 **Evaluation gates specific to MLB props:**
-- **`props_eval_gate_mlb.py`** ("Lane 3") — a leak-free per-opportunity evaluator for
+- **`props_eval_gate_mlb.py`** — a leak-free per-opportunity evaluator for
   starting-pitcher strikeouts/hits/walks: a walk-forward exponentially-weighted rate times
   expected-batters-faced projection, scored by CRPS and pinball loss against two baselines
   (season mean, league average) across three independent corpora (a fit corpus and two
@@ -140,7 +144,7 @@ engine, it degrades to `status: "unknown"` rather than raising or fabricating.
   (the conservative worst-of-two rule) with a minimum-30-observations floor per holdout. No
   historical prop market line exists on disk for MLB props, so this is explicitly labeled
   "calibration-vs-outcome only" — there is no close to compare against.
-- **`props_eval_shootout2_mlb.py`** ("Lane 4") — a four-way baseline shootout (season mean,
+- **`props_eval_shootout2_mlb.py`** — a four-way baseline shootout (season mean,
   league-shrunk, exponentially-weighted, prior-season) to determine which naive baseline is
   actually hardest to beat; the standing baseline is only replaced if one family wins both
   holdouts independently, otherwise `season_mean` remains standing "by parsimony" — a

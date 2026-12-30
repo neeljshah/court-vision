@@ -2,6 +2,9 @@
 
 Neel Shah, CourtVision. Operations readout; paper only. Drafted 2026-10-20.
 
+> **Status (2026-12-30): current for its window, 2026-09-24 to 2026-10-16.** Later nights are not in it. Labels such as S542 are
+> task numbers; each is explained where it first matters.
+
 **Summary.** How far behind the game does our in-play state capture run? From 20 committed nightly
 latency ledgers (2026-09-24 to 2026-10-16) I report receipt minus the official play clock, as
 nightly quantiles summarised across nights, and the share of events where the venue book moved
@@ -17,18 +20,20 @@ which a reader can re-run without the private engine (section 7).
 ## 1. The question
 
 When the desk prices a live game, how old is the state it is pricing from, and how does that age
-compare with the 15 s receipt-age split that the sealed S542 staleness backstop is read out at?
+compare with the 15-second receipt-age check? That check is the point at which the desk's fallback for old
+prices is read out (its sealed test is task S542): a state received more than 15 seconds after the price we hold counts as
+stale. Section 2 has the exact definition.
 
 ## 2. Data
 
-- **Nightly latency ledgers (S663, schema `s663_latency_ledger_v1`).**
+- **Nightly latency ledgers** (task S663, schema `s663_latency_ledger_v1`).
   `docs/evidence/forward/latency/*_latency_ledger.json`, one per night. The script reads all tracked
   ledgers (Table 1 header, appendix). Each ledger
   stores, per game and pooled per sport, quantiles of receipt minus play clock on a 0.5 s bin grid,
   counts of events, a book-moved-first numerator and denominator, and its own per-game floor flag.
   Ledgers store quantiles, not raw lags, so a true pooled quantile across nights cannot be rebuilt.
   Table 1 therefore gives the spread (min / median / max) of the nightly quantiles.
-- **S542 arm M2 read-outs.** `docs/evidence/forward/model2/m2/2026-*.json`. Each live cell counts
+- **Read-outs of the fallback for old prices** (task S542, arm M2). `docs/evidence/forward/model2/m2/2026-*.json`. Each live cell counts
   ticks by our receipt age (state receipt minus the receipt of the book we used), split at
   `fresh <= 15 s < stale` (the `age_label` field of every read-out). Table 3 sums the `live`,
   `segment = all` cells.

@@ -1,17 +1,20 @@
 # 07 - Run and Monitor Without Claude
 
+> **Status (2026-12-30): the operator runbook of the private stack, mid-2026.** The commands were not rerun for this page, and
+> whether every service runs today was not checked. What ran in October is in the [paper desk record](../PAPER_DESK_RECORD.md).
+
 > **Repository layout note.** The scripts, supervisor and services on this page are in the private
 > repository, so none of these commands run on a public clone. What does run is in
 > [REPRODUCE.md](../../REPRODUCE.md).
 
 This is the operator runbook. It assumes you have already cloned the private repo and
-installed the `basketball_ai` conda environment. Once those are done, you do not
-need Claude -- you need two PowerShell commands.
+installed the `basketball_ai` conda environment. After that, daily use is two PowerShell
+commands; no AI assistant takes part while the stack runs.
 
 Everything here is **paper / units only**. No dollar amounts appear anywhere in
 the stack; the self-improve loop is measurement-only until a human deliberately
 enables it; and real-money mode is default-DENY with a separate, signed-token
-gate. Those rails are not preferences -- they are hard-coded into every daemon.
+gate.
 
 ---
 
@@ -55,7 +58,7 @@ so the next `.\go.ps1` re-arms without another human decision.
 
 `boot.ps1` (called by `go.ps1`) runs two phases before any service starts:
 
-### Phase 1: M10 governance preflight
+### Phase 1: governance preflight
 
 ```
 python -m governance.run_governance
@@ -139,17 +142,17 @@ This is the first page to open when you want to know what is happening.
   that has gone quiet shows as stale-red, never as a fabricated green.
 - **SchedulerFreshnessPanel** -- per-sport last-update age for the prediction
   producer (`m1_producer`, cadence 10 min NBA / 15 min MLB / 20 min soccer).
-- **Self-improve ratchet status** -- a banner explains the READY-but-INERT state
+- **Recalibration status** -- a banner says whether the switch file exists
   (the `PIPELINE_ENABLED` sentinel controls this; see section 4).
 - **SelfImprovePanel + RatchetPanel** -- cycle timeline (cold-start /
   hold / ship verdicts from `data\frontend\improve_ledger.jsonl`), the FSM state,
   and n_promoted (real version promotions only, a different count from ship verdicts).
-- **ParityGrid** -- 4-sport cross-sport completeness grid (GREEN = the honest,
-  proven finding that the kernel adapts correctly across NBA/MLB/soccer/tennis).
+- **ParityGrid** -- which parts of each sport's adapter exist and pass their checks (GREEN = no
+  broken cell for NBA/MLB/soccer/tennis; it says nothing about forecast quality).
 - **GateMatrix** -- per-sport, per-direction, in-game calibration gate verdicts.
-  The meta-finding: generic in-game micro-state REJECTS across all four sports.
-  A REJECT is a success -- it means the live market already prices that
-  information.
+  Small in-game state features were rejected in all four sports: they did not improve the
+  forecast in these tests. One possible reason is that the score already carries the information;
+  that was not isolated.
 - **GateLedgerPanel** -- every signal ever run through the leak-free gate, with
   its verdict (SHIP / HOLD / REJECT / INSUFFICIENT_DATA).
 - **BacklogPanel** -- ranked measurement backlog (what gets validated next).
@@ -158,7 +161,7 @@ This is the first page to open when you want to know what is happening.
 
 `webapp/app/(terminal)/models/page.tsx`
 
-This page tells the improvement story:
+This page shows the recalibration record:
 
 - **ModelsRunningTable** -- live services + the gateway face catalog
   (`/api/catalog`), showing each contracted API face (prediction / execution /
@@ -173,7 +176,7 @@ This page tells the improvement story:
 - **CycleNarrativePanel** -- prose summary of ratchet convergence across recent
   cycles.
 - **Clv2ndCorpusPanel** -- shows `REPLICATION_PENDING` until real closing prices
-  populate a second CLV corpus. This is honest: vs_close is UNPROVEN where no
+  populate a second CLV corpus. `vs_close` stays UNPROVEN where no
   liquid in-play prices exist.
 - **GateLedgerPanel** -- full gate-verdict ledger (same panel as /system).
 
@@ -188,10 +191,10 @@ calibration map when a candidate passes all five eval-gate criteria. Without the
 sentinel the loop runs, scores settled games, and appends INSUFFICIENT_DATA
 verdicts to the ledger -- but never ships anything and never flips any flag.
 
-**Current state:** READY but INERT. The sentinel was created by `go.ps1` when you
-first ran it, so the ratchet is armed and measuring. The key gate is the
-`pipeline_enabled()` check inside `scripts/platformkit/improve/selfimprove_runner.py`,
-which reads only the filesystem -- it cannot be tricked by an environment variable.
+**State:** armed after the first start. `go.ps1` creates the switch file, so the loop may accept a candidate that passes
+every gate; it otherwise only measures. Older pages call this "READY but INERT", which fits only a machine where `go.ps1` has
+not run. The check is `pipeline_enabled()` inside `scripts/platformkit/improve/selfimprove_runner.py`,
+which reads only the filesystem, not an environment variable.
 
 **To arm** (if not already done by `go.ps1`):
 ```powershell
@@ -249,7 +252,7 @@ constant (`scripts/platformkit/gateway/gateway.py::RAIL_REAL_MONEY_ENABLED`).
 
 **Enabling real-money mode requires three things simultaneously:**
 
-1. The M4 paper-CLV gate (`scripts/platformkit/pm_trading/realmoney_gate.py`)
+1. The paper closing-line-value gate (`scripts/platformkit/pm_trading/realmoney_gate.py`)
    must find the paper-trading record eligible (CLV metrics clear the
    pre-registered bar with sufficient sample size).
 2. A human must pass `human_approved=True` explicitly.
@@ -261,11 +264,11 @@ constant (`scripts/platformkit/gateway/gateway.py::RAIL_REAL_MONEY_ENABLED`).
 
 A stale, forged, or tampered token is rejected. This gate governs the mode
 switch only -- it never authorizes an individual bet, never places an order,
-and never flips a feature flag.
+and never flips a feature flag. The six gates of [GO_LIVE_GATES.md](../GO_LIVE_GATES.md)
+(2026-09-17) come on top of this lock.
 
 **Current state:** DENY. The paper CLV record does not yet have sufficient
-real closing-line coverage to evaluate eligibility. No action is needed or
-recommended.
+real closing-line coverage to evaluate eligibility.
 
 Source: `governance/realmoney_gate.py`,
 `scripts/platformkit/pm_trading/realmoney_gate.py`,
@@ -273,121 +276,10 @@ Source: `governance/realmoney_gate.py`,
 
 ---
 
-## 5. Progress at a glance
+## 5 to 7. Quick checks, serving, headless mode, files
 
-Here is the fastest read-out without opening a browser:
-
-```powershell
-# Is the stack running? What died?
-Get-Content data\frontend\ops\supervisor_status.json | python -m json.tool
-
-# Latest self-improve verdict (last 5 cycles):
-Get-Content data\frontend\improve_ledger.jsonl -Tail 5
-
-# Is the PIPELINE_ENABLED sentinel present?
-Test-Path data\cache\improve\PIPELINE_ENABLED
-
-# Is autostart registered?
-Get-ScheduledTask -TaskName "NBA-AI-Stack-Autostart" -ErrorAction SilentlyContinue |
-    Select-Object State, TaskName
-```
-
-From the UI, the one-line summary is always the `LiveIndicator` at the top of
-`/system`. Green `ALL SERVICES READY` means all 45 services passed their probes.
-Amber `DEGRADED` means at least one independent branch failed (the serving spine
-may still be healthy -- check the OpsPanel). Grey `IDLE` means the supervisor
-status file is stale (stack is not running).
-
----
-
-## 6. Production serving and rebuild note
-
-`go.ps1` sets the environment variable `NBA_AI_UI_CMD=npm run start` before
-calling `boot.ps1`. This means the UI is served from the **production build**
-(pre-compiled static assets), not from the Next.js development server. The
-production build is stable and does not corrupt stylesheets under load.
-
-A production build must exist in `webapp/`. If it does not (first clone, or after
-a front-end change), build it once:
-
-```powershell
-cd webapp
-npm install       # first time only
-npm run build     # compiles to webapp/.next/
-cd ..
-```
-
-You only need to rebuild after editing files under `webapp/`. Prediction logic,
-daemons, and API routes under `predict_service/` or `scripts/platformkit/` do not
-require a front-end rebuild.
-
-If you want the hot-reloading dev server instead (slower start, auto-refreshes on
-file changes):
-
-```powershell
-# Override the UI command before calling go.ps1:
-$env:NBA_AI_UI_CMD = "npm run dev"
-.\go.ps1
-```
-
-For a read-only view without starting any daemons (just the UI + boards API):
-
-```powershell
-.\view_local.ps1        # opens :3000 (UI) + :8098 (boards)
-.\view_local.ps1 -Stop  # stops those two processes only
-```
-
----
-
-## 7. Headless / server mode
-
-If you do not want the Next.js UI (for example on a remote machine or a dedicated
-server):
-
-```powershell
-.\boot.ps1 -NoUI    # skips m1_ui entirely; services on :8098 and :8099 still run
-```
-
-To abort boot if any governance gate fails (instead of booting paper with a
-warning):
-
-```powershell
-.\boot.ps1 -StrictGovernance
-```
-
-To preview the full dependency plan without starting anything:
-
-```powershell
-.\boot.ps1 -DryRun
-```
-
----
-
-## Where to look in the repo
-
-| File | Purpose |
-|---|---|
-| `go.ps1` | One-command start: arms sentinel, calls boot.ps1, opens UI |
-| `stop.ps1` | One-command stop: drains supervisor and all children |
-| `boot.ps1` | Core boot: M10 governance preflight then supervisor hand-off |
-| `register_autostart.ps1` | Gate 2 (autostart): preview / register / unregister the logon task |
-| `watchdog_autostart.ps1` | Outer watchdog: re-runs boot.ps1 if the supervisor process dies |
-| `view_local.ps1` | Read-only view: UI + boards API only, no daemons |
-| `supervisor/manifest.py` | 45-service DAG: ProcSpec, RestartPolicy, ReadinessSpec, topo sort |
-| `supervisor/stack_specs.py` | Concrete process inventory: commands, ports, heartbeat paths |
-| `supervisor/supervisor.py` | Supervisor class: boot(), supervise(), drain(), HeartbeatReaper |
-| `supervisor/health.py` | Readiness probe implementations (TCP, HTTP 200, heartbeat-fresh) |
-| `governance/run_governance.py` | M10 preflight: aggregates all honesty/correctness gates |
-| `governance/realmoney_gate.py` | Gate 3 (real-money): default-DENY + eligibility + signed token |
-| `scripts/platformkit/improve/pipeline_flag.py` | Gate 1 (self-improve): PIPELINE_ENABLED sentinel check |
-| `scripts/platformkit/gateway/gateway.py` | Gateway face registry + RAIL_REAL_MONEY_ENABLED=False constant |
-| `data\frontend\ops\supervisor_status.json` | Live per-service state: all_ready, pid, restarts (local) |
-| `data\frontend\improve_ledger.jsonl` | Append-only self-improve verdict log (local) |
-| `logs\m9_supervisor.out` | Supervisor stdout log |
-| `logs\watchdog_autostart.log` | Watchdog restart history |
-| `webapp/app/(terminal)/system/page.tsx` | Now a redirect stub; the original page had: LiveIndicator, OpsPanel, GateMatrix, ratchet |
-| `webapp/app/(terminal)/models/page.tsx` | Now a redirect stub; the original page had: BssDeltaChart, ShipTimeline, CLV corpus status |
+These sections are on their own page: [07b Quick checks, serving and files](07b_SERVING_AND_FILES.md).
 
 ---
 <!-- nav-footer -->
-**Navigate:** [Up: full doc map](../INDEX.md) - [Home](../../README.md) - [Glossary](../GLOSSARY.md)
+**Navigate:** [Up: guide index](README.md) - [Full doc map](../INDEX.md) - [Home](../../README.md) - [Glossary](../GLOSSARY.md)

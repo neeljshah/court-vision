@@ -1,16 +1,18 @@
 # Operator Runbook
 
+> **Status:** record of the NBA paper workflow as it stood in July 2026; not the current workflow. Checked 2026-12-30.
+
+**On this page:** [TL;DR](#tldr) - [1. Architecture (ASCII)](#1-architecture-ascii) - [2. Daily timeline (Eastern Time)](#2-daily-timeline-eastern-time) - [3. Files to open (operator questions)](#3-files-to-open-operator-questions) - [4. Cron setup (copy-paste)](#4-cron-setup-copy-paste) - [5. Common operations](#5-common-operations) - [6. Incident response](#6-incident-response) - [7. Reference: shipped operator tools](#7-reference-shipped-operator-tools) - [Hard rules](#hard-rules)
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
-Guide to the earlier NBA betting-workflow tooling, as it stood in July 2026. It is kept as a
+Guide to the earlier NBA paper-workflow tooling. It is kept as a
 record: no real money has been placed, and the forward paper series that has run since
 2026-10-06 is described in [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5.
 
 > **Paper only.** Every bet, stake and bankroll figure below is a paper record.
 > No real money has ever been placed and no real order has been sent.
 > What would have to be true before that changes is in [GO_LIVE_GATES.md](GO_LIVE_GATES.md).
-
-Maintained by R32_Y7. Last refresh: 2026-07-15.
 
 ---
 
@@ -143,7 +145,7 @@ Save as `nba_evening.xml`, then `schtasks /Create /XML nba_evening.xml /TN "NBA 
 </Task>
 ```
 
-Duplicate the file for 8:00 am with `--Arguments>scripts/daily_workflow.py morning`.
+Duplicate the file for 8:00 am with `<Arguments>scripts/daily_workflow.py morning</Arguments>`.
 
 ### Linux crontab
 
@@ -257,97 +259,11 @@ Status will be `OK` or `BLOCKED` with a reason string and per-feature
 
 ## 6. Incident response
 
-### "A daemon died"
-
-```bash
-# 1. Identify
-python scripts/daemon_watchdog.py --once
-# 2. Watchdog auto-restarts if heartbeat / process check fails; manual restart:
-#    look up restart_cmd in scripts/daemon_registry.json and run it.
-# 3. Confirm heartbeat refreshes:
-ls -la data/cache/daemon_heartbeats/
-```
-
-If a daemon restarts more than 3 times in a rolling hour the watchdog stops
-restarting it and fires a critical alert — investigate before un-rate-limiting.
-
-### "Alert spam in alerts.md"
-
-R26_S5 alert dedup is already in place. If a single check is still flooding:
-
-```bash
-# Look for the offending alert source
-tail -200 vault/Improvements/alerts.md | grep "source="
-# Confirm dedup window is sane (default 60 min per identical alert key)
-grep ALERT_DEDUP src/alerts/discord_webhook.py
-```
-
-### "Predictions look stale"
-
-```bash
-# 1. Check predictions cache freshness
-ls -lt data/cache/predictions_cache_*.parquet | head -3
-# 2. R30_W4 freshness check
-python -m tests.test_R30_W4_data_freshness
-# 3. Force a rebuild (manual; only do this if cron is broken)
-python scripts/build_predictions_cache.py --date $(date +%F)
-```
-
-### "Bankroll mismatch"
-
-```bash
-# 1. Compare ledger sum vs bankroll snapshot
-python scripts/reconcile_settlements.py --days 7
-# 2. Verify backup integrity
-python scripts/ledger_insurance.py --verify
-# 3. If the live file is corrupted, restore the most recent backup (see Section 5)
-```
-
-### "Drift jumped"
-
-```bash
-# 1. Read the drift report
-cat data/cache/drift_today.json | python -m json.tool | head -60
-# 2. If status == BLOCKED, the prediction cache will refuse to write — fix root cause first
-# 3. If only minor drifts, monitor; if major drifts persist >3 days, schedule a retrain
-```
-
-### "I lost track of what's running"
-
-```bash
-# All daemon names + last heartbeat ages
-python scripts/daemon_watchdog.py --once
-# All today's recs vs settled
-python scripts/live_rec_tracker.py --report --days 1
-# Open dashboard
-python scripts/mobile_html_server.py --port 8766
-# browse http://localhost:8766/operator
-```
-
----
+What to do when a daemon dies, alerts repeat, predictions go stale, or the paper bankroll does not add up. Moved to [operator_runbook_incidents.md](operator_runbook_incidents.md#6-incident-response).
 
 ## 7. Reference: shipped operator tools
 
-| Tool                                    | Purpose                              | First shipped |
-|-----------------------------------------|--------------------------------------|---------------|
-| `scripts/daily_workflow.py`             | Cron-able evening + morning driver   | R26_S3        |
-| `scripts/operator_dashboard.py`         | HTML page assembler                  | R22_O5        |
-| `/operator` route in `mobile_html_server.py` | HTTP serving of dashboard       | R30_W4        |
-| `vault/TONIGHT.md`                      | Auto-generated daily brief           | R28_U5        |
-| `vault/Improvements/alerts.md`          | Layered alert log (warn / critical)  | R21_N3        |
-| `scripts/live_recommendation_engine.py` | Live ranked, sized, filtered recs    | R23_P8        |
-| `M2_FAMILY_USE_MLP=1`                   | Multitask MLP m2_family override     | R31_X3        |
-| `scripts/ledger_insurance.py`           | Daily backup / restore / verify      | R27_T7        |
-| `scripts/nightly_cleanup.py`            | Cache + snapshot prune               | R28_U3        |
-| Probe archiver (R31_X4)                 | Old probe rollup into archive        | R31_X4        |
-| `scripts/daemon_watchdog.py`            | 28-daemon restart loop               | R19_L3        |
-| `scripts/daemon_registry.json`          | Watchdog config                      | R19_L3        |
-| `scripts/reconcile_settlements.py`      | Ledger vs box-truth audit            | R24_Q8        |
-| `scripts/live_rec_tracker.py`           | Snapshot + settle + report per day   | R24_Q4        |
-| `scripts/feature_drift_detector.py`     | Per-feature KS / z-score drift       | R27_T3        |
-| `scripts/nba_injury_report_scraper.py`  | Parquet injury feed                  | R22_O8        |
-| `scripts/recover_line_killed.py`        | Refund / reprice line_killed bets    | R21_N2        |
-| `scripts/place_bet.py`                  | Append a bet row to the ledger       | R16_E7        |
+One line per tool, such as `scripts/operator_dashboard.py`, which builds the operator page. Moved to [operator_runbook_incidents.md](operator_runbook_incidents.md#7-reference-shipped-operator-tools).
 
 ---
 

@@ -1,10 +1,39 @@
 # Repository Structure Guide
 
+> **Status:** the first section is current (public tree, 2026-12-30). Everything below it is a plan of March 2026 for the private tree, kept as a record; do not read it as today's layout.
+
+**On this page:** [What the public repository holds today](#what-the-public-repository-holds-today) - [The plan of March 2026 (private tree, historical)](#the-plan-of-march-2026-private-tree-historical) - [Target Structure](#target-structure) - [Current Redundancies to Resolve](#current-redundancies-to-resolve) - [Single Source of Truth](#single-source-of-truth)
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
-> Note: this file includes historical target structure notes from prior phases. For current public-facing canonical navigation, use `docs/PROJECT_INDEX.md`.
+## What the public repository holds today
 
-This document describes the intended clean structure of the repository, current redundancies to resolve, and the single source of truth for each module.
+Counted from the files at commit `e97ba8452` (8,200 files):
+
+| Folder | Files | What it is |
+|---|---:|---|
+| [webapp/](../webapp/README.md) | 1,774 | the website: source, and the data files it shows |
+| `docs/` | 5,703 | documents; 3,891 of the files are dated evidence records |
+| [scripts/platformkit/eval_gate/](../scripts/platformkit/eval_gate/) | 216 | the validation code: walk-forward split, devig, comparison tests, claim checks |
+| [scripts/platformkit/analytics_showcase/](../scripts/platformkit/analytics_showcase/) | 219 | the saved analytics results and the checks that re-read them |
+| [scripts/platformkit/intel_validation/](../scripts/platformkit/intel_validation/) | 167 | checks behind the descriptive player and team claims |
+| [scripts/platformkit/benchmarks/](../scripts/platformkit/benchmarks/) | 21 | recorded model-against-market runs |
+| [scripts/platformkit/execution/](../scripts/platformkit/execution/) | 12 | paper fill and markout code; nothing here can send an order |
+| [scripts/hooks/](../scripts/hooks/) | 6 | guards that keep private files out of this repository |
+| [kernel/](kernel/README.md) | 34 | the shared contract for all sports; several packages are stubs |
+| `domains/` | 5 | recorded test results, by sport |
+| [results/](../results/README.md) | 5 | early model result files |
+| [tests/](../tests/README.md) | 3 | the few tests that need no private code |
+
+The engine (`src/`), the API, the tracking code and the raw data are private. To find a document, use
+[PROJECT_INDEX.md](PROJECT_INDEX.md) or [INDEX.md](INDEX.md).
+
+---
+
+## The plan of March 2026 (private tree, historical)
+
+This part describes the structure intended at the time, the duplicates to remove, and the main file for each module. File
+counts and sizes in it are from then.
 
 ---
 
@@ -160,7 +189,7 @@ nba-ai-system/
 │   └── repository_structure.md       # This file
 │
 ├── resources/                        # Model weights + court panoramas
-│   ├── yolov8n.pt                    # Primary detector (47MB)
+│   ├── yolov8n.pt                    # Primary detector (6.5 MB)
 │   ├── yolov8x.pt                    # High-accuracy detector (137MB)
 │   ├── yolov8n-pose.pt               # Pose estimation
 │   └── Rectify1.npy                  # Precomputed homography
@@ -193,86 +222,7 @@ nba-ai-system/
 
 ## Current Redundancies to Resolve
 
-The repository has grown organically, resulting in several parallel implementations that should be consolidated.
-
-### 1. Three Pipeline Directories
-
-| Directory | Status | Action |
-|-----------|--------|--------|
-| `src/pipeline/` | Earlier basketball pipeline; paused since 2026-09-17 | Keep — earlier basketball pipeline (historical) |
-| `pipeline/` (root) | Legacy | Archive → `scripts/legacy/pipeline/` |
-| `pipelines/` (root) | Legacy | Archive → `scripts/legacy/pipelines/` |
-
-**Single source of truth:** `src/pipeline/unified_pipeline.py`
-
-The root `pipeline/` contains `run_all.py`, `ingest_game.py`, `export_data.py`, `render_video.py`, `generate_graphs.py` — all superseded by `src/pipeline/` modules.
-
----
-
-### 2. Two Model Directories
-
-| Directory | Status | Action |
-|-----------|--------|--------|
-| `src/prediction/` | ✅ Active | Keep — production models |
-| `models/` (root) | Legacy | Move `base.py` to `src/prediction/base.py`; archive rest |
-
-The root `models/` contains `win_probability.py`, `shot_probability.py`, `momentum_detector.py`, `player_impact.py`, `lineup_optimizer.py` — early prototypes, superseded by `src/prediction/`.
-
-The `models/artifacts/` directory contains 5 older `.joblib` files — these are NOT the current trained models. Current models are in `data/models/`.
-
----
-
-### 3. Two Tracking Directories
-
-| Directory | Status | Action |
-|-----------|--------|--------|
-| `src/tracking/` | Earlier basketball pipeline; paused since 2026-09-17 | Keep — earlier basketball tracker (historical) |
-| `tracking/` (root) | Legacy | Archive → `scripts/legacy/tracking/` |
-
-The root `tracking/` contains 8 files: `tracker.py`, `ball_kalman.py`, `homography.py`, `coordinate_writer.py`, `database.py`, `seed_historical.py`, `schema.sql`. These predate the current `src/tracking/` architecture.
-
-The `tracking/schema.sql` is distinct from `database/schema.sql` — the latter is authoritative.
-
----
-
-### 4. Debug Scripts in Root Directory
-
-14 `_*.py` diagnostic scripts currently live in the repository root. These should move to `scripts/debug/`:
-
-```
-_bench_run.py       → scripts/debug/
-_check_ball.py      → scripts/debug/
-_check_ball2.py     → scripts/debug/
-_check_map.py       → scripts/debug/
-_check_pano.py      → scripts/debug/
-_check_track.py     → scripts/debug/
-_check_video.py     → scripts/debug/
-_check_video2.py    → scripts/debug/
-_diag_atl.py        → scripts/debug/
-_diag_det.py        → scripts/debug/
-_diag_det2.py       → scripts/debug/
-_diag_fps.py        → scripts/debug/
-_diag_poss.py       → scripts/debug/
-_fetch_gsw_pbp.py   → scripts/debug/
-```
-
----
-
-### 5. Multiple Entry Points
-
-| Script | Status | Action |
-|--------|--------|--------|
-| `run_clip.py` | ✅ Production | Keep in root |
-| `run_full_game.py` | ✅ Production | Keep in root |
-| `run.py` | Legacy | Archive → `scripts/legacy/` |
-| `process_game.py` | Legacy | Archive → `scripts/legacy/` |
-| `autonomous_loop.py` | Dev tool | Move → `scripts/loops/` |
-| `smart_loop.py` | Dev tool | Move → `scripts/loops/` |
-| `improve_loop.py` | Dev tool | Move → `scripts/loops/` |
-| `monitor_loop.py` | Dev tool | Move → `scripts/loops/` |
-| `continuous_runner.py` | Dev tool | Move → `scripts/loops/` |
-| `quality_report.py` | Utility | Move → `scripts/` |
-| `check_video.py` | Diagnostic | Move → `scripts/debug/` |
+Five sets of duplicate folders and entry points found in March 2026, with the planned action for each. Moved to [repository_structure_redundancies.md](repository_structure_redundancies.md#current-redundancies-to-resolve).
 
 ---
 

@@ -33,6 +33,14 @@ describe("PapersIndexPage", () => {
     for (const line of document.querySelectorAll(".paper-card-abstract")) expect(line.textContent).not.toMatch(/\.\.\.$/);
   });
 
+  it("counts a data file once when a paper cites it twice", () => {
+    const paper = loadPapers().find(entry => entry.slug === "brier-decomposition-reliability-resolution")!;
+    render(<PapersIndexPage />);
+    const files = new Set(paper.evidence.map(entry => entry.artifact)).size;
+    expect(files).toBeLessThan(paper.evidence.length);
+    expect(screen.getByRole("heading", { name: paper.title }).closest("a")!.textContent).toContain(`${files} artifacts`);
+  });
+
   it("narrows the list with a keyword select and restores it", () => {
     const papers = loadPapers();
     render(<PapersIndex papers={papers} />);

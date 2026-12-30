@@ -1,5 +1,8 @@
 # NBA Analytics Playbook
 
+> **Status (2026-12-30): a dated sheet,** made in July 2026. The files behind it are private and were not recounted.
+> Labels such as `VALIDATED_CLAIM` are explained in [README.md](README.md); they do not mean that a number predicts anything.
+
 Read [README.md](README.md) first for the pipeline and rules -- this file is
 sport-specific detail only.
 
@@ -75,7 +78,7 @@ anything you plan to cite precisely.
   differential) -- a sanity-check mechanism, not novel: **REPLICATED** on
   2024-25 (n=27,958, p=2.93e-150) and 2023-24 (n=27,086, p=1.16e-130).
 
-## Honest NULLs and kills
+## Tested and not confirmed
 
 - **H2_continuity_diff, controlled**: raw continuity-differential effect on
   lineup matchup net rating REPLICATED at the raw level (2024-25 p=0.00028,
@@ -132,3 +135,11 @@ Status:     VALIDATED_CLAIM -- claims re-verified against source data
 - The lineup keystone corpus itself: 196 full-sub-PBP games is thin for
   `gravity` (43 players) -- growing that corpus is the highest-leverage
   single fix for every lineup-level attribute in this registry.
+
+## How to read the p-values
+
+The tests use tens of thousands of possessions or shots, so a very small effect can have a very small p-value. Look at the
+effect first: +0.00057 on the defensive-rebound rate is far too small to see in one game. Many hypotheses were tested, and
+the p-values above are not corrected for that. The full list, with rejected and untestable entries, is in the
+[public export](../../scripts/platformkit/analytics_showcase/out/mechanism_ledger_export.json) (85 NBA entries: 45 confirmed,
+33 not, 7 not testable).

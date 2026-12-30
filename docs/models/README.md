@@ -1,5 +1,7 @@
 # Models & Calibration
 
+> **Status:** index page, current, checked 2026-12-30. The results these models reached are in [scoreboard.md](../scoreboard.md): no pregame model scored better than the closing price.
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
 This folder documents the layer between raw signals and priced markets: how each sport's one
@@ -12,6 +14,9 @@ signals are catalogued, and the leak-avoidance/validation discipline every numbe
 ---
 
 ## Pages in this folder
+
+The first four describe the code in use; the next three are NBA pages written in spring 2026, and their numbers
+marked "development figure" are not results.
 
 | Doc | What it covers |
 |---|---|
@@ -26,13 +31,23 @@ signals are catalogued, and the leak-avoidance/validation discipline every numbe
 
 ---
 
+## How good are they?
+
+| Question | Short answer | Where |
+|---|---|---|
+| Better than the closing price? | No. MLB and soccer trail it; the NBA sample is too small to tell | [scoreboard.md](../scoreboard.md) |
+| Are the probabilities calibrated? | Average gap of about 0.01 to 0.02 per sport after recalibration | [calibration.md](calibration.md#what-has-been-measured-four-sports) |
+| How far off are the NBA player forecasts? | Points 4.83, rebounds 1.92, assists 1.39 per game on average | [JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md) section 3 |
+| Did extra signals help? | None of the 60 classes tested | [signal-inventory.md](../signal-inventory.md#the-60-tested-classes-by-sport) |
+
+---
+
 ## The one-anchor principle
 
 Every sport produces exactly one calibrated win-probability. Totals, spreads, 1X2, props, and
 the in-game reprice are all derived from that single anchor (via a Monte-Carlo engine bisected to
 match it, or an analytic joint distribution tilted to match it), so a change to the anchor
-propagates coherently to the entire market surface instead of producing four models that can
-disagree. See [possession-simulators.md](possession-simulators.md) for the per-sport mechanics
+reaches every market at once, and two markets agree with each other up to sampling noise. See [possession-simulators.md](possession-simulators.md) for the per-sport mechanics
 and [../architecture/system-overview.md](../architecture/system-overview.md) for where this sits
 in the funnel.
 

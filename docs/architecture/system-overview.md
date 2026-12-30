@@ -1,5 +1,9 @@
 # System Overview
 
+> **Status:** current overview of the private system, checked 2026-12-30. The results are in [scoreboard.md](../scoreboard.md). The forward paper record has no verdict yet.
+
+**On this page:** [The one-sentence architecture](#the-one-sentence-architecture) - [Layer by layer](#layer-by-layer) - [The kernel / domain split](#the-kernel--domain-split) - [What a public clone holds of each layer](#what-a-public-clone-holds-of-each-layer) - [What replaced the old "5 systems + planned System 6" framing](#what-replaced-the-old-5-systems--planned-system-6-framing)
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
 *Reference document -- the architecture in one picture, then each piece explained.*
@@ -7,8 +11,8 @@
 > **Supersedes the earlier "6 Core Systems" framing of this file**, which described a
 > single-sport, dollar-denominated betting product with an agentic research layer marked
 > "planned." Both are now real and different from that description: the platform is
-> multi-sport (`kernel/` + `domains/<sport>/`, four sports shipped), the self-improving loop is
-> built and running (not planned), and every sizing/execution number in this codebase is a
+> multi-sport (`kernel/` + `domains/<sport>/`, four sports built), the discovery loop is
+> built and has run (it has not yet found a signal worth using), and every sizing/execution number in this codebase is a
 > **unit**, never a dollar amount -- see `../../.claude/rules/no-edge-claims.md` *(private repository)*
 > and [`../JOB_EVIDENCE_PACKET.md`](../JOB_EVIDENCE_PACKET.md) for why.
 
@@ -19,8 +23,8 @@
 A sport-blind **kernel** (walk-forward validation, calibration, Monte-Carlo simulation, the
 discovery loop, devig/sizing math) is shared by thin per-sport **domain adapters** (NBA, MLB,
 soccer, tennis, ...), each of which emits one calibrated win-probability that anchors every
-market it prices; predictions flow through a paper-only execution/grading layer that proves or
-retracts every claim with closing-line value, never asserts one.
+market it prices; predictions flow through a paper-only layer that records and grades them. Closing-line
+value is the planned yardstick, and as of 2026-10-23 it had no reading.
 
 ```mermaid
 flowchart TD
@@ -57,7 +61,7 @@ flowchart TD
     end
 
     subgraph GRADE["GRADING -- honesty loop"]
-        G1["CLV ledger + greenlight gate\n(fail-closed, RED unless proven)"]
+        G1["CLV ledger + greenlight gate\n(fail-closed, red until the record passes)"]
         G2["kernel/loop discovery + ship gate\n(SHIP / VARIANCE_ONLY / DEFER / REJECT)"]
     end
 
@@ -76,11 +80,11 @@ flowchart TD
 | **DATA** | Keyless, as-of-stamped ingestion per sport; every corpus tagged with a leak class (`LEAK_PRE_GAME` / `LEAK_IN_GAME` / `LEAK_POST_GAME` / `LEAK_REFERENCE`) and a freshness SLA | `domains/<sport>/ingest_*.py`, `scripts/platformkit/ingest_manifest_core.py` |
 | **SIGNALS** | A frozen `FeatureSpec` per domain declares the base feature matrix as an ordered tuple; one function (`build_base_matrix`) derives it identically at train and inference | `domains/<sport>/feature_spec.py`, `scripts/platformkit/feature_spec_core.py` |
 | **MODELS** | A raw rating model (Elo / Poisson / NegBinom / NNLS, sport-specific) is mapped through a leak-free recalibrator to ONE calibrated win-probability -- the anchor | `domains/<sport>/predictor.py`, `domains/<sport>/ratings.py` / `elo*.py` |
-| **ENGINES (simulation)** | The Monte-Carlo path framework is bisected so its win-marginal equals the anchor; totals, margins, and props fall out of the same simulated paths, so nothing can disagree with the moneyline | `kernel/sim_framework/` (target-state), per-adapter engines today (`domains/<sport>/`, `src/sim/`) |
+| **ENGINES (simulation)** | The Monte-Carlo path framework is bisected so its win-marginal equals the anchor; totals, margins, and props fall out of the same simulated paths, so the markets agree with the moneyline up to sampling noise | `kernel/sim_framework/` (target-state), per-adapter engines today (`domains/<sport>/`, `src/sim/`) |
 | **PREDICTIONS (markets)** | `to_jd()` returns one `JointDistribution` covering the whole market surface for that sport; `predict()` / `predict_live()` are the two public entry points every domain exposes | `domains/<sport>/predictor.py`, `scripts/platformkit/predict_matchup.py` (unified CLI) |
 | **EXECUTION** | Devig (Shin 1992) -> EV in probability space -> tier gate (A/B/C by EV magnitude, below-floor = no bet) -> unit sizing (flat + capped fractional Kelly, **never dollars**) -> append-only shadow/paper log | `scripts/platformkit/execution/`, `scripts/platformkit/paper/`, `scripts/platformkit/prop_paper*.py` |
-| **GRADING** | Every paper position is settled and joined to its closing snapshot; CLV is the only money-adjacent yardstick, and a fail-closed **greenlight gate** blocks any "channel is working" claim until fixed criteria pass on out-of-sample halves | `scripts/platformkit/clv_ledger*.py`, `scripts/platformkit/grade_paper*.py`, `scripts/platformkit/eval_gate/`, `scripts/platformkit/econ/` |
-| **SELF-IMPROVE** | A discovery loop mines model residuals and enumerates feature transforms; every candidate signal passes a multi-criterion ship gate (walk-forward, null-shuffle, ablation, calibration, CLV, multiple-comparisons-corrected) before it can ship -- most correctly REJECT | `kernel/loop/` (target-state), `src/loop/` + `scripts/platformkit/autoloop/` today, ledger at `scripts/platformkit/reject_ledger.py` |
+| **GRADING** | Every paper position is settled and joined to its closing snapshot; CLV is the only money-adjacent yardstick (no reading yet), and a fail-closed **greenlight gate** blocks any "channel is working" claim until fixed criteria pass on out-of-sample halves | `scripts/platformkit/clv_ledger*.py`, `scripts/platformkit/grade_paper*.py`, `scripts/platformkit/eval_gate/`, `scripts/platformkit/econ/` |
+| **SELF-IMPROVE** | A discovery loop mines model residuals and enumerates feature transforms; every candidate signal passes a multi-criterion ship gate (walk-forward, null-shuffle, ablation, calibration, CLV, multiple-comparisons-corrected) before it can ship -- all 60 classes tested against the close were rejected | `kernel/loop/` (target-state), `src/loop/` + `scripts/platformkit/autoloop/` today, ledger at `scripts/platformkit/reject_ledger.py` |
 
 ---
 
@@ -127,6 +131,21 @@ does not change.
 
 ---
 
+## What a public clone holds of each layer
+
+| Layer | In the public repository |
+|---|---|
+| Data | not public; [data cards](../evidence/CORPUS_DATA_CARDS_2026-09-22.md) describe the main datasets |
+| Signals | [the list of tested classes and verdicts](../signal-inventory.md#the-60-tested-classes-by-sport) |
+| Models | not public; [how the pregame models work](../papers/PREGAME_VS_CLOSE_2026.md) and [7,558 scored soccer forecasts](../evidence/pregame_vs_close/README.md) |
+| Simulation | not public; [description by sport](../models/possession-simulators.md) |
+| Validation | public code: [scripts/platformkit/eval_gate/](../../scripts/platformkit/eval_gate/) |
+| Execution (paper) | public code for fills and markouts: [scripts/platformkit/execution/](../../scripts/platformkit/execution/) |
+| Grading | public code: [clv_ledger.py](../../scripts/platformkit/clv_ledger.py); [nightly records](../evidence/forward/) |
+| Tracking | not public; [football write-up](../FOOTBALL_TRACKING.md) and [sample output](../../webapp/public/soccer-tracking/sample_output.csv) |
+
+---
+
 ## What replaced the old "5 systems + planned System 6" framing
 
 | Old name | Current equivalent |
@@ -136,7 +155,7 @@ does not change.
 | System 3 -- Correlation Engine | `JointDistribution` (per-adapter `to_jd()`), `scripts/platformkit/sgp_pricer.py` |
 | System 4 -- Kelly Sizer | The unit-sizing step in `scripts/platformkit/execution/` -- **units, never dollars** |
 | System 5 -- Execution Router | `scripts/platformkit/execution/` (paper-only; see [execution-engine.md](execution-engine.md)) |
-| System 6 -- Agentic Research (planned) | **Built and running**: `src/loop/` + `scripts/platformkit/autoloop/` (cross-sport scheduler) |
+| System 6 -- Agentic Research (planned) | **Built**: `src/loop/` + `scripts/platformkit/autoloop/` (cross-sport scheduler) |
 
 ---
 

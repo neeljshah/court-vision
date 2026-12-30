@@ -1,8 +1,22 @@
 # Player & Team Intelligence Layer
 
-The intelligence system synthesizes **1,249 per-player dossiers** and **30 per-team scheme cards** from three raw inputs: NBA Stats API gamelogs + play-by-play microstructure, CV behavioral features extracted from broadcast video (defender distance, spacing, fatigue, shot quality), and possession-type / shot-clock tracking. Every dossier is deterministic and regenerable from raw data.
+> **Status (2026-12-30):** a description of the player and team profiles as built in mid-2026. The example profiles below
+> are snapshots from then, not current season figures. The builders and the data are private; the public site shows
+> [player and team cards](https://neeljshah.github.io/court-vision/analytics/players/).
 
-> **Scope:** Descriptive intelligence + CV-ready substrate for the prediction stack. The player head improves early-to-mid-game projections (validated offline, shadow-tested, not yet live). The win-probability simulation is not shown to hold up: in the published three-game Finals replay its Brier was 0.34-0.40, worse than a coin flip ([packet section 3](JOB_EVIDENCE_PACKET.md)). Honest in-game validation results are in .planning/ingame/ *(private repository)*.
+The project keeps **1,249 player profiles** and **30 team profiles** (called dossiers and scheme cards below). They are
+built from NBA box scores and play-by-play and from play-type data. A few fields came from the earlier video pipeline,
+which has been paused since 2026-09-17 ([TRACKING.md](TRACKING.md)). A rebuild from the same inputs gives the same profile.
+
+> **What it is good for:** describing players. **What it has not shown:** a better forecast. No gain in prop accuracy was
+> traced to the profiles, and none of the 60 candidate signal classes tested in the project shipped. A player projection
+> head that updates during a game lowered the errors at the end of Q3 in an offline check. The
+> game simulation does not hold up as a win forecast: in a three-game Finals replay its Brier score was 0.34 to 0.40,
+> worse than a coin flip ([packet section 3](JOB_EVIDENCE_PACKET.md)).
+
+**On this page:** [what a profile contains](#what-a-player-dossier-contains) - [how it is built](#the-section-builders-how-a-dossier-is-assembled-leak-free) -
+[three examples](#three-dossier-examples) - [a team card](#team-scheme-card-example--denver-nuggets-den) - [scale](#scale-and-coverage) -
+[effect on forecasts](#how-a-dossier-reaches-a-prediction-and-how-little-it-currently-moves-it) - [limits](#honest-scope)
 
 ---
 
@@ -64,8 +78,8 @@ the same leak-free discipline:
    `src.loop.intel_validator`; survivors persist via `profile_factory_bridge` as one disjoint
    parquet + one `sec_<name>` function (never a factory rebuild). Re-runs are idempotent.
 
-This is why the 1,249 dossiers are reproducible from raw data and carry no future leakage: the
-mechanism, not a promise, enforces it.
+These rules are how the builders are meant to keep later games out of a profile. They are design rules; I have no public
+run that checks all 48 builders.
 
 ---
 
@@ -123,7 +137,7 @@ Playmaking:
   AST:TOV: 2.84 (97.6th pct)   AST pts created: 17.5/game (97.5th pct)
 ```
 
-**Key prediction signal:** FT share is 24.2% of all points — the highest in this archetype. When modeling his PTS line, FTA/game variance is the dominant source of game-to-game spread, not field goal volatility. The dossier encodes this explicitly so the model can weight accordingly.
+**What stands out:** FT share is 24.2% of all points — the highest in this archetype. When modeling his PTS line, FTA/game variance is the dominant source of game-to-game spread, not field goal volatility. The dossier encodes this explicitly so the model can weight accordingly.
 
 ---
 
@@ -146,7 +160,7 @@ Scoring:
 Rebounding: Total reb rate: 7.4%  (46.8th pct — limited role)
 ```
 
-**Prediction signal:** Hauser's 3PT share (82.3%) is the structural key. His line is almost entirely 3PT volume × efficiency, with near-zero variance from paint scoring or FTs. The model reads catch_and_shoot archetype + BOS tempo tag (DROP COVERAGE = space for shooters off movement) and sizes the 3PT-dependent models accordingly.
+**What stands out:** Hauser's 3PT share (82.3%) is the structural key. His line is almost entirely 3PT volume × efficiency, with near-zero variance from paint scoring or FTs. The model reads catch_and_shoot archetype + BOS tempo tag (DROP COVERAGE = space for shooters off movement) and sizes the 3PT-dependent models accordingly.
 
 ---
 
@@ -190,7 +204,7 @@ and high paint dwell share (z=+0.73 vs league avg).
 | Players with ≥3 real CV games (dense tier) | **62** (of 152 total in `cv_quality_per_game.parquet`) |
 | Statistical categories per dossier | up to 28 |
 | Intelligence-layer artifact files on disk | **151** (see [INTELLIGENCE.md](INTELLIGENCE.md)) |
-| Archetype labels | 4 (Versatile Forward, Versatile Big, Off-Ball Forward, Perimeter Shooter (Contested)) |
+| Archetype labels | 12 in the fingerprint file ([INTELLIGENCE.md](INTELLIGENCE.md)); an earlier count here gave 4 |
 | Defensive scheme tags | 9 (Drop Coverage, Switch Heavy, Help Defense, Paint-First Defense, Pace Control, Balanced, Iso Force, Active Closeouts, Perimeter Denial) |
 
 ---
@@ -202,21 +216,20 @@ and high paint dwell share (z=+0.73 vs league avg).
 | Feature assembly | Archetype label, scheme tags, percentile ranks, situational splits become model feature inputs | Read by the prop stack as inputs |
 | Thin-sample shrinkage | Low-confidence sections are shrunk toward the **archetype centroid**, not the league mean | Sharper, better-ranked intervals on small-n players (calibration) |
 | Prop point prediction | Feeds PTS/REB/AST/FG3M models | Leak-free WF accuracy, not compared with a published benchmark; **lift attributable to intelligence ~= 0** |
-| CV behavioral fields | Defender distance / spacing / fatigue (where CV games exist) | **SHAP ~= 0** in production; lift gated on the 80-game retrain |
+| Fields from the earlier video pipeline | Defender distance, spacing and fatigue, where a tracked game exists | **No gain shown.** An earlier "SHAP ~= 0" here is not a reading: the private file it cites held no tracking data. The retrain never ran, and the pipeline is paused |
 | Possession sim | Scheme / clutch / rest tables become per-possession rate multipliers | Structure validated; **no dollar edge claimed** |
-| Vs. closing line | All of the above, graded against devigged closes | **CLV ~= 0** — matches or trails, does not beat, the close |
+| Against the closing price | The pregame models as a whole | No model scored better than the close. An earlier "CLV ~= 0" here came from a private June 2026 run with no public row-level file; no live reading exists ([packet section 5](JOB_EVIDENCE_PACKET.md)) |
 
-So the honest one-liner: dossiers make the *predictions explainable and the thin-sample intervals
-sharper*; they do **not** add measured point-accuracy on the served model and produce **no** edge
-versus the market.
+In one line: the profiles make a forecast easier to explain, and they steady the intervals for players with few games.
+They have **not** been shown to make the forecasts more accurate, on their own or against the market.
 
 ## Honest scope
 
 **What this is:** A descriptive intelligence substrate — structured profiles that encode player-level behavioral patterns deterministically from public data. It feeds the prop models and in-play projection heads as feature inputs, not as standalone predictions.
 
-**What's validated:** The pregame prop stack reads these profiles as feature inputs and has measured **leak-free prop accuracy**, not compared with a published benchmark (chronological-holdout MAE PTS ~4.83 / REB ~1.92 / AST ~1.39 / FG3M ~0.89, re-measured 2026-07-20 on the grown corpus; the separate walk-forward out-of-fold measurement reads 4.58/1.90/1.34/0.88). Vs real closing lines the market is efficient (break-even-minus-vig; no dollar/ROI edge is claimed -- the earlier "AST ~+4–5% durable edge" is retracted 2026-07-21 as regime-dependent). We **cannot** attribution-test individual intelligence artifacts cleanly at this scale, and CV-derived features currently carry SHAP ≈ 0 in the production models — the layer is a credible, fully-plumbed substrate, **not yet a measured edge**. *(An earlier "+18.38% ROI" attribution here was a market-follow grading artifact, retracted — see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).)*
+**What was measured:** the pregame prop models read these profiles as inputs. On the last 20,354 player-games by date their mean absolute errors were PTS 4.83, REB 1.92, AST 1.39 and FG3M 0.89 (re-measured 2026-07-20). A separate walk-forward run gave 4.58, 1.90, 1.34 and 0.88. Neither was compared with a market price. An earlier assists claim ("+4 to 5%") was withdrawn on 2026-07-21 because it reversed in the playoffs. The effect of a single profile field cannot be separated cleanly at this scale. *(An earlier "+18.38% ROI" attribution here was a grading artifact, retracted: see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).)*
 
-**In-game player head:** The per-player behavioral signal (quarter shape, clutch split, fatigue trajectory) improves projections **early-to-mid-game** (endQ1 / endQ2). It degrades late: single-game shadows at endQ3 do not lift whole-game prediction reliably. The win-probability simulation is not shown to hold up: in the published three-game Finals replay its Brier was 0.34-0.40, worse than a coin flip ([packet section 3](JOB_EVIDENCE_PACKET.md)). The 550-game offline check covers player projections only ([ML_MODELS.md](ML_MODELS.md)); the live shadow daemon (`/api/shadow`) is running but no real money has been staked against live in-game lines yet (no live CLV reading existed as of 2026-10-23, the last published summary, [packet section 5](JOB_EVIDENCE_PACKET.md)).
+**During the game:** the only public table covers player projections at the end of Q3 over 550 past games ([ML_MODELS.md](ML_MODELS.md)). Errors fell by 47% to 55%, mostly because three quarters had already been played; the gain over simply carrying the first three quarters forward was about 26%. This page also said that the per-player pattern (quarter shape, clutch split, fatigue) helps after the first and second quarter and not reliably later. I found no public result file for that. No live closing-line reading existed as of 2026-10-23, the last published summary.
 
 **What's not here yet:** Officials per-player sensitivity (0 rows — significance gate not passed), absence-effect beneficiaries (5 rows — confounded by simultaneous injuries), compound signal candidates (10 rows — broadening queued). Row counts per artifact are documented in [INTELLIGENCE.md](INTELLIGENCE.md) so gaps are legible at a glance.
 

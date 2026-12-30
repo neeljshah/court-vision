@@ -45,7 +45,7 @@ function EmptyExample({ note }: { note?: string }) {
   return (
     <Panel>
       <PanelHead title={exampleTitle} />
-      <div className="p-4 text-xs leading-relaxed text-muted-foreground">
+      <div className="p-4 text-sm leading-relaxed text-muted-foreground">
         <span className="font-semibold text-foreground">
           {isSnapshotMode ? "No published soccer example." : "No live soccer snapshot right now."}
         </span>{" "}
@@ -91,7 +91,7 @@ export function LiveExample() {
     return (
       <Panel>
         <PanelHead title={exampleTitle} />
-        <div className="p-4 text-xs text-muted-foreground">Loading a soccer example...</div>
+        <div className="p-4 text-sm text-muted-foreground">Loading a soccer example...</div>
       </Panel>
     );
   }
@@ -106,16 +106,16 @@ export function LiveExample() {
       <PanelHead
         title={exampleTitle}
         right={
-          <span className="text-xs font-semibold tracking-tight text-foreground">
+          <span className="text-sm font-semibold tracking-tight text-foreground">
             {rec.home} vs {rec.away}
           </span>
         }
       />
       <div className="flex flex-col gap-3 p-4">
-        <p className="font-data text-[11px] text-faint">
+        <p className="font-data text-xs text-faint">
           {isSnapshotMode ? "Published snapshot" : "Source generated"}: {generatedAt || "timestamp unavailable"}
         </p>
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           The source forecast provides a home{" "}
           <span className="inline-flex items-center gap-1">
             win probability
@@ -132,7 +132,7 @@ export function LiveExample() {
               : undefined
           }
         />
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
+        <p className="text-xs leading-relaxed text-muted-foreground">
           Forecasts and market references come from separate source fields. No dollar figure, no
           price, and no edge is shown.
         </p>

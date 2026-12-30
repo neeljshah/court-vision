@@ -1,8 +1,12 @@
 # 05 - Execution + Line Shopping
 
+> **Status (2026-12-30): describes an older private build, mid-2026.** The current notes are
+> [CLV_AND_MARKOUT.md](../CLV_AND_MARKOUT.md) and [PAPER_TRADING_STACK.md](../PAPER_TRADING_STACK.md). The part that can be read
+> in public is `scripts/platformkit/execution/`.
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
-> **Honesty framing:** all outputs here are **paper / units only** -- no real money has
+> **Framing:** all outputs here are **paper / units only** -- no real money has
 > been placed. The execution layer ships with a drawdown-triggered kill-switch and a
 > **default-DENY real-money gate** that requires a separate, explicit human flip before
 > any live placement. Every claim traces back to
@@ -25,8 +29,8 @@ responsibilities:
    candidate (including ones the gate blocked) so downstream CLV settlement has a
    full counterfactual dataset, not a survivorship-biased sample.
 
-Real-money placement is permanently default-DENY. The paper ledger accumulates a CLV
-track record. The conservative real-money gate (`scripts/platformkit/pm_trading/realmoney_gate.py`)
+Real-money placement is default-DENY. The paper ledger is meant to accumulate
+closing-line-value readings; no qualifying one exists yet. The conservative real-money gate (`scripts/platformkit/pm_trading/realmoney_gate.py`)
 reads that record and outputs only an advisory boolean -- even when it returns
 `eligible=True`, a human flip is always required.
 
@@ -59,8 +63,8 @@ different numeric/hash IDs each book assigns to the same matchup so filtering is
 matchup-scoped, not ID-scoped.
 
 An NBA-roster filter (`data/players_nba_active.json`) drops non-NBA names, using
-accent-stripped lowercase comparison so "Nikola Jokic" (book ASCII) matches
-"Nikola Jokic" (accented roster entry) correctly.
+accent-stripped lowercase comparison, so a book's plain-letter spelling matches a
+roster entry that carries accents.
 
 ### Line scanner endpoint
 
@@ -75,8 +79,8 @@ implied_diff       = worst_implied_prob - best_implied_prob  (percentage points)
 best_combined_edge = max(implied_diff_over, implied_diff_under)
 ```
 
-Rows default-sort descending by `best_combined_edge` so the props with the most
-shopping value across books appear first. Steam (sharp-money) events are annotated
+Rows default-sort descending by `best_combined_edge` so the props with the widest
+price differences across books appear first. Steam (sharp-money) events are annotated
 per-row when the event is less than 10 minutes old.
 
 ---
@@ -96,8 +100,9 @@ more than 1 because of the house margin) are converted to fair probabilities via
 
 **Why Shin is the default.** The Shin (1992) model assumes a fraction z of bettors
 are informed. It corrects the favourite probability upward (and the longshot downward)
-compared to simple proportional devig -- closer to how a sharp book like Pinnacle
-actually sets lines. The bisection converges to 1e-12 tolerance in at most 64 iterations.
+compared to simple proportional devig. Whether that is closer to the truth depends on the
+market; the pregame results are therefore also shown with the proportional method
+([sensitivity table](../papers/PREGAME_VS_CLOSE_2026.md)). The bisection converges to 1e-12 tolerance in at most 64 iterations.
 
 The API surface is `POST /api/devig` (in `api/devig_router.py`), defaulting to `shin`.
 It returns `vigged` (raw implied probs), `fair_probs` (de-vigged, sum == 1.0 within
@@ -105,8 +110,9 @@ It returns `vigged` (raw implied probs), `fair_probs` (de-vigged, sum == 1.0 wit
 
 The same de-vig math is wired directly into `detect_arb()` in
 `src/prediction/betting_portfolio.py`: two books' implied probs are compared after
-de-vig, and a true arbitrage exists only when the combined implied probability drops
-below 1.0.
+de-vig, and a price pair is flagged only when the combined implied probability drops
+below 1.0. A flag is a difference between two recorded prices, not a trade that could
+have been made: the prices may have been captured at different moments or limited in size.
 
 ---
 
@@ -144,10 +150,11 @@ edge_rows (from slate)
 **Gate details that matter:**
 
 - **Edge floor (Gate 1).** `edge_min = 0.04` (4%) from `config/betting.yaml`. This is
-  the raw stat-unit edge (`proj - line`) normalized by the line value.
+  the projection's distance from the line (`(proj - line) / line`). It is a distance, not a
+  measured advantage.
 
-- **Direction filter (Gate 2).** Research found BLK OVER has zero measured edge
-  (Iter-50: n=105, ROI=0.00%, z=0.00). Only BLK UNDER is permitted. All other stats
+- **Direction filter (Gate 2).** One private run found nothing for BLK OVER
+  (n=105, z=0.00). Only BLK UNDER is permitted. All other stats
   allow both directions. This is the only current directional filter.
 
 - **AST playoff guard (Gate 4).** AST bets on playoff game IDs (prefix `004`) are
@@ -178,13 +185,16 @@ tier based on expected value (EV%) and projection delta:
 ```
 Tier S : EV >= 8%  AND  |proj - line| >= 1.0 stat unit
 Tier A : EV >= 4%
-Tier B : EV >= 4%  (calibrated floor; was 1% pre-2026-05-27)
+Tier B : EV >= 4%  (was 1% before 2026-05-27; now the same floor as Tier A)
 (below B): not emitted
 ```
 
 Per-period EV floors are stricter for earlier quarters because projections are noisier
 mid-game. End-of-Q1 and end-of-Q2 use a floor of 0.12 (12%); end-of-Q3 also 0.12.
-These were calibrated on a 90,846-row, 50-game backtest.
+These were chosen on a private 90,846-row, 50-game backtest.
+
+EV here is the model's own estimate. A positive EV says that the model and the price disagree. It does not
+say that the model is right, and against the close the model has not been.
 
 Each emitted bet carries a `WHY` string:
 
@@ -192,115 +202,29 @@ Each emitted bet carries a `WHY` string:
 "S: A.Player PTS OVER 24.5 @ dk -110 | proj 27.3 (p=62.3%, EV=+9.1%, K=3.2%)"
 ```
 
----
-
-## Step 5: Fractional Kelly sizing
-
-Sizing uses two complementary methods from `src/prediction/betting_portfolio.py`:
-
-**`kelly_corr()` -- the main method.**
-Full Kelly = (bp - q) / b where b is the net payout, p is the calibrated win
-probability, and q = 1 - p. Scaling:
-
-- Quarter-Kelly (`KELLY_FRACTION = 0.25`).
-- Correlation penalty: if an open bet on a correlated stat is already in flight,
-  the size shrinks proportionally. The correlation matrix is loaded from
-  `data/models/prop_corr_matrix.json`.
-- Hard cap: single bet cannot exceed 4% of bankroll (`MAX_BET_PCT = 0.04`).
-- Drawdown halt: if realized drawdown from the starting bankroll exceeds 15%,
-  `kelly_corr()` returns 0.0 for all bets.
-
-**`kelly_b_stake()` -- edge-proportional sizing (Iter-33, shipped).**
-Instead of a binary above/below threshold, sizes all positive-edge bets
-proportionally to edge magnitude. Bigger edges get a higher estimated p_win
-and therefore a larger Kelly fraction, capped at 3 units. Per-stat hit-rate
-anchors are calibrated from Iter-22+25+28 production data (1,016 OOS bets).
-
-When `KELLY_B_ENABLED = True` (the current default in `src/prediction/bet_thresholds.py`),
-`bet_selector` calls `kelly_b_stake()` for above-threshold bets.
+That line is a made-up example of the format, not a recorded pick.
 
 ---
 
-## Step 6: CLV tracking + the real-money gate
+## Steps 5 to 7
 
-**What CLV means here.** CLV (closing line value) measures whether the price at
-bet time was better than the final sharp closing price. Positive CLV = locked a
-more favorable number than where the efficient market settled.
-
-```
-OVER  bet: CLV = (closing_line - opening_line) / |opening_line|
-           positive when closing > opening (market agreed, moved the line up)
-UNDER bet: CLV = (opening_line - closing_line) / |opening_line|
-           positive when closing < opening (market agreed, moved the line down)
-```
-
-This convention is implemented in `betting_portfolio.py::record_clv()` and enforced
-consistently in `scripts/clv_tracker.py`, `clv_tracker_daemon.py`, and
-`player_props.py`.
-
-A legacy analysis dashboard lives at `GET /clv` (FastAPI + Jinja, `api/clv_router.py`).
-It is a **backtest/paper analysis tool**, not the product surface: the headline metric
-is **CLV** (closing-line value -- the honest edge yardstick); any PnL/ROI/Sharpe tiles it
-renders are **paper, units-based, backtest-descriptive only** -- they are NOT real-money
-results and NOT an edge or profit claim (real money is default-DENY; see
-`10_HONEST_LIMITS.md`). The canonical, units-only product UI is the webapp (`/bets`,
-`/paper`, `/models`); CLV is what actually tells you whether a number beat the close.
-
-**The real-money gate (`scripts/platformkit/pm_trading/realmoney_gate.py`).**
-This module is DECISION-ONLY -- it never moves money or authorizes placement. It reads
-the paper CLV ledger and checks four pre-registered criteria (fixed before the data):
-
-| Criterion | Threshold |
-|---|---|
-| Settled paper bets with real CLV | >= 500 |
-| Bootstrap 95% lower bound on CLV% | strictly > 0.0 |
-| Fraction of bets that beat the close | >= 55% |
-| Fraction of record on TRUE (not proxy) closes | >= 90% |
-| ROI | NOT a criterion -- CLV is the honest yardstick |
-
-These four are what this module checks. They are not the full bar: the six pre-registered
-gates in [GO_LIVE_GATES.md](../GO_LIVE_GATES.md) (2026-09-17) must also all pass.
-
-Even when all four pass, the gate returns `eligible=True` as advice only. A human
-flip of a separate environment variable is the only path to real-money placement.
-The system has never placed real money. The ledger that would seed the gate does not
-yet have enough settled bets to pass MIN_SETTLED_N.
-
----
-
-## Step 7: Portfolio guards + risk surface
-
-`src/prediction/betting_portfolio.py` enforces portfolio-level limits:
-
-- `MAX_OPEN_BETS = 20` -- never more than 20 bets in flight simultaneously.
-- `MAX_DRAWDOWN_PCT = 0.15` -- halt all new bets when drawdown from starting
-  bankroll exceeds 15%.
-- Quarter-Kelly cap: `KELLY_FRACTION = 0.25`.
-- Per-bet cap: `MAX_BET_PCT = 0.04` (4% of bankroll).
-
-`GET /api/risk/status` (in `api/_risk_router.py`) returns the live snapshot: current
-bankroll, daily PnL and stake, open-bet count, 30-day drawdown, and kill-switch state.
-Drawdown alerts fire to Slack when threshold crosses 10% (warning) or 15% (auto-engage
-kill-switch). The kill-switch halts the decision engine from emitting recommendations
-entirely until manually disengaged.
-
-`GET /health/ops` (in `api/main.py`) aggregates scraper freshness, CLV hit-rate, drift
-flags, and component health -- the operational dashboard.
+Bet sizing, the two meanings of "CLV", the real-money gate and the portfolio limits are on their own page:
+[05b Sizing and gates](05b_SIZING_AND_GATES.md).
 
 ---
 
 ## What the system does NOT do
 
 - **No real-money placement.** The entire chain operates on units, not dollars. The
-  `bet_selector.py` default is `dry_run=False` (reads from config), but
-  `config/betting.yaml` sets the paper mode. Even if wired for live placement,
-  the risk gate and kill-switch are the last line of defense.
-- **No claimed pregame edge.** The market is efficient pregame. The calibrated model
-  TRAILS the devigged close on MLB moneyline (+0.0039 Brier, 95% CI [+0.0028, +0.0051]) and soccer O/U 2.5 (+0.0076, [+0.0059, +0.0092]) and is indistinguishable from it on NBA moneyline at an underpowered n=372 (corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24). The execution
+  `bet_selector.py` default is `dry_run=False` (it reads the config), and
+  `config/betting.yaml` sets paper mode. A safer default would be `dry_run=True`; no order-placing
+  client is connected, which is what prevents a real order today.
+- **No claimed pregame edge.** The calibrated model
+  TRAILS the devigged close on MLB moneyline (+0.0039 Brier, 95% CI [+0.0028, +0.0051]) and soccer O/U 2.5 (+0.0076, [+0.0059, +0.0092]) and is indistinguishable from it on NBA moneyline at an underpowered n=372 (corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24; the soccer row is provisional, [known limitations](../KNOWN_LIMITATIONS.md)). The execution
   layer does not manufacture edge that the model did not find.
-- **No cross-book arbitrage claims.** `detect_arb()` surfaces pure arbitrage (combined
-  implied probability < 1.0) as an informational signal. Arb opportunities at real
-  books are fleeting and line-limit constrained; the system does not automate capture.
+- **No cross-book arbitrage claims.** `detect_arb()` lists recorded price pairs whose combined
+  implied probability is below 1.0. It is information only. Whether such a pair could have been
+  taken was never tested, and nothing is automated.
 
 ---
 
@@ -329,7 +253,7 @@ multi-book CSVs
           |
           v
   betting_portfolio.kelly_b_stake()
-    [edge-proportional, capped at 3u, per-stat correlation penalty]
+    [by distance from the line, capped at 3u]
           |
           v
   shadow_logger.log_evaluation()   <-- ALL candidates, pass or fail
@@ -340,8 +264,8 @@ multi-book CSVs
     [after market close]
           v
   betting_portfolio.record_clv()
-    CLV = (close - open) / |open| [OVER]
-    CLV = (open - close) / |open| [UNDER]
+    line move = (close - open) / |open| [OVER]
+    line move = (open - close) / |open| [UNDER]
           |
           v
   data/clv/daily_clv.csv  -> GET /clv dashboard
@@ -369,4 +293,5 @@ multi-book CSVs
 - `api/clv_router.py` -- CLV dashboard at `GET /clv`, daily sparkline.
 - `api/execution_router.py` -- thin wrappers: `/api/portfolio/summary`, `/api/portfolio/open`, `/api/portfolio/log`, `/api/arb/detect`.
 - `scripts/platformkit/pm_trading/realmoney_gate.py` -- advisory CLV-based real-money eligibility check; never authorizes placement.
-- `docs/research/validation-methodology.md` -- CLV-over-ROI doctrine, Shin model references.
+- [CLV_AND_MARKOUT.md](../CLV_AND_MARKOUT.md) -- the CLV definition and why ROI is not used.
+- [`scripts/platformkit/execution/`](../../scripts/platformkit/execution/) -- the public execution folder: fees, markout, the order state machine and its tests.

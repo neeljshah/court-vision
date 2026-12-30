@@ -1,5 +1,9 @@
 # Execution Engine — Multi-Book Routing and Account Health
 
+> **Status:** design of May 2026, corrected 2026-12-30. **No venue adapter is built and no real order has ever been sent.** No advantage over the market has been measured ([scoreboard.md](../scoreboard.md)); the bar for going live is [GO_LIVE_GATES.md](../GO_LIVE_GATES.md).
+
+**On this page:** [Overview](#overview) - [Upstream Contract -- what reaches the router](#upstream-contract----what-reaches-the-router) - [Routing Logic](#routing-logic) - [Book Adapters](#book-adapters) - [Account Health Model](#account-health-model) - [Circuit Breakers](#circuit-breakers) - [Paper Trading](#paper-trading) - [P2P Market Making](#p2p-market-making) - [Monitoring](#monitoring)
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
 *Architecture design. Dry-run (`LIVE_BETTING=0`) gate enforced until paper trading passes.*
@@ -8,7 +12,7 @@
 
 ## Overview
 
-The execution engine is the last mile: sized bets from the Kelly sizer flow here and get placed at the optimal venue at the best available price. It is designed to manage nine venue adapters, track account health across all books, route to P2P when price is competitive, and enforce kill switches. Currently only the generic reference layer (`src/execution/base_adapter.py`, `src/execution/book_router.py`) exists; no per-venue adapter is coded yet.
+In the design, sized paper bets would flow here and be routed to the venue with the best available price. It is meant to manage nine venue adapters, track account health across all books, route to P2P when price is competitive, and enforce kill switches. Currently only the generic reference layer (`src/execution/base_adapter.py`, `src/execution/book_router.py`) exists; no per-venue adapter is coded yet.
 
 No live capital is deployed until all circuit breakers are coded, tested, and the six pre-registered gates in [GO_LIVE_GATES](../GO_LIVE_GATES.md) (2026-09-17) all pass.
 
@@ -61,7 +65,7 @@ Priority 4: Correlation with existing bets at same book
 
 Priority 5: P2P preference
     -> If Novig/ProphetX price within 0.5 points of best sportsbook price:
-      -> Route to P2P (zero vig makes up the difference over volume)
+      -> Route to P2P (lower fees can make up a small difference in price)
 ```
 
 ---
@@ -76,7 +80,7 @@ No public API exists for these books. Two approaches:
 System generates bet slip details (book, market, side, amount) and alerts for manual placement. Lowest automation, highest reliability, no TOS risk.
 
 **Option B: Playwright automation**
-Automate web interface via headless browser. Higher throughput; higher detection risk. Books increasingly fingerprint browser automation. Implementation: `src/execution/book_router.py`
+Automate the web interface with a browser. This is likely to break the terms of many books. Not built.
 
 Current implementation: neither option is coded per-book yet. Only the generic reference layer exists (`src/execution/base_adapter.py`, `src/execution/book_router.py`); no DraftKings/FanDuel/BetMGM/Caesars/bet365/Fanatics adapter is implemented.
 
@@ -141,7 +145,7 @@ Before live capital:
 1. Run the full daily stack with `LIVE_BETTING=0`
 2. Record every recommended bet: book, market, side, recommended amount, model edge
 3. Record actual outcome for each settled bet
-4. Compute CLV (closing line at tip-off vs model probability at recommendation)
+4. Compute CLV (the price taken against the closing price, both with the margin removed)
 5. Compute paper ROI (would have been returned if bets were placed)
 6. **Gate:** all six pre-registered gates in [GO_LIVE_GATES](../GO_LIVE_GATES.md) (2026-09-17)
 7. If all six pass: manual review -> flip `LIVE_BETTING=1`
@@ -164,12 +168,17 @@ Operational runbook: [EXECUTION_GUIDE](../EXECUTION_GUIDE.md).
 
 On Novig and ProphetX, the router can post lines rather than match them. Mechanics:
 
-1. Model identifies a market where it has edge on both sides (e.g., model says P(pts > 27.5) = 0.54, book is posting -110/-110 implying 0.5238 per side)
-2. Router posts your own line: O27.5 at -108 over, +100 under
-3. Other bettors match your posted lines
-4. You collect the edge in aggregate across matched bets
+1. The model gives its own probability, for example P(pts > 27.5) = 0.54
+2. The router posts a price on each side that implies slightly more than the model's probability for that side: the
+   over shorter than -117 and the under shorter than +117
+3. Other bettors match the posted prices
+4. If the model were right and both sides filled evenly, the small margins would add up
 
-**Endgame significance:** No account limiting is possible when you are the market maker, not the bettor. As sportsbook accounts age and limits tighten, P2P market making becomes the primary venue for sustained edge extraction.
+**Correction, 2026-12-30:** the first version gave -108 on the over as its example. That implies 0.519, below the model's own 0.54,
+so the poster would lose on average on that side.
+
+**Why this is hard:** the people who take a posted price often know something the model does not. A model that trails the close, as
+mine does, would expect to be picked off. Nothing here has been tried, even on paper, on these two venues.
 
 **Requirements:** Well-calibrated model (calibration errors produce adverse selection), sufficient bankroll to post meaningful contract sizes, low enough variance that edge realizes before a bad run forces withdrawal.
 

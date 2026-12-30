@@ -11,6 +11,7 @@ import type { Cite, Insight, Mod, Out } from "@/app/(analytics)/analytics/m/[id]
 import { DataIntegrityNotice } from "@/components/analytics/DataIntegrityNotice";
 import { ModuleEvidence } from "./ModuleEvidence";
 import { ModuleReadingGuide } from "./ModuleReadingGuide";
+import { SourceRows, sourceLimits, sourceTables } from "./SourceRows";
 import { getTimingModuleEvidence } from "@/lib/analytics/timingModuleEvidence";
 import { TimingModulePanel, TimingModuleReceipts } from "./TimingModulePanel";
 
@@ -104,6 +105,9 @@ export function ModuleDetail({ mod, out, insight, subtitle }: { mod: Mod; out: O
   const integrityNotices = noticesForModules([mod.id]);
   const source = fatigueReview ? mod.out_path : cited[0]?.path || mod.out_path;
   const sourceHref = artifactUrl(source);
+  // Rows of a source whose inputs are withdrawn are not printed as results.
+  const underReview = integrityNotices.some(notice => notice.status === "under-review");
+  const tables = !underReview && !timing && !chart && !cited.length && evidence.availability === "published" && mod.id !== "novel_stats_index" ? sourceTables(out) : [];
   const envelope: ScoutEnvelope = insight && !fatigueReview
     ? { status: descriptive ? "descriptive_only" : "ok", prose: insight.headline_insight || "", chips: cited.slice(0, 4).map(cite => ({ value: text(cite.value), label: cite.field, sourceArtifact: cite.path || mod.out_path, ...date, verdict: "descriptive_only" })) }
     : { status: "no_data", prose: "" };
@@ -120,8 +124,9 @@ export function ModuleDetail({ mod, out, insight, subtitle }: { mod: Mod; out: O
       {!timing && chart && !useChartImage && <Figure source={mod.out_path} {...date} title={safeTitle} denominator={denominator} note={presentation.reason} verdict="descriptive_only"><div className="mv-data-figure" data-testid="published-data-figure" role="region" tabIndex={0} aria-label="Published replacement measurements (scrollable table)" data-scroll-region><table>{replacement.caption && <caption style={{ textAlign: "left", fontSize: 13, paddingBottom: 6 }}>{replacement.caption}</caption>}<thead><tr>{replacement.headers.map(header => <th scope="col" key={header}>{header.replaceAll("_", " ")}</th>)}</tr></thead><tbody>{replacement.rows.map((row, index) => <tr key={index}>{replacement.headers.map(header => <td key={header}>{value(row[header])}</td>)}</tr>)}</tbody></table></div></Figure>}
       {!fatigueReview && <ModuleReadingGuide howToRead={insight?.how_to_read} />}
       <ModuleEvidence evidence={evidence} moduleId={mod.id} />
-      {!timing && !chart && evidence.availability === "published" && <div className="mv-nochart mono">{mod.id === "novel_stats_index" ? <>This source is the index of the experimental measurements. <Link href="/analytics/novel/">Open the experimental measurements page</Link></> : cited.length ? "This source has no chart. Its cited measurements appear below." : "This source has no chart or summary table on this page. Its measurements are in the source file linked under Receipts."}</div>}
-      {!fatigueReview && !timing && evidence.availability !== "unavailable" && <ScoutNote envelope={envelope} />}
+      {tables.length > 0 && <SourceRows tables={tables} limits={sourceLimits(out)} source={mod.out_path} asOf={date.asOf} />}
+      {!timing && !chart && !tables.length && evidence.availability === "published" && <div className="mv-nochart mono">{mod.id === "novel_stats_index" ? <>This source is the index of the experimental measurements. <Link href="/analytics/novel/">Open the experimental measurements page</Link></> : underReview ? "This source is under review because its inputs were withdrawn, so its rows are not shown here. The old file stays linked under Receipts as a record." : cited.length ? "This source has no chart. Its cited measurements appear below." : "This source has no chart or summary table on this page. Its measurements are in the source file linked under Receipts."}</div>}
+      {!fatigueReview && !timing && evidence.availability !== "unavailable" && !(tables.length && envelope.status === "no_data") && <ScoutNote envelope={envelope} />}
       {!fatigueReview && insight?.what_it_means && <section className="mv-prose"><h2 className="overline">What it means</h2><p>{insight.what_it_means}</p></section>}
       {!fatigueReview && insight?.caveat && <section className="mv-caveat"><h2 className="overline">Caveats and confounds</h2><p>{insight.caveat}</p></section>}
     </div><aside className="mv-side"><section className="mv-box"><h2 className="serif">Receipts</h2>

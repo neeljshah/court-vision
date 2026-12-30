@@ -26,6 +26,10 @@ measured data reason, not a gap. DESCRIPTIVE_ONLY; no advantage or return claim.
 """
 from __future__ import annotations
 
+import argparse
+import json
+from pathlib import Path
+
 CORPUS = "data/domains/mlb/games.parquet x odds.parquet, 2010-04-04..2021-11-02, 27983 games"
 
 # (slug, reason). Slugs are mechanism_exposure.slugify() outputs and must match
@@ -127,3 +131,30 @@ WIRING: dict[str, dict] = {slug: {"source": None, "expr": None, "reason": reason
 
 # A duplicate slug would silently drop a mechanism from the ledger join.
 assert len(WIRING) == len(ROWS), "duplicate MLB mechanism slug in ROWS"
+
+
+def check() -> None:
+    """Rebuild both saved MLB files from the rows above; no private input is needed.
+
+    The saved ``corpus`` window is not compared: mechanism_foundry wrote the NBA window
+    (2025-10-21..2026-04-12) into the MLB file. No row uses it, because none has a trigger.
+    """
+    out = Path(__file__).parent / "out"
+    declared = [{"mechanism_id": slug, "trigger": None, "source_artifact": "(none)",
+                 "planned": "NOT_TESTABLE", "reason": reason, "as_of": None} for slug, reason in ROWS]
+    prereg = json.loads((out / "mechanism_wiring_prereg_mlb.json").read_text(encoding="utf-8"))
+    assert prereg == declared, "saved declaration differs from ROWS"
+    saved = json.loads((out / "mechanism_wiring_mlb.json").read_text(encoding="utf-8"))
+    assert saved["rows"] == [{**row, "verdict": "NOT_TESTABLE", "n": 0} for row in declared], "rows differ"
+    total = len(ROWS)
+    assert saved["counts"] == {"mechanisms": total, "wired": total, "with_trigger": 0, "not_testable": total,
+                               "queued_for_charged_run": 0, "by_verdict": {"NOT_TESTABLE": total}}, "counts differ"
+    assert saved["as_of"] is None and saved["edge_claimed"] is False
+    print(f"OK: {total} MLB rows recomputed, all NOT_TESTABLE; the saved corpus window is not compared")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="MLB mechanism wiring rows")
+    parser.add_argument("--check", action="store_true", help="recompute the saved JSON, write nothing")
+    if parser.parse_args().check:
+        check()

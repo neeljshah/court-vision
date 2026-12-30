@@ -1,39 +1,41 @@
 # Platform Tooling Reference
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+> **Status (2026-12-30):** a reference to the private tooling as it stood in mid-2026, with the results text corrected.
+> Process lists and test counts were not refreshed.
+>
+> **Repository layout note.** The engine, adapters, most scripts and tests, and the data named here are private, so most
+> commands do not run on a public clone. The public subset is listed first below and in [REPRODUCE.md](../REPRODUCE.md).
 
-This tooling backs a converged 4-sport (NBA / MLB / Soccer / Tennis) CALIBRATED
-prediction platform: one leak-free win-prob per sport anchors a coherent pregame
-surface plus an in-game repricer. Measured leak-free / OOS on held-out data
-(numbers live in `vault/_Edge_Maps/`; the single honesty truth-source is
-`docs/JOB_EVIDENCE_PACKET.md`), the platform measures two things:
+## What you can run from a public clone
 
-- **Pregame TRAILS the devigged close on MLB moneyline (+0.0039 Brier, 95% CI [+0.0028, +0.0051]) and soccer O/U 2.5 (+0.0076, [+0.0059, +0.0092]) and is indistinguishable from it on NBA moneyline at an underpowered n=372 (corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24)** on team-strength
-  markets (NBA moneyline, MLB moneyline, Soccer O/U-2.5), also trailing on totals
-  and ATP match-win by freshness data (injuries, lineups, park / weather, starting
-  pitchers) a public / box model cannot see.
-- **In-game conditioning WINS in all 4 sports** - fusing the pregame intelligence
-  prior with the realized score state beats the static pregame line (NBA, MLB,
-  Soccer, Tennis each show a measured Brier reduction). This is the one
-  measured calibration gain, against a static pregame prior; against the live market price, measured on
-  MLB and soccer, the in-game models are behind.
+| Tool | What it does | Command |
+|---|---|---|
+| [verify_public.py](../scripts/platformkit/eval_gate/verify_public.py) | Rescores the published soccer forecasts, compares them with the stated figures, and lists the rows it cannot recompute | `python -m scripts.platformkit.eval_gate.verify_public` |
+| [check_all.py](../scripts/platformkit/analytics_showcase/check_all.py) | Re-checks the saved results behind the analytics site | `python scripts/platformkit/analytics_showcase/check_all.py` |
+| [claim_consistency.py](../scripts/platformkit/eval_gate/claim_consistency.py) | Looks for chosen figures that disagree and for withdrawn figures quoted as current | `python -m scripts.platformkit.eval_gate.claim_consistency` |
+| [venue_fees.py](../scripts/platformkit/execution/venue_fees.py) | Computes Kalshi and Polymarket fees from their published formulas | `python -c "from scripts.platformkit.execution.venue_fees import fee_kalshi_taker as t; print(t(10, 0.50))"` prints `0.18` |
 
-In the private tree both scoreboards also run end-to-end on small fixtures
-(`scripts/platformkit/beat_the_close_scoreboard.py` and `ingame_scoreboard.py`,
-`--corpus tests/fixtures/proof`). The tooling below enforces the discipline that
-makes those claims trustworthy: leak-free walk-forward features, independently
-reproducible results, FDR-correct evaluation, and calibrated (not inflated)
-probability output.
+**On this page:** [research harness](#research-harness) - [calibration tools](#robustness--calibration-tooling) -
+[the supervised processes](#the-always-on-stack-supervisor--boot) - [harness, jobs and paper stack](#the-build-harness-the-daemon-fleet-and-the-paper-execution-stack) -
+[tests](#verification)
 
-**The honest disclaimer.** Pregame sports markets are efficient: we match or
-trail the devigged close, we do not beat it, and we never claim a $ edge, ROI, or positive
-expected value. Across all tested signal families, every candidate run through the
-real honest gate (`src.loop.gate`) produced a REJECT verdict on out-of-sample
-corpora - and those honest nulls are first-class, durable successes that prevent
-repeated work and constrain future hypotheses. A SHIP verdict would require >= 2
-independent corpora, FDR-corrected p < 0.05, and positive forward CLV vs real
-closing lines; no such verdict exists. Good calibration (ECE) confirms the
-probability scale is reliable; it does not imply beating the market close.
+## What the tools are for
+
+They back one forecasting system for NBA, MLB, soccer and tennis: features built only from earlier games, results that can
+be run twice with the same answer, corrections for testing many ideas, and probabilities checked against what happened.
+
+- **Before a game**, no model scored better than the closing price. MLB winner is behind by 0.0039 Brier (95% interval
+  0.0028 to 0.0051) and soccer over/under 2.5 by 0.0076 (0.0059 to 0.0092). On NBA winner, 372 games cannot tell the two
+  apart ([recompute](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)).
+- **During a game**, knowing the score improves on my own fixed pregame forecast. That is not a market comparison. On 177
+  cleaned MLB games the model was behind the live price by 0.0170 ([paired test](evidence/harness/S541_gate_a0_rederive_2026-09-29.md)).
+- **None of the 60 candidate signal classes shipped.** Only the verdicts were kept, so the family-wide test cannot be
+  redone ([memo](evidence/MULTIPLICITY_MEMO_2026-09-22.md)). Good calibration means that the probabilities can be read at face
+  value. It does not mean a better score than the close.
+
+**The soccer row is provisional.** The published run let a forecast use results of matches played earlier on the
+same day. A private diagnostic that removes this still trails the close by about 0.0074. A corrected public run is
+pending ([known limitations](KNOWN_LIMITATIONS.md)).
 
 ---
 
@@ -65,7 +67,7 @@ explicitly noted.
 |--------|---------|-----|-------------------|
 | `calibration_conformance.py` | Measures per-sport Brier score, ECE, and per-decile reliability bins. Verdicts: PASS (ECE < 0.05) / WARN (< 0.10) / FAIL (>= 0.10). | `python scripts/platformkit/calibration_conformance.py` | Hard-coded `HONESTY_NOTE`: "CALIBRATION != EDGE". Verdict refers only to reliability quality, not profitability. |
 | `recalibration.py` | Walk-forward isotonic recalibration (strictly expanding window  -  event i uses only events 0 ... i-1). Compares raw vs recal ECE per sport. | `python scripts/platformkit/recalibration.py` | Reports honestly; near-zero or negative delta is noted as expected for already well-calibrated models. Embeds `CALIBRATION_NOTE` constant in output. |
-| `hygiene_lint.py` | Scans every git-tracked file for (a) retracted numbers (+18.38%, 0.119/0.1191 endQ3 Brier, +54%/+54.57%) outside retraction-context lines, and (b) edge-claim phrases ("our edge", "profitable", "beats the market", "guaranteed", "+EV proven", "proven edge"). | `python scripts/platformkit/hygiene_lint.py` | Exit 0 = clean; exit 1 = violations found. Output format: `path:line:CATEGORY: matched_text`. Retraction-context exemption for retracted numbers; no exemption for edge-claim phrases. |
+| `hygiene_lint.py` | Scans every tracked file for (a) the withdrawn headline figures outside a line that says they are withdrawn, and (b) phrases that claim a betting advantage ("our edge", "profitable", "beats the market", "guaranteed"). The withdrawn figures themselves are listed in [the packet, section 4](JOB_EVIDENCE_PACKET.md). | `python scripts/platformkit/hygiene_lint.py` | Exit 0 = clean; exit 1 = violations found. Output: `path:line:CATEGORY: matched_text`. |
 | `validate_adapter.py` | Adapter bootstrap scorecard. Runs the Sec 7/Sec 8 conformance checklist against a domain adapter's `SportContext` via `kernel.testing.conformance`. Items not yet contractable print `NOT_YET_CONTRACTED`; corpus-gated items print `SKIP` with reason. | `python scripts/platformkit/validate_adapter.py --sport <sport_id>` or `--toy` | Never fakes PASS for unimplemented items. Exits non-zero on any FAIL. |
 | `check_no_public_push.py` | Pre-push tripwire. Blocks pushes to the public `origin` remote (`neeljshah/court-vision`) while any phase is open in `.planning/platform/build_state.json`. Read-only; never performs a push. | `python scripts/platformkit/check_no_public_push.py --check origin` (exit 1) / `--check private` (exit 0) | Designed as a git pre-push hook, but not installed as one ([PLATFORM_HARNESS.md](PLATFORM_HARNESS.md), Invariants); the pre-push guard in this repository is `scripts/hooks/prepush_guard.py`. Exit 0 = allowed; exit 1 = blocked; exit 2 = fatal. |
 | `check_import_contract.py` | AST-only import-direction guard. Enforces: (1) kernel purity  -  `kernel/` may not import `src.*`, `domains.*`, `api.*`, `scripts.*`; (2) cross-adapter ban  -  `domains/<a>/` may not import `domains/<b>/`. | `python scripts/platformkit/check_import_contract.py` | AST-only; never executes inspected files. Output: `<path>:<line>:KERNEL_IMPORT_VIOLATION` or `CROSS_ADAPTER_VIOLATION`. |
@@ -153,16 +155,17 @@ summarizes above:
   fill (`pm_trading/fill_sim.py` VWAP-walks the opposite side's captured
   Kalshi depth ladder; fail-closed `None`/`no_book` on a stale or missing
   book rather than dressing an unsimulated mid-fill as a book-fill), and is
-  settled/graded behind a fail-closed greenlight gate. The same doc's Sec. 7
-  covers the cross-venue arb lane (`pm_trading/cross_venue_arb.py` +
-  `run_cross_venue_arb.py`) -- a fee-aware two-way lock scanner that fences
+  settled/graded behind a fail-closed greenlight gate. It describes July 2026; what the later desk ran is in
+  [PAPER_DESK_RECORD.md](PAPER_DESK_RECORD.md). The same doc's Sec. 7
+  covers the scan for price differences between venues (`pm_trading/cross_venue_arb.py` +
+  `run_cross_venue_arb.py`) -- a fee-aware scanner of hypothetical two-way pairs that fences
   soccer out by default (three-way moneyline risk) and stamps both legs of
-  every lock idempotently.
+  every pair once.
 
 ### The id-aware G1 baseline
 
 `scripts/platformkit/run_pytest_baseline.py` is the ONE sanctioned exception
-to the per-file-only pytest rule (P0-H-005): a serial, budgeted (8h hard
+to the one-test-file-at-a-time rule: a serial, budgeted (8h hard
 stop), instrumented full-suite run that produces the frozen failing/error-id
 baseline the harness's **G1 gate** (`scripts/platform_harness/gates.py`)
 diffs future runs against. G1 is **id-aware**, not a raw pass/fail count: a

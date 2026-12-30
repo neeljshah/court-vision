@@ -9,6 +9,9 @@ import { githubDoc } from "@/components/shell/nav";
 import { CANONICAL_PATH, figure } from "@/lib/canonicalFigures.server";
 import { countWord } from "@/lib/analytics/novelCards";
 import { basePath, pageMeta } from "@/lib/seo/meta";
+import { SoccerFault } from "@/components/home/SoccerFault";
+import { ByRole } from "./ByRole";
+import { GapStrip, gapScale } from "@/components/home/GapChart";
 import { RETRACTED_FIGURE, loadPacketTable } from "../evidence/retractions/packetTable";
 
 export const metadata: Metadata = pageMeta("/start/", {
@@ -59,6 +62,10 @@ export default function StartPage() {
             On {fmtCount(soccer.n)} soccer matches (over or under 2.5 goals) my forecast has a Brier score of {fmtDecimal(soccer.model)} and
             the closing price {fmtDecimal(soccer.close)}. Lower is better, so mine is worse by {fmtSigned(soccer.gap)} (95% interval {fmtInterval(soccer.ci95)}).
           </p>
+          <div className="max-w-md">
+            <GapStrip row={soccer} scale={gapScale([soccer])} label="Soccer over/under 2.5 goals" />
+            <p className="m-0 text-xs">Blue line: the closing price. Amber: my gap to it, with its 95% interval. Further right is worse.</p>
+          </div>
           <p><Link href="/analytics/calibration/" className={A}>See every sport against the closing price</Link></p>
         </Stop>
         <Stop n={2} title="A figure I withdrew">
@@ -93,6 +100,8 @@ export default function StartPage() {
           <p><Link href="/evidence/" className={A}>See which file each claim comes from</Link></p>
         </Stop>
       </ol>
+      <p className="m-0 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground"><SoccerFault /></p>
+      <ByRole />
     </div>
   );
 }

@@ -1,5 +1,8 @@
 # `scripts/platformkit/` — the platform toolkit
 
+> **Status (2026-12-30): a map of the private toolkit, mid-2026, plus an up-to-date list of what is public.** The private tools were
+> not run again for this page.
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
 `scripts/platformkit/` is a large collection of CLIs and libraries that sits alongside the
@@ -10,7 +13,21 @@ proof harnesses live *today* — much of what `../PLATFORM.md`'s target-state di
 `kernel/` is, as of this writing, implemented here instead (cross-referenced in
 [../kernel/README.md](../kernel/README.md)).
 
-This page is an orientation map. Every subsystem below was verified by reading the actual code.
+## What is public
+
+The public repository holds five folders and a few single files of this toolkit:
+
+| Public folder | Files in Git | What it is | Start here |
+|---|---|---|---|
+| `analytics_showcase/` | 219 | saved results and the scripts that check them | [README](../../scripts/platformkit/analytics_showcase/README.md) |
+| `eval_gate/` | 216 | scoring, walk-forward splits, devig, the claim check, dated test records | [README](../../scripts/platformkit/eval_gate/README.md) |
+| `intel_validation/` | 167 | builders of player and team claims, and the code that recomputes them | [README](../../scripts/platformkit/intel_validation/README.md) |
+| `benchmarks/` | 21 | model-versus-market comparisons, with saved outputs | [README](../../scripts/platformkit/benchmarks/README.md) |
+| `execution/` | 12 | fees, paper quotes, an order state machine, a mock exchange | [folder](../../scripts/platformkit/execution/) |
+
+Single files: `check_ingame_join_integrity.py`, `clv_ledger.py`, `clv_ledger_dedup.py`, `clv_ledger_io.py` (with its test) and
+`reject_ledger.py`. The file counts are `git ls-files` on 2026-12-30, before the README files linked above were added.
+Everything below describes the private toolkit.
 
 ---
 
@@ -31,27 +48,27 @@ full narrative is in [../PLATFORM.md](../PLATFORM.md); here's the one-line summa
 
 ## Major subsystems
 
-Grouped by what they do (each verified against real code):
+Grouped by what they do:
 
 | Area | Subdirectory / files | One-line purpose |
 |---|---|---|
 | Cost / economics | `econ/`, `cost_ledger.py` | Per-venue transaction-cost model (fees as probability thresholds) + after-cost scoreboards |
-| Edge greenlight gate | `econ/edge_greenlight.py`, `greenlight_criteria.py`, `greenlight_trust_honesty.py` | Read-only nightly report; a channel is GREEN only if 7 fixed criteria pass on both halves of a date-parity split. A GREEN pages a human — it never places a bet or flips a flag |
+| Nightly channel check ("greenlight") | `econ/edge_greenlight.py`, `greenlight_criteria.py`, `greenlight_trust_honesty.py` | Read-only nightly report; a channel is GREEN only if 7 fixed criteria pass on both halves of a date-parity split. A GREEN notifies a person; it never places a bet or flips a flag. It is a filter for further review, not a finding that a channel has an advantage |
 | Paper grading | `grade_paper*.py`, `paper/` | Settles paper bets, resolves closing lines with an honest fallback ladder, computes units-only scoreboards |
 | CLV ledger | `clv_ledger.py` + 13 `clv_ledger_*.py` | Append-only, status-keyed dedup, fail-closed honesty checks, units-only write rail |
 | Venue history | `venue_history/` | Historical Kalshi/Polymarket price-series backfill + coverage census |
 | Atlas / intelligence | `atlas/` | Builds the Obsidian-vault intelligence artifacts (person-free by default) |
-| Autoloop | `autoloop/` | The self-improving loop's zero-LLM cycle scheduler |
+| Autoloop | `autoloop/` | Schedules the recalibration loop; no language model involved |
 | Eval gate | `eval_gate/` | The offline, <60s golden-fixture ship/reject harness every change is judged against (walk-forward, DM-test) |
-| Answers / intel query | `answers/`, `intel_query/` | Natural-language query surface; dispatches by question type, answers only from independently-VERIFIED claims, REFUSES edge-language questions |
-| Proof modules | `proof_common/`, `proof_<sport>/` | Sport-blind V1-V4 leak-free OOS proof harness + per-sport leaf callables |
-| Execution | `execution/` | Order-book replay / fill-quality measurement — **no order path exists**; paper-only |
-| Predict matchup CLI | `predict_matchup.py` | The one buyer-facing CLI: pregame + in-game JSON for any sport in one call |
+| Answers / intel query | `answers/`, `intel_query/` | Natural-language query surface; dispatches by question type, answers only from claims whose arithmetic was recomputed, REFUSES edge-language questions |
+| Proof modules | `proof_common/`, `proof_<sport>/` | Out-of-sample test harness in four levels, with one set of functions per sport |
+| Execution | `execution/` | Order-book replay and fill-quality measurement. An order state machine exists and runs against a mock exchange; **no client that can place a real order is connected** |
+| Predict matchup CLI | `predict_matchup.py` | One command for one matchup: pregame + in-game JSON for any sport in one call |
 | Health monitors | `sla/`, `selfheal/`, `ops_sentinel/` | Advisory-only; none has restart or money authority |
 | Retention | `retention/` | Verified consolidation of daily archives into monthly parquet (never deletes without a row-count + hash check) |
 | Signal candidates | `weights/`, `l4/`, `combo/`, `market_coverage/` | Pre-registered, gated signal-discovery experiments — proposal only, never auto-promoted |
 | Prediction-market trading | `pm_trading/` | Kalshi/Polymarket paper-trading policy + sizing + a conservative advisory (never self-authorizing) real-money gate |
-| Quant | `quant/`, `quant_exec/` | Thin, audited wrappers around already-vetted CLV/sizing/devig primitives — no new math |
+| Quant | `quant/`, `quant_exec/` | Thin wrappers around the CLV, sizing and devig functions — no new math |
 | Showcase | `showcase/` | Proof Room snapshot exporter — one scrubbed, static JSON bundle (bridge/slate/calibration/claims/graveyard/machine/ledger + per-game replays) the public frontend reads; no live API exposure, no raw `data/` rows |
 
 ---
@@ -62,17 +79,17 @@ Grouped by what they do (each verified against real code):
 # One matchup, pregame + in-game, any sport
 python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL --elapsed 0 --home-score 0 --away-score 0
 
-# Reproduce the leak-free scoreboards on fixtures (private tree only)
+# Run the scoreboards on fixtures (private tree only)
 python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/proof
 python -m scripts.platformkit.ingame_scoreboard        --corpus tests/fixtures/proof
 
 # The fail-closed cross-sport parity grid
 python -m scripts.platformkit.parity_matrix
 
-# The nightly edge-greenlight report (read-only; a GREEN verdict pages a human, never places a bet)
+# The nightly channel check (read-only; a GREEN verdict notifies a person, never places a bet)
 python -m scripts.platformkit.econ.edge_greenlight
 
-# Ask a natural-language question, answered only from VERIFIED claims
+# Ask a question, answered only from claims that were recomputed
 python -m scripts.platformkit.intel_query.ask "what kind of shooter is Stephen Curry"
 ```
 

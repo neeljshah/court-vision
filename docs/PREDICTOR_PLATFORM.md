@@ -1,46 +1,31 @@
-# The Predictor Platform - a converged 4-sport calibrated forecaster
+# The forecasting system: four sports, one win probability per game
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
-
-> **What this is:** one converged, leak-free CALIBRATED prediction platform across
-> **NBA, MLB, Soccer, and Tennis**. For each sport a single win-probability anchors a
-> coherent pregame surface (moneyline, totals, derived markets) and an in-game repricer
-> that conditions on the realized game state. The selling point is **rigor** (leak-free /
-> walk-forward / OOS discipline, with self-caught retractions) plus the measured **in-game
-> conditioning gain over a static prior** and honest **calibration** - never a fabricated dollar edge.
+> **Status (2026-12-30):** a description of the private forecasting system as built in mid-2026, with its results text
+> corrected. For a one-page version see [PRODUCT_ONE_PAGER.md](PRODUCT_ONE_PAGER.md).
 >
-> **Honesty truth-source:** every number's provenance and every retracted over-claim live in
-> [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md). This doc cites it; it does not restate
-> retracted numbers. Open gaps: [docs/KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+> **Repository layout note.** The engine, the sport adapters, the sample files and the data are private, so the commands in
+> section 7 do not run on a public clone. What does run is in [REPRODUCE.md](../REPRODUCE.md).
+
+For NBA, MLB, soccer and tennis, one win probability per game anchors the other markets before the game, and a second
+step updates it from the score while the game is played.
+
+**On this page:** [what was found](#1-what-was-found) - [what each sport predicts](#2-what-each-sport-predicts) -
+[before the game](#3-scorecard-before-the-game) - [during the game](#4-scorecard-during-the-game) - [architecture](#5-architecture) -
+[why trust it](#6-why-the-numbers-can-be-trusted) - [run it](#7-reproduce-it)
 
 ---
 
-## 1. The thesis (read this first)
+## 1. What was found
 
-Three honest claims, all calibration/sharpness, never a dollar edge:
+1. **Before the game, no model scored better than the closing price.** MLB winner and soccer over/under 2.5 trail it, with
+   intervals that exclude zero. On NBA winner, 372 games are too few to tell the two apart.
+2. **Totals and ATP tennis trail by more.** Late news such as injuries, line-ups, weather and starting pitchers may explain
+   part of that. No test here isolated how much.
+3. **During the game, knowing the score improves on my own fixed pregame forecast.** A live price knows the score too. On
+   177 cleaned MLB games the model was behind it.
 
-1. **Pregame matches or trails the devigged closing line**: indistinguishable on NBA moneyline
-   (underpowered, n=372), behind on MLB moneyline and soccer O/U 2.5. The market is efficient; matching
-   the best available predictor (the devigged close) with our OWN data is the honest best case.
-2. **Pregame is also BEHIND on totals / derived markets** (NBA totals, MLB totals, ATP
-   match-win) by the **freshness data we cannot see** - injuries, lineups, weather,
-   park, starting pitcher - that the market prices and a public/box model cannot. The gap is
-   data-bound, not model-bound: a cleverer pregame model does not close it.
-3. **In-game conditioning is the one measured calibration gain, against a static pregame prior.**
-   Against the live market price, measured on MLB and soccer, the in-game models are behind
-   ([Gate A-0](evidence/ingame/GATE_A0_2026-09-14.md)).
-   Conditioning the same pregame intelligence prior on the realized mid-game state is sharper
-   than the static pregame line. For the MLB/Soccer/Tennis WIN rows the direction reproduces on the fixture;
-   the NBA in-game WIN is a real-corpus measurement (VALIDATION_PENDING without the private corpus -- the
-   committed fixture prints no-improvement for NBA, a SYNTHETIC ANCHOR ARTIFACT). (A live book
-   also sees the state, so this is forecaster QUALITY, not a tradeable dollar edge - we never
-   claim one; edge_claimed = False.)
-
-**We never claim:** a dollar edge / ROI / profitable betting edge; beating the close; a
-computer-vision predictive moat (CV SHAP is ~0 in production today). Honest framings we DO
-use: "matches the devigged close within noise" (NBA moneyline only; MLB moneyline and soccer O/U 2.5 trail the close -- corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24), "calibrated", "the in-game conditioning gain over a static prior",
-"leak-free / walk-forward / OOS", and "we caught and retracted our own over-claims" - the rigor
-is the sell.
+I claim no return, no profit and no score better than the close. The earlier basketball video tracking showed no forecast
+gain: the planned comparison had no tracking data in it, and the retrain never ran.
 
 ---
 
@@ -58,59 +43,54 @@ repricer are coherent reads off that same anchor, not independent models.
 
 ---
 
-## 3. Scorecard - BEAT-THE-CLOSE (pregame quality vs the market)
+## 3. Scorecard: before the game
 
-Our model vs the **devigged closing line** on the SAME real outcomes, leak-free OOS on a
-held-out second half. Lower Brier / RMSE = sharper. MATCHES_CLOSE = the 95% interval of the gap
-includes zero; TRAILS_CLOSE = the interval lies on the close's side of zero (both from the
-[2026-09-24 recompute](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)); BEHIND = the market's freshness (injury/lineup/weather/park/SP) edge a public model cannot see.
-Calibration/accuracy only - NOT a dollar edge.
-Source: `vault/_Edge_Maps/_Beat_The_Close.md`.
+Each row scores the held-out second half of the data, in date order.
 
-| Sport | Market | Metric | Our model | Close | Verdict | Why |
-|---|---|---|---|---|---|---|
-| NBA | moneyline | Brier | 0.1735 | 0.1672 | **MATCHES_CLOSE** (underpowered, n=372) | MOV-aware Elo; within sampling noise of the close |
-| NBA | total (O/U) | RMSE | 19.17 | 18.11 | BEHIND | possessions/efficiency model; gap = injuries/lineups (freshness) |
-| MLB | moneyline | Brier | 0.2429 | 0.2390 | **TRAILS_CLOSE** (95% CI [+0.0028, +0.0051]) | walk-forward MOV-Elo; tiny deficit = pitcher-blindness (close prices SP) |
-| MLB | total (O/U) | RMSE | 4.72 | 4.44 | BEHIND | run-rate expected total; gap = park/weather/SP/lineup (freshness) |
-| Soccer | O/U-2.5 | Brier | 0.2465 | 0.2390 | **TRAILS_CLOSE** (95% CI [+0.0059, +0.0092]) | EW-Poisson + finishing + pooled Platt vs devigged Pinnacle close |
-| Tennis (ATP) | match-win | Brier | 0.2177 | 0.2028 | BEHIND | surface-Elo + Platt; ATP closes very efficient |
+| Market | Measure (lower is better) | Games | My model | Closing price | Difference (95% interval) | Verdict in the record |
+|---|---|---:|---:|---:|---|---|
+| NBA winner | Brier | 372 | 0.1735 | 0.1672 | +0.0063 (-0.0042 to +0.0168) | MATCHES_CLOSE: not resolved, sample too small |
+| NBA total points | RMSE | 372 | 19.17 | 18.11 | +1.06 (no interval) | BEHIND |
+| MLB winner | Brier | 13,992 | 0.2429 | 0.2390 | +0.0039 (+0.0028 to +0.0051) | TRAILS_CLOSE |
+| MLB total runs | RMSE | 1,679 | 4.72 | 4.44 | +0.28 (no interval) | BEHIND |
+| Soccer over/under 2.5 goals | Brier | 7,558 | 0.2465 | 0.2390 | +0.0076 (+0.0059 to +0.0092) | TRAILS_CLOSE, provisional |
+| Tennis (ATP) winner | Brier | 7,374 | 0.2177 | 0.2028 | +0.0149 (no interval) | BEHIND |
 
-**Reading it:** on NBA moneyline we are indistinguishable from the devigged close at an underpowered
-n=372; on MLB moneyline and soccer O/U 2.5 we TRAIL it by small margins whose 95% intervals exclude
-zero ([recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)). We also trail on totals and ATP. Closing the remaining gaps
-needs the data the market has (a freshness feed, forward) or in-game conditioning - not a
-cleverer pregame model.
+A positive difference means my model is worse. Intervals: [recompute of 2026-09-24](evidence/pregame/DM_RECOMPUTE_2026-09-24.md), with the bookmaker's margin
+removed proportionally. With Shin's method the NBA close is 0.1666 and the difference +0.0069 (-0.0038 to +0.0175).
+
+**The soccer row is provisional.** The published run let a forecast use results of matches played earlier on the
+same day. A private diagnostic that removes this still trails the close by about 0.0074. A corrected public run is
+pending ([known limitations](KNOWN_LIMITATIONS.md)).
+
+**The NBA closing price** comes from saved ESPN odds, and it is not established that it is the final one. With 372
+games the sample cannot tell the two forecasts apart; that is not the same as showing they are equal.
+
+Late information (injuries, line-ups, starting pitchers, weather) may explain part of the gaps on totals and tennis. No
+test here isolated how much.
 
 ---
 
-## 4. Scorecard - IN-GAME (conditional on realized state vs the static pregame line)
+## 4. Scorecard: during the game
 
-Conditioning on the **realized mid-game state** vs the **static pregame** predictor, on the
-SAME real outcomes. Lower Brier = sharper. WIN = the conditional forecaster is sharper - the
-sharpest forecaster fuses the pregame intelligence (ratings) AS THE PRIOR with the realized
-state, not either alone. Forecaster quality, NOT a dollar edge (a live book sees the state too).
-Source: `vault/_Edge_Maps/_Ingame_Scoreboard.md`.
-**NOTE: NBA row is real-corpus-only (VALIDATION_PENDING without the private corpus). The committed
-fixture prints no-improvement for NBA -- a SYNTHETIC ANCHOR ARTIFACT, not a refutation of the
-real-data result. For the MLB, Soccer, and Tennis WIN rows the direction
-reproduces on the fixture; the fixture prints its own demo numbers (section 7).**
+| Sport | When | Fixed pregame forecast | Score alone | Ratings and score | Games | Which run |
+|---|---|---:|---:|---:|---:|---|
+| NBA | end of Q1, Q2, Q3 | 0.219 | 0.172 | 0.163 | 1,313 | stricter re-run, 2026-09-04 |
+| MLB | after innings 3, 5, 7 | 0.249 | 0.128 | 0.128 | 23,279 | stricter re-run, 2026-09-04 |
+| Soccer, three-way result | half-time | 0.626 | - | 0.502 | - | first run only |
+| Soccer, over/under 2.5 | half-time | 0.264 | - | 0.176 | - | first run only |
+| Tennis (ATP) | after set 1 | 0.219 | - | 0.151 | - | first run only |
 
-| Sport | Checkpoint | Metric | Conditional | Static | Verdict | Corpus |
-|---|---|---|---|---|---|---|
-| NBA | end Q1/Q2/Q3 | Brier | **0.159** | 0.209 | WIN (real-corpus) | VALIDATION_PENDING -- fixture prints no-improvement (SYNTHETIC ANCHOR ARTIFACT); edge_claimed = False |
-| MLB | after inning 3/5/7 | Brier | **0.126** | 0.241 | WIN | direction reproduces on the fixture |
-| Soccer | half-time | Brier (1X2) | **0.502** | 0.626 | WIN | direction reproduces on the fixture; O/U-2.5 0.264 -> 0.176 also WIN |
-| Tennis | after set 1 | Brier | **0.151** | 0.219 | WIN | direction reproduces on the fixture (leak-free leader framing) |
+Brier score, lower is better. Knowing the score does most of the work: it accounts for about 84% of the NBA gain, and my
+ratings then take off a further 0.0091 (NBA) and 0.00023 (MLB) ([re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md)). The first published values, NBA
+0.209 -> 0.159 and MLB 0.241 -> 0.126, did not reproduce.
 
-The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
+**This is not a comparison with the market.** A live price already knows the score. On 177 cleaned MLB games my model
+scored 0.1691 against the live price's 0.1522: worse by 0.0170 (95% interval 0.0083 to 0.0254)
+([paired test](evidence/harness/S541_gate_a0_rederive_2026-09-29.md)). The cleaned soccer sample is too small for a verdict.
 
-**Reading it:** where a leak-free per-period corpus exists, the conditional-on-state forecaster
-is decisively sharper than the static pregame line. The strongest forecaster fuses the pregame
-prior with the realized state. For MLB/Soccer/Tennis the direction reproduces on the fixture in under
-60 seconds in the private tree. The NBA in-game win is a real-corpus measurement -- VALIDATION_PENDING for anyone
-without the full private corpus (data/domains/basketball_nba). Forecaster quality, not a dollar
-edge; edge_claimed = False across all rows.
+The private sample files point the same way for MLB, soccer and tennis. On the NBA sample there is no improvement, because
+its made-up pregame ratings already sit close to the results.
 
 ---
 
@@ -146,9 +126,9 @@ One sport-blind kernel + per-sport adapters. Adding a sport is an adapter, not a
   off the anchor: moneyline, totals, margin.
 - **`scripts/platformkit/live_read.py`** + `live_read_cli.py` (`cv-live`) - the in-game
   repricer that conditions the same prior on the realized state.
-- **`scripts/platformkit/predict_matchup.py`** (`cv-matchup`) - the unified CLI a buyer runs:
+- **`scripts/platformkit/predict_matchup.py`** (`cv-matchup`) - the single command:
   one matchup -> pregame surface + in-game reprice in a single JSON read, with an explicit
-  `"edge_claimed": false` and honest framing baked into every response.
+  `"edge_claimed": false` in every response.
 - **Leak-free / OOS proof modules** under `scripts/platformkit/proof_*` (`proof_nba`,
   `proof_mlb`, `proof_soccer`, `proof_tennis`, `proof_basketball_nba`, `proof_harness`, plus
   shared `proof_common`) cover
@@ -157,7 +137,7 @@ One sport-blind kernel + per-sport adapters. Adding a sport is an adapter, not a
   `ingame_scoreboard.py`) produce the tables in sections 3-4 from the private corpora; on the small
   fixtures they print demo numbers instead (section 7).
 
-The CLI returns an explicit no-edge contract. Real output (NBA, BOS vs LAL, pregame):
+Output as printed in mid-2026 (NBA, BOS vs LAL, pregame):
 
 ```json
 {
@@ -169,76 +149,52 @@ The CLI returns an explicit no-edge contract. Real output (NBA, BOS vs LAL, preg
 }
 ```
 
-> The `framing` string above is quoted as the tool printed it. The 2026-09-24 recompute supports it for NBA moneyline only
-> (underpowered, n=372); MLB moneyline and soccer O/U 2.5 trail the close
-> ([recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)).
+> The `framing` string above is quoted as the tool printed it, and it says too much: it holds for NBA winner only, and
+> there because 372 games are too few to tell. MLB winner and soccer over/under 2.5 trail the close ([recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)).
 
 ---
 
-## 6. Why this is sellable - the rigor IS the product
+## 6. Why the numbers can be trusted
 
-- **Leak-free by construction.** Walk-forward / OOS held-out evaluation, as-of feature
-  builders, truncation-invariance leak tests, and per-fold leak-guard gates. The proof modules
-  do not confirm headlines - they are built to refute them.
-- **Honest nulls are successes.** "BEHIND by freshness" and "TRAILS_CLOSE" are stated
-  plainly. The full-season backtest that proves the pregame market is efficient is reported as
-  a result, not buried. Every candidate pregame edge was REJECTED across >=2 independent corpora
-  -- including catching my own full-sample signals that sign-flip out-of-sample -- in the 4-sport
-  real-data edge hunt: [docs/MARKET_EFFICIENCY_PROOF.md](MARKET_EFFICIENCY_PROOF.md)
-  (reproduced by `scripts/platformkit/edge_hunt_scoreboard.py`).
-- **Self-caught retractions = proof of discipline.** The same person who built the system built
-  the instruments that caught and retracted his own over-claims (a market-follow ROI artifact, a
-  Q4 lookahead leak, an L5-proxy ceiling mislabeled as edge). Those retractions live, in full
-  context, in [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) and
-  [docs/KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md). This doc cites the honest numbers only.
-- **In-game conditioning is the one measured calibration gain, against a static prior** (against the
-  live market price, measured on MLB and soccer, it is behind; for MLB/Soccer/Tennis
-  the direction reproduces on the fixture; NBA is real-corpus, VALIDATION_PENDING without the private corpus)
-  and shipped through `predict_live` / `cv-live`.
+- **Earlier games only.** Forecasts are made from games played before them, and each split checks its dates. The known
+  exception is the soccer run described in section 3.
+- **Checks built to refute.** The private proof modules score each model against the closing price on the same games. One
+  test cuts a game at one point and asks whether the features change when the future is removed.
+- **Rejected ideas are kept.** None of 60 candidate signal classes shipped. The saved verdicts do not allow a new test of
+  all 60 together ([memo](evidence/MULTIPLICITY_MEMO_2026-09-22.md)). On the NBA schedule signals, gains on the full sample
+  changed sign between the two halves of the season ([table](MARKET_EFFICIENCY_PROOF.md)).
+- **Withdrawn figures are listed with their causes:** a grader that followed the market, fourth-quarter data in an earlier
+  forecast, and a soft stand-in for real closing lines ([packet, section 4](JOB_EVIDENCE_PACKET.md)).
 
 ---
 
 ## 7. Reproduce it
 
-These commands run in the private tree only; the fixture runs print demo numbers, not the scorecards above:
+On a public clone, one row can be recomputed from its published forecasts:
+`python -m scripts.platformkit.eval_gate.verify_public`.
 
-- **Slim install:** `pip install -r requirements-predictor.txt` (or `pip install -e .` to get
-  the `cv-matchup` / `cv-predict` / `cv-live` console entrypoints).
-- **One matchup (pregame + in-game):**
+These commands run in the private tree only. On the sample files they print demo numbers, not the scorecards above:
+
+- **Small install:** `pip install -r requirements-predictor.txt`, or `pip install -e .` for the `cv-matchup`,
+  `cv-predict` and `cv-live` commands.
+- **One game, before and during play:**
   `python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL --elapsed 0 --home-score 0 --away-score 0`
-- **Run the scoreboards on fixtures (private tree only):**
+- **The scoreboards on sample files:**
   `python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/proof` and
   `python -m scripts.platformkit.ingame_scoreboard --corpus tests/fixtures/proof`
 
-Full step-by-step is in [docs/PREDICTOR_QUICKSTART.md](PREDICTOR_QUICKSTART.md); the proof-module
-map and what each one validates is in [docs/PROOFS.md](PROOFS.md). The canonical scorecard
-numbers above are the full-corpus measurements in `vault/_Edge_Maps/_Beat_The_Close.md` and
-`vault/_Edge_Maps/_Ingame_Scoreboard.md`; the fixture commands run the SAME code on a small
-committed sample (flagged "fixture/demo mode") so the pipeline is verifiable end-to-end without
-the private corpora.
+Step by step: [PREDICTOR_QUICKSTART.md](PREDICTOR_QUICKSTART.md). What each private proof module checks: [PROOFS.md](PROOFS.md).
 
 ---
 
-## 8. Origin / NBA computer-vision lineage (engineering history, not the product)
+## 8. Where it came from
 
-This platform grew out of **CourtVision**, an NBA broadcast-video computer-vision pipeline:
-YOLOv8n ball detection, SIFT homography, Kalman + Hungarian tracking, OSNet re-ID, and a
-possession-level Monte Carlo simulator, feeding a FastAPI serving layer. That is real,
-substantial engineering (see [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2),
-and the validation machinery built there - walk-forward CV, leak guards, the multi-corpus
-calibration gate - is exactly what makes the predictor platform trustworthy today.
+The project began as a pipeline that turned NBA broadcasts into court positions. The way of testing used here grew out of
+it: splits by date, checks for future data, and a second data set before anything ships. The pipeline itself has been
+paused since 2026-09-17 and feeds none of these forecasts. The newer football and basketball tracking is a separate work
+sample ([where each sport stands](TRACKING.md)).
 
-But it is **lineage, not the headline.** The CV-derived features carry ~0 measured predictive
-value in production today (SHAP ~0); we do NOT claim a CV moat. The product is the converged
-4-sport calibrated predictor above. The CV pipeline is the origin story that explains where the
-rigor came from.
-
----
-
-*All prediction numbers in this doc are calibration / sharpness, never a dollar edge. The single
-honesty truth-source is [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md); retracted numbers
-appear only there and in [docs/KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), in explicit retraction
-context, and never here.*
+*Withdrawn figures are named only in [the packet](JOB_EVIDENCE_PACKET.md) and [known limitations](KNOWN_LIMITATIONS.md).*
 
 
 ---

@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
+import { COMPARISON_FIGURES } from "@/lib/figures";
 import RetractionsPage from "./page";
 import { RETRACTED_FIGURE, parsePacketTable } from "./packetTable";
 import RetractionStoryStub from "../retraction-story/page";
@@ -37,6 +38,19 @@ describe("retraction record", () => {
     outside.querySelector("table")?.remove();
     outside.querySelectorAll("del").forEach((d) => d.remove());
     expect(new RegExp(RETRACTED_FIGURE.source).test(outside.textContent ?? "")).toBe(false);
+  });
+
+  it("shows what stands now, read from the canonical figures", () => {
+    const { container } = render(<RetractionsPage />);
+    const text = container.querySelector("#stands")!.textContent!;
+    const f = COMPARISON_FIGURES;
+    for (const k of ["mlb_ml_pregame_vs_close", "soccer_ou25_pregame_vs_close", "nba_ml_pregame_vs_close_shin"] as const) {
+      expect(text).toContain(f[k].model.toFixed(4));
+      expect(text).toContain(f[k].close.toFixed(4));
+      expect(f[k].model).toBeGreaterThan(f[k].close);
+    }
+    expect(f.nba_ml_pregame_vs_close_shin.ci95[0]).toBeLessThan(0); // "may be chance"
+    for (const a of container.querySelectorAll('nav[aria-label="On this page"] a')) expect(container.querySelector(a.getAttribute("href")!)).not.toBeNull();
   });
 
   it("filters coaching sentences and return figures at render time; tracking row is three sentences", () => {

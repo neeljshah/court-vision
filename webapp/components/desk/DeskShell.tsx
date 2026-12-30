@@ -23,7 +23,7 @@ const TABS = [
 const PLAIN: Record<string, string> = {
   "/desk/": "This is a rehearsal and nothing is traded: the system writes simulated quotes against recorded Kalshi prices. This page counts what was recorded, scored and refused. There is no verdict on the model yet.",
   "/desk/ingame/": "How one simulated in-game quote is made, step by step, from the recorded price to the later check. This describes the method; it is not a live view, and no order is sent.",
-  "/desk/execution/": "Which simulated quotes the recorded trades would have filled on one night, and how the price moved afterwards. These are counts: no order was placed, and there are too few to judge anything.",
+  "/desk/execution/": "Which simulated quotes the recorded trades would have filled: a count for each night, then one night in detail, with how the price moved afterwards. These are counts: no order was placed, and there are too few to judge anything.",
   "/desk/model-cards/": "How each sport's forecast is built, and how it scored against the market. No model here scored better than the closing price.",
   "/desk/health/": "Did the recording and scoring programs run? Night by night, with every failure listed. This says nothing about how good the forecasts are.",
 };
@@ -78,7 +78,7 @@ export function Section({ title, asOf, source, verdict, children, id }: {
   const href = source?.includes("/") ? receiptHref(source) : null;
   return (
     <Panel>
-      <div id={id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-border px-3 py-2">
+      <div id={id} className="flex scroll-mt-28 flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-border px-3 py-2">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</h2>
         <div className="ml-auto flex flex-wrap items-baseline gap-3 font-data text-xs text-faint">
           {source ? <ReceiptChip sourceArtifact={source} asOf={asOf ?? null} verified="descriptive_only"

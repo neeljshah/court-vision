@@ -2,13 +2,23 @@
 
 **Live site:** https://neeljshah.github.io/court-vision/
 
-CourtVision Analytics is a static, dated snapshot that publishes descriptive
-measurements of forecast calibration against real outcomes and devigged
-closing markets across basketball, baseball, soccer, and tennis. It is a
-Next.js app (`webapp/`) exported to static HTML and deployed to GitHub Pages
-by [`.github/workflows/deploy-demo.yml`](../.github/workflows/deploy-demo.yml).
-Every number on the site is a citation, not a claim: it links to the
-committed JSON artifact that produced it and the date it was measured.
+> **Status:** current map, checked 2026-12-30 against the public source. The file counts were recounted that day; the URL check in section 1 is older and carries its own date.
+
+**Contents:** [1. Pages](#1-site-map) - [2. Data folders](#2-what-showcase-vs-insights-vs-other-data-folders-mean) - [3. How a number gets there](#3-how-a-number-gets-onto-the-site) - [4. Checks](#4-what-stops-a-wrong-number-from-shipping) - [5. Withdrawals](#5-revisions-and-withdrawals) - [6. Verify it yourself](#6-how-to-verify-locally) - [7. Shared components](#7-evidence-kit-both-halves-render-a-number-the-same-way) - [8. Limits](#8-known-limits-honest)
+
+The site has three parts, all static and dated:
+
+| Part | What a visitor finds | How it is built |
+|---|---|---|
+| Home, evidence and desk pages | the forecast scorecard against the closing price, claims and withdrawals, the paper desk | Next.js, from committed JSON and Markdown |
+| Analytics (`/analytics/`) | calibration, findings, papers, player and team cards, a search page | Next.js, from committed JSON |
+| Tracking (`/tracking/`, `/soccer-tracking/`) | football and basketball positions drawn from TV footage | standalone HTML files under `webapp/public/`, built by private code |
+
+[`.github/workflows/deploy-demo.yml`](../.github/workflows/deploy-demo.yml) exports the
+Next.js app (`webapp/`) to static HTML and deploys everything to GitHub Pages.
+The Next.js pages read their figures from committed files, and most link to the
+file and the date it was measured. The tracking pages do not follow that path:
+their inputs are private, and only a sample of the football output is published.
 **This is a calibration reader. It makes no edge, ROI, or profit claim** --
 see [`docs/JOB_EVIDENCE_PACKET.md`](../docs/JOB_EVIDENCE_PACKET.md), the
 single truth source for what may and may not be claimed.
@@ -20,12 +30,20 @@ number comes from, and what CI gate stops a wrong number from shipping.
 
 ## 1. Site map
 
-All URLs verified `200` on 2026-09-17 with
-`curl -s -o /dev/null -w "%{http_code}" -L <url>`. None were dropped.
+The analytics addresses below answered `200` on 2026-09-17 with
+`curl -s -o /dev/null -w "%{http_code}" -L <url>`. The first eight rows were added or rewritten
+on 2026-12-30 from the page sources, without a new address check.
 
 | Page | What it shows | Source artifact(s) | Generator module |
 |---|---|---|---|
-| [Overview](https://neeljshah.github.io/court-vision/) | Landing dashboard: module counts, headline calibration example, paper index | [`webapp/public/data/showcase/`](../webapp/public/data/showcase) (all modules) + [`calibration_stability.json`](../webapp/public/data/showcase/calibration_stability.json) | `scripts/platformkit/analytics_showcase/*.py` (all showcase modules) |
+| [Home](https://neeljshah.github.io/court-vision/) | The forecast scorecard: each pregame market against the closing price, the state of the paper desk, the saved-result checks | [`CANONICAL_FIGURES.json`](evidence/CANONICAL_FIGURES.json), [`latest.json`](../webapp/public/data/desk/latest.json), [`cross_sport_scoreboard.json`](../webapp/public/data/showcase/cross_sport_scoreboard.json) | [`gen-figures.mjs`](../webapp/scripts/gen-figures.mjs) and the desk export (private) |
+| [Football tracking](https://neeljshah.github.io/court-vision/soccer-tracking/) and [its details](https://neeljshah.github.io/court-vision/soccer-tracking/details/) | Player positions from TV broadcasts on a drawn pitch, with what was checked and what is not measured | [`sample_output.csv`](../webapp/public/soccer-tracking/sample_output.csv); the match results behind the drawings are private | standalone pages, built by private code; [write-up](FOOTBALL_TRACKING.md) |
+| [Tracking by sport](https://neeljshah.github.io/court-vision/tracking/) and [basketball checks](https://neeljshah.github.io/court-vision/tracking/basketball/) | Which sports have a tracker, and every basketball check, failed ones included | private check records | standalone pages, built by private code; [write-up](BASKETBALL_TRACKING.md) |
+| [Evidence](https://neeljshah.github.io/court-vision/evidence/) | Claims with their verdicts and source files | [`evidence_index.json`](../webapp/public/data/showcase/evidence_index.json), joined at build time with one text per claim in [`docs/evidence/`](evidence/) | the evidence index module; claim texts are authored |
+| [Desk](https://neeljshah.github.io/court-vision/desk/) | The paper desk: status, refusals, model cards, health | [`latest.json`](../webapp/public/data/desk/latest.json) | desk export (private) |
+| [Paper trading](https://neeljshah.github.io/court-vision/paper-trading/) | Simulated bets, night by night, with the date of the last night listed | [`webapp/public/demo-data/`](../webapp/public/demo-data) | snapshot export (private) |
+| [Rejected ideas](https://neeljshah.github.io/court-vision/graveyard/) | What was tested and failed | [`reject_graveyard.json`](../webapp/public/data/showcase/reject_graveyard.json), [`honesty_exhibit.json`](../webapp/public/data/showcase/honesty_exhibit.json), [`mechanism_survival.json`](../webapp/public/data/showcase/mechanism_survival.json) | the modules of the same names |
+| [Analytics index](https://neeljshah.github.io/court-vision/analytics/) | Every analytics page, grouped by the question it answers | published result files | n/a (page list in the source) |
 | [Papers](https://neeljshah.github.io/court-vision/analytics/papers/) | Index of published research papers, one per calibration/measurement question | [`webapp/public/data/papers/`](../webapp/public/data/papers) (29 files) | authored papers, evidence-checked against `out/*.json` by `check-paper-evidence.mjs` |
 | [Papers / one paper](https://neeljshah.github.io/court-vision/analytics/papers/how-to-read-a-courtvision-paper/) | A single paper's sections with inline evidence citations | [`how-to-read-a-courtvision-paper.json`](../webapp/public/data/papers/how-to-read-a-courtvision-paper.json) | n/a (authored; evidence resolved at build time) |
 | [Calibration](https://neeljshah.github.io/court-vision/analytics/calibration/) | Reliability bins (mean predicted vs. observed) with bootstrap CIs, model vs. market | [`calibration_stability.json`](../webapp/public/data/showcase/calibration_stability.json) | `scripts/platformkit/analytics_showcase/calibration_stability.py` |
@@ -44,6 +62,10 @@ All URLs verified `200` on 2026-09-17 with
 | [Explainers](https://neeljshah.github.io/court-vision/analytics/explainers/) | Plain-language essays explaining methodology (Brier, ECE, walk-forward, etc.) | [`explainers.json`](../webapp/public/data/explainers/explainers.json) | authored |
 | [Research loop / claim history](https://neeljshah.github.io/court-vision/analytics/the-loop/) | The full ledger of every forward claim made, with verdict and date | [`fwd_claim_scoreboard.json`](../webapp/public/data/showcase/fwd_claim_scoreboard.json) | `scripts/platformkit/analytics_showcase/fwd_claim_scoreboard.py` |
 | Inspector: module detail (dynamic, e.g. [`/analytics/m/agent_fleet_history/`](https://neeljshah.github.io/court-vision/analytics/m/agent_fleet_history/)) | Raw output + written insight for one showcase module (one static page per module) | `webapp/public/data/showcase/<id>.json` + `webapp/public/data/insights/<id>.json` | the module's own generator; enumerated from `site_manifest.json` |
+
+The source also holds shorter pages for visitors: `/start/`, `/how-it-works/`, `/faq/`,
+`/verify/`, `/changelog/`, `/receipts/`, `/records/` and `/methodology/`. A page that is new in
+the source appears on the live site only after the next deploy.
 
 Additional footer-only inspectors not repeated above (same showcase/insights
 pattern): `pitch-sequencing`, `count-context`, `score-decomposition`,
@@ -65,6 +87,10 @@ following the same loader pattern documented in Section 3.
 | [`webapp/public/data/audits/`](../webapp/public/data/audits) | 4 | Incident receipts (the in-game join-integrity finding, plus the NBA schedule-fatigue units audit) |
 | [`webapp/public/data/explainers/`](../webapp/public/data/explainers) | 1 | Methodology essays, one JSON file holding all essays |
 | [`webapp/public/data/forecaster/`](../webapp/public/data/forecaster) | 1 | Three-arm in-game record (pregame-only, score-only, combined) for the Forecaster page |
+| [`webapp/public/data/desk/`](../webapp/public/data/desk) | 1 | Latest status export of the paper desk |
+| [`webapp/public/data/forward/`](../webapp/public/data/forward) | 1 | Weekly forward record; no completed week in the export of 2026-09-24 |
+| [`webapp/public/demo-data/`](../webapp/public/demo-data) | 117 | Saved answers of the private API, so that the desk pages work without a server |
+| [`webapp/public/soccer-tracking/`](../webapp/public/soccer-tracking) and [`tracking/`](../webapp/public/tracking) | pages, not a data folder | Tracking pages, with their pictures and one sample of football positions |
 
 ---
 
@@ -76,7 +102,7 @@ following the same loader pattern documented in Section 3.
 4. [`validate_webapp_artifacts.py`](../scripts/platformkit/analytics_showcase/validate_webapp_artifacts.py) shape-validates every artifact the webapp will blindly `as T`-cast in TypeScript, so a shape drift fails loudly here instead of silently rendering wrong.
 5. [`stage_webapp_assets.py`](../scripts/platformkit/analytics_showcase/stage_webapp_assets.py) copies `out/*.json` into `webapp/public/data/showcase/` (and chart PNGs into `webapp/public/img/showcase/`, and the five forecaster aggregates into `webapp/public/data/showcase/forecaster/`), repairing mojibake and rewriting any leaked absolute path to repo-relative. Authors do not run this by hand; the gate phase does, and it is committed to git.
 6. A page's server loader (e.g. [`webapp/lib/analytics/stateReliability.server.ts`](../webapp/lib/analytics/stateReliability.server.ts)) reads the committed file straight off disk at Next.js build time with `readFileSync(join(process.cwd(), "public", "data", "showcase", "<file>.json"))` -- some pages (Compare, parts of the Lab) instead `fetch()` the same static JSON client-side from `/data/showcase/`, since the file is already public.
-7. The page component renders the parsed JSON directly; nothing is recomputed or summarized differently between the JSON file and the page.
+7. The page component renders the parsed JSON. Some pages also count, sort or subtract at build time; the inputs are the same committed files.
 8. `next build` with `NEXT_PUBLIC_DATA_MODE=snapshot` statically exports every route (module pages included, via `generateStaticParams()` off `site_manifest.json`) to `webapp/out/`, which GitHub Pages serves as-is -- there is no live backend and no runtime fetch to anything outside the committed JSON.
 
 ---
@@ -86,7 +112,7 @@ following the same loader pattern documented in Section 3.
 | Gate | File | What it blocks | Runs |
 |---|---|---|---|
 | Artifact shape validation | [`scripts/platformkit/analytics_showcase/validate_webapp_artifacts.py`](../scripts/platformkit/analytics_showcase/validate_webapp_artifacts.py) | A JSON shape drift that a blind TypeScript `as T` cast would silently mis-render | before staging, part of the showcase build |
-| Module self-check | [`scripts/platformkit/analytics_showcase/check_all.py`](../scripts/platformkit/analytics_showcase/check_all.py) | A module whose `--check` mode fails (e.g. artifact was never rebuilt) | on demand, and by any lane touching `analytics_showcase/` |
+| Module self-check | [`scripts/platformkit/analytics_showcase/check_all.py`](../scripts/platformkit/analytics_showcase/check_all.py) | A module whose `--check` mode fails (e.g. artifact was never rebuilt) | [`proof.yml`](../.github/workflows/proof.yml): on a push that changes the showcase code or `docs/evidence/`, every Monday, and by hand; the report is uploaded with the run |
 | Analytics unit tests | [`.github/workflows/deploy-demo.yml`](../.github/workflows/deploy-demo.yml) (`Analytics unit tests` step, 214 named `vitest` runs, one process each) | Component/loader logic regressions across calibration, lab, compare, library, ask, findings | on every push to `webapp/**` on `master` |
 | Verify published JSON | [`webapp/scripts/verify-public-json.mjs`](../webapp/scripts/verify-public-json.mjs) | Non-finite numbers (`NaN`/`Infinity`) or malformed JSON reaching the public data tree | `deploy-demo.yml`, pre- and post-export |
 | Verify paper evidence | [`webapp/scripts/check-paper-evidence.mjs`](../webapp/scripts/check-paper-evidence.mjs) | A published paper citing an evidence artifact that doesn't exist, or using forbidden betting/wagering language | `deploy-demo.yml` |
@@ -99,8 +125,9 @@ following the same loader pattern documented in Section 3.
 | Lint / unit tests (report-only) | `webapp-qa.yml` | Reported as warnings, not blocking | `webapp-qa.yml` |
 | Performance budget (hard gate) | [`webapp/scripts/perf-budget.mjs`](../webapp/scripts/perf-budget.mjs) | A listed page whose gzip JS, CSS or HTML exceeds [`budget.json`](../webapp/perf/budget.json), or an image over its size cap | `webapp-qa.yml`, post-export |
 | Accessibility (hard gate) | [`webapp/scripts/a11y-gate.mjs`](../webapp/scripts/a11y-gate.mjs) | Any serious or critical axe-core violation on the listed pages, in either theme | `webapp-qa.yml`, post-export |
+| Recompute one published row (hard gate) | [`verify.yml`](../.github/workflows/verify.yml) | The published soccer row and its per-match file disagreeing, or the file not matching its checksum | every push to `master` and every pull request |
 
-Two workflows run independently on the same push: `deploy-demo.yml` builds
+Two site workflows run independently on the same push: `deploy-demo.yml` builds
 and ships the site; `webapp-qa.yml` is the honesty/regression signal and does
 not gate the deploy itself -- a human treats a red `webapp-qa` run as the
 signal that a hard invariant broke.
@@ -232,8 +259,11 @@ The deploy workflow runs the same files one per process.
 ## 8. Known limits (honest)
 
 - **Static snapshot, not live.** The site has no backend and no runtime
-  fetch outside its own committed JSON. Every page carries an `as_of` /
-  `measured_on` date; nothing updates until the next deploy.
+  fetch outside its own committed JSON. Pages with measurements carry a date;
+  nothing updates until the next deploy.
+- **The tracking pages cannot be rebuilt from this repository.** They are
+  finished HTML files. Their inputs, readings and build code are private, and
+  the checks in section 4 were written for the Next.js pages.
 - **Private corpora are not in the clone.** Generator modules read from
   `data/cache/ingame_grade_joined/` and similar paths under `data/`, which
   is local-only and gitignored -- a fresh clone has the committed JSON

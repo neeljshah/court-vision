@@ -8,6 +8,9 @@ import { CONTACT_EMAIL, GITHUB, PORTFOLIO, githubDoc } from "@/components/shell/
 import type { Metadata } from "next";
 import { basePath, pageMeta } from "@/lib/seo/meta";
 import { FIGURES } from "@/lib/figures";
+import { OnThisPage } from "@/components/home/OnThisPage";
+import { SoccerFault } from "@/components/home/SoccerFault";
+import { SportTable } from "./SportTable";
 import { ReceiptChip, Term } from "@/components/evidence";
 import {
   COMMIT_COUNTS, COMMIT_COUNT_RECEIPT, COMMIT_HISTORY_URL, agentShare, fmtCommits,
@@ -26,7 +29,7 @@ const NOT_THIS = [
   "Pages show a dated static snapshot, not live data.",
 ];
 
-const H2 = "text-lg font-semibold text-foreground";
+const H2 = "scroll-mt-20 text-lg font-semibold text-foreground";
 const P = "text-sm leading-relaxed text-muted-foreground";
 const A = "text-foreground underline underline-offset-2";
 
@@ -47,6 +50,12 @@ export default function AboutPage() {
         <p className={`mt-2 ${P}`} data-testid="about-why">The aim is a forecaster whose every number someone else can check against the market.</p>
       </header>
 
+      <OnThisPage stops={[
+        { href: "#sports", label: "Sport by sport" }, { href: "#how", label: "How it is built" },
+        { href: "#tracking", label: "Tracking" }, { href: "#open", label: "Public and private" },
+        { href: "#next", label: "What is next" }, { href: "#author", label: "Contact" },
+      ]} />
+
       <section aria-labelledby="what">
         <h2 id="what" className={H2}>What it is</h2>
         <p className={`mt-2 ${P}`}>
@@ -59,6 +68,17 @@ export default function AboutPage() {
           source file and a verdict word taken from the{" "}
           <a href={githubDoc("docs/JOB_EVIDENCE_PACKET.md")} className={A}>evidence packet</a>.
         </p>
+      </section>
+
+      <section aria-labelledby="sports">
+        <h2 id="sports" className={H2}>Sport by sport</h2>
+        <p className={`mt-2 ${P}`}>
+          The gap is my model&apos;s Brier score minus the market&apos;s. Lower is better, so a plus means mine is worse. In-game rows
+          compare with the live Kalshi price at the same moments, measured before I repaired how games and prices were
+          matched. The MLB verdict held after the repair.
+        </p>
+        <SportTable />
+        <p className={`mt-3 ${P}`}><SoccerFault /></p>
       </section>
 
       <section aria-labelledby="how">
@@ -96,7 +116,9 @@ export default function AboutPage() {
           A football broadcast goes in and player positions on the pitch come out, with teams,
           shirt numbers, names and the ball. It is a work sample with spot checks and stated limits:
           the map is off in most wide shots, and the error of a player&apos;s position is not measured yet. The earlier basketball pipeline is
-          paused and a new one has no public result yet, and tennis and baseball are planned. See the{" "}
+          paused. A new one has partial checks on short clips in public (
+          <a href={`${basePath()}/tracking/basketball/`} className={A}>every check so far</a>) and no full-game result yet. Tennis
+          and baseball are planned. See the{" "}
           <a href={`${basePath()}/soccer-tracking/`} className={A}>football tracking page</a> and the{" "}
           <a href={`${basePath()}/tracking/`} className={A}>tracking plan by sport</a>. The{" "}
           <a href="https://github.com/neeljshah/court-vision/blob/master/docs/FOOTBALL_TRACKING.md" className={A}>write-up</a> and the{" "}
@@ -104,7 +126,29 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section aria-labelledby="not" className="rounded-md border border-border bg-card p-4">
+      <section aria-labelledby="open">
+        <h2 id="open" className={H2}>What is public and what is private</h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="border border-border bg-card p-3">
+            <h3 className="m-0 text-base font-semibold text-foreground">Public</h3>
+            <ul className={`m-0 mt-1 list-disc space-y-1 pl-5 ${P}`}>
+              <li>This site, the documents and the evidence records.</li>
+              <li>The scoring code, and a file of held-out soccer forecasts you can score with it.</li>
+              <li>A short sample of the football tracking output.</li>
+            </ul>
+          </div>
+          <div className="border border-border bg-card p-3">
+            <h3 className="m-0 text-base font-semibold text-foreground">Private</h3>
+            <ul className={`m-0 mt-1 list-disc space-y-1 pl-5 ${P}`}>
+              <li>The forecasting engine and its servers.</li>
+              <li>The tracking code and the trained models.</li>
+              <li>The raw data. Reviewers can ask me for read access.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="not" className="border border-border bg-card p-4">
         <h2 id="not" className={H2}>What this is not</h2>
         <ul className={`mt-2 list-disc space-y-1 pl-5 ${P}`}>
           {NOT_THIS.map((t) => <li key={t}>{t}</li>)}
@@ -117,7 +161,8 @@ export default function AboutPage() {
           The published forward paper record ends {FIGURES.forward_window_end.value}. No verdict is given until each cell reaches its {FIGURES.forward_cell_floor_games.value}-game
           floor. The in-game models fitted to NBA data also need a new dated pre-registration before they can be scored. The
           earlier basketball tracking pipeline stays paused; a new one, built on my own models, was started in
-          December 2026 and has no public result yet. Football tracking is the active work.
+          December 2026. Its{" "}
+          <a href={`${basePath()}/tracking/basketball/`} className={A}>partial checks on short clips</a> are public, and it has no full-game result yet. Football tracking is the active work.
         </p>
       </section>
 

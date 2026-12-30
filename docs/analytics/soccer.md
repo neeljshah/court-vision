@@ -1,5 +1,8 @@
 # Soccer Analytics Playbook
 
+> **Status (2026-12-30): a dated sheet,** made in July 2026. The files behind it are private and were not recounted.
+> Labels such as `VALIDATED_CLAIM` are explained in [README.md](README.md); they do not mean that a number predicts anything.
+
 Read [README.md](README.md) first for the pipeline and rules -- this file
 covers the club-league domain (`domains/soccer`); international/national-team
 data lives in a separate `soccer_intl` corpus not covered by this registry.
@@ -17,9 +20,9 @@ data lives in a separate `soccer_intl` corpus not covered by this registry.
 | Market | `data/cache/line_history/soccer/` | 839,128 rows; in-play tick history is an empty stub | 2026-06/07 through 07-08 |
 
 Biggest known gap: event data (the only corpus with possession-level detail)
-covers only 4,235 StatsBomb match event files ending 2021 -- none of the 25,834-match
-odds corpus has matching events, so attribute-to-market joins are limited to
-the event-covered window. Closed class (do not re-attempt): `home_sot_replication`.
+covers only 4,235 StatsBomb match event files ending 2021. No link between those events and the odds table (16,322 rows)
+or the match table (25,834 rows) has been built, so these attributes have not been compared with prices.
+Class tested and closed: `home_sot_replication`.
 
 ## Attribute catalog (25 attributes, `domains/soccer/profiles/attribute_registry.py`, team-only)
 
@@ -53,17 +56,18 @@ floor at 20/10 team-season(-home)-matches respectively.
   (n=31,395, p=8.09e-34, effect=+0.0435), and independently on both
   within-corpus year splits: matches through 2018 (n=20,317, p=1.60e-21,
   effect=+0.0398) and 2019 onward (n=11,078, p=9.72e-14, effect=+0.0511) --
-  same sign, both well past alpha, giving a **REPLICATED** verdict via
+  same sign, both below the threshold, giving a **REPLICATED** verdict via
   within-corpus year-split replication (no independent second source is
   currently available). This is the mechanism directly behind
   `counter_threat`.
 
-## Honest NULLs and kills
+## Tested and not confirmed
 
 No NULL or FAILED_REPLICATION hypotheses are logged for soccer in the
-current ledger -- the one preregistered hypothesis tested so far
-(counter-attack xG premium) replicated. The honest gap here is what was
-never testable at all -- three attributes are **BLOCKED**, registered but
+preregistered hypothesis file -- the one hypothesis tested there
+(counter-attack xG premium) repeated. The wider public export has more soccer entries, including null ones
+([mechanism_ledger_export.json](../../scripts/platformkit/analytics_showcase/out/mechanism_ledger_export.json)). Some things could not
+be tested at all -- three attributes are **BLOCKED**, registered but
 not built:
 
 - **`press_resistance`** (possessions lost in a team's own defensive third)
@@ -97,6 +101,9 @@ Raw value:  0.0011893359221132897
 n:          36
 Status:     VALIDATED_MECHANISM -- built on a mechanism replicated on independent corpora
 ```
+
+Two cautions about this output. `Manchester City WFC` is the women's team, which is what the name search found. And the fixed
+sentence "replicated on independent corpora" is too strong for soccer: as said above, the repeat was a split of one corpus by year.
 
 - `python -m scripts.platformkit.profiles.ask "Arsenal defensive solidity" --sport soccer`
 - `python -m scripts.platformkit.profiles.ask "Chelsea formation flexibility" --sport soccer`

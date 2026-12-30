@@ -48,8 +48,17 @@ function redirectFixture() {
   const records = Array.from({ length: 33 }, (_, index) => ({ id: `research-fixture-${index}`, href: "/analytics/research-fixture" }));
   records.push({ id: "retraction", href: "/analytics/findings/retraction" });
   writeFileSync(resolve(fixture, "analytics", "search-index.json"), JSON.stringify({ records }));
+  writeFileSync(resolve(fixture, "analytics", "ask", "corpus.json"), "{}");
   return { fixture, writeRoute, stub, locations, writeSitemap };
 }
+
+test("an export without the Ask corpus fails", () => {
+  const { fixture } = redirectFixture();
+  try {
+    rmSync(resolve(fixture, "analytics", "ask", "corpus.json"));
+    assert.ok(verifyExport(fixture, "/court-vision").failures.some((failure) => failure.includes("Ask corpus")));
+  } finally { rmSync(fixture, { recursive: true, force: true }); }
+});
 
 test("retired redirect fixtures accept only the mapped destination", () => {
   const { fixture } = redirectFixture();

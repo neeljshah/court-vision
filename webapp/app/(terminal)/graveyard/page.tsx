@@ -10,6 +10,10 @@ import { ReceiptChip } from "@/components/showcase/ReceiptChip";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 import { GateStatus, GateStatusLegend, VERDICT_MEANING, VerdictLabel, gateStatusesIn, isGateStatus, isPacketVerdict } from "@/components/evidence";
+import { Contents } from "@/components/evidence/Contents";
+import { rejectedIdeas, workedExamples } from "@/components/evidence/ledgerIdeas.server";
+import { LogCharts, type LogCounts } from "./LogCharts";
+import { IdeaList, ReasonsBySport, WorkedExamples } from "./RejectedIdeas";
 
 export const metadata: Metadata = pageMeta("/graveyard/", {
   title: "Rejected ideas",
@@ -33,16 +37,12 @@ type HonestyExhibit = {
   headline?: string;
   sports?: HonestySport[];
 };
-type RejectGraveyard = {
+type RejectGraveyard = LogCounts & {
   source?: string;
   note?: string;
-  full_history_row_count?: number;
   latest_per_signal_graveyard_count?: number;
-  reject_row_count?: number;
   history_vs_latest_disclosure?: string;
   verdicts_by_type?: Record<string, number>;
-  rejects_by_reason_category?: Record<string, number>;
-  history_rows_by_sport?: Record<string, number>;
 };
 type MechanismSurvival = {
   source?: string;
@@ -77,20 +77,6 @@ function Th({ label, raw, right = true }: { label: string; raw: string; right?: 
   return <th scope="col" className={`microlabel px-3 py-1.5${right ? " text-right" : ""}`} title={raw}>{label}</th>;
 }
 
-/** Plain names for the reason keys of reject_graveyard.py; the key stays in the title. */
-const REASON_NAME: Record<string, string> = {
-  asof_reclaim_sweep: "as-of feature sweeps",
-  prescreen_delta: "held-out pre-screen",
-  wf_ablation: "folds or ablation",
-  seed_stability: "random-seed stability",
-  calibration_only_unproven: "calibration only",
-  discovered_transform: "found transforms",
-  sealed_holdout: "sealed hold-out",
-  conformal_width: "interval width",
-  cross_corpus_adjudication: "second data set",
-  planted_null: "planted-null control",
-};
-
 /** Plain meaning of the log's own words (INSUFFICIENT: the packet's game count rule is about another table). */
 const OTHER_WORD: Record<string, string> = {
   "NOT-REPLICATED": "Held on one data set but not on a second one.",
@@ -99,14 +85,6 @@ const OTHER_WORD: Record<string, string> = {
   INSUFFICIENT: "Too little data to decide.",
 };
 const count = (v?: number | null) => (v == null ? "an unknown number of" : v.toLocaleString("en-US"));
-
-function Bar({ share }: { share: number }) {
-  return (
-    <div className="h-1.5 w-full bg-surface-2">
-      <div className="h-full bg-danger" style={{ width: `${Math.round(share * 100)}%` }} />
-    </div>
-  );
-}
 
 export default function GraveyardPage() {
   const honesty = loadArtifact("honesty_exhibit") as HonestyExhibit | null;
@@ -118,8 +96,7 @@ export default function GraveyardPage() {
   const survivalChip = receiptChip(survival as never);
 
   const verdictRows = Object.entries(rejects?.verdicts_by_type ?? {}).sort((a, b) => b[1] - a[1]);
-  const reasonRows = Object.entries(rejects?.rejects_by_reason_category ?? {}).sort((a, b) => b[1] - a[1]);
-  const reasonMax = reasonRows.length ? reasonRows[0][1] : 1;
+  const sports = rejectedIdeas();
   const asOf = [honestyChip.asOf, rejectChip.asOf, survivalChip.asOf].find(Boolean)?.slice(0, 10) ?? null;
 
   return (
@@ -131,8 +108,9 @@ export default function GraveyardPage() {
         </h1>
         <p className="mt-1 font-data text-[11px] text-faint" data-role="asof">as of {asOf ?? "not dated in the staged artifacts"}</p>
         <p className="mt-2 text-base leading-relaxed text-foreground" data-role="what">
-          An idea here is something that might improve a forecast, such as rest days or recent form. In the
-          test log one row is one test result, and an idea tested again gets a new row:{" "}
+          An idea here is a belief about a sport, or something that might improve a forecast, such as rest days
+          or recent form. My test log of forecast signals has one row for each test result, so an idea tested
+          again gets a new row:{" "}
           {count(rejects?.full_history_row_count)} rows, of which {count(rejects?.reject_row_count)} rejected the idea or put it aside.{" "}
           {count(rejects?.latest_per_signal_graveyard_count)} ideas stand rejected on their latest test.
         </p>
@@ -145,6 +123,25 @@ export default function GraveyardPage() {
           see how many tries stand behind anything that passed.
         </p>
       </header>
+
+      <Contents items={[
+        { id: "reasons", label: "Reasons by sport" }, { id: "examples", label: "Three worked examples" },
+        ...sports.map((s) => ({ id: `ideas-${s.key}`, label: `${s.name} ideas` })),
+        { id: "counts", label: "Counts by sport" }, { id: "log", label: "The test log" },
+      ]} />
+
+      <div id="reasons" className="scroll-mt-20"><ReasonsBySport sports={sports} /></div>
+      <div id="examples" className="scroll-mt-20"><WorkedExamples examples={workedExamples()} /></div>
+      <IdeaList sports={sports} />
+
+      <div id="counts" className="scroll-mt-20">
+        <h2 className="text-lg font-semibold text-foreground">The full counts</h2>
+        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+          I keep two records. The first, above and in the next table, holds beliefs about the sports; its rows are public, except for
+          the automated pairings. The second is the test log of forecast signals, further down; its counts are public and its rows are private. In these
+          tables every test row counts, so an idea tested twice appears twice.
+        </p>
+      </div>
 
       <Panel>
         <PanelHead title="ideas tested, by sport and result" asOf={honesty?.generated_at ?? null} right={<ReceiptChip {...honestyChip} />} />
@@ -178,7 +175,7 @@ export default function GraveyardPage() {
         </div>
       </Panel>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div id="log" className="grid scroll-mt-20 grid-cols-1 gap-4 sm:grid-cols-2">
         <Panel>
           <PanelHead title="the test log" right={<ReceiptChip {...rejectChip} />} />
           <div className="p-3 text-sm">
@@ -249,19 +246,7 @@ export default function GraveyardPage() {
         </div>
       </Panel>
 
-      <Panel>
-        <PanelHead title="which check rejected the idea" />
-        <div className="flex flex-col gap-2 p-3">
-          <p className="text-[11px] leading-relaxed text-faint">Each label names the check or sweep that recorded the rejection.</p>
-          {reasonRows.map(([reason, count]) => (
-            <div key={reason} className="grid grid-cols-[8rem_1fr_3rem] sm:grid-cols-[11rem_1fr_3rem] items-center gap-3 text-sm">
-              <span className="font-data text-[11px] text-muted-foreground" title={reason}>{REASON_NAME[reason] ?? reason}</span>
-              <Bar share={count / reasonMax} />
-              <span className="text-right"><Num>{count}</Num></span>
-            </div>
-          ))}
-        </div>
-      </Panel>
+      {rejects && <LogCharts log={rejects} />}
 
       {survival?.by_sport && (
         <Panel>

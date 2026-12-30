@@ -1,9 +1,10 @@
 // ClaimPage.tsx -- one evidence claim, rendered from parsed markdown + the staged
 // artifact index (props built by lib/evidence.server buildClaimPage). Opens with the
 // brief (lib/claimBrief.server): the claim in one sentence, its number, sample, interval
-// and file, and the command that prints it. Then the document's own words, the Receipts
-// table (artifact chips resolved at build time), the figures, the remaining sections of
-// the document (folded) and its reproduce block. Server component; the only client islands
+// and file, and the command that prints it. Then a contents list, a chart where the file holds
+// something to compare (claimCharts.server), the document's own words, the Receipts table
+// (artifact chips resolved at build time), the figures, the remaining sections of the document
+// (open; each can be folded) and its reproduce block. Server component; the only client islands
 // are the ReceiptChip and ReproduceBlock it mounts.
 //
 // Honesty: status VALIDATION_PENDING (md absent on this clone) renders the amber
@@ -11,144 +12,46 @@
 // JSON gets a real receipt chip (as_of/verdict/verified) or an honest pending chip
 // when it was not staged. No dollar-edge language is introduced here.
 
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Panel, PanelHead } from "@/components/ui/terminal";
 import { HonestBanner } from "@/components/showcase/HonestBanner";
 import { ReproduceBlock } from "@/components/showcase/ReproduceBlock";
 import { ReceiptChip } from "@/components/showcase/ReceiptChip";
-import {
-  loadArtifact,
-  receiptChip,
-  type ReceiptChipProps,
-} from "@/lib/showcase.server";
 import type { ClaimPageProps } from "@/lib/evidence.server";
-import { ADDRESSED_TO_HIRERS, claimBrief, restOfDocument } from "@/lib/claimBrief.server";
+import { claimBrief } from "@/lib/claimBrief.server";
+import { ADDRESSED_TO_HIRERS, restOfDocument } from "./claimDocument.server";
+import { chipForArtifact, isPrivateArtifact, needsPrivateEngine } from "./claimFiles.server";
+import { claimChart } from "./claimCharts.server";
+import { BarRows } from "./BarRows";
+import { Contents } from "./Contents";
+import { Prose } from "./Prose";
+import { blobUrl } from "./kit";
 import { ClaimBriefPanel } from "./ClaimBriefPanel";
 import { ReceiptTable, type ReceiptTableRow } from "./ReceiptTable";
 import { FigureWithSource } from "./FigureWithSource";
 import { inline } from "./inline";
 
-// Resolve a receipt chip from an artifact cell: find the first .json path token,
-// load that staged artifact, and read its honesty header. Missing/unstaged -> an
-// honest validation_pending chip. Non-JSON citations (a .py file, "git log") get
-// no chip -- they are source, not a measured receipt.
-function chipForArtifact(cell: string | null): ReceiptChipProps | undefined {
-  if (!cell) return undefined;
-  const m = cell.match(/[\w./\\-]+\.json/);
-  if (!m) return undefined;
-  const base = (m[0].split(/[/\\]/).pop() ?? "").replace(/\.json$/, "");
-  return receiptChip(loadArtifact(base));
-}
-
 // Public origin blob base -- for the honest "see evidence page source" fallback
 // chip when a claim resolves no staged JSON receipt. (Matches RetractionCard.)
 const REPO_BLOB = "https://github.com/neeljshah/court-vision/blob/master/";
 
-// True when a reproduce command names a script or test this repository does not hold (the
-// engine behind some claims is private). Reads "x/y.py" paths and "-m x.y" modules.
-function needsPrivateEngine(command: string): boolean {
-  const paths = command.match(/[\w./-]+\.py\b/g) ?? [];
-  const modules = [...command.matchAll(/-m (scripts\.[\w.]+)/g)].map((m) => `${m[1].replace(/\./g, "/")}.py`);
-  return [...paths, ...modules].some((p) => !existsSync(join(process.cwd(), "..", p)));
+/** A page section the contents list can link to. */
+function Anchor({ id, children }: { id: string; children: ReactNode }) {
+  return <div id={id} className="scroll-mt-20">{children}</div>;
 }
 
-// True when a receipt cell names files and none of them is in this repository.
-function isPrivateArtifact(cell: string): boolean {
-  // Repo links were rewritten to GitHub URLs; read them as repo paths again.
-  const text = cell.replace(/https:\/\/github\.com\/neeljshah\/court-vision\/(?:blob|tree)\/master\//g, "./");
-  const paths = text.match(/[\w.-]+(?:\/[\w.-]+)+\.(?:py|jsonl?|md|csv|parquet|ts|tsx)\b/g) ?? [];
-  const roots = [join(process.cwd(), ".."), join(process.cwd(), "..", "docs"), join(process.cwd(), "..", "docs", "evidence")];
-  return paths.length > 0 && !paths.some((p) => roots.some((r) => existsSync(join(r, p.replace(/^(\.\.\/)+/, "")))));
-}
-
-// A markdown horizontal rule: a block of only --- / *** / ___ (>=3).
-const isHr = (b: string) => /^([-*_])\1{2,}$/.test(b.trim());
-
-/** Blank-line blocks; a fenced code block stays one block, blank lines included. */
-function blocksOf(md: string): string[] {
-  const out: string[] = [];
-  let cur: string[] = [];
-  let fenced = false;
-  const flush = () => { if (cur.some((l) => l.trim())) out.push(cur.join("\n").replace(/^\n+|\s+$/g, "")); cur = []; };
-  for (const line of md.split("\n")) {
-    const fence = /^\s*```/.test(line);
-    if (fence && !fenced) { flush(); fenced = true; cur.push(line); continue; }
-    if (fence) { cur.push(line); fenced = false; flush(); continue; }
-    if (!fenced && !line.trim()) { flush(); continue; }
-    cur.push(line);
-  }
-  flush();
-  while (out.length && isHr(out[out.length - 1])) out.pop(); // the rule that only separated two sections
-  return out;
-}
-
-const cellsOf = (row: string) => row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
-
-function MdTable({ rows }: { rows: string[] }) {
-  const [head, , ...body] = rows.map(cellsOf);
-  return (
-    <div role="region" aria-label="Table, scrolls sideways" tabIndex={0} className="my-3 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-      <table className="w-full border-collapse text-left text-sm">
-        <thead>
-          <tr className="border-b border-border">{head.map((c, i) => <th key={i} scope="col" className="px-2 py-1.5 font-medium text-foreground">{inline(c)}</th>)}</tr>
-        </thead>
-        <tbody>
-          {body.map((r, i) => (
-            <tr key={i} className="border-b border-border align-top">{r.map((c, j) => <td key={j} className="px-2 py-1.5">{inline(c)}</td>)}</tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-const LIST_MARKERS = [/^[-*] /, /^\d{1,2}\. /];
-
-function Prose({ md }: { md: string }) {
-  const blocks = blocksOf(md);
-  return (
-    <div className="prose-console text-sm text-muted-foreground">
-      {blocks.map((b, i) => {
-        if (isHr(b)) return <hr key={i} />;
-        if (/^\s*```/.test(b)) {
-          return <pre key={i}><code>{b.replace(/^\s*```.*\n?/, "").replace(/\n?\s*```\s*$/, "")}</code></pre>;
-        }
-        const lines = b.split("\n").map((l) => l.trim());
-        if (lines.length > 2 && lines[0].startsWith("|") && /^\|[\s:|-]+\|$/.test(lines[1])) return <MdTable key={i} rows={lines} />;
-        if (lines.every((l) => l.startsWith(">"))) {
-          return <blockquote key={i} className="border-l-2 border-border pl-3">{inline(lines.map((l) => l.replace(/^>\s?/, "")).join(" "))}</blockquote>;
-        }
-        if (lines.length === 1 && /^#{3,4} /.test(b)) return <h3 key={i}>{inline(b.replace(/^#+ /, ""))}</h3>;
-        const marker = LIST_MARKERS.find((m) => m.test(lines[0]));
-        if (marker) {
-          // A line without a marker continues the item above it (the docs wrap long items).
-          const items = lines.reduce<string[]>((out, l) => {
-            if (marker.test(l)) out.push(l.replace(marker, ""));
-            else out[out.length - 1] += ` ${l}`;
-            return out;
-          }, []);
-          const body = items.map((it, j) => <li key={j}>{inline(it)}</li>);
-          return marker === LIST_MARKERS[1]
-            ? <ol key={i} className="list-decimal">{body}</ol>
-            : <ul key={i} className="list-disc">{body}</ul>;
-        }
-        return <p key={i}>{inline(b.replace(/\n/g, " "))}</p>;
-      })}
-    </div>
-  );
-}
-
-function Section({ title, md }: { title: string; md: string }) {
+function Section({ id, title, md }: { id: string; title: string; md: string }) {
   if (!md.trim()) return null;
   return (
-    <Panel>
-      <PanelHead title={title} />
-      <div className="p-4">
-        <Prose md={md} />
-      </div>
-    </Panel>
+    <Anchor id={id}>
+      <Panel>
+        <PanelHead title={title} />
+        <div className="p-4">
+          <Prose md={md} />
+        </div>
+      </Panel>
+    </Anchor>
   );
 }
 
@@ -157,6 +60,7 @@ export function ClaimPage(props: ClaimPageProps) {
   const privateCommands = needsPrivateEngine(props.reproduce ?? "");
   const pending = props.status === "VALIDATION_PENDING";
   const brief = claimBrief(props.slug);
+  const chart = claimChart(props.slug);
   const rest = restOfDocument(props.slug);
   // Prose written to a hirer stays in the source document; the page names it as left out.
   const forReader = (md: string) => (ADDRESSED_TO_HIRERS.test(md) ? "" : md);
@@ -216,6 +120,17 @@ export function ClaimPage(props: ClaimPageProps) {
         ? citedRows
         : fallbackRows;
 
+  const claimText = [lede, claim].filter(Boolean).join("\n\n");
+  const contents = ([
+    ["chart", "Chart", chart],
+    ["claim", "The claim in the document", claimText.trim()],
+    ["how", "How it works", props.howItWorks.trim()],
+    ["files", "Files behind it", tableRows.length],
+    ["details", "Details and tables", rest.sections.length],
+    ["why", "Why it matters", whyMatters.trim()],
+    ["commands", "Commands", props.reproduce],
+  ] as const).filter(([, , there]) => there).map(([id, label]) => ({ id, label }));
+
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
       <header className="prose-console">
@@ -232,6 +147,22 @@ export function ClaimPage(props: ClaimPageProps) {
       </header>
 
       {brief && <ClaimBriefPanel brief={brief} />}
+
+      <Contents items={contents} />
+
+      {chart && (
+        <Anchor id="chart">
+          <Panel>
+            <PanelHead title="the result as a chart" />
+            <div className="p-4">
+              <BarRows chart={chart} />
+              <p className="mb-0 mt-2 break-all text-xs text-muted-foreground">
+                Drawn from <a href={blobUrl(chart.file)} className="underline underline-offset-2">{chart.file}</a>
+              </p>
+            </div>
+          </Panel>
+        </Anchor>
+      )}
 
       {pending && <HonestBanner kind="validation_pending" />}
 
@@ -253,12 +184,12 @@ export function ClaimPage(props: ClaimPageProps) {
       )}
 
       {/* On a fresh clone props.claim is the index teaser, never fabricated prose. */}
-      <Section title={brief ? "the claim, as its document words it" : "the claim"} md={[lede, claim].filter(Boolean).join("\n\n")} />
+      <Section id="claim" title={brief ? "the claim, as its document words it" : "the claim"} md={claimText} />
 
-      <Section title="how it works" md={props.howItWorks} />
+      <Section id="how" title="how it works" md={props.howItWorks} />
 
       {tableRows.length > 0 && (
-        <Panel>
+        <Anchor id="files"><Panel>
           <PanelHead
             title={
               receiptRows.length > 0
@@ -269,7 +200,7 @@ export function ClaimPage(props: ClaimPageProps) {
             }
           />
           <ReceiptTable rows={tableRows} />
-        </Panel>
+        </Panel></Anchor>
       )}
 
       {props.figures.map((f, i) => (
@@ -282,20 +213,20 @@ export function ClaimPage(props: ClaimPageProps) {
       ))}
 
       {rest.sections.length > 0 && (
-        <Panel>
+        <Anchor id="details"><Panel>
           <PanelHead title="details and tables from the document" />
           <div className="divide-y divide-border">
             {rest.sections.map((s) => (
-              <details key={s.heading} className="px-4 py-3">
+              <details key={s.heading} open className="px-4 py-3">
                 <summary className="cursor-pointer text-sm font-medium text-foreground">{inline(s.heading.replace(/ -- /g, ": "))}</summary>
                 <Prose md={s.md} />
               </details>
             ))}
           </div>
-        </Panel>
+        </Panel></Anchor>
       )}
 
-      <Section title="why this matters" md={whyMatters} />
+      <Section id="why" title="why this matters" md={whyMatters} />
 
       {leftOut.length ? (
         <Panel>
@@ -315,7 +246,7 @@ export function ClaimPage(props: ClaimPageProps) {
       ) : null}
 
       {props.reproduce && (
-        <Panel>
+        <Anchor id="commands"><Panel>
           <PanelHead title="commands I used to produce the result" />
           <div className="p-4">
             <ReproduceBlock
@@ -328,7 +259,7 @@ export function ClaimPage(props: ClaimPageProps) {
               }
             />
           </div>
-        </Panel>
+        </Panel></Anchor>
       )}
 
       <HonestBanner kind="no_edge" />

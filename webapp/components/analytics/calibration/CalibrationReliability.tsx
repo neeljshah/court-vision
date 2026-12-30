@@ -12,6 +12,8 @@ const labels: Record<ReliabilitySide, string> = { model: "Model", market: "Marke
 // Validated palette (PALETTE_2026-10-20.md): model = slot 1, market = slot 2, both themes.
 const colors: Record<ReliabilitySide, string> = { model: SERIES_VAR.model, market: SERIES_VAR.market };
 const PAD = { left: 48, right: 18, top: 24, bottom: 44 };
+/** Height of one count strip under the plot: heading, bars, ticks and games per bin. */
+const STRIP = 78;
 const TICKS = [0, 0.25, 0.5, 0.75, 1];
 
 function sportLabel(sport: string): string {
@@ -49,7 +51,7 @@ function validPoint(bin: ReliabilityBin): bin is ReliabilityBin & { meanP: numbe
 /** The label carries the bin values: role="img" hides the per-point titles from screen readers. */
 function binValues(selected: ReliabilitySeries[]): string {
   return selected.map(item => ({ side: item.side, bins: item.bins.filter(validPoint) })).filter(item => item.bins.length)
-    .map(item => `${labels[item.side]} ${item.bins.map(bin => `${bin.meanP.toFixed(2)} predicted, ${bin.meanY.toFixed(2)} observed`).join("; ")}`).join(". ");
+    .map(item => `${labels[item.side]} ${item.bins.map(bin => `${bin.meanP.toFixed(2)} predicted, ${bin.meanY.toFixed(2)} observed, ${count(bin.nGames)} games`).join("; ")}`).join(". ");
 }
 
 function readState(series: ReliabilitySeries[]): { sport: string; choice: SeriesChoice; binRange: BinRange } {
@@ -109,7 +111,8 @@ export function CalibrationReliability({ series }: { series: ReliabilitySeries[]
   const maxN = Math.max(...allN, 1);
   const width = 620;
   const plot = 500;
-  const height = PAD.top + PAD.bottom + plot;
+  const axisEnd = PAD.top + PAD.bottom + plot;
+  const height = axisEnd + 14 + selected.length * STRIP;
   const sx = linear(0, 1, PAD.left, PAD.left + plot);
   const sy = linear(0, 1, PAD.top + plot, PAD.top);
   const radius = (n: number | null) => 3 + 5 * Math.sqrt((n || 0) / maxN);
@@ -133,7 +136,7 @@ export function CalibrationReliability({ series }: { series: ReliabilitySeries[]
           <text x={sx(tick)} y={PAD.top + plot + 21} textAnchor="middle">{Math.round(tick * 100)}%</text>
           <text x={PAD.left - 9} y={sy(tick) + 4} textAnchor="end">{Math.round(tick * 100)}%</text>
         </g>)}
-        <text className="cr-axis" x={PAD.left + plot / 2} y={height - 5} textAnchor="middle">Mean forecast probability</text>
+        <text className="cr-axis" x={PAD.left + plot / 2} y={axisEnd - 5} textAnchor="middle">Mean forecast probability</text>
         <text className="cr-axis" x={-(PAD.top + plot / 2)} y={13} transform="rotate(-90)" textAnchor="middle">Observed frequency</text>
         {selected.map(item => {
           const points: Pt[] = item.bins.filter(validPoint).map(bin => ({ x: bin.meanP, y: bin.meanY }));
@@ -151,6 +154,20 @@ export function CalibrationReliability({ series }: { series: ReliabilitySeries[]
             })}
           </g>;
         })}
+        {selected.map((item, row) => {
+          const top = axisEnd + 14 + row * STRIP;
+          return <g key={`count-${item.side}`} data-testid={`bin-counts-${item.side}`}>
+            <text className="cr-count-head" x={PAD.left} y={top + 6}>{labels[item.side]}: ticks (bar and first number) and games (second number) in each bin</text>
+            {item.bins.filter(bin => bin.binLo !== null && bin.binHi !== null).map(bin => {
+              const left = sx(bin.binLo!), right = sx(bin.binHi!), tall = 24 * (bin.n || 0) / maxN;
+              return <g key={bin.binLo}>
+                <rect x={left + 3} y={top + 38 - tall} width={Math.max(right - left - 6, 1)} height={tall} fill={colors[item.side]} opacity=".75" />
+                <text className="cr-count" x={(left + right) / 2} y={top + 50} textAnchor="middle">{count(bin.n)}</text>
+                <text className="cr-count" x={(left + right) / 2} y={top + 62} textAnchor="middle">{bin.nGames === null ? "" : count(bin.nGames)}</text>
+              </g>;
+            })}
+          </g>;
+        })}
       </svg>
     </div>}
     <div className="cr-worked-examples" aria-live="polite">
@@ -160,7 +177,7 @@ export function CalibrationReliability({ series }: { series: ReliabilitySeries[]
         return <article key={item.side} className="cr-worked-example">
           <p className="cr-worked-label">{sportLabel(sport)} / {labels[item.side]} worked example</p>
           <h3>{percent(bin.binLo, 0)} to {percent(bin.binHi, 0)} probability bin</h3>
-          <p>Mean forecast {percent(bin.meanP)} and observed frequency {percent(bin.meanY)} produce a published {percentagePoints(bin.gap)} gap. The observed-frequency interval is {interval(bin.meanYCi)}.</p>
+          <p>Mean forecast {percent(bin.meanP)} and observed frequency {percent(bin.meanY)} produce a published {percentagePoints(bin.gap)} gap. The observed-frequency interval is {interval(bin.meanYCi)}, from {count(bin.nGames)} games.{bin.lowN ? " This bin is below the game floor, so it is not counted among the eligible bins and its interval is not reliable." : ""}</p>
           <dl><div><dt>Eligible bins</dt><dd>{count(item.diagnostics.nEligibleBins)}</dd></div><div><dt>Significant bins</dt><dd>{count(item.diagnostics.nSignificantBins)}</dd></div><div><dt>Within noise</dt><dd>{count(item.diagnostics.nWithinNoiseBins)}</dd></div><div><dt>Published Brier</dt><dd>{decimal(item.diagnostics.brier)}</dd></div></dl>
         </article>;
       })}

@@ -109,9 +109,11 @@ describe("a11y smoke -- OnboardingOverlay", () => {
       within(dialog).getByText(/The model does not change itself/i),
     ).toBeInTheDocument();
     expect(within(dialog).getByText(/No real money/i)).toBeInTheDocument();
-    // Page map links every product area (the six shell destinations, in order).
+    // Page map links every product area (the shell destinations, in order).
     const mapLinks = within(dialog).getAllByRole("link").map((l) => l.textContent ?? "");
-    ["Home", "Games", "Desk", "Paper record", "Desk health", "How it works"].forEach((label, i) => {
+    const areas = ["Home", "Football tracking", "Calibration", "Games", "Desk", "Paper record", "Desk health", "How it works", "Evidence", "Retraction record"];
+    expect(mapLinks.length).toBeGreaterThanOrEqual(areas.length);
+    areas.forEach((label, i) => {
       expect(mapLinks[i]).toContain(label);
     });
     noDollar(container);

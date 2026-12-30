@@ -1,9 +1,11 @@
-# NBA Answer Engine -- binding rules
+# NBA Answer Engine: rules for answering a scouting question
+
+> **Status (2026-12-30): current rules; the engine they describe is in the private repository.** Written in July 2026.
 
 Read [README.md](README.md) and [nba.md](nba.md) first. This file governs any
-Claude (or human) consuming `domains/basketball_nba/concepts/concept_registry.py`
+person or AI assistant using `domains/basketball_nba/concepts/concept_registry.py`
 and `scripts/platformkit/answers/contracts.py` to answer a scouting-style
-question. It is public-safe -- no numbers here are edge/$ claims.
+question. Nothing here is a claim about betting.
 
 ## The core rule
 
@@ -16,11 +18,12 @@ lookup is fine for a plain fact question ("what is X's clutch eFG?") -- that
 still goes through `scripts/platformkit/profiles/ask.py`, unchanged.
 
 Why: raw single-attribute rankings are dominated by small-sample noise near
-that attribute's own floor. Verified on this repo's real data -- the bare
+that attribute's own floor. Seen on the July 2026 data: the bare
 `gravity` column's top-ranked players at n~330-400 (near its 300-minute floor)
 are role players, not the stars a scout would name; the concept composite
 (gravity + spacing_contribution, status-rank x n-shrinkage weighted, floor
-raised to 1000) surfaces LaMelo Ball / Luka Doncic / Victor Wembanyama instead.
+raised to 1000) puts LaMelo Ball / Luka Doncic / Victor Wembanyama on top instead. That they are
+names a scout would expect is a sanity check, not a measurement.
 
 ## Every answer object carries, always
 
@@ -69,9 +72,9 @@ game outcomes -- see `attribute_gate.py`'s NULL/SKIPPED verdicts for most NBA
 profile attributes tested pregame so far). A concept score is not a
 prediction and must never be presented as one.
 
-## No edge / no dollar claims
+## No betting claims
 
-This file, and everything it governs, is public-safe. Nothing here computes
+Nothing here computes
 or implies betting edge, ROI, or a dollar figure. See
 `.claude/rules/no-edge-claims.md` for the binding list of numbers that may
 never be reprinted as current. If a consuming agent is tempted to turn a
@@ -80,7 +83,7 @@ engine entirely.
 
 ## Extending the registry
 
-Adding an 9th+ concept: every `signals[].attribute` MUST already exist in
+Adding a concept: every `signals[].attribute` MUST already exist in
 `domains/basketball_nba/profiles/attribute_registry.py`'s `ATTRIBUTES` dict
 (verified by `test_all_signal_attributes_exist_in_registry()` in
 `scripts/platformkit/answers/test_answer_quality_nba.py`, with parallel
@@ -88,9 +91,9 @@ implementations for mlb/soccer/tennis/wnba) -- never invent a new raw metric
 inside the concept registry itself; that belongs in the attribute registry
 and its builder first. Document `weight_basis` (why included), at least one
 `context_qualifier`, and at least one `failure_mode` for every new concept --
-an undocumented concept is not mergeable.
+a concept without these is not accepted.
 
-## Cross-category canonical registry (LANE D)
+## The registry for every kind of question
 
 This file governs the NBA concept engine specifically. The full
 cross-category registry -- every question TYPE (player stat, rating/
@@ -109,5 +112,5 @@ quote verbatim, cite artifact + as-of, apply refusal rules) is
 `docs/AI_CONSUMER_CONTRACT.md`. `scripts/platformkit/answers/contract_client.py`
 is that contract, executable, and
 `scripts/platformkit/answers/test_answer_consistency_{nba,mlb,soccer,tennis}.py`
-prove the resolver-direct path and the contract-client path agree on every
+check that the direct path and the contract-client path give the same answer to every
 canonical question.

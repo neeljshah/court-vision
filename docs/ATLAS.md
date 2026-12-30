@@ -2,13 +2,13 @@
 
 > **Navigate:** [Up: full doc map](INDEX.md) - [Home](../README.md) - [Analytics catalog](ANALYTICS_CATALOG.md) - [Evidence packet](JOB_EVIDENCE_PACKET.md)
 
-**1,549 cards across 7 packs**, one PNG per entity, each rendered from a parquet already on
+**Status:** current, partly checked 2026-12-30 (claim wording, not every figure); data dates are in the table. **1,549 cards across 7 packs**, one PNG per entity, each rendered from a parquet already on
 disk, gated by a **declared floor**, and stamped `DESCRIPTIVE_ONLY`. No card carries a
 projection, an edge, or a dollar figure -- a card is a picture of what the data says about one
 player, team, pitch, or game-state bucket, with the sample floor that let it render printed on
-its face. This is the layer that makes the corpus *legible*: not the most decorated dashboard,
-the **most auditable** one -- every number traces to a manifest entry, and every manifest entry
-traces to a factory module you can re-run.
+its face. Every number traces to a manifest entry, and every entry to the module that made it.
+Re-running a module needs the private data. Browse the cards on the site:
+https://neeljshah.github.io/court-vision/analytics/players/.
 
 > Honesty rail (binding across this page): all numbers are descriptive box-score / rate /
 > calibration readouts, **never a dollar edge**. Where a calibration card shows the market ahead

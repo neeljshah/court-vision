@@ -4,6 +4,8 @@ import { InspectorReadingTrail } from "@/components/analytics/InspectorReadingTr
 import { loadScoreDecomposition } from "@/lib/analytics/scoreDecomposition";
 import { PageAnswer } from "@/components/charts/PageAnswer";
 import { count, sportName } from "@/components/charts/answerMath";
+import { Depth, PageContents } from "@/components/charts/PageDepth";
+import { BinContributions, GapParts } from "@/components/analytics/score-decomposition/DecompositionDepth";
 import { snapshot } from "@/lib/analytics/labHelpers";
 import "./score-decomposition.css";
 import { pageMeta } from "@/lib/seo/meta";
@@ -31,5 +33,9 @@ export default function ScoreDecompositionPage() {
       sample={<>{answers.map((a) => `${sportName(a.sport)} ${count(a.n)} ticks from ${count(games[a.sport]?.n_games)} games`).join("; ")}. No interval is published for the parts.</>}
       notShown={<>Pregame forecasts, and whether the split would hold in other games. The soccer split is approximate, because drawn games are scored as 0.5.</>}
     />
-    <p className="sd-intro">The Brier score is the average squared error of a probability forecast; lower is better. This page splits each score into three parts: reliability (how far forecasts sit from what happened; lower is better), resolution (how well forecasts separate likely from unlikely outcomes; higher is better), and uncertainty (how evenly the outcomes were split, the same for model and market).</p><p className="sd-intro">The parts are computed from ten probability bins, and their total differs from the published score. The table shows that difference for every row.</p><InspectorReadingTrail id="score-decomposition" /><p className="pa-reading">In the table, &quot;reconstructed Brier&quot; is the score rebuilt from the three parts, and &quot;signed remainder&quot; is how far that misses the published score.</p><ScoreDecomposition sports={sports} asOf={asOf} /></div>;
+    <PageContents items={[["gap-parts-h", "Where the gap comes from"], ["bins-h", "Which forecasts miss"], ["parts-h", "All parts, with the audit table"]]} />
+    <p className="sd-intro">The Brier score is the average squared error of a probability forecast; lower is better. This page splits each score into three parts: reliability (how far forecasts sit from what happened; lower is better), resolution (how well forecasts separate likely from unlikely outcomes; higher is better), and uncertainty (how evenly the outcomes were split, the same for model and market).</p><p className="sd-intro">The parts are computed from ten probability bins, and their total differs from the published score. The table shows that difference for every row.</p><InspectorReadingTrail id="score-decomposition" />
+    <GapParts sports={sports} games={Object.fromEntries(Object.entries(games).map(([sport, row]) => [sport, row.n_games]))} />
+    <BinContributions />
+    <Depth id="parts-h" title="All parts, with the audit table"><p>In the table, &quot;reconstructed Brier&quot; is the score rebuilt from the three parts, and &quot;remainder&quot; is the published score minus the rebuilt one.</p></Depth><ScoreDecomposition sports={sports} asOf={asOf} /></div>;
 }

@@ -1,5 +1,7 @@
 # Frontend Overview
 
+> **Status:** first half describes a private panel (summer 2026); second half is an old plan that was not built. Text corrected 2026-12-30. The public website is described in [ANALYTICS_SITE.md](ANALYTICS_SITE.md).
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 The public site is separate; it is described in [ANALYTICS_SITE.md](ANALYTICS_SITE.md).
@@ -9,10 +11,12 @@ Description of the web application interfaces for the NBA AI system.
 There are two layers here: the **shipped decision-support panel** (a real React +
 shadcn/ui app that reads the canonical Auto-API) and the **planned analytics /
 chat surfaces** (the broader vision below). The shipped layer is documented first,
-because it is the one that actually exists and runs today.
+because it is the one that was built. Whether it runs today was not checked.
 
 > Backing API contracts: [`docs/API.md`](API.md) — especially the **Predict-service
 > Auto-API (port 8099)** section and the no-`$` honesty contract.
+
+**On this page:** [Shipped surface — the decision-support panel (React + shadcn/ui)](#shipped-surface--the-decision-support-panel-react--shadcnui) - [The old plan (not built)](#the-old-plan-not-built) - [Betting Dashboard](#betting-dashboard) - [Analytics Dashboard](#analytics-dashboard) - [Player Tracking Visualizations](#player-tracking-visualizations) - [AI Chat Interface](#ai-chat-interface) - [Technical Stack](#technical-stack)
 
 ---
 
@@ -107,18 +111,22 @@ web/src/
 
 ---
 
-## Planned surfaces (vision)
+## The old plan (not built)
 
-The broader vision is three surfaces — a **Betting Dashboard**, an **Analytics
+Kept as a record of what I first had in mind. The descriptions below are written as if the screens existed; they
+do not, and "best bets" or "betting edges" in them are design words, not results. What was built instead is the public
+[analytics site](https://neeljshah.github.io/court-vision/analytics/), with player and team cards, calibration charts
+and a list of findings, and no betting screen.
+
+The plan was three surfaces — a **Betting Dashboard**, an **Analytics
 Dashboard**, and an **AI Chat interface** — built with React and D3 / Recharts for
-court visualizations. These extend the shipped panel above; they are aspirational
-where not yet built.
+court visualizations. 
 
 ---
 
 ## Betting Dashboard
 
-The primary interface for identifying model edges vs sportsbook lines.
+Planned, not built. The primary interface for identifying model edges vs sportsbook lines.
 
 **Components:**
 - Today's games list with pre-game win probabilities and projected margins
@@ -132,7 +140,7 @@ The primary interface for identifying model edges vs sportsbook lines.
 
 ## Analytics Dashboard
 
-Full game analytics viewer, available for any processed game.
+Planned, not built in this form. Full game analytics viewer, available for any processed game.
 
 ### Game Overview Panel
 - Final score, quarter-by-quarter scoring, pace, efficiency ratings
@@ -172,7 +180,8 @@ Full game analytics viewer, available for any processed game.
 
 ## Player Tracking Visualizations
 
-Dedicated view for spatial tracking data.
+Planned, not built for basketball. The [football sample](https://neeljshah.github.io/court-vision/soccer-tracking/)
+shows a moving map of players from broadcast video. Dedicated view for spatial tracking data.
 
 **Components:**
 - Animated frame-by-frame player movement on 2D court (scrubber control)
@@ -185,7 +194,7 @@ Dedicated view for spatial tracking data.
 
 ## AI Chat Interface
 
-Claude-powered assistant with tool access to all model outputs and analytics.
+Planned, not built as a screen. The question tools that do exist are in [MCP_TOOLS.md](MCP_TOOLS.md). Claude-powered assistant with tool access to all model outputs and analytics.
 
 **Capabilities:**
 - Answer natural language questions about any game, player, or team

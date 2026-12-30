@@ -1,5 +1,9 @@
 # Possession Simulator — Monte Carlo Engine Design
 
+> **Status:** design page of May 2026 for the NBA simulator in the private repository, corrected 2026-12-30. It mixes what is built with what is planned (marked). It reports no result against the market.
+
+**On this page:** [Concept](#concept) - [Why Simulate at All](#why-simulate-at-all) - [Why Distributions Beat Point Estimates (worked)](#why-distributions-beat-point-estimates-worked) - [Simulation Mechanics](#simulation-mechanics) - [Inputs Required](#inputs-required) - [Calibration Requirement](#calibration-requirement) - [SGP Joint Distribution](#sgp-joint-distribution) - [Planned Extensions](#planned-extensions)
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
 *Possession-level mechanics and full distribution output. Lineup-dependent transitions and foul/blowout logic are planned extensions.*
@@ -8,17 +12,17 @@
 
 ## Concept
 
-The possession simulator is the reason this system generates probability distributions rather than point estimates. It generates a full distribution over each player's statistical output.
+The possession simulator generates probability distributions rather than point estimates: a full distribution over each player's statistical output.
 
 Given the lineup on the floor, the score, the time remaining, and the spatial/context features for this game, the simulator runs a batch of possession sequences (`n_sims` -- default 1,000 on the reference CPU engine `basketball_sim.py`, 10,000 on the GPU engine `fast_sim.py`) and produces: `P(stat > X)` for every player, every stat, at any threshold X.
 
 ---
 
-## Why This Architecture Is Correct
+## Why Simulate at All
 
 **Problem with point estimates:** If your model says a player will score 26 points, you can only evaluate whether to bet O/U 27.5 (the mainline). If the book also offers alternates at 24.5 and 30.5, you have no principled way to evaluate them — because your model didn't produce a distribution, it produced a number.
 
-**Problem with independent models per line:** You could train separate models for "P(pts > 24.5)", "P(pts > 27.5)", "P(pts > 30.5)" etc. But these models will be independently calibrated and will not respect the monotonicity constraint (probability must decrease as threshold increases). Boundary violations produce arbitrage-able outputs.
+**Problem with independent models per line:** You could train separate models for "P(pts > 24.5)", "P(pts > 27.5)", "P(pts > 30.5)" etc. But these models will be independently calibrated and will not respect the monotonicity constraint (probability must decrease as threshold increases). Boundary violations produce contradictory prices.
 
 **Solution:** Generate the full distribution from one simulation. Every threshold is evaluated consistently. The distribution is inherently monotonic because it comes from 10,000 simulated games, not from 10 independent models.
 
@@ -45,7 +49,7 @@ can share a 24.0-point projection yet price the alternates completely differentl
 ```
 
 The mean cannot tell A from B, but the book's alternate ladder (O 29.5, U 18.5)
-is mispriced for exactly one of them. A point model is blind here; the simulator
+cannot be right for both of them. A point model is blind here; the simulator
 emits `P(stat > X)` for every X off one run, so the ladder is priced coherently
 and monotonically by construction (more sims clear 18.5 than clear 29.5 -- the
 curve cannot cross). This is the entire reason the engine simulates rather than
@@ -72,9 +76,9 @@ The defining design choice: each possession is *used* by exactly one of the five
 on-court offensive players. There is no hand-tuned teammate correlation matrix.
 Because two teammates compete for the same finite pile of possessions, a possession
 the point guard uses is one the wing cannot -- so their scoring is *mechanically*
-slightly anti-correlated, and the measured teammate pts-pts rho comes out **~ -0.10**
-against realized boxscores (no rho was imposed). This is the fix for the older
-`game_simulator`, whose imposed rho matrix produced +0.645 where reality is ~ -0.10.
+slightly anti-correlated. An early build gave a teammate points correlation of about
+-0.10 with none imposed; no result file carries that number. This replaced the older
+`game_simulator`, whose imposed matrix produced +0.645 where the code records a real value of -0.011.
 
 ```
         ONE POSSESSION  (N of these per simulated game)
@@ -117,14 +121,14 @@ Each possession:
 
 The key distinction between a lineup-dependent simulator and a player-average model: two players on the same team do not produce independent statistics. A ball-dominant point guard's shot volume suppresses other players' shot attempts. An elite passer's presence increases teammates' assist opportunities. These dependencies are captured at the lineup level, not by summing individual player profiles.
 
-**Implementation approach:**
+**Planned approach** (the built engine samples line-ups from real stint minutes instead):
 - Historical on/off data from PBPStats API: for each 2-man, 3-man, 5-man lineup combination, compute observed pace, efficiency, usage distribution
 - Transition probabilities: `P(shot attempt | lineup L)`, `P(player P attempts | shot attempted, lineup L)`
 - These are calibrated from 3+ seasons of PBP data, updated each week during the season
 
-### Substitution Model
+### Substitution Model (planned)
 
-The simulator must know when starters sit:
+A full version must know when starters sit:
 - **Foul trouble:** Player with N fouls in Qk sits (coach-specific threshold, learned from historical foul management)
 - **Blowout:** When lead exceeds T points with M minutes remaining, bench players enter (coach-specific and season-specific)
 - **Standard rotation:** Typical substitution windows per coach, learned from PBP data
@@ -243,15 +247,15 @@ and both made it worse; left as a documented limit. See
 
 ## Calibration Requirement
 
-The distributions must be calibrated. A distribution that assigns 60% probability to events that happen 42% of the time is useless for betting decisions — worse than useless, because confident bad estimates are more dangerous than explicitly uncertain ones.
+The distributions must be calibrated. A distribution that assigns 60% probability to events that happen 42% of the time is worse than one that admits it does not know.
 
 Calibration process:
-1. Collect 152K prop residuals (already available)
+1. Collect the player-forecast residuals (this page said 152K were available; [calibration.md](../models/calibration.md) lists the file as still to be rebuilt)
 2. Run calibration curve analysis: predicted probability vs empirical frequency
 3. Apply Platt scaling or isotonic regression to debias
 4. Verify: reliability diagram lies on diagonal across all prop types
 
-Current calibration status:
+Development figures from spring 2026 on 29 games, with no saved result file. They are not a current status; measured calibration is in [calibration.md](../models/calibration.md#what-has-been-measured-four-sports):
 
 | Prop | ECE |
 |------|-----|
@@ -269,60 +273,7 @@ ECE (Expected Calibration Error): lower is better; < 0.05 is target.
 
 ## SGP Joint Distribution
 
-When evaluating a multi-leg Same Game Parlay, pass all legs to the simulator simultaneously:
-
-```python
-def evaluate_sgp(legs: list[BetLeg], n_paths=10_000) -> float:
-    """Returns joint probability of all legs hitting."""
-    results = simulate_game(...)
-    hits = sum(
-        all(
-            results[leg.player_id][i][leg.stat] > leg.threshold
-            for leg in legs
-        )
-        for i in range(n_paths)
-    )
-    return hits / n_paths
-```
-
-The joint probability naturally captures game-level correlation (all legs that depend on pace, opponent defense, game script fire or miss together). Compare to the book's SGP price (multiply individual leg probabilities x formulaic discount). When yours is higher, the two prices disagree; no real parlay prices have been captured, so nothing is claimed. (Edge 20 in the internal edge-taxonomy corpus, local-only.)
-
-### How the joint matrix is built (it isn't a matrix -- it's the samples)
-
-There is no covariance matrix to estimate. The "joint distribution" *is* the N x stats
-block of per-sim realizations that the engine already produced. Each leg is a boolean
-mask over the N sims; the joint is the fraction of sims where ALL masks are true
-(`src/sim/sgp_from_sim.py`, `joint_prob`). The correlation lift is the joint divided by
-the independence product of the same marginals:
-
-```
-  sim      Brunson    Brunson    Towns
-  index    pts        ast        pts        Brunson 24+ pts  &  Brunson 6+ ast
-  -----    -------    -------    -------     (same player: positive corr)
-   0        27         8         15            hit   &  hit   -> joint hit
-   1        19         5         22            miss  &  miss
-   2        31        10         14            hit   &  hit   -> joint hit
-   3        23         4         20            miss  &  miss
-   ...      (N sims)
-                                            joint = (#both-hit) / N
-                                            indep = P(pts24) * P(ast6)
-                                            lift  = joint / indep
-```
-
-- **Same-player legs** (Brunson pts AND ast) are positively correlated -- a high-usage
-  game lifts both -- so `lift > 1` and pricing the legs as independent UNDER-prices the
-  parlay.
-- **Teammate scoring legs** (Brunson pts AND Towns pts) share the scoring pie, so
-  `lift < 1` (negative corr) and independence OVER-prices.
-
-`describe()` reports `joint | independent | correlation lift xN | fair odds 1/joint`
-for any leg list, so the direction of the error in an independence assumption is explicit. **Honest scope:** the joint
-*structure* is validated -- `validate_joint_calibration` grades the sim-joint vs the
-realized joint outcome on historical games at the sim's own median lines (each leg
-~50/50, isolating the joint), and compares the sim-joint with the independence model on
-Brier; those scores are not published here. **No SGP ROI is claimed**: the repo has no real
-same-game-parlay price capture to grade against. See
-[KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).
+How several outcomes in one game are priced together from the same simulated games. Moved to [possession-simulator-joint.md](possession-simulator-joint.md#sgp-joint-distribution).
 
 ---
 

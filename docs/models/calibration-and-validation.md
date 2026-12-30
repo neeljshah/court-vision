@@ -1,12 +1,17 @@
 # Calibration and Validation Methodology
 
+> **Status:** current method page, written 2026-07 and checked 2026-12-30. The `kernel/` files it names are public; the rest is in the private repository.
+
+**On this page:** [Why calibration, not edge](#why-calibration-not-edge) - [Kernel-level proof metrics](#kernel-level-proof-metrics) - [The three recalibration methods and when each is used](#the-three-recalibration-methods-and-when-each-is-used) - [Leak-avoidance: the two seams that make it structural, not a promise](#leak-avoidance-the-two-seams-that-make-it-structural-not-a-promise) - [The parity-matrix gate — one green/red grid over every sport](#the-parity-matrix-gate--one-greenred-grid-over-every-sport) - [Walk-forward validation and truncation invariance](#walk-forward-validation-and-truncation-invariance) - [Backtest / scoreboard methodology](#backtest--scoreboard-methodology) - [Related](#related)
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
 **The product is a calibrated predictor, not a betting-edge system.** Every claim on this
 page is about calibration/sharpness (Brier, RMSE, ECE) versus the devigged market close —
-never a dollar edge or ROI. Pregame markets are efficient; the honest, defensible result is
-"matches the devigged close within noise" on team-strength markets (measured: NBA moneyline indistinguishable at an underpowered n=372; MLB moneyline and soccer O/U 2.5 TRAIL the close with 95% CIs above zero; corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24), plus a measured,
-calibrated in-game conditioning improvement. See [`../PLATFORM.md`](../PLATFORM.md) and
+never a dollar edge or ROI. The measured result: the models **trail** the devigged close on MLB moneyline and soccer
+over/under 2.5, with 95% intervals above zero, and cannot be told apart from it on NBA moneyline, where 372 games are too few
+([recomputation of 2026-09-24](../evidence/pregame/DM_RECOMPUTE_2026-09-24.md)). During a game, knowing the score improves on my own fixed
+pregame forecast; against the live MLB price the model is behind ([scoreboard.md](../scoreboard.md)). See [`../PLATFORM.md`](../PLATFORM.md) and
 `docs/JOB_EVIDENCE_PACKET.md` (the single numeric truth source) for the full framing. An
 honest REJECT — a signal or model that fails its gate — is recorded as a success, not
 hidden.
@@ -28,7 +33,7 @@ efficient: the models are indistinguishable from the devigged close on NBA money
 n=372), **trail** it on MLB moneyline and soccer O/U 2.5, and also run
 **behind** on totals/derivative markets specifically because of freshness data (injuries,
 lineups, weather, park/pitcher news) a static box-score model cannot see in time. That gap
-is honestly attributed to missing freshness, not modeling failure.
+may come from missing fresh news. That is my reading; it has not been separated from model error.
 
 ---
 
@@ -45,7 +50,7 @@ is honestly attributed to missing freshness, not modeling failure.
 | `devig2(price_a, price_b)` | Two-sided devig of decimal odds to fair implied probabilities. |
 | `clv_sign_invariants(...)` | **Plumbing correctness only** — checks two mechanical CLV-sign invariants (betting the close against itself must yield CLV≡0; two-sided CLV must be anti-symmetric after devig). The module's own docstring is explicit that a passing result "carries zero edge meaning" — it guards a known sign-bug class, nothing more. |
 
-Every sport's calibration and CLV bookkeeping is built on these five sport-blind functions,
+Every sport's calibration and CLV bookkeeping is built on these six sport-blind functions,
 so a fix or a new metric here benefits every domain simultaneously.
 
 ---
@@ -167,10 +172,8 @@ independently and purely offline (no torch, no app boot, runs in seconds):
 
 The grid uses a tri-state, not a binary: a dimension a sport hasn't built yet is `n/a`
 (gray) and does not fail the gate; a dimension that is present but broken is `red` and does.
-As of the current build, every sport including `soccer_intl` has a working
-`ingest_manifest.py` and `feature_spec.py`, so the grid is all-green across
-census/manifest/feature_spec for every declared sport (`python -m
-scripts.platformkit.parity_matrix`).
+In July 2026 the grid was green for every declared sport, `soccer_intl` included (`python -m
+scripts.platformkit.parity_matrix`, private repository). It was not run again for this page.
 
 Two AST-only import guards run alongside the parity matrix
 (`scripts/platformkit/check_import_contract.py`): **kernel purity** (nothing under `kernel/`
@@ -210,8 +213,8 @@ kernel at all.
 
 ## Backtest / scoreboard methodology
 
-The headline "are we beating the market?" question is answered by committed, reproducible
-scoreboard scripts rather than a single hand-run notebook:
+The question "how do we compare with the market?" (so far: no better) is answered by scripts rather than a
+hand-run notebook:
 
 - **`scripts/platformkit/beat_the_close_scoreboard.py`** — one row per (sport, market)
   comparing the model to the devigged market close on the *same* real held-out outcomes.
@@ -241,7 +244,7 @@ results table.
    verdict and the evidence that produced it (see, e.g., the rejected-block table in
    [`feature-inventory.md`](feature-inventory.md)).
 5. Never a fabricated dollar ROI. The only numbers this system reports are calibration
-   (Brier/RMSE/ECE) relative to the devigged close.
+   (Brier/RMSE/ECE), against the devigged close where a price exists.
 
 ---
 

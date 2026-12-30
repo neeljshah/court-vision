@@ -20,7 +20,7 @@ const CSS = `
 .lp-node{flex:1 1 0;min-width:0;background:var(--paper-raised);border:1px solid var(--rule);
   border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:16px 16px 18px;
   display:flex;flex-direction:column}
-.lp-k{font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.lp-k{font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .lp-h{font-family:var(--font-display);font-weight:500;font-size:19px;letter-spacing:-.01em;
   color:var(--ink);margin:3px 0 3px}
 .lp-sub{font-size:12px;color:var(--ink-3);line-height:1.4}
@@ -53,7 +53,7 @@ const CSS = `
   border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:13px 16px}
 .lp-outbox.v{border-left-color:var(--confirmed)}
 .lp-outbox.g{border-left-color:var(--null)}
-.lp-outlbl{font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.lp-outlbl{font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
 .lp-outnum{font-family:var(--font-display);font-weight:500;font-size:1.9rem;font-feature-settings:'tnum' 1;
   line-height:1;margin:4px 0 2px;color:var(--ink)}
 .lp-outsub{font-size:11.5px;color:var(--ink-3);line-height:1.35}
@@ -71,7 +71,7 @@ const CSS = `
   .lp-mfork{display:flex;flex-direction:column;align-items:center;gap:6px;margin:2px 0}
   .lp-mfork-stem{width:2px;height:16px;
     background:repeating-linear-gradient(0deg,var(--rule-strong) 0 5px,transparent 5px 11px)}
-  .lp-mfork-lbl{font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+  .lp-mfork-lbl{font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
   @keyframes lp-flowv{from{background-position:0 0}to{background-position:0 11px}}
 }`;
 

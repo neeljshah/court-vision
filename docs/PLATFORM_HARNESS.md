@@ -1,14 +1,19 @@
-# The Machine That Builds the Machine
+# The build harness: how agents build the platform, step by step
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+> **Status (2026-12-30): a dated description of July 2026**, except "How a change becomes public" below, which is
+> current. The harness is private and its task counts were not refreshed after 2026-07-07. For how the work is directed
+> today, see [BUILT_WITH_CLAUDE.md](BUILT_WITH_CLAUDE.md).
+>
+> **Repository layout note.** The scripts and folders named here (`scripts/platform_harness/`, `src/`, `api/`, most of
+> `scripts/` and `tests/`) are private, so the commands do not run on a public clone. What does run is in [REPRODUCE.md](../REPRODUCE.md).
 
-`scripts/platform_harness/` is the autonomous build orchestrator: it turns a
-1,500-line task backlog into a running loop that probes state, plans a wave
-of parallel-safe work, spawns coding agents, runs gates, and merges -- with
-no human required to click "continue." This doc describes the loop, who
-decides what, the gate tiers that keep a bad diff from ever landing, and the
-program's status on 2026-07-07 (numbers pulled from a run of
-`build_status.py` on that date, not typed by hand).
+`scripts/platform_harness/` turned a 1,500-line task list into a loop: read the state, plan a set of tasks that can run
+side by side, start coding agents, run the checks, and merge. This page describes the loop, who decides what, the levels
+of checks, and the state of the program on 2026-07-07.
+
+**On this page:** [how a change becomes public](#how-a-change-becomes-public) - [the loop](#the-loop) -
+[which model does what](#model-routing) - [levels of checks](#gate-tiers-task--wave--phase) - [fixed rules](#invariants) -
+[status on 2026-07-07](#program-status-on-2026-07-07)
 
 Source: `scripts/platform_harness/{build_status,backlog,backlog_lint,waves,
 gates,harness_state,rollback,stop_window,game_day}.py`,
@@ -21,7 +26,27 @@ it).
 
 ---
 
-## The loop: probe -> adjudicate -> plan wave -> spec -> spawn -> review -> gate -> merge
+## How a change becomes public
+
+Since September 2026 there are two repositories. The private one holds everything. The public one holds only files whose
+paths are on an allow list. A change reaches the public repository in this order:
+
+| Step | What happens | Public file |
+|---|---|---|
+| 1. Work | Changes are made and tested in the full tree. Some site and document work is done directly in the public copy | - |
+| 2. Export | A script copies only the allowed paths into a separate copy of the public repository and commits there. It never pushes | [publish_public.py](../scripts/hooks/publish_public.py) |
+| 3. Text checks | A check compares the stated figures with a list of recorded ones, and looks for withdrawn figures outside a withdrawal | [claim_consistency.py](../scripts/platformkit/eval_gate/claim_consistency.py) |
+| 4. Guard | Where it is installed as a Git hook, a guard refuses a push that holds a path off the list, a private folder, a line that looks like a password or key, or a rewritten history | [prepush_guard.py](../scripts/hooks/prepush_guard.py), [allow list](../scripts/hooks/public_allowlist.txt) |
+| 5. After the push | GitHub builds the site, checks it, re-checks the saved results and rescores the published soccer forecasts, each when its own files change or on every push | [workflows](https://github.com/neeljshah/court-vision/actions) |
+
+What this does not do: step 3 covers chosen wording and figures, not every number on every page. The site checks in step 5
+run beside the publishing job and do not stop it.
+
+---
+
+## The loop
+
+In order: probe, adjudicate, plan a wave, specify, spawn, review, gate, merge.
 
 **Probe.** `build_status.py` is the cheap, cold-start-safe step 1: it prints
 the entire resume picture in <=20 grep-able lines with zero side effects --
@@ -35,10 +60,9 @@ touching anything.
 are parsed by `human_gate_counts()` (block-scanned on `^## \[` headings,
 `STATUS:`/`BLOCKING:` fields extracted per block). A gate marked
 `BLOCKING: yes` and still `STATUS: open` halts new work in that lane; per
-[CLAUDE.md](../CLAUDE.md)'s autonomous-build directive, these are
-Fable-adjudicated rather than left waiting on a human -- the loop never
-blocks indefinitely on a question it can answer itself using the same
-judgment a human operator would apply.
+the project's standing instructions of July 2026, a separate model decided these in the
+owner's place rather than leaving the loop waiting. The owner could stop the loop at any
+time.
 
 **Plan wave.** `waves.plan_wave()` takes `backlog.ready_set()` (tasks whose
 `depends_on` are satisfied and whose `phase` is eligible -- see below) and
@@ -61,7 +85,7 @@ mechanisms shape the batch:
 
 **Spec.** Each task is one YAML-fenced block in
 `.planning/platform/BUILD_BACKLOG.md`, the *only* file `backlog.py` parses.
-A real, low-risk example (`P0-E-001`):
+A real, low-risk example:
 
 ```yaml
 id: P0-E-001
@@ -119,8 +143,8 @@ to `origin` -- see Invariants.
 
 | Role | Model | Job |
 |---|---|---|
-| Orchestrator | Opus | Plans waves, reviews merge-worthiness, holds the "would a human approve this" bar |
-| Decision-maker | Fable | Adjudicates human-gates / `review:human` / for-review items as a human proxy so the loop never idles on a question it can answer with the same judgment a human operator would apply |
+| Orchestrator | Claude Opus | Plans waves and reviews whether a change may be merged |
+| Decision-maker | Claude Fable | Decided open questions in the owner's place, so that the loop did not wait |
 | Coder | Sonnet (2-3x parallel) | Writes the actual diff for one task, scoped to its declared `files` |
 | Search | Explore / Haiku | Broad, judgment-free sweeps -- locating files, grepping for a symbol, enumerating a pattern -- kept off the more expensive tiers |
 
@@ -159,7 +183,7 @@ the byte-identical migration contract in practice: `g1(baseline_required=True)`
 plus `G2` (fixture-slate byte-identical), `G3` (skipped in H0, loop-adjacent
 only), `G4`, `G5`.
 
-### The id-aware G1 gate (P0-H-005)
+### The full-suite check compares test names, not counts
 
 G1 used to compare only pass/fail **counts** against a frozen baseline -- a
 brittle contract: a single new failure could be masked by an unrelated new
@@ -179,7 +203,7 @@ automatic -- `test_g1_id_aware.py` proves the comparison logic entirely on
 synthetic junit fixtures with `run_pytest` monkeypatched, so the id-aware
 gate itself is tested without ever invoking the real 1,500+ file suite.
 
-### Hermeticity (P0-H-004)
+### A test run may not change the tree
 
 Every gate run that invokes pytest snapshots `git status --porcelain` before
 and after. Any path added or removed by the run itself (a test writing
@@ -193,8 +217,8 @@ allowlisted around.
 
 ## Invariants
 
-- **Never pushes to public `origin`.** `scripts/platformkit/check_no_public_push.py`
-  is designed to run as a git pre-push hook and block pushes to `origin`
+- **Never pushes to the public repository (July 2026; today see "How a change becomes public").** `scripts/platformkit/check_no_public_push.py`
+  was designed to run as a git pre-push hook and block pushes to `origin`
   while any phase is open in `build_state.json`, but it is not yet installed
   as `.git/hooks/pre-push` -- wiring it is a pending backlog item
   (`.planning/platform/build_state.json`). Until installed, the guard is
@@ -219,7 +243,7 @@ allowlisted around.
   its tasks `rolled_back` in `harness_state`, appends a ledger event, and
   adds a `human-gates.md` entry -- `data/registry/` and the vault are never
   touched by a rollback. A rolled-back phase is skipped by the next pick
-  until a human (or Fable, per the adjudication rule above) explicitly
+  until the owner (or the deciding model above) explicitly
   re-opens it.
 - **Per-file tests only, everywhere except the phase-tier G1.** The same
   house rule that governs manual work in this repo
@@ -233,7 +257,7 @@ allowlisted around.
 ## Program status on 2026-07-07
 
 Recorded output of `python scripts/platform_harness/build_status.py` from 2026-07-07. The script is
-private and this snapshot is not refreshed here; read "right now" below as that date:
+private and this snapshot is not refreshed here:
 
 ```
 program=platform_v1  phase_cursor=0
@@ -249,7 +273,7 @@ stop_requested=False
 
 83 backlog tasks total, 53 done (63.9%), zero blocked and zero rejected at
 task granularity, 3 ready to pick up next, no wave currently in flight, and
-no blocking human gate open -- the loop is idle-but-ready, not stuck. `N-`
+no blocking question open on that date. `N-`
 and `M-` prefixed tasks (the NBA-completeness and maintenance tracks) run
 continuously alongside whatever phase is active; everything else is gated to
 `active_phase` (`0` right now) until that phase's tasks are done.

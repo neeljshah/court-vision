@@ -1,8 +1,9 @@
 /* Research papers -- hand-set editorial column. Tokens only, no shadows, 6px radius,
    one reading measure (72ch) in both themes. */
 
+/* Top and bottom only: the shorthand "padding: 40px 0" removed .wrap's side padding and the text touched the page edge. */
 .paper-index,
-.paper-page { padding: 40px 0 72px; }
+.paper-page { padding-top: 40px; padding-bottom: 72px; }
 
 .paper-index-head { max-width: 72ch; }
 .paper-index-head h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 500; line-height: 1.12; letter-spacing: -.015em; margin-top: 8px; }
@@ -53,6 +54,27 @@
 .paper-abstract { margin-top: 28px; padding: 18px; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-tint); }
 .paper-abstract p { font-size: 17px; line-height: 1.65; color: var(--ink-2); margin-top: 8px; }
 
+/* key figure: one bar per row, value printed beside it */
+.paper-key { margin: 28px 0 0; padding: 20px; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }
+.paper-key-title { margin-top: 6px; font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.paper-key-unit { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.paper-key-rows { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.paper-key-rows li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(5.5rem, auto); gap: 4px 14px; align-items: center; }
+.paper-key-label { font-size: 14px; line-height: 1.35; color: var(--ink); }
+.paper-key-rows small { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+.paper-key-track { position: relative; display: block; height: 16px; background: var(--paper-tint); }
+.paper-key-track i { position: absolute; display: block; }
+.paper-key-bar { top: 0; bottom: 0; min-width: 1px; background: var(--accent); }
+.paper-key-bar[data-side="model"] { background: var(--series-1); }
+.paper-key-bar[data-side="market"] { background: var(--series-2); }
+.paper-key-ci { top: 7px; height: 2px; background: var(--ink); }
+.paper-key-zero { top: -3px; bottom: -3px; width: 1px; background: var(--ink-3); }
+.paper-key-value { font-family: var(--font-mono); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
+.paper-key figcaption { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.paper-key figcaption p + p { margin-top: 4px; }
+.paper-key .paper-key-source { font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+.paper-card-sample { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); }
+
 .paper-toc { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--rule); }
 .paper-toc ol { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
 .paper-toc a { font-size: 15.5px; color: var(--ink-2); }
@@ -73,6 +95,7 @@
 .paper-table { margin: 24px 0 0; }
 .paper-table .paper-caption { margin: 0 0 10px; }
 .paper-scroll-hint { display: none; }
+.paper-scroll-hint[data-wide="true"] { display: block; margin: 0 0 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
 .paper-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }
 .paper-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .paper-table th,
@@ -115,8 +138,11 @@
 @media (max-width: 720px) {
   .paper-index,
   .paper-page { padding-left: 16px; padding-right: 16px; }
+  .paper-key { padding: 16px; }
+  .paper-key-rows li { grid-template-columns: minmax(0, 1fr) auto; }
+  .paper-key-track { grid-column: 1 / -1; grid-row: 2; height: 12px; }
   .paper-cards { grid-template-columns: 1fr; }
-  .paper-card-abstract { display: none; } /* title and subtitle are enough in a one-column list */
+  .paper-card-sub { display: none; } /* one column: the title, then what the paper found */
   .paper-filter-controls { align-items: stretch; }
   .paper-keyword { flex: 1 1 180px; }
   .paper-keyword select { width: 100%; }

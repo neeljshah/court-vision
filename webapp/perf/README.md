@@ -119,12 +119,41 @@ Raised ceilings:
   | `/analytics/state-reliability/` | CSS | 13055 | 12288 | 15360 |
   | `/analytics/m/agent_fleet_history/` | CSS | 10517 | 10240 | 13312 |
 
-  What the bytes buy: the home page now renders the three results as verdict rows with their sample sizes, the forward
-  record block and a short tour; the analytics index describes every page in one sentence, grouped by the question it
-  answers (it was a bare list); the calibration page gained a guide to reading the comparison, the share of drawn
-  matches and plain-word verdict rows. The CSS growth is one shared style sheet for the answer block at the top of a
+  What the bytes buy: the home page now renders the three results as verdict rows with their sample sizes, a block with
+  the number of withdrawn figures and the newest changes, and a short tour; the analytics index describes every page in one sentence, grouped by the question it
+  answers (it was a bare list); the calibration page gained a guide to reading the comparison, the share of scored
+  soccer ticks that come from drawn games, and plain-word verdict rows. The CSS growth is one shared style sheet for the answer block at the top of a
   page (`components/charts/page-answer.css`, 35 lines), 13 lines in `app/globals.css`, the shell's menu rules and 27
   lines in `calibration.css`. JS ceilings are unchanged.
+
+- 2026-12-30 (second re-set of the day), ten ceilings, measured on a local snapshot build of 04:14Z (gzip bytes; same
+  rule). On that build the export checks passed and an axe run of the ten gated pages in both themes showed no finding.
+
+  | page | what | measured | old ceiling | new ceiling |
+  |---|---|---:|---:|---:|
+  | `/` | HTML | 41968 | 27648 | 47104 |
+  | `/paper-trading/` | HTML | 18044 | 17408 | 20480 |
+  | `/analytics/` | HTML | 13987 | 12288 | 16384 |
+  | `/analytics/calibration/` | HTML | 46864 | 40960 | 52224 |
+  | `/analytics/calibration/` | CSS | 19036 | 17408 | 21504 |
+  | `/analytics/papers/` | CSS | 11983 | 10240 | 14336 |
+  | `/analytics/findings/shrinkage/` | CSS | 10581 | 10240 | 13312 |
+  | `/analytics/state-reliability/` | HTML | 21437 | 15360 | 24576 |
+  | `/analytics/state-reliability/` | CSS | 15996 | 15360 | 18432 |
+  | `trail:fills:0` (the paper fill page) | CSS | 12718 | 12288 | 15360 |
+
+  What the bytes buy: the home page gained a section that draws twenty seconds of football players on half a pitch (58
+  path lines, the 13 named players of that stretch and a bar for each), a card per sport for the tracking work and the
+  known fault of the soccer row on the first screen. Most of the home page's growth is that drawing, which the page
+  carries twice: once as markup and once as page data. The analytics index now opens on four result pictures. The
+  calibration page has a nine-column verdict table and twelve gaps on one axis. The state-reliability page shows the
+  score by phase for model and market, what makes the widest phase wide, and the forecasts per phase. The shared footer
+  gained five links (`/faq/`, `/verify/`, `/changelog/` and two football tracking pages), which is the growth on
+  `/paper-trading/`. The CSS growth is 46 more lines in the shared analytics sheet (`app/(analytics)/analytics.css`: one
+  page frame, one title size and the six chart colours for every analytics page), 26 in `papers.css`, 8 in
+  `calibration.css` and two new chart sheets (`components/charts/row-chart.css`, 45 lines;
+  `components/analytics/IndexResults.module.css`, 38 lines). The paper fill page's CSS is the site's generated utility
+  sheet, which grew with the classes the new pages use; `app/globals.css` did not change. JS ceilings are unchanged.
 
 ## Re-measuring locally
 

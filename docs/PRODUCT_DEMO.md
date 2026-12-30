@@ -1,18 +1,26 @@
-# Product Demo -- the 15-minute path
+# Product demo: the 15-minute path
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+> **Status (2026-12-30): a dated walkthrough.** The outputs below were printed by the private tree on 2026-07-15 and are
+> quoted as they were. Notes beside them say what later checks changed.
+>
+> **Repository layout note.** The five steps need private code and data. If you only have the public repository, use the
+> table right below instead. The full list is in [REPRODUCE.md](../REPRODUCE.md).
 
-A tight walkthrough of the newest layer: the system checking its own health, making a
-live prediction, answering a factual question with a receipt instead of folklore,
-showing its composed betting-board output in honest units/CLV language, and exhibiting
-its own graveyard of rejected ideas. Every command below runs in the private tree and every
-number quoted was run live for this doc.
+## The same idea on a public clone, in about five minutes
 
-For the older, broader setup + CV-pipeline walkthrough see [DEMO.md](DEMO.md). For every
-number's proof artifact and the do-not-claim list, see
-[JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md). Nothing here is a dollar edge, an ROI,
-or a "beat the market" claim -- see ../.claude/rules/no-edge-claims.md *(private repository)*
-if you're checking.
+| Minute | Do this | What it shows |
+|---|---|---|
+| 0-1 | Open the [football tracking page](https://neeljshah.github.io/court-vision/soccer-tracking/) | TV footage turned into a moving pitch map, with its weakest result at the top |
+| 1-2 | Read the [results table](../README.md#results) | six rows; no model scored better than the closing price |
+| 2-3 | `python -m scripts.platformkit.eval_gate.verify_public` | one of those rows recomputed on your machine from 7,558 published forecasts |
+| 3-4 | `python scripts/platformkit/analytics_showcase/check_all.py` | the saved results re-checked; the last line should say `fail 0` |
+| 4-5 | Open [what was withdrawn](https://neeljshah.github.io/court-vision/evidence/retractions/) | six headline figures I took back, and why |
+
+## The private walkthrough
+
+It shows the system checking its own health, making a forecast, answering a factual question from a saved record, listing
+its paper board, and listing its rejected ideas. For the older setup and video walkthrough see [DEMO.md](DEMO.md). For the
+source of every number see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md). Nothing here claims a return or a betting advantage.
 
 ```bash
 pip install -r requirements-predictor.txt   # slim install; no CV/web/daemon stack needed
@@ -28,7 +36,7 @@ python -m scripts.platformkit.proof_harness.system_proof
 
 This composes the existing gates, sentinels, and ledgers into one ASCII table -- it
 computes nothing new, it only reads what already exists and refuses to average a down
-section into a green summary. A real run on this repo today (2026-07-15):
+section into a green summary. A real run on 2026-07-15:
 
 ```
 SYSTEM PROOF -- one-command liveness harness
@@ -46,13 +54,9 @@ integrity    GREEN             guard hashes match baseline
 OVERALL: RED  (4 RED section(s), 0 PENDING-RESTART section(s))
 ```
 
-**Read it as a feature, not a bug.** `fleet` names the one stale scraper by name;
-`data` names the exact census-count drifts instead of a vague "something's off";
-`ledgers` names the exact ledger files it could not clear, and `autonomy` names the
-exact file it could not read to enumerate the job registry, instead of a silent pass.
-The harness itself was fixed one commit before this doc (`27f1042fc`) specifically to
-stop reporting decorative green on drift/staleness/an empty registry -- the RED above
-is the harness working as intended, on a real box, right now.
+**How to read it.** Red is the useful answer here. `fleet` names the one scraper that had stopped, `data` counts the
+files that had drifted, `ledgers` names the files it could not clear, and `autonomy` names the file it could not read. The
+harness had been changed just before this run so that drift and stale files could no longer show as green.
 
 ---
 
@@ -71,9 +75,9 @@ python -m scripts.platformkit.predict_matchup --sport nba --home BOS --away LAL 
 }
 ```
 
-> The `framing` string above is quoted as the tool printed it. The 2026-09-24 recompute supports it for NBA moneyline only
-> (underpowered, n=372); MLB moneyline and soccer O/U 2.5 trail the close
-> ([recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)).
+> The `framing` string above is quoted as the tool printed it, and it says too much. On NBA winner, 372 games cannot tell
+> the model and the close apart. MLB winner and soccer over/under 2.5 trail the close ([recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)). The
+> soccer comparison is also provisional: the published run allowed same-day updates ([known limitations](KNOWN_LIMITATIONS.md)).
 
 Swap `--sport` for `mlb`, `soccer`, or `tennis` -- same interface, same honest framing
 baked into the response (`edge_claimed: false` is stamped on every call, not just this
@@ -82,13 +86,11 @@ above, so the two commands are cross-checking each other.
 
 ---
 
-## Minute 6-9 -- ask the oracle a mechanism question and get a receipt, not a guess
+## Minute 6-9 -- ask whether something holds in the data, and get a record
 
-The answer-engine oracle answers "does X actually happen in our data" questions by
-routing to exactly one deterministic source -- the mechanism knowledge ledger -- and
-quoting its verdict, sample size, p-value, and source file. It is a deterministic
-stand-in for "any LLM following the answer contract": no model call, so a real LLM
-client that follows the same rule reproduces this output byte-for-byte.
+The question tool answers "does X happen in our data" by looking it up in one ledger and quoting the verdict, sample
+size, p-value and source file. The client below uses no language model, so the same question gives the same text. A
+language model connected to the same tools may word it differently.
 
 ```bash
 python -m scripts.platformkit.answers.contract_client "does b2b_rest_penalty hold up" --sport nba
@@ -101,26 +103,22 @@ finding(s) -- not a market-beating or causal claim | source:
 domains/basketball_nba/knowledge/validation_ledger.jsonl | as-of: 2026-07-09T22:33:58Z
 ```
 
-Ask about a mechanism that was tested and found to hold NULL (`three_in_four_fatigue`,
-`pace_mismatch_variance`, ...) and you get the same receipt shape with a NULL verdict --
-the oracle is required to state a null just as plainly as a confirmed effect. It cannot
-be talked into a plausible-sounding basketball belief that was never tested: an
-unregistered question type returns `NOT_SUPPORTED`, never an improvised answer. The
-published hypothesis ledgers behind it hold 291 distinct rows across 4 sports (synced 2026-09-17;
-corrected 2026-12-22: this page earlier said 197 hypotheses closed (a 2026-07-10 count), but 79 of
-those 197 rows were exact duplicates, leaving 118 distinct: 47 confirmed, 40 null, 31 not-testable
-or other), so many factual "does X matter" questions about NBA/MLB/soccer/tennis already have a
-row to cite.
+Ask about something that was tested and found to have no effect (`three_in_four_fatigue`, `pace_mismatch_variance`) and you
+get the same kind of record with a NULL verdict. A type of question that is not registered returns `NOT_SUPPORTED`.
 
-Underneath the mechanism answers sits an **effect graph** (`data/frontend/ops/effect_graph.json`,
-555 nodes / 296 edges across all 4 sports) that links every mechanism, interaction,
-attribute, and outcome the system has ever adjudicated -- built by labeling and linking
-existing ledger rows, computing zero new statistics. The count was taken before a ledger repair
-that found 94 of the 296 edges were duplicates; it has not been recounted here.
+The published ledgers hold 291 distinct rows across four sports (synced 2026-09-17). This page earlier said 197
+hypotheses closed; 79 of those rows were exact duplicates, which leaves 118 distinct: 47 confirmed, 40 null and 31 not
+testable or other. "Confirmed" means found in one local data set. It is not a cause and not a market result. You can read
+the rows yourself: [NBA](../domains/basketball_nba/knowledge/validation_ledger.jsonl),
+[MLB](../domains/mlb/knowledge/validation_ledger.jsonl), [soccer](../domains/soccer/knowledge/validation_ledger.jsonl),
+[tennis](../domains/tennis/knowledge/validation_ledger.jsonl).
+
+A private **graph** links these recorded findings (555 nodes and 296 edges when counted). A later repair found that 94 of
+the 296 edges were duplicates, and it has not been counted again. How much of the ledgers it covers is not verified.
 
 ---
 
-## Minute 9-12 -- the composed best-bets board, in units/CLV language
+## Minute 9-12 -- the paper board
 
 ```bash
 python -c "import json; d=json.load(open('data/frontend/best_bets.json')); print(d['card_count']); print(json.dumps(d['cards'][0], indent=2))"
@@ -139,22 +137,21 @@ One real card from the composed board (58 cards on the board as of this run):
 }
 ```
 
-Notice what the board refuses to say: `edge_vs_market` is a probability difference, not
-a dollar figure; `units` is a flat sizing policy, not P&L; `clv_status` reports
-`INSUFFICIENT_DATA` rather than fabricating a closing-line-value number it can't yet
-compute. Every card repeats its own `honest_note` -- the board's honesty is per-row, not
-a disclaimer bolted on somewhere else.
+Three fields are easy to misread. `edge_vs_market` is the model's probability minus the market's; on MLB winners the
+market has been closer to the result, so a large gap is more likely a model error than a chance. `units` is a flat paper
+stake. `clv_status` says `INSUFFICIENT_DATA` because no closing price had been recorded. No order was ever sent.
 
 ---
 
-## Minute 12-15 -- the gap ledger + the reject ledger, the honesty exhibit
+## Minute 12-15 -- the list of rejected ideas
 
 ```bash
-python -m scripts.platformkit.reject_ledger show
+python -m scripts.platformkit.reject_ledger show      # reads a private ledger
 ```
 
-645 recorded REJECT/DEFER verdicts across NBA/MLB signal candidates -- one row per
-candidate that did NOT survive the gate, with its reason, source, and date:
+The public copy of that ledger is [reject_graveyard.json](../scripts/platformkit/analytics_showcase/out/reject_graveyard.json).
+It holds 628 reject or defer rows across reruns of the same ideas. Counting only the latest verdict for each sport and
+signal gives 68 distinct pairs. The private command printed 645 rows on 2026-07-15:
 
 ```
 SIGNAL GRAVEYARD -- latest verdict per signal that did NOT survive the gate
@@ -167,28 +164,25 @@ mlb    mlb_sp_ra_diff_asof             REJECT  manual            2026-07-09  aso
 ...
 ```
 
-Pair it with the ranked, human-readable gap_ledger_2026-07-11.md *(private repository)*
-(31 ranked open items from the most recent full-system audit, each with its own verdict
-and evidence) and [JOB_EVIDENCE_PACKET.md section 4](JOB_EVIDENCE_PACKET.md#4-do-not-claim-list-never-put-these-in-front-of-a-recruiter),
-the do-not-claim list. **The negative-result count is meant to dwarf the positive one.**
-513 reject or defer verdicts (an earlier count) and 118 distinct mechanism verdicts with 40 honest NULLs (2026-07-10 count) are not a shortfall -- they
-are what an audit that is actually trying to find the truth looks like when it succeeds.
+The figures come from different counts: 645 is that private print, 628 is the public file, and an earlier 513 covered NBA
+and MLB only. The 60 candidate signal classes, none of which shipped, are a separate test
+([list](../scripts/platformkit/eval_gate/spa_catalog_report.txt)). For the withdrawn headline figures see
+[the packet, section 4](JOB_EVIDENCE_PACKET.md#4-retired-figures-retracted-or-unverifiable-not-claimed-anywhere-in-this-repository).
 
 ---
 
 ## What you just saw
 
-| Step | Command | What it proves |
+| Step | Command | What it shows |
 |---|---|---|
 | System health | `python -m scripts.platformkit.proof_harness.system_proof` | Composes real state, reports RED honestly |
-| Prediction | `python -m scripts.platformkit.predict_matchup --sport nba ...` | Live calibrated forecast, `edge_claimed: false` |
+| Prediction | `python -m scripts.platformkit.predict_matchup --sport nba ...` | One forecast with its probabilities |
 | Oracle receipt | `python -m scripts.platformkit.answers.contract_client "..." --sport nba` | Mechanism answers cite verdict/n/p/source, never improvise |
-| Composed board | read `data/frontend/best_bets.json` | Units/CLV language, no dollar claims, per-card honest_note |
-| Honesty exhibit | `python -m scripts.platformkit.reject_ledger show` | 513 reject or defer verdicts (an earlier count); the graveyard is the proof of rigor |
+| Paper board | read `data/frontend/best_bets.json` | Each card carries its own warning and no money figure |
+| Rejected ideas | `python -m scripts.platformkit.reject_ledger show` | Rejected ideas are kept: 628 rows, 68 distinct sport-and-signal pairs in the public file |
 
-No step above required a human decision, a market call, or a dollar figure. That is the
-product: a calibrated, self-auditing forecasting system that tells you plainly what it
-knows, what it doesn't, and what it tried and threw away.
+The point of the demo is narrow: the system states what it can answer, refuses what it cannot, and keeps its failures.
+It does not show that the forecasts are better than the market. They are not.
 
 ---
 <!-- nav-footer -->

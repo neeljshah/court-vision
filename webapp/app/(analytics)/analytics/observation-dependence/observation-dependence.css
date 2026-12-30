@@ -13,7 +13,7 @@
 .od-strip > p { color: var(--ink-2); font-size: 13px; font-weight: 600; }
 .od-key { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; }
 .od-key-model { background: var(--accent); }.od-key-market { background: var(--signal); }
-.od-strip svg { display: block; width: 100%; height: auto; margin-top: 8px; color: var(--ink-3); font-family: var(--font-sans); font-size: 10px; font-variant-numeric: tabular-nums; }
+.od-strip svg { fill: currentColor; display: block; width: 100%; height: auto; margin-top: 8px; color: var(--ink-3); font-family: var(--font-sans); font-size: 10px; font-variant-numeric: tabular-nums; }
 .od-axis { stroke: var(--rule-strong); stroke-width: 1; }.od-threshold { stroke: var(--signal); stroke-dasharray: 4 4; stroke-width: 1.25; }
 .od-strip .od-strip-meta { margin-top: 2px; color: var(--ink-3); font-size: 12px; font-weight: 400; }.od-strip-meta span { color: var(--ink); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 .od-table-wrap { max-height: 430px; margin-top: 18px; overflow: auto; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }

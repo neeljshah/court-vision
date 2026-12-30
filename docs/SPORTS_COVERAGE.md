@@ -1,20 +1,30 @@
-# Per-sport coverage matrix -- data, claims, models, market benchmark
+# What data and results exist for each sport
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+> **Status (2026-12-30): a dated inventory.** The data counts are from 2026-07-10 and were not taken again. The results
+> table is corrected to the 2026-09-24 recompute.
+>
+> **Repository layout note.** The data and the programs named here are private, so nothing on this page runs on a public
+> clone. What does run is in [REPRODUCE.md](../REPRODUCE.md).
 
-> **Funnel position:** this is the cross-sport ledger for stages 1-6 (DATA through INTELLIGENCE)
-> -- what corpus exists on disk per sport, what's derived from it, and how the resulting model
-> compares to the devigged closing line. See [docs/INTELLIGENCE.md](INTELLIGENCE.md) for the NBA
-> intelligence-layer manifest and [docs/ASK_SURFACES.md](ASK_SURFACES.md) for how these claims are
-> queried. Source of truth for the sources/gaps below: `data/frontend/ops/data_census.json`
-> (generated 2026-07-08, `edge_claimed: false`, standing queue input for the autoloop).
+**On this page:** [NBA](#nba) - [MLB](#mlb) - [soccer, clubs](#soccer-club) - [soccer, national teams](#soccer-international----world-cup--national-teams) -
+[tennis](#tennis-atp--wta) - [summary](#cross-sport-summary). American football, WNBA, NPB and KBO:
+[SPORTS_COVERAGE_OTHER.md](SPORTS_COVERAGE_OTHER.md).
 
-The platform runs the same six-stage funnel -- data, claims, calibration, capture, market
-benchmark -- across eight sport surfaces. Coverage is deliberately uneven: NBA and MLB have the
-deepest corpora because they carry the richest public play-by-play, while WNBA/NPB/KBO run on
-results-only or checkpoint-only data and are honest about it. Nothing here is padded to look more
-complete than it is; a sport's `biggest_absence` line below is copied straight from the census, not
-softened.
+| Sport | Forecast before the game scored against the close | Update during the game | Paper games served, 6 to 22 October 2026 |
+|---|---|---|---:|
+| NBA | winner, total points | yes | 39 |
+| MLB | winner, total runs | yes | 16 |
+| Soccer | over/under 2.5 goals | half-time | 24 |
+| Tennis | ATP match winner | after set 1 | 30 |
+| NFL | none | [one paper game, scored very badly](SPORTS_COVERAGE_OTHER.md#nfl-and-college-football) | 4 |
+| College football | none | none | 17 |
+| WNBA, NPB, KBO | none | base models only | 0 |
+
+Paper games are counted from the public [schedules](evidence/forward/schedules/); none reached a verdict
+([day by day](PAPER_DESK_RECORD.md)). The July inventory itself is a private file.
+
+Coverage is uneven on purpose. NBA and MLB have the most data, because they have the richest public play-by-play. WNBA,
+NPB and KBO have results or a few checkpoints per game. The "biggest gap" lines are copied from the inventory.
 
 **Claim totals** are VERIFIED rows counted from every `*_validation.json` summary under
 `data/cache/intel_claims/` and `data/frontend/ops/`, `verdict == "VERIFIED"` only (matches the
@@ -48,10 +58,10 @@ schedule/fit-ingredient families (`nba_shooting_claims`, `nba_canonical_shooter_
 sport with the deepest composer layer -- `compose_best`/`compose_profile`/`compose_fit` in
 [docs/ASK_SURFACES.md](ASK_SURFACES.md) are all NBA-first.
 
-**Model + vs-close verdict:** moneyline **MATCH** (Brier 0.1735 vs close 0.1672, n=372, gap
-+0.0063 -- the 95% CI includes 0, but the test is underpowered; MOV-aware Elo). Totals (O/U) **BEHIND on freshness** (RMSE
-19.172 vs close 18.114, n=372, gap +1.058 -- the possessions/efficiency model cannot see injuries/
-lineups the market prices in).
+**Model + vs-close verdict:** moneyline **not resolved** (Brier 0.1735 vs close 0.1672, n=372, gap
++0.0063 -- the 95% CI includes 0, but the test is underpowered; MOV-aware Elo). Totals (O/U) **BEHIND** (RMSE
+19.172 vs close 18.114, n=372, gap +1.058; the model does not see injuries or line-ups, and how much that explains was
+not isolated).
 
 **Biggest gap:** full pbp with substitutions covers only 196 games of 2025-26; no multi-season
 sub-level pbp or shot x/y outside them. The `lineup_reconstruction` family (walk substitution
@@ -81,9 +91,9 @@ that also seeds the KBO/NPB in-game push described below. Cross-sport market cap
 `mlb_pitcher_claims`.
 
 **Model + vs-close verdict:** moneyline **TRAILS** (Brier 0.2429 vs close 0.239, n=13,992, gap
-+0.0039 -- walk-forward MOV-Elo, 95% CI [+0.0028, +0.0051]; the small deficit is pitcher-blindness, since the close prices the
-starting pitcher directly). Totals (O/U) **BEHIND on freshness** (RMSE 4.719 vs close 4.441,
-n=1,679, gap +0.2777 -- park/weather/SP/lineup information the run-rate model does not see).
++0.0039 -- walk-forward MOV-Elo, 95% CI [+0.0028, +0.0051]; the model does not see the starting pitcher, which
+may be part of the gap). Totals (O/U) **BEHIND** (RMSE 4.719 vs close 4.441,
+n=1,679, gap +0.2777; the run-rate model does not see park, weather, starting pitcher or line-ups).
 
 **Biggest gap:** the odds corpus (2010-2021) and the pitch-level corpus (2022-2026) are disjoint
 -- no historical odds exist on disk for the Statcast era, so pitch-derived families cannot be
@@ -108,7 +118,8 @@ across the 25,834-match corpus, as of 2026-07-10). Possession-value xG chains an
 effects remain `UNBUILT`.
 
 **Model + vs-close verdict:** O/U-2.5 **TRAILS** (Brier 0.2465 vs close 0.239, n=7,558, gap
-+0.0076, 95% CI [+0.0059, +0.0092] -- EW-Poisson + finishing + pooled-Platt calibration vs the devigged Pinnacle close). 1X2
++0.0076, 95% CI [+0.0059, +0.0092] -- EW-Poisson + finishing + pooled-Platt calibration vs the devigged Pinnacle close). This row
+is provisional: the published run let a forecast use same-day results ([known limitations](KNOWN_LIMITATIONS.md)). 1X2
 is **absent by design**: the football-data corpus carries O/U-2.5 prices only, no 1X2 closing odds
 exist locally to devig against.
 
@@ -159,9 +170,8 @@ now `BUILT`) dominates, followed by `tennis_p1_match_context` (1,312) and `tenni
 (1,346), plus `tennis_claims_v3`/`v4`, `hold_claims`, `h2h_claims`, and `h2h_index_claims`.
 `hold_return_surface_splits`, `set_detail`, and `playstyles_h2h` are `BUILT`.
 
-**Model + vs-close verdict:** match-win **BEHIND on freshness** (Brier 0.2177 vs close 0.2028,
-n=7,374 ATP, gap +0.0149 -- surface-Elo + Platt calibration vs the devigged Pinnacle close; ATP
-closes are very efficient). WTA runs its own live recalibrator (temperature T=1.36, holdout ECE
+**Model + vs-close verdict:** match-win **BEHIND** (Brier 0.2177 vs close 0.2028,
+n=7,374 ATP, gap +0.0149 -- surface-Elo + Platt calibration vs the devigged Pinnacle close). WTA runs its own live recalibrator (temperature T=1.36, holdout ECE
 0.045 -> 0.019) -- a calibration win, reported as calibration, not a market row.
 
 **Biggest gap:** true pressure-point splits (deuce sequences, break-point-as-played, tiebreak
@@ -171,104 +181,34 @@ until that corpus exists. **Closed classes:** none.
 
 ---
 
-## WNBA
+## Other sports
 
-**Data on disk:** the shallowest per-player footprint of any built sport -- no player boxscores
-and no play-by-play on disk. `cdn_backfill_states.parquet` (504 rows, 3 checkpoints/game across
-168 games) carries lineup strings, team fouls, bonus state, and run-momentum flags; scoreboard/
-linescore data spans 2024-05..2026-07 (~770 rows); context tables cover injuries, referee-crew foul
-rates, schedule density, and attendance.
-
-**Capture cadence:** cross-sport market loops (`line/inplay/depth` history, 20k lines / 200k ticks
-/ 1.6k depth entries, 2026-07, Kalshi) -- the CDN checkpoint capture itself is snapshot-based (3
-checkpoints/game), not a continuous tick feed.
-
-**Claims/intelligence:** 8 VERIFIED claim rows (`wnba_claims`). Small in count, but the underlying
-family set is real and shipped: `elo_pregame_strength`, `referee_crew_foul_rates`,
-`schedule_density`, and `foul_bonus_ingame_states` are all `BUILT`.
-
-**Model + vs-close verdict:** not in the current beat-the-close scoreboard run (offseason cadence
-at time of writing); the pregame Elo gate and in-game foul/bonus blend are the sport's shipped
-calibration surfaces.
-
-**Biggest gap:** no player boxscores and no play-by-play means player-trait profiles (the NBA
-atlas equivalent) are not derivable at all from what's on disk -- lineups exist only as 3
-checkpoints per game, not a continuous state. **Closed classes:** none.
+NFL, college football, WNBA, NPB and KBO are in [SPORTS_COVERAGE_OTHER.md](SPORTS_COVERAGE_OTHER.md).
 
 ---
-
-## NPB (Nippon Professional Baseball)
-
-**Data on disk:** results-only. `npb_results.parquet` (3,976 rows, 2022-03..2026-07) carries date,
-teams, scores, home-win flag, and tie flag -- 8 columns total, no player-, pitch-, or lineup-level
-data of any kind.
-
-**Capture cadence:** cross-sport market loops only (12.9k lines / 46.8k ticks / 883 depth entries,
-since 2026-07-04, Kalshi) -- the results corpus itself updates game-by-game, not live-tick.
-
-**Claims/intelligence:** 4 VERIFIED claim rows (half of the shared `npb_kbo_claims` store: team
-win%, run-diff/game, home win%, away win%, `full_asof`). `team_strength_pregame` and
-`ingame_base_model` are `BUILT` on top of that team-level table.
-
-**Model + vs-close verdict:** not in the current beat-the-close scoreboard run; the team-strength
-pregame gate and post-fix in-game base model are the sport's shipped surfaces.
-
-**Biggest gap:** below team-game grain there is nothing -- no player, pitch, or lineup data, and
-odds history only starts 2026-07-04, so anything requiring a longer market history is blocked.
-**Closed classes:** none.
-
----
-
-## KBO (Korea Baseball Organization)
-
-**Data on disk:** results-only, the same 8-column shape as NPB (`kbo_results.parquet`, 3,263 rows,
-2022-04..2026-07). One live-capture recipe has been proven but not yet run continuously: a single
-Naver relay probe (`naver_relay_live_sample_2026-07-05.json`) confirmed live inning/base/out state
-is reachable through that feed.
-
-**Capture cadence:** cross-sport market loops (10.8k lines / 57k ticks / 1.6k depth entries, since
-2026-07-04, Kalshi) plus daily slate/close-report snapshots (`data/domains/kbo/slate_*.json`). The
-Naver relay live-state feed is **recipe-proven, not yet accruing** a persistent corpus.
-
-**Claims/intelligence:** 4 VERIFIED claim rows (the other half of `npb_kbo_claims`: team win%,
-run-diff/game, home win%, away win%). `team_strength_pregame` and `ingame_base_model` are `BUILT`.
-
-**Model + vs-close verdict:** not in the current beat-the-close scoreboard run; same shipped
-surfaces as NPB (team-strength pregame gate, in-game base model verdict).
-
-**Biggest gap:** results-only below team-game grain, same as NPB -- but KBO additionally has a
-proven-but-unbuilt path to a live base-out state corpus (the platform's #5-ranked unbuilt family,
-porting the MLB GUMBO state-machine pattern to a live-daily sport). **Closed classes:** none.
-
----
-
 ## Cross-sport summary
 
-**Beat-the-close scoreboard** (`scripts/platformkit/beat_the_close_scoreboard.py`, honest framing
-verbatim: *"our model vs the devigged closing line on the SAME real outcomes. MATCH = within
-sampling noise; BEHIND = the market's freshness (injury/lineup) edge a public/box model cannot
-see. Calibration/accuracy only -- NOT a $ edge."*):
+| Market | Measure (lower is better) | Games | My model | Closing price | Difference (95% interval) | Verdict in the record |
+|---|---|---:|---:|---:|---|---|
+| NBA winner | Brier | 372 | 0.1735 | 0.1672 | +0.0063 (-0.0042 to +0.0168) | MATCHES_CLOSE: not resolved, sample too small |
+| NBA total points | RMSE | 372 | 19.17 | 18.11 | +1.06 (no interval) | BEHIND |
+| MLB winner | Brier | 13,992 | 0.2429 | 0.2390 | +0.0039 (+0.0028 to +0.0051) | TRAILS_CLOSE |
+| MLB total runs | RMSE | 1,679 | 4.72 | 4.44 | +0.28 (no interval) | BEHIND |
+| Soccer over/under 2.5 goals | Brier | 7,558 | 0.2465 | 0.2390 | +0.0076 (+0.0059 to +0.0092) | TRAILS_CLOSE, provisional |
+| Tennis (ATP) winner | Brier | 7,374 | 0.2177 | 0.2028 | +0.0149 (no interval) | BEHIND |
 
-| Sport | Market | Metric | n | Our model | Close | Gap | Verdict |
-|---|---|---|---|---|---|---|---|
-| NBA | moneyline | Brier | 372 | 0.1735 | 0.1672 | +0.0063 | MATCHES_CLOSE (underpowered) |
-| NBA | total (O/U) | RMSE | 372 | 19.172 | 18.114 | +1.058 | BEHIND (freshness) |
-| MLB | moneyline | Brier | 13,992 | 0.2429 | 0.239 | +0.0039 | TRAILS_CLOSE |
-| MLB | total (O/U) | RMSE | 1,679 | 4.719 | 4.441 | +0.2777 | BEHIND (freshness) |
-| Soccer | O/U-2.5 | Brier | 7,558 | 0.2465 | 0.239 | +0.0076 | TRAILS_CLOSE |
-| Tennis (ATP) | match-win | Brier | 7,374 | 0.2177 | 0.2028 | +0.0149 | BEHIND (freshness) |
+A positive difference means my model is worse. Intervals: [recompute of 2026-09-24](evidence/pregame/DM_RECOMPUTE_2026-09-24.md), with the bookmaker's margin
+removed proportionally. With Shin's method the NBA close is 0.1666 and the difference +0.0069 (-0.0038 to +0.0175).
 
-Verdict column relabelled from the 2026-09-24 recompute ([DM_RECOMPUTE_2026-09-24.md](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)).
-TRAILS_CLOSE = the 95% CI on the gap lies above 0; MATCHES_CLOSE = it includes 0.
+**The soccer row is provisional.** The published run let a forecast use results of matches played earlier on the
+same day. A private diagnostic that removes this still trails the close by about 0.0074. A corrected public run is
+pending ([known limitations](KNOWN_LIMITATIONS.md)).
 
-The model is indistinguishable from the devigged close on NBA moneyline (underpowered, n=372)
-and TRAILS it on MLB moneyline and soccer O/U 2.5 (2026-09-24 recompute); MLB's small deficit is
-pitcher-blindness (the close prices the starting pitcher, the model does not, yet). On totals and derived
-markets (NBA totals, MLB totals, soccer O/U-2.5, ATP match-win) the gap is the market's freshness edge -- injuries, lineups, weather, park, starting
-pitcher -- information a public/box-score model does not see and a closing line does. Closing the
-remaining gaps needs either a freshness feed (forward-looking build) or deeper in-game
-conditioning, not a cleverer pregame model.
+**The NBA closing price** comes from saved ESPN odds, and it is not established that it is the final one. With 372
+games the sample cannot tell the two forecasts apart; that is not the same as showing they are equal.
 
+Late information (injuries, line-ups, starting pitchers, weather) may explain part of the gaps on totals and tennis. No
+test here isolated how much.
 **Claim corpus by sport** (VERIFIED rows, `data/cache/intel_claims/*_validation.json` +
 `data/frontend/ops/*validation*.json`, 2026-07-10):
 
@@ -302,7 +242,7 @@ home-SOT replication, MLB pregame stack L3.
 
 *Related: [`docs/INTELLIGENCE.md`](INTELLIGENCE.md) - [`docs/ASK_SURFACES.md`](ASK_SURFACES.md) - [`docs/MARKET_EFFICIENCY_PROOF.md`](MARKET_EFFICIENCY_PROOF.md) - [`docs/JOB_EVIDENCE_PACKET.md`](JOB_EVIDENCE_PACKET.md)*
 
-*Last verified: 2026-07-10*
+*Data counts as of 2026-07-10; results text corrected 2026-12-30*
 
 ---
 <!-- nav-footer -->

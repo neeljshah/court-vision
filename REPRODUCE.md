@@ -27,9 +27,15 @@ python scripts/platformkit/analytics_showcase/check_all.py
 
 These four commands need no pytest; the pytest commands in [EVIDENCE.md](EVIDENCE.md) need `pip install pytest` as well.
 
-To recompute one published result instead of re-checking saved ones, run `python -m scripts.platformkit.eval_gate.verify_public` (NumPy is enough): it rescores the soccer over/under 2.5 row and names the rows that need private data.
+To recompute one published result instead of re-checking saved ones, run `python -m scripts.platformkit.eval_gate.verify_public` (NumPy is enough): it rescores the soccer over/under 2.5 row and names the rows that need private data. Look for this last line:
 
-Expected output (final two lines; last committed run 2026-10-20, re-run weekly by the proof-harness workflow,
+```
+VERIFY: 1 recomputed and equal, 5 not recomputable, 0 different
+```
+
+It scores the published forecasts again; it does not rebuild them. Those forecasts carry a known fault, described in the [known limitations](docs/KNOWN_LIMITATIONS.md). A [workflow](.github/workflows/verify.yml) runs the same command on every push to `master`.
+
+Expected output (final two lines; the saved report is of 2026-10-20, and the proof-harness workflow runs the check again every week,
 `scripts/platformkit/analytics_showcase/out/check_all_report.json`):
 
 ```
@@ -39,8 +45,8 @@ wrote <path to your clone>/scripts/platformkit/analytics_showcase/out/check_all_
 
 The module count grows as more showcase modules are authored; the
 [October 20 public audit](docs/evidence/REPRODUCE_AUDIT_2026-10-20.md) recorded 110 module files, 96 pass, 0 fail and 14 without a
-self-check. The 96 are the files that contain a `--check` flag. One of them, `_clone_safe.py`, is a shared helper that only mentions the flag;
-the runner now also asks for a main guard, so a new run lists that file under `no_check`. The committed report lists 111 and 97, because it includes one private module (`agent_fleet_history.py`). Treat "0 FAIL" as the bar. `no_check` modules have no self-check yet and are listed by name in the
+self-check. The 96 are the files that contain a `--check` flag. One of them, `_clone_safe.py`, was a shared helper that only mentioned the flag,
+so the runner now also asks for a main guard: the [GitHub run of 2026-12-30](https://github.com/neeljshah/court-vision/actions/runs/52664485528) printed `total 110  pass 95  fail 0  no_check 15`. Checks added after that run make it `total 111  pass 100  fail 0  no_check 11`. The committed report lists 111 and 97, because it includes one private module (`agent_fleet_history.py`). Treat "0 FAIL" as the bar. `no_check` modules have no self-check yet and are listed by name in the
 report. The run also fails if a `--check` leaves a clean tracked file modified (when Git is available; a file
 that was already modified is not caught). The runner then rewrites its own tracked `out/check_all_report.json`, so expect
 that one file in `git status` (`git checkout -- scripts/platformkit/analytics_showcase/out/check_all_report.json` restores it). `check_all.py` runs each module

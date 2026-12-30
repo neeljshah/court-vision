@@ -46,3 +46,29 @@ def staged_input(name):
         if staged.exists():
             return str(staged)
     return str(_SHOWCASE / "out" / name)
+
+
+def check():
+    """The fallback must refuse a missing, unreadable or invalid artifact, never pass it."""
+    import tempfile
+
+    def validate(data):
+        assert data["n"] == 1
+
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "artifact.json"
+        for text in (None, "{", '{"n": 2}'):
+            if text is not None:
+                path.write_text(text, encoding="utf-8")
+            try:
+                verify_recorded_artifact(path, validate, "self-check")
+            except (AssertionError, ValueError):
+                continue
+            raise SystemExit(f"FAIL: accepted a bad artifact: {text!r}")
+        path.write_text('{"n": 1}', encoding="utf-8")
+        assert verify_recorded_artifact(path, validate, "self-check") == {"n": 1}
+    print("OK: 3 bad artifacts refused, 1 good artifact accepted")
+
+
+if __name__ == "__main__":
+    check()

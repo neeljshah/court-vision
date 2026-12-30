@@ -1,6 +1,6 @@
 # Data Layer — CourtVision
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+> **Status:** data-layer description of June and July 2026, partly checked 2026-12-30 (claim wording, not every figure). Row counts and polling intervals are from then; capture had outages in October 2026 ([packet](JOB_EVIDENCE_PACKET.md), section 5). **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 Sources, ingest pipeline, cache layout, and regeneration commands.
 
@@ -30,9 +30,9 @@ Track 2: Statistical / market data
     Feature matrix → prop models + win-prob model
 ```
 
-The two tracks join at `feature_engineering.py`. CV features are wired as
-inputs but currently carry SHAP importance ≈ 0 in the production prop models
-(the plumbing is complete; the signal is not yet demonstrated).
+The two tracks join at `feature_engineering.py`. Video features have a path into
+the model inputs, but no forecast gain from them was ever measured, and Track 1
+has been paused since 2026-09-17 (an earlier text gave their importance as 0).
 
 ---
 
@@ -40,8 +40,8 @@ inputs but currently carry SHAP importance ≈ 0 in the production prop models
 
 **Cost benchmark:** ~$0.10–$0.13 per game on a consumer RTX 4060 (earlier estimate, not re-measured), versus
 six- or seven-figure annual contracts for Sportradar or Second Spectrum.
-This is the moat thesis: not that broadcast CV is better than optical tracking
-today, but that the cost barrier is dramatically lower.
+The idea was a lower cost, not a better measurement than optical tracking. The
+quality of the positions was never checked against the true ones.
 
 **What the earlier basketball pipeline produced per game (paused since 2026-09-17; the newer football sample is in [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md)):**
 
@@ -50,21 +50,21 @@ today, but that the cost barrier is dramatically lower.
 | Player court coordinates | (x, y) in feet via perspective homography |
 | Per-track behavioral fields | spacing, velocity, contested-shot proximity |
 | Event detections | shots, fouls, rebounds, turnovers from frame context |
-| Player identity | jersey color + re-ID assignment to NBA player IDs (about 4% accurate per player) |
+| Player identity | jersey color + re-ID assignment to NBA player IDs (about 4% right per player, an early estimate) |
 
 **Honest CV status (from `docs/KNOWN_LIMITATIONS.md`):**
 
 - Stable tracker slots: ~5–6 per frame on the calibration clip; reliable
   10-player tracking not yet demonstrated on broadcast footage.
 - Player identity: 17,254 rows / 241 games / 252 distinct real NBA player IDs
-  in `data/nba_ai.db cv_features`. Per-player CV attribution is only about
-  4% accurate, so these rows are not reliable per-player data.
+  in `data/nba_ai.db cv_features`. An early estimate, with no published
+  sample, put correct attribution at about 4%, so do not read these rows per player.
 - Positional accuracy: output via homography; no ground-truth labels exist,
   so MOTA/IDF1/positional-RMSE are not benchmarked — only self-consistency
   gates.
-- CV features in prod prop models: SHAP importance ≈ 0 (`cv_lift_report.json:
-  has_cv_data = false`). Credible thesis, complete plumbing, no demonstrated
-  predictive advantage yet.
+- Effect on the prop models: not measured. The lift report holds no tracking data
+  (`cv_lift_report.json: has_cv_data = false`)
+  and the retrain that was to test it never ran.
 
 **Key CV modules:**
 

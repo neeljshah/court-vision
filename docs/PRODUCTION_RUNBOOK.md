@@ -1,8 +1,13 @@
 # Production Runbook — CourtVision
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+> **Status (2026-12-30): dated record, not in use.** This is how the earlier basketball tracking pipeline was run on a
+> laptop and a rented GPU up to September 2026. That pipeline has been paused since 2026-09-17 ([TRACKING.md](TRACKING.md)).
+> Its speeds and counts are the ones noted at the time and were not measured again.
+>
+> **Repository layout note.** Every script and folder named here is private, so nothing on this page runs on a public
+> clone. For the website see [webapp/README.md](../webapp/README.md); for checks you can run see [REPRODUCE.md](../REPRODUCE.md).
 
-Operational guide for local dev, RunPod deployment, and data sync.
+It covers local development, the rented GPU, and copying results back.
 
 ---
 
@@ -18,9 +23,10 @@ nvcc --version        # expect CUDA 11.8 (optional — CPU-only mode works for A
 ls data/models/*.pkl | wc -l      # expect ~85+ trained ML artifacts
 ls data/models/*.json | wc -l     # expect ~20+
 
-# 3. Run tests
-python -m pytest tests/ -q
-# expect: 2661+ passed (RunPod baseline 2026-05-25), ~26 transient failures (tracking + pyarrow), 0 prediction-critical
+# 3. Run the test file for the part you changed, one file at a time
+python -m pytest tests/test_api.py -q
+# A run of every test file at once freezes the machine, so it is never the routine check.
+# Recorded on the rented machine on 2026-05-25: 2,661 passed and about 26 failed.
 
 # 4. Verify VRAM flush interval (critical for RunPod performance)
 grep "_VRAM_FLUSH_INTERVAL" src/pipeline/unified_pipeline.py
@@ -54,9 +60,7 @@ python scripts/run_clip.py \
 ### Run Tests
 
 ```bash
-python -m pytest tests/ -q                    # all tests
-python -m pytest tests/test_api.py -q         # API only
-python -m pytest tests/ -q -k "not gpu"       # skip GPU tests
+python -m pytest tests/test_api.py -q         # one file at a time, never the whole folder
 ```
 
 ---
@@ -86,7 +90,7 @@ grep "_VRAM_FLUSH_INTERVAL" src/pipeline/unified_pipeline.py
 rsync -az -e "ssh -p $PORT" data/nba/ root@$IP:/workspace/nba-ai-system/data/nba/
 ```
 
-### Launch Phase G (bash scripts/launch_single_gpu_pod.sh)
+### Launch the batch (`scripts/launch_single_gpu_pod.sh`)
 
 ```bash
 bash scripts/launch_single_gpu_pod.sh <IP> <PORT> [FRAMES]
@@ -126,7 +130,7 @@ ssh -p $PORT root@$IP "
 
 If `nr_throttled` delta > 50/60s: OMP cap is missing or quota changed. Kill and relaunch.
 
-**Expected performance:**
+**Speeds noted at the time (2026, not measured again):**
 - ~20 fps/worker on 4090 with decord
 - ~80 fps aggregate (4 workers)
 - WITHOUT decord: ~45 fps aggregate
@@ -230,8 +234,8 @@ python src/features/feature_engineering.py --update
 # 4. Retrain prop models if new CV features available
 python src/prediction/player_props.py --train
 
-# 5. Run tests to verify nothing broke
-python -m pytest tests/ -q
+# 5. Run the test files for the parts you changed, one at a time
+python -m pytest tests/test_api.py -q
 ```
 
 

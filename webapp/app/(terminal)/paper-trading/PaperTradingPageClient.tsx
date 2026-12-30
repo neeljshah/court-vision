@@ -13,7 +13,7 @@
 // Per-venue VenueSummary: only renders rows that exist.
 // UNITS/prob only. NO '$'. Real-money DENY. stale-never-green LiveBadge.
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { isSnapshotMode } from "@/lib/fetchHonest";
 import type { PaperTrailRow } from "@/lib/p5api";
 import { useLiveData } from "@/lib/useLiveData";
@@ -37,7 +37,7 @@ import {
 import { payloadAsOfMs } from "./paperPayload";
 import type { LedgerNight } from "@/components/desk/paperLedger.server";
 
-export default function PaperTradingPageClient({ initial, ledger = null }: { initial?: CombinedPayload; ledger?: LedgerNight[] | null }) {
+export default function PaperTradingPageClient({ initial, ledger = null, record }: { initial?: CombinedPayload; ledger?: LedgerNight[] | null; record?: ReactNode }) {
   const fetcher = useCallback(fetchPaperCombined, []);
 
   const {
@@ -132,7 +132,7 @@ export default function PaperTradingPageClient({ initial, ledger = null }: { ini
       </div>
 
       <PaperOnlyBanner />
-      <UnitsClarifier />
+      <UnitsClarifier />{record}
 
       {/* PRIMARY: the 29-fill forward record, settled rows first */}
       <Panel
@@ -191,8 +191,8 @@ export default function PaperTradingPageClient({ initial, ledger = null }: { ini
 
       {/* OPEN POSITIONS: trail rows, OpenPositions filters status=open||!graded */}
       <section
-        data-testid="open-positions-section"
-        className="mb-6"
+        id="open-positions" data-testid="open-positions-section"
+        className="mb-6 scroll-mt-28"
       >
         <h2
           aria-label="Open paper positions"

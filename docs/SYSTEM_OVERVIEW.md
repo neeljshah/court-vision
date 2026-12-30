@@ -1,39 +1,33 @@
 # System Overview — CourtVision
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
-
-> This document has been superseded by the top-level [ARCHITECTURE.md](../ARCHITECTURE.md).
-> Archived original: `docs/_archive/SYSTEM_OVERVIEW_archived_2026-05-18.md`
-
-See [ARCHITECTURE.md](../ARCHITECTURE.md) for the current system architecture.
+> **Status (2026-12-30): superseded by [ARCHITECTURE.md](../ARCHITECTURE.md).** This page stays as a one-screen
+> orientation. It describes the private tree; what runs on a public clone is in [REPRODUCE.md](../REPRODUCE.md).
 
 ---
 
 ## One-screen orientation
 
-CourtVision is a domain-agnostic, **calibrated** multi-sport forecasting engine.
-A sport-blind `kernel/` (the planned home of the shared code: walk-forward gating,
-calibration, the Monte-Carlo framework, the discovery loop, devig/shadow logging)
-is consumed by thin `domains/<sport>/` adapters. Four sports — NBA, MLB, soccer,
-tennis — share one kernel and one prediction surface; a fifth (`soccer_intl`) is a
-census-only international predictor.
+The project forecasts NBA, MLB, soccer and tennis games and scores the forecasts against the closing price. Four sport
+adapters (`domains/<sport>/`, private) share one way of being tested. `kernel/` is the planned home of the shared code:
+today it holds the configuration, the conformance checks and the scoring metrics, and its other packages are empty names.
 
-- **One win-prob anchors every market.** Each adapter emits a single calibrated
-  win probability per matchup; totals / spreads / props / SGP and the in-game
-  repricer are all derived from it, so they cannot disagree.
-- **A new sport implements only three frozen seams** — `SportContext` (runtime,
-  validated by `kernel/testing/conformance.py`), `feature_spec.py`
-  (train==inference base matrix), and `ingest_manifest.py` (per-corpus leak-class
-  + freshness SLA). One fail-closed grid (`scripts/platformkit/parity_matrix.py`)
-  keeps all sports green across `{census, manifest, feature_spec}`.
-- **Always-on serving:** a DAG-ordered supervisor boots the producer + Auto-API
-  (`:8099`) + boards/UI + paper/line/in-game/self-improve daemons, behind a
-  fail-closed governance preflight (real money is default-DENY).
+- **One win probability per game.** The other markets are derived from it. The simulated scores give that probability
+  back up to the random variation of the simulation.
+- **What a new sport has to supply:** a configuration (`SportContext`), a list of input columns (`feature_spec.py`) and a
+  list of its data sources with what was known when (`ingest_manifest.py`). A grid checks all three for every sport.
+  International soccer has all three as well as its own forecaster; it has no comparison with a pregame closing price.
+- **Serving.** A supervisor starts the forecast producer, the read-only API and the capture jobs in order. Capture had
+  outages, and coverage differs by source. Every job is paper only; no live order path exists.
+- **Tracking players from TV footage** is a separate work sample. It feeds none of the forecasts ([TRACKING.md](TRACKING.md)).
 
-**Honest read:** pregame is indistinguishable from the devigged close on NBA moneyline (underpowered, n=372) and TRAILS it on MLB moneyline and soccer O/U 2.5 (2026-09-24 recompute), and
-also trails on totals/ATP by freshness data a box model cannot see; in-game
-conditioning is a *calibration* win (lower Brier), not a dollar edge. No $ edge /
-ROI is claimed for any sport.
+**What was measured.** No model here scored better than the closing price. NBA winner: the 372-game sample cannot tell the
+two apart. MLB winner and soccer over/under 2.5: behind, with intervals that exclude zero ([recompute](evidence/pregame/DM_RECOMPUTE_2026-09-24.md)). Totals and
+ATP tennis: behind, without an interval. During a game, knowing the score improves on my own fixed pregame forecast, but on
+177 cleaned MLB games the model was behind the live price ([paired test](evidence/harness/S541_gate_a0_rederive_2026-09-29.md)).
+
+**The soccer row is provisional.** The published run let a forecast use results of matches played earlier on the
+same day. A private diagnostic that removes this still trails the close by about 0.0074. A corrected public run is
+pending ([known limitations](KNOWN_LIMITATIONS.md)).
 
 ### Where to go next
 

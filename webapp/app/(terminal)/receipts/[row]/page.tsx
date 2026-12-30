@@ -20,7 +20,7 @@ import { loadArtifact, receiptChip, type Artifact } from "@/lib/showcase.server"
 import { receiptMeta } from "@/lib/seo/families";
 import { githubDoc } from "@/components/shell/nav";
 import { VERDICT_QUALIFIER, isPacketVerdict } from "@/lib/packetVerdicts";
-import { DELTA_HEADER, modelMinusMarketCell, verdictWords } from "../ledger";
+import { DELTA_HEADER, FAILED_CORPUS, onFailedCorpus, modelMinusMarketCell, verdictWords } from "../ledger";
 
 type ReceiptRow = {
   sport_market: string;
@@ -147,6 +147,7 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
         <p className="mt-2 text-sm leading-relaxed text-foreground">
           One score from the July 2026 archive, on past games: {verdictWords(r.verdict, r.n)}. Lower is better. This is not a pick.
         </p>
+        {onFailedCorpus(r.src) ? <p className="mt-2 text-sm text-foreground">This row and the others from its file use {FAILED_CORPUS}.</p> : null}
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           The figures in this header are the ledger row. The panels below, where
           shown, are context from a different measurement: the in-game win

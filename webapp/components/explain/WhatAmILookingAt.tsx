@@ -30,7 +30,7 @@ function ParitySnapshot({ parity }: { parity: ParityHeadline | null }) {
   // unknown/not-green read amber (stale); only an actual GREEN reads positive.
   const tone = green === true ? "border-success text-success" : "border-warning text-warning";
   return (
-    <span className={`border px-1.5 py-px font-data text-[10px] uppercase tracking-wider ${tone}`}>
+    <span className={`border px-1.5 py-px font-data text-[11px] uppercase tracking-wider ${tone}`}>
       {label}
     </span>
   );
@@ -53,7 +53,7 @@ export function WhatAmILookingAt() {
     <Panel>
       <PanelHead title="what am I looking at?" right={isSnapshotMode ? undefined : <ParitySnapshot parity={parity} />} />
       <div className="flex flex-col gap-3 p-4">
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           This page walks the whole pipeline from raw game data to a single
           calibrated{" "}
           <span className="inline-flex items-center gap-1">
@@ -67,9 +67,7 @@ export function WhatAmILookingAt() {
             calibration
             <InfoTip term="calibration" />
           </span>
-          : the model trails the devigged close on MLB moneyline and soccer O/U 2.5, and on NBA
-          moneyline the interval includes zero, so we cannot tell. There is also one measured
-          in-game improvement, against a fixed pregame forecast and not against the live market. Every figure is in{" "}
+          , with the scores listed above. Every figure is in{" "}
           <span className="inline-flex items-center gap-1">
             units
             <InfoTip term="units" />

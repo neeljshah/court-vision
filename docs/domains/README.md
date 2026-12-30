@@ -1,5 +1,8 @@
 # Domains — the per-sport adapters
 
+> **Status (2026-12-30): describes the private adapters, mid-2026.** The adapter code was not rerun for this page. The public part is
+> the 291-row record of tested mechanisms described below.
+
 Each `domains/<sport>/` package is a thin adapter over the sport-blind `kernel/` (see
 [../PLATFORM.md](../PLATFORM.md) for the kernel/adapter contract). An adapter supplies a `SportContext`, a
 `feature_spec.py` (the frozen train==inference base matrix), an `ingest_manifest.py` (leak-class
@@ -11,13 +14,26 @@ in [../PLATFORM.md](../PLATFORM.md).
 > **Repository layout note.** The adapter code described on this page is in the private repository. The
 > public `domains/` folder holds one file per sport, `knowledge/validation_ledger.jsonl`, for NBA, MLB,
 > soccer and tennis (291 rows in total). Reviewers can request read access.
+> The saved export that the [analytics pages](../analytics/README.md) quote has 287 entries: it holds 85 NBA rows, and the NBA file now has 89.
 >
-> Every number a domain produces is calibration/sharpness, never a dollar edge. Honest REJECTs
-> are recorded as successes. Truth-source: [../JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md).
+> | Sport | Rows (2026-12-30) | File |
+> |---|---|---|
+> | NBA | 89 | [validation_ledger.jsonl](../../domains/basketball_nba/knowledge/validation_ledger.jsonl) |
+> | MLB | 86 | [validation_ledger.jsonl](../../domains/mlb/knowledge/validation_ledger.jsonl) |
+> | Soccer | 64 | [validation_ledger.jsonl](../../domains/soccer/knowledge/validation_ledger.jsonl) |
+> | Tennis | 52 | [validation_ledger.jsonl](../../domains/tennis/knowledge/validation_ledger.jsonl) |
+>
+> Each row names one mechanism, the data it was tested on, the effect and the verdict, including nulls.
+>
+> Every number a domain produces is about calibration, never a dollar edge. Rejections
+> are recorded as results. The record for any figure: [../JOB_EVIDENCE_PACKET.md](../JOB_EVIDENCE_PACKET.md).
 
 ---
 
 ## The adapters at a glance
+
+"Full" means that the adapter has every part of the contract (ratings, features, simulation, in-game). It does not say how good
+the forecasts are; for that see the [evidence packet](../JOB_EVIDENCE_PACKET.md).
 
 | Domain | Maturity | Anchor / ratings | Simulation engine | In-game | Notes |
 |---|---|---|---|---|---|

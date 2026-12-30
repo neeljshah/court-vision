@@ -2,8 +2,11 @@
 // markouts and the latency ledger. Build-time read via desk.server.
 
 import { loadDesk, refusalsFor, fmt, counts } from "@/lib/desk.server";
-import { receiptHref } from "@/components/desk/deskExtras.server";
+import { FILL_DIR, loadQuoteLife, receiptHref } from "@/components/desk/deskExtras.server";
+import { loadPaperLedger } from "@/components/desk/paperLedger.server";
+import { OnThisPage } from "@/components/depth/OnThisPage";
 import { DeskShell, NotAvailable, Section, T } from "@/components/desk/DeskShell";
+import { QuoteLifeChart } from "@/components/desk/NightCharts";
 import { RecorderMissing } from "@/components/desk/RecorderMissing";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
@@ -29,10 +32,15 @@ export default function DeskExecutionPage() {
   const eq = ex?.exec_quality;
   const arms = Object.entries(desk?.ingame?.arms ?? {});
   const maxH = Math.max(0, ...arms.map(([, a]) => a.quote_hours ?? 0));
+  const dates = (desk?.record?.nights ?? []).map((n) => n.date);
+  const fills = dates.flatMap((d) => loadQuoteLife(d) ?? []);
 
   return (
     <DeskShell desk={desk} title="Execution (paper)" active="/desk/execution">
-      <Section title="Maker-only quoting">
+      <OnThisPage links={[["quoting", "How it quotes"], ["pacing", "Hours quoted"], ["fills", "Fills, night by night"], ["one-night", "One night in detail"],
+        ["markouts", "Price after a fill"], ["latency", "Delay"], ["quality", "Execution-quality receipt"]]} />
+
+      <Section id="quoting" title="Maker-only quoting">
         <p className="px-3 py-2 text-[12px] leading-relaxed text-muted-foreground">
           The desk only ever rests one-contract maker bids on each side; it never takes liquidity and sends no
           orders. Every fill below is a counterfactual credit from replaying the paper quote against the captured
@@ -42,7 +50,7 @@ export default function DeskExecutionPage() {
         </p>
       </Section>
 
-      <Section title="Quote pacing (hours quoted per arm)" asOf={desk?.ingame?.date}
+      <Section id="pacing" title="Quote pacing (hours quoted per arm)" asOf={desk?.ingame?.date}
         source={desk?.ingame ? `docs/evidence/forward/live_shadow/${desk.ingame.date}.json` : null}>
         {arms.length ? (
           <T head={["arm", "quote hours", ""]}
@@ -53,7 +61,12 @@ export default function DeskExecutionPage() {
         )}
       </Section>
 
-      <Section title={`Fill realism${fr ? ` (night ${fr.date})` : ""}`} asOf={fr?.date} source={fr?.source}>
+      <Section id="fills" title="Fills credited, night by night" asOf={fills[fills.length - 1]?.date} source={`${FILL_DIR}/`}>
+        {desk?.record ? <QuoteLifeChart rows={fills} missing={dates.filter((d) => !fills.some((f) => f.date === d))} ledger={loadPaperLedger() ?? []} />
+          : <NotAvailable refusals={refusalsFor(desk, "record")} />}
+      </Section>
+
+      <Section id="one-night" title={`Fill realism${fr ? ` (night ${fr.date})` : ""}`} asOf={fr?.date} source={fr?.source}>
         {fr ? (
           <>
             <T head={["quote life, s", "contracts", "quotes placed", "fills credited"]}
@@ -70,7 +83,7 @@ export default function DeskExecutionPage() {
         ) : <NotAvailable refusals={refusalsFor(desk, "execution.fill_realism")} />}
       </Section>
 
-      <Section title="Markouts (fill realism; probability points x 100 per contract, fill-weighted; a diagnostic)" asOf={fr?.date} source={fr?.source}>
+      <Section id="markouts" title="Markouts (fill realism; probability points x 100 per contract, fill-weighted; a diagnostic)" asOf={fr?.date} source={fr?.source}>
         <p className="px-3 pt-2 text-xs text-muted-foreground">
           A markout is the market price some seconds after the fill minus the fill price, with the fee taken off. INSUFFICIENT means too few fills to judge.
         </p>
@@ -83,7 +96,7 @@ export default function DeskExecutionPage() {
           <NotAvailable refusals={refusalsFor(desk, "execution.markouts")} />}
       </Section>
 
-      <Section title="Latency ledger (first mid change minus game event, s)" source={lat?.source}>
+      <Section id="latency" title="Latency ledger (first mid change minus game event, s)" source={lat?.source}>
         {lat ? (
           <T head={["sport", "feed", "games", "n", "p10", "p50", "p90", "p99", "book moved first"]}
             rows={lat.pooled.map((p) => {
@@ -100,7 +113,7 @@ export default function DeskExecutionPage() {
         ) : null}
       </Section>
 
-      <Section title="Execution-quality receipt" source={eq?.source}>
+      <Section id="quality" title="Execution-quality receipt" source={eq?.source}>
         {eq ? (
           <div className="px-3 py-2 text-[12px]">
             <p className="font-data text-[12px] text-faint">

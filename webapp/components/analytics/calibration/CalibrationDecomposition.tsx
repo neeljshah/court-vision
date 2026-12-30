@@ -55,13 +55,16 @@ export function CalibrationSharpness({ series, sport }: { series: ReliabilitySer
   const pair = series.filter((s) => s.sport === sport);
   const bins = pair[0]?.bins ?? [];
   const max = Math.max(1, ...pair.flatMap((s) => s.bins.map((b) => b.n ?? 0)));
-  const W = 620, H = 220, L = 56, B = 36, T = 12;
+  const W = 620, H = 244, L = 56, B = 44, T = 28;
   const bw = (W - L - 8) / Math.max(bins.length, 1);
   const y = (n: number) => T + (H - T - B) * (1 - n / max);
   const label = SPORT[sport] ?? sport;
   return (
     <figure className="cal-hist" style={{ margin: "16px 0 0" }} data-testid={`sharpness-${sport}`}>
+      <div className="cr-chart-wrap" role="region" aria-label={`${label} sharpness chart, scrollable`} tabIndex={0}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label} sharpness: forecast counts per probability bin`}>
+        <text x={L} y={12} fill="currentColor">Forecast ticks</text>
+        <text x={(L + W - 8) / 2} y={H - 6} textAnchor="middle" fill="currentColor">Forecast probability</text>
         <line x1={L} x2={W - 8} y1={H - B} y2={H - B} stroke="var(--rule-strong)" />
         {[0, 0.5, 1].map((t) => (
           <g key={t}>
@@ -70,7 +73,7 @@ export function CalibrationSharpness({ series, sport }: { series: ReliabilitySer
           </g>
         ))}
         {bins.map((b, i) => (
-          <text key={i} x={L + i * bw + bw / 2} y={H - B + 16} textAnchor="middle" fill="currentColor">{pct(b.binLo)}</text>
+          <text key={i} x={L + i * bw + bw / 2} y={H - B + 16} textAnchor="middle" fill="currentColor">{Math.round((b.binLo ?? 0) * 100)}-{pct(b.binHi)}</text>
         ))}
         {pair.map((s, k) =>
           s.bins.map((b, i) => {
@@ -85,6 +88,7 @@ export function CalibrationSharpness({ series, sport }: { series: ReliabilitySer
           }),
         )}
       </svg>
+      </div>
       <figcaption style={{ color: "var(--ink-2)", fontSize: 13 }}>
         {label}. Legend: model = left bar of each pair, market = right bar. Counts are ticks, not games.
       </figcaption>
@@ -92,7 +96,7 @@ export function CalibrationSharpness({ series, sport }: { series: ReliabilitySer
         <summary>Show as table</summary>
         {/* Same scroll wrapper as the verdict table: main clips overflow-x, so without it the
             760px table lost every column past the second on phones. */}
-        <div className="calibration-table-wrap" role="region" aria-label="Histogram bins, scrollable" data-scroll-region tabIndex={0}>
+        <div className="calibration-table-wrap" role="region" aria-label={`${label} histogram bins, scrollable`} data-scroll-region tabIndex={0}>
         <table className="calibration-table">
           <thead><tr><th scope="col">Bin</th>{pair.map((s) => <th scope="col" key={s.side}>{s.side} forecasts</th>)}</tr></thead>
           <tbody>{bins.map((b, i) => (

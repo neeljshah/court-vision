@@ -1,5 +1,8 @@
 # `kernel/` — the sport-blind machinery
 
+> **Status (2026-12-30): current.** The 34 files under `kernel/` were counted again on this date. Most of the folder is reserved
+> names; `config`, `testing`, `validation/proof_metrics.py` and `paths.py` hold code. Short version: [`kernel/README.md`](../../kernel/README.md).
+
 `kernel/` is where the platform's sport-agnostic contract lives: the typed configuration every
 domain adapter must supply (`SportContext`), the mechanical conformance checks that validate it,
 and the pure statistical primitives (Brier, ECE, isotonic calibration, Shin devig) used across
@@ -10,7 +13,7 @@ it instead of re-deriving it.
 > **Repository layout note.** All of `kernel/` is public. The `src/`, `domains/<sport>/` code and most
 > `scripts/platformkit/` files this page refers to, including `check_import_contract.py`, are in the private repository.
 
-This page is the honest, code-verified reference: what's actually implemented here today, file
+This page is the reference: what's actually implemented here today, file
 by file, versus what's a reserved namespace waiting to be filled. For the full new-sport
 contract narrative (the three seams, the parity matrix, the 9-step playbook) read
 [../PLATFORM.md](../PLATFORM.md) first — this page assumes that context and goes module by
@@ -78,9 +81,8 @@ runtime string, never a literal `import domains...` statement) and reads its `SP
 attribute — this is *why* `kernel/config/context.py` itself can stay import-clean of `domains`
 and pass the kernel-purity guard (below). `domains/basketball_nba/config.py` registers
 `sport_id="basketball_nba"` and exports `SPORT_CONTEXT`, matching what `load_sport("basketball_nba")`
-looks for — no naming mismatch exists in the current tree (stale docstrings in `context.py` and
-`registry.py` still describe an older `domains/nba/` skeleton that no longer exists; those
-docstrings are a separate, smaller doc-drift item outside this page's scope).
+looks for. (Comments in `context.py` and `registry.py` still describe an older `domains/nba/` folder that no longer
+exists.)
 
 **Mechanical validation, not convention.** `kernel/testing/conformance.py::check_sport_context(ctx)`
 returns a list of human-readable violation strings — empty means conformant — checking every one
@@ -95,22 +97,22 @@ golden snapshot), so it deliberately never fakes a pass.
   catching silent numeric drift across a refactor, plus a SHA-256 manifest over a whole golden
   directory.
 - **`kernel/testing/invariants.py`** — sport-blind checkers that take plain accessor callables:
-  `check_truncation_invariance` (folding the full event log reproduces the declared final score —
-  the machinery behind the "truncation-invariance" leak tests), `check_prefix_running_scores`,
+  `check_truncation_invariance` (folding the full event log reproduces the declared final score; this is a
+  bookkeeping check on scores. It does not test whether a feature sees the future, which is a separate test in the
+  private tree), `check_prefix_running_scores`,
   `check_frozen`, `check_monotonic_nonincreasing`.
 - **`kernel/testing/fixtures.py`** — `make_toyball_context()` / `make_toyball_untimed_context()`,
   zero-boilerplate fully-conformant toy `SportContext` instances so kernel tests never touch real
   domain code.
-- **`kernel/validation/proof_metrics.py`** — the actual math behind every "leak-free, calibrated"
-  claim: `brier()`, `ece()`, `reliability_slope()`, `isotonic_calibrate()` (fit on train,
-  transform on held-out eval — the leak-free calibration mechanism), `devig2()`, and
+- **`kernel/validation/proof_metrics.py`** — scoring and calibration maths: `brier()`, `ece()`, `reliability_slope()`, `isotonic_calibrate()` (fit on train,
+  transform on held-out eval), `devig2()`, and
   `clv_sign_invariants()` — explicitly labeled a *plumbing correctness check, not an edge claim*.
 - **`kernel/paths.py::repo_root()`** — the single authority for locating the repo root (env var
   first, then a marker-file walk up the tree); raises rather than returning a wrong root.
 
 ---
 
-## The kernel-purity invariant — verified
+## What the kernel may not import
 
 [../PLATFORM.md](../PLATFORM.md) states that `kernel/` never imports `src`, `domains`, `api`, or
 `scripts`, enforced by an AST-only guard (`scripts/platformkit/check_import_contract.py`). A

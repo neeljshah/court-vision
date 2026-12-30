@@ -48,7 +48,7 @@ export function ReliabilityReading({ series }: { series: readonly ReliabilitySer
   if (!parts.length) return null;
   return (
     <p className="pa-reading" data-testid="reliability-reading">
-      What the charts show: bins whose gap interval excludes zero are {parts.join("; ")}.
+      What the charts show: among bins that hold at least {series[0]?.meta.minGamesPerBinFloor ?? "the published minimum of"} games, those whose gap interval excludes zero are {parts.join("; ")}.
       {small.map(([sport, games]) => ` ${sportName(sport)} has only ${count(games)} games, so read its bins with caution.`)}
       {" "}This counts bins against outcomes. It does not test the model against the market.
     </p>

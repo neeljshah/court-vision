@@ -69,6 +69,16 @@ describe("How-it-works page -- composes the honest sections", () => {
     expect(screen.getAllByText(/No dollar edge is claimed/i).length).toBeGreaterThan(0);
   });
 
+  it("marks the provisional soccer row, the untimed NBA price and the first in-game measurements", () => {
+    stubHonestDefault();
+    render(<HowItWorksPage />);
+    const [before, during] = screen.getAllByTestId("gap-chart").map((c) => c.textContent!);
+    expect(before).toMatch(/trails the close; provisional/);
+    expect(before).toMatch(/not established as the final price/);
+    expect(during).toMatch(/first measurements, made before I repaired the data/);
+    expect(during).toMatch(/not re-established since the repair/);
+  });
+
   it("both nav Links carry focus-visible ring classes consistent with GameCard token", () => {
     stubHonestDefault();
     const { container } = render(<HowItWorksPage />);

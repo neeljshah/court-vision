@@ -1,5 +1,9 @@
 # 04 -- The Paper-Trading System
 
+> **Status (2026-12-30): an older record.** It describes the first paper system, as of July 2026. The current record is the
+> forward paper series that started on 2026-10-06: see the [paper desk record](../PAPER_DESK_RECORD.md) (day by day), the
+> [paper trading stack](../PAPER_TRADING_STACK.md) and section 5 of the [evidence packet](../JOB_EVIDENCE_PACKET.md).
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../../REPRODUCE.md).
 
 > FRAMING FIRST. This system is a calibrated prediction engine, not a
@@ -18,12 +22,15 @@ on real live games, logs every pick with model probabilities and unit sizing,
 records outcomes against real final scores, and grades the predictions for CLV
 -- all without touching a sportsbook API or moving a dollar.
 
-The purpose is measurement: does the model produce predictions that, if acted
-on, would routinely capture a better number than the efficient closing line?
-That is the only honest forward-validation of a prediction model on sports
-markets. ROI on paper-simulated bets is not reported as evidence of edge
-because small-N ROI inflates from variance, and the closing line is the honest
-anchor.
+The purpose is measurement: when the model disagrees with the market, does the recorded
+price turn out better than the closing one? ROI on simulated bets is not reported as
+evidence, because small samples swing widely.
+
+### Where the current record stands
+
+As of 2026-10-23 the forward series had judged 61 games and none qualified; every scoreboard cell read INSUFFICIENT.
+That means there is **no paper result to report yet**, good or bad. The [paper desk record](../PAPER_DESK_RECORD.md) says why
+for each day.
 
 ---
 
@@ -81,7 +88,8 @@ file lock with stale-lock recovery. Source: `src/betting/pnl_ledger.py`.
 
 **CLV enrichment:** `data/pnl_ledger_clv.csv` joins every ledger row against
 per-minute closing-line snapshots from `data/lines/<date>_<book>.csv`.
-CLV is computed as:
+CLV in this older file is computed as a plain difference (the current definition divides by the
+placement probability and uses the devigged close, [CLV_AND_MARKOUT.md](../CLV_AND_MARKOUT.md)):
 - `clv_percent` = closing implied probability - placement implied probability
   (positive = beat the close)
 - `beat_close` = bool
@@ -140,10 +148,10 @@ P&L - fees. Source: `scripts/platformkit/pm_trading/pnl.py`.
 
 ## In-game / live paper trading
 
-The in-game conditioning layer is the one measured calibration win in the
-system (NBA Brier 0.209 -> 0.159, MLB 0.241 -> 0.126 pooled over end of Q1/Q2/Q3 and
-after innings 3/5/7; scoped to real-corpus OOS, calibration not $;
-the first published values did not reproduce in the [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128). The paper loop
+In-game conditioning improves a static pregame forecast ([stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA Brier 0.2188 -> 0.1632, MLB 0.2490 -> 0.1280),
+mostly because of the score itself. The first published values (NBA Brier 0.209 -> 0.159, MLB 0.241 -> 0.126)
+did not reproduce. Against the live MLB price the model is behind: 0.1691 vs 0.1522 on 177 games
+([cleaned MLB comparison](../evidence/harness/S541_gate_a0_rederive_2026-09-29.md)). The paper loop
 exercises it on live games:
 
 `scripts/platformkit/pm_trading/live_ingame.py` ingests the MLB live linescore
@@ -189,13 +197,13 @@ longer price). Both signs are verified in `src/betting/clv.py`; a legacy
 inversion bug (`CV_CLV_LINE_SIGN_FIX=off`) is documented and gated.
 
 **The CLV dashboard** is served at `GET /clv`. It renders headline tiles
-(total stake / units, avg CLV bps, win%, Sharpe), by-book and by-stat
+(total stake / units, avg CLV bps, win%, Sharpe; all on paper records, none of them quoted as a result), by-book and by-stat
 breakdowns, and a daily CLV sparkline from `data/clv/daily_clv.csv`.
 Source: `api/clv_router.py`.
 
 ---
 
-## The auto-loop (always-on, self-improving)
+## The automatic loop
 
 `scripts/platformkit/pm_trading/auto_loop.py` runs the full paper cycle on a
 20-minute heartbeat (default `--interval 1200`). One cycle does:
@@ -203,8 +211,8 @@ Source: `api/clv_router.py`.
 1. **PAPER** -- run `run_paper_cycle()`: log today's predictions for live games
 2. **GRADE** -- run `grade_open_bets()`: settle finished games from real scores
 3. **IMPROVE** -- run `improve_all()`: recalibrate the model on accumulated
-   real outcomes, gated by the eval gate (only ever improve or hold, never
-   ship a regression)
+   real outcomes, gated by the eval gate, which is meant to refuse a change that
+   scores worse than the current model
 4. **LINE TICK** -- `poll_once()` per sport: capture a closing-line snapshot
 5. **SCOREBOARD** -- write `grade_summary.json` atomically so the UI and the
    real-money gate always read a fresh view
@@ -234,92 +242,16 @@ before a human may even consider real-money execution. The gate:
 
 The gate always returns `authorizes_bet=False`. Even when `eligible=True`, a
 human flip is required downstream. The gate is decision-only arithmetic, not an
-authorization. As of this writing, the criteria have not yet been cleared
-(insufficient settled true-close CLV observations -- the NBA season was in
-offseason and liquid in-play prices were unavailable).
+authorization. The criteria had not been cleared when this page was written (July 2026), and no
+qualifying reading exists since.
+
+These four checks are not the full bar. The six gates of [GO_LIVE_GATES.md](../GO_LIVE_GATES.md)
+(2026-09-17) must all pass as well, and then a person decides.
 
 ---
 
-## How to read the /paper and /clv pages
+## Pages, map and files
 
-### GET /api/paper/predictions
+How to read the old `/paper` and `/clv` pages, the data-flow map and the file list:
+[04b Pages, map and files](04b_PAGES_AND_FILES.md).
 
-```
-?sport=nba|mlb|soccer_intl   -- filter to one sport (optional)
-?offset=0&limit=100          -- pagination (max 500 per page)
-```
-
-Response fields:
-- `total` -- total logged predictions matching the filter
-- `trades[].model_prob` -- calibrated model probability at log time
-- `trades[].market_prob` -- 1/fair_odds (null when unavailable)
-- `trades[].clv` -- model_prob - fair_close_prob (null = INSUFFICIENT_DATA)
-- `trades[].clv_status` -- "proxy" | "no_close"
-- `trades[].result` -- "win" | "loss" | "push" | "pending" | null
-- `trades[].executed` -- always False
-- `trades[].edge_claimed` -- always False
-- `trades[].real_money_enabled` -- always False
-
-### GET /clv
-
-Dashboard: headline tiles, by_book / by_stat CLV tables, daily sparkline.
-Reads `data/clv/daily_clv.csv` and calls the internal `api_clv_summary()`
-function (no HTTP round-trip). Accepts `?days=N` (default 30).
-
-### GET /api/paper (legacy)
-
-The older dashboard at `:8098` (FastAPI + Jinja) surfaces the same underlying
-data in `data/pnl_ledger.csv` and `data/pnl_ledger_clv.csv` via the
-`courtvision_router`. The data layer is identical; the view is a different
-template.
-
----
-
-## Architecture map
-
-```
-live games (keyless APIs)
-    |
-    v
-run_paper_cycle() / live_ingame.py
-    |-- model prediction (calibrated prob, kelly_pct)
-    |-- paper_predictions.jsonl    (game-winner records)
-    |-- pnl_ledger.csv             (prop records)
-    |-- shadow/<game_id>_date.csv  (all evaluations, inc. blocked)
-    |
-    v
-grade_live.py / settlement.settle_day()   <-- real final scores
-    |-- outcome: hit/miss/push/no_actual
-    |-- pnl_ledger_clv.csv  (CLV enrichment from closing snapshots)
-    |
-    v
-grade_summary.json / CLV dashboard (/clv)
-    |
-    v
-realmoney_gate.evaluate()  -->  eligible=False (default)  -->  human gate
-```
-
----
-
-## Where to look in the repo
-
-| Topic | File |
-|-------|------|
-| Shadow logger (all evaluations, inc. blocked) | `src/prediction/shadow_logger.py` |
-| Settlement (NBA box score grading) | `src/prediction/settlement.py` |
-| Prop P&L ledger (atomic writes, file locking) | `src/betting/pnl_ledger.py` |
-| CLV enrichment (closing-line join, corrected signs) | `src/betting/clv.py` |
-| CLV dashboard route | `api/clv_router.py` |
-| Paper predictions API route | `predict_service/frontend/paper_predictions_routes.py` |
-| Predictions JSONL (22,640 rows) | `data/frontend/paper_predictions.jsonl` |
-| PaperVenue (deterministic in-memory exchange) | `scripts/platformkit/pm_trading/venues/paper.py` |
-| Edge signal (calibrated prob vs venue price) | `scripts/platformkit/pm_trading/edge_signal.py` |
-| PM P&L blotter | `scripts/platformkit/pm_trading/pnl.py` |
-| In-game live paper predictions | `scripts/platformkit/pm_trading/live_ingame.py` |
-| Live prediction grading | `scripts/platformkit/pm_trading/grade_live.py` |
-| Auto-loop (20-min cycle, self-improving) | `scripts/platformkit/pm_trading/auto_loop.py` |
-| Real-money gate (default DENY, authorizes_bet=False) | `scripts/platformkit/pm_trading/realmoney_gate.py` |
-| Kalshi keyless market reader | `scripts/platformkit/odds_provider/kalshi.py` |
-| Polymarket keyless market reader | `scripts/platformkit/odds_provider/polymarket.py` |
-| Validation methodology doc | `docs/research/validation-methodology.md` |
-| Honest numbers reference | `docs/JOB_EVIDENCE_PACKET.md` |

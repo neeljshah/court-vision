@@ -1,5 +1,7 @@
 # Live Operator Runbook
 
+> **Status:** the NBA game-day procedure of summer 2026, paper only. The daily paper runs since October 2026 are recorded in [PAPER_DESK_RECORD.md](PAPER_DESK_RECORD.md).
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 > **Paper only.** This page describes a procedure that has never been run with real money. Every
@@ -18,11 +20,13 @@ Assumes `conda activate basketball_ai` and that the current directory is the rep
 > always-on browser UI is [LIVE_ENGINE_V2_WEB.md](LIVE_ENGINE_V2_WEB.md). Full doc
 > map: [INDEX.md](INDEX.md).
 >
-> **HONESTY RAIL:** every live number is forecaster CALIBRATION, not a dollar edge --
-> a live book sees the same game state you do. The in-game grade loop below measures
+> **What the figures mean:** a live market sees the same game you do, and where I compared the two (MLB, soccer)
+> the in-game model was behind the live price. The in-game grade loop below measures
 > CLV in probability space only (`edge_claimed=False`); no `$`/ROI/edge is claimed.
 > Truth source for any number: [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) /
 > [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+
+**On this page:** [Pre-game (morning of game day)](#pre-game-morning-of-game-day) - [During games](#during-games) - [What the halftime / endQ3 recommender is doing](#what-the-halftime--endq3-recommender-is-doing) - [In-game grade loop (measure CALIBRATION, never claim edge)](#in-game-grade-loop-measure-calibration-never-claim-edge) - [Post-game / settlement](#post-game--settlement) - [Monitoring](#monitoring) - [Failure recovery](#failure-recovery) - [Off-day maintenance](#off-day-maintenance) - [Convenience wrappers](#convenience-wrappers)
 
 ---
 

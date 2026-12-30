@@ -238,8 +238,41 @@ def main() -> dict:
     return result
 
 
+def check() -> None:
+    """Check the saved record. This does NOT recompute a rating: the prices are private.
+
+    Recomputed here: the price format of each saved sample row, and the reason soccer was skipped.
+    The rest is agreement inside the file (grid, order of teams, ranges).
+    """
+    saved = json.loads((REPO / OUT_RELATIVE_PATH).read_text(encoding="utf-8"))
+    assert saved["edge_claimed"] is False and tuple(saved["sports"]) == SPORTS
+    rated = 0
+    for sport, row in saved["sports"].items():
+        if row["status"] == "skipped":
+            adapted, note = adapt_source(sport, pd.DataFrame(columns=row["source_columns"]))
+            assert adapted is None and note == row["note"], f"{sport}: skip reason differs"
+            continue
+        rated += 1
+        sample = pd.DataFrame(row["moneyline_sample"])
+        assert _moneyline_sample(sample) == row["moneyline_sample"], f"{sport}: price formats differ"
+        assert (row["chosen_k"], row["chosen_hfa"]) in GRID and min(row["n_train"], row["n_eval"]) > 0
+        latest = row["latest_ratings"]
+        top, bottom = ([entry["rating"] for entry in latest[key]] for key in ("top_5", "bottom_5"))
+        assert (row["top_5"], row["bottom_5"]) == (latest["top_5"], latest["bottom_5"])
+        assert top == sorted(top, reverse=True) and bottom == sorted(bottom) and top[-1] >= bottom[-1], sport
+        scores = row["eval_scores"]
+        assert scores["outcome_join"] == "NONE" and 0 < scores["mean_absolute_tracking_error"] < 1
+        for band in scores["probability_distribution"].values():
+            assert 0 < band["p10"] < band["mean"] < band["p90"] < 1, sport
+    print(f"OK (saved record only, ratings NOT recomputed: prices are private): {rated} rated sports agree")
+
+
 if __name__ == "__main__":
-    argparse.ArgumentParser(description=__doc__).parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="check the saved JSON, write nothing")
+    if parser.parse_args().check:
+        check()
+        raise SystemExit(0)
     result = main()
     print(f"wrote {Path.cwd() / OUT_RELATIVE_PATH}")
     print(json.dumps({s: r["status"] for s, r in result["sports"].items()}, ensure_ascii=True))

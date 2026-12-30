@@ -1,8 +1,10 @@
 # On a fresh book the mid is the model: in-game state models against the live venue price
 
-Neel Shah, CourtVision. Calibration readout; paper only. Drafted 2026-10-20 from committed artifacts
-dated 2026-09-03 .. 2026-10-16. No new computation: every number below is copied from the file named
-beside it; the only arithmetic done for this page is two ratios of published Brier scores (marked).
+Neel Shah, CourtVision. Calibration readout; paper only. Drafted 2026-10-20 from committed artifacts dated 2026-09-03 .. 2026-10-16. No new computation: every number below is copied from the file named beside it; the only arithmetic done for this page is two ratios of published Brier scores (marked).
+
+> **Status (2026-12-30): current.** Quote the cleaned MLB comparison: 177 games, model 0.1691, market 0.1522, model behind.
+> Labels such as S541 are task numbers. S541 is the cleaned re-measurement, S542 the replay of a fallback for old prices,
+> S544 its test on new games.
 
 **Summary.** On identical in-play ticks, is an in-game win-probability model closer to the
 outcome than the contemporaneous Kalshi mid? Gate A-0 scored the per-tick paired Brier gap, model
@@ -27,8 +29,15 @@ decomposition ([`docs/INGAME_PROOF.md`](../INGAME_PROOF.md) section 2a) shows th
 | NBA | 0.209 | 0.172 | 0.159 | -0.037 of -0.050 (~73%) |
 | MLB | 0.241 | 0.128 | 0.126 | -0.113 of -0.115 (~99%) |
 
-The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
-These are improvements against a STATIC pregame prior, labelled calibration, not a market comparison.
+The NBA and MLB values above are the first published ones and did not reproduce. The [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md)
+(2026-09-04) gives these, which are the ones to use:
+
+| Sport | Games | Static prior Brier | Score-only | Prior + state | Score-only share of the gain | What the ratings add |
+|---|---|---|---|---|---|---|
+| NBA | 1,313 | 0.2188 | 0.1724 | 0.1632 | 83.6% | 0.0091 |
+| MLB | 23,279 | 0.2490 | 0.1282 | 0.1280 | 99.8% | 0.00023 |
+
+Both tables are improvements against a STATIC pregame prior, labelled calibration, not a market comparison.
 Anyone watching the game, a live book included, gets the mechanical share for free. So the bar for an
 in-game model is not the prior; it is the live price on the same tick.
 

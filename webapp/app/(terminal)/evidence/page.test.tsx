@@ -45,6 +45,17 @@ describe("/evidence claim index", () => {
     for (const b of briefs) if (b.number) expect(document.body.textContent).toContain(b.number.number);
   });
 
+  it("sorts every claim by what a reader can check, and links each group", () => {
+    const { container } = render(<EvidencePage />);
+    const shown = [...container.querySelectorAll('[data-testid="bar-rows"] li .font-data')].map((e) => Number(e.textContent));
+    expect(shown).toHaveLength(3);
+    expect(shown.reduce((a, b) => a + b, 0)).toBe(index.claims.length);
+    expect(container.querySelectorAll('[data-role="check"]')).toHaveLength(index.claims.length);
+    const links = [...container.querySelectorAll('nav[aria-label="On this page"] a')];
+    expect(links).toHaveLength(new Set(index.claims.map((c) => c.bucket)).size);
+    for (const a of links) expect(container.querySelector(a.getAttribute("href")!)).not.toBeNull();
+  });
+
   it("does not infer a gate result from a matching token with no source", () => {
     const data = buildClaimIndex({
       claims: [{ slug: "fixture", bucket: "Fixture", title: "Unclassified receipt",

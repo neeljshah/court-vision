@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CountContext } from "@/components/analytics/count-context/CountContext";
+import { CountPictures } from "@/components/analytics/count-context/CountPictures";
 import { PitchMixComparison } from "@/components/analytics/count-context/PitchMixComparison";
 import { ExactCountExplorer } from "@/components/analytics/count-context/ExactCountExplorer";
+import { PageContents } from "@/components/analytics/novel/RowPlot";
 import { InspectorReadingTrail } from "@/components/analytics/InspectorReadingTrail";
 import { loadCountContext, loadExactCountContext } from "@/lib/analytics/countContext.server";
 import { PageAnswer } from "@/components/charts/PageAnswer";
@@ -34,8 +35,9 @@ export default function CountContextPage() {
       notShown={<>Why it happens, or a forecast of the next pitch. Pitchers, batters and game situations differ between counts.</>}
     /> : null}
     <p className="cc-intro">Explore pitch selection and recorded outcomes by the balls and strikes before a pitch. Compare individual counts, then inspect broader count classes in the 2025 Statcast data (MLB pitch tracking).</p>
-    <nav className="cc-section-links" aria-label="Count-context sections"><Link href="/analytics/count-context/#exact-count">Explore exact counts</Link><Link href="/analytics/count-context/#pitch-mix">Compare pitch mixes</Link><Link href="/analytics/count-context/#count-classes">Compare count classes</Link></nav>
-    <div id="exact-count" className="cc-anchor"><ExactCountExplorer data={exact} /></div>
+    <PageContents items={[["all-counts", "All twelve counts"], ["one-more", "One more ball or strike"], ["results", "What happened to the pitch"], ["exact-count", "Compare two counts"], ["pitch-mix", "Pitch mix"], ["count-classes", "Count groups"]]} />
+    <CountPictures data={data} exact={exact} />
+    <div id="exact-count" className="cc-class-section"><ExactCountExplorer data={exact} /></div>
     <PitchMixComparison data={data} />
     <section id="count-classes" className="cc-class-section" aria-labelledby="cc-classes-heading"><h2 id="cc-classes-heading">The broader count classes</h2><p className="cc-intro">Behind, even and ahead cover every pitch once. Two strikes and three balls overlap those groups, so the five cannot be added up. Each rate prints its own sample.</p><CountContext data={data} /></section>
     <InspectorReadingTrail id="count-context" />

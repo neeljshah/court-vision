@@ -1,9 +1,10 @@
 # CourtVision MCP Server
 
+> **Status:** current description of private software, tool list checked against the code 2026-12-30.
+
 An [MCP](https://modelcontextprotocol.io) stdio server that exposes CourtVision's
 fail-closed sports-intelligence engine to any MCP client -- Claude Code, Claude
-Desktop, or any other AI. One process, nine tools, the same honest envelope every
-CLI and human path already gets.
+Desktop, or any other AI. One process, fourteen tools, and every answer in the same form.
 
 The server ships with the private distribution; it is not in the public repository.
 
@@ -45,7 +46,7 @@ retracted-number list.
 
 | Tool | What you get |
 |------|--------------|
-| `ask` | **Universal front door.** Any natural-language sports question, routed through the resolver (20 registered categories: player_stat, rating_attribute, concept_rating, prediction_winprob, calibration_number, historical_result, mechanism_effect, ranking, injury/news/schedule context, scouting, comparables, matchup_preview, analytics receipts). |
+| `ask` | **Universal front door.** Any natural-language sports question, routed through the resolver (27 registered categories, among them: player_stat, rating_attribute, concept_rating, prediction_winprob, calibration_number, historical_result, mechanism_effect, ranking, injury/news/schedule context, scouting, comparables, matchup_preview, analytics receipts). |
 | `scouting_report(sport, player)` | Multi-axis descriptive scouting vector: per-concept rating+percentile, shooting facet, raw attributes. Never collapsed to one number. |
 | `comparables(sport, player, k)` | K nearest players by RMS-normalized Euclidean distance over shared attribute percentiles. |
 | `matchup_preview(sport, home, away)` | Fan-out preview: win prob + both profiles + style matchup + injuries + schedule context. Blocks that are absent are named in `blocks_absent`. |
@@ -54,6 +55,17 @@ retracted-number list.
 | `analytics_receipts(kind)` | Verified-analytics ledger views: `attribution`, `claim_survival`, `verification`, `contradictions` (can be a large full conflict dump), `system_map`. |
 | `run_burst(steps?, skip_slow?)` | **Executes a maintenance burst -- takes minutes, hits the network, writes to disk.** Not a query. `line_snapshot`/`settle_sweep`/`feed_health` are network-slow; `pnl_bestbets`/`analytics_verify`/`freshness_sla` are cheap/local-only (`skip_slow=true` runs just those three). Returns `{status: ok\|aborted, steps: [...], ...}`. |
 | `system_health` | Cheap read-only status: last burst report, freshness-SLA summary, fleet on/off. No network, no compute. |
+
+Five more tools were added after this page was first written. Each one only reads a saved file and returns `no_data`
+when it is missing:
+
+| Tool | Reads |
+|---|---|
+| `strength_atlas` | team ratings derived from market prices |
+| `mechanism_exposure(game_id?)` | which tested mechanisms apply to a game |
+| `tracking_program_status` | state of the earlier basketball tracking checks |
+| `harness_health` | results of the checks on the test code itself |
+| `execution_status` | paper desk status, in units only |
 
 ## Example: request / response
 
@@ -121,7 +133,7 @@ Restart Claude Desktop; the CourtVision tools appear in the tool picker.
 ## Tests
 
 `tests/platformkit/mcp_server/test_server.py` drives the real subprocess over
-stdio (initialize -> tools/list -> tools/call), asserts all nine tools and their
+stdio (initialize -> tools/list -> tools/call), asserts the nine main tools and their
 descriptions, checks that an absent artifact yields a `no_data` envelope rather
 than a protocol error, and asserts the server module imports without pandas.
 

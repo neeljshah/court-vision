@@ -1,5 +1,7 @@
 # GitHub Label Strategy
 
+> **Status:** reference, checked 2026-12-30. The first half is the GitHub label scheme; the second half is how paper candidates are graded. The tiers are rules for what to record, not evidence that a tier wins.
+
 Purpose: reduce triage friction and make execution status obvious.
 
 ## Label Set
@@ -38,7 +40,7 @@ Purpose: reduce triage friction and make execution status obvious.
 1. Every issue must have:
    - one `domain:*` label,
    - one `prio:*` label,
-   - at least one `gate:*` label if it affects investor-facing quality.
+   - at least one `gate:*` label if it affects a published figure.
 2. If work cannot move due to dependency, add `state:blocked` and note blocker in issue body.
 3. Only use `prio:p0` for tasks that block release gates or data integrity.
 4. Close issue only when evidence artifact path is added in the issue comment.
@@ -105,8 +107,8 @@ DEC-015.
   thin-but-high-EV prop are treated differently and on purpose.
 - It makes the no-bet outcome first-class: an efficient market means most
   candidates land in `reject` or `no_bet`, and that is the correct, honest result.
-- CLV is the only forward scoreboard; tiers exist to decide *what to track*, not
-  to assert a profit.
+- CLV is the intended forward yardstick, and it has no reading yet; tiers exist to decide
+  *what to track*, not to assert a profit.
 
 See also: [decisions](decisions.md) (tier floors, no-bet policy)  - 
 [BETTING](BETTING.md) (edge/EV/CLV math)  -  [EXECUTION_GUIDE](EXECUTION_GUIDE.md)

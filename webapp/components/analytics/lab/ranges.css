@@ -1,0 +1,13 @@
+/* Range tables of the lab catalogue and the analysis pages. Below 740 px each row becomes a block. */
+.ranges{margin:24px 0;scroll-margin-top:84px}.ranges h2{font-size:21px;margin-bottom:8px}
+.ranges-note{font-size:13px;line-height:1.7;color:var(--cv-muted);max-width:820px}
+.ranges-scroll{overflow-x:auto;margin-top:16px}
+.ranges table{width:100%;min-width:820px;border-collapse:collapse;font-size:13px}
+.ranges th,.ranges td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--cv-line);font-weight:400}
+.ranges thead th{font-size:12px;color:var(--cv-muted)}.ranges tbody th{font-weight:600;max-width:260px}
+.ranges td{font-variant-numeric:tabular-nums}.ranges td a{overflow-wrap:anywhere}
+.ranges small{display:block;font-size:12px;font-weight:400;color:var(--cv-muted);line-height:1.5}
+.ranges a{color:var(--cv-blue)!important;text-decoration:underline;text-underline-offset:3px}
+.range-strip{display:block;width:150px;height:18px}
+.range-strip line{stroke:var(--cv-neutral);stroke-width:1.5}.range-strip rect{fill:var(--cv-blue);opacity:.35}.range-strip .range-median{stroke:var(--cv-text);stroke-width:2}
+@media(max-width:740px){.ranges table{min-width:0}.ranges thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ranges tbody,.ranges tr,.ranges tbody th,.ranges tbody td{display:block;max-width:none}.ranges tbody tr{border-bottom:1px solid var(--cv-line);padding:12px 0}.ranges tbody th,.ranges tbody td{border:0;padding:3px 0}.ranges tbody td{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 10px}.ranges tbody td::before{content:attr(data-label);color:var(--cv-muted);font-size:12px;grid-row:1/span 2}.ranges td small{grid-column:2}}

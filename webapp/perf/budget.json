@@ -1,11 +1,11 @@
 {
-  "$comment": "Gzip byte ceilings per exported page (module scripts, stylesheets, HTML) = the 2026-10-20 21:5xZ CI measurement of the unified site (webapp-qa run 39502127175, public tip becd8d740) + 10% rounded up to the KB; see perf/README.md. The paper fill page (trail:fills:0) is resolved from demo-data/api_paper_trail_limit_400.json at run time; measured in CI run 39506767551 (+10%). /paper-trading/ htmlGz re-set 2026-10-21 from a local snapshot build (15354 gzip bytes + 2 KB headroom, rounded up) when the page started server-rendering the baked paper feeds; see perf/README.md. trail:fills:0 htmlGz re-set 2026-10-21 from a local snapshot build (8278 gzip bytes + 2 KB headroom, rounded up) when the fill page started server-rendering its baked fill and the PAPER ONLY banner; see perf/README.md. Seven ceilings re-set 2026-12-30 from webapp-qa run 52664487648 (public tip ae9595b8e), measured + 10% with at least 2 KB of headroom, rounded up to the KB, after the content wave of 2026-12-29 to 12-30; see perf/README.md.",
+  "$comment": "Gzip byte ceilings per exported page (module scripts, stylesheets, HTML) = the 2026-10-20 21:5xZ CI measurement of the unified site (webapp-qa run 39502127175, public tip becd8d740) + 10% rounded up to the KB; see perf/README.md. The paper fill page (trail:fills:0) is resolved from demo-data/api_paper_trail_limit_400.json at run time; measured in CI run 39506767551 (+10%). /paper-trading/ htmlGz re-set 2026-10-21 from a local snapshot build (15354 gzip bytes + 2 KB headroom, rounded up) when the page started server-rendering the baked paper feeds; see perf/README.md. trail:fills:0 htmlGz re-set 2026-10-21 from a local snapshot build (8278 gzip bytes + 2 KB headroom, rounded up) when the fill page started server-rendering its baked fill and the PAPER ONLY banner; see perf/README.md. Seven ceilings re-set 2026-12-30 from webapp-qa run 52664487648 (public tip ae9595b8e), measured + 10% with at least 2 KB of headroom, rounded up to the KB, after the content wave of 2026-12-29 to 12-30; see perf/README.md. Ten ceilings re-set 2026-12-30 from a local snapshot build of 04:14Z (same rule), in the change that added the players section to the home page, the result pictures to the analytics index and the wider calibration and state-reliability pages; see perf/README.md.",
   "basePath": "/court-vision",
   "pages": {
     "/": {
       "jsGz": 159744,
       "cssGz": 16384,
-      "htmlGz": 27648
+      "htmlGz": 47104
     },
     "/desk/": {
       "jsGz": 159744,
@@ -15,32 +15,32 @@
     "/paper-trading/": {
       "jsGz": 202752,
       "cssGz": 16384,
-      "htmlGz": 17408
+      "htmlGz": 20480
     },
     "/analytics/": {
       "jsGz": 115712,
       "cssGz": 11264,
-      "htmlGz": 12288
+      "htmlGz": 16384
     },
     "/analytics/calibration/": {
       "jsGz": 168960,
-      "cssGz": 17408,
-      "htmlGz": 40960
+      "cssGz": 21504,
+      "htmlGz": 52224
     },
     "/analytics/papers/": {
       "jsGz": 117760,
-      "cssGz": 10240,
+      "cssGz": 14336,
       "htmlGz": 38912
     },
     "/analytics/findings/shrinkage/": {
       "jsGz": 128000,
-      "cssGz": 10240,
+      "cssGz": 13312,
       "htmlGz": 21504
     },
     "/analytics/state-reliability/": {
       "jsGz": 130048,
-      "cssGz": 15360,
-      "htmlGz": 15360
+      "cssGz": 18432,
+      "htmlGz": 24576
     },
     "/analytics/m/agent_fleet_history/": {
       "jsGz": 126976,
@@ -49,7 +49,7 @@
     },
     "trail:fills:0": {
       "jsGz": 140288,
-      "cssGz": 12288,
+      "cssGz": 15360,
       "htmlGz": 11264
     }
   },

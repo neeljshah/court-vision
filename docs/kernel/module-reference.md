@@ -1,5 +1,7 @@
 # `kernel/` — module reference
 
+> **Status (2026-12-30): current.** File by file; for the summary and the list of reserved names read [README.md](README.md) first.
+
 Exhaustive, file-by-file reference for every module under `kernel/` (34 `.py` files, excluding
 `__pycache__`, all read in full). See [README.md](README.md) first for the high-level summary
 and the implementation-status table — this page is the detail behind that table.
@@ -198,7 +200,7 @@ silent numeric drift, not to tolerate it.
 
 Take plain accessor callables (work on dicts, dataclasses, anything). `fold_scores`,
 `check_truncation_invariance` (folding the full event log reproduces the declared final score —
-the general mechanism behind every sport's "truncation-invariance" leak test),
+a bookkeeping check on scores, not a test that features cannot see the future),
 `check_prefix_running_scores`, `check_registry_order`, `check_frozen` (verifies a dataclass
 actually raises `FrozenInstanceError` on mutation), `check_monotonic_nonincreasing`.
 

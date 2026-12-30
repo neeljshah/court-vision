@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Figure } from "@/components/analytics/charts/Figure";
 import regeneration from "@/public/data/audits/mlb-ingame-regeneration.json";
@@ -40,7 +41,7 @@ function ReliabilityChart({ rows }: { rows: CrossSportRow[] }) {
   </svg>;
 }
 
-export function CrossSportComparability({ data }: { data: ComparabilityData }) {
+export function CrossSportComparability({ data, children }: { data: ComparabilityData; children?: ReactNode }) {
   return <div className="csc-shell">
     <section className="csc-section" aria-labelledby="capability-heading">
       <h2 id="capability-heading">Published measurement capability</h2>
@@ -54,6 +55,7 @@ export function CrossSportComparability({ data }: { data: ComparabilityData }) {
       <Figure source="public/data/showcase/kernel_transfer.json" asOf={data.generatedAt.slice(0, 10)} dateKind="snapshot" title="Comparable reliability components" subtitle={`Each n counts scored probability rows, not unique games: the rows come from ${corpus.mlb.files_kept} MLB games and ${corpus.soccer_intl.files_kept} international soccer games. No interval is published here, and the soccer sample is small.`} denominator={data.comparableRows.map(row => `${sportLabel(row.sport)}: ${row.n === null ? "count not published" : `n=${count(row.n)} scored rows`}`).join("; ")}><ReliabilityChart rows={data.comparableRows} /></Figure>
       <div className="csc-supported-list" role="group" aria-label="Comparable reliability rows">{data.comparableRows.map(row => <article key={row.id}><div><VerdictDot verdict="descriptive_only" /><strong>{sportLabel(row.sport)}</strong><span>{marketLabel(row.market)}</span></div><p>Model {formatReliability(row.reliability_model)}; market {formatReliability(row.reliability_market)}; n={count(row.n)}.</p><Link href={row.evidence.href}>View {row.evidence.title}</Link></article>)}</div>
     </section>
+    {children}
     <section className="csc-section" aria-labelledby="unsupported-heading">
       <h2 id="unsupported-heading">Rows held outside the comparison</h2>
       <p>A common scale does not establish matched populations or transferability. These published rows do not have the compatible components required for this chart. CRPS is a score for a full forecast distribution, not for one probability.</p>

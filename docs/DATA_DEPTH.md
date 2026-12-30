@@ -1,6 +1,6 @@
 # Data Depth -- every data point has to mean something
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
+> **Status:** inventory generated 2026-07-08, partly checked 2026-12-30 (claim wording, not every figure). Counts are from that day; the census file is private. **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 > **Funnel position:** this is the machine-readable floor under **stage 1 (DATA)** and the
 > standing input queue for the autonomous discovery loop (**stage 7 (SELF-IMPROVE)**). See the
@@ -13,7 +13,7 @@
 `data/frontend/ops/data_census.json` is a **machine-readable census**, regenerated on demand, that
 answers one question per sport: *what raw data exists, what can be derived from it, and what has
 actually been built?* It is the **standing queue input** the autonomous loop reads to decide what
-to build next -- not documentation written by hand and left to rot. `edge_claimed: false` is
+to build next -- not a hand-written page. `edge_claimed: false` is
 stamped on the file itself; this is a calibration/intelligence inventory, never a betting claim.
 
 ```
@@ -24,7 +24,7 @@ CENSUS  ->  DIFF  ->  FACTORY
   disk today (`sources` below).
 - **DIFF**: for each source, list the claim families that are *derivable* from it and their
   status -- `BUILT`, `PARTIAL`, or `UNBUILT` -- so the gap between "the data exists" and "the claim
-  is validated" stays explicit, never assumed closed.
+  is checked" stays explicit, never assumed closed.
 - **FACTORY**: `UNBUILT` families with a `leverage_rank` feed the standing priority queue
   ([top10_unbuilt](#top10_unbuilt-the-priority-queue) below); the claims factory
   (`scripts/platformkit/intel_validation/`) and its independent validator turn a recipe into a
@@ -224,12 +224,12 @@ ingest paths and market-capture cadences differ.
 |---|---|---|
 | `npb_results.parquet` | 3,976 rows, 2022-03..2026-07 | date, teams, scores, home_win, tied |
 | `kbo_results.parquet` | 3,263 rows, 2022-04..2026-07 | same 8 cols as NPB |
-| `naver_relay_live_sample` (KBO) | 1 probe | live inning/base/out reachable -- recipe proven, not yet an accrued corpus |
+| `naver_relay_live_sample` (KBO) | 1 probe | live inning/base/out reachable -- the request worked once, no data collected yet |
 | `slate_*.json` (KBO) | daily, 2026-07 | slate + close reports |
 | market (each) | 12.9k/46.8k lines/ticks (NPB), 10.8k/57k (KBO), since 2026-07-04 | Kalshi |
 
 **Biggest absence:** results-only below team-game grain for both leagues; no player-, pitch-, or
-lineup-level data of any kind. KBO's Naver relay live-state capture is proven as a recipe but no
+lineup-level data of any kind. KBO's Naver relay live-state capture worked in one probe but no
 accumulated in-game state corpus exists yet -- see `naver_relay_state_accrual` below, rank 5.
 
 | Derivable family | Sport | Recipe | Status | Leverage rank |
@@ -278,7 +278,7 @@ cross-sport queue -- this is literally what the autoloop reads to decide what to
 
 | Rank | Sport | Family | Why |
 |---|---|---|---|
-| 5 | kbo | `naver_relay_state_accrual` | ports the proven MLB base-out state machine to a live-daily sport in the execution lane |
+| 5 | kbo | `naver_relay_state_accrual` | ports the MLB base-out state machine to a sport played daily |
 | 6 | soccer | `referee_card_foul_profiles` | cheapest new family (WNBA producer template) at 25k-match scale |
 | 7 | mlb | `bullpen_fatigue_chains` | late-inning in-game context; descriptive, distinct from the closed SP-velo class |
 | 8 | cross_sport_market | `depth_imbalance_descriptors` | fill-quality awareness for the paper execution lane, data flowing daily |
@@ -334,8 +334,8 @@ gap: Kalshi's own quote capture cadence is a median **7s** poll, while our gumbo
 cadence -- as measured in this audit -- was a median **54s** poll with real-world gaps stretching up
 to **~102 minutes** (restarts, stale windows). A depth-of-book join for the leading moments also
 failed to resolve (0/135) on a side-name-to-ticker-abbreviation format mismatch. At that resolution
-mismatch the dataset cannot resolve true lead/lag either way -- a measurement-power problem, not a
-proven absence of lead. **Same-day response:** the capture was upgraded the evening of the audit
+mismatch the dataset cannot resolve true lead/lag either way -- a measurement-power problem, not
+evidence that no lead exists. **Same-day response:** the capture was upgraded the evening of the audit
 (2026-07-07) to a ~10s live-game window using GUMBO diffPatch (see docs/INGEST_PIPELINES.md),
 verified writing rows every 11-18s across 11 concurrent live games; the audit is queued to re-run
 on the fine-grained captures, and the lead/lag verdict stays NOT_ESTABLISHED until that

@@ -32,7 +32,7 @@ describe("CountContext", () => {
 
   it("renders the overlap distinction and sends the selected class to sequencing", () => {
     render(<CountContext data={data} />);
-    expect(screen.getByText(/Overlapping views: two-strike and three-ball/i)).toBeInTheDocument();
+    expect(screen.getByText("Two groups that overlap them")).toBeInTheDocument();
     expect(screen.getByText(/Overlapping view; it is not additive/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Two strikes" }));
     expect(screen.getByRole("link", { name: "the two strikes sequencing view" })).toHaveAttribute("href", expect.stringMatching(/^\/analytics\/pitch-sequencing\/?\?class=two_strike$/));

@@ -10,6 +10,10 @@ import { loadPacketTable, RETRACTED_FIGURE, type PacketRow } from "./packetTable
 import { countWord } from "@/lib/analytics/novelCards";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
+import { BarRows } from "@/components/evidence/BarRows";
+import { Contents } from "@/components/evidence/Contents";
+import { blobUrl, fmtSigned } from "@/components/evidence/kit";
+import { COMPARISON_FIGURES, FIGURES_SOURCE } from "@/lib/figures";
 
 export const metadata: Metadata = pageMeta("/evidence/retractions/", {
   title: "Retraction record",
@@ -45,6 +49,36 @@ function inline(text: string): ReactNode[] {
   });
 }
 
+// What stands now: the three pregame comparisons of the canonical figure file, read by key.
+const STANDING = [
+  ["MLB winners", COMPARISON_FIGURES.mlb_ml_pregame_vs_close],
+  ["Soccer over/under 2.5 goals", COMPARISON_FIGURES.soccer_ou25_pregame_vs_close],
+  ["NBA winners", COMPARISON_FIGURES.nba_ml_pregame_vs_close_shin],
+] as const;
+
+function WhatStands() {
+  return (
+    <section id="stands" aria-labelledby="stands-title" className="scroll-mt-20">
+      <h2 id="stands-title" className="text-lg font-semibold text-foreground">What stands now</h2>
+      <div className="mt-3 rounded-md border border-border bg-card p-4">
+        <BarRows chart={{
+          title: "The closing price scores better than my model in all three; on NBA winners the gap may be chance",
+          unit: "Brier score before the game: the average squared miss of a probability; lower is better",
+          rows: STANDING.map(([label, f]) => ({
+            label,
+            note: `${f.n.toLocaleString("en-US")} games; gap ${fmtSigned(f.gap)}, 95% interval ${fmtSigned(f.ci95[0])} to ${fmtSigned(f.ci95[1])}`,
+            bars: [{ series: "model" as const, name: "model", value: f.model, text: f.model.toFixed(4) }, { series: "market" as const, name: "close", value: f.close, text: f.close.toFixed(4) }],
+          })),
+          caption: "A gap above zero means my model is worse. An interval that includes zero means the sample cannot settle it. The bookmaker's margin is removed from each closing price first.",
+        }} />
+        <p className="mb-0 mt-2 break-all text-xs text-muted-foreground">
+          Drawn from <a href={blobUrl(FIGURES_SOURCE)} className="underline">{FIGURES_SOURCE}</a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function rowDate(r: PacketRow): string {
   if (r.date) return r.date;
   return r.status === "Retracted" ? RETRACTION_RECORD_DATE : "not dated in the packet row";
@@ -71,9 +105,14 @@ export default function RetractionsPage() {
         </p>
       </header>
 
+      <Contents items={[
+        { id: "withdrawn", label: "The withdrawn figures" }, { id: "stands", label: "What stands now" },
+        { id: "full-record", label: `The full record (${(rows ?? []).length} rows)` },
+      ]} />
+
       {retracted.length > 0 && (
         <section aria-labelledby="withdrawn">
-          <h2 id="withdrawn" className="text-lg font-semibold text-foreground">The withdrawn figures and their causes</h2>
+          <h2 id="withdrawn" className="scroll-mt-20 text-lg font-semibold text-foreground">The withdrawn figures and their causes</h2>
           <ul className="mt-3 grid list-none gap-3 p-0 sm:grid-cols-2" data-testid="withdrawn-list">
             {retracted.map((r) => {
               const c = CAUSES.find((x) => x.figure.test(r.claim));
@@ -91,8 +130,10 @@ export default function RetractionsPage() {
         </section>
       )}
 
+      <WhatStands />
+
       <section aria-labelledby="full-record">
-        <h2 id="full-record" className="text-lg font-semibold text-foreground">The full record</h2>
+        <h2 id="full-record" className="scroll-mt-20 text-lg font-semibold text-foreground">The full record</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           The {figureCount} withdrawn figures sit in {countWord(retracted.length).toLowerCase()} rows, each marked Retracted. The rows
           marked Retired are other claims I stopped making because nothing backed them or a later check went against them. A

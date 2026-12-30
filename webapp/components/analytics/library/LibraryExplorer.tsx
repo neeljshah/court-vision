@@ -6,6 +6,7 @@ import { SPORTS, type Sport } from "@/lib/analytics/dashboardTypes";
 import { filterLibrary, type LibraryEntry } from "@/lib/analytics/libraryTypes";
 import { collectionMemberIds, readingCollections } from "@/lib/analytics/readingCollections";
 import { asOfDate } from "@/lib/analytics/format";
+import { libraryDateLabel } from "./dateLabels";
 import { libraryViewSearch, readLibraryViewState, type LibraryViewState } from "@/lib/analytics/libraryViewState";
 
 const dateText = (asOf: LibraryEntry["asOf"]): string => {
@@ -25,9 +26,8 @@ function MeasurementPreview({ values, label }: { values: number[]; label: string
 function SourceEvidence({ entry }: { entry: LibraryEntry }) {
   const summary = entry.sourceSummary;
   if (!summary) return null;
-  const dateLabel = { source: "Source as of", snapshot: "Snapshot generated", window: "Observation window", published: "Published date" }[entry.dateKind || "published"];
   return <div className="library-source-evidence">
-    <div className="library-source-date"><span>{dateLabel}</span><time>{dateText(entry.asOf)}</time>{summary.availability !== "published" && <b>{summary.availability}</b>}</div>
+    <div className="library-source-date"><span>{libraryDateLabel(entry)}</span><time>{dateText(entry.asOf)}</time>{summary.availability !== "published" && <b>{summary.availability}</b>}</div>
     <p className="library-source-scope">{summary.scope}</p>
     {summary.measurements.length > 0 && <dl className="library-measurements">{summary.measurements.slice(0, 3).map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>}
     {summary.previewRows[0] && <dl className="library-labelled-preview">{summary.previewRows[0].slice(0, 3).map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>}
@@ -35,7 +35,7 @@ function SourceEvidence({ entry }: { entry: LibraryEntry }) {
 }
 
 function DerivedEvidence({ entry }: { entry: LibraryEntry }) {
-  return <div className="library-source-evidence"><div className="library-source-date"><span>Snapshot</span><time>{dateText(entry.asOf)}</time></div></div>;
+  return <div className="library-source-evidence"><div className="library-source-date"><span>{libraryDateLabel(entry)}</span><time>{dateText(entry.asOf)}</time></div></div>;
 }
 
 export default function LibraryExplorer({ entries }: { entries: LibraryEntry[] }) {
@@ -75,6 +75,7 @@ export default function LibraryExplorer({ entries }: { entries: LibraryEntry[] }
       <div className="library-hero-index"><span>THE COLLECTION</span><strong>{entries.length}</strong><p>{sources.length} published source modules<br />{derived.length} derived analyses<br />{entries.length - sources.length - derived.length} findings, inspectors, explainers and papers</p><div><span>04 sports</span><span>Sources included</span></div></div>
     </header>
     <div className="library-journeys"><Link href="/analytics/compare/"><span>01 / MATCHUPS</span><strong>Compare two profiles <ArrowUpRight size={18} aria-hidden="true" /></strong></Link><Link href="/analytics/research/nba-matchup-profile-contrast/"><span>02 / HISTORICAL NBA</span><strong>Explore 435 team pairings <ArrowUpRight size={18} aria-hidden="true" /></strong></Link><Link href="/analytics/ask/" prefetch={false}><span>03 / ASK SCOUT</span><strong>Start with your own question <ArrowUpRight size={18} aria-hidden="true" /></strong></Link></div>
+    <nav className="library-onpage" aria-label="On this page">On this page: <a href="#library-results">search and filter the collection</a> <a href="#library-index-title">every entry on one list</a></nav>
     <section id="library-results" className="library-catalog" aria-label="Browse analytics">
       <div className="library-toolbar"><div><p className="cv-eyebrow"><SlidersHorizontal size={13} aria-hidden="true" /> Browse by question</p><h2>The analytics collection</h2></div><label className="library-search"><Search size={17} aria-hidden="true" /><span className="sr-only">Search analytics library</span><input value={query} onChange={e => update(sport, kind, e.target.value)} placeholder="Search a metric, formula, or question" /></label></div>
       <div className="library-question-collections" role="group" aria-label="Question-led collections">{readingCollections.map(item => <button key={item.id} aria-pressed={collection === item.id} onClick={() => update(sport, kind, query, collection === item.id ? "all" : item.id)}><span>{item.title}</span><small>{collectionMemberIds(item.id).length} readings</small><p>{item.description}</p></button>)}</div>

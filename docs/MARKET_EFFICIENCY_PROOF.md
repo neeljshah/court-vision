@@ -1,12 +1,11 @@
-# Market-Efficiency Proof -- a real-data edge hunt that rejected every candidate
+# Forecasts against the closing price -- four sports, and no candidate signal that helped
 
-> The headline credential. I ran a real-data edge hunt across 4 sports and 6 independent
-> corpora, matched or trailed the devigged closing line on team-strength markets (within noise on NBA
-> moneyline; small, measurable deficits on MLB moneyline and soccer O/U), and
-> REJECTED every candidate pregame edge -- including catching my own full-sample signals that
-> SIGN-FLIP out-of-sample. "The market is efficient; no edge survived" is the FEATURE here, not
-> a failure: it is the expected, correct result for efficient markets, and the self-auditing
-> harness that proves it is the credential.
+> **Status:** current, figures checked 2026-12-30. I compared my forecasts with the closing price in 4
+> sports, on 6 separate price data sets. None scored better. NBA moneyline cannot be told apart from the
+> close on a small sample; every other row trails it. None of the candidate pregame signals was shipped,
+> and four that looked useful over a full NBA season changed sign between its two halves. The soccer row is
+> provisional: a forecast could use results from earlier the same day. Without them it still trails, and a
+> corrected run is pending ([known limitations](KNOWN_LIMITATIONS.md)). It does not show that no signal could work.
 >
 > **Scope note (2026-09-24).** The MATCH labels in the table below were fixed-threshold rules
 > (gap at most 0.005 for MLB, 0.012 for soccer), not intervals. A recomputation with game-clustered
@@ -29,11 +28,12 @@
 ## 1. Pregame baselines -- we match or trail the efficient close on team-strength markets
 
 Our leak-free OOS forecaster vs the proportional-devigged closing line, on the SAME real outcomes.
-MATCH = within sampling noise of the sharp close (the realistic best case for an efficient
-market -- beating it would imply information the close lacks). BEHIND = the market's freshness
-edge (injuries / lineups / starting pitcher / park / weather) a public + box-score model
-cannot see; the gap is data-bound, not a model defect. Source: the per-market proof harnesses
-(see [docs/PROOFS.md](PROOFS.md)) rolled up in `vault/_Edge_Maps/_Beat_The_Close.md`.
+MATCH = the interval of the difference includes zero, so the sample cannot separate the two.
+BEHIND = the forecast scored worse than the close. Late information (injuries, lineups, starting
+pitcher, park, weather) may explain some of that gap; its contribution was not isolated.
+Source: the per-market scripts ([docs/PROOFS.md](PROOFS.md)); the three rows with intervals are also in
+[the recompute memo](evidence/pregame/DM_RECOMPUTE_2026-09-24.md).
+Totals and tennis have no interval.
 
 | Sport | Market | Metric | N | Our model | Close | Gap | Standing |
 |---|---|---|---|---|---|---|---|
@@ -45,19 +45,23 @@ cannot see; the gap is data-bound, not a model defect. Source: the per-market pr
 | Tennis (ATP) | match-win | Brier | 7,374 | 0.2177 | 0.2028 | +0.0149 | BEHIND (freshness) |
 
 NBA moneyline is within sampling noise of the close (underpowered); MLB moneyline and soccer O/U trail it by small margins whose intervals exclude 0 (recompute 2026-09-24).
-Totals / ATP are BEHIND ONLY by the freshness gap. Nothing BEATS the close pregame -- and that
-is the expected, honest outcome.
+None of the tested forecasts scored better than the pregame close. Late information may explain some of
+the totals and tennis gaps (the word "freshness" in the table); its contribution was not isolated.
 
 ---
 
-## 2. The candidate-REJECT table -- nothing survived, and I caught the overfits
+## 2. The rejected candidates, and the ones that fooled the full sample
 
-Every candidate schedule / fatigue / form / h2h / totals signal scored through the REAL
-leak-free gate (walk-forward, purge + embargo, slope fit inside the training window, clustered
-Diebold-Mariano) on >=2 independent corpora. SHIP requires BSS>0 AND DM p<0.05 AND N>=200.
-Each row is a REJECT. The load-bearing self-audit evidence is the right-hand column: positive
-full-sample lifts REVERSE SIGN on the held-out calendar half (the overfit signature). Reproduce
-the canonical table -- and re-run the real NBA harness verbatim -- with
+None of 60 candidate signal classes was shipped: 16 in NBA, 14 in MLB, 15 in soccer and 15 in tennis
+([memo](evidence/MULTIPLICITY_MEMO_2026-09-22.md)). Only the verdicts were saved, not each test's statistic, so
+the 60 cannot be tested together as one family. A separate list of 86 registry signals has no comparison with a
+market price.
+
+The table shows the tests with saved numbers. BSS is the skill score against the close: above zero means better.
+A row had to have BSS above 0, a p-value under 0.05 and at least 200 games. The NBA rows compare two halves of
+one season, which is weaker than two separate data sets. The right-hand column is the useful one: four NBA
+results that were positive over the full season changed sign between its halves. To print
+the recorded table in the private tree, use
 `python -m scripts.platformkit.edge_hunt_scoreboard` (`--live` re-runs on the real corpus).
 
 | Candidate | Corpora | BSS vs close | DM p | N | Verdict | Overfit signature |
@@ -77,13 +81,13 @@ the canonical table -- and re-run the real NBA harness verbatim -- with
 
 The NBA schedule signals are the cleanest self-audit: the schedule is a deterministic fact
 known LONG before any line moves, so the entire scored sample is confirmed-before by
-construction. A signal that looked positive on the full season but reverses sign across the two
-calendar halves is overfit, not edge -- the gate catches it and REJECTS. The market already
-prices deterministic calendar physics (b2b / 3-in-4 / rest / travel / altitude / HCA).
+construction. A signal that looks positive on the full season but changes sign between the two
+calendar halves is most likely noise, and none reached p < 0.05. The result fits a market that already
+prices the calendar (back-to-backs, rest, travel, altitude, home court).
 
 ---
 
-## 3. CLV exists -- but it is the market's own sharpening, not ours to harvest
+## 3. The price moves toward the result, but my model did not predict the move
 
 Line-movement closing-line value (CLV) is real as a MARKET phenomenon: the close is sharper
 than the open (MLB Diebold-Mariano on log-loss p=0.0010, N=27,975; Brier-skill of close over
@@ -94,37 +98,33 @@ open +0.43%). But it is not something a retrospective model captures:
 - CLV-capture from disagreement straddles zero AND disagrees in sign across the two
   independent corpora: NL +0.108 pp, AL -0.017 pp -- the overfit signature again. REJECT.
 
-The freshness lane is a same-day-information / speed edge (betting an opener before a roster
-move shifts the line), not a cleverer closing-line feature. Not ours to harvest. This confirms
-the standing discipline that CLV is measured forward, never claimed retrospectively.
+Earlier entry showed no advantage over the price available at the time. A faster news feed remains
+a hypothesis; none has been tested. Closing-line value is therefore measured forward, on prices recorded
+at the time, and never claimed from old data.
 
 ---
 
-## 4. HONEST BOTTOM LINE
+## 4. The short version
 
-NOTHING survived >=2 corpora + DM p<0.05 + N>=200 as a market-beating pregame edge. Every
-schedule / fatigue / form / h2h / totals candidate REJECTED across independent corpora; every
-positive full-sample BSS reversed sign on the held-out half. The market is efficient on every
-pregame slice measured. This is the honest, correct result for efficient markets -- recorded as
-a SUCCESS, not a failure. The harness that proves it -- and that catches my own inflated
-full-sample lifts -- is the credential.
+No candidate passed the test on any pregame market measured, and no forecast scored better than the
+closing price. I count that as a result, not a failure.
 
-The one genuine, measured, calibrated win is IN-GAME conditioning (NBA Brier 0.209 -> 0.159,
-MLB 0.241 -> 0.126; fusing the pregame intelligence prior with the realized mid-game state;
-the first published values did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128).
-That is FORECASTER QUALITY / calibration, badged [model in-corpus, real-corpus], NOT a dollar
-edge -- a live book also sees the score, so no DM-vs-close test applies and no $ is claimed.
-The real-corpus OOS result is the win; on the committed synthetic fixture the NBA row prints
-no-improvement (a synthetic-anchor artifact). See [docs/CALIBRATION_RECORD.md](CALIBRATION_RECORD.md)
+During a game the comparison is different. Against my own fixed pregame forecast, in-game Brier fell from
+0.219 to 0.163 in 1,313 NBA games and from 0.249 to 0.128 in 23,279 MLB games
+([stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md)). Most of that is the score itself: beyond the score
+alone, my ratings reduced Brier by 0.0091 in NBA and 0.00023 in MLB. The first published values (NBA 0.209 to
+0.159, MLB 0.241 to 0.126) did not reproduce. A live market also sees the score, and against its price the
+in-game MLB model is behind, by 0.0170 Brier on 177 games (95% interval 0.0083 to 0.0254,
+[cleaned comparison](evidence/harness/S541_gate_a0_rederive_2026-09-29.md)). See [docs/CALIBRATION_RECORD.md](CALIBRATION_RECORD.md)
 and [docs/PREDICTOR_PLATFORM.md](PREDICTOR_PLATFORM.md) section 4.
 
 ---
 
-## 4a. HOW each REJECT was reached -- the proof in full
+## 4a. How a candidate is tested
 
-The REJECT table above is not a vibe; every row passed through the SAME leak-free gate, and
-the verdict is the conjunction of independent tests. A candidate had to clear ALL of them to
-ship -- none did. This is the full chain:
+A candidate has to clear every step below to ship, and none did. The rows above did not all go through
+an identical chain: the closing-line row, for example, rests on an interval. The saved record holds the
+verdicts, so I cannot show which step stopped each older candidate.
 
 1. **Leak-free walk-forward (expanding window).** Sort states by timestamp; train only on
    strictly-earlier states. Purge same-team games within 48h and embargo the same matchup
@@ -140,7 +140,8 @@ ship -- none did. This is the full chain:
    null cloud by `z >= 3.0`; the shuffled column is also the noise/p0 control that would
    expose a broken harness (`null_shuffle_control`).
 5. **Cluster-robust Diebold-Mariano vs the close.** `d_t = loss_close - loss_model` clustered
-   by `game_id` (a naive i.i.d. SE runs ~3x too narrow and manufactures fake significance).
+   by `game_id` (rows of one game are not independent, and treating them so makes intervals too narrow).
+   The public test uses Student's t with degrees of freedom equal to the game count minus one.
    SHIP requires `BSS>0` AND DM `p<0.05` AND `N>=200`. Code: `scripts/platformkit/eval_gate/dm_test.py`.
 6. **>=2 independent corpora + Benjamini-Hochberg FDR.** A single-corpus / single-fold lift
    is an artifact; the lift must replicate (`multifold_guard.replicated`) and survive
@@ -149,14 +150,12 @@ ship -- none did. This is the full chain:
 | Self-audit signature | What it means | Where it shows |
 |---|---|---|
 | **Sign-flip H1<->H2** | A positive full-season NBA schedule lift reverses sign on the held-out calendar half -> over-fit, not edge. Schedule facts are deterministic and known LONG before any line move, so the whole sample is confirmed-before by construction -- a clean test bed. | NBA b2b / 3-in-4 / rest / travel rows |
-| **Sign disagreement NL vs AL** | A CLV-capture signal that is +0.108pp on NL but -0.017pp on AL is not replicable across independent corpora -> REJECT. | MLB open->close CLV row |
-| **Close BEATS us (DM significant)** | On the MLB totals slice the close is significantly sharper (BSS negative, DM p<0.01) -> the freshness the market sees (park/weather/SP) we cannot. | MLB totals (NL/AL) rows |
+| **Sign disagreement NL vs AL** | A CLV-capture signal that is +0.108pp on NL but -0.017pp on AL did not replicate -> REJECT. | MLB open->close CLV row |
+| **Close BEATS us (DM significant)** | On the MLB totals slice the close is significantly sharper (BSS negative, DM p<0.01). The market may know more about park, weather and starting pitcher; that was not isolated. | MLB totals (NL/AL) rows |
 | **Fails null-shuffle / BH-FDR** | A soccer/tennis form/h2h candidate cannot beat its own permuted null or survive FDR -> coincidental, not predictive. | soccer + tennis form/h2h rows |
 
-The headline is therefore a CONJUNCTION result: nothing cleared (BSS>0 AND DM p<0.05 AND
-N>=200 AND replication AND FDR) on any pregame slice across 6 corpora. An efficient market
-proven efficient -- by the instrument that also catches the author's own inflated full-sample
-lifts -- is the credential. See [docs/quant-methodology.md](quant-methodology.md) for the full
+So the result is a joint one: nothing cleared all the conditions on any pregame market in 6 data sets. A pass
+on one of these tests would still need an independent repeat before I believed it. See [docs/quant-methodology.md](quant-methodology.md) for the full
 toolkit table and [docs/PROOFS.md](PROOFS.md) for the per-module index.
 
 ---
@@ -174,8 +173,8 @@ last verification at that date.
 formal pre-registration: if a freshness feed (injury/lineup wire, starting-pitcher confirmation, live
 odds-panel scrape) moved our model's Brier or RMSE below the close's on a BEHIND row — measured
 leak-free, OOS, on the same real outcomes, with the feed timestamped strictly before the close —
-that would be evidence the market has NOT already priced that information, and the "freshness
-gap, not a model defect" framing would be wrong for that row. The natural candidates are the
+that would be evidence the market has NOT already priced that information, and the
+view that the market already knows more would be wrong for that row. The natural candidates are the
 BEHIND rows in section 1 (NBA totals, MLB totals, ATP match-win), because those are the rows
 where we already know the direction of the gap; a MATCH row turning into a beat would be the
 stronger and more surprising result. No such feed has been built or tested yet — this is the
@@ -184,7 +183,16 @@ read as inevitable in hindsight.
 
 ---
 
-## 5. Reproduce (offline)
+## 5. Reproduce
+
+On a public clone, one row can be scored again from published forecasts, the soccer one:
+
+```
+python -m scripts.platformkit.eval_gate.verify_public
+# VERIFY: 1 recomputed and equal, 5 not recomputable, 0 different
+```
+
+The commands below need the private tree and its data:
 
 ```
 # consolidated REJECT scoreboard (recorded canonical table; <60s)

@@ -43,21 +43,22 @@ export function MarketComparisonGuide({ rows }: { rows: CanonicalFigure[] }) {
 }
 
 export function SampleSizeTable({ rows }: { rows: CanonicalFigure[] }) {
-  const sized = rows.filter((row) => row.mde != null && row.gap != null);
+  const sized = rows.filter((row) => row.mde != null && row.gap != null && row.ci95);
   if (!sized.length) return null;
   return (
     <section className="pa-block" aria-labelledby="sample-size-h">
       <h3 id="sample-size-h">Was the sample large enough to tell?</h3>
-      <p>Each pregame row has a published smallest gap that its number of games could resolve (the minimum detectable effect). A measured gap below it is unresolved, not zero.</p>
+      <p>The 95% interval decides the reading: if it includes zero, the sample cannot tell. The last figure describes the sample, not the result: it is the gap a sample of that size would detect 80% of the time (the minimum detectable effect).</p>
       <table className="pa-table" role="table">
-        <thead><tr><th scope="col">Row</th><th scope="col">Games</th><th scope="col">Measured gap</th><th scope="col">Smallest gap it could resolve</th><th scope="col">Reading</th></tr></thead>
+        <thead><tr><th scope="col">Row</th><th scope="col">Games</th><th scope="col">Measured gap</th><th scope="col">95% interval</th><th scope="col">Gap detectable with 80% power</th><th scope="col">Reading</th></tr></thead>
         <tbody role="rowgroup">
           {sized.map((row) => <tr key={row.key} role="row" data-power-key={row.key}>
             <th scope="row" role="rowheader">{SPORT[row.sport] ?? row.sport} {row.market}{row.devig ? `, ${row.devig} margin removal` : ""}</th>
             <td role="cell" data-label="Games">{count(row.n)}</td>
             <td role="cell" data-label="Measured gap">{signed(row.gap!)}</td>
-            <td role="cell" data-label="Smallest gap it could resolve">{row.mde!.toFixed(4)}</td>
-            <td role="cell" data-label="Reading">{Math.abs(row.gap!) >= row.mde! ? "Large enough: the gap is resolved." : "Too small: cannot tell."}</td>
+            <td role="cell" data-label="95% interval">[{signed(row.ci95![0])}, {signed(row.ci95![1])}]</td>
+            <td role="cell" data-label="Gap detectable with 80% power">{row.mde!.toFixed(4)}</td>
+            <td role="cell" data-label="Reading">{row.ci95![0] > 0 || row.ci95![1] < 0 ? "Zero is outside the interval: the gap is resolved." : "Zero is inside the interval: cannot tell."}</td>
           </tr>)}
         </tbody>
       </table>

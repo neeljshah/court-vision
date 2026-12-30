@@ -1,5 +1,9 @@
 # Tracking Pipeline
 
+> **Status:** the basketball video pipeline, **paused since 2026-09-17**; kept as a technical record, checked 2026-12-30. The current tracking work is the [football sample](FOOTBALL_TRACKING.md), which uses other code and its own networks.
+
+**On this page:** [Honest framing](#honest-framing) - [Entry Points](#entry-points) - [Video Decode Path](#video-decode-path) - [VRAM Flush Interval](#vram-flush-interval) - [Performance Reference (RTX 4090, Phase G config)](#performance-reference-rtx-4090-phase-g-config) - [Per-Frame Processing Loop](#per-frame-processing-loop) - [Possession Segmentation](#possession-segmentation) - [NBA API Enrichment](#nba-api-enrichment) - [Output Schema](#output-schema) - [Tracker Parameters](#tracker-parameters) - [Known Failure Modes](#known-failure-modes) - [Data Quality Gates](#data-quality-gates)
+
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 > Operational runbook for the per-frame tracking loop. For the stage-by-stage
@@ -12,11 +16,11 @@
 
 This pipeline outputs court coordinates, identities, and events from broadcast
 video on one consumer GPU, at an estimated ~$0.48 per game in compute (about 6 hours at $0.08 an hour; not re-measured; [CV_TRACKING](CV_TRACKING.md)). The downstream spatial
-features it produces are wired into the prop models but carry **SHAP importance
-~ 0.0** in production — real plumbing, not a demonstrated predictive edge. Position
-accuracy is **not** benchmarked against ground truth (no MOTA/IDF1); the active
-appearance model is the **HSV histogram**, not domain-adapted OSNet. Do not infer a
-CV moat from the schema below — it is lineage.
+features it produces were wired into the prop models and have shown **no measured gain**
+([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)). No court position was checked against labelled truth, and no
+standard tracking score (MOTA, IDF1) exists. A frozen audit accepted no game as
+evidence of coordinate quality ([CV_TRACKING.md](CV_TRACKING.md)). The active appearance model is the
+**colour histogram**, not a network trained for basketball.
 
 ## Entry Points
 
@@ -40,7 +44,7 @@ The pipeline prefers GPU-accelerated video decode via **decord** (NVDEC engine):
 # Fallback:   PyAV CPU decode — silent fallback if decord not installed
 ```
 
-**Performance impact:**
+**Speeds noted at the time** (spring 2026, rented GPUs; not re-measured. On my own RTX 4060 a full run did about 5 to 7 frames a second):
 - With decord: ~20 fps/worker on RTX 4090, ~80 fps aggregate (4 workers)
 - Without decord (PyAV fallback): ~11 fps/worker, ~45 fps aggregate
 - Install: `pip install decord` on pod before launch
@@ -79,7 +83,7 @@ Frame (BGR numpy array)
    rectify_court.py → apply homography M to map frame pixels to 2D court coords
 
 2. Player detection
-   YOLOv8n(frame, classes=[0], conf=0.5) → list of (x1,y1,x2,y2) bboxes
+   YOLOv8n(frame, classes=[0]) → list of (x1,y1,x2,y2) bboxes
    Head position: (x1+x2)//2, y1
    Foot position: (x1+x2)//2, y2  ← used for court coords
 
@@ -170,7 +174,7 @@ Cache: raw API responses saved to `data/nba/` — not re-fetched on subsequent r
 | `team_id` | int | 0=team A, 1=team B, 2=referee |
 | `x_position` | float | 2D court X coordinate |
 | `y_position` | float | 2D court Y coordinate |
-| `speed` | float | px/frame in court coords |
+| `speed` | float | court-map pixels per frame |
 | `acceleration` | float | Speed delta from last frame |
 | `ball_possession` | bool | Player holds ball this frame |
 | `event` | str | shot / pass / dribble / none |
@@ -194,6 +198,10 @@ Cache: raw API responses saved to `data/nba/` — not re-fetched on subsequent r
 ---
 
 ## Tracker Parameters
+
+Read from the private code on 2026-12-30. The main tracker keeps person boxes from confidence 0.22 up. Boxes
+at or above a second cut (0.3 in the settings file) count as strong; weaker ones may only fill a track that already exists.
+Other pages gave a single cut of 0.35 or 0.5.
 
 | Parameter | Value | Effect |
 |---|---|---|

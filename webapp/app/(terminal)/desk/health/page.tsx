@@ -6,6 +6,8 @@
 
 import { loadDesk, refusalsFor, fmt, counts } from "@/lib/desk.server";
 import { DeskShell, NotAvailable, Section, T } from "@/components/desk/DeskShell";
+import { NightCalendar } from "@/components/desk/NightCharts";
+import { OnThisPage } from "@/components/depth/OnThisPage";
 import { heartbeats } from "@/components/desk/DeskStatus";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
@@ -46,7 +48,15 @@ export default function DeskHealthPage() {
 
   return (
     <DeskShell desk={desk} title="Desk health" active="/desk/health">
-      <Section title="Capture supervisors: last heartbeat" asOf={desk?.generated_at_utc} source={EXPORT}>
+      <OnThisPage links={[["calendar", "The nights as a calendar"], ["heartbeats", "Recorders"], ["codes", "What the codes mean"], ["uptime", "Uptime per day"],
+        ["checks", "Self-checks"], ["issues", "Open issues"], ["steps", "Steps of each night"], ["status", "Desk status"], ["sources", "Sources"]]} />
+
+      <Section id="calendar" title="The nights as a calendar" asOf={desk?.date} source={EXPORT}>
+        {nights.length ? <NightCalendar nights={nights} words={CODES} />
+          : <NotAvailable refusals={refusalsFor(desk, "health")} />}
+      </Section>
+
+      <Section id="heartbeats" title="Capture supervisors: last heartbeat" asOf={desk?.generated_at_utc} source={EXPORT}>
         <p className="px-3 pt-2 text-xs text-muted-foreground" data-testid="health-paper-gloss">
           PAPER ONLY: these heartbeats are the paper desk&apos;s recorders and scorer; no live orders are placed.
         </p>
@@ -67,7 +77,7 @@ export default function DeskHealthPage() {
         </p>
       </Section>
 
-      <Section title="What the codes mean">
+      <Section id="codes" title="What the codes mean">
         <dl className="grid gap-1 px-3 py-2 text-xs sm:grid-cols-2" data-testid="health-codes">
           {CODES.map(([code, words]) => (
             <div key={code}>
@@ -78,7 +88,7 @@ export default function DeskHealthPage() {
         </dl>
       </Section>
 
-      <Section title="Host uptime per day" asOf={uptime?.asOf} source={UPTIME_SRC}>
+      <Section id="uptime" title="Host uptime per day" asOf={uptime?.asOf} source={UPTIME_SRC}>
         {uptime ? (
           <>
             <p className="px-3 py-2 text-xs text-muted-foreground">
@@ -99,7 +109,7 @@ export default function DeskHealthPage() {
         ) : <Reason>{`The uptime receipt ${UPTIME_SRC} could not be read at build time, so the table is not shown.`}</Reason>}
       </Section>
 
-      <Section title="Module self-checks (check_all)" asOf={checks?.asOf} source={CHECK_ALL_SRC}>
+      <Section id="checks" title="Module self-checks (check_all)" asOf={checks?.asOf} source={CHECK_ALL_SRC}>
         {checks ? (
           <p className="px-3 py-2 text-xs" data-testid="check-all-count">
             {checks.pass} of {checks.total} module self-checks PASS; {checks.noCheck} have no self-check;{" "}
@@ -108,7 +118,7 @@ export default function DeskHealthPage() {
         ) : <Reason>{`The check_all report ${CHECK_ALL_SRC} was not present at build time, so no count is shown.`}</Reason>}
       </Section>
 
-      <Section title="Open issues" asOf={issues?.date} source={issues?.file ?? null}>
+      <Section id="issues" title="Open issues" asOf={issues?.date} source={issues?.file ?? null}>
         {issues ? (
           <p className="px-3 py-2 text-xs" data-testid="open-issues">
             {issues.open} open of {issues.total} issues in the newest daily ledger published here (read from the repository, so it can be newer than the desk export){" "}
@@ -123,7 +133,7 @@ export default function DeskHealthPage() {
         ) : null}
       </Section>
 
-      <Section title="Nights and their steps" asOf={desk?.date} source="docs/evidence/forward/nights/">
+      <Section id="steps" title="Nights and their steps" asOf={desk?.date} source="docs/evidence/forward/nights/">
         {nights.length ? (
           <T head={["night", "status", "reasons", "steps (status / exit / wall s / peak MB)"]}
             rows={[...nights].reverse().map((n) => [n.date, n.status ?? "-", (n.reasons ?? []).join(", ") || "-",
@@ -136,7 +146,7 @@ export default function DeskHealthPage() {
         ) : <NotAvailable refusals={refusalsFor(desk, "health")} />}
       </Section>
 
-      <Section title="Desk status (captures, tick, schedule, night)" asOf={desk?.generated_at_utc} source={EXPORT}>
+      <Section id="status" title="Desk status (captures, tick, schedule, night)" asOf={desk?.generated_at_utc} source={EXPORT}>
         {h?.desk_status ? (
           <T head={["key", "decision", "reason", "subject", "at (UTC)"]}
             rows={Object.entries(h.desk_status).map(([k, v]) => [k, v.decision ?? "-", v.reason ?? "-",
@@ -144,7 +154,7 @@ export default function DeskHealthPage() {
         ) : <NotAvailable refusals={refusalsFor(desk, "health.desk_status")} />}
       </Section>
 
-      <Section title="Sources read by this export" asOf={desk?.generated_at_utc} source={EXPORT}>
+      <Section id="sources" title="Sources read by this export" asOf={desk?.generated_at_utc} source={EXPORT}>
         {desk ? (
           <details className="px-3 py-2 text-xs">
             <summary className="min-h-6 cursor-pointer py-1 underline">show {desk.sources.length} files with their checksums</summary>

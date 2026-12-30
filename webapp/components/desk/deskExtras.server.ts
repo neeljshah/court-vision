@@ -10,6 +10,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { GITHUB } from "@/components/shell/nav";
 import { FIGURES, FIGURES_SOURCE } from "@/lib/figures";
+import type { QuoteLifeNight } from "./NightCharts";
 
 const REPO = join(process.cwd(), "..");
 const read = (rel: string) => readFileSync(join(REPO, rel), "utf-8");
@@ -113,6 +114,24 @@ export function newestRecorderNight(): string | null {
   } catch {
     return null;
   }
+}
+
+export const FILL_DIR = "docs/evidence/forward/fill_realism";
+
+/**
+ * One-contract fills of a night at both quote lives. The desk quotes one contract, so this reads grid["1"];
+ * the export's fills_ttl30 / fills_ttl5 are the lowest count over four quote sizes. No receipt -> null; malformed -> throws.
+ */
+export function loadQuoteLife(date: string, dir = join(REPO, FILL_DIR)): QuoteLifeNight | null {
+  const file = join(dir, `${date}.json`);
+  if (!existsSync(file)) return null;
+  const life = (JSON.parse(readFileSync(file, "utf-8")) as {
+    quote_life?: Record<string, { grid?: Record<string, { fills_credited?: unknown; quotes_placed?: unknown }> }>;
+  }).quote_life;
+  const [five, thirty] = ["5", "30"].map((ttl) => life?.[ttl]?.grid?.["1"]);
+  const row = { date, five: five?.fills_credited, thirty: thirty?.fills_credited, quotes: thirty?.quotes_placed };
+  if (!finite(row.five) || !finite(row.thirty) || !finite(row.quotes)) throw new Error(`${FILL_DIR}/${date}.json: no one-contract fill counts`);
+  return row as QuoteLifeNight;
 }
 
 /** Newest docs/evidence/forward/issues/<D>.md and its "counts: open=N total=M" line. */

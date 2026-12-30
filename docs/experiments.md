@@ -1,6 +1,8 @@
 # Experiments Log
 
-> Historical log, mostly March 2026. Current numbers live in [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).
+> **Status:** historical log, March 2026, kept as a record; checked 2026-12-30. Not current: the results that stand are in [scoreboard.md](scoreboard.md) and [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md). Except for the win-probability files, no figure below has a saved result file in this repository.
+
+**On this page:** [Win Probability Model](#win-probability-model) - [Player Prop Models](#player-prop-models) - [xFG (Expected Field Goal)](#xfg-expected-field-goal) - [Matchup Model](#matchup-model) - [CLV Backtest](#clv-backtest) - [Pipeline Performance](#pipeline-performance) - [Tracking Quality](#tracking-quality) - [Feature Importance Rankings (Cross-Model)](#feature-importance-rankings-cross-model)
 
 This document tracks model experiments, architecture iterations, and their measured results. Each entry records what was tested, the outcome, and what was learned.
 
@@ -38,8 +40,25 @@ This document tracks model experiments, architecture iterations, and their measu
 (Accuracy/Brier per `data/models/win_prob_metrics.json`, current model; Log Loss/AUC-ROC are from the original 2026-03-17 run and have not been re-measured against the current model.)
 
 **Baseline comparison:**
-- The table above is a single-split result. The 3-fold walk-forward figures are 0.709 accuracy and 0.193 Brier ([winprob_walk_forward_results.json](../results/winprob_walk_forward_results.json)). An earlier market baseline of about 67.5% was listed here with no artifact and on no stated game set, so it is not a comparison with the market
+- The table above is a single-split result. The 3-fold figures are 0.709 accuracy and 0.193 Brier, both optimistic for the reason given under the next table ([winprob_walk_forward_results.json](../results/winprob_walk_forward_results.json)). An earlier market baseline of about 67.5% was listed here with no artifact and on no stated game set, so it is not a comparison with the market
 - Interpretation: matching the devigged close is the honest bar here, not beating it -- see `docs/JOB_EVIDENCE_PACKET.md` for what is currently claimable. CV features (Phase 7) + behavioral features (Phase 4.6) were the planned next steps.
+
+**The walk-forward run, fold by fold** (base models train on earlier games; the combining weights do not; lower Brier is better):
+
+| Fold | Games trained on | Games scored | Winner picked, combined (optimistic) | Brier, combined (optimistic) | XGBoost | LightGBM | Logistic | Neural net | Naive Bayes |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 982 | 491 | 0.737 | 0.1861 | 0.1888 | 0.1883 | 0.2342 | 0.2174 | 0.3588 |
+| 3 | 1,473 | 491 | 0.676 | 0.2049 | 0.2176 | 0.2165 | 0.2131 | 0.2161 | 0.3070 |
+| 4 | 1,964 | 491 | 0.715 | 0.1880 | 0.1977 | 0.1929 | 0.2020 | 0.1940 | 0.2674 |
+| **Mean** | | | **0.709** | **0.1930** | | | | | |
+
+**Read the combined column as optimistic.** The five base models train on earlier games only, but the weights that combine
+them are fitted on the same 491 games the fold is scored on, and XGBoost and LightGBM also stop training on those games. A lower
+combined score than each single model is therefore expected from the fit; it is not evidence that combining helps on new games.
+No separate test games were kept. The [model card](evidence/model_cards/nba_winprob_nnls_stack.md) says the same about the weights.
+
+The combined score varies between folds with a standard deviation of 0.0084. There is no market price in this file, so it says
+nothing about the close.
 
 **Top features (SHAP):**
 1. home_net_rtg (last 30 days) — 18% importance
@@ -122,9 +141,9 @@ This document tracks model experiments, architecture iterations, and their measu
 | Assists | 0.15 | 0.09 | -40% |
 
 **Notes:**
-- Contract year flag adds ~2% accuracy on stars in walk year (Giannis, Durant seasons used as test)
+- Contract year flag: about 2% better on stars in a contract year, as logged (a handful of seasons, not a test)
 - BBRef BPM slightly more predictive than NBA net_rtg alone for props
-- Rest days + travel: ~4% accuracy contribution — underrated feature
+- Rest days + travel: about 4% of the model's importance, as logged. Rest signals were later rejected against the close
 
 ---
 
@@ -159,89 +178,11 @@ This document tracks model experiments, architecture iterations, and their measu
 
 ## xFG (Expected Field Goal)
 
-### EXP-005: xFG v1 — Zone + Distance + Defender (2026-03-17)
-
-**Goal:** Predict shot probability given shooting context.
-
-**Training data:** 221,866 shots (3 seasons, 569 players, shot_chart_scraper.py)
-
-**Features:**
-- shot_zone (paint / mid_range / corner_3 / above_break_3 / restricted_area)
-- shot_distance (feet from basket)
-- shot_type (jump shot / layup / dunk / hook / tip)
-- season_fg_pct (shooter's season FG% from same zone)
-- defender_distance (from NBA shot dashboard data)
-
-**Model:** XGBoost binary classifier (made = 1)
-
-**Results:**
-| Metric | Value |
-|--------|-------|
-| Brier Score | **0.226** |
-| Log Loss | 0.632 |
-| AUC-ROC | 0.69 |
-| Baseline (shot_pct = zone average) | Brier 0.248 |
-
-**Improvement over zone-average baseline:** +9.7%
-
-**Feature importance:**
-1. shot_zone — 31%
-2. shot_distance — 24%
-3. season_fg_pct — 19%
-4. defender_distance — 14%
-5. shot_type — 12%
-
-**Notes:**
-- Defender distance data came from `nba_tracking_stats.get_shot_dashboard()` — added 14% to model importance
-- Biggest gap vs. Second Spectrum xFG: they have defender position at release + contest arm angle (±10-15% Brier improvement). Phase 2.5 pose estimation closes ~60% of this gap.
-
----
-
-### EXP-006: xFG v2 (Phase 7)
-
-**Status:** 🔲 Planned (requires 20+ full games with enriched CV shots; this entry has not been revisited since 2026-03-19 -- treat as unconfirmed whether still queued)
-
-**New features:**
-- closeout_speed_mph (from CV EventDetector.events) — how fast defender closed out
-- shot_clock_decay (pressure score from shot quality module) — probability of forced shot
-- fatigue_penalty (per-player minutes-adjusted efficiency) — late-game shooting impact
-- shot_arc (parabola fit from ball trajectory) — Phase 2.5 ball tracking
-- contest_angle (arm extension from pose estimation) — Phase 2.5
-
-**Target:** Brier ~0.200 (vs. current 0.226)
-
----
+EXP-005 and EXP-006: the chance that a shot goes in. Moved to [experiments-shots-matchups.md](experiments-shots-matchups.md#xfg-expected-field-goal).
 
 ## Matchup Model
 
-### EXP-007: M22 Matchup Model (2026-03-18)
-
-**Goal:** Predict player scoring differential based on defender matchup.
-
-**Architecture:** XGBoost regressor
-
-**Features (22):**
-- defender_zone_fg_allowed (by zone)
-- synergy_defense_pts_per_poss (by play type)
-- matchup_pts_per_poss (historical matchup)
-- hustle_deflections, screen_assists (defender hustle)
-- on_off_def_rtg (defender's impact on defense)
-- attacker_zone_shot_tendency
-- attacker_pull_up_pct, catch_and_shoot_pct
-- attacker_ts_pct, avg_defender_dist_allowed
-
-**Results:**
-| Metric | Value |
-|--------|-------|
-| R² | **0.796** |
-| MAE | **4.55 pts** |
-
-**Training data:** 3 seasons × 2,269 matchup records
-
-**Notes:**
-- M22 = Model version 22 (internal naming: features count)
-- Highest impact features: defender_zone_fg_allowed (23%), synergy_def_pts_per_poss (19%)
-- This feeds into the matchup context layer of prop models (Phase 4.6)
+EXP-007: scoring against a given defender. Moved to [experiments-shots-matchups.md](experiments-shots-matchups.md#matchup-model).
 
 ---
 
@@ -249,7 +190,7 @@ This document tracks model experiments, architecture iterations, and their measu
 
 ### EXP-008: Closing Line Value Baseline (2026-03-18)
 
-**Goal:** Establish baseline accuracy for the betting edge detection system.
+**Goal:** Establish a baseline. Despite the title, no closing line was used, so this is not a closing-line-value test.
 
 **Method:** Use actual game margins as ground truth. Predict game winner from current win probability model. Measure:
 - What % of predictions correctly identified the winner
@@ -265,7 +206,7 @@ This document tracks model experiments, architecture iterations, and their measu
 **Notes:**
 - 70.7% winner accuracy on these games. Accuracy is not an edge: later leak-free tests against the devigged close found no pregame advantage (see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md))
 - Margin error of 10.2 pts is expected — game totals are inherently volatile
-- This is the baseline for all future CLV tracking
+- It was meant as the baseline for later closing-line tracking
 - Phase 4.6 goal: push winner accuracy to ~73% with 22 new features
 
 ---
@@ -334,7 +275,7 @@ Features that appear in top-5 importance for 3+ models:
 | rest_days | Win prob, all props, game models | 4-9% |
 | ts_pct / efg_pct | Props (pts, 3pm) | 8% |
 
-**Interpretation:** Rolling form (last5) is the strongest predictor for props. Team quality metrics dominate game-level predictions. Rest/travel has consistent 4-9% contribution across all models — underrated feature in public tools.
+**Interpretation:** Rolling form (last5) is the strongest predictor for props. Team quality metrics dominate game-level predictions. Rest and travel take 4-9% of the importance in each model. Importance inside a model is not a gain over the market: every rest signal was later rejected ([signal-inventory.md](signal-inventory.md#the-60-tested-classes-by-sport)).
 
 
 ---

@@ -12,9 +12,9 @@ const SITE_PAGES: Array<[href: string, title: string, keywords?: string[]]> = [
   ["/", "Home"], ["/start", "Five minutes with this project", ["tour", "start here", "reviewer"]], ["/analytics", "Analytics by question"], ["/games", "Games"], ["/desk", "Desk"], ["/desk/health", "Desk health"], ["/paper-trading", "Paper record"],
   ["/desk/execution", "Execution (paper)"], ["/desk/ingame", "How in-game works"], ["/desk/model-cards", "How the models work", ["model cards"]],
   ["/evidence", "Evidence"], ["/evidence/retractions", "Retraction record"], ["/receipts", "Receipts"],
-  ["/about", "About CourtVision"], ["/how-it-works", "How it works"], ["/methodology", "Methodology"], ["/graveyard", "Rejected ideas", ["graveyard", "nulls", "rejects"]],
+  ["/about", "About CourtVision"], ["/how-it-works", "How it works"], ["/methodology", "Methodology"], ["/faq", "Questions a reviewer asks", ["faq", "questions"]], ["/verify", "Check a result yourself", ["verify", "reproduce", "recompute"]], ["/changelog", "What changed", ["changelog", "releases"]], ["/graveyard", "Rejected ideas", ["graveyard", "nulls", "rejects"]],
   // Plain static pages in public/ (no RSC payload, so a palette jump ends in a full page load).
-  ["/soccer-tracking", "Football tracking", ["soccer", "computer vision", "video"]], ["/tracking", "Tracking plan by sport", ["computer vision", "video"]],
+  ["/soccer-tracking", "Football tracking", ["soccer", "computer vision", "video"]], ["/soccer-tracking/players", "Football tracking: the players", ["soccer", "players", "line-ups"]], ["/soccer-tracking/matches", "Football tracking: match by match", ["soccer", "matches", "broadcasts"]], ["/tracking", "Tracking plan by sport", ["computer vision", "video"]],
 ];
 // Two frozen records keep an old page name: show the current one, keep the old as a keyword.
 const RETITLED: Record<string, string> = {

@@ -1,16 +1,39 @@
 # Demo Guide -- CourtVision
 
+> **Status:** guide to the private application, checked 2026-12-30 for wording; the commands were not re-run that day. On a public clone, use the three checks in the first section.
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 A deterministic walkthrough for evaluating the system. The headline product is
 the converged 4-sport (NBA / MLB / Soccer / Tennis) calibrated prediction
 platform; start with "The Predictor Platform" below. The FastAPI app, the NBA
 prediction CLIs, and the CV pipeline are the NBA computer-vision lineage and are
-covered afterward as engineering evidence.
+covered on [a second page](DEMO_NBA_LINEAGE.md) as engineering evidence.
 
 All numbers here are calibration / sharpness (Brier / RMSE / ECE), never a dollar
-edge. The single honesty truth-source for every figure is
-`docs/JOB_EVIDENCE_PACKET.md`.
+edge. The source for every figure is [the evidence packet](JOB_EVIDENCE_PACKET.md).
+
+---
+
+## What you can run on a public clone
+
+```bash
+git clone --depth 1 https://github.com/neeljshah/court-vision.git
+cd court-vision
+pip install "numpy>=1.24" "pandas>=2.0" "matplotlib>=3.8" pytest
+python -m scripts.platformkit.eval_gate.verify_public
+python scripts/platformkit/analytics_showcase/check_all.py
+python -m pytest scripts/platformkit/eval_gate/test_shin.py -q
+```
+
+| Command | What it shows |
+|---|---|
+| `verify_public` | recomputes the soccer over/under 2.5 row (7,558 matches) from published forecasts and prices: the model trails the close. The row is provisional ([known limitations](KNOWN_LIMITATIONS.md)) |
+| `check_all.py` | runs the self-check of the saved analytics results; the bar is 0 failed ([REPRODUCE.md](../REPRODUCE.md) explains the totals) |
+| `test_shin.py` | tests the code that takes the bookmaker's margin out of a price |
+
+Nothing to install: [the site](https://neeljshah.github.io/court-vision/), the
+[football tracking page](https://neeljshah.github.io/court-vision/soccer-tracking/) and the
+[basketball checks](https://neeljshah.github.io/court-vision/tracking/basketball/).
 
 ---
 
@@ -71,7 +94,8 @@ python -m src.prediction.win_probability --retrain
 ## The Predictor Platform (the product)
 
 One converged predictor per sport: a single calibrated win-probability anchors a
-coherent pregame surface plus an in-game repricer, behind one unified CLI.
+coherent pregame surface plus an in-game repricer, behind one unified CLI. These
+commands need the private tree.
 
 ### One matchup -- pregame + in-game
 
@@ -85,7 +109,7 @@ Returns one JSON object: a calibrated pregame block (`p_home_win`, `total_mean`,
 `edge_claimed: false` baked into the response. Swap `--sport` for `mlb`,
 `soccer`, or `tennis`.
 
-### Reproduce the leak-free scoreboards on committed fixtures (proof in under 60s)
+### Run the scoreboards on committed fixtures (under 60s, private tree)
 
 ```bash
 python -m scripts.platformkit.beat_the_close_scoreboard --corpus tests/fixtures/proof
@@ -94,9 +118,10 @@ python -m scripts.platformkit.ingame_scoreboard         --corpus tests/fixtures/
 
 Both print a per-sport verdict table directly. The `--corpus tests/fixtures/proof`
 path runs the SAME code on a small committed slice (print-only; it never
-overwrites the canonical reports), so a clone of the private tree can verify the methodology
-end-to-end without the private corpora. The canonical full-corpus numbers live in
-`vault/_Edge_Maps/_Beat_The_Close.md` and `vault/_Edge_Maps/_Ingame_Scoreboard.md`.
+overwrites the canonical reports), so a clone of the private tree can exercise the method
+without the private corpora. A fixture run tests the code; it is not a result. The
+full-data numbers are in [CALIBRATION_RECORD.md](CALIBRATION_RECORD.md) and
+[INGAME_PROOF.md](INGAME_PROOF.md).
 
 Full step-by-step is in `docs/PREDICTOR_QUICKSTART.md`; the proof-module map is in
 `docs/PROOFS.md`.
@@ -122,152 +147,10 @@ accounting (cite the per-file predictor tests, not an aggregate suite figure).
 
 ---
 
-## The FastAPI App (NBA computer-vision lineage)
+## The older NBA application and video pipeline
 
-The NBA serving layer is part of the CV lineage, not the predictor product. It is
-a substantial engineering demonstration of the decision-layer mechanics.
-
-Start the server:
-
-```bash
-uvicorn api.main:app --reload --port 8000
-```
-
-Open `http://localhost:8000/docs` for the Swagger UI (~99 endpoints, 12 routers).
-
-### Key routes to explore
-
-| Endpoint | What it shows |
-|---|---|
-| `GET /tonight` | Tonight's slate: predicted props per player |
-| `GET /results` | Historical prediction vs actual results |
-| `POST /api/predict/player` | Single-player prediction (JSON) |
-| `POST /api/devig` | Strip vig from any two-sided market (Shin default) |
-| `GET /api/props/edges` | Model vs live book lines -- **estimated edge, not realized ROI** |
-| `GET /api/risk/status` | Drawdown kill-switch state + bankroll health |
-| `GET /health/ops` | Scraper lag, CLV hit-rate, drift flags |
-| `WebSocket /ws/live` | Real-time in-game projection stream |
-| `GET /sse/live_edges` | Server-sent events: cross-book line discrepancies |
-
-### Honest framing for the betting views
-
-Any "edge %" or "EV" displayed in the `/api/props/edges` view is an
-**estimate** from a model that has been shown to be approximately
-break-even-minus-vig against real closing lines overall. The strongest
-candidate signal (assists) was stress-tested then RETRACTED 2026-07-21 as
-regime-dependent (broke in playoffs); no ROI/dollar edge is claimed anywhere.
-Do not interpret any displayed edge value as a guaranteed positive-expectation bet.
-
-The dashboard is useful for observing the decision-layer mechanics
-(de-vig -> edge -> Kelly -> CLV tracking) as an engineering demonstration.
-
----
-
-## NBA Prediction CLI Demo (lineage)
-
-These are the original NBA-only prop CLIs from the CV lineage. Any displayed
-"edge %" or "EV" is an estimate from a model shown to be approximately
-break-even-minus-vig vs real closing lines (the strongest candidate, assists,
-was stress-tested then RETRACTED 2026-07-21 as regime-dependent; no ROI edge
-claimed); treat them as an engineering demonstration, not a claimed edge. The
-product-level predictor is the `predict_matchup` CLI above.
-
-### Single player
-
-```bash
-python scripts/predict_player.py --name "Nikola Jokic" --opp LAL --home --rest 2
-```
-
-Output: 7 stat predictions (PTS / REB / AST / FG3M / STL / BLK / TOV) with
-80% quantile intervals (q10-q90), L5/L10 baselines, and a Kelly-sized estimate
-if `|edge| > 0.5` vs a supplied line.
-
-### Full slate
-
-```bash
-python scripts/predict_slate.py
-python scripts/predict_slate.py --save    # writes data/predictions/<date>.csv
-```
-
-Runtime: ~3 min for a 15-game slate.
-
-### Compare to sportsbook lines
-
-```bash
-# Edit example_lines.csv with tonight's lines, then:
-python scripts/compare_to_lines.py example_lines.csv --kelly --bankroll 1000
-```
-
-Output: predictions ranked by estimated EV with Kelly-sized stake suggestions.
-These are estimates from a model that has not demonstrated a net edge vs real
-closing lines on any stat (the assists candidate was retracted 2026-07-21). Use as an engineering demonstration.
-
-### Daily orchestrator (full ingest -> predict -> compare chain)
-
-```bash
-# Morning
-python scripts/daily_run.py --auto-lineups --auto-lines --kelly --bankroll 1000
-
-# Evening (settle against actuals)
-python scripts/daily_run.py --settle --date 2026-05-24
-```
-
----
-
-## CV Pipeline Demo (NBA computer-vision lineage)
-
-The earlier basketball computer-vision pipeline (paused since 2026-09-17; the newer football sample is in
-[FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md)) converted broadcast video into player court
-coordinates and behavioral features. Cost on a consumer RTX 4060: an estimated ~$0.48 per game in compute (about 6 hours at $0.08 an hour; not re-measured; 
-[CV_TRACKING](CV_TRACKING.md)).
-
-```bash
-# Requires a local NBA broadcast video file
-python scripts/run_clip.py --video data/videos/game.mp4 --no-show
-```
-
-**What to look for in the output:**
-
-- `data/tracking_data.csv`: per-frame player (x, y) in court feet
-- Console: homography RMSE, tracked-slot counts, re-ID hit rate
-- The tracker maintains ~5-6 stable slots per frame on the calibration clip;
-  reliable 10-player tracking on full broadcast footage is not yet demonstrated
-
-**Honest CV status:** CV features are wired into the feature pipeline but carry
-SHAP importance ~ 0 in the production prop models. The thesis is a cost moat,
-not a demonstrated predictive advantage today. See `docs/KNOWN_LIMITATIONS.md`.
-
----
-
-## Architecture Reference
-
-```
-broadcast video
-      v
-YOLOv8n ball/player detector
-      v
-SIFT homography (with EMA smoothing + replay suspension)
-      v
-6D Kalman + Hungarian tracker (AdvancedFeetDetector)
-      v
-OSNet re-ID + HSV histogram (player identity)
-      v
-EasyOCR scoreboard + jersey
-      v
-EventDetector (shots, fouls, rebounds, turnovers)
-      v
-data/tracking_data.csv
-      v (joins with NBA API data)
-src/features/feature_engineering.py
-      v
-prop models (XGB/LGB/MLP stack, ~51K player-games OOF)
-win-prob model (XGBoost, expanding walk-forward)
-Monte Carlo possession sim (src/sim/basketball_sim.py)
-      v
-FastAPI serving layer (~99 endpoints)
-Jinja dashboard (18 templates)
-Next.js frontend (webapp/)
-```
+The FastAPI app, the NBA prediction commands and the paused basketball video pipeline have their own
+page: [DEMO_NBA_LINEAGE.md](DEMO_NBA_LINEAGE.md). All of it needs the private tree.
 
 ---
 
@@ -276,8 +159,8 @@ Next.js frontend (webapp/)
 - `docs/JOB_EVIDENCE_PACKET.md` -- the honesty truth-source: every claim's proof artifact and the do-not-claim list
 - `docs/PREDICTOR_PLATFORM.md` -- the product, in full (thesis, scorecards, architecture)
 - `docs/PREDICTOR_QUICKSTART.md` -- run a calibrated prediction in minutes
-- `docs/PROOFS.md` -- the proof-module index (every number maps to a runnable, leak-free proof)
-- `docs/KNOWN_LIMITATIONS.md` -- current gaps, unvalidated claims, and tracked failures
+- `docs/PROOFS.md` -- the proof-module index (which number has which record, and what needs private data)
+- `docs/KNOWN_LIMITATIONS.md` -- current gaps, unchecked claims, and tracked failures
 - `docs/PROJECT_INDEX.md` -- the full navigation hub
 
 ---

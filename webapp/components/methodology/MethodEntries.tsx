@@ -9,6 +9,7 @@ import { FigureValue } from "@/components/evidence";
 import { AsOfBadge } from "@/components/evidence/AsOfBadge";
 import { blobUrl } from "@/components/evidence/kit";
 import { FIGURES } from "@/lib/figures";
+import { CAUGHT } from "./caught";
 
 export type ArtifactLink = { label: string; path?: string; route?: string };
 export type MethodEntry = { id: string; term: string; body: ReactNode; links: ArtifactLink[]; asOf: ReactNode };
@@ -178,13 +179,17 @@ export const METHOD_ENTRIES: MethodEntry[] = [
 
 export function MethodList() {
   return (
-    <dl className="prose-console m-0 grid gap-4 p-4">
+    <dl className="m-0 grid gap-6 p-4">
       {METHOD_ENTRIES.map((d) => (
         <div key={d.id} id={d.id} className="grid scroll-mt-20 gap-1">
-          <dt className="font-data text-sm font-semibold text-foreground">{d.term}</dt>
-          <dd className="m-0 grid gap-1 text-sm leading-relaxed text-muted-foreground">
+          <dt className="text-base font-semibold text-foreground">{d.term}</dt>
+          <dd className="m-0 grid gap-2 text-sm leading-relaxed text-muted-foreground lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-x-6">
             <span>{d.body}</span>
-            <EntryMeta links={d.links} asOf={d.asOf} />
+            <span data-caught={d.id} className="border-l-2 border-primary pl-3">
+              <b className="block text-foreground">What it caught</b>
+              {CAUGHT[d.id]}
+            </span>
+            <span className="lg:col-span-2"><EntryMeta links={d.links} asOf={d.asOf} /></span>
           </dd>
         </div>
       ))}

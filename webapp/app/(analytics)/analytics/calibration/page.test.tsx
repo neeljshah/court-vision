@@ -119,11 +119,18 @@ describe("/analytics/calibration/ (T2)", () => {
     for (const f of sized) {
       const row = container.querySelector(`[data-power-key="${f.key}"]`)!;
       expect(row).toHaveTextContent(f.mde!.toFixed(4));
-      expect(row).toHaveTextContent(Math.abs(f.gap!) >= f.mde! ? "the gap is resolved" : "cannot tell");
+      expect(row).toHaveTextContent(f.ci95![0] > 0 || f.ci95![1] < 0 ? "the gap is resolved" : "cannot tell");
     }
     const answer = screen.getByRole("region", { name: "The answer in short" });
-    const worse = canon.figures.filter((f) => f.metric === "Brier" && f.ci95 && f.ci95[0] > 0).length;
-    expect(answer).toHaveTextContent(`No. In ${worse} of`);
+    // The opening counts pregame rows only: the in-play rows describe recordings that were later repaired.
+    const pregame = canon.figures.filter((f) => f.metric === "Brier" && f.ci95 && f.n_unit !== "games");
+    expect(answer).toHaveTextContent(`No. In ${pregame.filter((f) => f.ci95![0] > 0).length} of the ${pregame.length} comparisons made before the game`);
+    expect(answer).toHaveTextContent("Soccer O/U 2.5, provisional");
+    expect(answer).toHaveTextContent(/repaired recordings, the model also scores worse than the market \(MLB 0\.\d{4} against 0\.\d{4}, 178 games/);
+    for (const [key, id, words] of [["soccer_ou25_pregame_vs_close", "soccer-provisional-note", "Provisional."], ["nba_ml_pregame_vs_close_shin", "nba-price-note", "capture time is unverified"]]) {
+      expect(container.querySelector(`tr[data-key="${key}"] [data-role="caveat-ref"] a`)!.getAttribute("href")).toBe(`#${id}`);
+      expect(container.querySelector(`#${id}`)).toHaveTextContent(words);
+    }
     // the two soccer baselines still come out of the regeneration receipt as published
     expect(container).toHaveTextContent("scores about 0.1846 on the 51-game in-play row");
   });

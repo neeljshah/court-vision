@@ -5,6 +5,8 @@ import { InspectorReadingTrail } from "@/components/analytics/InspectorReadingTr
 import { loadResidualAnatomy } from "@/lib/analytics/residualAnatomy.server";
 import { PageAnswer } from "@/components/charts/PageAnswer";
 import { BUCKET_KEY, bandName, count, pct, phaseName, sportName } from "@/components/charts/answerMath";
+import { Depth, PageContents } from "@/components/charts/PageDepth";
+import { ErrorShares } from "@/components/analytics/residual-anatomy/ErrorShares";
 import { loadStateReliability } from "@/lib/analytics/stateReliability.server";
 import "./residual-anatomy.css";
 import { pageMeta } from "@/lib/seo/meta";
@@ -38,6 +40,8 @@ export default function ResidualAnatomyPage() {
       sample={<>{largest.map(({ sport, rows, nFiles }) => `${sportName(sport)} ${count(rows)} forecasts from ${count(nFiles)} games`).join("; ")}. No interval is published for these cells.</>}
       notShown={<>Whether an error could have been avoided. A correct 50% forecast still misses by 0.5 every time. There is also no market comparison on this page.</>}
     />
+    <PageContents items={[["phase-share-h", "Error by phase"], ["band-share-h", "Error by forecast"], ["ra-explanation-title", "Error is not miscalibration"], ["ra-grid-h", "Every cell"]]} />
+    <ErrorShares data={data} />
     <p className="ra-intro">These grids show where our in-game win forecasts missed, by stage of the game (rows) and by the probability the model gave (columns). The error of one forecast is the distance between that probability and the result: 1 if the forecast outcome happened, 0 if it did not, and 0.5 for a drawn soccer match. Switch between the number of forecasts, the average error and the total error. A cell can have a large total simply because it holds many forecasts.</p>
     <section className="ra-explanation" aria-labelledby="ra-explanation-title">
       <h2 id="ra-explanation-title">A large error does not mean a badly calibrated forecast</h2>
@@ -46,7 +50,7 @@ export default function ResidualAnatomyPage() {
       <p>Use the <Link href="/analytics/calibration">calibration reliability view</Link> to compare forecasts with observed frequency across bins, and <Link href="/analytics/score-decomposition">score decomposition</Link> to inspect the published Brier components.</p>
     </section>
     <InspectorReadingTrail id="residual-anatomy" />
-    <p className="pa-reading">{BUCKET_KEY}</p>
+    <Depth id="ra-grid-h" title="Every cell"><p>{BUCKET_KEY}</p></Depth>
     <ResidualAnatomy data={data} />
   </div>;
 }

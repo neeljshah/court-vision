@@ -286,7 +286,7 @@ src/prediction/decision_engine.py
 src/prediction/betting_portfolio.py
   ├─ Shin (1992) de-vig (stable bisection solver)
   ├─ Quarter-Kelly, capped at 4% of bankroll (docs/BETTING.md)
-  ├─ Correlation shrinkage is coded, but its matrix is empty: selections are treated as independent
+  ├─ Correlation shrinkage is coded, but it is called without the open exposure: selections are treated as independent
   └─ Drawdown circuit breakers + isotonic win-prob override
         │
         ▼

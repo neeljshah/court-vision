@@ -1,11 +1,12 @@
 # Paper execution: end to end -- CourtVision
 
-> **Repository layout note.** This page describes the paper stack as it stood in July 2026. Most of the
-> code and ledgers it names (`scripts/platformkit/pm_trading/`, `ingame/`, `econ/`, `data/`) are in the
-> private repository, so the commands here do not run on a public clone. The forward paper series that
-> has run since 2026-10-06 is recorded in [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5.
+> **Status (2026-12-30): dated design of July 2026.** The paper series of October 2026 is a separate, later desk: see
+> [PAPER_DESK_RECORD.md](PAPER_DESK_RECORD.md) for what it ran and showed (no verdict; no order was ever sent).
+>
+> **Repository layout note.** Most of the code and ledgers named here (`scripts/platformkit/pm_trading/`, `ingame/`,
+> `econ/`, `data/`) are private, so the commands do not run on a public clone.
 
-> How a model probability becomes a paper ledger row, gets a realistic simulated
+> How a model probability becomes a paper ledger row, gets a simulated
 > fill, receives a true closing line, settles against the realized final score,
 > and is graded -- with a fail-closed gate deciding what any of it is allowed to mean.
 > For the model layer feeding this stack see [`docs/ML_MODELS.md`](ML_MODELS.md);
@@ -17,7 +18,7 @@ research, in UNITS. Every ledger row is stamped `executed: false` and
 schema -- the honesty rails are structural, not a convention. A positive units
 figure is never surfaced without its channel's fail-closed greenlight verdict
 (RED / AMBER / GREEN) alongside it. Real-money execution is a separate,
-default-DENY gate this stack has no path to.
+default-DENY gate this stack has no path to. The gates that apply today are in [GO_LIVE_GATES.md](GO_LIVE_GATES.md).
 
 ---
 
@@ -226,16 +227,16 @@ hand-chosen fold boundary. Status logic: all pass -> GREEN; zero settled volume,
 or actively net-negative on both the raw and after-cost record -> RED; real
 volume blocked by specific named criteria -> AMBER. Criteria (e) and (f) are
 fail-closed by construction: any missing, stale, or unreadable input reports
-RED, never a bare pass. As of this writing every channel is RED or AMBER -- the
-gate reporting honestly that no edge has been proven is the feature.
+RED, never a bare pass. In July 2026 every channel was RED or AMBER, so no channel had shown
+anything. The six [go-live gates](GO_LIVE_GATES.md) of September 2026 are stricter and came later.
 
-## 7. Worked example of fail-closed design: the cross-venue arb lane
+## 7. Worked example of refusing by default: the scan for price differences between venues
 
-`pm_trading/cross_venue_arb.py` (+ `run_cross_venue_arb.py`) scans for two-way
-locks across venues: buying side X on venue A and the opposite side on venue B
-locks a sure result iff `(1/dec_A + 1/dec_B) < 1` **after** each venue's
-round-trip fee (`econ/cost_model.breakeven_edge_prob`) is subtracted.
-Thresholds: quotes older than 120 s are skipped; locks under 0.3 pp after fees
+`pm_trading/cross_venue_arb.py` (+ `run_cross_venue_arb.py`) looks for a price difference between two venues: side X on
+venue A and the opposite side on venue B, where `(1/dec_A + 1/dec_B) < 1` **after** each venue's
+round-trip fee (`econ/cost_model.breakeven_edge_prob`) is subtracted. A flagged pair is hypothetical. The scanner records
+two paper entries and neither leg is executed. Nothing shows that both prices could have been taken at the same moment.
+Thresholds: quotes older than 120 s are skipped; differences under 0.3 pp after fees
 are noise and dropped.
 
 The instructive part is what it refuses to do:
@@ -249,16 +250,18 @@ The instructive part is what it refuses to do:
   the *source* data, so the sport is fenced out at the default rather than
   patched over. Within eligible sports, any book whose snapshot includes a
   draw/tie side is likewise dropped from that game's pairing.
-- **Fees are subtracted, not asserted.** Kalshi taker fee per contract is
-  `ceil_to_cent(0.07 * P * (1-P))` (maker 0.25x that; maximum 1.75 cents at
-  P=0.50); Polymarket sports-category taker is 0.75% of notional. A quoted
-  sportsbook price carries its vig in the price itself -- fee 0 by construction.
-- **Both legs, idempotent, self-healing.** Each detected lock writes two rows
+- **Fees are subtracted, not asserted.** The [public fee module](../scripts/platformkit/execution/venue_fees.py) is the
+  current reference. Its Kalshi taker fee is `ceil_to_cent(0.07 * C * P * (1 - P))`: the contract count C sits inside the
+  rounding, so an order is rounded up once, not once per contract (maker 0.25x). Its Polymarket sports taker fee is
+  `shares * 0.05 * P * (1 - P)`, so it varies with the price; makers pay nothing. The July 2026 version of this page
+  rounded each contract and used a flat Polymarket rate. A sportsbook price carries its margin inside the price, so its
+  fee is 0 here.
+- **Both legs, idempotent, self-healing.** Each flagged pair writes two rows
   (`market_type: "arb"`, `bet_id = "arb|<sport>|<matchup>|<venue>|<side>"`),
   deduped per leg so a crash between the two appends heals on the next tick.
   Kalshi legs resolve their market ticker via the depth sidecar's
   event-ticker/home-suffix rule and get the same fill-simulation stamp as any
-  directional bet; non-Kalshi legs stamp `no_book` honestly.
+  directional bet; the other leg is stamped `no_book`, meaning that no fill was simulated for it.
 
 ## 8. Askable analytics -- `scripts/platformkit/intel_query/paper_analytics.py`
 
@@ -286,7 +289,7 @@ properties are binding:
 [`docs/BETTING.md`](BETTING.md) - [`docs/EXECUTION_GUIDE.md`](EXECUTION_GUIDE.md) -
 [`docs/JOB_EVIDENCE_PACKET.md`](JOB_EVIDENCE_PACKET.md)*
 
-*Last verified: 2026-07-15*
+*Design as of 2026-07-15; status, fee and gate notes updated 2026-12-30*
 
 ---
 <!-- nav-footer -->

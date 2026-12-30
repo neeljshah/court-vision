@@ -8,19 +8,23 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
+import "./players.css";
 import { atlasFieldDefinition } from "@/lib/analytics/atlasFieldDefinitions";
 import { CALIBRATION_ROWS_NOTE, SOCCER_WINDOW_NOTE } from "@/lib/analytics/entityObservationContext";
 import { getMlbPitchAtlasCohorts } from "@/lib/analytics/atlasResearchCohorts";
 import { getEntityMeasurementSchema } from "@/lib/analytics/entityMeasurementSchemas";
 import { asOfDate } from "@/lib/analytics/format";
 import { CalibrationTableSection, type CalibrationEntry } from "@/components/analytics/entities/CalibrationTableSection";
+import { AtlasRows, NoteCards } from "@/components/analytics/entities/AtlasRows";
+import { PackGuide } from "@/components/analytics/entities/PackGuide";
+import { calibrationGuide, packGuide, sampleDate, sampleLine } from "@/components/analytics/entities/packGuides";
 import { PackSectionHeading } from "@/components/analytics/entities/PackSectionHeading";
 import { EntityFilter } from "@/components/analytics/EntityFilter";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 
 type KN = Record<string, unknown>;
-type Entry = CalibrationEntry;
+type Entry = CalibrationEntry & { floors?: string };
 type Manifest = { generated_at?: string; n_entries?: number; entries: Entry[] };
 type Insight = {
   pack: string; slug: string; display_name: string; one_liner: string;
@@ -92,17 +96,20 @@ function nameFor(entry: Entry): string {
   if (typeof full === "string" && full) return full;
   return entry.entity.replace(/^(pitch_type|team):/, "$1 ").replace(/_/g, " ");
 }
-/** Filter text: NBA team rows show the full name, so their published code (LAL, GSW) is searchable too. */
-function searchName(pack: string, name: string, code: string): string {
-  return (pack === "nba_teams" ? `${name} ${code}` : name).toLowerCase();
-}
 // table columns: rank every scalar key_number by fill rate across the WHOLE pack,
 // then take the six densest (dropping any column >50% blank). Trusting entries[0]'s
 // keys surfaced columns that were mostly "--" -- packs are heterogeneous/sparse
 // (tennis surface splits, MLB velo p50/p90, calibration's alternate schemas), so a
 // column present on row 0 could be null on three-quarters of the pack and read as
 // broken. Fill-rate ranking keeps only columns that actually carry data.
-function colKeys(entries: Entry[]): string[] {
+// Two packs name their columns: the players' shooting rates and the batters' contact numbers and
+// their sample came after the sixth place, so the table left them out.
+const COLUMNS: Record<string, string[]> = {
+  nba_players: ["career_games", "career_minutes", "career_pts_per36", "career_reb_per36", "career_ast_per36", "career_fg_pct", "career_fg3_pct", "career_ft_pct", "seasons_played"],
+  mlb_batters: ["pitches_faced", "n_batted_balls", "avg_exit_velo", "exit_velo_p90", "avg_estimated_woba_on_contact", "bats", "top_pitch_type_seen", "top_pitch_type_seen_pct"],
+};
+function colKeys(pack: string, entries: Entry[]): string[] {
+  if (COLUMNS[pack]) return COLUMNS[pack];
   const isScalar = (v: unknown) => typeof v === "number" || typeof v === "string" || typeof v === "boolean";
   const filled = new Map<string, number>(); // key -> count of non-null scalar cells
   const order: string[] = []; // first-seen order (stable tiebreak for equal fill)
@@ -119,16 +126,21 @@ function colKeys(entries: Entry[]): string[] {
   const kept = ranked.filter((k) => fillOf(k) / n >= 0.5).slice(0, 6);
   return kept.length ? kept : ranked.slice(0, 6); // fall back if a pack has no dense column
 }
-// The hero tile is a numeral slot (big serif tabular figures + metric label), so
-// headline the first cited value that is actually a NUMBER. NBA-team cards lead
-// their cited list with a player NAME (top_contributor); typesetting a name as a
-// figure is a category error and overflows the fixed card -- skip to the first
-// numeric cite (minutes / PRA rate). Numeric-first entities are unaffected.
-function heroStat(ins: Insight): { value: string; label: string } | null {
-  const c = (ins.cited || []).find((x) => typeof x.value === "number");
-  if (!c) return null;
-  const seg = (c.field || "").split(".").pop() || "";
-  return { value: fmt(c.value), label: label(seg) };
+// The large number on a card is the first cited value that is a number AND belongs to this profile.
+// A cite can also be a name (top_contributor) or the size of the whole file (n_entries).
+function heroStat(pack: string, ins: Insight): { value: string; label: string } | null {
+  for (const { field = "", value } of ins.cited || []) {
+    const [key, part] = (field.split(".key_numbers.")[1] || "").split(".");
+    if (!key || typeof value !== "number") continue;
+    const { unit, decimals, isDifference, label: name } = atlasFieldDefinition(pack, key);
+    const shown = part ? `${fmt(value)}%` // a share inside count_leverage_pct
+      : unit === "percent-already" ? `${value.toFixed(decimals)}%`
+      : unit === "fraction-as-percent" ? `${(value * 100).toFixed(1)}${isDifference ? " pp" : "%"}`
+      : unit === "mph" ? `${value.toFixed(1)} mph`
+      : unit === "count" || unit === "games" || unit === "minutes" ? value.toLocaleString("en-US", { maximumFractionDigits: 0 }) : fmt(value);
+    return { value: shown, label: part ? `share thrown with the ${label(part)}` : name.replace(/, corpus seasons$/, "") };
+  }
+  return null;
 }
 
 const CALIBRATION_SECTIONS = [
@@ -145,60 +157,21 @@ export const metadata: Metadata = pageMeta("/analytics/players/", {
   description: "Browse historical player and team statistics, MLB pitch types and calibration checkpoints. See which observations qualified.",
 });
 
-const STYLES = `
-.pl-search{width:100%;max-width:440px;font-family:var(--font-sans);font-size:15px;color:var(--ink);background:var(--paper-raised);border:1px solid var(--rule-strong);border-radius:var(--radius-pill,999px);padding:11px 18px;min-height:44px;margin:22px 0 6px}
-.pl-search::placeholder{color:var(--ink-3)}
-.pl-filter-info{display:flex;align-items:center;flex-wrap:wrap;column-gap:14px;font-size:14px;color:var(--ink-2)}
-.pl-filter-info button{min-height:44px;font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.pl-marq{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.pl-card{display:flex;flex-direction:column;background:var(--paper-raised);border:1px solid var(--rule);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:18px;transition:box-shadow var(--dur-base) var(--ease-ui),border-color var(--dur-base) var(--ease-ui),transform var(--dur-base) var(--ease-ui)}
-.pl-card:hover{box-shadow:var(--shadow-raise);border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
-.pl-clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-/* pack-jump chips: the atlas is ~1,549 rows across 7 packs; without a shortcut a
-   phone visitor finger-scrolls past ~482 NBA rows to reach MLB/soccer/tennis.
-   Anchor links (section ids already exist), not sticky -- a pinned bar would eat
-   the viewport the nav fix just reclaimed. 44px min touch target. */
-.pl-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
-.pl-jump a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--ink-2);border:1px solid var(--rule-strong);border-radius:var(--radius-pill,999px);padding:6px 14px;white-space:nowrap;background:var(--paper-raised)}
-.pl-jump a:hover{border-color:var(--accent);color:var(--ink);text-decoration:none}
-.pl-jump a .n{color:var(--ink-3);margin-left:7px;font-variant-numeric:tabular-nums}
-/* Edge-fade scroll cue (same recipe as charts/Figure.tsx scrollFrame): a paper
-   fade + soft shadow at each edge that self-hides at the scroll start/end via the
-   local-vs-scroll background-attachment mix. The sticky Entity column made the
-   overflowing stat columns look like the whole table; this "more this way" hint
-   tells a phone reader to swipe. Charts + Forecaster tables already wear it. */
-.pl-tblwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius-card);
-  background-color:var(--paper);
-  background-image:linear-gradient(to right,var(--paper),rgba(0,0,0,0)),linear-gradient(to left,var(--paper),rgba(0,0,0,0)),radial-gradient(farthest-side at 0 50%,rgba(40,30,20,.16),rgba(0,0,0,0)),radial-gradient(farthest-side at 100% 50%,rgba(40,30,20,.16),rgba(0,0,0,0));
-  background-position:left center,right center,left center,right center;
-  background-repeat:no-repeat;
-  background-size:36px 100%,36px 100%,14px 100%,14px 100%;
-  background-attachment:local,local,scroll,scroll}
-.pl-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
-.pl-tbl th{text-align:left;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:11px 14px;border-bottom:1px solid var(--rule-strong);white-space:nowrap;background:var(--paper)}
-.pl-tbl td{padding:10px 14px;border-bottom:1px solid var(--rule);color:var(--ink-2);white-space:nowrap}
-.pl-tbl td.num{font-family:var(--font-mono);font-feature-settings:'tnum' 1;color:var(--ink)}
-.pl-tbl tbody tr:hover td{background:var(--paper-tint)}
-.pl-tbl a{font-weight:500;display:inline-block;padding:4px 0;margin:-4px 0}
-/* pin the Entity column so scrolling right to read stats never loses the name.
-   opaque bg covers the columns sliding under it; a hairline marks the pinned edge. */
-.pl-tbl th:first-child,.pl-tbl td:first-child{position:sticky;left:0;z-index:1;background:var(--paper-raised);box-shadow:1px 0 0 var(--rule)}
-.pl-tbl th:first-child{background:var(--paper);z-index:2}
-/* The site header stays pinned at every viewport width. */
-.pl-anchor{scroll-margin-top:80px}
-`;
-
 function AtlasTableSection({ pack, entries, heading, id, routeEntries = entries }: { pack: Pack; entries: Entry[]; heading: string; id: string; routeEntries?: Entry[] }) {
-  const rows = withSlugs(routeEntries).filter(({ entry }) => entries.includes(entry));
+  const keys = colKeys(pack.slug, entries);
+  const rows = withSlugs(routeEntries).filter(({ entry }) => entries.includes(entry))
+    .map(({ slug, entry }) => [slug, nameFor(entry), ...keys.map((key) => fmtCell(key, entry.key_numbers[key]))]);
+  const guide = packGuide(pack.slug, entries);
   const fields = getEntityMeasurementSchema(pack.slug, entries[0]).fields;
   const fieldDefinitions = fields.map((key) => atlasFieldDefinition(pack.slug, key).label).join("; ");
   const asOf = asOfDate(entries[0]?.as_of);
   return <section id={id} data-pack={pack.slug} className="pl-anchor pl-fsec" style={{ marginTop: 44 }}>
     <PackSectionHeading heading={heading} color={SPORT_COLOR[pack.sport]} count={entries.length} asOf={asOf} manifest={pack.manifest} />
+    {guide && <PackGuide guide={guide} />}
     {pack.slug === "soccer" && <p style={{ color: "var(--ink-2)", fontSize: 13, marginBottom: 8 }}>{SOCCER_WINDOW_NOTE}</p>}
     <p style={{ color: "var(--ink-3)", fontSize: 12, marginBottom: 14 }}>Published fields: {fieldDefinitions}.</p>
-    <div className="pl-tblwrap"><table className="pl-tbl"><thead><tr><th scope="col">Entity</th>{colKeys(entries).map((key) => <th key={key} scope="col">{label(key)}</th>)}</tr></thead>
-      <tbody>{rows.map(({ slug, entry }) => <tr key={slug} data-name={searchName(pack.slug, nameFor(entry), entry.entity)}><td><Link href={`/analytics/players/${pack.slug}/${slug}`} prefetch={false}>{nameFor(entry)}</Link></td>{colKeys(entries).map((key) => <td key={key} className="num">{fmtCell(key, entry.key_numbers[key])}</td>)}</tr>)}</tbody>
+    <div className="pl-tblwrap" role="region" tabIndex={0} aria-label={`${heading} table (scrolls sideways)`} data-scroll-region><table className="pl-tbl"><thead><tr><th scope="col">Entity</th>{keys.map((key) => <th key={key} scope="col">{atlasFieldDefinition(pack.slug, key).label.replace(/, corpus seasons$/, "")}</th>)}</tr></thead>
+      <AtlasRows pack={pack.slug} rows={rows} />
     </table></div>
   </section>;
 }
@@ -206,19 +179,26 @@ function AtlasTableSection({ pack, entries, heading, id, routeEntries = entries 
 export default function EntitiesIndexPage() {
   const packs = PACKS.map((p) => ({ pack: p, manifest: readManifest(p), insights: readInsights(p.slug) }));
   const totalCards = packs.reduce((n, x) => n + (x.manifest?.entries.length || 0), 0);
-  const marquee = packs.flatMap((x) => x.insights.map((ins) => ({ ins, sport: x.pack.sport, packLabel: x.pack.label })));
+  const notes = packs.map(({ pack, manifest, insights }) => {
+    const entries = new Map(withSlugs(manifest?.entries || []).map(({ slug, entry }) => [slug, entry]));
+    return { pack, cards: insights.map((ins) => {
+      const hero = heroStat(pack.slug, ins), entry = entries.get(ins.slug);
+      if (!entry) throw new Error(`note ${pack.slug}/${ins.slug} has no manifest entry`);
+      return [ins.slug, ins.display_name, ins.one_liner, hero?.value || "", hero?.label || "", sampleLine(pack.slug, entry), sampleDate(pack.slug, entry)];
+    }) };
+  }).filter(({ cards }) => cards.length);
+  const noteCount = notes.reduce((n, { cards }) => n + cards.length, 0);
 
   return (
     <div className="wrap" style={{ paddingBottom: 8 }}>
-      <style dangerouslySetInnerHTML={{ __html: STYLES }} />
-
       <header style={{ padding: "34px 0 20px", borderBottom: "1px solid var(--rule-strong)", marginBottom: 30 }}>
         <div className="overline">The atlas</div>
         <h1 className="serif" style={{ fontWeight: 500, fontSize: "clamp(2.4rem,5vw,3.4rem)", lineHeight: 1.05, letterSpacing: "-.02em", margin: "6px 0 10px" }}>Players and teams</h1>
         <p style={{ maxWidth: 680, color: "var(--ink-2)", fontSize: 18, lineHeight: 1.6 }}>
           {totalCards.toLocaleString()} descriptive cards across {new Set(PACKS.map((p) => p.sport)).size - 1} sports.
           They show what already happened (per-36 rates, surface splits, pitch mixes) and predict nothing; each states its
-          minimum sample. {marquee.length} have a short written note, shown first. The full tables follow.
+          minimum sample. {noteCount} have a short written note, shown first. The full tables follow, and each opens
+          with what it measures, the smallest sample let in and one worked example.
         </p>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--paper-tint)", border: "1px solid var(--rule-strong)", borderRadius: 8, padding: "8px 14px", fontSize: 13, color: "var(--ink-2)", marginTop: 16 }}>
           <span className="dot d-desc" style={{ width: 8, height: 8 }} /> Descriptive only &mdash; published rates and stated sample floors.
@@ -234,29 +214,11 @@ export default function EntitiesIndexPage() {
 
       <section aria-label="Profiles with accompanying analysis" className="pl-fsec" style={{ marginBottom: 8, marginTop: 20 }}>
         <h2 className="serif" style={{ fontWeight: 500, fontSize: 28, marginBottom: 4 }}>Profiles with accompanying analysis</h2>
-        <p style={{ color: "var(--ink-3)", fontSize: 14, marginBottom: 18 }}>{marquee.length} cards with a written note and its source.</p>
-        <div className="pl-marq">
-          {marquee.map(({ ins, sport, packLabel }) => {
-            const hero = heroStat(ins);
-            return (
-              <Link key={`${ins.pack}/${ins.slug}`} href={`/analytics/players/${ins.pack}/${ins.slug}`} prefetch={false} className="pl-card" data-name={searchName(ins.pack, ins.display_name, ins.slug)}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-                  <span aria-hidden style={{ width: 7, height: 7, borderRadius: "50%", background: SPORT_COLOR[sport] }} />
-                  <span className="overline" style={{ color: "var(--ink-3)" }}>{packLabel}</span>
-                  <span className="dot d-desc" style={{ marginLeft: "auto" }} title="descriptive only" />
-                </div>
-                <div style={{ fontWeight: 600, fontSize: 18, color: "var(--ink)", lineHeight: 1.25 }}>{ins.display_name}</div>
-                <p className="pl-clamp" style={{ color: "var(--ink-2)", fontSize: 14, lineHeight: 1.5, margin: "8px 0 14px" }}>{ins.one_liner}</p>
-                {hero ? (
-                  <div style={{ marginTop: "auto", display: "flex", alignItems: "baseline", gap: 8 }}>
-                    <span className="serif tnum" style={{ fontWeight: 500, fontSize: "1.9rem", lineHeight: 1, color: "var(--ink)" }}>{hero.value}</span>
-                    <span style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: ".06em", color: "var(--ink-3)", fontWeight: 600 }}>{hero.label}</span>
-                  </div>
-                ) : null}
-              </Link>
-            );
-          })}
-        </div>
+        <p style={{ color: "var(--ink-3)", fontSize: 14, marginBottom: 18 }}>{noteCount} cards with a written note. Each shows its sample and a date: the last game date in the source for NBA and MLB, the day the numbers were calculated for the others. The rows scroll sideways.</p>
+        {notes.map(({ pack, cards }) => <section key={pack.slug} className="pl-fsec pl-notes">
+          <h3><span aria-hidden style={{ background: SPORT_COLOR[pack.sport] }} />{pack.label}: {cards.length} {cards.length === 1 ? "note" : "notes"}</h3>
+          <NoteCards pack={pack.slug} cards={cards} />
+        </section>)}
       </section>
 
       {packs.map(({ pack, manifest }) => {
@@ -271,6 +233,7 @@ export default function EntitiesIndexPage() {
           const asOf = asOfDate(manifest.entries.find((item) => item.card_type === cardType)?.as_of);
           return <section key={cardType} className="pl-fsec" aria-labelledby={`${id}-heading`} style={{ marginTop: 44 }}>
             <PackSectionHeading heading={title} headingId={`${id}-heading`} color={SPORT_COLOR[pack.sport]} count={count} asOf={asOf} manifest={pack.manifest} />
+            <PackGuide guide={calibrationGuide(cardType, manifest.entries.filter((item) => item.card_type === cardType))} />
             <p style={{ color: "var(--ink-2)", fontSize: 13, marginBottom: 8 }}>{CALIBRATION_ROWS_NOTE}</p>
             {Array.from(bySport.entries()).map(([sport, entries], index) => <CalibrationTableSection key={sport} entries={entries} heading={sportLabel(sport)} id={index === 0 ? id : `${id}-${sport}`} />)}
           </section>;

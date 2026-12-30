@@ -17,6 +17,8 @@ import { AsOfBadge } from "@/components/evidence/AsOfBadge";
 import { PACKET_HREF } from "@/components/evidence/kit";
 import { loadChecks } from "@/components/desk/deskExtras.server";
 import { EntryMeta, MethodList } from "@/components/methodology/MethodEntries";
+import { JOIN_AUDIT_DAY, JoinAudit } from "@/components/methodology/caught";
+import { OnThisPage } from "@/components/home/OnThisPage";
 import { selfCheckSentence } from "@/components/methodology/selfCheck";
 import { FIGURES, FIGURES_AS_OF } from "@/lib/figures";
 
@@ -94,7 +96,7 @@ export default function MethodologyPage() {
   const checks = loadChecks();
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
+    <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6">
       <header className="prose-console">
         <p className="microlabel">methodology</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
@@ -126,11 +128,27 @@ export default function MethodologyPage() {
 
       <HonestBanner kind="no_edge" />
 
+      <OnThisPage stops={[
+        { href: "#rules", label: "The rules and what they caught" }, { href: "#join-audit", label: "A fault I found in my data" },
+        { href: "#harness", label: "Run the checks" }, { href: "#verified", label: "What the badges mean" },
+        { href: "#do-not-claim", label: "Withdrawn figures" },
+      ]} />
+
+      <div id="rules" className="scroll-mt-20">
       <Panel>
-        <PanelHead title="the discipline behind every claim" />
+        <PanelHead title="the rules, and what each one caught" />
         <MethodList />
       </Panel>
+      </div>
 
+      <div id="join-audit" className="scroll-mt-20">
+        <Panel>
+          <PanelHead title="a fault I found in my own data" asOf={JOIN_AUDIT_DAY} />
+          <JoinAudit />
+        </Panel>
+      </div>
+
+      <div id="harness" className="scroll-mt-20">
       <Panel>
         <PanelHead
           title="one-command proof harness"
@@ -161,6 +179,7 @@ export default function MethodologyPage() {
           />
         </div>
       </Panel>
+      </div>
 
       <Panel>
         <PanelHead title="what 'verified' means" />

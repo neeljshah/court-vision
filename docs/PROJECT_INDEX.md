@@ -25,13 +25,13 @@ Cite it; this repo does not restate retracted figures outside of it and
 | Document | What it is |
 |----------|------------|
 | **[JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)** | **TRUTH-SOURCE.** Every claim's proof artifact, adversarially audited, plus the explicit do-not-claim / retraction list. Read this first. |
-| **[PREDICTOR_PLATFORM.md](PREDICTOR_PLATFORM.md)** | The product, in full: the thesis, the two scorecards (beat-the-close + in-game), the kernel/adapter architecture, why the rigor is the sell. |
-| **[PREDICTOR_QUICKSTART.md](PREDICTOR_QUICKSTART.md)** | Run a calibrated prediction in minutes: slim install, one matchup (pregame + in-game), reproduce the scoreboards on committed fixtures. |
+| **[PREDICTOR_PLATFORM.md](PREDICTOR_PLATFORM.md)** | The product, in full: the thesis, the two scorecards (against the close, and in-game), the kernel/adapter architecture, why the rigor is the sell. |
+| **[PREDICTOR_QUICKSTART.md](PREDICTOR_QUICKSTART.md)** | How one calibrated prediction is run in the private repository: slim install, one matchup (pregame + in-game), the scoreboards on test fixtures. |
 | **[PRODUCT_ONE_PAGER.md](PRODUCT_ONE_PAGER.md)** | The one-page pitch: what it predicts, how good vs the market, why trust it, how to run it. |
-| **[PROOFS.md](PROOFS.md)** | The provability index: every prediction claim mapped to its runnable, leak-free / OOS proof module + the exact reproduce command. |
+| **[PROOFS.md](PROOFS.md)** | The provability index: every prediction claim mapped to its leak-free, out-of-sample proof module and its command (most need private inputs). |
 | **[KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)** | Explicit validation gaps, unvalidated claims, and the retraction context. |
 
-### Run commands a buyer uses
+### Run commands (private repository only)
 
 ```
 # slim install (predictor only; no CV / web / daemon stack)
@@ -105,15 +105,18 @@ Current tracking work is the football broadcast sample (first two rows of the ta
 
 The platform grew out of **CourtVision**, an earlier NBA broadcast-video computer-vision
 pipeline, paused since 2026-09-17. This is real, substantial engineering and the origin of the validation
-machinery -- but it is **lineage, not the headline**. The CV-derived features
-carry ~0 measured predictive value in production today (SHAP ~0); there is NO CV
-moat / edge claim. The product is the converged predictor platform above. The older
+machinery -- but it is **lineage, not the headline**. I have found no
+measured forecast lift from the CV-derived features. Earlier text gave this as SHAP ~0, but the recorded lift
+file holds no CV data, so it is not a reading of their importance; there is NO CV moat / edge claim. The product is the converged predictor platform above. The older
 docs below document that CV pipeline as engineering evidence:
 
 | Document | Description |
 |----------|-------------|
-| [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md) | Football broadcast tracking work sample: how it works, spot checks, limits (2026-12-24). |
-| [FOOTBALL_TRACKING_QA.md](FOOTBALL_TRACKING_QA.md) | Football tracking questions and answers: checks, failures, what carries to a new match (2026-12-24). |
+| [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md) | Football broadcast tracking work sample: how it works, spot checks, limits (text updated 2026-12-29). |
+| [FOOTBALL_TRACKING_QA.md](FOOTBALL_TRACKING_QA.md) | Football tracking questions and answers: checks, failures, what carries to a new match (text updated 2026-12-29). |
+| [BASKETBALL_TRACKING.md](BASKETBALL_TRACKING.md) | The new basketball tracker, in development: each check, what passed, came close and failed (2026-12-30). |
+| [BASKETBALL_TRACKING_QA.md](BASKETBALL_TRACKING_QA.md) | Questions a reviewer asks about those checks (2026-12-30). |
+| [BASKETBALL_TRACKING_CHECKS.md](BASKETBALL_TRACKING_CHECKS.md) | The basketball checks one by one: what I tried, the result, the pass mark, the games (2026-12-30). |
 | [CV_TRACKING.md](CV_TRACKING.md) | The CV pipeline: YOLOv8n -> SIFT homography -> Kalman + Hungarian -> OSNet re-ID. |
 | [architecture/cv-pipeline.md](architecture/cv-pipeline.md) | Full CV layer design. |
 | [ML_MODELS.md](ML_MODELS.md) | The NBA prop / win-prob model stack. |

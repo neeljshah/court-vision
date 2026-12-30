@@ -23,12 +23,43 @@
 | **Quant / methodology** | [quant-methodology](quant-methodology.md) -> [backtest-methodology](backtest-methodology.md) -> [research/validation-methodology](research/validation-methodology.md) -> [MARKET_EFFICIENCY_PROOF](MARKET_EFFICIENCY_PROOF.md) |
 | **Market-efficiency researcher** | [MARKET_EFFICIENCY_PROOF](MARKET_EFFICIENCY_PROOF.md) -> [quant-methodology](quant-methodology.md) -> [JOB_EVIDENCE_PACKET](JOB_EVIDENCE_PACKET.md) -> [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md) |
 | **Operator / deployer** | [PRODUCTION_RUNBOOK](PRODUCTION_RUNBOOK.md) -> operations/data-pipeline *(private repository)* -> [LIVE_OPERATOR_RUNBOOK](LIVE_OPERATOR_RUNBOOK.md) -> [DEPLOY_RAILWAY](DEPLOY_RAILWAY.md) |
-| **Tracking reviewer** | [football sample](FOOTBALL_TRACKING.md) -> [checks and limits](FOOTBALL_TRACKING_QA.md) -> [earlier basketball audit](TRACKING.md) |
+| **Tracking reviewer** | [football sample](FOOTBALL_TRACKING.md) -> [checks and limits](FOOTBALL_TRACKING_QA.md) -> [basketball checks](BASKETBALL_TRACKING.md) -> [earlier basketball audit](TRACKING.md) |
 | **Curious how AI built it** | [BUILT_WITH_CLAUDE](BUILT_WITH_CLAUDE.md) |
-| **Want the long-form tour** | [SYSTEM_TOUR](SYSTEM_TOUR.md) (the pre-2026-09-17 README, kept whole) |
+| **Want the long-form tour** | [SYSTEM_TOUR](SYSTEM_TOUR.md) and [part 2](SYSTEM_TOUR_PART2.md) (the pre-2026-09-17 README, kept in two parts) |
 
 New to the vocabulary? Keep the [GLOSSARY](GLOSSARY.md) open in a tab (CLV, leak-free,
 walk-forward, Shin devig, Brier, Kelly, devig, parity, ...).
+
+---
+
+## Every part of the system, and the public files that show it
+
+The public repository holds the evidence, the site and the checking code. Most of the engine is private, so for several
+parts below the public file is a description or a saved result, not the code. "Private" means reviewers can ask for read access.
+Some private experiments have no public description and are not listed.
+
+| Part | Where it stands | Public files that show it | What stays private |
+|---|---|---|---|
+| **Forecasts before the game** | No model scored better than the closing price. MLB and soccer trail it; the NBA sample is too small to tell | [paper](papers/PREGAME_VS_CLOSE_2026.md), [scores and intervals](evidence/pregame/DM_RECOMPUTE_2026-09-24.md), [soccer forecasts, match by match](evidence/pregame_vs_close/README.md), [model cards](evidence/model_cards/INDEX.json), [a different set of forecasts and results, game by game, for four sports, without prices](evidence/S202_two_way_neff_2026-09-04/) | model code, training data, the NBA and MLB closing prices, game by game |
+| **Forecasts during the game** | The MLB model is behind the live market price | [paper](papers/INGAME_VS_MARKET_2026.md), [cleaned MLB comparison](evidence/harness/S541_gate_a0_rederive_2026-09-29.md), [design](LIVE_ENGINE_V2.md) | model code, price recordings |
+| **NBA player projections** | Error measured; no comparison with a market price | [evidence page](evidence/player-props.md), [model card](evidence/model_cards/nba_player_props.md) | model code and data |
+| **Tennis, WNBA, NPB and KBO forecasts** | Tennis is behind the closing price in the recorded comparison (7,374 matches). The other three rest on much less data | [comparison](MARKET_EFFICIENCY_PROOF.md), [coverage by sport](SPORTS_COVERAGE.md) | model code and data |
+| **NFL and college football games** | On the paper desk only: 4 NFL and 17 college games, 2026-10-06 to 2026-10-22. Too few for a result | [counts by day, packet section 5](JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23) | private, apart from those counts and the desk's nightly receipts |
+| **Game simulator** | Built for NBA possessions | [design](architecture/possession-simulator.md), [evidence page](evidence/possession-simulator.md) | simulator code |
+| **Signal search and its gate** | 60 signal classes tested, none shipped | [list of 60](../scripts/platformkit/eval_gate/spa_catalog_report.txt), [what that count can and cannot say](evidence/MULTIPLICITY_MEMO_2026-09-22.md), [scoring and split code](../scripts/platformkit/eval_gate/), [idea ledgers by sport](../domains/README.md) | the search loop, and the ship gate itself |
+| **Data and price capture** | Described as of July 2026 | [sources](DATA.md), [capture jobs](INGEST_PIPELINES.md), [licence of each source](evidence/LICENCE_LEDGER.md), [known defects in each corpus](evidence/CORPUS_DATA_CARDS_2026-09-22.md) | raw data and capture code |
+| **Player and team knowledge** | Descriptive; no measured forecast gain is claimed | [guide](INTELLIGENCE.md), [card atlas](ATLAS.md), [code that checks the facts](../scripts/platformkit/intel_validation/) | the 151 files of the layer |
+| **Question answering** | Refuses a question it has no source for | [rules](AI_CONSUMER_CONTRACT.md), [evidence page](evidence/answer-engine.md), [public version](https://neeljshah.github.io/court-vision/analytics/ask/) | the full server |
+| **Shared core and sport adapters** | The core is partly filled; most shared code is still outside it | [core](../kernel/), [reference](kernel/README.md), [design](PLATFORM.md) | the four adapters |
+| **Football tracking** | Runs on full broadcasts. The map had 45 of 586 sampled outfield player sightings (8%); a player's position error is not measured | [page](https://neeljshah.github.io/court-vision/soccer-tracking/), [numbers in depth](https://neeljshah.github.io/court-vision/soccer-tracking/details/), [the players](https://neeljshah.github.io/court-vision/soccer-tracking/players/), [match by match](https://neeljshah.github.io/court-vision/soccer-tracking/matches/), [write-up](FOOTBALL_TRACKING.md), [questions](FOOTBALL_TRACKING_QA.md), [sample coordinates](../webapp/public/soccer-tracking/sample_output.csv) | tracking code, networks, footage |
+| **Basketball tracking** | A new version is in development, with no full-game result. The earlier one is paused | [every check](https://neeljshah.github.io/court-vision/tracking/basketball/), [write-up](BASKETBALL_TRACKING.md), [checks one by one](BASKETBALL_TRACKING_CHECKS.md), [questions](BASKETBALL_TRACKING_QA.md), [earlier audit](TRACKING.md) | tracking code, networks, footage |
+| **Tennis and baseball tracking** | The current method has not been tried on either. In the audit of earlier tries, no game was accepted for positions | [plan by sport](https://neeljshah.github.io/court-vision/tracking/), [earlier audit](TRACKING.md) | earlier code and footage |
+| **American football tracking** | Earlier tries only; the field could not be placed in the frames tried | [earlier audit](TRACKING.md), [yard-number report](evidence/tracking/FOOTBALL_WAVE6H_OCR_REPORT.md) | earlier code and footage |
+| **The site** | Static pages, built from files in this repository | [source](../webapp/), [page-by-page map](ANALYTICS_SITE.md), [build workflow](../.github/workflows/deploy-demo.yml), [site checks](../.github/workflows/webapp-qa.yml) | the live dashboard it grew from |
+| **Evidence records** | One row can be recomputed here; the others need private data | [claim index](../EVIDENCE.md), [evidence packet](JOB_EVIDENCE_PACKET.md), [evidence pages](evidence/README.md), [withdrawn figures](evidence/retraction-story.md), [recompute command](../scripts/platformkit/eval_gate/verify_public.py), [saved-result checks](../REPRODUCE.md) | inputs of the other rows |
+| **Paper desk** | Paper only. No verdict in the published window, 2026-10-06 to 2026-10-22 | [record](JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23), [nightly receipts](evidence/forward/nights/), [nights it missed](evidence/DESK_UPTIME_2026-10-20.md), [order and fee code](../scripts/platformkit/execution/), [conditions before any real order](GO_LIVE_GATES.md) | desk runner, price recordings |
+| **Build pipeline** | AI agents write most of the code; I direct them and decide what ships | [how it works](BUILT_WITH_CLAUDE.md), [evidence page](evidence/agent-fleet-direction.md), [claims check](../scripts/platformkit/eval_gate/claim_consistency.py), [guard on what goes public](../scripts/hooks/prepush_guard.py) | agent prompts and work logs |
+| **Running it unattended** | Described; whether it runs now is not checked here | [background jobs](DAEMONS.md), [evidence page](evidence/operations-reliability.md), [API](API.md) | service code |
 
 ---
 
@@ -47,7 +78,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 | **1. DATA** | Keyless, leak-free, as-of-stamped ingest across four sports (ESPN, MLB StatsAPI, Sackmann, football-data) + prediction markets (Kalshi, Polymarket) + DFS prop feeds (Underdog, PrizePicks, FanDuel, DraftKings) | [DATA](DATA.md) - [data_schema](data_schema.md) - operations/data-pipeline *(private repository)* |
 | **2. SIGNALS** | Leak-safe per-entity features + priors: team ratings (Elo / EW-Poisson / serve-hold), per-player per-exposure rates, ~190-feature NBA prop stack, 48 private atlas-section builders (30 player, 18 team), playstyle archetypes | [signal-inventory](signal-inventory.md) - [models/feature-inventory](models/feature-inventory.md) - [INTELLIGENCE](INTELLIGENCE.md) - [PLAYER_INTELLIGENCE](PLAYER_INTELLIGENCE.md) |
 | **3. MODELS** | One calibrated win-probability per sport (the anchor) + per-player count distributions (Poisson / Negative-Binomial, dispersion-calibrated) | [ML_MODELS](ML_MODELS.md) - [models/model-registry](models/model-registry.md) - [models/calibration](models/calibration.md) |
-| **4. ENGINES** | JointDistribution (coherent score matrix) + possession Monte-Carlo sim (emergent teammate correlation) + the live repricer (conditions on realized state) | [architecture/possession-simulator](architecture/possession-simulator.md) - [LIVE_ENGINE_V2](LIVE_ENGINE_V2.md) |
+| **4. ENGINES** | JointDistribution (coherent score matrix) + possession Monte-Carlo sim (emergent teammate correlation) + the live repricer (conditions on realized state) | [architecture/possession-simulator](architecture/possession-simulator.md) ([joint probabilities](architecture/possession-simulator-joint.md)) - [LIVE_ENGINE_V2](LIVE_ENGINE_V2.md) |
 | **5. PREDICTIONS** | One seam -> the full market surface (ML / totals / spreads / 1X2 / BTTS / correct-score / prop ladders / SGP), pregame and in-game | [PREDICTOR_PLATFORM](PREDICTOR_PLATFORM.md) - [PREDICTOR_QUICKSTART](PREDICTOR_QUICKSTART.md) |
 | **6. EXECUTION** | Line-shopping across books -> Shin-devig -> EV -> tier floors (A/B/C) -> CLV-flat-unit + capped quarter-Kelly, units only, never $; below floor = no bet; paper-only | [EXECUTION_GUIDE](EXECUTION_GUIDE.md) - [BETTING](BETTING.md) - [architecture/execution-engine](architecture/execution-engine.md) - [risk-framework](risk-framework.md) - [decisions](decisions.md) |
 | **7. SELF-IMPROVE** | Autonomous discovery -> 5-gate ratchet -> reject-ledger -> recalibration, replication-gated, versioned artifacts + auto-rollback | [BUILT_WITH_CLAUDE](BUILT_WITH_CLAUDE.md) |
@@ -58,6 +89,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 
 ### Front door / orientation
 - **[CourtVision site](https://neeljshah.github.io/court-vision/)** -- **the live product**: the calibration scoreboard, paper desk record, research, evidence and Ask Scout in one site; 77 measurement modules and 1,549 atlas cards (1,462 of them for entities), with artifact paths on the measurement pages ([site guide](ANALYTICS_SITE.md))
+- Site pages added 2026-12-30: [questions a reviewer asks](https://neeljshah.github.io/court-vision/faq/), [check a result yourself](https://neeljshah.github.io/court-vision/verify/) and [what changed, release by release](https://neeljshah.github.io/court-vision/changelog/)
 - [INDEX](INDEX.md) -- this documentation map
 - [docs/README](README.md) -- the shorter landing page GitHub shows for the docs directory
 - [README](../README.md) -- the funnel narrative end-to-end with honest numbers
@@ -68,8 +100,8 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [VISION](../VISION.md) -- the long-form thesis: what it is, what it is not
 - [CLAUDE](../CLAUDE.md) / [AGENTS](../AGENTS.md) -- agent-onboarding (how an AI picks up the repo cold)
 - [PROJECT_INDEX](PROJECT_INDEX.md) -- the older role-based doc hub (this INDEX supersedes it)
-- [repository_structure](repository_structure.md) -- historical target structure notes and canonical-path guidance
-- [ROADMAP](ROADMAP.md) -- what comes next, with the result that would end each item; the old phase log in short
+- [repository_structure](repository_structure.md) -- what the public repository holds today, then the March 2026 plan; [the redundancies listed then](repository_structure_redundancies.md)
+- [ROADMAP](ROADMAP.md) -- the development roadmap, with the phase log of the earlier work
 - [SYSTEM_OVERVIEW](SYSTEM_OVERVIEW.md) -- one-screen system summary
 - [GLOSSARY](GLOSSARY.md) -- every term defined once
 - [CHANGELOG](../CHANGELOG.md) -- version history
@@ -78,7 +110,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [AI_CONSUMER_CONTRACT](AI_CONSUMER_CONTRACT.md) -- binding answer-envelope and refusal contract for LLM clients
 - [ANALYTICS_CONTRACT](ANALYTICS_CONTRACT.md) -- binding verification contract for the analytics layer
 - [JOB_EVIDENCE_PACKET](JOB_EVIDENCE_PACKET.md) -- **the single truth-source**: every number's proof + the do-not-claim list
-- [HONESTY_SYSTEM](HONESTY_SYSTEM.md) -- the discipline stack itself: lint -> gates -> independent validators -> preregistration -> retraction list -> ops detectors -> git guards, with a worked REJECT
+- [HONESTY_SYSTEM](HONESTY_SYSTEM.md) -- the discipline stack itself: lint -> gates -> independent validators -> preregistration -> retraction list -> ops detectors -> git guards, with a worked REJECT; [one rejected model, and what the checks cost](HONESTY_SYSTEM_EXAMPLE.md)
 - [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md) -- open gaps, unproven claims, honest nulls
 - [PROOFS](PROOFS.md) -- the proof index: each claim -> its leak-free proof module (most need private inputs)
 - [MARKET_EFFICIENCY_PROOF](MARKET_EFFICIENCY_PROOF.md) -- held-out pregame forecasts against the close: the NBA moneyline gap is not resolved (372 games, underpowered), MLB moneyline and soccer over/under 2.5 trail
@@ -122,20 +154,28 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [evidence/true-intelligence](evidence/true-intelligence.md) -- the counterfactual/context/microstructure/claim-scoreboard/cross-sport wave: what-if, why, when, who-grades-the-graders, with not_buildable verdicts shown beside the wins (July 11, 2026 scoreboard of 259 families: 121 verified, 134 null or worse, 4 provisional)
 - [evidence/analytical-depth](evidence/analytical-depth.md) -- the July 2026 recorded-analytics inventory as evidence: 23 modules, the claims-corpus generated-vs-validated split, the Statcast base, tick microstructure, fail-closed QA coverage
 
+### Method and data memos (dated records)
+- [evidence/CORPUS_DATA_CARDS_2026-09-22](evidence/CORPUS_DATA_CARDS_2026-09-22.md) -- one card per data set, and the known defects in each
+- [evidence/POWER_PAGE_2026-09-22](evidence/POWER_PAGE_2026-09-22.md) -- the smallest gap each market comparison could have detected
+- [evidence/MULTIPLICITY_MEMO_2026-09-22](evidence/MULTIPLICITY_MEMO_2026-09-22.md) -- what 0 of 60 signal classes means, and why the 60 cannot be tested as one family
+- [evidence/REPRODUCE_AUDIT_2026-10-20](evidence/REPRODUCE_AUDIT_2026-10-20.md) -- every published command run on a fresh clone: what ran, what failed, what needs private inputs
+- [evidence/LICENCE_LEDGER](evidence/LICENCE_LEDGER.md) -- the licence reading of each data source
+- [evidence/RESULTS_LEDGER_SYSTEM](evidence/RESULTS_LEDGER_SYSTEM.md) -- the running log of landed results, written in internal shorthand
+
 ### Product / platform
 - [PREDICTOR_PLATFORM](PREDICTOR_PLATFORM.md) -- full product: thesis, scorecards, architecture
 - [PREDICTOR_QUICKSTART](PREDICTOR_QUICKSTART.md) / PREDICTIONS_QUICKSTART *(private repository)* -- how a prediction is run (private tree)
-- [PLATFORM](PLATFORM.md) -- kernel + adapter multi-sport architecture
+- [PLATFORM](PLATFORM.md) -- kernel + adapter multi-sport architecture; [modules, build program and data census](PLATFORM_MODULES.md)
 - [PLATFORM_TOOLING](PLATFORM_TOOLING.md) -- the platformkit CLI + proof-module surface
 - [PLATFORM_HARNESS](PLATFORM_HARNESS.md) -- the platformkit build/test/gate harness underneath the CLI
 - [PRODUCT_ONE_PAGER](PRODUCT_ONE_PAGER.md) -- one-page pitch
-- [DEMO](DEMO.md) -- deterministic walkthrough (environment, CLIs, API, CV)
+- [DEMO](DEMO.md) -- deterministic walkthrough (environment, CLIs, API, CV); [part 2: the older NBA application and video pipeline](DEMO_NBA_LINEAGE.md)
 - [PRODUCT_DEMO](PRODUCT_DEMO.md) -- the 15-minute path: system health, prediction, oracle receipt, composed board, honesty ledgers
 - [PUBLIC_EVIDENCE](PUBLIC_EVIDENCE.md) -- short summary: headline numbers and their checks
 - [HIRE_PACKAGE](HIRE_PACKAGE.md) / [SELL-READINESS](SELL-READINESS.md) -- portfolio framing
 
 ### Methodology / validation
-- [quant-methodology](quant-methodology.md) -- walk-forward CV, leak guards, multi-corpus gate
+- [quant-methodology](quant-methodology.md) -- walk-forward CV, leak guards, multi-corpus gate; [validation toolkit and gate rules](quant-methodology-gates.md)
 - [backtest-methodology](backtest-methodology.md) -- leak-free backtest construction
 - [research/validation-methodology](research/validation-methodology.md) -- CLV-over-ROI doctrine, null discipline
 - [risk-framework](risk-framework.md) -- decision-layer guardrails (kill-switch, drawdown)
@@ -149,43 +189,43 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [architecture](architecture.md) -- alternate architecture narrative
 
 ### Models & signals
-- [ML_MODELS](ML_MODELS.md) -- measured metrics (Brier / MAE / ECE) per sport + model
+- [ML_MODELS](ML_MODELS.md) -- measured metrics (Brier / MAE / ECE) per sport + model; [inventory, file by file](ML_MODELS_INVENTORY.md); [how the two main NBA models work](ML_MODELS_DEEP_DIVE.md)
 - [models/model-registry](models/model-registry.md) -- artifact inventory
 - [models/calibration](models/calibration.md) -- Platt / isotonic / temperature / Shin devig
 - [models/feature-inventory](models/feature-inventory.md) -- ~190 enumerated columns, with walk-forward verdicts per candidate block (not per feature)
 - [signal-inventory](signal-inventory.md) -- atlas sections (48 private builders) + trained-signal catalog
-- [INTELLIGENCE](INTELLIGENCE.md) -- guide to the private 151-file intelligence layer; it catalogs an early subset
+- [INTELLIGENCE](INTELLIGENCE.md) -- guide to the private 151-file intelligence layer; it catalogs an early subset; [file-by-file inventory and the claim query layer](INTELLIGENCE_INVENTORY.md)
 - [PLAYER_INTELLIGENCE](PLAYER_INTELLIGENCE.md) -- per-player dossier showcase
-- [MEMORY_GRAPH](MEMORY_GRAPH.md) -- the knowledge-graph structure
+- [MEMORY_GRAPH](MEMORY_GRAPH.md) -- the knowledge-graph structure; [code and folder layout](MEMORY_GRAPH_LAYOUT.md)
 
 ### Execution / betting
-- [EXECUTION_GUIDE](EXECUTION_GUIDE.md) -- predictions -> sized bets (Kelly, CLV, gates)
-- [BETTING](BETTING.md) -- line-shopping, arb, EV, CLV ledger, paper loop
-- [decisions](decisions.md) -- decision-engine logic, tier floors, no-bet policy
+- [EXECUTION_GUIDE](EXECUTION_GUIDE.md) -- from a prediction to a paper bet; [the older video reprocessing guide](EXECUTION_GUIDE_REPROCESSING.md) is separate
+- [BETTING](BETTING.md) -- line-shopping, arb, EV, CLV ledger, paper loop; [part 2: prices, a worked example and closing line value](BETTING_PRICES_AND_CLV.md)
+- [decisions](decisions.md) -- decision-engine logic, tier floors, no-bet policy; [execution logic](decisions-execution.md)
 - [label_strategy](label_strategy.md) -- prop labeling (reliable / thin / reject), CLV tiering
 - [live calibration scoreboard](https://neeljshah.github.io/court-vision/) -- model against the devigged close, with intervals and receipts ([EVIDENCE.md](../EVIDENCE.md) section A)
-- [scoreboard](scoreboard.md) -- short pointer page to the live scoreboard (the unused weekly template was removed)
-- [PAPER_TRADING_STACK](PAPER_TRADING_STACK.md) -- the paper-trading ledger + fill-sim + analytics stack (never real money)
+- [scoreboard](scoreboard.md) -- the main results in four short tables, each with its source
+- [PAPER_TRADING_STACK](PAPER_TRADING_STACK.md) -- the paper-trading ledger + fill-sim + analytics stack (never real money); [the paper desk, 6 to 22 October 2026: what ran and what it showed](PAPER_DESK_RECORD.md)
 
 ### Live / in-game
 - [IN_GAME_SHOWCASE](IN_GAME_SHOWCASE.md) -- honest pregame and in-game model evidence and limitations
-- [LIVE_ENGINE_V2](LIVE_ENGINE_V2.md) -- in-game repricer architecture
+- [LIVE_ENGINE_V2](LIVE_ENGINE_V2.md) -- in-game repricer architecture; [troubleshooting, tests and files](LIVE_ENGINE_V2_REFERENCE.md)
 - [LIVE_ENGINE_V2_WEB](LIVE_ENGINE_V2_WEB.md) -- web surface for live predictions
-- [LIVE_OPERATOR_RUNBOOK](LIVE_OPERATOR_RUNBOOK.md) / [operator_runbook](operator_runbook.md) -- live ops
+- [LIVE_OPERATOR_RUNBOOK](LIVE_OPERATOR_RUNBOOK.md) / [operator_runbook](operator_runbook.md) -- live ops; [incidents and tool list](operator_runbook_incidents.md)
 
 ### Data & outputs
 - [DATA](DATA.md) -- sources, schemas, freshness
 - [DATA_OUTPUTS](DATA_OUTPUTS.md) -- parquet snapshots, feature store, artifacts
-- [data_schema](data_schema.md) -- parquet / feature-store schemas
+- [data_schema](data_schema.md) -- parquet / feature-store schemas; [video files, database, other sports and live feeds](data_schema_platform.md)
 - [DATA_DEPTH](DATA_DEPTH.md) -- the per-sport data census, the census->diff->factory loop, and the NBA lineup-reconstruction keystone
 - [INGEST_PIPELINES](INGEST_PIPELINES.md) -- per-source ingest jobs, cadence, and keyless-capture recipes
-- [SPORTS_COVERAGE](SPORTS_COVERAGE.md) -- per-sport matrix: data on disk, cadences, VERIFIED claims, vs-close verdict, biggest gap
+- [SPORTS_COVERAGE](SPORTS_COVERAGE.md) -- per-sport matrix: data on disk, cadences, VERIFIED claims, vs-close verdict, biggest gap; [American football, WNBA, NPB and KBO](SPORTS_COVERAGE_OTHER.md)
 
 ### Serving / API / front-end
 - [API](API.md) -- the FastAPI surface (endpoints, contracts)
 - [ASK_SURFACES](ASK_SURFACES.md) -- the question-answering layer: ask() families, composers, trait profiles (VERIFIED claims only, honest UNANSWERABLE), and paper analytics, which reads a separate ledger
 - [MCP_QUICKSTART](MCP_QUICKSTART.md) -- connect the fail-closed MCP server (private distribution) to Claude Code / Desktop; what works without the data lake and what returns NO_DATA
-- [MCP_TOOLS](MCP_TOOLS.md) -- per-tool reference for the 9 MCP tools + the envelope contract (ok / no_data / not_supported / refused)
+- [MCP_TOOLS](MCP_TOOLS.md) -- per-tool reference for the MCP tools (9 main, 5 read-only extras) + the envelope contract (ok / no_data / not_supported / refused); [similar players, matchups, win probability, injuries](MCP_TOOLS_MATCHUPS.md); [receipts, maintenance, health](MCP_TOOLS_SYSTEM.md)
 - [MCP_SERVER](MCP_SERVER.md) -- MCP server overview, entry point, and client setup
 - [FRONTEND_OVERVIEW](FRONTEND_OVERVIEW.md) -- the dashboard surfaces
 
@@ -199,6 +239,8 @@ reprice. Follow the links to go as deep as you want at any stage.
 ### Tracking: current football work and the earlier basketball pipeline
 - [Football tracking page](https://neeljshah.github.io/court-vision/soccer-tracking/) and [write-up](FOOTBALL_TRACKING.md) -- football broadcast tracking work sample: how it works, spot checks, limits (first published 2026-12-14; text updated 2026-12-29)
 - [FOOTBALL_TRACKING_QA](FOOTBALL_TRACKING_QA.md) -- football tracking questions and answers: checks, failures, what carries to a new match (first published 2026-12-14; text updated 2026-12-29)
+- Three more football pages: [the numbers in depth](https://neeljshah.github.io/court-vision/soccer-tracking/details/), [the players](https://neeljshah.github.io/court-vision/soccer-tracking/players/) (both line-ups of five matches, player by player) and [match by match](https://neeljshah.github.io/court-vision/soccer-tracking/matches/) (each broadcast, minute by minute); the last two added 2026-12-30
+- [Basketball tracking page](https://neeljshah.github.io/court-vision/tracking/basketball/), [write-up](BASKETBALL_TRACKING.md), [checks one by one](BASKETBALL_TRACKING_CHECKS.md) and [questions](BASKETBALL_TRACKING_QA.md) -- the new basketball version, in development: each check, passed or failed
 - [TRACKING](TRACKING.md) -- the frozen September 2026 audit of the earlier generation: multi-sport tracking status, coordinate contract, demo evidence (2026-09-01)
 - [CV_TRACKING](CV_TRACKING.md) -- the earlier basketball broadcast-video CV pipeline internals (paused since 2026-09-17)
 - [tracking_pipeline](tracking_pipeline.md) -- the tracking orchestrator
@@ -207,10 +249,11 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [BUILT_WITH_CLAUDE](BUILT_WITH_CLAUDE.md) -- the Opus-orchestrator / Sonnet-executor pipeline in depth
 
 ### Guides and references
-- [guide/README](guide/README.md) -- the system end to end, in eleven short chapters
+- [guide/README](guide/README.md) -- the system end to end, in eleven short chapters: [overview](guide/00_OVERVIEW.md), [architecture](guide/01_ARCHITECTURE.md), [what the AI does](guide/02_WHAT_THE_AI_DOES.md), [predictions](guide/03_PREDICTIONS.md), [paper trading](guide/04_PAPER_TRADING.md), [execution and lines](guide/05_EXECUTION_AND_LINES.md), [how it gets better](guide/06_HOW_IT_GETS_BETTER.md), [run and monitor](guide/07_RUN_AND_MONITOR.md), [live stack](guide/08_LIVE_STACK_INDEPENDENCE.md), [data and signals](guide/09_DATA_AND_SIGNALS.md), [honest limits](guide/10_HONEST_LIMITS.md). Five chapters continue on a second page: [01b](guide/01b_SERVING_AND_STACK.md), [02b](guide/02b_SIMULATION_AND_LIVE.md), [04b](guide/04b_PAGES_AND_FILES.md), [05b](guide/05b_SIZING_AND_GATES.md), [07b](guide/07b_SERVING_AND_FILES.md)
 - [kernel/README](kernel/README.md) - [platformkit/README](platformkit/README.md) - [domains/README](domains/README.md) - [models/README](models/README.md) -- per-subsystem references
+- Folder READMEs beside the code (added 2026-12-30): [kernel](../kernel/README.md), [analytics_showcase](../scripts/platformkit/analytics_showcase/README.md), [benchmarks](../scripts/platformkit/benchmarks/README.md), [execution](../scripts/platformkit/execution/README.md), [intel_validation](../scripts/platformkit/intel_validation/README.md)
 - [kernel/module-reference](kernel/module-reference.md) - [models/calibration-and-validation](models/calibration-and-validation.md) - [models/possession-simulators](models/possession-simulators.md) - [models/pregame-props](models/pregame-props.md) - [models/signal-factory-and-ratings](models/signal-factory-and-ratings.md) -- the longer pages behind them
-- [analytics/README](analytics/README.md) / [analytics/ANSWER_RULES](analytics/ANSWER_RULES.md) -- the analytics answer rules, sport by sport
+- [analytics/README](analytics/README.md) / [analytics/ANSWER_RULES](analytics/ANSWER_RULES.md) -- the analytics answer rules, sport by sport: [NBA](analytics/nba.md), [MLB](analytics/mlb.md), [soccer](analytics/soccer.md), [tennis](analytics/tennis.md), [WNBA](analytics/wnba.md)
 - [SECURITY](../SECURITY.md) -- how to report a vulnerability
 
 ### Research
@@ -219,7 +262,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [papers/INPLAY_LATENCY_2026](papers/INPLAY_LATENCY_2026.md) -- a latency readout from committed ledgers
 - [evidence/DESK_UPTIME_2026-10-20](evidence/DESK_UPTIME_2026-10-20.md) -- how many scheduled nights the paper desk scored, from tracked receipts only
 - [research/validation-methodology](research/validation-methodology.md) -- the CLV-over-ROI validation doctrine
-- [experiments](experiments.md) -- historical model-experiment log
+- [experiments](experiments.md) -- historical model-experiment log; [shot and matchup models](experiments-shots-matchups.md)
 - [improvements](improvements.md) -- historical CV/tracking improvement log
 
 *(Other internal research -- competitive landscape, market microstructure, edge taxonomy, the organization-sprint and betting-product folders -- is kept LOCAL-ONLY and gitignored, so it is intentionally not linked from this public index.)*

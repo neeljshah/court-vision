@@ -1,9 +1,11 @@
-# The Honesty System -- how this system is prevented from lying to itself
+# The Honesty System -- how claims are checked before they are published
+
+> **Status:** current description, checked 2026-12-30. The rejected-model example and the costs are in [HONESTY_SYSTEM_EXAMPLE.md](HONESTY_SYSTEM_EXAMPLE.md).
 
 > **Funnel position:** cuts across every stage. The discipline described here is what makes the
 > DATA -> SIGNALS -> MODELS -> ENGINES -> PREDICTIONS -> EXECUTION -> SELF-IMPROVE funnel
-> (see [INDEX.md](INDEX.md)) trustworthy end to end. Honesty rail: this doc claims no edge -- it
-> documents the machinery that stops an edge claim from surviving unproven. Truth-source for any
+> (see [INDEX.md](INDEX.md)) easier to trust. It lowers the risk of a wrong number and does not remove it:
+> several figures passed these checks and were withdrawn later. Truth-source for any
 > number: [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).
 >
 > **Scope note (2026-12-22).** This page describes the whole system. Much of the code it names is in the
@@ -12,6 +14,23 @@
 > [claim_consistency.py](../scripts/platformkit/eval_gate/claim_consistency.py), which scans the Markdown
 > pages, and [check-analytics-copy.mjs](../webapp/scripts/check-analytics-copy.mjs), which scans the
 > analytics site's source and published data.
+
+**On this page:** [Checks you can run on a public clone](#checks-you-can-run-on-a-public-clone) - [Why this exists](#why-this-exists) - [The layers, in the order a claim passes through them](#the-layers-in-the-order-a-claim-passes-through-them) - [A claim dying honestly: CQR prop intervals (2026-06-26)](#a-claim-dying-honestly-cqr-prop-intervals-2026-06-26) - [What it costs](#what-it-costs)
+
+## Checks you can run on a public clone
+
+The first two need Python with NumPy, the third also pandas and matplotlib, and the last one Node. Run them from the
+repository root.
+
+| Question | Command | What a good result looks like |
+|---|---|---|
+| Does a published result still come out of its data? | `python -m scripts.platformkit.eval_gate.verify_public` | `VERIFY: 1 recomputed and equal, 5 not recomputable, 0 different` |
+| Do the figures on the pages agree with one list? | `python -m scripts.platformkit.eval_gate.claim_consistency` | `0 finding(s)` |
+| Do the saved results pass their own checks? | `python scripts/platformkit/analytics_showcase/check_all.py` | `fail 0` |
+| Does the site text avoid withdrawn figures? | `node webapp/scripts/check-analytics-copy.mjs` | exits without an error |
+
+The first command scores saved forecasts again; it does not rebuild them. More on what a
+green result does and does not mean is in [REPRODUCE.md](../REPRODUCE.md).
 
 ## Why this exists
 
@@ -51,7 +70,7 @@ checking, cheapest and most mechanical first, most expensive and most judgment-h
                                    GIT GUARDS (wrap the whole loop)
 ```
 
-A claim that survives every layer is VERIFIED and can appear in a public doc. A claim that dies
+A claim that passes every layer can appear in a public doc. A claim that dies
 at any layer is a REJECT, DEFER, or STUCK -- and the graveyard remembers it so nobody re-derives
 the same false positive next week.
 
@@ -66,7 +85,7 @@ tabled above) appearing *outside* an explicit retraction-context line (the line 
 keyword like `retracted`, `artifact`, `do-not-claim`, `superseded`, `quarantine`), and a short list
 of edge-claim phrases -- unqualified assertions of profitability or of beating the market -- which
 are always flagged, no exemption, since there is no honest context in which this codebase should
-say one of those out loud. Exit code 1 on any hit -- this is what keeps this very document honest:
+say one of those out loud. Exit code 1 on any hit -- this document is scanned too:
 a listed retracted figure would trip the lint if it appeared without the
 retraction-keyword sentence around it.
 
@@ -101,7 +120,7 @@ criteria (a-g), each a pure function over a channel's paper rows, each independe
 - **(c) CLV beats the fee hurdle** -- mean CLV exceeds `breakeven_edge_prob`'s cost hurdle with a
   95% CI that excludes zero, in both halves.
 - **(d) after-cost units positive** -- same both-halves requirement, after transaction costs.
-- **(e) segment + channel trust** -- both a segment-trust file (m26) marks the channel TRUSTED
+- **(e) segment + channel trust** -- both a segment-trust file marks the channel TRUSTED
   *and* a real per-channel computation (`greenlight_trust_honesty.channel_trust_status`) returns
   GREEN across five independently-fail-closed sub-checks (settled-N/coverage, CLV-CI sign, a
   same-venue reconciler verdict, adverse-segment scan, and -- for in-game channels -- an in-game
@@ -171,7 +190,7 @@ autonomous discovery loop: each template (`universe`, `corpus`, `bars`, `k_ledge
 `planted_null`, `max_candidates_per_cycle`, ...) carries its own `prereg_sha`, a sha256 over the
 canonical JSON (sorted keys, minus the sha field itself). The daemon **only ever reads and
 verifies** this pin -- it never writes one. A mismatch is fail-closed: `PREREG_TAMPER`, and the
-family is refused outright. Registering a *new* template class is a human/Fable action, not
+family is refused outright. Registering a *new* template class is a separate, deliberate step, not
 something the loop can do to itself mid-run. This closes the most tempting failure mode in any
 self-improving system: quietly loosening the bar after seeing that the original bar wasn't
 clearing.
@@ -185,8 +204,7 @@ silently accepting a moved goalpost.
 
 Underneath all of the above sits the base discipline every claim in this system must clear before
 it is even eligible for a greenlight: walk-forward cross-validation with assertion-level leak
-guards, truncation-invariance testing (a result must hold whether the corpus is cut early or run
-to completion -- this is exactly what caught the retracted full-season spread/total edge above),
+guards, truncation-invariance testing (a value at one moment must not change when later events are added; the saved test makes one mid-game cut of one game),
 and a requirement for >=2 independent corpora before a single-fold lift is trusted at all. This
 machinery is sport-blind (`kernel/validation/proof_metrics.py`, the conformance and parity-matrix
 mechanisms) and is described in architectural depth in [PLATFORM.md](PLATFORM.md)'s kernel/adapter
@@ -250,58 +268,13 @@ context window currently believes about the task.
 
 ## A claim dying honestly: CQR prop intervals (2026-06-26)
 
-A concrete worked example, picked because it shipped a REJECT cleanly and is a good illustration
-of "the rigor IS the product." Commit `a642eac5` (`domains/basketball_nba: CQR prop intervals ->
-HONEST REJECT 7/7 stats`) built a Conformalized Quantile Regression gate (Romano et al. 2019) for
-NBA prop intervals: leak-free walk-forward, a chronological 50/25/25 train/calibration/test split,
-LightGBM quantile heads at `alpha/2` and `1-alpha/2`, conformity scores computed on the held-out
-calibration slice, and an adaptive-width band applied on the untouched test slice -- compared
-against the incumbent constant-width split-conformal band already in production.
-
-The ship gate required three things simultaneously: interval coverage closer to the 90% nominal
-target than the incumbent, pinball loss no worse than the incumbent, and a planted-null check
-(shuffled features) showing real-signal collapse. On 356k real out-of-fold rows across all 7 prop
-stats (`ast pts reb fg3m stl blk tov`, n_test=11,896 each), CQR won on pinball loss and interval
-width -- genuinely sharper bands, on every single stat. But it over-covered the 90% nominal target
-(91-96% actual coverage) while the incumbent constant-width band sat closer to nominal (88-91%),
-failing the gate's strict proximity check; the planted-null inflation ratio also came in below the
-1.5x bar the gate required. Honest verdict: `SHIP=0 REJECT=7`. The existing constant-width band
-ships unchanged; the module lands as a default-off measurement script with a reusable template for
-the next conformal-interval attempt, not wired into pricing.
-
-What makes this the right worked example: a genuinely sharper model, measured honestly, still
-failed the calibration bar it was held to -- and the system reported that plainly instead of
-quietly relaxing the proximity check to let a "better" number through.
+A sharper model that still failed its test: [the full story](HONESTY_SYSTEM_EXAMPLE.md#a-claim-dying-honestly-cqr-prop-intervals-2026-06-26).
 
 ---
 
 ## What it costs
 
-Being this honest is not free, and pretending otherwise would itself be a small dishonesty. The
-concrete costs:
-
-- **Most signals tried die.** The reject ledger exists because REJECT is the modal outcome of a
-  leak-free gate, not the exception -- most hypothesized edges are, correctly, market-efficiency
-  noise once you check them properly.
-- **A sharper model can still lose the gate.** The CQR example above is the general case, not an
-  edge case: "better on the metric I optimized for" and "clears every independently-checked bar"
-  are different claims, and only the second one ships.
-- **Real numbers are reported even when they are unflattering.** [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)
-  documents an unpatched, measurable, publicly-surfaced bug (`sim_win_prob` polarity inversion)
-  precisely because the alternative -- staying quiet about a known issue until it is convenient to
-  fix -- is the same failure mode this whole stack exists to prevent.
-- **A STUCK daemon is surfaced, not hidden.** The honest behavior for a settler that stops
-  settling is to say so loudly (STUCK status, an ops alert), not to keep reporting a clean `OK`
-  because nothing crashed.
-- **Preregistration means a bar can be missed on the first real try.** A sha-pinned template that
-  turns out to be too strict cannot be quietly loosened after seeing the result; it has to be
-  re-registered as a new, honestly-labeled template, with the old one's history intact.
-
-That IS the feature. A prediction system whose validation harness only ever confirms what it
-already believed is not rigorous, it is decorative. The discipline stack above is what makes a
-REJECT, a STUCK, or a retraction a normal, expected, load-bearing part of how this system works --
-not an embarrassment to be edited out of the record.
-
+Most ideas die, and unflattering numbers get published: [the list](HONESTY_SYSTEM_EXAMPLE.md#what-it-costs).
 
 ---
 <!-- nav-footer -->
