@@ -105,6 +105,27 @@ Raised ceilings:
   count on first paint rather than "loading" and "not stated". The extra bytes are the 29-fill trail,
   present once as the rendered rows and once as the client page's props; JS and CSS are unchanged.
 
+- 2026-12-30, seven ceilings, measured in `webapp QA` run 52664487648 on public tip ae9595b8e (gzip bytes; rule: measured
+  + 10% with at least 2 KB of headroom, rounded up to the KB). The run failed on these seven and on nothing else; its
+  accessibility report showed 0 serious or critical rows on the ten gated pages.
+
+  | page | what | measured | old ceiling | new ceiling |
+  |---|---|---:|---:|---:|
+  | `/` | HTML | 25020 | 21504 | 27648 |
+  | `/analytics/` | CSS | 9148 | 8192 | 11264 |
+  | `/analytics/` | HTML | 9776 | 6144 | 12288 |
+  | `/analytics/calibration/` | CSS | 15170 | 14336 | 17408 |
+  | `/analytics/calibration/` | HTML | 37050 | 33792 | 40960 |
+  | `/analytics/state-reliability/` | CSS | 13055 | 12288 | 15360 |
+  | `/analytics/m/agent_fleet_history/` | CSS | 10517 | 10240 | 13312 |
+
+  What the bytes buy: the home page now renders the three results as verdict rows with their sample sizes, the forward
+  record block and a short tour; the analytics index describes every page in one sentence, grouped by the question it
+  answers (it was a bare list); the calibration page gained a guide to reading the comparison, the share of drawn
+  matches and plain-word verdict rows. The CSS growth is one shared style sheet for the answer block at the top of a
+  page (`components/charts/page-answer.css`, 35 lines), 13 lines in `app/globals.css`, the shell's menu rules and 27
+  lines in `calibration.css`. JS ceilings are unchanged.
+
 ## Re-measuring locally
 
 ```
