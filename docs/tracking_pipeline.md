@@ -17,12 +17,15 @@
 This pipeline outputs court coordinates, identities, and events from broadcast
 video on one consumer GPU, at an estimated ~$0.48 per game in compute (about 6 hours at $0.08 an hour; not re-measured; [CV_TRACKING](CV_TRACKING.md)). The downstream spatial
 features it produces were wired into the prop models and have shown **no measured gain**
-([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)). No court position was checked against labelled truth, and no
+([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)). What more video would have added is unknown. No court position was checked against labelled truth, and no
 standard tracking score (MOTA, IDF1) exists. A frozen audit accepted no game as
 evidence of coordinate quality ([CV_TRACKING.md](CV_TRACKING.md)). The active appearance model is the
-**colour histogram**, not a network trained for basketball.
+**colour histogram**, not a network trained for basketball; the second choice, OSNet, had general ImageNet weights. A row
+describes a tracker slot, which can move from one person to another.
 
 ## Entry Points
+
+The commands of the time. The first script is now `scripts/run_clip.py` in the private repository; `run.py` no longer exists.
 
 ```bash
 # Single clip — full pipeline (tracking → enrichment → features → analytics)
@@ -98,7 +101,7 @@ Frame (BGR numpy array)
    Cost matrix (N_detections × N_tracks):
      cost[i,j] = (1 - IoU(det_i, track_j)) × 0.75
                + appearance_distance(det_i, track_j) × 0.25
-   scipy.optimize.linear_sum_assignment → globally optimal matching
+   scipy.optimize.linear_sum_assignment → lowest-total-cost matching for that frame
 
 6. Track update
    Matched: update Kalman state, update HSV appearance embedding (EMA α=0.7)
@@ -170,15 +173,15 @@ Cache: raw API responses saved to `data/nba/` — not re-fetched on subsequent r
 | `game_id` | str | NBA game identifier |
 | `frame` | int | Video frame number |
 | `timestamp` | float | Seconds from video start |
-| `player_id` | int | 0–9 players, 10=referee |
+| `player_id` | int | tracker slot: 0–9 for players, 10 for the referee; not a confirmed identity |
 | `team_id` | int | 0=team A, 1=team B, 2=referee |
 | `x_position` | float | 2D court X coordinate |
 | `y_position` | float | 2D court Y coordinate |
-| `speed` | float | court-map pixels per frame |
+| `speed` | float | court-map pixels per frame; a real speed only where the court map is right |
 | `acceleration` | float | Speed delta from last frame |
 | `ball_possession` | bool | Player holds ball this frame |
 | `event` | str | shot / pass / dribble / none |
-| `team_spacing` | float | Convex hull area of 5-man unit |
+| `team_spacing` | float | Convex hull area of the slots labelled with that team |
 | `possession_id` | int | Which possession this frame belongs to |
 | `confidence` | float | Track confidence (1.0 → 0.0 as track ages) |
 

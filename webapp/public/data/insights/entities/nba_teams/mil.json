@@ -2,13 +2,13 @@
   "slug": "mil",
   "pack": "nba_teams",
   "display_name": "Milwaukee Bucks",
-  "one_liner": "Milwaukee posted the second-lowest scoring in this manifest, 109.3 per game, while Giannis Antetokounmpo carried a 50.9 PRA-per-36 rate.",
+  "one_liner": "Milwaukee posted the second-lowest scoring of the 30 teams, 109.3 per game, while Giannis Antetokounmpo carried a 50.9 PRA-per-36 rate.",
   "three_things": [
     "109.3 points per game on a 98.4 pace proxy.",
-    "Giannis Antetokounmpo's 50.9 PRA per 36 is the second-highest top-contributor rate in the league here.",
+    "Giannis Antetokounmpo's 50.9 PRA per 36 is the second-highest top-contributor rate of the 30 teams.",
     "He logged 5,841.1 minutes as the team's minutes leader."
   ],
-  "context_note": "The 'top contributor' is the player with the most total minutes for that team across the 3-season sample, not necessarily its best or highest-scoring player. PRA-per-36 sums points, rebounds, and assists per 36 minutes -- a raw box rate, not an impact metric. ppg_latest_season and pace_proxy_latest_season are single-season figures while games_total spans three seasons, and pace_proxy is a proxy, not official possession-based pace. The manifest is descriptive_only, with no schedule, opponent, or roster-continuity adjustment. League-wide rank statements were computed by sorting all 30 teams in this manifest on the named field; the underlying values are read verbatim.",
+  "context_note": "The 'top contributor' is the player with the most total minutes for that team across the 3-season sample, not necessarily its best or highest-scoring player. PRA-per-36 sums points, rebounds, and assists per 36 minutes -- a raw box rate, not an impact metric. Points per game and the pace estimate are single-season figures while the game count spans three seasons, and the pace proxy is an estimate, not official possession-based pace. The table is descriptive, with no schedule, opponent, or roster-continuity adjustment. League-wide rank statements were computed by sorting all 30 teams in this table on the named field; the underlying values are read verbatim.",
   "cited": [
     {
       "path": "webapp/public/data/showcase/atlas_nba_teams_manifest.json",

@@ -76,7 +76,7 @@ export const PAPER_OPENINGS: Record<string, Opening> = {
   },
   "how-unequal-are-the-leagues": {
     asked: "How evenly are wins spread across NBA teams, season by season?",
-    found: "Of the three seasons covered, wins were most evenly spread in the first and least evenly spread in the last.",
+    found: "By the Gini coefficient, wins were most evenly spread in the first of three seasons and least evenly in the last, while the standard deviation of win rates was smallest in the second.",
     limit: "The last season is only partly covered, and no other league is measured the same way.",
   },
   "lasting-leads-mlb-soccer": {

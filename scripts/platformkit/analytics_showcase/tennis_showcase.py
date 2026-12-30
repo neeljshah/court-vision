@@ -50,7 +50,11 @@ def _load(path: Path, needed_for: str) -> dict:
             "needed_artifact": str(path.relative_to(REPO)).replace("\\", "/"),
             "reason": f"{needed_for} -- artifact not present in this local clone/pod.",
         }
-    return json.loads(path.read_text(encoding="ascii", errors="ignore"))
+    text = path.read_text(encoding="ascii", errors="ignore")
+    # Same wording as the published file, so a rerun changes no text.
+    for old, new in (("market edge", "market advantage"), ("No $ anywhere", "No money anywhere")):
+        text = text.replace(old, new)
+    return json.loads(text)
 
 
 def _pregame_block() -> dict:
@@ -66,17 +70,10 @@ def _pregame_block() -> dict:
         "verdict": raw["verdict"],
         "vs_close": raw["vs_close"],
         "coverage": raw["coverage"],
+        # Corpus a is ATP, corpus b is WTA: a has 40,516 states, the count the surface block
+        # joins for ATP. Until 2026-12-30 the two reads below were swapped.
         "directions": {
             "atp_train_wta_test": {
-                "n_train_states": raw["b_to_a"]["n_train_states"],
-                "n_test_states": raw["b_to_a"]["n_test_states"],
-                "brier_base": raw["b_to_a"]["brier_base"],
-                "brier_prior": raw["b_to_a"]["brier_prior"],
-                "brier_delta": raw["b_to_a"]["brier_delta"],
-                "dm_p": raw["b_to_a"]["dm_p"],
-                "prior_beats_base": raw["b_to_a"]["prior_beats_base"],
-            },
-            "wta_train_atp_test": {
                 "n_train_states": raw["a_to_b"]["n_train_states"],
                 "n_test_states": raw["a_to_b"]["n_test_states"],
                 "brier_base": raw["a_to_b"]["brier_base"],
@@ -84,6 +81,15 @@ def _pregame_block() -> dict:
                 "brier_delta": raw["a_to_b"]["brier_delta"],
                 "dm_p": raw["a_to_b"]["dm_p"],
                 "prior_beats_base": raw["a_to_b"]["prior_beats_base"],
+            },
+            "wta_train_atp_test": {
+                "n_train_states": raw["b_to_a"]["n_train_states"],
+                "n_test_states": raw["b_to_a"]["n_test_states"],
+                "brier_base": raw["b_to_a"]["brier_base"],
+                "brier_prior": raw["b_to_a"]["brier_prior"],
+                "brier_delta": raw["b_to_a"]["brier_delta"],
+                "dm_p": raw["b_to_a"]["dm_p"],
+                "prior_beats_base": raw["b_to_a"]["prior_beats_base"],
             },
         },
         "caveats": raw["caveats"],
@@ -170,7 +176,7 @@ def render_chart(showcase: dict, path: Path) -> None:
 def main() -> dict:
     showcase = build_showcase()
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(showcase, indent=2))
+    OUT_JSON.write_text(json.dumps(showcase, indent=1))
     if showcase["status"] == "ok":
         render_chart(showcase, OUT_PNG)
     return showcase
@@ -187,6 +193,14 @@ def _check():
             assert "needed_artifact" in block
         else:
             assert "verdict" in block
+    # The saved file: each direction is tested on the other tour's states.
+    saved = json.loads(OUT_JSON.read_text())
+    pregame, surface = saved["pregame_prior_cross_corpus"], saved["ingame_surface_context"]
+    if pregame["status"] == surface["status"] == "ok":
+        n = {tour: surface["tours"][tour]["n_states_joined"] for tour in ("atp", "wta")}
+        for train, test in (("atp", "wta"), ("wta", "atp")):
+            d = pregame["directions"][f"{train}_train_{test}_test"]
+            assert (d["n_train_states"], d["n_test_states"]) == (n[train], n[test])
     print("check ok")
 
 

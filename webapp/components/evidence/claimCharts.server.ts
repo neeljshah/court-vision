@@ -106,10 +106,8 @@ const CHARTS: Record<string, Build> = {
       return {
         title: "Adding the pregame rating lowers the error on both tours",
         unit: BRIER,
-        // The file's two keys are swapped by its generator (tennis_showcase.py reads atp_train_wta_test from
-        // b_to_a, but corpus a is the men's tour): the larger test set is the men's. Labelled by the data here.
-        rows: [row("Built on the women's tour, tested on the men's", "atp_train_wta_test"), row("Built on the men's tour, tested on the women's", "wta_train_atp_test")],
-        caption: `Tennis matches. Each version was fitted on one tour and scored on the other. Both bars are my own model; the market is not in this comparison. The document below and its result file name the two directions the wrong way round. The labels here are the right ones: the men's tour has ${n(coverage.a_states)} match states and the women's ${n(coverage.b_states)}.`,
+        rows: [row("Built on the men's tour, tested on the women's", "atp_train_wta_test"), row("Built on the women's tour, tested on the men's", "wta_train_atp_test")],
+        caption: `Tennis matches. Each version was fitted on one tour and scored on the other. Both bars are my own model; the market is not in this comparison. The men's tour has ${n(coverage.a_states)} match states and the women's ${n(coverage.b_states)}. The document below is a dated record and still names the two directions the wrong way round.`,
       };
     },
   },

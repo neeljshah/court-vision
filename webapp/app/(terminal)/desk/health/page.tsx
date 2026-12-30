@@ -4,11 +4,12 @@
 // steps, and the sources read. Build-time reads only; every age is measured
 // against the export's own stamp, never the viewer clock. PAPER ONLY.
 
-import { loadDesk, refusalsFor, fmt, counts } from "@/lib/desk.server";
+import { loadDesk, refusalsFor, counts } from "@/lib/desk.server";
 import { DeskShell, NotAvailable, Section, T } from "@/components/desk/DeskShell";
 import { NightCalendar } from "@/components/desk/NightCharts";
 import { OnThisPage } from "@/components/depth/OnThisPage";
 import { heartbeats } from "@/components/desk/DeskStatus";
+import { NIGHT_CODES, inWords, stepText } from "@/components/desk/deskWords";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 import {
@@ -22,15 +23,11 @@ export const metadata: Metadata = pageMeta("/desk/health/", {
 
 const EXPORT = "webapp/public/data/desk/latest.json";
 
-/** The codes the nightly receipts print (scripts/platformkit/execution/paper_night*.py), in plain words. */
-const CODES: [string, string][] = [
-  ["COMPLETE", "every step ran to its end"],
-  ["PARTIAL", "at least one step failed, was stopped or was not started"],
-  ["child_nonzero_exit", "a step ended with an error"],
-  ["step_deadline_exceeded", "a step was stopped at its time limit"],
-  ["ceiling_exceeded", "a step was stopped for using more memory than its limit"],
-  ["free_ram_below_floor", "a step was not started because the computer had too little free memory"],
-];
+/** A code of the receipt in plain words, with the code itself beside it in small print. */
+function Code({ code }: { code: string }) {
+  const words = inWords(code);
+  return <>{words}{words === code ? null : <span className="block text-[11px] text-faint">{code}</span>}</>;
+}
 
 function Reason({ children }: { children: string }) {
   return <p className="px-3 py-2 text-xs text-stale">{children}</p>;
@@ -52,7 +49,7 @@ export default function DeskHealthPage() {
         ["checks", "Self-checks"], ["issues", "Open issues"], ["steps", "Steps of each night"], ["status", "Desk status"], ["sources", "Sources"]]} />
 
       <Section id="calendar" title="The nights as a calendar" asOf={desk?.date} source={EXPORT}>
-        {nights.length ? <NightCalendar nights={nights} words={CODES} />
+        {nights.length ? <NightCalendar nights={nights} words={NIGHT_CODES} />
           : <NotAvailable refusals={refusalsFor(desk, "health")} />}
       </Section>
 
@@ -62,7 +59,7 @@ export default function DeskHealthPage() {
         </p>
         {beats.length ? (
           <T head={["process", "decision", "reason", "at (UTC)", "minutes before the export"]}
-            rows={beats.map((b) => [b.key, b.decision, b.reason, b.ts ?? "not stated", b.ageMin ?? "-"])} />
+            rows={beats.map((b) => [<Code key="k" code={b.key} />, inWords(b.decision), inWords(b.reason), b.ts ?? "not stated", b.ageMin ?? "-"])} />
         ) : <Reason>The desk export carries no capture status, so no heartbeat can be shown.</Reason>}
         {beats.some((b) => b.decision === "degraded") && (
           <p className="px-3 pt-2 text-xs text-muted-foreground">
@@ -79,7 +76,7 @@ export default function DeskHealthPage() {
 
       <Section id="codes" title="What the codes mean">
         <dl className="grid gap-1 px-3 py-2 text-xs sm:grid-cols-2" data-testid="health-codes">
-          {CODES.map(([code, words]) => (
+          {NIGHT_CODES.map(([code, words]) => (
             <div key={code}>
               <dt className="inline font-data text-foreground">{code}: </dt>
               <dd className="inline text-muted-foreground">{words}</dd>
@@ -104,7 +101,7 @@ export default function DeskHealthPage() {
               rows={uptime.table.map((d) => [d.date,
                 d.scheduled ? "yes" : d.laterGames != null ? "yes (published later)" : "no",
                 d.laterGames != null ? `${d.laterGames} (published later)` : d.served, d.night ?? "none",
-                d.reasons.join(", ") || "-"])} />
+                d.reasons.map(inWords).join("; ") || "-"])} />
           </>
         ) : <Reason>{`The uptime receipt ${UPTIME_SRC} could not be read at build time, so the table is not shown.`}</Reason>}
       </Section>
@@ -135,13 +132,10 @@ export default function DeskHealthPage() {
 
       <Section id="steps" title="Nights and their steps" asOf={desk?.date} source="docs/evidence/forward/nights/">
         {nights.length ? (
-          <T head={["night", "status", "reasons", "steps (status / exit / wall s / peak MB)"]}
-            rows={[...nights].reverse().map((n) => [n.date, n.status ?? "-", (n.reasons ?? []).join(", ") || "-",
+          <T head={["night", "status", "reasons", "steps: what happened, how long, most memory used"]}
+            rows={[...nights].reverse().map((n) => [n.date, n.status ?? "-", (n.reasons ?? []).map(inWords).join("; ") || "-",
               <ul key="s" className="flex flex-col">
-                {n.steps.map((s) => (
-                  <li key={s.name}>{s.name}: {s.step_status ?? "-"} / {s.exit_code ?? "-"} / {fmt(s.wall_s, 0)} / {s.peak_mb ?? "-"}
-                    {s.reason ? ` (${s.reason})` : ""}</li>
-                ))}
+                {n.steps.map((s) => <li key={s.name}><span className="text-foreground">{inWords(s.name)}:</span> {stepText(s)}</li>)}
               </ul>])} />
         ) : <NotAvailable refusals={refusalsFor(desk, "health")} />}
       </Section>
@@ -149,7 +143,7 @@ export default function DeskHealthPage() {
       <Section id="status" title="Desk status (captures, tick, schedule, night)" asOf={desk?.generated_at_utc} source={EXPORT}>
         {h?.desk_status ? (
           <T head={["key", "decision", "reason", "subject", "at (UTC)"]}
-            rows={Object.entries(h.desk_status).map(([k, v]) => [k, v.decision ?? "-", v.reason ?? "-",
+            rows={Object.entries(h.desk_status).map(([k, v]) => [<Code key="k" code={k} />, inWords(v.decision ?? "-"), inWords(v.reason ?? "-"),
               v.subject ?? "-", v.ts ?? "-"])} />
         ) : <NotAvailable refusals={refusalsFor(desk, "health.desk_status")} />}
       </Section>

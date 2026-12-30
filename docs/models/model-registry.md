@@ -197,11 +197,11 @@ metrics). The load-bearing artifacts the serving graph actually reads:
 
 **Honest artifact caveats (do not gloss over):**
 
-- `prop_residuals.json` is the missing keystone. The Ridge meta, the isotonic
-  over/under calibrators, and the Kelly correlation matrix all train from it, and
-  it must be regenerated from the held-out tracking corpus before those layers are
-  fully populated. Until then, calibration runs largely as identity passthrough
-  and Kelly assumes a diagonal (independent-bet) covariance.
+- `prop_residuals.json` is the file that the Ridge meta, the isotonic over/under calibrators and the
+  Kelly correlation matrix train from. A version from 2026-05-26 exists; the planned one, rebuilt from the
+  80-game video run, was never made. Calibration was recorded as running largely as identity passthrough.
+  The correlation matrix is filled, but the bet selector does not pass the open exposure, so bets are sized as if
+  independent ([KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md#kelly-correlation-matrix-unpopulated)).
 - The `live_win_prob_lstm.pt` (Tier 6) is a **placeholder**, not a trained model.
 - Tier 3 R^2 values come from the small video sample described above, and no gain
   from video features has been measured.

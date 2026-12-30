@@ -18,6 +18,9 @@ export type LoopCounts = {
 };
 export const CATALOG_FILE = "scripts/platformkit/eval_gate/spa_catalog_report.txt";
 export const FAMILY_FILE = "webapp/public/data/showcase/fwd_claim_scoreboard.json";
+export const KIND_FILE = "webapp/public/data/showcase/mechanism_survival.json";
+export const RUN_FILE = "webapp/public/data/showcase/mechanism_ledger_export.json";
+export const ALL_LEDGERS_FILE = "webapp/public/data/showcase/honesty_exhibit.json";
 export const GATE_FILE = "webapp/public/data/showcase/reject_graveyard.json";
 const SPORT: Record<string, string> = { basketball_nba: "NBA", mlb: "MLB", soccer: "Soccer", tennis: "Tennis" };
 // Plain names for the test-stage keys of reject_graveyard.py; an unlisted key prints as is.
@@ -41,6 +44,42 @@ const field = (text: string, key: string) => { const match = new RegExp(`^${key}
 export function parseCatalog(text: string | null): LoopCounts["catalog"] {
   const tested = text && field(text, "catalog_signals_on_disk"), shipped = text && field(text, "documented_retro_survivors");
   return typeof tested === "number" && typeof shipped === "number" ? { tested, shipped } : null;
+}
+
+/** Recorded, testable and held runs of one kind of idea (or of all of them). */
+export type KindTally = { id: string; recorded: number; tested: number; held: number };
+type Survival = Record<"n" | "n_testable" | "n_confirmed", number>;
+// Some ledgers carry a bare NaN, which JSON.parse rejects.
+const json = <T,>(path: string): T | null => { try { return JSON.parse((read(path) || "").replace(/\bNaN\b/g, "null")) as T; } catch { return null; } };
+
+export function loadKinds(): { kinds: KindTally[]; overall: KindTally | null } {
+  const file = json<{ overall?: Survival; by_category?: Record<string, Survival> }>(KIND_FILE);
+  const tally = (id: string, row: Survival): KindTally => ({ id, recorded: row.n, tested: row.n_testable, held: row.n_confirmed });
+  return { kinds: Object.entries(file?.by_category || {}).map(([id, row]) => tally(id, row)), overall: file?.overall ? tally("all", file.overall) : null };
+}
+
+/** The four published counts of ideas that held, each with its own unit. */
+export type HeldCounts = Record<"tested" | "families" | "runs" | "ledgers", { held: number; total: number }> & { artifacts: number };
+export function loadHeldCounts(ledger: ClaimHistoryLedger): HeldCounts | null {
+  const { overall } = loadKinds();
+  const runs = json<{ overall_counts?: { confirmed: number; total: number } }>(RUN_FILE)?.overall_counts;
+  const ledgers = json<{ sports?: { confirmed: number; total: number }[] }>(ALL_LEDGERS_FILE)?.sports;
+  if (!overall || !runs || !ledgers?.length || !ledger.families.length) return null;
+  const sum = (key: "confirmed" | "total") => ledgers.reduce((total, row) => total + row[key], 0);
+  return {
+    tested: { held: overall.held, total: overall.tested },
+    families: { held: ledger.byStatus.verified ?? 0, total: ledger.families.length },
+    runs: { held: runs.confirmed, total: runs.total },
+    ledgers: { held: sum("confirmed"), total: sum("total") },
+    artifacts: ledger.families.flatMap(family => family.history).filter(run => run.status === "verified" && run.verdict === "ARTIFACT_CONFIRMED").length,
+  };
+}
+
+/** One sentence for every page that prints one of the four counts. */
+export function heldCountsSentence({ tested, families, runs, ledgers, artifacts }: HeldCounts): string {
+  const of = ({ held, total }: { held: number; total: number }) => `${held.toLocaleString("en-US")} of ${total.toLocaleString("en-US")}`;
+  const extra = artifacts && runs.held - tested.held === artifacts ? `, with ${artifacts} counted as held although its verdict says that the pattern was an artifact` : "";
+  return `This site prints four counts of ideas that held, because each counts something else: ${of(tested)} tests that could be carried out; ${of(families)} claim families, each by its latest result; ${of(runs)} recorded runs, the untestable ones included${extra}; and ${of(ledgers)} rows when a fifth ledger of paired signals is added.`;
 }
 
 function familyRow(id: string, label: string, families: ClaimHistoryLedger["families"]): CountRow {

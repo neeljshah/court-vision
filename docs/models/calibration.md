@@ -285,10 +285,9 @@ The 80-game video run did not happen: that pipeline has been paused since 2026-0
 3. Validate: run calibration_curve on holdout; confirm ECE drops below 0.05 for pts/reb/ast
 4. Deploy: update CalibrationLayer in API
 
-**The correlation matrix blocker:**
-`betting_portfolio.py` includes Ledoit-Wolf shrinkage on the prop residual covariance matrix. This matrix is not populated until `prop_residuals.json` exists. The correlation-aware Kelly sizer is effectively running with a diagonal covariance matrix (no correlation) until this is resolved.
-
-Running `--build-residuals` then `--compute-corr` on the full dataset will fix this.
+**The correlation matrix (corrected 2026-12-30):** this page used to say that the matrix was empty and shrunk with the Ledoit-Wolf method. In the private code
+it is filled (2026-06-07) with plain correlations of the seven stats' errors, without shrinkage. It still has no effect, because the bet selector does not
+pass the open exposure that the penalty multiplies ([KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md#kelly-correlation-matrix-unpopulated)).
 
 ---
 

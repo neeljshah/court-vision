@@ -5,6 +5,7 @@
 import { fmtPct } from "@/lib/utils";
 import { loadBoard, type BoardRow, type SportBoard } from "./boardTables.server";
 import { DRAW_GAP_NOTE } from "./drawGap";
+import "@/components/depth/rows.css";
 
 const pct = (v: number | null) => (v === null ? "--" : fmtPct(v, false));
 const isSoccer = (b: SportBoard) => b.sport.startsWith("soccer");
@@ -17,7 +18,7 @@ function HomeLine({ row, side }: { row: BoardRow; side: string }) {
   if (row.model.home === null) return <>--</>;
   const words = `${side} win chance: model ${pct(row.model.home)}${row.market === null ? "" : `, market ${pct(row.market)}`}`;
   return (
-    <span role="img" aria-label={words} className="relative block h-4 w-40 border-x border-border">
+    <span role="img" aria-label={words} className="relative block h-4 w-full max-w-xs border-x md:w-24 xl:w-40 border-border">
       <span className="absolute inset-x-0 top-1/2 border-t border-border" />
       <span className="absolute inset-y-0 left-1/2 border-l border-dashed border-border" />
       {row.market === null ? null : (
@@ -32,37 +33,37 @@ function BoardTable({ board, label }: { board: SportBoard; label: string }) {
   const side = sideWord(board.sport);
   const soccer = isSoccer(board);
   const head = soccer
-    ? ["game (away at home)", "start", "model: home", "model: draw", "model: away", "market"]
-    : [board.sport === "tennis" ? "match" : "game (away at home)", "start", `model: ${side} wins`, `market: ${side} wins`, "price from", "0 to 100%"];
+    ? ["game (away @ home)", "start", "model: home", "model: draw", "model: away", "market"]
+    : [board.sport === "tennis" ? "match" : "game (away @ home)", "start", `model: ${side} wins`, `market: ${side} wins`, "price from", "0 to 100%"];
   return (
-    <div role="region" aria-label={`${label} board table`} tabIndex={0} className="overflow-x-auto">
-      <table className="w-full font-data text-xs">
+    <div role="region" aria-label={`${label} board table`} tabIndex={0} className="relative overflow-x-auto">
+      <table className="rows-stack w-full font-data text-xs">
         <thead>
-          <tr className="whitespace-nowrap border-b border-border text-left text-muted-foreground">
+          <tr className="border-b border-border text-left align-bottom text-muted-foreground">
             {head.map((h) => <th key={h} scope="col" className="px-3 py-1.5 font-normal">{h}</th>)}
           </tr>
         </thead>
         <tbody>
           {board.rows.map((r) => (
             <tr key={r.id} className="border-b border-border/50">
-              <th scope="row" className="min-w-48 px-3 py-1.5 text-left font-sans font-normal text-foreground">
-                {r.away} {board.sport === "tennis" ? "v" : "at"} {r.home}
+              <th scope="row" className="min-w-48 px-3 py-1.5 text-left font-sans text-sm font-medium text-foreground">
+                {r.away} {board.sport === "tennis" ? "v" : "@"} {r.home}
               </th>
-              <td className="whitespace-nowrap px-3 py-1.5 text-muted-foreground">{r.start}</td>
-              <td className="tabular px-3 py-1.5 text-right">{pct(r.model.home)}</td>
+              <td data-label={head[1]} data-wide className="whitespace-nowrap px-3 py-1.5 text-muted-foreground">{r.start}</td>
+              <td data-label={head[2]} className="tabular px-3 py-1.5 text-right">{pct(r.model.home)}</td>
               {soccer ? (
                 <>
-                  <td className="tabular px-3 py-1.5 text-right">{pct(r.model.draw)}</td>
-                  <td className="tabular px-3 py-1.5 text-right">{pct(r.model.away)}</td>
-                  <td className="px-3 py-1.5 font-sans text-muted-foreground">
+                  <td data-label={head[3]} className="tabular px-3 py-1.5 text-right">{pct(r.model.draw)}</td>
+                  <td data-label={head[4]} className="tabular px-3 py-1.5 text-right">{pct(r.model.away)}</td>
+                  <td data-label={head[5]} data-wide className="px-3 py-1.5 font-sans text-muted-foreground">
                     {r.market === null ? DRAW_GAP_NOTE : pct(r.market)}{r.shared ? "; model numbers same as another game: no information" : ""}
                   </td>
                 </>
               ) : (
                 <>
-                  <td className="tabular px-3 py-1.5 text-right">{pct(r.market)}</td>
-                  <td className="whitespace-nowrap px-3 py-1.5 text-muted-foreground">{r.book ?? "no price recorded"}</td>
-                  <td className="px-3 py-1.5"><HomeLine row={r} side={side} /></td>
+                  <td data-label={head[3]} className="tabular px-3 py-1.5 text-right">{pct(r.market)}</td>
+                  <td data-label={head[4]} className="px-3 py-1.5 text-muted-foreground">{r.book ?? "no price recorded"}</td>
+                  <td data-label={head[5]} className="px-3 py-1.5"><HomeLine row={r} side={side} /></td>
                 </>
               )}
             </tr>

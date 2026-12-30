@@ -24,5 +24,8 @@ describe("BlowoutTimingPage", () => {
     const receipt = screen.getByRole("button", { name: "descriptive only Source as of 2026-09-17 -- receipt: descriptive_only" });
     expect(receipt).toHaveTextContent("Source as of 2026-09-17");
     expect(screen.getAllByText("Source as of 2026-09-17")).toHaveLength(3);
+    expect(document.body).toHaveTextContent("MLB: 174 of 178 recorded games are used");
+    const link = screen.getByRole("link", { name: "NBA: how often a lead held" });
+    expect(document.querySelector(link.getAttribute("href")!)).toHaveTextContent("How often did a lead hold in the NBA?");
   });
 });

@@ -157,7 +157,7 @@ and API-free: `src/prediction/bet_selector.py` writes `bets_YYYYMMDD.json`
 (status `paper`); `src/betting/pnl_ledger.py` records placements atomically to
 `data/pnl_ledger.csv` (tmpfile + `os.replace`, sidecar lockfile) and settles
 won/lost/push from line vs actual; `src/betting/clv.py::enrich_pnl_with_clv`
-joins each settled bet to its closing snapshot and `aggregate_clv` reports the
+joins a settled bet to its closing snapshot when there is one, and `aggregate_clv` reports the
 beat-close rate and the `clv_vs_roi_corr` honesty check. CLV is positive when you
 held a better number than the close (side-aware sign -- see [BETTING](../BETTING.md)).
 Operational runbook: [EXECUTION_GUIDE](../EXECUTION_GUIDE.md).

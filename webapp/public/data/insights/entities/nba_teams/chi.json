@@ -8,7 +8,7 @@
     "35 is points, rebounds and assists added together, per 36 minutes.",
     "Team pace proxy of 103.7 and 115.5 points per game in the latest season."
   ],
-  "context_note": "The 'top contributor' is the player with the most total minutes for that team across the 3-season sample, not necessarily its best or highest-scoring player. PRA-per-36 sums points, rebounds, and assists per 36 minutes -- a raw box rate, not an impact metric. ppg_latest_season and pace_proxy_latest_season are single-season figures while games_total spans three seasons, and pace_proxy is a proxy, not official possession-based pace. The manifest is descriptive_only, with no schedule, opponent, or roster-continuity adjustment.",
+  "context_note": "The 'top contributor' is the player with the most total minutes for that team across the 3-season sample, not necessarily its best or highest-scoring player. PRA-per-36 sums points, rebounds, and assists per 36 minutes -- a raw box rate, not an impact metric. Points per game and the pace estimate are single-season figures while the game count spans three seasons, and the pace proxy is an estimate, not official possession-based pace. The table is descriptive, with no schedule, opponent, or roster-continuity adjustment.",
   "cited": [
     {
       "path": "webapp/public/data/showcase/atlas_nba_teams_manifest.json",

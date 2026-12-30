@@ -160,6 +160,17 @@ describe("Games snapshot labels", () => {
     await waitFor(() => expect(shown()).toEqual(["slate-nba"]));
   });
 
+  it("one line, not five empty boxes, stands in until the games are read", async () => {
+    getPredict.mockImplementation((sport: string) => Promise.resolve(emptyEnvelope(sport, sport === "mlb" ? { predictions: [record] } : {})));
+    bestbets.mockResolvedValue({ status: "unavailable", reason: "no best bets" });
+    const { SlateCards } = await importGames(true);
+    window.history.replaceState(null, "", "#");
+    render(<SlateCards />);
+    expect(screen.getByTestId("slate-waiting").querySelector("a")).toHaveAttribute("href", "#board-tables");
+    expect(document.querySelectorAll('[id^="slate-"]')).toHaveLength(0);
+    await waitFor(() => expect(screen.queryByTestId("slate-waiting")).toBeNull());
+  });
+
   it("renders a transport unavailable response as an error", async () => {
     getPredict.mockImplementation((sport: string) =>
       Promise.resolve(

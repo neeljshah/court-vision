@@ -75,9 +75,10 @@ def verify(holdout: Path = HOLDOUT, readme: Path = README) -> int:
         print(f"  reasons: {result['reasons']}")
     same_file = checksum_ok(holdout)
     show("holdout SHA-256", "match" if same_file else "no match", "card", same_file)
-    wanted = [f"{stated['n']:,}", f"{stated['model']:.4f}", f"{stated['close']:.4f}",
-              *(f"{v:+.4f}" for v in (stated["gap"], *stated["ci95"]))]
-    in_readme = len(mine) == 1 and all(w in " ".join(mine[0]) for w in wanted)
+    low, high = stated["ci95"]
+    wanted = [f"{stated['n']:,}", f"{stated['model']:.4f}", f"close {stated['close']:.4f}",
+              f"{stated['gap']:+.4f} ({low:+.4f} to {high:+.4f})"]
+    in_readme = len(mine) == 1 and mine[0][1:5] == wanted  # cell by cell: two swapped figures must fail
     show("README row", "match" if in_readme else "no match", "figures", in_readme)
 
     print()

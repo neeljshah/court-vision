@@ -3,6 +3,7 @@
 // receipt. Dates are the receipts' own (no viewer clock). PAPER ONLY.
 
 import type { Desk } from "@/lib/desk.server";
+import { inWords } from "./deskWords";
 import { ReceiptChip } from "@/components/showcase/ReceiptChip";
 import { GateStatus, GateStatusLegend, ReceiptChip as KitReceiptChip, gateStatusesIn, isGateStatus } from "@/components/evidence";
 import {
@@ -46,7 +47,7 @@ export function StatusCard({ desk, uptime }: { desk: Desk | null; uptime: Uptime
       {last ? (
         <Row label="Last scored night" asOf={desk?.date ?? null} src={`docs/evidence/forward/nights/${last.date}.json`}
           value={`${last.date} ${last.status ?? "status not stated"}${
-            last.reasons?.length ? ` (${last.reasons.join(", ")})` : " (all steps ran)"}`} />
+            last.reasons?.length ? ` (${last.reasons.map(inWords).join("; ")})` : " (all steps ran)"}`} />
       ) : (
         <div><dt className="sr-only">Status</dt><dd className="px-3 py-2 text-xs text-stale">No night receipt is in the desk export, so the last night cannot be shown.</dd></div>
       )}
@@ -62,7 +63,7 @@ export function StatusCard({ desk, uptime }: { desk: Desk | null; uptime: Uptime
       )}
       {books ? (
         <Row label="Capture heartbeat (books root)" asOf={exportAsOf} src="webapp/public/data/desk/latest.json"
-          value={`${books.decision} (${books.reason}) at ${books.ts ?? "time not stated"}${
+          value={`${inWords(books.decision)} (${inWords(books.reason)}) at ${books.ts ?? "time not stated"}${
             books.ageMin != null ? `, ${books.ageMin} min before the export was generated` : ""}`} />
       ) : (
         <div><dt className="sr-only">Status</dt><dd className="px-3 py-2 text-xs text-stale">The desk export carries no capture heartbeat, so its age cannot be shown.</dd></div>

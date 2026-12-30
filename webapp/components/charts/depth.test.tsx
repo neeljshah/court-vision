@@ -8,7 +8,10 @@ import { buildCalibrationReliability } from "@/lib/analytics/calibrationReliabil
 import { binContributions } from "@/components/analytics/score-decomposition/DecompositionDepth";
 import { widestPhase } from "@/components/analytics/state-reliability/WidestPhase";
 import { loadStateReliability } from "@/lib/analytics/stateReliability.server";
-import { axisTicks, RowChart } from "./RowChart";
+import { apart, widestShare } from "@/components/analytics/calibration/CalibrationDisagreement";
+import { stackDots } from "@/components/analytics/observation-dependence/ObservationDependence";
+import { binRange, ReliabilityBins, tickLabel } from "./ReliabilityBins";
+import { axisTicks, markOffsets, RowChart } from "./RowChart";
 import { crpsTally, gapTally, marketGaps, sampleTables } from "./marketGaps.server";
 import Calibration from "@/app/(analytics)/analytics/calibration/page";
 import StateReliability from "@/app/(analytics)/analytics/state-reliability/page";
@@ -35,6 +38,43 @@ describe("RowChart", () => {
     // ticks run from -1 to 3
     expect((item.querySelector(".rc-ci") as HTMLElement).style.left).toBe("0%");
     expect((item.querySelector(".rc-dot") as HTMLElement).style.left).toBe("50%");
+  });
+  it("sets marks that would cover each other one above the other, and leaves the rest on the line", () => {
+    expect(markOffsets([0.249, 0.128, 0.1279], 0.25)).toEqual([0, -6.5, 6.5]);
+    expect(markOffsets([0.1, 0.9], 1)).toEqual([0, 0]);
+    expect(markOffsets([0.5, 0.5, 0.5], 1)).toEqual([-13, 0, 13]);
+    const { container } = render(<RowChart id="t" title="T" axisLabel="A" caption="C" rows={[{ key: "a", label: "Row", points: [{ name: "Score-only", value: 0.128 }, { name: "Combined", value: 0.128 }] }]} />);
+    expect([...container.querySelectorAll<HTMLElement>(".rc-track .rc-dot")].map((dot) => dot.style.top)).toEqual([expect.stringMatching(/- ?6\.5px/), expect.stringMatching(/\+ 6\.5px/)]);
+    expect(container.querySelector(".rc-legend")).toHaveTextContent("only left to right counts");
+  });
+  it("says in the caption when an interval is as narrow as its dot", () => {
+    const rows = [{ key: "a", label: "Narrow", ci: [0.0028, 0.0051] as const, points: [{ name: "Gap", value: 0.0039 }] }, { key: "b", label: "Wide", ci: [0.0488, 0.127] as const, points: [{ name: "Gap", value: 0.0852 }] }];
+    const { container } = render(<RowChart id="t" title="T" axisLabel="A" caption="C" rows={rows} />);
+    expect(container.querySelector("figcaption")).toHaveTextContent("In 1 of 2 rows the interval is about as narrow as its dot");
+  });
+});
+
+describe("ReliabilityBins", () => {
+  const bin = (p: number, y: number) => ({ p, y, n: 10, source: "model" as const });
+  it("labels both ends of the axis", () => {
+    expect([0, 0.25, 0.7, 1].map(tickLabel)).toEqual(["0", ".25", ".70", "1"]);
+    const { container } = render(<ReliabilityBins bins={[bin(0.05, 0.1), bin(0.95, 0.9)]} />);
+    const texts = [...container.querySelectorAll("text")].map((text) => text.textContent);
+    expect(texts.filter((text) => text === "1")).toHaveLength(2);
+    expect(texts).not.toContain(".00");
+  });
+  it("draws the range the bins have when they fill half the scale or less, and says so", () => {
+    expect(binRange([bin(0.36, 0.4), bin(0.68, 0.65)])).toEqual([0.3, 0.7]);
+    expect(binRange([bin(0.05, 0.1), bin(0.95, 0.9)])).toEqual([0, 1]);
+    const { container } = render(<ReliabilityBins bins={[bin(0.36, 0.4), bin(0.68, 0.65)]} />);
+    expect(container).toHaveTextContent("PREDICTED, .30 to .70 only");
+    expect(container.querySelector("svg")!.getAttribute("aria-label")).toContain("both axes from 0.3 to 0.7");
+  });
+});
+
+describe("observation dependence dots", () => {
+  it("keeps every game: low values share one pile, equal values stack", () => {
+    expect(stackDots([0.2, 0.95, 0.95, -0.1, 1])).toEqual([{ column: -1, level: 0 }, { column: 26, level: 0 }, { column: 26, level: 1 }, { column: -1, level: 1 }, { column: 35, level: 0 }]);
   });
 });
 
@@ -103,6 +143,44 @@ describe("the depth sections", () => {
     expect(row(calibration, "brier-months", "mlb-2026-06")).toHaveTextContent(showcase("calibration_over_time").mlb["2026-06"].market_brier.toFixed(4));
     const bins = calibration.querySelector('[data-testid="bin-counts-model"]')!;
     for (const bin of showcase("calibration_stability").sports.mlb.sides.model_prob.bins) expect(bins).toHaveTextContent(bin.n.toLocaleString("en-US"));
+  });
+
+  it("sets the three soccer averages side by side with what each one counts", () => {
+    const table = within(render(<StateReliability />).container).getByRole("table", { name: "International soccer, model only" });
+    const minutes = showcase("soccer_calibration_pack").minute_ece;
+    const market = showcase("calibration_by_market_type").market_types.soccer_match;
+    const state = showcase("state_conditioned_calibration").sports.soccer_intl;
+    const cells = within(table).getAllByRole("row").slice(1).map((r) => [...r.children].slice(1, 3).map((cell) => cell.textContent));
+    const pct = (value: number) => `${(value * 100).toFixed(1)}%`;
+    const kept = state.n_records - state.n_skipped_no_state_field;
+    expect(kept).toBe(minutes.n);
+    expect(cells).toEqual([
+      [market.n_rows.toLocaleString("en-US"), pct(market.model_ece)],
+      [kept.toLocaleString("en-US"), pct(state.model_ece_n_weighted)],
+      [minutes.n.toLocaleString("en-US"), pct(minutes.overall_weighted_ece)],
+    ]);
+  });
+
+  it("splits the in-play gap by size of disagreement, and the parts rebuild the published gap", () => {
+    expect(["<.02", ".05-.10", ">=.10"].map(apart)).toEqual(["Under 2 points apart", "5 to 10 points apart", "10 points or more apart"]);
+    const profile = showcase("market_disagreement_profile").sports;
+    const types = showcase("calibration_by_market_type").market_types;
+    for (const [sport, type] of [["mlb", "mlb_moneyline"], ["soccer_intl", "soccer_match"]]) {
+      const n = profile[sport].reduce((sum: number, b: { n: number }) => sum + b.n, 0);
+      const gap = profile[sport].reduce((sum: number, b: { n: number; model_brier: number; market_brier: number }) => sum + b.n * (b.model_brier - b.market_brier), 0) / n;
+      expect(n).toBe(types[type].n_rows);
+      expect(gap).toBeCloseTo(types[type].brier_gap_model_minus_market, 5);
+      expect(widestShare(profile[sport])).toBeGreaterThan(0.5);
+    }
+  });
+
+  it("prints each month's gap and each range's games", () => {
+    const months = render(<Calibration />).container.querySelector('table[aria-label="The gap in each month"]')!;
+    const july = showcase("calibration_over_time").mlb["2026-07"];
+    expect(months).toHaveTextContent(`+${(july.model_brier - july.market_brier).toFixed(4)}`);
+    const bins = render(<ScoreDecomposition />).container.querySelector('table[aria-label="International soccer, model"]')!;
+    const first = showcase("calibration_stability").sports.soccer_intl.sides.model_prob.bins[0];
+    expect(within(bins as HTMLElement).getAllByRole("row")[1]).toHaveTextContent(`${first.n.toLocaleString("en-US")}${first.n_games}`);
   });
 
   it("the ranges of the widest phase add up to its average gap", () => {

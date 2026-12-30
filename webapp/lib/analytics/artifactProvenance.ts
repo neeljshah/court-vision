@@ -67,10 +67,13 @@ export function artifactUrl(source: string | null | undefined, base = basePath()
   return `${base}/data/showcase/${name}`;
 }
 
+/** A document dated by month only ("December 2026"). */
+export const isMonthDate = (value: string): boolean => /^(?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d{2}$/.test(value);
+
 /** Keeps source dates, artifact generation dates, and observation windows distinct. */
 export function describeDate(value: ProvenanceDate, kind: DateKind): string {
   if (kind !== "window") {
-    const date = typeof value === "string" ? isoDate(value) : null;
+    const date = typeof value === "string" ? isMonthDate(value) ? value : isoDate(value) : null;
     const labels = { snapshot: "Snapshot generated", source: "Source as of", published: "Published date" };
     return date ? `${labels[kind]} ${date}` : "Date not published.";
   }

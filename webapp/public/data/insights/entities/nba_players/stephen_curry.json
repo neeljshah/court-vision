@@ -8,7 +8,7 @@
     "He scores 28.9 points per 36 minutes across 187 games in the window.",
     "45.3 percent from the field overall, threes included. The atlas does not report shot locations."
   ],
-  "context_note": "Numbers are per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not a full career; the manifest is descriptive_only, with no adjustment for opponent, teammates, role, or shot difficulty and a career_min_minutes>=800 inclusion floor. Field-goal percentage is unadjusted for shot location, so a lower mark reflects shot mix, not necessarily worse touch.",
+  "context_note": "Numbers are per-36-minute rates over a 3-season sample, not per-game and not a full career; nothing is adjusted for opponent, teammates, role, or shot difficulty, and only players with at least 800 minutes are included. Field-goal percentage is unadjusted for shot location, so a lower mark reflects shot mix, not necessarily worse touch.",
   "cited": [
     {"path": "webapp/public/data/showcase/atlas_nba_manifest.json", "field": "entries[entity=Stephen Curry].key_numbers.career_pts_per36", "value": 28.9},
     {"path": "webapp/public/data/showcase/atlas_nba_manifest.json", "field": "entries[entity=Stephen Curry].key_numbers.career_fg3_pct", "value": 40.0},

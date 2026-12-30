@@ -12,11 +12,11 @@
 //     is purely presentational (receives rows as a prop).
 
 import { useMemo } from "react";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import "@/components/depth/rows.css";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { EMPTY_CELL, tierBadgeClass } from "@/lib/tokens";
-import { describeBetShort } from "@/lib/betdesc"; import { FillLink } from "./FillLink";
+import { describeBetShort } from "@/lib/betdesc"; import { FillLink } from "./FillLink"; import { paperWords } from "./paperWords";
 import type { PaperTrailRow } from "@/lib/p5api";
 
 // ---------------------------------------------------------------------------
@@ -63,15 +63,15 @@ function OpenPositionRow({ row }: { row: PaperTrailRow }) {
           </span>
         ) : null}
       </td>
-      <td className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground">
-        {row.market_type || EMPTY_CELL}
+      <td data-label="Market" className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground">
+        {row.market_type ? paperWords(row.market_type) : EMPTY_CELL}
       </td>
-      <td className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground">
+      <td data-label="Side" className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground">
         {row.prop_side
           ? `${row.prop_side}${row.line != null ? ` ${row.line}` : ""}`
           : describeBetShort(row)}
       </td>
-      <td className="px-2 py-1.5">
+      <td data-label="Tier" className="px-2 py-1.5">
         {row.tier ? (
           <span
             className={cn(
@@ -85,19 +85,19 @@ function OpenPositionRow({ row }: { row: PaperTrailRow }) {
           <span className="text-faint">{EMPTY_CELL}</span>
         )}
       </td>
-      <td className="px-2 py-1.5 text-right font-mono tabular-nums text-foreground">
+      <td data-label="Model P" className="px-2 py-1.5 text-right font-mono tabular-nums text-foreground">
         {fmtProb(row.model_prob)}
       </td>
-      <td className="px-2 py-1.5 text-right font-mono tabular-nums text-foreground">
+      <td data-label="Entry (decimal odds)" className="px-2 py-1.5 text-right font-mono tabular-nums text-foreground">
         {fmtDec(row.taken_decimal)}
       </td>
-      <td className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground" data-testid="open-taken-book">
+      <td data-label="Book" className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground" data-testid="open-taken-book">
         {row.taken_book || EMPTY_CELL}
       </td>
-      <td className="px-2 py-1.5 font-mono text-[12px] text-warning">
+      <td data-label="Status" className="px-2 py-1.5 font-mono text-[12px] text-warning">
         pending
       </td>
-      <td className="px-2 py-1.5 text-right font-mono tabular-nums">
+      <td data-label="Units" className="px-2 py-1.5 text-right font-mono tabular-nums">
         <span
           className={cn(
             "tabular-nums",
@@ -205,9 +205,9 @@ export function OpenPositions({ rows, loading, error }: OpenPositionsProps) {
         )}
       </p>
 
-      <ScrollArea aria-label="Open paper positions, scrollable" className="h-[280px] w-full rounded-lg border border-border">
+      <div role="region" aria-label="Open paper positions, scrollable" tabIndex={0} className="relative w-full overflow-x-auto rounded-lg border border-border">
         <table
-          className="min-w-full text-left"
+          className="rows-stack min-w-full text-left"
           aria-label="Open paper positions"
           data-testid="open-positions-table"
         >
@@ -215,7 +215,7 @@ export function OpenPositions({ rows, loading, error }: OpenPositionsProps) {
             Open paper positions -- pending grading. Units (no dollars).
             Executed is always false (paper only).
           </caption>
-          <thead className="sticky top-0 z-10 bg-bg-panel text-[12px] uppercase tracking-wide text-muted-foreground">
+          <thead className="bg-bg-panel text-[12px] uppercase tracking-wide text-muted-foreground">
             <tr className="border-b border-border">
               <th scope="col" className="px-2 py-2">Matchup</th>
               <th scope="col" className="px-2 py-2">Market</th>
@@ -234,7 +234,7 @@ export function OpenPositions({ rows, loading, error }: OpenPositionsProps) {
             ))}
           </tbody>
         </table>
-      </ScrollArea>
+      </div>
 
       <p className="text-[12px] text-faint">
         Paper mode -- stakes are units (no $). Real-money: DENY. No edge is claimed.

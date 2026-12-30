@@ -89,7 +89,7 @@ function VerdictTable() {
     <Panel>
       <PanelHead title="gate verdicts by sport" />
       <div role="region" aria-label="Gate verdicts table, scrolls sideways" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-        <table className="w-full text-left text-xs">
+        <table role="table" className="stack-phone w-full text-left text-xs">
           <thead>
             <tr className="whitespace-nowrap">
               <th scope="col" className="microlabel px-3 py-1.5">sport</th>
@@ -97,15 +97,15 @@ function VerdictTable() {
               <th scope="col" className="microlabel px-3 py-1.5">verdict</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {GATE_VERDICTS.map((g) => (
-              <tr key={g.layer} className="border-t border-border align-top hover:bg-surface-2">
-                <td className="px-3 py-1.5 font-data uppercase text-muted-foreground">{g.sport}</td>
-                <td className="px-3 py-1.5">
+              <tr key={g.layer} role="row" className="border-t border-border align-top hover:bg-surface-2">
+                <td role="cell" className="px-3 py-1.5 font-data uppercase text-muted-foreground">{g.sport}</td>
+                <td role="cell" className="px-3 py-1.5">
                   <div className="text-foreground">{g.what}</div>
                   <div className="mt-0.5 text-muted-foreground">{g.reason}</div>
                 </td>
-                <td className="px-3 py-1.5">
+                <td role="cell" className="px-3 py-1.5">
                   <SignalVerdictBadge
                     verdict={toSignalVerdict(g.verdict)}
                     stat={g.reason}

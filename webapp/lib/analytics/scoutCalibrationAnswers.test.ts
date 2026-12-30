@@ -90,12 +90,14 @@ describe("tennis cross-tour Scout answer", () => {
     }
   });
 
-  it("preserves the unresolved tour attribution and missing observation dates", () => {
+  it("names the tour behind each pair and keeps the missing observation dates", () => {
     const receipt = tennis.pregame_prior_cross_corpus;
-    expect(receipt.directions.atp_train_wta_test.n_test_states).toBe(tennis.ingame_surface_context.tours.atp.n_states_joined);
-    expect(receipt.directions.wta_train_atp_test.n_test_states).toBe(tennis.ingame_surface_context.tours.wta.n_states_joined);
-    expect(bucket.a.answer).toContain("pregame direction labels and in-game tour counts conflict");
-    expect(bucket.a.answer).toContain("cannot be confidently assigned");
+    expect(receipt.directions.atp_train_wta_test.n_test_states).toBe(tennis.ingame_surface_context.tours.wta.n_states_joined);
+    expect(receipt.directions.wta_train_atp_test.n_test_states).toBe(tennis.ingame_surface_context.tours.atp.n_states_joined);
+    const pair = (d: { brier_base: number; brier_prior: number }) => `${d.brier_base.toFixed(4)} (state-time base) to ${d.brier_prior.toFixed(4)} (prior)`;
+    expect(bucket.a.answer).toContain(`trained on ATP and tested on WTA, ${pair(receipt.directions.atp_train_wta_test)}`);
+    expect(bucket.a.answer).toContain(`trained on WTA and tested on ATP, ${pair(receipt.directions.wta_train_atp_test)}`);
+    expect(bucket.a.answer).not.toContain("cannot be confidently assigned");
     expect(bucket.a.answer).toContain("observation window and snapshot date are not published");
     expect(bucket.a.answer).toContain("no in-play odds join exists");
     expect(bucket.a.answer).not.toContain("p=0.0");

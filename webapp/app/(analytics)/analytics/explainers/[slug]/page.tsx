@@ -19,6 +19,7 @@ import { ScoutQuestions } from "@/components/analytics/ScoutQuestions";
 import { typeset } from "@/lib/analytics/format";
 import { explainerMeta } from "@/lib/seo/families";
 import { PaperKeyFigure } from "@/components/analytics/papers/PaperKeyFigure";
+import { AtlasFigure } from "./AtlasFigure";
 import { renderBody } from "./renderBody";
 import "../../papers/papers.css";
 
@@ -33,6 +34,8 @@ const WORKED_FIGURE: Record<string, string> = {
   "why-repeated-ticks-are-not-repeated-evidence": "repeated-observations-and-effective-support",
   "reading-residual-anatomy-by-state": "where-forecast-errors-live",
   "reading-blowout-timing": "lasting-leads-mlb-soccer",
+  "calculation-inputs-how-a-derived-row-is-reproduced": "comebacks-by-deficit-and-time",
+  "reading-an-entity-card": "lineups-on-off-and-the-active-missed-proxy",
 };
 
 type Essay = {
@@ -207,6 +210,12 @@ export default function ExplainerPage({ params }: { params: { slug: string } }) 
           </div>
         ) : null}
 
+      </div>
+
+      {/* Wider than the reading column: the chart needs room for a name, a track and its values. */}
+      {essay.slug === "reading-an-atlas-analysis" ? <AtlasFigure /> : null}
+
+      <div style={{ maxWidth: 680 }}>
         {essay.inspector ? (
           <div style={inspectorWrap}>
             <p className="overline">Inspect the worked example</p>

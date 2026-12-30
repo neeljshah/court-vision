@@ -40,7 +40,7 @@ describe("pitch-profile velocity support", () => {
     expect(ff.values.velocity_coverage).toBe(220233 / 220235);
     expect(ff.values.mix_n).toBe(220235);
     expect(ff.values.velocity_n).toBe(220233);
-    for (const label of ["UNK", "UN", "SC"]) {
+    for (const label of ["UNK (missing pitch type)", "UN (unknown)", "SC (screwball)"]) {
       const row = rows.find(item => item.label === label)!;
       expect(row.values.velocity_span).toBeNull();
       expect(row.values.velocity_coverage).toBeNull();
@@ -52,6 +52,6 @@ describe("pitch-profile velocity support", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Search measurement rows" }), { target: { value: "UNK" } });
     expect(within(screen.getByRole("table")).getAllByRole("cell", { name: "Unavailable" })).toHaveLength(6);
     fireEvent.click(screen.getByRole("button", { name: "Export rows" }));
-    expect(exportCSV.mock.calls[1][1].map(row => row.label)).toEqual(["UNK"]);
+    expect(exportCSV.mock.calls[1][1].map(row => row.label)).toEqual(["UNK (missing pitch type)"]);
   });
 });

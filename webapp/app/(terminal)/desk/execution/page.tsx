@@ -97,17 +97,18 @@ export default function DeskExecutionPage() {
       </Section>
 
       <Section id="latency" title="Latency ledger (first mid change minus game event, s)" source={lat?.source}>
-        {lat ? (
+        {lat?.pooled.some((p) => p.first_mid_change_minus_event_s?.n) ? (
           <T head={["sport", "feed", "games", "n", "p10", "p50", "p90", "p99", "book moved first"]}
             rows={lat.pooled.map((p) => {
               const q: Record<string, number> = p.first_mid_change_minus_event_s ?? {};
               return [p.sport, p.feed, p.games ?? "-", q.n ?? "-", q.p10 ?? "-", q.p50 ?? "-", q.p90 ?? "-",
                 q.p99 ?? "-", p.book_moved_first_share == null ? "-" : fmt(p.book_moved_first_share, 3)];
             })} />
-        ) : <NotAvailable refusals={refusalsFor(desk, "execution.latency")} />}
+        ) : lat ? null : <NotAvailable refusals={refusalsFor(desk, "execution.latency")} />}
         {lat && lat.pooled.every((p) => !p.first_mid_change_minus_event_s?.n) ? (
           <p className="px-3 py-2 text-xs text-muted-foreground" data-testid="latency-empty">
-            Empty because the receipt timed no game event, so there is no delay to report. Other nights are in{" "}
+            No table: the receipt covers {lat.pooled.map((p) => `${p.games ?? 0} ${p.sport} games (feed ${p.feed})`).join(", ")} but
+            timed no game event, so there is no delay to report. Other nights are in{" "}
             <a className="underline" href={receiptHref("docs/evidence/forward/latency") ?? undefined}>the latency receipts</a>.
           </p>
         ) : null}

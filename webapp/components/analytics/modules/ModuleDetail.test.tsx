@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ModuleDetail } from "./ModuleDetail";
@@ -62,9 +64,9 @@ describe("ModuleDetail", () => {
 
   it("uses plain language when a published source has no chart", () => {
     const { rerender } = render(<ModuleDetail mod={{ ...mod, id: "bookmaker_accuracy", chart_path: undefined }} out={out} subtitle="When a lead becomes permanent." insight={null} />);
-    expect(screen.getByText("This source has no chart or summary table on this page. Its measurements are in the source file linked under Receipts.")).toBeInTheDocument();
+    expect(screen.getByText("This source has no summary table on this page. Its measurements are in the source file linked under Receipts.")).toBeInTheDocument();
     rerender(<ModuleDetail mod={{ ...mod, id: "bookmaker_accuracy", chart_path: undefined }} out={out} subtitle="When a lead becomes permanent." insight={{ cited: [{ field: "games", value: 0.09204799999999999, path: mod.out_path }] }} />);
-    expect(screen.getByText("This source has no chart. Its cited measurements appear below.")).toBeInTheDocument();
+    expect(screen.getByText("Its cited measurements appear below.")).toBeInTheDocument();
     expect(within(screen.getByRole("table", { name: "Published module receipts" })).getByText("0.092048")).toBeInTheDocument();
   });
 
@@ -172,6 +174,19 @@ describe("ModuleDetail", () => {
   it("points a chart with no cited measurements to its source file", () => {
     render(<ModuleDetail mod={mod} out={out} subtitle="Published measurements." insight={null} />);
     expect(screen.getByRole("img", { name: "Blowout dynamics chart. The values behind it are in the JSON file linked under Receipts." })).toBeInTheDocument();
+  });
+
+  it.each(["xsport_structure", "dossier_completeness", "schedule_density", "micro_absorption"])("draws %s beside its picture, or alone when the picture is withheld", (id) => {
+    const published = siteManifest.modules.find(item => item.id === id) as Mod;
+    const artifact = JSON.parse(readFileSync(join(process.cwd(), "public/data/showcase", `${id}.json`), "utf8")) as Out;
+    const { container } = render(<ModuleDetail mod={published} out={artifact} subtitle="Published." insight={null} />);
+    expect(container.querySelectorAll(`[data-chart="module-${id}"]`)).toHaveLength(1);
+    expect(container.querySelectorAll('img[src*="/img/showcase/"]')).toHaveLength(id === "micro_absorption" ? 0 : 1);
+  });
+
+  it("keeps the picture alone for a module outside that list", () => {
+    const { container } = render(<ModuleDetail mod={mod} out={out} subtitle="Published." insight={null} />);
+    expect(container.querySelector("[data-chart]")).toBeNull();
   });
 
   it("does not infer a pitch denominator for another module", () => {

@@ -69,13 +69,13 @@ export function QuoteLifeChart({ rows, missing, ledger }: { rows: QuoteLifeNight
       </p>
       <ul className="mt-2 flex flex-col gap-2">
         {rows.map((r) => (
-          <li key={r.date} className="grid grid-cols-[5.5rem_1fr] items-center gap-x-2 text-xs sm:grid-cols-[5.5rem_1fr_16rem]">
+          <li key={r.date} className="grid grid-cols-[5.5rem_1fr] items-center gap-x-2 text-xs sm:grid-cols-[5.5rem_1fr] lg:grid-cols-[5.5rem_1fr_20rem]">
             <span className="font-data text-muted-foreground">{r.date}</span>
             <span aria-hidden className="flex flex-col gap-0.5 border-l border-border">
               <span className={`h-2 ${KNOWN}`} style={{ width: width(r.thirty, max) }} />
               <span className={r.five ? `h-2 ${UNKNOWN}` : "h-2"} style={{ width: width(r.five, max) }} />
             </span>
-            <span className="col-start-2 font-data text-foreground sm:col-start-3">
+            <span className="col-start-2 font-data text-foreground lg:col-start-3 lg:whitespace-nowrap">
               {r.thirty} at 30 s, {r.five} at 5 s; {r.quotes.toLocaleString("en-US")} quotes
             </span>
           </li>

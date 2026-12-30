@@ -19,6 +19,13 @@ describe("game-state pages", () => {
     expect(answer).toMatch(/\d/);
     expect(answer).not.toMatch(/undefined|NaN|not published (games|ticks|forecasts)/);
     expect(BANNED_COPY.test(answer)).toBe(false);
+    const band = within(screen.getByRole("list", { name: "Key figures" })).getAllByRole("listitem");
+    expect(band.length).toBeGreaterThan(1);
+    for (const item of band) {
+      expect(item.textContent).toMatch(/File dated \d{4}-\d{2}-\d{2}\.$/);
+      expect(item.textContent).not.toMatch(/undefined|NaN|not published/);
+      expect(BANNED_COPY.test(item.textContent!)).toBe(false);
+    }
     const links = within(screen.getByRole("navigation", { name: "On this page" })).getAllByRole("link");
     for (const link of links) expect(container.querySelector(link.getAttribute("href")!), link.textContent!).not.toBeNull();
     const ids = [...container.querySelectorAll("[id]")].map((item) => item.id);

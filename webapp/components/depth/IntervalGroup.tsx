@@ -1,5 +1,6 @@
 // IntervalGroup.tsx -- scored comparisons as a mark with its 95% interval, model minus market,
-// on one shared scale. Server component; used by /receipts/ and /desk/model-cards/. The caller
+// on one shared scale, or on two when the narrow intervals would shrink to a dot beside the wide
+// ones. Server component; used by /receipts/ and /desk/model-cards/. The caller
 // passes numbers it read from a file; nothing is typed here. Import by path.
 
 import { FIGURES } from "@/lib/figures";
@@ -25,13 +26,40 @@ export function groupFinding(rows: IntervalRow[]): string {
   ].filter(Boolean).join("; ");
 }
 
+const reachOf = (rows: IntervalRow[]) => Math.max(...rows.flatMap((r) => [Math.abs(r.lo), Math.abs(r.hi)]));
+
+/** One group, or two when some rows stay within a sixth of the widest row's reach: each then gets its own scale. */
+export function scaleGroups(rows: IntervalRow[]): IntervalRow[][] {
+  const cut = reachOf(rows) / 6;
+  const groups = [rows.filter((r) => reachOf([r]) <= cut), rows.filter((r) => reachOf([r]) > cut)];
+  return groups.filter((g) => g.length);
+}
+
 export function IntervalGroup({ title, rows, digits, limit }: { title: string; rows: IntervalRow[]; digits: number; limit: string }) {
   if (!rows.length) return null;
-  const reach = Math.max(...rows.flatMap((r) => [Math.abs(r.lo), Math.abs(r.hi)])) * 1.04;
-  const at = (v: number) => `${50 + (50 * v) / reach}%`;
+  const groups = scaleGroups(rows);
   return (
     <figure className="border-b border-border px-3 py-3 last:border-0" data-testid={`intervals-${title}`}>
       <p className="text-sm font-semibold text-foreground">{title}: {groupFinding(rows)}</p>
+      {groups.map((g, i) => (
+        <div key={i} className={i ? "mt-4" : undefined}>
+          {groups.length > 1 ? <p className="mt-2 text-xs text-foreground">{i ? "Wide intervals, on a coarser scale" : "Narrow intervals, on a finer scale"}</p> : null}
+          <Scale rows={g} digits={digits} />
+        </div>
+      ))}
+      <figcaption className="mt-2 max-w-3xl leading-relaxed text-xs text-muted-foreground">
+        {title} difference, model minus market, with its 95% interval; n is the number of games. Hollow marks with a
+        dashed line have fewer than {FLOOR} games. {groups.length > 1 ? "The two parts have different scales, so compare lengths only within a part. " : ""}{limit}
+      </figcaption>
+    </figure>
+  );
+}
+
+function Scale({ rows, digits }: { rows: IntervalRow[]; digits: number }) {
+  const reach = reachOf(rows) * 1.04;
+  const at = (v: number) => `${50 + (50 * v) / reach}%`;
+  return (
+    <>
       <div className="mt-2 grid gap-x-3 text-xs sm:grid-cols-[14rem_1fr_13rem]">
         <span className="hidden sm:block" />
         <span className="flex justify-between text-muted-foreground"><span>model better</span><span>model worse</span></span>
@@ -56,10 +84,6 @@ export function IntervalGroup({ title, rows, digits, limit }: { title: string; r
         <span className="hidden sm:block" />
         <span className="flex justify-between border-t border-border pt-0.5"><span>{signed(-reach, digits)}</span><span>0</span><span>{signed(reach, digits)}</span></span>
       </div>
-      <figcaption className="mt-2 max-w-3xl leading-relaxed text-xs text-muted-foreground">
-        {title} difference, model minus market, with its 95% interval; n is the number of games. Hollow marks with a
-        dashed line have fewer than {FLOOR} games. {limit}
-      </figcaption>
-    </figure>
+    </>
   );
 }

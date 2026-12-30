@@ -404,8 +404,10 @@ main { overflow-wrap: break-word; }
 .cv-cmdk-overlay { position: fixed; inset: 0; background: rgba(20, 16, 10, .45); z-index: 90; }
 
 /* Edge shadow on a scrolling table: shows there are more columns, hides itself at each end
-   (same recipe as components/analytics/charts/Figure.tsx). */
+   (same recipe as components/analytics/charts/Figure.tsx). Positioned, so a visually hidden label
+   in a cell is clipped by the box and cannot widen the page on a phone. */
 .overflow-x-auto:has(> table) {
+  position: relative;
   background:
     linear-gradient(to right, hsl(var(--card)), transparent) left / 36px 100% no-repeat local,
     linear-gradient(to left, hsl(var(--card)), transparent) right / 36px 100% no-repeat local,
@@ -424,6 +426,15 @@ main { overflow-wrap: break-word; }
   .stack-table td[data-wide] { grid-column: 1 / -1; }
   .stack-table td[data-prefix]::before { content: attr(data-prefix) " "; }
   .stack-table td[data-label]::before { content: attr(data-label); display: block; font: 600 12px/1.5 ui-sans-serif, system-ui, sans-serif; color: hsl(var(--muted-foreground)); }
+}
+
+/* A narrower table that stacks on a phone only: one line per cell, each with its column name in front. */
+@media (max-width: 639px) {
+  .stack-phone, .stack-phone tbody, .stack-phone tr, .stack-phone td, .stack-phone th { display: block; min-width: 0; }
+  .stack-phone thead { display: none; }
+  .stack-phone tr { padding: 10px 12px; }
+  .stack-phone td, .stack-phone th { padding: 2px 0; text-align: left; white-space: normal; }
+  .stack-phone td[data-label]::before { content: attr(data-label) ": "; font-family: ui-sans-serif, system-ui, sans-serif; color: hsl(var(--muted-foreground)); }
 }
 
 /* Printing from the dark theme: light-theme inks on white, since browsers drop backgrounds. */

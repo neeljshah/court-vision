@@ -27,7 +27,10 @@ This document records key architectural decisions, the alternatives considered, 
 - `ultralytics` API is clean: `model(frame, classes=[0], conf=0.35)`
 
 **Tradeoffs:**
-- YOLOv8x was expected to be more accurate but drops to ~3.5 fps
+- YOLOv8x was expected to be more accurate but drops to ~3.5 fps. **Later finding (2026-09-04):** one AI model marked 143
+  foot positions on 15 frames of one women's basketball shot. Within 100 pixels, YOLOv8n found 25 of them at input size 640 and 73 at 1920; YOLOv8x
+  found 65 at 1920. Input size mattered more than model size there; one shot cannot settle it for other footage
+  ([record](evidence/tracking/g298_detector_capacity_and_input_resolution_2026-09-04.md))
 - YOLOv8n misses some detections (mostly partial occlusions) — handled by Kalman prediction
 
 ---
@@ -84,9 +87,13 @@ checks drift every 60 frames, not 30 ([tracking_pipeline.md](tracking_pipeline.m
 - `8-39 inliers` → EMA blend with previous (α=0.3 for new)
 - `≥40 inliers` → hard-reset with new homography
 
-**Why 3 tiers:** Hard-resetting on 8 inliers causes jitter. EMA prevents jitter but can drift. Hard-reset only when confident (40+) gives stability + correction.
+**Why 3 tiers:** Hard-resetting on 8 inliers caused jitter. EMA smooths it but can drift. A hard reset only at 40 or more was meant to give both stability and correction.
 
-**Drift check:** Every 30 frames, project court boundary lines and count white pixels aligned. If <35% aligned → force hard-reset. This catches slow drift that EMA accumulates.
+**Drift check:** Every 30 frames, project court boundary lines and count white pixels aligned. If <35% aligned → force hard-reset. It was meant to catch the slow drift that EMA builds up.
+
+**Later finding (2026-09-04):** a court map set up by hand worked on one clip and did not carry over: 0 of 300 college frames were
+usable, and none from five amateur sources. A small fitting error does not show that a map is right
+([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4).
 
 ---
 
@@ -99,7 +106,7 @@ checks drift every 60 frames, not 30 ([tracking_pipeline.md](tracking_pipeline.m
 - Dark-on-light jerseys (e.g., white away uniform) fail inverted-pass OCR
 - Dual-pass covers both cases; take highest-confidence result
 
-**JerseyVotingBuffer:** `deque(maxlen=3)` — only accept a jersey number when same value appears in 2+ of last 3 frames. Eliminates OCR noise from single-frame misreads.
+**JerseyVotingBuffer:** `deque(maxlen=3)` — only accept a jersey number when same value appears in 2+ of last 3 frames. It drops single-frame misreads. How often the accepted number was right was never measured against labels.
 
 ---
 
@@ -159,7 +166,7 @@ checks drift every 60 frames, not 30 ([tracking_pipeline.md](tracking_pipeline.m
 **Decision:** Use walk-forward cross-validation for all prop models.
 
 **Why walk-forward:**
-- NBA stats have temporal structure — using future data to predict past inflates accuracy
+- NBA stats have temporal structure: using future data to predict the past can make a score look better than it is
 - Walk-forward: train on games 1-200, predict game 201; train 1-201, predict 202; etc.
 - This is the validation method that matches actual deployment (predict today's game, trained on yesterday's history)
 
@@ -227,9 +234,9 @@ Layer 7: Live state (current score, fatigue, momentum)    — real-time
 **Decision:** Focus edge detection on role player props (6-15 pts, 2-5 reb/ast range).
 
 **Why role players:**
-- Sportsbooks price star props with heavy sharp money action — lines move to true probability quickly
-- Role player props have wider bid/ask spread and slower line movement
-- Injury-to-star scenarios create massive role player props mispricing (blowout risk, usage shifts)
+- I expected star prices to be the harder ones, because more informed money bets on them
+- I expected role player prices to have wider spreads and to move more slowly. That was not measured
+- I expected them to adjust slowly after news of a star's injury (blowout risk, usage shifts). The tests established no advantage
 - The original thesis was that spatial CV data would help most for role players. That has not been shown: no gain from CV features has been measured in the prop models, and every candidate prop edge was rejected or retracted ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4)
 
 ---

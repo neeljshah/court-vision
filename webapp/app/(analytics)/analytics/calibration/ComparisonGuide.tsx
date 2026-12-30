@@ -3,7 +3,7 @@
 // Figures come from docs/evidence/CANONICAL_FIGURES.json (n, gap, mde) through verdictRows.
 import Link from "next/link";
 import { VerdictLabel, VERDICT_MEANING, type PacketVerdict } from "@/components/evidence";
-import { SPORT } from "@/components/analytics/calibration/CalibrationVerdictTable";
+import { plainVerdict, SPORT } from "@/components/analytics/calibration/CalibrationVerdictTable";
 import { count } from "@/components/charts/answerMath";
 import type { CanonicalFigure } from "@/lib/canonicalFigures.server";
 
@@ -15,7 +15,7 @@ export function VerdictWords({ rows }: { rows: CanonicalFigure[] }) {
   return (
     <section className="pa-block" aria-labelledby="verdict-words-h">
       <h3 id="verdict-words-h">What the verdict words mean</h3>
-      <ul>{words.map((word) => <li key={word}><VerdictLabel verdict={word} qualifier={false} /> {VERDICT_MEANING[word]}</li>)}</ul>
+      <ul>{words.map((word) => <li key={word}><strong>{plainVerdict(word).replace(/^./, (letter) => letter.toUpperCase())}</strong> (<VerdictLabel verdict={word} qualifier={false} /> in the files). {VERDICT_MEANING[word]}</li>)}</ul>
     </section>
   );
 }
@@ -23,9 +23,10 @@ export function VerdictWords({ rows }: { rows: CanonicalFigure[] }) {
 export function MarketComparisonGuide({ rows }: { rows: CanonicalFigure[] }) {
   const inplay = rows.filter((row) => row.n_unit === "games").length;
   const guide: Array<[string, string, string]> = [
-    [`Verdict table, ${rows.length - inplay} pregame rows`, "Yes", "One forecast per game against the closing price, with the bookmaker margin removed. The gap has a 95% interval."],
-    [`Verdict table, ${inplay} in-play rows`, "Yes", "The model against the Kalshi price at the same moment. The gap has a 95% interval that resamples whole games."],
-    ["Reliability, Brier parts, sharpness, summary by market", "Side by side only", "Model and market are each set against what happened. No interval is published for the difference between them, so these are not a test."],
+    [`Verdict table, ${rows.length - inplay} rows`, "Yes", "One forecast per game against the closing price, with the bookmaker margin removed. The gap has a 95% interval."],
+    ["In play, after the data repair", "Yes, without an interval", "The model against the Kalshi price at the same moments. The gap is printed, but no interval is published, so it is not a test."],
+    [`Older in-play results, ${inplay} rows`, "Yes, on faulty recordings", "The same comparison with a 95% interval that resamples whole games, on recordings that later failed a data check."],
+    ["Reliability, Brier parts, sharpness", "Side by side only", "Model and market are each set against what happened. No interval is published for the difference between them, so these are not a test."],
     ["Baseline column", "No", "A constant 50% forecast. Scoring better than it says nothing about the market."],
   ];
   return (
@@ -62,7 +63,7 @@ export function SampleSizeTable({ rows }: { rows: CanonicalFigure[] }) {
           </tr>)}
         </tbody>
       </table>
-      {sized.length < rows.length ? <p>The in-play rows have no such figure published.</p> : null}
+      {sized.length < rows.length ? <p>No such figure is published for the in-play results.</p> : null}
     </section>
   );
 }

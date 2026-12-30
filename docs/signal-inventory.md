@@ -11,8 +11,7 @@ grouped by data source tier. "Wired" means the feature is in the current trainin
 set for at least one prop model. Feature counts are counted from the tables below; the exact column lists
 are in src/features/feature_engineering.py *(private repository)*.
 
-> **Honesty banner.** "Wired" and SHAP numbers below describe **accuracy / calibration**, not a
-> dollar edge. No model here scored better than the devigged closing price
+> **What this list is not.** A "wired" column is an input, not a measured gain. No model here scored better than the devigged closing price
 > ([scoreboard.md](scoreboard.md)). The descriptive intelligence/atlas layer that feeds many of these features
 > has shown no gain on the served model. No betting edge is claimed here. The single truth source
 > for any number is [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md); retracted figures listed
@@ -79,12 +78,14 @@ Functions: `add_context_features`, `add_external_player_features`,
 
 ## 3. CV Spatial Features
 
-**Source:** Broadcast video, processed through the CV pipeline (YOLOv8 → SIFT
-homography → Kalman+Hungarian → OSNet re-ID → EasyOCR → EventDetector).
+**Source:** Broadcast video, processed through the basketball pipeline (YOLOv8 → SIFT
+homography → Kalman+Hungarian → colour-histogram re-ID → EasyOCR → EventDetector). The other appearance network, OSNet, had
+general ImageNet weights and was the second choice. Rows describe tracker slots, not confirmed players.
 Post-homography computation in `src/features/feature_engineering.py`::`compute_spatial_features`.
 
-**~85 games tracked**; **7 games with full feature extraction** end-to-end
-(defender_distance / spacing / fatigue). Target at the time: 80 CLEAN for the production CV-feature
+**~85 games tracked** and **7 games with full feature extraction** end-to-end
+(defender_distance / spacing / fatigue): a folder count of June 2026, separate from the 241 games in the player-name step
+([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)). Target at the time: 80 CLEAN for the production CV-feature
 gate (Tier 3/4 model retrain); that pipeline has been paused since 2026-09-17. Features marked "Partial" are in the model feature set but
 carry imputed means for non-CV games.
 
@@ -104,7 +105,8 @@ The private file behind it says that no video data was present when the model wa
 per feature ([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)). The retrain that was to test them did not run.
 
 defender_distance, spacing_score and legs_fatigue were the columns the project hoped would add most. That
-hope has not been tested, and no court position behind them was checked against labelled truth.
+hope has not been tested, and no court position behind them was checked against labelled truth. What more video would add
+to a forecast is unknown.
 
 ---
 
@@ -151,8 +153,9 @@ need a working court map; event counts do not.
 
 ## 6. Market Microstructure Features
 
-**Source:** Odds API, Pinnacle direct, Action Network. Collected by
-`src/data/line_monitor.py` and `src/data/action_network.py`.
+**Source (design):** a paid odds service (dropped 2026-07-22), Pinnacle, Action Network. Collected by
+`src/data/line_monitor.py` and `src/data/action_network.py`. Coverage varied by book, and DraftKings was blocked when last
+checked in June 2026.
 
 | Feature | Definition | Source | Wired |
 |---------|-----------|--------|-------|
@@ -189,13 +192,13 @@ complete NLP model.**
 ## 8. Discovered Signals — the SHIP / REJECT verdict catalog
 
 The features above are the *engineered* inputs. Separately, the self-improving loop's **ARM-A**
-proposes **candidate signals** — pure transforms of proof-validated leak-free features (base
-signals) and >=2-column algebraic interactions (joint signals) — and runs each through the **real
-leak-free gate** before it may enter a model. This is the honest-verdict layer.
+proposes **candidate signals**: simple transforms of the features above (base
+signals) and combinations of two or more columns (joint signals). Each has to pass the gate below before it may enter a model.
 
 ### The gate (how a verdict is reached, leak-free)
 
-A candidate must clear, in order:
+This is the design of the gate. For the 60 classes below only the verdicts were kept, so I cannot show that each one went through
+every step. By design a candidate must clear, in order:
 
 1. **Expanding walk-forward** — trained only on the past, scored on the held-out future; no
    in-sample peeking.
@@ -203,7 +206,8 @@ A candidate must clear, in order:
    permuted-null distribution, not just zero.
 3. **Benjamini-Hochberg FDR** — across the whole candidate batch, controlling false-discovery rate
    so one lucky candidate in a large sweep is not mistaken for signal.
-4. **>=2 independent corpora** — single-fold lifts are treated as artifacts, not promotions.
+4. **>=2 independent corpora** — single-fold lifts are treated as artifacts, not promotions. A pass on local data is not a
+   replication; that needs data the search has not seen.
 
 ### Verdict vocabulary
 
@@ -216,7 +220,8 @@ A candidate must clear, in order:
 
 ### The 60 tested classes, by sport
 
-Every class below was compared with the devigged closing price and rejected. The names are the class names in
+None of the 60 was used: the record gives each class the verdict REJECT, with the devigged closing price as the
+benchmark. The names are the class names in
 the code: `Elo` is the team or player rating, `B2B` a game on consecutive days, `H2H` earlier meetings, `Lam`
 expected goals, `Bo5` best of five sets, `Surf` the court surface.
 
@@ -230,18 +235,19 @@ expected goals, `Bo5` best of five sets, `Surf` the court surface.
 
 Source: [retro_correction_report.txt](../scripts/platformkit/eval_gate/retro_correction_report.txt). I kept the
 verdicts and not each class's statistics, so the 60 cannot be re-tested as one family
-([spa_catalog_report.txt](../scripts/platformkit/eval_gate/spa_catalog_report.txt)).
+([spa_catalog_report.txt](../scripts/platformkit/eval_gate/spa_catalog_report.txt); [what can and cannot be said about
+them](evidence/MULTIPLICITY_MEMO_2026-09-22.md)). A separate registry holds 86 signals; none of those was compared with a market price.
 
 ### Observed verdicts (honest)
 
-- **Cross-sport platform signal catalogs (NBA / MLB / soccer / tennis):** the systematic sweeps
-  through this gate ended in **REJECT for every class in all four sports** (table above). No edge is claimed.
+- **Signal catalogs (NBA / MLB / soccer / tennis):** the recorded verdict is **REJECT for every class in all
+  four sports** (table above). No edge is claimed.
 - **NBA prop-model signals (qualitative):** no candidate edge is claimed.
   The earlier **AST** (assists) edge claim was **RETRACTED 2026-07-21** as
   regime-dependent: it broke in the playoffs (see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)).
   An earlier BLK over->under-only segment filter is not claimed as an edge either. Most point-feature additions **REJECT** (a long run
-  of feature-add reverts), and momentum-aligned signals did worse than random in that private run. Video
-  features have shown no gain (section 3).
+  of feature-add reverts). An earlier note here compared momentum signals with random picks; no saved record backs it, and it is
+  withdrawn. Video features have shown no gain (section 3).
 
 These are reported qualitatively where an exact figure would risk reprinting a retracted artifact.
 The discipline: record honest rejects; never fabricate a dollar ROI.

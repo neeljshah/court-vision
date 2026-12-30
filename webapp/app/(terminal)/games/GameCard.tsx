@@ -88,7 +88,7 @@ export function GameCard({
       <div className="flex items-start justify-between gap-2 px-4 pt-4 pb-3">
         <div className="min-w-0 flex-1">
           {/* Away @ Home -- primary headline */}
-          <div className="truncate text-[15px] font-semibold leading-snug text-foreground">
+          <div className="break-words text-[15px] font-semibold leading-snug text-foreground">
             {rec.away}{" "}
             <span className="font-normal text-muted-foreground">@</span>{" "}
             {rec.home}
@@ -169,10 +169,10 @@ export function GameCard({
                 key={side}
                 className="flex items-center justify-between gap-2 border-t border-border px-3 py-1.5 font-data text-[11px] first:border-t-0"
               >
-                <span className="truncate text-muted-foreground">
+                <span className="min-w-0 break-words text-muted-foreground">
                   {side === "home" ? rec.home : rec.away}
                 </span>
-                <span className="flex items-center gap-1.5">
+                <span className="flex shrink-0 items-center gap-1.5">
                   <span className="text-primary">{fmtProb(modelProb)}</span>
                   {boardNoDraw ? null : (
                     <>
@@ -205,7 +205,7 @@ export function GameCard({
               key={`${m.market_type ?? "m"}|${m.side ?? "s"}|${m.line ?? ""}|${i}`}
               className="flex items-center justify-between px-3 py-1.5 font-data text-[11px]"
             >
-              <span className="truncate text-muted-foreground">
+              <span className="min-w-0 break-words text-muted-foreground">
                 {m.market_type} {m.side}
                 {m.line != null ? ` ${m.line}` : ""}
               </span>

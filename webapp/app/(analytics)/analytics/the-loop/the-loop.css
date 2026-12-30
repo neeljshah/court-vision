@@ -3,13 +3,15 @@
 /* Contents list and the count charts (LoopCounts.tsx). Colour repeats what the words say. */
 .loop-contents { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 40px; font-size: 14px; }
 .loop-contents a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
-[id="counts"], [id="by-sport"], [id="the-loop"], [id="scoreboard"], [id="flips"], [id="rejected"], [id="ledger"] { scroll-margin-top: 84px; }
-.lc { margin-bottom: 56px; }
-.lc h2 { font-family: var(--font-display); font-weight: 500; font-size: 30px; letter-spacing: -.01em; margin-bottom: 8px; }
+[id="counts"], [id="by-sport"], [id="kinds"], [id="samples"], [id="the-loop"], [id="scoreboard"], [id="flips"], [id="rejected"], [id="ledger"] { scroll-margin-top: 84px; }
+.lc, .lc-kinds { margin-bottom: 56px; }
+.lc h2, .lc-kinds h2 { font-family: var(--font-display); font-weight: 500; font-size: 30px; letter-spacing: -.01em; margin-bottom: 8px; }
 .lc h3 { font-family: var(--font-display); font-weight: 500; font-size: 20px; margin-bottom: 14px; }
 .lc-lede { font-size: 15.5px; color: var(--ink-2); max-width: 660px; margin-bottom: 18px; }
 .lc figure { background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--radius-card); padding: 22px; margin-top: 18px; }
 .lc figcaption { font-size: 13px; line-height: 1.6; color: var(--ink-3); margin-top: 16px; max-width: 760px; overflow-wrap: anywhere; }
+.lc-axis { margin-top: 12px; font-size: 12.5px; color: var(--ink-3); }
+.lc-four { margin: 18px 0 0; max-width: 760px; }
 .lc ul { list-style: none; }
 .lc-rows { display: grid; gap: 22px; }
 .lc-row > p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; font-size: 14.5px; }
@@ -30,13 +32,28 @@
 .lc-stages i { height: 12px; }
 .lc-stages b { display: block; height: 100%; border-radius: 2px; background: var(--null); }
 .lc-stages strong { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-.lc svg { display: block; width: 100%; max-width: 760px; }
+.lc svg { display: block; width: 100%; }
 .lc svg line { stroke: var(--rule); }
 .lc svg path { fill: none; stroke: var(--accent); stroke-width: 2.5; }
-.lc svg text { font-size: 12px; fill: var(--ink-3); font-family: var(--font-mono); }
+.lc svg text { font-size: 13px; fill: var(--ink-3); font-family: var(--font-mono); }
+/* Sample sizes (SampleSizes.tsx): the colour repeats the name above each strip. */
+.lc svg .ss-name { fill: var(--ink); font-family: var(--font-sans); font-weight: 600; stroke: var(--paper-raised); stroke-width: 5px; paint-order: stroke; }
+.lc svg circle { fill-opacity: .75; }
+.lc svg .ss-held { fill: var(--confirmed); }
+.lc svg .ss-failed { fill: var(--null); }
+.lc svg .ss-withdrawn { fill: var(--reject); }
+.lc svg .ss-undecided { fill: var(--ink-3); }
+.lc svg .ss-median { stroke: var(--ink); stroke-width: 2.5; }
+/* The steps (components/analytics/LoopDiagram.tsx): a step with two lines of text is not stretched to the two result boxes. */
+#the-loop .lp-legend { flex-wrap: nowrap; align-items: baseline; }
+@media (min-width: 821px) { #the-loop .lp-node { align-self: center; } }
+@media (min-width: 900px) {
+  .lc-side { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0 28px; align-items: end; }
+  .lc-side > h3, .ss-table { grid-column: 1 / -1; }
+}
 @media (max-width: 640px) {
   .lc figure { padding: 16px; }
   .lc-stages li { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; }
   .lc-stages i { grid-column: 1 / -1; grid-row: 2; }
-  .lc svg text { font-size: 17px; }
+  .lc svg text { font-size: 25px; }
 }

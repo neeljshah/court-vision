@@ -11,7 +11,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The three recomputed pregame comparisons show no measured improvement over the proportionally devigged reference price. MLB moneyline trails the close: model Brier 0.2429 versus 0.2390 across 13,992 held-out games, with a model-minus-close gap of +0.0039 and a 95% interval of [+0.0028, +0.0051]. Soccer Over/Under 2.5 also trails: 0.2465 versus 0.2390 across 7,558 matches, gap +0.0076, interval [+0.0059, +0.0092]. NBA moneyline is inconclusive at 372 held-out games: 0.1735 versus 0.1672, gap +0.0063, interval [-0.0042, +0.0168]. That NBA interval includes zero but is too wide to establish parity, and the reference price's capture time is unverified.",
+    "answer": "The three recomputed pregame comparisons show no measured improvement over the proportionally devigged reference price. MLB moneyline trails the close: model Brier 0.2429 versus 0.2390 across 13,992 held-out games, with a model-minus-close gap of +0.0039 and a 95% interval of [+0.0028, +0.0051]. Soccer Over/Under 2.5 also trails: 0.2465 versus 0.2390 across 7,558 matches, gap +0.0076, interval [+0.0059, +0.0092]. NBA moneyline is inconclusive at 372 held-out games: 0.1735 versus 0.1672, gap +0.0063, interval [-0.0042, +0.0168]. That NBA interval includes zero but is too wide to establish parity, and the reference price's capture time is unverified. The soccer result is provisional: a forecast could use results of matches played earlier on the same day, and no corrected run is published.",
     "source_artifact": "docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md",
     "as_of": "2026-09-24"
    },
@@ -30,9 +30,9 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "On every pregame slice measured, yes. A real-data candidate search across four sports and six independent corpora rejected every schedule/fatigue/form/h2h/totals signal, requiring BSS>0 AND Diebold-Mariano p<0.05 AND N>=200 on at least two corpora; nothing cleared the bar. Positive full-sample lifts reversed sign across calendar halves, which is the overfit signature.",
+    "answer": "A failed search cannot settle that. None of the tested candidates met the stated criteria on two independent samples: a skill score above zero against the devigged close (BSS>0), a Diebold-Mariano p-value under 0.05 and at least 200 games. The candidates covered schedule, fatigue, form, head-to-head and totals in four sports. Four NBA schedule signals that looked positive over a full season changed sign between its two halves. This fits a market that already prices such facts, but it does not show that no signal could work.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
-    "as_of": "2026-07-07"
+    "as_of": "2026-12-30"
    },
    "tags": [
     "efficiency",
@@ -126,7 +126,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "For soccer Over/Under 2.5, the model trails the proportionally devigged close on 7,558 held-out matches. Model Brier is 0.2465 versus 0.2390 for the close; the model-minus-close gap is +0.0076, with a 95% interval of [+0.0059, +0.0092]. The interval stays above zero, so the close is measurably sharper on this market and sample.",
+    "answer": "For soccer Over/Under 2.5, the model trails the proportionally devigged close on 7,558 held-out matches. Model Brier is 0.2465 versus 0.2390 for the close; the model-minus-close gap is +0.0076, with a 95% interval of [+0.0059, +0.0092]. The interval stays above zero, so the close is measurably sharper on this market and sample. The soccer result is provisional: a forecast could use results of matches played earlier on the same day, and no corrected run is published. Known limitations, corrected 2026-12-30: a private diagnostic without those same-day results left the gap to the close at about +0.0074.",
     "source_artifact": "docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md",
     "as_of": "2026-09-24"
    },
@@ -145,7 +145,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It trails slightly: on ATP match-win the model's Brier is 0.2177 versus the close's 0.2028 over 7,374 matches, a gap of +0.0149, labeled BEHIND. The gap is attributed to same-day freshness (lineups, conditions) the public model cannot see, not a model defect.",
+    "answer": "It trails. On ATP match winners the model's Brier is 0.2177 versus 0.2028 for the devigged close. The ATP model trailed by 0.0149 Brier points over 7,374 matches. No interval is published for this row, and this comparison cannot isolate the cause.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },
@@ -164,7 +164,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Totals trail the close by a freshness gap. NBA total RMSE is 19.17 for the model versus 18.11 for the close (n=372, gap +1.06); MLB total RMSE is 4.72 versus 4.44 (n=1,679, gap +0.28). Both are labeled BEHIND, attributed to injuries/lineups/pitcher/park/weather the market prices and the model cannot see.",
+    "answer": "No, totals trail the close. NBA total RMSE is 19.17 for the model versus 18.11 for the close (n=372, gap +1.06); MLB total RMSE is 4.72 versus 4.44 (n=1,679, gap +0.28). No interval is published for either row. Late news such as injuries, lineups, starting pitcher, park and weather may explain some of the gap, but its contribution was not isolated.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },
@@ -283,7 +283,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "A Brier score is the mean squared error of forecast probabilities against binary outcomes; lower means less probability error, but does not by itself isolate calibration. In this in-game snapshot, MLB model Brier is 0.166759 versus market 0.151008 across 27,351 rows. International soccer model Brier is 0.332522 versus market 0.195157 across 4,265 rows. A constant 0.5 forecast scores 0.25 for any binary outcome balance. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
+    "answer": "A Brier score is the mean squared error of forecast probabilities against binary outcomes; lower means less probability error, but does not by itself isolate calibration. In this in-game snapshot, MLB model Brier is 0.166759 versus market 0.151008 across 27,351 rows. International soccer model Brier is 0.332522 versus market 0.195157 across 4,265 rows. A constant 0.5 forecast scores 0.25 for any binary outcome balance. A drawn international soccer match is scored as 0.5, so a constant 50% forecast scores 0.2156 on these soccer ticks, not 0.25. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
     "as_of": "2026-09-16",
     "date_kind": "snapshot"
@@ -479,7 +479,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The 5-way NNLS win-probability stack scores 0.709 accuracy and 0.193 Brier in 3-fold walk-forward validation. That measures the forecaster on its own; matching the close is a separate and harder bar, and on NBA moneyline the 2026-09-24 recompute cannot tell because its interval includes zero at 372 games.",
+    "answer": "The 5-way NNLS win-probability stack scores 0.709 accuracy and 0.193 Brier in 3-fold walk-forward validation. That measures the forecaster on its own; matching the close is a separate and harder bar, and on NBA moneyline the 2026-09-24 recompute cannot tell because its interval includes zero at 372 games. The two scores are optimistic, because the blend weights were fitted on the scored games.",
     "source_artifact": "docs/JOB_EVIDENCE_PACKET.md",
     "as_of": "2026-07-23"
    },
@@ -537,7 +537,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The published receipt reports lower held-out Brier in both cross-tour tests: 0.1698 (state-time base) to 0.1597 (prior), and 0.1550 (state-time base) to 0.1432 (prior); lower is better. Its verdict is REPLICATED. However, its pregame direction labels and in-game tour counts conflict, so these pairs cannot be confidently assigned to ATP-trained versus WTA-trained transfer. The observation window and snapshot date are not published. These are Brier comparisons with a fitted state-time baseline; no in-play odds join exists.",
+    "answer": "The published receipt reports lower held-out Brier in both cross-tour tests: trained on ATP and tested on WTA, 0.1550 (state-time base) to 0.1432 (prior); trained on WTA and tested on ATP, 0.1698 (state-time base) to 0.1597 (prior); lower is better. Its verdict is REPLICATED. The file had the two direction names swapped until 2026-12-30; no score changed. The observation window and snapshot date are not published. These are Brier comparisons with a fitted state-time baseline; no in-play odds join exists.",
     "source_artifact": "webapp/public/data/showcase/tennis_showcase.json",
     "as_of": "unknown"
    },
@@ -750,7 +750,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "No. A leak-free open-time model has essentially zero correlation with the realized open-to-close move: correlation of (model probability minus opener) with (close minus open) is +0.0038, 95% CI [-0.046, +0.055], i.e. indistinguishable from zero. The move is same-day information/speed, not a cleverer feature a retrospective model can extract.",
+    "answer": "The one tested here did not. A leak-free open-time model has essentially zero correlation with the realized open-to-close move: correlation of (model probability minus opener) with (close minus open) is +0.0038, 95% CI [-0.046, +0.055], i.e. indistinguishable from zero. Why the price moves was not tested, and one model does not rule out another.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },
@@ -924,7 +924,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes. NBA back-to-back, three-in-four, rest, travel, altitude and home-court probes all rejected against the devigged close (home-court advantage was fully absorbed in the devig). The market already prices deterministic calendar physics, so these known facts are not exploitable information.",
+    "answer": "The tests fit that reading but do not establish it. NBA back-to-back, three-in-four, rest, travel, altitude and home-court probes were all rejected against the devigged close. The home-court probe added nothing: its skill score against the close was 0.0000. None of the six reached p < 0.05. They compare two halves of one season, which is weaker than two separate data sets.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },
@@ -1061,7 +1061,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "The cited recomputation measures Brier probability error, not realized returns. MLB moneyline and soccer Over/Under 2.5 trail their proportionally devigged close references; the NBA moneyline result is inconclusive at 372 held-out games. It provides no realized-return measurement.",
+    "answer": "The cited recomputation measures Brier probability error, not realized returns. MLB moneyline and soccer Over/Under 2.5 trail their proportionally devigged close references; the NBA moneyline result is inconclusive at 372 held-out games. It provides no realized-return measurement. The soccer result is provisional: a forecast could use results of matches played earlier on the same day, and no corrected run is published.",
     "source_artifact": "docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md",
     "as_of": "2026-09-24"
    },
@@ -1080,7 +1080,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "Every candidate pregame signal was rejected across at least two corpora, and in the published MLB and international soccer in-game comparisons the model's Brier is worse than the market's, so the system's own evidence points to market efficiency.",
+    "answer": "There is none to give. No candidate pregame signal met the stated criteria, and in the published MLB and international soccer in-game comparisons the model's Brier is worse than the market's. These are measurements of forecast error, not a strategy.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },
@@ -1099,7 +1099,7 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "The recomputation notes that its soccer Over/Under 2.5 model was scored against Pinnacle and trails on that measured slice. It does not provide Pinnacle-specific closing-line value or establish general outperformance against Pinnacle closes, so this question cannot be answered broadly from the cited evidence.",
+    "answer": "The recomputation notes that its soccer Over/Under 2.5 model was scored against Pinnacle and trails on that measured slice. It does not provide Pinnacle-specific closing-line value or establish general outperformance against Pinnacle closes, so this question cannot be answered broadly from the cited evidence. The soccer result is provisional: a forecast could use results of matches played earlier on the same day, and no corrected run is published.",
     "source_artifact": "docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md",
     "as_of": "2026-09-24"
    },

@@ -2,13 +2,13 @@
   "slug": "yordan_alvarez",
   "pack": "mlb_batters",
   "display_name": "Yordan Alvarez",
-  "one_liner": "Yordan Alvarez saw 750 pitches in 2025; his 90th-percentile exit velocity of 107.7 mph is eighth-highest in this pull.",
+  "one_liner": "Yordan Alvarez saw 750 pitches in 2025; his 90th-percentile exit velocity of 107.7 mph is tied for eighth-highest among the 485 batters.",
   "three_things": [
     "107.7 mph is the 90th percentile of his recorded exit velocities.",
-    "235 rows with recorded exit velocity is the smallest exit-velocity sample of any hitter profiled here.",
+    "235 rows with recorded exit velocity is a small sample: the median of the 485 batters in this pull is 446.",
     "Estimated wOBA on contact was .399."
   ],
-  "context_note": "Descriptive only, from a single 2025 Statcast pull (pitches_faced_2025>=300 floor, 485 of 671 batters). Exit-velocity figures use rows with recorded exit velocity. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model: it says nothing about walks, strikeouts, or actual results. This pull carries no swing/miss or launch-angle column, so there is no whiff rate and no barrel profile here. Not park-, role-, or opponent-adjusted, and not a prediction. League-wide ranks were computed by sorting all 485 batters in this manifest on the named field; every printed value is read verbatim. With 235 rows with recorded exit velocity the exit-velocity figures carry wide uncertainty; treat the rank as a description of this season's sample, not a durable rating.",
+  "context_note": "Descriptive only, from a single 2025 Statcast pull (at least 300 pitches faced: 485 of 671 batters). Exit-velocity figures use rows with recorded exit velocity. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model: it says nothing about walks, strikeouts, or actual results. This pull carries no swing/miss or launch-angle column, so there is no whiff rate and no barrel profile here. Not park-, role-, or opponent-adjusted, and not a prediction. League-wide ranks were computed by sorting all 485 batters in this table on the named field; every printed value is read verbatim. With 235 rows with recorded exit velocity the exit-velocity figures carry wide uncertainty; treat the rank as a description of this season's sample, not a durable rating.",
   "cited": [
     {
       "path": "webapp/public/data/showcase/atlas_mlb_batters_manifest.json",

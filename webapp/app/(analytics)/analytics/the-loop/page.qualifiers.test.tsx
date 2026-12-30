@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fireEvent, getDefaultNormalizer, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { claimFamilyLabel } from "@/lib/analytics/claimHistory";
 import TheLoopPage from "./page";
 
 interface SourceFamily {
@@ -24,12 +25,13 @@ describe("The Loop published verdict qualifiers", () => {
     const flips = screen.getByRole("region", { name: "Verdict flips" });
 
     for (const family of source.flipped_families) {
-      const title = within(flips).getByText(family.hypothesis.replaceAll("_", " "), {
+      const title = within(flips).getByText(claimFamilyLabel(family), {
         exact: true,
         normalizer: getDefaultNormalizer({ collapseWhitespace: false }),
       });
       // The title's next sibling contains only visible verdict badges. Receipt
       // labels, chart text and full history cannot satisfy this assertion.
+      expect(title).toHaveAttribute("title", family.hypothesis);
       const sequence = title.nextElementSibling!;
       const badges = Array.from(sequence.children).map(wrapper => wrapper.lastElementChild!);
       expect(badges.map(badge => badge.textContent?.trim()), family.hypothesis)

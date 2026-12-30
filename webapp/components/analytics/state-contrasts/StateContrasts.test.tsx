@@ -29,6 +29,14 @@ describe("StateContrasts", () => {
     expect(container.querySelector("figcaption")).toHaveTextContent("Forecast observations are shown per row");
   });
 
+  it("puts the difference beside the two phases, before the columns it is made of", () => {
+    render(<StateContrasts sports={sports} />);
+    expect(screen.getAllByRole("columnheader").map((th) => th.textContent)).toEqual(["Earlier phase", "Later phase", "Difference in outcome frequency",
+      "Earlier outcome frequency", "Later outcome frequency", "Earlier forecasts", "Later forecasts", "Smaller group"]);
+    const cells = within(screen.getAllByRole("row")[1]).getAllByRole("cell").map((td) => td.textContent);
+    expect(cells).toEqual(["innings 1-3, forecast 20% to 40%", "innings 4-6, forecast 20% to 40%", "+13.00 pp", "35.00%", "48.00%", "100", "120", "100"]);
+  });
+
   it("keeps all forecast-band contrasts behind an explicit control", () => {
     render(<StateContrasts sports={sports} />);
     const control = screen.getByLabelText("Forecast band");

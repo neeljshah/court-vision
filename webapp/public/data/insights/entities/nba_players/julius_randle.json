@@ -8,7 +8,7 @@
     "32.2 percent from three.",
     "47.9 percent from the field overall. The atlas does not report shot locations."
   ],
-  "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used.",
+  "context_note": "Per-36-minute rates over a 3-season sample, not per-game and not full-career figures. Nothing is adjusted for opponent, teammates, role, or shot difficulty, and only players with at least 800 minutes are included. Games and minutes measure availability, not how well those minutes were used.",
   "cited": [
     {
       "path": "webapp/public/data/showcase/atlas_nba_manifest.json",

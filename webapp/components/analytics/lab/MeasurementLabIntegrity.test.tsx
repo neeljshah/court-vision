@@ -18,7 +18,7 @@ const data: LabData = {
 describe("MeasurementLab novel integrity notices", () => {
   beforeEach(() => window.history.replaceState(null, "", "/analytics/lab"));
 
-  it("labels an affected novel card before its headline and leaves clear cards unmarked", () => {
+  it("labels an affected novel card between its title and its headline and leaves clear cards unmarked", () => {
     render(<MeasurementLab data={data} />);
     const affected = screen.getByRole("heading", { name: "Live Clock Fraction" }).closest("article");
     const clear = screen.getByRole("heading", { name: "Clear card" }).closest("article");
@@ -26,7 +26,9 @@ describe("MeasurementLab novel integrity notices", () => {
     expect(clear).not.toBeNull();
     const notice = within(affected!).getByRole("note", { name: /^Data integrity/ });
     expect(notice).toHaveTextContent("revision 2");
-    expect(notice.compareDocumentPosition(within(affected!).getByRole("heading", { name: "Live Clock Fraction" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(notice.compareDocumentPosition(within(affected!).getByRole("heading", { name: "Live Clock Fraction" })) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+    expect(within(affected!).getByText(/^Rebuilt data:/)).toBeVisible();
+    expect(notice.compareDocumentPosition(within(affected!).getByText("Published timing measurement.")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(within(clear!).queryByRole("note", { name: /^Data integrity/ })).not.toBeInTheDocument();
   });
 

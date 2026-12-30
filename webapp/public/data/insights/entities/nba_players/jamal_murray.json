@@ -2,13 +2,13 @@
   "slug": "jamal_murray",
   "pack": "nba_players",
   "display_name": "Jamal Murray",
-  "one_liner": "Jamal Murray shoots 41.6 percent from three -- the highest three-point rate among the guards profiled in this expanded marquee set.",
+  "one_liner": "Jamal Murray shoots 41.6 percent from three -- the 16th-highest three-point rate among the 482 players in the atlas.",
   "three_things": [
     "41.6 percent from deep with 23.8 points per 36 minutes.",
     "6.8 assists per 36 minutes.",
     "87.6 percent on free throws."
   ],
-  "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used. The comparison is scoped to the players with insight files in this set, not to the full 482-player atlas.",
+  "context_note": "Per-36-minute rates over a 3-season sample, not per-game and not full-career figures. Nothing is adjusted for opponent, teammates, role, or shot difficulty, and only players with at least 800 minutes are included. Games and minutes measure availability, not how well those minutes were used. The rank covers all 482 players in the atlas and is not adjusted for the number of attempts, which is not published.",
   "cited": [
     {
       "path": "webapp/public/data/showcase/atlas_nba_manifest.json",

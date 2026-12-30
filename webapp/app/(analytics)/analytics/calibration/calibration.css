@@ -2,7 +2,9 @@
 .calibration-kicker { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 .calibration-title { margin: 8px 0 16px; color: var(--ink); font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.03; }
 .calibration-intro { max-width: 760px; color: var(--ink-2); font-size: 17px; line-height: 1.7; }
-.calibration-intro + .calibration-intro { margin-top: 12px; }
+.depth + .calibration-intro { margin-top: 28px; }
+/* Cards on this page share one width: the page frame. */
+.calibration-page :is(.rc, .pt) { max-width: none; }
 .calibration-definitions { max-width: 860px; margin-top: 28px; padding: 22px 24px; border: 1px solid var(--rule); border-radius: var(--radius-panel); background: var(--paper-raised); }
 .calibration-definitions h2 { color: var(--ink); font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; letter-spacing: -.015em; }
 .calibration-definitions dl { display: grid; gap: 14px; margin-top: 16px; }
@@ -10,7 +12,8 @@
 .calibration-definitions dd { margin-top: 2px; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
 .calibration-section { margin-top: 42px; }
 .calibration-section h2 { color: var(--ink); font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; letter-spacing: -.02em; }
-.calibration-section > p { margin-top: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.7; }
+.calibration-section > :is(p, ul) { margin-top: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.7; }
+.calibration-section > ul { padding-left: 20px; }
 .cr-shell { margin-top: 24px; border: 1px solid var(--rule); border-radius: var(--radius-panel); background: var(--paper-raised); padding: 24px; }
 .cr-controls { display: flex; align-items: end; justify-content: space-between; gap: 18px; }
 .cr-controls label { display: grid; gap: 6px; color: var(--ink-3); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -23,19 +26,23 @@
 .cr-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0 8px; color: var(--ink-3); font-size: 12px; }
 .cr-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .cr-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
-.cr-legend .cr-diagonal { width: 18px; height: 0; border-radius: 0; border-top: 1px dashed var(--rule-strong); }
+.cr-legend .cr-diagonal { width: 22px; height: 0; border-radius: 0; border-top: 2px dashed var(--ink-3); }
 .cr-legend .cr-hollow { border: 2px solid var(--ink-3); background: var(--paper-raised); }
 .cr-chart-wrap { overflow-x: auto; }
 .cr-chart-wrap svg { fill: currentColor; display: block; min-width: 570px; width: 100%; max-width: 640px; color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; }
+/* The phone layout (useNarrow) is drawn 300 units wide, so it fills the box and is never cut. */
+.cr-chart-wrap svg[data-narrow] { min-width: 0; max-width: 420px; }
+/* From 1000px the worked examples stand beside the diagram instead of leaving half the card empty. */
+@media (min-width: 1000px) { .cr-main { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 28px; align-items: start; } .cr-main .cr-worked-examples { grid-template-columns: minmax(0, 1fr); } }
 .cr-worked-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
-.cr-worked-example { padding: 16px; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-tint); }.cr-worked-label { color: var(--ink-3); font: 700 10px var(--font-mono); letter-spacing: .07em; text-transform: uppercase; }.cr-worked-example h3 { margin-top: 5px; color: var(--ink); font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; }.cr-worked-example p:not(.cr-worked-label) { margin-top: 8px; color: var(--ink-2); font-size: 13px; line-height: 1.55; }.cr-worked-example dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 16px; margin-top: 13px; }.cr-worked-example dt { color: var(--ink-3); font-size: 10px; text-transform: uppercase; }.cr-worked-example dd { margin-top: 2px; color: var(--ink); font: 700 12px var(--font-mono); }
+.cr-worked-example { padding: 16px; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-tint); }.cr-worked-label { color: var(--ink-3); font: 700 10px var(--font-mono); letter-spacing: .07em; text-transform: uppercase; }.cr-worked-example h3 { margin-top: 5px; color: var(--ink); font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; }.cr-worked-example p:not(.cr-worked-label) { margin-top: 8px; color: var(--ink-2); font-size: 13px; line-height: 1.55; }.cr-worked-example dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 16px; margin-top: 13px; }.cr-worked-example dt { color: var(--ink-3); font-size: 11px; text-transform: uppercase; }.cr-worked-example dd { margin-top: 2px; color: var(--ink); font: 700 12px var(--font-mono); }
 .cr-grid { stroke: var(--rule); stroke-width: 1; }
-.cr-reference { stroke: var(--rule-strong); stroke-dasharray: 5 5; stroke-width: 1.25; }
+.cr-reference { stroke: var(--ink-3); stroke-dasharray: 6 4; stroke-width: 1.75; }
 .cr-axis { fill: var(--ink-2); font-family: var(--font-sans); font-size: 12px; }
 .cr-table-wrap { margin-top: 24px; overflow-x: auto; }
 .cr-table { width: 100%; min-width: 920px; border-collapse: collapse; color: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
 .cr-table caption { caption-side: top; padding-bottom: 10px; color: var(--ink-3); font-size: 12px; text-align: left; }
-.cr-table th { border-bottom: 1px solid var(--rule-strong); color: var(--ink-3); font-size: 10px; font-weight: 700; letter-spacing: .07em; padding: 9px 10px; text-align: right; text-transform: uppercase; white-space: nowrap; }
+.cr-table th { border-bottom: 1px solid var(--rule-strong); color: var(--ink-3); font-size: 11px; font-weight: 700; letter-spacing: .07em; padding: 9px 10px; text-align: right; text-transform: uppercase; white-space: nowrap; }
 .cr-table td { border-bottom: 1px solid var(--rule); padding: 10px; text-align: right; white-space: nowrap; }
 .cr-table th:first-child, .cr-table td:first-child, .cr-table th:nth-child(2), .cr-table td:nth-child(2) { text-align: left; }
 .cr-inspect { min-height: 24px; padding: 2px 8px; border: 1px solid var(--rule-strong); border-radius: var(--radius-chip);
@@ -47,10 +54,16 @@
 .cr-empty { margin-top: 20px; padding: 24px; border: 1px dashed var(--rule-strong); border-radius: var(--radius-card); color: var(--ink-3); }
 .calibration-table-wrap { margin-top: 20px; overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }
 .calibration-table { width: 100%; min-width: 760px; border-collapse: collapse; color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
-.calibration-table th { background: var(--paper-tint); color: var(--ink-3); font-size: 10px; font-weight: 700; letter-spacing: .08em; padding: 12px 14px; text-align: left; text-transform: uppercase; white-space: nowrap; }
+.calibration-table th { background: var(--paper-tint); color: var(--ink-3); font-size: 12px; font-weight: 600; line-height: 1.35; padding: 12px 14px; text-align: left; vertical-align: bottom; }
 .calibration-table td { border-top: 1px solid var(--rule); padding: 12px 14px; vertical-align: top; }
 .calibration-table td:not(:first-child) { font-family: var(--font-mono); }
 .calibration-table td:last-child { font-family: var(--font-sans); color: var(--ink-2); }
+/* Two name columns, then figures: headers wrap, figures line up on the right. */
+.cal-num :is(th, td) { padding-inline: 10px; }
+.cal-num :is(th, td):nth-child(n+3) { text-align: right; }
+.cal-num td:nth-child(2), .cal-num td:last-child { color: var(--ink); font-family: var(--font-sans); }
+.cal-num td:last-child { font-family: var(--font-mono); }
+.depth > .calibration-table-wrap + p { margin-top: 12px; }
 /* Verdict table: nine columns, sport, market and moment in the first, so it stays a table from 900px
    up. Below that each row becomes a card: its name on top, then the eight values in even columns. */
 .calibration-table caption { padding: 10px 14px; text-align: left; }
@@ -63,6 +76,7 @@
 .cal-verdicts tbody th small { color: var(--ink-3); }
 .cal-nowrap { white-space: nowrap; }
 .cal-verdicts ~ p { padding: 0 14px 10px; }
+@media (min-width: 900px) { .cal-verdicts :is(th, td):nth-child(n+3):nth-child(-n+7) { text-align: right; } }
 @media (max-width: 899px) {
   .cal-verdicts, .cal-verdicts caption, .cal-verdicts tbody { display: block; }
   .cal-verdicts thead { display: none; }
@@ -74,7 +88,7 @@
 }
 @media (max-width: 680px) { .cal-verdicts tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Edge shadow on a table that still scrolls sideways (same recipe as globals.css). */
-.calibration-table-wrap, .cr-table-wrap {
+.calibration-table-wrap, .cr-table-wrap, .cr-chart-wrap {
   background:
     linear-gradient(to right, var(--paper-raised), transparent) left / 36px 100% no-repeat local,
     linear-gradient(to left, var(--paper-raised), transparent) right / 36px 100% no-repeat local,
@@ -91,9 +105,17 @@ html[data-theme="dark"] .calibration-page { --series-1: #3987e5; --series-2: #d9
 .cal-status { margin-top: 10px; color: var(--ink-2); font-size: 14px; }
 .cal-limits { margin-top: 42px; padding: 18px 22px; border: 1px solid var(--rule); border-radius: var(--radius-panel); background: var(--paper-raised); color: var(--ink-2); font-size: 14px; line-height: 1.6; }
 .cal-limits ul { margin: 8px 0 0 18px; list-style: disc; }
-.cal-hist svg { display: block; min-width: 570px; width: 100%; max-width: 620px; color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; }
+/* Sharpness: one card per sport, side by side from 1000px. */
+.cal-pair { display: grid; gap: 18px; margin-top: 18px; }
+.cal-hist { margin: 0; padding: 20px 22px; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }
+.cal-hist h3 { color: var(--ink); font-size: 16px; font-weight: 600; }
+.cal-hist .cr-legend { margin: 6px 0 8px; }
+.cal-hist figcaption { margin-top: 8px; color: var(--ink-2); font-size: 13px; line-height: 1.55; }
+.cal-hist .cr-chart-wrap svg { font-family: var(--font-sans); font-size: 13px; font-variant-numeric: tabular-nums; }
+.cal-hist .cr-chart-wrap svg[data-narrow] { font-size: 12px; }
+@media (min-width: 1000px) { .cal-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cal-hist .cr-chart-wrap svg { min-width: 0; } }
 .cr-view { margin-left: auto; }
 .cr-direct { font-family: var(--font-sans); font-size: 12px; fill: var(--ink-2); }
 @media (pointer: coarse) { .cr-toggle button, .cr-controls select { min-height: 44px; } }
-.cr-count { fill: var(--ink-2); font-family: var(--font-sans); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.cr-count { fill: var(--ink-2); font-family: var(--font-sans); font-size: 11px; font-variant-numeric: tabular-nums; }
 .cr-count-head { fill: var(--ink); font-family: var(--font-sans); font-size: 12px; font-weight: 600; }

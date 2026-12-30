@@ -175,7 +175,7 @@ export function OnboardingGuide({ open, setOpen, returnFocusTo }: {
 
         <p className="mt-1 text-[11px] leading-relaxed text-faint">
           This guide is dismissible and non-blocking. Re-open it any time with
-          the &quot;?&quot; button in the bottom-right corner.
+          the &quot;?&quot; button at the bottom of the page.
         </p>
       </DialogContent>
     </Dialog>

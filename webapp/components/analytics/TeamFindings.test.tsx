@@ -111,3 +111,29 @@ it("does not display a different team's finding when the team or source is unava
     unmount();
   }
 });
+
+it("draws all 29 opponents of every team, highest average first, ten in the open", () => {
+  let drawn = 0;
+  for (const { entity } of atlas.entries) {
+    const { container, unmount } = render(<TeamMatchups team={entity} source={gridPath} />);
+    const totals = grid.pairings.filter(r => r.row === entity).map(r => r.mean_total).sort((a, b) => b - a);
+    const figure = container.querySelector("figure")!;
+    const rows = [...figure.querySelectorAll("ol li")];
+    expect(rows.map(row => row.querySelector("strong")!.textContent)).toEqual(totals.map(total => total.toFixed(2)));
+    expect(figure.querySelectorAll("details li")).toHaveLength(19);
+    expect(figure.querySelector("h3")).toHaveTextContent(`from ${totals[28].toFixed(2)} to ${totals[0].toFixed(2)} across 29 opponents`);
+    expect(container.querySelectorAll(".team-plot-table tbody tr")).toHaveLength(29);
+    drawn += rows.length;
+    unmount();
+  }
+  expect(drawn).toBe(870);
+});
+
+it("reads Atlanta's ends from the grid and says where the axis starts", () => {
+  const { container } = render(<TeamMatchups team="ATL" source={gridPath} />);
+  const rows = container.querySelectorAll("figure ol li");
+  expect(rows[0]).toHaveTextContent("Indiana Pacers10 meetings255.70");
+  expect(rows[28]).toHaveTextContent("Houston Rockets6 meetings221.50");
+  expect(container.querySelector("figure")).toHaveTextContent("the axis starts at 180, not at zero");
+  expect(container.querySelector("figcaption")).toHaveTextContent("5 to 12 meetings a pair, home and away together, no adjustment for rosters");
+});

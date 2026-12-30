@@ -8,7 +8,8 @@ export type GuideEntry = {
   entity: string; card_type?: string; sport?: string; as_of?: string; floors?: string;
   key_numbers: Record<string, unknown>;
 };
-export type Spread = { title: string; axis: string; digits: number; values: number[]; marked: { name: string; value: number } };
+/** `key` is the measure behind `values`; tennis shares are shown times 100 (`scale`). */
+export type Spread = { key: string; scale?: number; title: string; axis: string; digits: number; values: number[]; marked: { name: string; value: number } };
 export type Guide = { measures: string; floor: string; example: string; spread?: Spread };
 
 const num = (entry: GuideEntry, key: string): number | null => {
@@ -49,7 +50,7 @@ function nbaPlayers(entries: GuideEntry[]): Guide {
     measures: `Points, rebounds and assists per 36 minutes on court, and shooting percentages, over up to ${Math.max(...column(entries, "seasons_played"))} seasons in the snapshot.`,
     floor: `At least ${floor} minutes. ${kept} of ${all} players clear it; the others have no card.`,
     example: `${nameOf(who)} has the most minutes here: ${whole(need(who, "career_minutes"))} in ${need(who, "career_games")} games. The rate of ${rate.toFixed(1)} points per 36 minutes is above ${below(points, rate)} of ${points.length} players. It is not adjusted for role, teammates or opponents.`,
-    spread: { title: `Half of the ${points.length} players score between ${low} and ${high} points per 36 minutes`, axis: "points per 36 minutes", digits: 1, values: points, marked: { name: nameOf(who), value: rate } },
+    spread: { key: "career_pts_per36", title: `Half of the ${points.length} players score between ${low} and ${high} points per 36 minutes`, axis: "points per 36 minutes", digits: 1, values: points, marked: { name: nameOf(who), value: rate } },
   };
 }
 
@@ -58,10 +59,10 @@ function nbaTeams(entries: GuideEntry[]): Guide {
   const points = column(entries, "ppg_latest_season"), who = top(entries, "ppg_latest_season"), rate = need(who, "ppg_latest_season");
   const [low, high] = middleHalf(points, (v) => v.toFixed(1));
   return {
-    measures: "Points per game and a pace estimate for the latest season, and the points, rebounds and assists of the player with the most minutes for that team.",
+    measures: "Points per game and a pace estimate for the latest season, and the points, rebounds and assists of the player with the most minutes for that team, added into one number per 36 minutes.",
     floor: `No team is left out. Each has at least ${floor} games over ${seasons} seasons.`,
-    example: `The ${nameOf(who)} scored the most in the latest season: ${rate.toFixed(1)} points per game. The card covers ${need(who, "games_total")} games. A fast pace raises this number, so it does not rank offences.`,
-    spread: { title: `Half of the ${points.length} teams scored between ${low} and ${high} points per game`, axis: "points per game, latest season", digits: 1, values: points, marked: { name: nameOf(who), value: rate } },
+    example: `The ${nameOf(who)} scored the most in the latest season: ${rate.toFixed(1)} points per game. The card covers ${need(who, "games_total")} games. A fast pace raises this number, so it does not rank offenses.`,
+    spread: { key: "ppg_latest_season", title: `Half of the ${points.length} teams scored between ${low} and ${high} points per game`, axis: "points per game, latest season", digits: 1, values: points, marked: { name: nameOf(who), value: rate } },
   };
 }
 
@@ -73,7 +74,7 @@ function mlbBatters(entries: GuideEntry[]): Guide {
     measures: `The pitches each batter saw in ${season} and how hard the ball came off the bat.`,
     floor: `At least ${floor} pitches faced in ${season}. ${kept} of ${all} batters clear it. Contact numbers rest on fewer rows: only pitches with a recorded exit speed.`,
     example: `${nameOf(who)} faced the most pitches: ${whole(need(who, "pitches_faced"))}. The average exit speed of ${speed.toFixed(1)} mph comes from ${whole(need(who, "n_batted_balls"))} of them and is above ${below(speeds, speed)} of ${speeds.length} batters.`,
-    spread: { title: `Half of the ${speeds.length} batters average between ${low} and ${high} mph off the bat`, axis: "average exit speed, mph", digits: 1, values: speeds, marked: { name: nameOf(who), value: speed } },
+    spread: { key: "avg_exit_velo", title: `Half of the ${speeds.length} batters average between ${low} and ${high} mph off the bat`, axis: "average exit speed, mph", digits: 1, values: speeds, marked: { name: nameOf(who), value: speed } },
   };
 }
 
@@ -107,7 +108,7 @@ function soccer(entries: GuideEntry[]): Guide {
     measures: `Points, goals and clean sheets (matches with no goal conceded) over each club's prior ${prior} matches, overall, at home and away. The latest recorded match is left out.`,
     floor: `At least ${prior} prior matches, ${home} at home and ${home} away. The same-season clean-sheet rate needs ${season}.`,
     example: `${nameOf(who)} has the widest goal difference: ${need(who, "gf_l10").toFixed(1)} scored and ${need(who, "ga_l10").toFixed(1)} conceded per match, ${signed(gap, 1)}. ${prior} matches is a small sample, and opponents are not adjusted for.`,
-    spread: { title: `Half of the ${gaps.length} clubs sit between ${low} and ${high} goals per match`, axis: `goal difference per match, prior ${prior}`, digits: 1, values: gaps, marked: { name: nameOf(who), value: gap } },
+    spread: { key: "gd_l10", title: `Half of the ${gaps.length} clubs sit between ${low} and ${high} goals per match`, axis: `goal difference per match, prior ${prior}`, digits: 1, values: gaps, marked: { name: nameOf(who), value: gap } },
   };
 }
 
@@ -119,8 +120,8 @@ function tennis(entries: GuideEntry[]): Guide {
   return {
     measures: "The share of matches each player won on hard, clay and grass courts, and the gap between surfaces.",
     floor: `At least ${rate} matches on a surface for a win rate, ${gapFloor} on each for the clay-hard gap, ${grass} for the grass gap. Below that the table shows --. Exact match counts are not published.`,
-    example: `${nameOf(who)} has the widest gap in favour of clay among players with both rates: ${pct(need(who, "clay_wr_career"))} on clay and ${pct(value)} on hard. Opponents on the two surfaces differ, and that is not adjusted for.`,
-    spread: { title: `Half of the ${hard.length} players with a hard-court rate won between ${low} and ${high}`, axis: "hard-court matches won, %", digits: 0, values: hard.map((v) => v * 100), marked: { name: nameOf(who), value: value * 100 } },
+    example: `${nameOf(who)} has the widest gap in favor of clay among players with both rates: ${pct(need(who, "clay_wr_career"))} on clay and ${pct(value)} on hard. Opponents on the two surfaces differ, and that is not adjusted for.`,
+    spread: { key: "hard_wr_career", scale: 100, title: `Half of the ${hard.length} players with a hard-court rate won between ${low} and ${high}`, axis: "hard-court matches won, %", digits: 0, values: hard.map((v) => v * 100), marked: { name: nameOf(who), value: value * 100 } },
   };
 }
 
@@ -151,6 +152,39 @@ export function packGuide(pack: string, entries: GuideEntry[]): Guide | null {
   return entries.length && GUIDES[pack] ? GUIDES[pack](entries) : null;
 }
 
+/** The guide of the group one card belongs to. Pitch and calibration files hold more than one kind of card. */
+export function profileGuide(pack: string, entries: GuideEntry[], entry: GuideEntry): Guide | null {
+  if (pack === "calibration") {
+    const kind = entry.card_type === "prob_band" ? "prob_band" : "time_checkpoint";
+    return calibrationGuide(kind, entries.filter((e) => e.card_type === kind));
+  }
+  const kind = entry.entity.split(":")[0];
+  return packGuide(pack, pack === "mlb_pitch" ? entries.filter((e) => e.entity.split(":")[0] === kind) : entries);
+}
+
+export type Neighbor = { slug: string; entry: GuideEntry; value: number; rank: number };
+type Profiles = Array<{ slug: string; entry: GuideEntry }>;
+/** Everyone with a value, high to low. Equal values share a rank. */
+function ordered(profiles: Profiles, key: string): Neighbor[] {
+  const rows = profiles.flatMap(({ slug, entry }) => { const value = num(entry, key); return value === null ? [] : [{ slug, entry, value }]; })
+    .sort((a, b) => b.value - a.value || a.slug.localeCompare(b.slug));
+  let rank = 1;
+  return rows.map((row, i) => { if (i && row.value < rows[i - 1].value) rank = i + 1; return { ...row, rank }; });
+}
+/** Five profiles in order of one measure, high to low, around one of them. */
+export function neighbors(profiles: Profiles, key: string, slug: string, size = 5): Neighbor[] {
+  const rows = ordered(profiles, key);
+  const at = rows.findIndex((row) => row.slug === slug);
+  if (at < 0) return [];
+  const start = Math.max(0, Math.min(at - Math.floor(size / 2), rows.length - size));
+  return rows.slice(start, start + size);
+}
+/** The highest profiles on one measure, how many have a value, and how many more tie with the last one shown. */
+export function leaders(profiles: Profiles, key: string, size = 5): { rows: Neighbor[]; ranked: number; tied: number } {
+  const all = ordered(profiles, key), rows = all.slice(0, size);
+  return { rows, ranked: all.length, tied: all.slice(size).filter((row) => row.value === rows[size - 1].value).length };
+}
+
 /** The sample behind one card, or the floor where the file publishes no count. */
 export function sampleLine(pack: string, entry: GuideEntry): string {
   if (pack === "nba_players") return `${need(entry, "career_games")} games, ${whole(need(entry, "career_minutes"))} minutes`;
@@ -158,7 +192,7 @@ export function sampleLine(pack: string, entry: GuideEntry): string {
   if (pack === "mlb_batters") return `${whole(need(entry, "pitches_faced"))} pitches faced`;
   if (pack === "mlb_pitch") return `${whole(need(entry, "n_pitches"))} pitches`;
   if (pack === "calibration") return `${whole(need(entry, "n"))} rows`;
-  if (pack === "soccer") return `prior ${floorNumbers(entry, /window=trailing(\d+)/)[0]} matches`;
+  if (pack === "soccer") return `prior ${floorNumbers(entry, /window=trailing(\d+)/)[0]} matches, latest one left out`;
   return `match count not published (${floorNumbers(entry, /hard_n>=(\d+)/)[0]} or more per surface rate)`;
 }
 /** NBA and MLB cards carry the latest game date in their source; the other groups only the date they were calculated. */

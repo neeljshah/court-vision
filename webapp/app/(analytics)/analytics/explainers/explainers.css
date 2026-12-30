@@ -1,0 +1,16 @@
+.explainer-picture { max-width: 860px; margin: 28px 0 0; padding: 20px; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }
+.explainer-picture h2 { font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.explainer-picture > p { margin: 6px 0 16px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.explainer-picture figcaption { margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.explainer-group { margin-top: 40px; }
+.explainer-group h2 { font-family: var(--font-display); font-size: 25px; font-weight: 500; color: var(--ink); }
+.explainer-cards { display: grid; gap: 16px; margin-top: 14px; }
+.explainer-card { display: flex; flex-direction: column; padding: 20px 22px; color: inherit; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }
+.explainer-card:hover { border-color: var(--accent); text-decoration: none; }
+.explainer-card h3 { font-family: var(--font-display); font-size: 21px; font-weight: 500; line-height: 1.25; color: var(--ink); }
+.explainer-card p { margin: 8px 0 14px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.explainer-card small { margin-top: auto; font-size: 12px; color: var(--ink-3); }
+@media (min-width: 720px) {
+  .explainer-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .explainer-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

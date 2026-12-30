@@ -10,7 +10,8 @@ const SERIES = [
   { key: "model", name: "My model", ink: "hsl(var(--s-model))" },
 ] as const;
 
-export function HoldoutChart() {
+/** The figure alone; /verify/ shows it too. Its axes span the data, not 0 to 1. */
+export function HoldoutFigure() {
   const d = loadHoldout();
   const all = [...d.reliability.model, ...d.reliability.close].flatMap((b) => [b.mean_p, b.observed_rate]);
   const lo = Math.floor(Math.min(...all) * 10) / 10, hi = Math.ceil(Math.max(...all) * 10) / 10;
@@ -23,12 +24,6 @@ export function HoldoutChart() {
     ? <circle key={b.mean_p} cx={X(b.mean_p)} cy={Y(b.observed_rate)} r={5} fill={s.ink} />
     : <rect key={b.mean_p} x={X(b.mean_p) - 4.5} y={Y(b.observed_rate) - 4.5} width={9} height={9} fill={s.ink} />;
   return (
-    <section aria-labelledby="holdout-h">
-      <h2 id="holdout-h" className="scroll-mt-20 text-lg font-semibold text-foreground">One forecast, checked end to end</h2>
-      <p className="m-0 mt-2 text-sm leading-relaxed text-muted-foreground">
-        The question was whether a soccer match would have three goals or more. I sorted {d.n.toLocaleString("en-US")} matches into
-        ten equal groups, from the lowest forecast to the highest, and counted how often it happened in each.
-      </p>
       <figure className="m-0 mt-3 grid gap-4 border border-border bg-card p-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" data-testid="holdout-chart">
         <div>
           <h3 className="m-0 text-base font-semibold text-foreground">
@@ -36,10 +31,10 @@ export function HoldoutChart() {
           </h3>
           <svg viewBox="0 0 390 330" role="img" className="mt-2 h-auto w-full"
             aria-label={`Forecast against outcome in ten groups. My model's groups run from ${pc(m[0])} to ${pc(m[1])}, the closing price's from ${pc(c[0])} to ${pc(c[1])}. Both lie near the diagonal.`}>
-            {ticks.map((t) => (
+            {ticks.map((t, i) => (
               <g key={t} stroke="hsl(var(--border))" strokeWidth={1} fontSize={12}>
                 <line x1={X(t)} x2={X(t)} y1={Y(hi)} y2={Y(lo)} /><line x1={X(lo)} x2={X(hi)} y1={Y(t)} y2={Y(t)} />
-                <text x={X(t)} y={308} textAnchor="middle" stroke="none" fill="hsl(var(--muted-foreground))">{pc(t)}</text>
+                <text x={X(t)} y={310} textAnchor={i ? "middle" : "start"} stroke="none" fill="hsl(var(--muted-foreground))">{pc(t)}</text>
                 <text x={40} y={Y(t) + 4} textAnchor="end" stroke="none" fill="hsl(var(--muted-foreground))">{pc(t)}</text>
               </g>
             ))}
@@ -69,6 +64,18 @@ export function HoldoutChart() {
           <a href={githubDoc(HOLDOUT_CARD)} className="text-foreground underline underline-offset-2">public data card</a>. <SoccerFault />
         </figcaption>
       </figure>
+  );
+}
+
+export function HoldoutChart() {
+  return (
+    <section aria-labelledby="holdout-h">
+      <h2 id="holdout-h" className="scroll-mt-20 text-lg font-semibold text-foreground">One forecast, checked end to end</h2>
+      <p className="m-0 mt-2 text-sm leading-relaxed text-muted-foreground">
+        The question was whether a soccer match would have three goals or more. I sorted {loadHoldout().n.toLocaleString("en-US")} matches into
+        ten equal groups, from the lowest forecast to the highest, and counted how often it happened in each.
+      </p>
+      <HoldoutFigure />
     </section>
   );
 }

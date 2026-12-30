@@ -35,3 +35,9 @@ it("omits the cohort when ranked support is unknown", () => {
   expect(screen.getByRole("img", { name: "Percentile rank 82" })).toBeInTheDocument();
   expect(screen.queryByText(/measured profiles/)).not.toBeInTheDocument();
 });
+
+it("prints both ends of the scale beside the bar", () => {
+  render(<PercentileBar pct={31} nRanked={184} />);
+  expect(screen.getByText("0", { exact: true })).toHaveAttribute("aria-hidden", "true");
+  expect(screen.getByText("100", { exact: true })).toHaveAttribute("aria-hidden", "true");
+});

@@ -25,6 +25,10 @@ python -m pytest scripts/platformkit/eval_gate/test_shin.py -q
 
 Run test files one at a time, never the whole suite.
 
+What will not run on a public clone: anything that imports `src/`, `api/` or a sport adapter, and anything that reads
+`data/`. Such a command stops on a missing module or prints `CORPUS MISSING`; that is expected, not a bug. The full list of
+what ran and what did not is in [the audit of 2026-10-20](docs/evidence/REPRODUCE_AUDIT_2026-10-20.md).
+
 ## Rules for any change
 
 - One logical change per pull request, with the test file that covers it.

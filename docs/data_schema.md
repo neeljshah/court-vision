@@ -12,13 +12,14 @@ This document describes every data point tracked or collected by the system, wha
 
 ## 1. CV Tracking Output — `tracking_data.csv`
 
-The primary output of the computer vision pipeline. One row per player per frame. ~25,000 rows per game clip.
+The primary output of the computer vision pipeline. One row per tracker slot per frame (a slot is not a confirmed player). ~25,000 rows per game clip.
 
 ### Core Columns
 
 **Units.** The tracker stores positions and speeds in pixels of the flat court map, and later code converts them to
 feet (the map is 94 ft long). The `x_position`, `y_position`, `velocity` and ball rows below gave feet; read
-them as map pixels until converted. Distances such as `nearest_opponent` are stored in feet.
+them as map pixels until converted. Distances such as `nearest_opponent` are stored in feet. A distance or speed is
+physical only where the court map is right, and no map was checked against labelled truth.
 
 The live CSV header has 54 columns (verified via header read); the 36 below are
 the ones consumed downstream by feature engineering and models. The remaining
@@ -228,7 +229,9 @@ on disk). Likewise, per-game shot charts are cached per game
 
 The player-stat errors are from one chronological holdout: the last 20% of games by date, 20,354 player-games,
 re-measured 2026-07-20 ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 3). This table earlier called them
-walk-forward, gave steals as 0.72, and credited blocks with a 16% gain in one session; no saved file backs that gain. The last two rows are March 2026 development figures.
+walk-forward, gave steals as 0.72, and credited blocks with a 16% gain in one session; no saved file backs that gain. The walk-forward figures are
+a separate measurement on 50,954 player-games per stat: points 4.58, rebounds 1.90, assists 1.34, threes 0.88, steals 0.71, blocks 0.515, turnovers 0.88.
+Do not mix the two sets. The last two rows are March 2026 development figures.
 
 | File | Model | Key Metric |
 |------|-------|------------|

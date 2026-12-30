@@ -7,26 +7,45 @@ import { paperFigure } from "@/lib/analytics/papers.server";
 import { getPublishedChartPresentation } from "@/lib/analytics/publishedChartPresentation";
 import type { PaperBlock } from "@/lib/analytics/papers";
 import { chartSample } from "./PaperKeyFigure";
+import { PaperReliabilityCurves, reliabilityCurves } from "./PaperReliabilityCurves";
 
 function isNumericCell(cell: string): boolean {
   return /^[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:%|x)?$/.test(cell.trim());
 }
 
+/** A column of numbers may hold short gaps ("n/a", "masked"): they line up with the numbers, and so does the heading. */
+export function numericColumns(block: Pick<Extract<PaperBlock, { type: "table" }>, "columns" | "rows">): boolean[] {
+  return block.columns.map((_, position) => {
+    const cells = block.rows.map(row => row[position] ?? "");
+    return position > 0 && cells.filter(isNumericCell).length * 2 >= cells.length && cells.every(cell => cell.length <= 24);
+  });
+}
+
+/** Whether the table is wider than its box: numbers stay on one line, text can break between words. */
+export function tableOverflow(block: Pick<Extract<PaperBlock, { type: "table" }>, "columns" | "rows">): "always" | "phone" | "never" {
+  const numeric = numericColumns(block), longestWord = (text: string) => Math.max(...text.split(/\s+/).map(word => word.length));
+  // ponytail: 8.4px a character plus 24px of cell padding is an estimate; measure in the browser if it misleads.
+  const width = block.columns.reduce((total, column, position) => total + 24 + 8.4 * Math.max(longestWord(column),
+    ...block.rows.map(row => numeric[position] || isNumericCell(row[position] ?? "") ? (row[position] ?? "").length : longestWord(row[position] ?? ""))), 0);
+  return width > 640 ? "always" : width > 330 ? "phone" : "never";
+}
+
 function TableBlock({ block }: { block: Extract<PaperBlock, { type: "table" }> }) {
+  const numeric = numericColumns(block);
   return (
     <figure className="paper-table">
       <figcaption className="paper-caption">{block.caption}</figcaption>
-      <p className="paper-scroll-hint" data-wide={block.columns.length > 5} aria-hidden="true">Scroll horizontally to see all columns.</p>
+      <p className="paper-scroll-hint" data-wide={tableOverflow(block)} aria-hidden="true">Scroll horizontally to see all columns.</p>
       <div className="paper-scroll" role="region" tabIndex={0} aria-label={`${block.caption}, scroll horizontally for all columns`}>
         <table>
           <thead>
-            <tr>{block.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr>
+            <tr>{block.columns.map((column, position) => <th key={column} scope="col" className={numeric[position] ? undefined : "paper-cell-prose"}>{column}</th>)}</tr>
           </thead>
           <tbody>
             {block.rows.map((row, index) => (
               <tr key={index}>
                 {row.map((cell, position) => {
-                  const cellClass = isNumericCell(cell) ? "paper-cell-numeric" : "paper-cell-prose";
+                  const cellClass = numeric[position] || (position === 0 && isNumericCell(cell)) ? "paper-cell-numeric" : "paper-cell-prose";
                   return position === 0
                     ? <th key={position} scope="row" className={cellClass}>{cell}</th>
                     : <td key={position} className={cellClass}>{cell}</td>;
@@ -70,7 +89,20 @@ function FigureBlock({ block }: { block: Extract<PaperBlock, { type: "figure" }>
       </div>
     );
   }
-  const card = (
+  // No chart image, but the file holds the bins: draw them.
+  const curves = published ? reliabilityCurves(block.module) : null;
+  if (published && curves) {
+    return (
+      <div className="paper-figure">
+        <Figure source={published.source} asOf={published.asOf} dateKind={published.dateKind} denominator={curves.sample} title={curves.spec.title} verdict="descriptive_only">
+          <PaperReliabilityCurves curves={curves} />
+        </Figure>
+        <p className="paper-caption">{block.caption}</p>
+        {block.module === "murphy_decomposition" ? <p className="paper-note"><Link href="/analytics/calibration/#reliability-h" prefetch={false}>See the curves with intervals and game counts on the calibration page</Link></p> : null}
+      </div>
+    );
+  }
+  return (
     <Link href={`/analytics/m/${block.module}/`} className="paper-figure-card" prefetch={false}>
       <span className="overline">Source module</span>
       <strong>{published?.title || block.module.replace(/_/g, " ")}</strong>
@@ -78,10 +110,6 @@ function FigureBlock({ block }: { block: Extract<PaperBlock, { type: "figure" }>
       <span className="paper-figure-hint">No chart is published for this source. Open the module page for its table of measurements.</span>
     </Link>
   );
-  // The Murphy file holds the bins behind the reliability curves; the curves are drawn on the calibration page.
-  return block.module === "murphy_decomposition"
-    ? <>{card}<p className="paper-note"><Link href="/analytics/calibration/#reliability-h" prefetch={false}>See the reliability curves on the calibration page</Link></p></>
-    : card;
 }
 
 export function PaperBlockView({ block }: { block: PaperBlock }) {

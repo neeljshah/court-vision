@@ -2,13 +2,13 @@
   "slug": "walker_kessler",
   "pack": "nba_players",
   "display_name": "Walker Kessler",
-  "one_liner": "Walker Kessler converts 66.1 percent of his field goals and 56.2 percent of his free throws -- the widest split of its kind in this set.",
+  "one_liner": "Walker Kessler converts 66.1 percent of his field goals and 56.2 percent of his free throws -- a 9.9-point gap, tied for the eighth-widest in that direction among the 482 players in the atlas.",
   "three_things": [
     "66.1 percent from the field and 26.2 percent from three. The atlas does not report shot locations.",
     "56.2 percent on free throws.",
     "13.2 rebounds per 36 minutes."
   ],
-  "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used. The comparison is scoped to the players with insight files in this set. This manifest has no shot-blocking or rim-protection column, so the defensive half of his value is not represented here at all.",
+  "context_note": "Per-36-minute rates over a 3-season sample, not per-game and not full-career figures. Nothing is adjusted for opponent, teammates, role, or shot difficulty, and only players with at least 800 minutes are included. Games and minutes measure availability, not how well those minutes were used. The rank covers all 482 players in the atlas and is not adjusted for the number of attempts, which is not published. This table has no shot-blocking or rim-protection column, so the defensive half of his value is not represented here at all.",
   "cited": [
     {
       "path": "webapp/public/data/showcase/atlas_nba_manifest.json",

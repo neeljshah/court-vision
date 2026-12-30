@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Receipt } from "@/components/analytics/Receipt";
 import { readResidualAnatomyViewState, residualAnatomyViewSearch, type ResidualAnatomyViewState } from "@/lib/analytics/inspectorViewState";
 import type { ResidualAnatomyData, ResidualMetric, ResidualSegment, ResidualSport } from "@/lib/analytics/residualAnatomy";
+import { bandName, phaseLabel } from "@/components/charts/answerMath";
 import { sequentialInk } from "@/lib/analytics/chartInk";
 
 const METRICS: Array<{ key: ResidualMetric; label: string }> = [
@@ -45,7 +46,7 @@ function scaleStep(value: number, maximum: number): number {
 }
 
 function segmentLabel(segment: ResidualSegment): string {
-  return `${segment.timeBucket}, ${segment.probBucket}`;
+  return `${phaseLabel(segment.timeBucket)}, ${bandName(segment.probBucket)}`;
 }
 
 
@@ -109,9 +110,9 @@ export function ResidualAnatomy({ data }: { data: ResidualAnatomyData }) {
         <dl><div><dt>Games</dt><dd>{count(sport.nFiles)}</dd></div><div><dt>Rows recorded</dt><dd>{count(sport.nRecords)}</dd></div><div><dt>Rows left out (no game state)</dt><dd>{count(sport.nSkipped)}</dd></div></dl>
       </header>
       <div className="ra-selected-view">
-      <div className="ra-grid-wrap" role="region" aria-label={`${sportLabel(sport.sport)} residual grid`} data-scroll-region tabIndex={0}>
+      <div className="ra-grid-wrap" role="region" aria-label={`${sportLabel(sport.sport)} residual grid`} data-scroll-region data-fits tabIndex={0}>
         <p className="ra-scale-legend">Sequential scale: 0 to {view.metric === "n" ? count(metricMaximum) : view.metric === "meanAbsResidual" ? residual(metricMaximum) : mass(metricMaximum)} for {selectedMetric}; blank cells: no published segment.</p>
-        <table className="ra-grid"><caption>{sportLabel(sport.sport)} time bucket by probability bucket. Blank cells have no published segment.</caption><thead><tr><th scope="col">Time bucket</th>{sport.probBuckets.map(bucket => <th scope="col" key={bucket}>{bucket}</th>)}</tr></thead><tbody>{sport.grid.map(row => <tr key={row.timeBucket}><th scope="row">{row.timeBucket}</th>{row.cells.map((segment, index) => {
+        <table className="ra-grid"><caption>{sportLabel(sport.sport)} phase of the game by forecast probability. Blank cells have no published segment.</caption><thead><tr><th scope="col">Phase</th>{sport.probBuckets.map(bucket => <th scope="col" key={bucket}><span title={bucket}>{bandName(bucket)}</span></th>)}</tr></thead><tbody>{sport.grid.map(row => <tr key={row.timeBucket}><th scope="row"><span title={row.timeBucket}>{phaseLabel(row.timeBucket)}</span></th>{row.cells.map((segment, index) => {
           const selected = segment?.sport === view.sport && segment.timeBucket === view.time && segment.probBucket === view.prob;
           const step = segment ? scaleStep(metricValue(segment, view.metric), metricMaximum) : 0;
           return <td className={segment ? undefined : "ra-cell-missing"} key={`${row.timeBucket}-${sport.probBuckets[index]}`}>{segment ? <button type="button" data-ink={sequentialInk(step)} className={`${selected ? "ra-cell-selected " : ""}ra-cell-seq-${step}`} aria-pressed={selected} aria-controls="ra-selected-segment" aria-label={`${sportLabel(sport.sport)} ${segmentLabel(segment)} ${selectedMetric}: ${metricText(segment, view.metric)}`} onClick={() => setView(current => ({ ...current, sport: segment.sport, time: segment.timeBucket, prob: segment.probBucket }))}>{metricText(segment, view.metric)}{selected && <span className="ra-selected-mark">Selected</span>}</button> : null}</td>;

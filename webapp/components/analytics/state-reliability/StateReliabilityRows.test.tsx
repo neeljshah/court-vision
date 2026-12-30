@@ -24,7 +24,7 @@ it("combines source, phase and inclusive support filters without altering measur
   expect(screen.getByRole("status")).toHaveTextContent("Showing 1 of 4 published rows for MLB.");
   expect(tableRows()).toHaveLength(1);
   expect(within(tableRows()[0]).getAllByRole("cell").map(cell => cell.textContent)).toEqual([
-    "Model", "late", ".4-.6", "100", "50.00%", "30.00%", "-20.00 pp", "20.00 pp",
+    "Model", "Late", "40% to 60%", "100", "50.00%", "30.00%", "-20.00 pp", "20.00 pp",
   ]);
 });
 

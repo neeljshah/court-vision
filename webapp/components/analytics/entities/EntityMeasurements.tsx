@@ -34,7 +34,7 @@ function MeasurementTable({ table, sourceArtifact, asOf }: { table: MeasurementT
     <h2 className="serif" style={{ fontWeight: 500, fontSize: 20, marginBottom: 9 }}>{table.label}</h2>
     <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
       <caption className="sr-only">{table.label}</caption>
-      <thead><tr>{headings.map((heading) => <th key={heading} scope="col" style={{ color: "var(--ink-3)", fontSize: 11, textAlign: heading === "Type" || heading === "Time bucket" ? "left" : "right", padding: "5px 0", borderBottom: "1px solid var(--rule)" }}>{heading}</th>)}</tr></thead>
+      <thead><tr>{headings.map((heading) => <th key={heading} scope="col" style={{ color: "var(--ink-3)", fontSize: 12, textAlign: heading === "Type" || heading === "Time bucket" ? "left" : "right", padding: "5px 0", borderBottom: "1px solid var(--rule)" }}>{heading}</th>)}</tr></thead>
       <tbody>{isVelocity ? table.rows.map((row) => <tr key={row.type}><th scope="row" style={{ color: "var(--ink-2)", fontWeight: 400, textAlign: "left", padding: "4px 0" }}>{row.type}</th><td className="mono" style={{ textAlign: "right" }}>{row.n}</td><td className="mono" style={{ textAlign: "right" }}>{row.p10.toFixed(1)}</td><td className="mono" style={{ textAlign: "right" }}>{row.p50.toFixed(1)}</td><td className="mono" style={{ textAlign: "right" }}>{row.p90.toFixed(1)}</td></tr>) : table.rows.map((row) => <tr key={row.bucket}><th scope="row" style={{ color: "var(--ink-2)", fontWeight: 400, textAlign: "left", padding: "4px 0" }}>{row.bucket}</th><td className="mono" style={{ textAlign: "right" }}>{row.n}</td><td className="mono" style={{ textAlign: "right" }}>{row.meanY.toFixed(4)}</td></tr>)}</tbody>
     </table>
     <Receipt sourceArtifact={sourceArtifact} asOf={asOf} verdict="descriptive_only" label={`${table.label} table`} />
@@ -81,14 +81,14 @@ export function EntityMeasurements({ measurements, sourceArtifact, asOf }: Props
   return <section aria-label="Measurements">
     <dl style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 1, background: "var(--rule)", border: "1px solid var(--rule)", borderRadius: 12 }}>
       {scalars.map((item) => <div key={item.key} style={{ background: "var(--paper-raised)", padding: "14px 16px" }}>
-        <dt style={{ fontSize: 11, color: "var(--ink-3)", textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 600 }}>{item.label}</dt>
+        <dt style={{ fontSize: 12, color: "var(--ink-3)", textTransform: "uppercase", letterSpacing: ".06em", fontWeight: 600 }}>{item.label}</dt>
         <dd className="mono" style={{ margin: "7px 0", fontSize: "1.05rem", color: "var(--ink)" }}>
           {item.value}
           {item.note && <div style={{ fontFamily: "var(--font-sans)", fontSize: 12, lineHeight: 1.5, color: "var(--ink-2)", marginTop: 5 }}>{item.note}</div>}
           {typeof item.percentile === "number" ? (
             <PercentileBar pct={item.percentile} nRanked={item.nRanked} published={item.publishedRank} />
           ) : item.percentileUnavailable ? (
-            <div style={{ fontFamily: "var(--font-sans)", fontSize: 11, color: "var(--ink-3)", marginTop: 3 }}>No within-cohort percentile published.</div>
+            <div style={{ fontFamily: "var(--font-sans)", fontSize: 12, color: "var(--ink-3)", marginTop: 3 }}>No within-cohort percentile published.</div>
           ) : null}
         </dd>
       </div>)}

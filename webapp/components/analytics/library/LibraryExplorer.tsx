@@ -14,13 +14,15 @@ const dateText = (asOf: LibraryEntry["asOf"]): string => {
   return !date || /^(unknown|not published)$/i.test(date) ? "Date not published" : date;
 };
 
+const bound = (value: number) => value.toLocaleString("en-US", { maximumSignificantDigits: 3 });
+
 function MeasurementPreview({ values, label }: { values: number[]; label: string }) {
   if (!values.length) return <div className="library-source-preview"><Layers3 size={25} aria-hidden="true" /><span>Published source module</span></div>;
   const lo = Math.min(0, ...values), hi = Math.max(0, ...values), span = hi - lo || 1, zero = 53 - (-lo / span) * 46;
-  return <div className="library-preview"><svg viewBox="0 0 272 60" role="img" aria-label={`${label}: preview of ${values.length} published rows in source order`}>
+  return <div className="library-preview"><svg viewBox="0 0 272 60" role="img" aria-label={`${label}: the first ${values.length} rows in the file's own order, from ${bound(Math.min(...values))} to ${bound(Math.max(...values))}`}>
     <line x1="0" x2="272" y1={zero} y2={zero} stroke="currentColor" opacity=".2" />
     {values.map((v, i) => { const y = 53 - ((v - lo) / span) * 46; return <rect key={i} x={i * (272 / values.length) + 2} y={Math.min(y, zero)} width={Math.max(2, 272 / values.length - 5)} height={Math.max(1, Math.abs(y - zero))} rx="1" fill="currentColor" opacity={.45 + i / values.length * .5} />; })}
-  </svg><span>{label} / source-order preview</span></div>;
+  </svg><span>{label}: the first {values.length} rows in the file&apos;s own order, from {bound(Math.min(...values))} to {bound(Math.max(...values))}. The line is zero; the names are inside.</span></div>;
 }
 
 function SourceEvidence({ entry }: { entry: LibraryEntry }) {

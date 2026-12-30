@@ -75,7 +75,8 @@ path.
 Daemons feed the prediction caches and lines. The orchestrator drives the
 recommendation engine and writes a daily snapshot. The operator reads
 `/operator` + `TONIGHT.md`, picks paper entries, records them with `place_bet.py`, and the post-game
-settle path closes the loop into CLV.
+path writes the outcome. The CLV arrow (closing-line value) is the design. A result could be recorded without a closing price,
+and no closing-line value against Pinnacle had been measured as of 2026-10-23.
 
 ---
 

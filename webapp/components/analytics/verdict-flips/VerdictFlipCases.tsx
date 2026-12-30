@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Receipt } from "@/components/analytics/Receipt";
-import { claimFamilyId } from "@/lib/analytics/claimHistory";
+import { claimFamilyId, claimFamilyLabel } from "@/lib/analytics/claimHistory";
 
 export type VerdictFlipStep = {
   verdict: string;
@@ -27,7 +27,7 @@ const SPORT_LABELS: Record<string, string> = {
 };
 
 function labelFor(hypothesis: string): string {
-  const label = hypothesis.replaceAll("_", " ");
+  const label = claimFamilyLabel({ hypothesis });
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
@@ -57,7 +57,7 @@ export function VerdictFlipCases({
           <span style={{ border: "1px solid var(--rule-strong)", borderRadius: "var(--radius-chip)", color: "var(--ink-3)", display: "inline-block", fontSize: 11, fontWeight: 700, letterSpacing: ".06em", padding: "2px 8px", textTransform: "uppercase" }}>
             {SPORT_LABELS[flip.sport] || flip.sport}
           </span>
-          <h2 className="serif" style={{ color: "var(--ink)", fontSize: 20, fontWeight: 500, marginTop: 10 }}>
+          <h2 className="serif" title={flip.hypothesis} style={{ color: "var(--ink)", fontSize: 20, fontWeight: 500, marginTop: 10 }}>
             {labelFor(flip.hypothesis)}
           </h2>
           <ol style={{ background: "var(--paper-tint)", border: "1px solid var(--rule)", borderRadius: "var(--radius-card)", listStyle: "none", marginTop: 14, padding: "8px 14px" }}>

@@ -1,5 +1,8 @@
 /* Results band of /analytics/. Tokens only; text never wears a series colour (lib/palette.ts). */
 .band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+/* The first card takes the whole row, so that the two in-play pictures stand side by side below it. */
+.band > :first-child { grid-column: 1 / -1; }
+.band > :first-child > p { max-width: 78ch; }
 .forest, .bars { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
 .forest li, .bars li { display: grid; grid-template-columns: 124px minmax(0, 1fr) 156px; gap: 12px; align-items: center; }
 .bars li { grid-template-columns: 64px minmax(0, 1fr) 128px; }
@@ -15,16 +18,24 @@
 .axis span { position: absolute; transform: translateX(-50%); color: var(--ink-3); font: 12px/18px var(--font-mono); }
 .bar { display: block; height: 12px; border-radius: 3px; background: var(--rule); overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--series-1); }
+.barAxis { display: flex; justify-content: space-between; margin: 4px 140px 0 76px; border-top: 1px solid var(--rule-strong); color: var(--ink-3); font: 12px/18px var(--font-mono); }
 .legend { display: flex; gap: 16px; margin-top: 12px; color: var(--ink-2); font-size: 13px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { width: 18px; height: 0; border-top: 3px solid var(--series-1); }
-.legend .keyMarket { border-top: 3px dashed var(--series-2); }
+/* Market solid, model dashed: the same as findings/CheckpointCurves.tsx, which draws the soccer card beside this one. */
+.legend i { width: 18px; height: 0; }
+.legend .keyMarket { border-top: 3px solid var(--series-2); }
+.legend .keyModel { border-top: 3px dashed var(--series-1); }
+.values { margin-top: 10px; }
+.values summary { min-height: 44px; padding: 11px 0; color: var(--accent); font-size: 14px; cursor: pointer; }
+.values table { width: 100%; border-collapse: collapse; color: var(--ink-2); font-size: 13px; text-align: right; }
+.values :is(th, td) { padding: 5px 0; border-top: 1px solid var(--rule); font-weight: 400; }
+.values thead th { color: var(--ink-3); font-size: 12px; }
 .lines { display: block; width: 100%; max-width: 460px; margin-top: 6px; }
 .lines text { fill: var(--ink-3); font: 12px var(--font-mono); }
 .grid { stroke: var(--rule); stroke-width: 1; }
 .model, .market { fill: none; stroke-width: 2.25; stroke-linejoin: round; }
-.model { stroke: var(--series-1); }
-.market { stroke: var(--series-2); stroke-dasharray: 5 4; }
+.model { stroke: var(--series-1); stroke-dasharray: 7 3; }
+.market { stroke: var(--series-2); }
 .dot { fill: var(--series-1); }
 @media (max-width: 860px) { .band { grid-template-columns: minmax(0, 1fr); } }
 /* Two narrow columns, or a phone: the name and the value share a line above the drawing. */
@@ -33,6 +44,7 @@
   .forest .track { grid-row: 2; grid-column: 1 / -1; }
   .axis { margin-left: 0; margin-right: 0; }
   .bars li { grid-template-columns: 58px minmax(0, 1fr) 118px; gap: 10px; }
+  .barAxis { margin-left: 68px; margin-right: 128px; }
 }
 /* Room for half an axis label at each end of the drawing. */
 @media (max-width: 1199px) and (min-width: 861px), (max-width: 560px) { .forest .track, .axis { margin-left: 14px; margin-right: 14px; } }

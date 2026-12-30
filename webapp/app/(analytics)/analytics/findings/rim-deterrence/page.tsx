@@ -12,6 +12,7 @@ import { FindingTableRegion } from "@/components/analytics/findings/FindingTable
 
 import { FindingUnavailable } from "@/components/analytics/findings/FindingUnavailable";
 import { FindingTemplate } from "@/components/analytics/findings/FindingTemplate";
+import { BeforeAfterRows } from "@/components/analytics/findings/BeforeAfterRows";
 
 export const metadata: Metadata = findingMetadata("rim-deterrence");
 
@@ -88,13 +89,33 @@ const td: CSSProperties = {
   whiteSpace: "nowrap",
 };
 
-function SeasonTable({ block }: { block: SeasonBlock }) {
+/** The season that the chart at the top of the page does not draw, set against the newest list. */
+function SeasonChart({ block, newest }: { block: SeasonBlock; newest: SeasonBlock }) {
+  const again = block.leaders.filter((r) => newest.leaders.some((x) => x.player_name === r.player_name)).length;
+  const percent = (v: number) => `${v.toFixed(1)}%`;
+  return (
+    <BeforeAfterRows
+      id={`rim-${block.season}`}
+      title={`${again} of the ${block.leaders.length} players on the ${block.season} list are on the ${newest.season} list too`}
+      axis="Opponent shots taken at the rim (%)"
+      names={["player off the court", "player on the court"]}
+      rows={block.leaders.map((r) => ({ id: r.player_name, label: r.player_name, sub: `${Math.round(r.min_on).toLocaleString()} minutes on`, from: 100 * r.rim_share_allowed_off, to: 100 * r.rim_share_allowed_on, change: 100 * r.delta }))}
+      format={percent}
+      formatChange={(v) => `${v.toFixed(1)} points`}
+      source="rim_deterrence.json"
+      caption={`The ${block.leaders.length} largest drops among ${block.n_qualified.toLocaleString()} players with at least ${block.min_on_floor.toLocaleString()} minutes in ${block.season}, largest first. Teammates and opponents are not held constant. A player can miss the other list because he did not play enough, changed team or had a smaller gap; the file does not say which. Points are percentage points. The file has no interval.`}
+    />
+  );
+}
+
+function SeasonTable({ block, newest }: { block: SeasonBlock; newest?: SeasonBlock }) {
   return (
     <section style={{ marginTop: 40 }}>
       <p style={sectionH}>{block.season}</p>
       <p style={{ ...lede, fontSize: 14.5, marginTop: 6, color: "var(--ink-3)" }}>
         n qualified (min_on &ge; {block.min_on_floor.toLocaleString()}) = {block.n_qualified.toLocaleString()}
       </p>
+      {newest ? <SeasonChart block={block} newest={newest} /> : null}
       <FindingTableRegion label="Published measurements" style={{ marginTop: 16, overflowX: "auto", maxWidth: 760 }}>
         <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 620 }}>
           <thead>
@@ -148,8 +169,8 @@ export default function RimDeterrencePage() {
 
       <p style={headline}>{data.headline}</p>
 
-      {data.seasons.map((block) => (
-        <SeasonTable key={block.season} block={block} />
+      {data.seasons.map((block, index, all) => (
+        <SeasonTable key={block.season} block={block} newest={index > 0 ? all[0] : undefined} />
       ))}
 
       <div style={{ marginTop: 32, maxWidth: 700 }}>

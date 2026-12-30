@@ -1,6 +1,7 @@
 // Prose.tsx -- the markdown subset the claim documents use (paragraphs, lists, tables, code,
 // quotes, rules), rendered for the site. Split from ClaimPage.tsx; server component.
 import { inline } from "./inline";
+import "@/components/depth/rows.css";
 
 // A markdown horizontal rule: a block of only --- / *** / ___ (>=3).
 const isHr = (b: string) => /^([-*_])\1{2,}$/.test(b.trim());
@@ -25,17 +26,37 @@ function blocksOf(md: string): string[] {
 
 const cellsOf = (row: string) => row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
 
+/** The plain text of a table head, for the label a cell carries on a phone. */
+const plain = (md: string) => md.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`]/g, "");
+
+const even = (s: string, mark: RegExp) => (s.match(mark) ?? []).length % 2 === 0;
+const whole = (s: string) => even(s, /`/g) && even(s, /\*/g)
+  && s.split("(").length === s.split(")").length && s.split("[").length === s.split("]").length;
+
+/** A long paragraph in pieces of a few sentences. The words stay; only the breaks are mine. */
+export function pieces(text: string): string[] {
+  if (text.length < 500) return [text];
+  const out = [""];
+  for (const sentence of text.split(/(?<=[.!?]) (?=[A-Z`*"([])/)) {
+    const last = out[out.length - 1];
+    if (last.length > 280 && whole(last)) out.push(sentence);
+    else out[out.length - 1] = last ? `${last} ${sentence}` : sentence;
+  }
+  if (out.length > 1 && out[out.length - 1].length < 80) out.splice(-2, 2, out.slice(-2).join(" "));
+  return out;
+}
+
 function MdTable({ rows }: { rows: string[] }) {
   const [head, , ...body] = rows.map(cellsOf);
   return (
-    <div role="region" aria-label="Table, scrolls sideways" tabIndex={0} className="my-3 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-      <table className="w-full border-collapse text-left text-sm">
+    <div role="region" aria-label="Table, scrolls sideways" tabIndex={0} className="relative my-3 !max-w-none overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+      <table className="rows-stack w-full border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-border">{head.map((c, i) => <th key={i} scope="col" className="px-2 py-1.5 font-medium text-foreground">{inline(c)}</th>)}</tr>
         </thead>
         <tbody>
           {body.map((r, i) => (
-            <tr key={i} className="border-b border-border align-top">{r.map((c, j) => <td key={j} className="px-2 py-1.5">{inline(c)}</td>)}</tr>
+            <tr key={i} className="border-b border-border align-top">{r.map((c, j) => <td key={j} data-label={j ? plain(head[j] ?? "") : undefined} data-wide={c.length > 24 || undefined} className="px-2 py-1.5">{inline(c)}</td>)}</tr>
           ))}
         </tbody>
       </table>
@@ -48,7 +69,7 @@ const LIST_MARKERS = [/^[-*] /, /^\d{1,2}\. /];
 export function Prose({ md }: { md: string }) {
   const blocks = blocksOf(md);
   return (
-    <div className="prose-console text-sm text-muted-foreground">
+    <div className="prose-console !max-w-none text-[15px] text-muted-foreground [&>*]:max-w-[76ch] [&_code]:[overflow-wrap:anywhere] [&_pre]:whitespace-pre-wrap">
       {blocks.map((b, i) => {
         if (isHr(b)) return <hr key={i} />;
         if (/^\s*```/.test(b)) {
@@ -73,7 +94,7 @@ export function Prose({ md }: { md: string }) {
             ? <ol key={i} className="list-decimal">{body}</ol>
             : <ul key={i} className="list-disc">{body}</ul>;
         }
-        return <p key={i}>{inline(b.replace(/\n/g, " "))}</p>;
+        return pieces(b.replace(/\n/g, " ")).map((p, j) => <p key={`${i}-${j}`}>{inline(p)}</p>);
       })}
     </div>
   );

@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
-  cardArtifacts, cardMinutes, excerpt, filterPapers, paperHref, paperKeywords, paperSports, SPORT_LABELS, type PaperListItem,
+  cardArtifacts, cardMinutes, coversSoccer, excerpt, filterPapers, paperHref, paperKeywords, paperSports, SPORT_LABELS, type PaperListItem,
 } from "@/lib/analytics/papers";
+import type { PaperCardBars } from "./keyFigureTypes";
 import { paperViewSearch, readPaperViewState, type PaperViewState } from "@/lib/analytics/paperViewState";
 
 const START_HERE_SLUGS = [
@@ -12,31 +13,58 @@ const START_HERE_SLUGS = [
   "how-proposed-signals-survive-testing",
 ];
 
+/** Up to four bars of the paper's key figure. Every value is printed, so the drawn bars are hidden from screen readers. */
+function CardBars({ figure }: { figure: PaperCardBars }) {
+  return (
+    <div className="paper-card-fig">
+      <p className="paper-card-fig-title">{figure.title}</p>
+      <ul>
+        {figure.bars.map(bar => (
+          <li key={bar.label}>
+            <span>{bar.label}</span> <b>{bar.text}</b>
+            <i className="paper-card-track" aria-hidden="true">
+              <i className="paper-key-bar" data-side={bar.side} style={{ left: `${bar.left}%`, width: `${bar.width}%` }} />
+              {figure.zero !== undefined ? <i className="paper-key-zero" style={{ left: `${figure.zero}%` }} /> : null}
+            </i>
+          </li>
+        ))}
+      </ul>
+      <p className="paper-card-unit">Bars from zero: {figure.unit}.{figure.of ? ` ${figure.bars.length} of ${figure.of} rows; the paper shows all.` : ""}{figure.interval ? " The paper also shows a 95% interval for each bar." : ""}</p>
+    </div>
+  );
+}
+
 // Accepts full papers (tests, live mode) or PaperCard projections (the static page
 // passes cards so the serialised props stay small -- see lib/analytics/papers.ts).
-export default function PapersIndex({ papers }: { papers: (PaperListItem & { sample?: string })[] }) {
+// `picture` is drawn on the server and passed in, so its data stays out of this script.
+export default function PapersIndex({ papers, picture }: { papers: (PaperListItem & { sample?: string; figure?: PaperCardBars })[]; picture?: ReactNode }) {
   const [viewState, setViewState] = useState<PaperViewState>({ sport: "any", keyword: "any" });
+  const [soccerOnly, setSoccerOnly] = useState(false);
   const [ready, setReady] = useState(false);
   const sports = paperSports(papers);
   // Only terms that at least two papers share; a term restored from a link stays selectable.
   const keywords = paperKeywords(papers).filter(item => item === viewState.keyword || papers.filter(paper => paper.keywords.includes(item)).length > 1);
-  const visible = filterPapers(papers, viewState.sport, viewState.keyword);
+  const visible = filterPapers(papers, viewState.sport, viewState.keyword).filter(paper => !soccerOnly || coversSoccer(paper));
   const startHere = START_HERE_SLUGS.flatMap(slug => {
     const paper = papers.find(entry => entry.slug === slug);
     return paper ? [paper] : [];
   });
-  const update = (change: Partial<PaperViewState>) => {
+  const update = (change: Partial<PaperViewState>, soccer = soccerOnly) => {
     if (!ready) return;
     const next = { ...viewState, ...change };
     setViewState(next);
+    setSoccerOnly(soccer);
     const url = new URL(window.location.href);
     url.search = paperViewSearch(url.search, next);
+    if (soccer) url.searchParams.set("covers", "soccer");
+    else url.searchParams.delete("covers");
     window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
   };
 
   useEffect(() => {
     const restore = () => {
       setViewState(readPaperViewState(window.location.search, papers));
+      setSoccerOnly(new URLSearchParams(window.location.search).get("covers") === "soccer");
       setReady(true);
     };
     restore();
@@ -85,6 +113,7 @@ export default function PapersIndex({ papers }: { papers: (PaperListItem & { sam
               ))}
             </ol>
           </section>
+          {picture}
           <div className="paper-filters">
             <div className="paper-chips" role="group" aria-label="Filter by sport">
               <button type="button" disabled={!ready} aria-pressed={viewState.sport === "any"} onClick={() => update({ sport: "any" })}>All sports</button>
@@ -93,6 +122,7 @@ export default function PapersIndex({ papers }: { papers: (PaperListItem & { sam
                   {SPORT_LABELS[item]}
                 </button>
               ))}
+              <button type="button" disabled={!ready} aria-pressed={soccerOnly} onClick={() => update({}, !soccerOnly)}>Covers soccer</button>
             </div>
             <div className="paper-filter-controls">
               <label className="paper-keyword">
@@ -102,7 +132,7 @@ export default function PapersIndex({ papers }: { papers: (PaperListItem & { sam
                   {keywords.map(item => <option key={item} value={item}>{item}</option>)}
                 </select>
               </label>
-              <button className="paper-reset" type="button" disabled={!ready} onClick={() => update({ sport: "any", keyword: "any" })}>Reset filters</button>
+              <button className="paper-reset" type="button" disabled={!ready} onClick={() => update({ sport: "any", keyword: "any" }, false)}>Reset filters</button>
             </div>
           </div>
 
@@ -123,6 +153,7 @@ export default function PapersIndex({ papers }: { papers: (PaperListItem & { sam
                   <h2 className="serif">{paper.title}</h2>
                   <p className="paper-card-sub">{paper.subtitle}</p>
                   <p className="paper-card-abstract">{excerpt(paper.abstract)}</p>
+                  {paper.figure ? <CardBars figure={paper.figure} /> : null}
                   {paper.sample ? <p className="paper-card-sample">Sample: {paper.sample}</p> : null}
                 </Link>
               ))}

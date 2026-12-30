@@ -39,7 +39,7 @@ export function ErrorShares({ data }: { data: ResidualAnatomyData }) {
   const format = (value: number) => pct(value);
   return <>
     <Depth id="phase-share-h" title="Error by phase of the game">
-      <p>If every forecast missed by the same amount, the two marks in a row would sit on top of each other. Where the error mark is further right, that phase carries more than its share.</p>
+      <p>If every forecast missed by the same amount, the two marks in a row would line up, one above the other. Where the error mark is further right, that phase carries more than its share.</p>
       <RowChart id="phase-shares" rows={phases} format={format} axisLabel="Share of the sport's total (0.1 is 10%)"
         title={`Most error for its size: ${heaviest(phases)}`}
         caption="Error is the distance between the forecast and the result, added up. A phase in which little is decided yet can carry more without any fault in the forecast. No interval is published." />

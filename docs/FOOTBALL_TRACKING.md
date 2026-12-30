@@ -58,9 +58,9 @@ The sample covers only the wide shots of live play.
 |---|---|---|
 | Find the players | I look for people in the wide shots, the main camera view of live play, and box each one I find. | 511 of 556 people found in unseen wide shots |
 | Follow them | I link the boxes from frame to frame. One linked run is a track. It ends when I lose the person or the camera cuts. | 481 of 586 outfield player sightings had a track within 30 pixels |
-| Sort the teams | I use shirt colours to tell the two clubs and, where I can, the officials apart. | 271 of 286 club and referee labels right in my first check |
+| Sort the teams | I use shirt colours to tell the two clubs and, where I can, the officials apart. | 271 of 286 club and referee labels right in my first check, not counting 14 dots without a label |
 | Work out the camera | I match painted lines to a pitch drawing (camera calibration) to place people. The map is off where my check fails. Some poor fits get through. | 82 of 90 frames on the lines, best three matches |
-| Read the shirts | For my first read, I average shirt-number scores from up to five pictures per track. I trained the reader on shirts I drew in code. | 212 of 215 clearly readable tracks read right |
+| Read the shirts | For my first read, I average shirt-number scores from up to five pictures per track. I trained the reader on shirts I drew in code. | 212 of 215 clearly readable tracks agreed with an AI reader |
 | Find the ball | A separate network finds the ball. It misses most of the balls a viewer can see. | 10 of 53 and 14 of 65 visible balls marked, on two matches |
 
 ## Results
@@ -225,6 +225,7 @@ These are matches I also used for tuning.
 
 - Arsenal, named for under 30 seconds in total: Alexandre Lacazette (shirt 9) 0:13.
 - Arsenal, starters I never named: Petr Cech (shirt 1), Sokratis Papastathopoulos (shirt 5).
+- Arsenal, came on, and I never named them: Lucas Torreira (shirt 11).
 - Chelsea, named for under 30 seconds in total: Mateo Kovacic (shirt 17) 0:23, Pedro (shirt 11) 0:20.
 - Chelsea, starters I never named: Kepa Arrizabalaga (shirt 1), Jorginho (shirt 5).
 
@@ -255,6 +256,7 @@ These are matches I also used for tuning.
 
 - Manchester City, named for under 30 seconds in total: Ederson (shirt 31) 0:20, Vincent Kompany (shirt 4)
   0:03, Nicolas Otamendi (shirt 30) 0:03.
+- Manchester City, came on, and I never named them: Kyle Walker (shirt 2).
 - Liverpool, named for under 30 seconds in total: Daniel Sturridge (shirt 15) 0:20, Virgil van Dijk (shirt 4)
   0:11, Alisson Becker (shirt 13) 0:04, James Milner (shirt 7) 0:02.
 
@@ -288,6 +290,7 @@ These are matches I also used for tuning.
 - Manchester United, named for under 30 seconds in total: Zlatan Ibrahimovic (shirt 9) 0:16, Eric Bailly
   (shirt 3) 0:09, Marcos Rojo (shirt 5) 0:05.
 - Manchester United, starters I never named: David de Gea (shirt 1).
+- Manchester United, came on, and I never named them: Anthony Martial (shirt 11).
 
 ### Chelsea 5-0 Huddersfield, from 9.5 of 97.8 broadcast minutes
 
@@ -324,11 +327,14 @@ These are matches I also used for tuning.
 ## What it does not do yet
 
 - No player error in metres or standard tracking score (such as HOTA or IDF1) yet: both need marks by people.
-- In sampled wide shots, only 8% of outfield player sightings reached the map. It was off in most.
+- In sampled wide shots of three matches, only 8% of outfield player sightings reached the map. It was off in
+  most.
 - I miss most visible balls: my map marked 10 of 53 on one match and 14 of 65 on another.
 - Paths and names end at every camera cut. Gaps and jumps make speed and distance unreliable.
-- I work from recorded matches, not live TV. This sample has no event feed.
-- Some goalkeepers have no club colour, and none is labelled as one. I do not show who has the ball.
+- I work from recorded matches, not live TV. Without an event feed, I show no passes or shots.
+- I cannot give a player's minutes or usual area. The map is on 17% of the time and follows play.
+- No formations: the average spots mix different moments, and I do not know which team has the ball.
+- Some goalkeepers have no club colour, and none is labelled as one, even where I show his name.
 
 I have no full-match count of how often a player gets a new track number (ID switches). I followed one player
 per clip in the video, in 52 five-second clips from three matches, and checked him about every half second.

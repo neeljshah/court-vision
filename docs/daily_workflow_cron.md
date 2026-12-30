@@ -15,6 +15,10 @@ two operational stages a human would otherwise run by hand each day:
 | morning | ~8am ET (after games settle overnight)    | back up the ledger → settle yesterday's snapshot → reconcile vs box score → report W/L/ROI → check feature drift → refresh dashboard → nightly cleanup → fire info alert |
 | all     | catch-up after a missed day               | runs evening then morning back-to-back |
 
+The morning report counts wins, losses and paper return. It can record a result without a closing price, so it is not a
+closing-line record. The forward series that began in October 2026 is separate: it scores Brier and log loss, with the venue's
+mid price as the reference, and none of its 61 judged games had passed the data-quality check as of 2026-10-23.
+
 The orchestrator is intentionally side-effect-isolated: every step is
 exception-trapped, a failed step never aborts the rest, and a critical
 alert fires per failed step (a Markdown log, a JSON file of critical

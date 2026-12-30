@@ -15,8 +15,8 @@ Part of [decisions.md](decisions.md), moved here on 2026-12-30 to keep both page
 **Decision:** A bet candidate is a *divergence* between the calibrated model
 probability and the Shin-devigged market probability -- never the raw prediction.
 
-**Why:** A confident model number that agrees with the market is not bettable;
-there is no edge to harvest. The unit of decision is therefore
+**Why:** A model number that agrees with the market gives no reason to act. A difference is not an advantage either: no model
+here scored better than the close, so most differences are probably model error. The unit of decision is
 `edge = model_prob - market_prob`, and the thing that gets sized is the
 divergence, not the projection. This is enforced structurally in
 `frontend/exec_decision.py::decide_row` and `src/prediction/bet_selector.py`.
@@ -53,7 +53,7 @@ floor is **not a bet**.
 floor is raised by `PROXY_FLOOR_BUMP = 0.01`, so a proxy line must clear a
 stricter bar and its CLV is flagged `clv_is_proxy`.
 
-**Why a no-bet default:** the market is efficient; most candidates do not clear a
+**Why a no-bet default:** no forecast here beat the closing price, so most candidates should not clear a
 floor, and the correct action is to pass. Emitting a "best available" bet every
 slate is how a system manufactures a fake edge. No-bet is the modal, intended
 outcome.
@@ -96,12 +96,12 @@ is off by default and human-gated.
   `decision_engine.py` Kelly is a bankroll *fraction* (capped at 0.25), again not
   a dollar amount.
 - `LIVE_BETTING=0` is enforced in `bet_selector.py` (non-zero exit otherwise);
-  real money is unlocked only by a human after the recorded-CLV evidence gate in
-  [risk-framework](risk-framework.md) passes in full.
+  a person may consider real money only after all six gates of September 2026 pass
+  ([GO_LIVE_GATES.md](GO_LIVE_GATES.md)). None has.
 
-**Why:** units make CLV the scoreboard and keep the public artifact free of any
-dollar edge/ROI claim. CLV (holding a better number than the close) is the only
-money-adjacent yardstick the system reports.
+**Why:** units keep the public record free of any dollar or return claim. CLV (closing-line value) was the yardstick planned in
+June 2026 and has no reading. The paper series that began in October 2026 scores Brier and log loss instead, with the venue's
+mid price as the reference ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5).
 
 
 ---

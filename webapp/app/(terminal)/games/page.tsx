@@ -43,7 +43,7 @@ export default async function GamesPage() {
   const publishedGames = isSnapshotMode ? manifest?.games ?? [] : undefined;
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-4 p-6">
+    <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-4 py-6">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-semibold tracking-tight">
           Games <span className="font-data text-xs text-warning">PAPER ONLY</span>{" "}

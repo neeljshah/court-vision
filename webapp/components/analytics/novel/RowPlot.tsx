@@ -32,21 +32,18 @@ export interface RowPlotProps {
   zero?: number;
   /** Draw a bar from the reference line to the first mark. */
   bars?: boolean;
+  /** Rows drawn in the open; the rest stand under a summary line that gives their number. */
+  open?: number;
 }
 
 const MARK: Record<Mark, string> = { fill: styles.fill, ring: styles.ring, square: styles.square };
 
-export function RowPlot({ id, title, caption, axis, ticks, tickText, rows, source, legend, zero, bars }: RowPlotProps) {
+export function RowPlot({ id, title, caption, axis, ticks, tickText, rows, source, legend, zero, bars, open = rows.length }: RowPlotProps) {
   const min = ticks[0], max = ticks[ticks.length - 1];
   const at = (value: number) => Math.min(100, Math.max(0, (value - min) / (max - min) * 100));
   const span = (a: number, b: number) => ({ left: `${Math.min(at(a), at(b))}%`, width: `${Math.abs(at(b) - at(a))}%` });
   const href = artifactUrl(source);
-  return <figure className={styles.plot} aria-labelledby={id}>
-    <h3 id={id}>{title}</h3>
-    {legend ? <ul className={styles.legend}>{legend.map((item) => <li key={item.text}>
-      <span aria-hidden="true" className={item.mark === "band" ? styles.keyBand : item.mark === "range" ? styles.keyRange : `${styles.key} ${MARK[item.mark]}`} />{item.text}
-    </li>)}</ul> : null}
-    <ol className={styles.rows}>{rows.map((row) => <li key={row.id}>
+  const line = (row: PlotRow) => <li key={row.id}>
       <span className={styles.label}>{row.label}{row.sub ? <small>{row.sub}</small> : null}</span>
       <span className={styles.track} aria-hidden="true">
         {row.band ? <i className={styles.band} style={span(row.band[0], row.band[1])} /> : null}
@@ -57,11 +54,40 @@ export function RowPlot({ id, title, caption, axis, ticks, tickText, rows, sourc
         {row.points.map((point, index) => <i key={index} className={`${styles.mark} ${MARK[point.mark ?? "fill"]}`} style={{ left: `${at(point.value)}%` }} />)}
       </span>
       <span className={styles.text}>{row.text}</span>
-    </li>)}</ol>
+    </li>;
+  const rest = rows.slice(open);
+  return <figure className={styles.plot} aria-labelledby={id}>
+    <h3 id={id}>{title}</h3>
+    {legend ? <ul className={styles.legend}>{legend.map((item) => <li key={item.text}>
+      <span aria-hidden="true" className={item.mark === "band" ? styles.keyBand : item.mark === "range" ? styles.keyRange : `${styles.key} ${MARK[item.mark]}`} />{item.text}
+    </li>)}</ul> : null}
+    <ol className={styles.rows}>{rows.slice(0, open).map(line)}</ol>
+    {rest.length ? <details className={styles.more}><summary>Show the other {rest.length} rows</summary><ol className={styles.rows} start={open + 1}>{rest.map(line)}</ol></details> : null}
     <div className={styles.axis} aria-hidden="true"><div>{ticks.map((tick) => <span key={tick} style={{ left: `${at(tick)}%` }}>{tickText(tick)}</span>)}</div></div>
     <p className={styles.axisName}>{axis}</p>
     <figcaption>{caption} {href ? <a href={href} download>Data file</a> : null}</figcaption>
   </figure>;
+}
+
+export interface BandItem {
+  value: string;
+  /** Finishes the sentence that the value starts. */
+  text: string;
+  sample: string;
+  /** Date stamp of the data file; only the day is printed. */
+  date?: string | null;
+  /** 0 to 1: draws a bar under the text. */
+  share?: number;
+}
+
+/** A row of key figures for the first screen. Every value is computed by the caller from the page's data file. */
+export function FigureBand({ items }: { items: BandItem[] }) {
+  if (!items.length) return null;
+  return <ul className={styles.figures} aria-label="Key figures">{items.map((item) => <li key={item.value + item.text}>
+    <strong>{item.value}</strong> <span>{item.text}</span>
+    {item.share !== undefined ? <i aria-hidden="true"><b style={{ width: `${Math.min(1, Math.max(0, item.share)) * 100}%` }} /></i> : null}
+    <small>{item.sample}. {item.date ? `File dated ${item.date.slice(0, 10)}.` : "The file carries no date."}</small>
+  </li>)}</ul>;
 }
 
 /** Contents list for a long page; the targets are ids on the same page. */

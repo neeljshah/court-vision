@@ -84,6 +84,7 @@ export default function ResearchDetail({ analysis: a, related }: { analysis: Res
   };
   return <div className="cv-workspace research-page"><div className="cv-workspace-inner">
     <Link className="research-back" href={`/analytics/browse/?sport=${a.sport}&kind=derived`}><ArrowLeft size={15} aria-hidden="true" /> Analytics library</Link>
+    <Link className="research-back" style={{ marginLeft: 20 }} href="/analytics/research/">All research analyses</Link>
     <header className="research-heading"><p className="cv-eyebrow">{a.sport === "all" ? "Cross-sport" : a.sport.toUpperCase()} / {a.category}</p><h1>{a.title}</h1><p>{a.description}</p><div className="research-tags"><span>{a.novelty}</span><span>{a.rows.length} published rows</span><span>{a.fields.length} fields</span><span>{a.sources?.length ? "Source dates and observation windows below" : a.asOf ? `Source as of ${a.asOf.slice(0, 10)}` : "Date varies or is unrecorded; see scope"}</span></div></header>
     <DataIntegrityNotice notices={integrityNotices} moduleIds={sourceIds} />
     <div className="research-layout"><section className="cv-panel research-measurements" aria-label="Interactive analysis">

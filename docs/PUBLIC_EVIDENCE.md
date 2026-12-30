@@ -150,8 +150,8 @@ produce.
   (an early build gave ρ ≈ −0.10; no receipt file carries it). A private harness compares joint outcomes at simulated
   median lines; no same-game prices have been captured. **No betting edge claimed.**
 - Shin (1992) devig (bisection) + multi-book scanner + cross-book arb over SSE; correlation-aware
-  fractional Kelly (its correlation matrix is listed as unpopulated in [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), so bets
-  are sized as independent until it is filled); append-only shadow logger (passed + blocked) + nightly settlement.
+  fractional Kelly (the correlation penalty has no effect today, see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md#kelly-correlation-matrix-unpopulated), so bets
+  are sized as independent); append-only shadow logger (passed + blocked) + nightly settlement.
 - A full-market pricing stack (every stat, combo, double-double, triple-double and longshot market
   read off one simulation) with in-game re-pricing via `--state`.
 - *Private implementation:* `src/sim/`, `src/prediction/devig.py`, `shadow_logger.py`, `betting_portfolio.py`,

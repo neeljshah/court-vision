@@ -6,9 +6,9 @@
   "three_things": [
     "11 assists per 36 minutes, with 47.4 percent of his own shots made.",
     "37.4 percent from three and 85.3 percent from the line.",
-    "The sample is two seasons and 140 games, thinner than most of this set."
+    "The sample is two seasons and 140 games. The median player in the atlas has 150 games."
   ],
-  "context_note": "Per-36-minute rates over a 2-season sample (seasons_played: 2), so the floor is thinner than for the three-season players in this set. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used.",
+  "context_note": "Per-36-minute rates over a 2-season sample, so the floor is thinner than for the three-season players in the atlas. Nothing is adjusted for opponent, teammates, role, or shot difficulty, and only players with at least 800 minutes are included. Games and minutes measure availability, not how well those minutes were used.",
   "cited": [
     {
       "path": "webapp/public/data/showcase/atlas_nba_manifest.json",

@@ -1,5 +1,5 @@
 // Every paper opens with one chart whose values come from its own data file.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
@@ -75,7 +75,17 @@ describe("PaperKeyFigure", () => {
   it("gives a published chart its sample only where the two share one", () => {
     const usable = read("blowout_dynamics").sports.mlb.n_games_usable;
     expect(chartSample("blowout_dynamics")).toContain(`${usable} games of baseball`);
-    expect(chartSample("cf_pace_variance")).toBeUndefined();
+    expect(chartSample("cf_pace_variance")).toContain("a formula, not observed games");
+    expect(chartSample("no_such_module")).toBeUndefined();
+  });
+
+  it("names a sample for every chart image a paper shows", () => {
+    const drawn = loadPapers().flatMap(p => p.sections.flatMap(s => s.blocks.flatMap(b => (b.type === "figure" && existsSync(join(process.cwd(), "public", "img", "showcase", `${b.module}.png`)) ? [b.module] : []))));
+    expect(drawn.length).toBeGreaterThan(10);
+    for (const id of new Set(drawn)) {
+      expect(chartSample(id), id).toMatch(/\d/);
+      expect(chartSample(id), id).not.toMatch(/undefined|NaN/);
+    }
   });
 
   it("draws signed bars from zero and renders nothing for an unknown paper", () => {

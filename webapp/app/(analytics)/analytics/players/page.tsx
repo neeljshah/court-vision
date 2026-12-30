@@ -16,6 +16,7 @@ import { getEntityMeasurementSchema } from "@/lib/analytics/entityMeasurementSch
 import { asOfDate } from "@/lib/analytics/format";
 import { CalibrationTableSection, type CalibrationEntry } from "@/components/analytics/entities/CalibrationTableSection";
 import { AtlasRows, NoteCards } from "@/components/analytics/entities/AtlasRows";
+import { PackLeaders } from "@/components/analytics/entities/PackLeaders";
 import { PackGuide } from "@/components/analytics/entities/PackGuide";
 import { calibrationGuide, packGuide, sampleDate, sampleLine } from "@/components/analytics/entities/packGuides";
 import { PackSectionHeading } from "@/components/analytics/entities/PackSectionHeading";
@@ -81,7 +82,13 @@ function fmt(v: unknown): string {
 // Pad integer-valued pct/per36 cells to one decimal so a whole number does not
 // read as a typo beside its 1-decimal siblings. Lossless: fractional values keep
 // their own precision (never rounded).
-function fmtCell(k: string, v: unknown): string {
+// Shares print as percentages and gaps between shares as percentage points, as on the profile pages.
+function fmtCell(pack: string, k: string, v: unknown): string {
+  const { unit, decimals, isDifference } = atlasFieldDefinition(pack, k);
+  if (typeof v === "number" && unit === "fraction-as-percent") {
+    const share = v * 100;
+    return isDifference ? `${parseFloat(share.toFixed(decimals)) || parseFloat(share.toPrecision(1))} pp` : `${share.toFixed(decimals)}%`;
+  }
   if (typeof v === "number" && Number.isInteger(v) && /pct|per36/i.test(k)) return v.toFixed(1);
   return fmt(v);
 }
@@ -91,7 +98,7 @@ function label(k: string): string {
     .replace(/\bfg3\b/g, "3P").replace(/\bfg\b/g, "FG").replace(/\bft\b/g, "FT")
     .replace(/\bpts\b/g, "PTS").replace(/\breb\b/g, "REB").replace(/\bast\b/g, "AST").trim();
 }
-function nameFor(entry: Entry): string {
+function nameFor(entry: Pick<Entry, "entity" | "key_numbers">): string {
   const full = entry.key_numbers.team_full_name;
   if (typeof full === "string" && full) return full;
   return entry.entity.replace(/^(pitch_type|team):/, "$1 ").replace(/_/g, " ");
@@ -102,10 +109,11 @@ function nameFor(entry: Entry): string {
 // (tennis surface splits, MLB velo p50/p90, calibration's alternate schemas), so a
 // column present on row 0 could be null on three-quarters of the pack and read as
 // broken. Fill-rate ranking keeps only columns that actually carry data.
-// Two packs name their columns: the players' shooting rates and the batters' contact numbers and
-// their sample came after the sixth place, so the table left them out.
+// Three packs name their columns: the players' shooting rates, the clubs' clean sheets and the batters'
+// contact numbers and sample came after the sixth place, so the table left them out.
 const COLUMNS: Record<string, string[]> = {
   nba_players: ["career_games", "career_minutes", "career_pts_per36", "career_reb_per36", "career_ast_per36", "career_fg_pct", "career_fg3_pct", "career_ft_pct", "seasons_played"],
+  soccer: ["ppg_l10", "winrate_l10", "gf_l10", "ga_l10", "gd_l10", "clean_sheet_rate_l10", "clean_sheet_rate_season"],
   mlb_batters: ["pitches_faced", "n_batted_balls", "avg_exit_velo", "exit_velo_p90", "avg_estimated_woba_on_contact", "bats", "top_pitch_type_seen", "top_pitch_type_seen_pct"],
 };
 function colKeys(pack: string, entries: Entry[]): string[] {
@@ -160,7 +168,7 @@ export const metadata: Metadata = pageMeta("/analytics/players/", {
 function AtlasTableSection({ pack, entries, heading, id, routeEntries = entries }: { pack: Pack; entries: Entry[]; heading: string; id: string; routeEntries?: Entry[] }) {
   const keys = colKeys(pack.slug, entries);
   const rows = withSlugs(routeEntries).filter(({ entry }) => entries.includes(entry))
-    .map(({ slug, entry }) => [slug, nameFor(entry), ...keys.map((key) => fmtCell(key, entry.key_numbers[key]))]);
+    .map(({ slug, entry }) => [slug, nameFor(entry), ...keys.map((key) => fmtCell(pack.slug, key, entry.key_numbers[key]))]);
   const guide = packGuide(pack.slug, entries);
   const fields = getEntityMeasurementSchema(pack.slug, entries[0]).fields;
   const fieldDefinitions = fields.map((key) => atlasFieldDefinition(pack.slug, key).label).join("; ");
@@ -168,9 +176,10 @@ function AtlasTableSection({ pack, entries, heading, id, routeEntries = entries 
   return <section id={id} data-pack={pack.slug} className="pl-anchor pl-fsec" style={{ marginTop: 44 }}>
     <PackSectionHeading heading={heading} color={SPORT_COLOR[pack.sport]} count={entries.length} asOf={asOf} manifest={pack.manifest} />
     {guide && <PackGuide guide={guide} />}
+    <PackLeaders pack={pack.slug} profiles={withSlugs(routeEntries)} nameFor={nameFor} />
     {pack.slug === "soccer" && <p style={{ color: "var(--ink-2)", fontSize: 13, marginBottom: 8 }}>{SOCCER_WINDOW_NOTE}</p>}
-    <p style={{ color: "var(--ink-3)", fontSize: 12, marginBottom: 14 }}>Published fields: {fieldDefinitions}.</p>
-    <div className="pl-tblwrap" role="region" tabIndex={0} aria-label={`${heading} table (scrolls sideways)`} data-scroll-region><table className="pl-tbl"><thead><tr><th scope="col">Entity</th>{keys.map((key) => <th key={key} scope="col">{atlasFieldDefinition(pack.slug, key).label.replace(/, corpus seasons$/, "")}</th>)}</tr></thead>
+    <p style={{ color: "var(--ink-3)", fontSize: 12, marginBottom: 14 }}>Published fields: {fieldDefinitions}.{rows.length > 20 && ` The ${rows.length.toLocaleString("en-US")} rows scroll inside the table; the column names stay in view.`}</p>
+    <div className="pl-tblwrap" role="region" tabIndex={0} aria-label={`${heading} table (scrolls sideways)`} data-scroll-region><table className="pl-tbl"><thead><tr><th scope="col">Name</th>{keys.map((key) => <th key={key} scope="col">{atlasFieldDefinition(pack.slug, key).label.replace(/, corpus seasons$/, "")}</th>)}</tr></thead>
       <AtlasRows pack={pack.slug} rows={rows} />
     </table></div>
   </section>;
@@ -198,7 +207,7 @@ export default function EntitiesIndexPage() {
           {totalCards.toLocaleString()} descriptive cards across {new Set(PACKS.map((p) => p.sport)).size - 1} sports.
           They show what already happened (per-36 rates, surface splits, pitch mixes) and predict nothing; each states its
           minimum sample. {noteCount} have a short written note, shown first. The full tables follow, and each opens
-          with what it measures, the smallest sample let in and one worked example.
+          with what it measures, the smallest sample let in and one worked example. Five also list their highest profiles.
         </p>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--paper-tint)", border: "1px solid var(--rule-strong)", borderRadius: 8, padding: "8px 14px", fontSize: 13, color: "var(--ink-2)", marginTop: 16 }}>
           <span className="dot d-desc" style={{ width: 8, height: 8 }} /> Descriptive only &mdash; published rates and stated sample floors.
@@ -214,9 +223,10 @@ export default function EntitiesIndexPage() {
 
       <section aria-label="Profiles with accompanying analysis" className="pl-fsec" style={{ marginBottom: 8, marginTop: 20 }}>
         <h2 className="serif" style={{ fontWeight: 500, fontSize: 28, marginBottom: 4 }}>Profiles with accompanying analysis</h2>
-        <p style={{ color: "var(--ink-3)", fontSize: 14, marginBottom: 18 }}>{noteCount} cards with a written note. Each shows its sample and a date: the last game date in the source for NBA and MLB, the day the numbers were calculated for the others. The rows scroll sideways.</p>
+        <p style={{ color: "var(--ink-3)", fontSize: 14, marginBottom: 18 }}>{noteCount} cards with a written note. Each shows its sample and a date: the last game date in the source for NBA and MLB, the day the numbers were calculated for the others. The rows scroll sideways, or open a group with its box.</p>
         {notes.map(({ pack, cards }) => <section key={pack.slug} className="pl-fsec pl-notes">
           <h3><span aria-hidden style={{ background: SPORT_COLOR[pack.sport] }} />{pack.label}: {cards.length} {cards.length === 1 ? "note" : "notes"}</h3>
+          {cards.length > 3 && <label className="pl-all"><input type="checkbox" /> Show all {cards.length} at once</label>}
           <NoteCards pack={pack.slug} cards={cards} />
         </section>)}
       </section>

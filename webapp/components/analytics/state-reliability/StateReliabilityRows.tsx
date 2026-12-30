@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { stateReliabilityMetricValue, type StateReliabilityRow, type StateReliabilitySport } from "@/lib/analytics/stateReliability";
+import { bandName, phaseLabel } from "@/components/charts/answerMath";
 import { exportStateReliabilityCSV } from "@/lib/analytics/stateReliabilityCsv";
 
 const orders = [
@@ -38,8 +39,8 @@ export function StateReliabilityRows({ sport, label }: { sport: StateReliability
       <label>Source<select aria-label="Row source" value={source} onChange={event => setSource(event.target.value)}>
         <option value="all">Both sources</option><option value="model">Model</option><option value="market">Market</option>
       </select></label>
-      <label>Time bucket<select aria-label="Row time bucket" value={phase} onChange={event => setPhase(event.target.value)}>
-        <option value="all">All time buckets</option>{sport.timeBuckets.map(bucket => <option key={bucket}>{bucket}</option>)}
+      <label>Phase<select aria-label="Row time bucket" value={phase} onChange={event => setPhase(event.target.value)}>
+        <option value="all">All phases</option>{sport.timeBuckets.map(bucket => <option key={bucket} value={bucket}>{phaseLabel(bucket)}</option>)}
       </select></label>
       <label>Minimum support<select aria-label="Minimum row support" value={minimum} onChange={event => setMinimum(Number(event.target.value))}>
         {[0, 50, 100, 500, 1000].map(value => <option key={value} value={value}>{value === 0 ? "All published support" : `At least ${value.toLocaleString("en-US")} observations`}</option>)}
@@ -55,13 +56,13 @@ export function StateReliabilityRows({ sport, label }: { sport: StateReliability
     {rows.length ? <div className="sr-table-wrap" role="region" aria-label={`${label} state-conditioned rows`} tabIndex={0} data-scroll-region>
       <table className="sr-table">
         <caption>{filtered ? "Filtered published" : "All published"} state-conditioned rows for {label}</caption>
-        <thead><tr><th scope="col">Source</th><th scope="col">Time bucket</th><th scope="col">Probability bucket</th>
+        <thead><tr><th scope="col">Source</th><th scope="col">Phase</th><th scope="col">Forecast range</th>
           <th scope="col" aria-sort={order.startsWith("support") ? direction : undefined}>n</th>
           <th scope="col">Mean forecast</th><th scope="col">Observed frequency</th><th scope="col">Signed gap (pp)</th>
           <th scope="col" aria-sort={order.startsWith("gap") ? direction : undefined}>Absolute gap (pp)</th>
         </tr></thead>
         <tbody>{rows.map(row => <tr key={`${row.source}-${row.timeBucket}-${row.probabilityBucket}`}>
-          <td>{row.source === "market" ? "Market" : "Model"}</td><td>{row.timeBucket}</td><td>{row.probabilityBucket}</td>
+          <td>{row.source === "market" ? "Market" : "Model"}</td><td title={row.timeBucket}>{phaseLabel(row.timeBucket)}</td><td title={row.probabilityBucket}>{bandName(row.probabilityBucket)}</td>
           <td>{row.n.toLocaleString("en-US")}</td><td>{(row.meanP * 100).toFixed(2)}%</td><td>{(row.meanY * 100).toFixed(2)}%</td>
           <td>{gap(row, "signed-gap")}</td><td>{gap(row, "absolute-gap")}</td>
         </tr>)}</tbody>

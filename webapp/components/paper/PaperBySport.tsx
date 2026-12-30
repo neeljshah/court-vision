@@ -2,6 +2,7 @@
 // contracts only, from the same trail rows the page lists (api_paper_trail_limit_400.json).
 
 import type { PaperTrailRow } from "@/lib/p5api";
+import "@/components/depth/rows.css";
 
 export type SportCount = { sport: string; games: number; fills: number; right: number; wrong: number; none: number; contracts: number };
 
@@ -23,8 +24,8 @@ export function PaperBySport({ rows }: { rows: ReadonlyArray<PaperTrailRow> }) {
   const head = ["sport", "games", "fills", "side came true", "side did not", "no outcome yet", "contracts"];
   return (
     <div data-testid="paper-by-sport">
-      <div role="region" aria-label="Listed fills per sport" tabIndex={0} className="overflow-x-auto">
-        <table className="w-full font-data text-xs">
+      <div role="region" aria-label="Listed fills per sport" tabIndex={0} className="relative overflow-x-auto">
+        <table className="rows-stack w-full font-data text-xs">
           <thead>
             <tr className="whitespace-nowrap border-b border-border text-muted-foreground">
               {head.map((h, i) => <th key={h} scope="col" className={`px-3 py-1.5 font-normal ${i ? "text-right" : "text-left"}`}>{h}</th>)}
@@ -35,7 +36,7 @@ export function PaperBySport({ rows }: { rows: ReadonlyArray<PaperTrailRow> }) {
               <tr key={s.sport} className="border-b border-border/50">
                 <th scope="row" className="px-3 py-1.5 text-left font-normal text-foreground">{s.sport.toUpperCase()}</th>
                 {[s.games, s.fills, s.right, s.wrong, s.none, s.contracts.toFixed(2)].map((v, i) => (
-                  <td key={head[i + 1]} className="tabular px-3 py-1.5 text-right">{v}</td>
+                  <td key={head[i + 1]} data-label={head[i + 1]} className="tabular px-3 py-1.5 text-right">{v}</td>
                 ))}
               </tr>
             ))}

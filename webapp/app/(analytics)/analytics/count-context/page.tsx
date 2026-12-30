@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { CountContext } from "@/components/analytics/count-context/CountContext";
+import { CountGrid } from "@/components/analytics/count-context/CountGrid";
 import { CountPictures } from "@/components/analytics/count-context/CountPictures";
 import { PitchMixComparison } from "@/components/analytics/count-context/PitchMixComparison";
 import { ExactCountExplorer } from "@/components/analytics/count-context/ExactCountExplorer";
-import { PageContents } from "@/components/analytics/novel/RowPlot";
+import { FigureBand, PageContents } from "@/components/analytics/novel/RowPlot";
 import { InspectorReadingTrail } from "@/components/analytics/InspectorReadingTrail";
 import { loadCountContext, loadExactCountContext } from "@/lib/analytics/countContext.server";
 import { PageAnswer } from "@/components/charts/PageAnswer";
@@ -28,6 +29,8 @@ export default function CountContextPage() {
   return <div className="cc-page">
     <p className="cc-kicker">MLB / Pitching by the count</p>
     <h1>Pitch profiles for every count.</h1>
+    {low && high ? <FigureBand items={[low, high].map((row) => ({ value: pct(row.inZoneRate!), share: row.inZoneRate!, date: data.asOf,
+      text: `of pitches were in the strike zone at ${row.id} (balls, then strikes), the ${row === low ? "lowest" : "highest"} share of the ${zones.length} counts`, sample: `${count(row.n)} pitches, 2025 MLB season, no interval` }))} /> : null}
     {low && high ? <PageAnswer
       question="Do pitchers throw differently depending on the count?"
       answer={<>Yes. The share of pitches in the strike zone runs from {pct(low.inZoneRate!)} at {low.id} to {pct(high.inZoneRate!)} at {high.id} (balls first, then strikes).{tops.length === 1 ? ` The ${pitchName(tops[0]).toLowerCase()} is the most common pitch at every count.` : ""}</>}
@@ -35,7 +38,8 @@ export default function CountContextPage() {
       notShown={<>Why it happens, or a forecast of the next pitch. Pitchers, batters and game situations differ between counts.</>}
     /> : null}
     <p className="cc-intro">Explore pitch selection and recorded outcomes by the balls and strikes before a pitch. Compare individual counts, then inspect broader count classes in the 2025 Statcast data (MLB pitch tracking).</p>
-    <PageContents items={[["all-counts", "All twelve counts"], ["one-more", "One more ball or strike"], ["results", "What happened to the pitch"], ["exact-count", "Compare two counts"], ["pitch-mix", "Pitch mix"], ["count-classes", "Count groups"]]} />
+    <PageContents items={[["count-grid", "The count as a grid"], ["all-counts", "All twelve counts"], ["one-more", "One more ball or strike"], ["results", "What happened to the pitch"], ["exact-count", "Compare two counts"], ["pitch-mix", "Pitch mix"], ["count-classes", "Count groups"]]} />
+    <CountGrid exact={exact} />
     <CountPictures data={data} exact={exact} />
     <div id="exact-count" className="cc-class-section"><ExactCountExplorer data={exact} /></div>
     <PitchMixComparison data={data} />

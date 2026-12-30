@@ -516,7 +516,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "The current pregame Brier comparisons do not establish general superiority, and Brier measures overall probability error rather than calibration alone. MLB moneyline and soccer Over/Under 2.5 trail their proportionally devigged references; the NBA moneyline interval includes zero but is too wide to establish parity. This evidence cannot support a general calibration-only conclusion.",
+    "answer": "The current pregame Brier comparisons do not establish general superiority, and Brier measures overall probability error rather than calibration alone. MLB moneyline and soccer Over/Under 2.5 trail their proportionally devigged references; the NBA moneyline interval includes zero but is too wide to establish parity. This evidence cannot support a general calibration-only conclusion. The soccer result is provisional: a forecast could use results of matches played earlier on the same day, and no corrected run is published.",
     "source_artifact": "docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md",
     "as_of": "2026-09-24"
    },
@@ -647,7 +647,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "No general advantage over the market is established by the current pregame evidence. Against proportionally devigged reference prices, MLB moneyline and soccer Over/Under 2.5 trail, while the 372-game NBA moneyline interval includes zero but is too wide to establish parity. The NBA reference price capture time is unverified. These are probability-error comparisons, not a demonstrated strategy.",
+    "answer": "No general advantage over the market is established by the current pregame evidence. Against proportionally devigged reference prices, MLB moneyline and soccer Over/Under 2.5 trail, while the 372-game NBA moneyline interval includes zero but is too wide to establish parity. The NBA reference price capture time is unverified. These are probability-error comparisons, not a demonstrated strategy. The soccer result is provisional: a forecast could use results of matches played earlier on the same day, and no corrected run is published.",
     "source_artifact": "docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md",
     "as_of": "2026-09-24"
    },

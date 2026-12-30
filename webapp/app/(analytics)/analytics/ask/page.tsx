@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { AskTour } from "@/components/analytics/AskBox";
 import { AskSearch } from "@/components/analytics/workspace/AskSearch";
+import { AskCoverageBars } from "@/components/analytics/workspace/AskCoverageBars";
+import { AskStressTest, loadStressTest } from "@/components/analytics/workspace/AskStressTest";
 import { AskTopics } from "@/components/analytics/workspace/AskTopics";
 import type { AskEntry } from "@/lib/analytics/askSearch";
 import { askCorpusUrl } from "@/lib/analytics/askCorpusClient";
@@ -19,7 +21,7 @@ export const metadata: Metadata = pageMeta("/analytics/ask/", {
 // Starter questions, quoted from the prepared answers; one that is no longer there is dropped.
 const TOURS: AskTour[] = [
   { label: "Calibration & the market", questions: ["How does forecast calibration compare with the closing reference?", "Do you publish your failed hypotheses?"] },
-  { label: "Players & teams", questions: ["What kind of player is Nikola Jokic, statistically?", "What can you show me about soccer?"] },
+  { label: "Players & teams", questions: ["What kind of player is Nikola Jokic, statistically?", "What can you show me about soccer?", "What is the football tracking work?"] },
   { label: "How the system works", questions: ["How does this system grade itself?", "Do you cover the NFL?"] },
 ];
 function buildTours(entries: AskEntry[]): AskTour[] {
@@ -45,6 +47,7 @@ function countSports(entries: AskEntry[]): number {
 
 export default function AskPage() {
   const entries = loadScoutCorpus();
+  const coverage = askCoverage(entries);
   const sportCount = countSports(entries);
   return <div className="cv-workspace"><div className={`cv-workspace-inner ${styles.page}`}>
     <header className="cv-masthead"><div>
@@ -56,11 +59,13 @@ export default function AskPage() {
       <span><b>{entries.length.toLocaleString("en-US")}</b> searchable entries</span>
       <span><b>{sportCount}</b> sports</span><span>Historical snapshots</span><span>Search runs in your browser</span>
     </div>
-    <nav className={styles.contents} aria-label="On this page"><a href="#search">Search</a><a href="#topics">Answers by topic</a><a href="#answers">Read the answers</a><a href="#scout-next">Look closer</a><a href="#connect">Connect from Claude</a></nav>
+    <nav className={styles.contents} aria-label="On this page"><a href="#search">Search</a><a href="#topics">Answers by topic</a><a href="#answers">Read the answers</a><a href="#sources">How old they are</a><a href="#stress">A test of the answer engine</a><a href="#scout-next">Look closer</a><a href="#connect">Connect from Claude</a></nav>
     <noscript><p className={styles.noscript}>The search needs JavaScript. Without it, read one answer per topic below, or open <a href={askCorpusUrl()}>all {entries.length.toLocaleString("en-US")} answers as one JSON file</a>.</p></noscript>
     <div id="search"><AskSearch tours={buildTours(entries)} total={entries.length} /></div>
-    <p className={styles.noscript}><b>Known fault, not yet rerun:</b> read every answer about the pregame soccer over/under 2.5 result as provisional. In that run a forecast could use results of matches played earlier on the same day. The answers are shown as they were written. <a href="https://github.com/neeljshah/court-vision#results">The note beside the result</a></p>
-    <AskTopics coverage={askCoverage(entries)} />
+    <p className={styles.noscript}><b>Known fault, not yet rerun:</b> read every answer about the pregame soccer over/under 2.5 result as provisional. In that run a forecast could use results of matches played earlier on the same day. The answers that quote the result say so. <a href="https://github.com/neeljshah/court-vision#results">The note beside the result</a></p>
+    <AskTopics coverage={coverage} />
+    <AskCoverageBars coverage={coverage} />
+    <AskStressTest test={loadStressTest()} />
     <section className={styles.next} aria-labelledby="scout-next">
       <h2 id="scout-next">Look closer</h2>
       <div className={styles.tierGrid}>

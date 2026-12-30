@@ -1,0 +1,8 @@
+/* LinePair: the drawing only. Card, title, legend and caption use row-chart.css. */
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin-top: 14px; }
+.panel { min-width: 0; }
+.panel svg { display: block; width: 100%; max-width: 460px; height: auto; }
+.panel text { fill: var(--ink-2); font: 10.5px var(--font-sans); font-variant-numeric: tabular-nums; }
+.panel p { color: var(--ink-3); font-size: 12.5px; line-height: 1.5; }
+.panel .name { margin-bottom: 6px; color: var(--ink); font-size: 14px; font-weight: 700; }
+@media (max-width: 960px) { .panel text { font-size: 13px; } }

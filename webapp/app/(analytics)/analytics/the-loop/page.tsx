@@ -13,10 +13,12 @@ import { VerdictDot, type Verdict } from "@/components/analytics/VerdictDot";
 import { VerdictLegend } from "@/components/analytics/VerdictLegend";
 import { ClaimHistory } from "@/components/analytics/claim-history/ClaimHistory";
 import { pickQuestions } from "@/lib/analytics/askPicks";
-import { claimFamilyId, flipDestinations } from "@/lib/analytics/claimHistory";
+import { claimFamilyId, claimFamilyLabel, flipDestinations } from "@/lib/analytics/claimHistory";
 import { loadClaimHistory } from "@/lib/analytics/claimHistory.server";
-import { loadLoopCounts } from "@/lib/analytics/researchLoopCounts.server";
+import { loadHeldCounts, loadKinds, loadLoopCounts } from "@/lib/analytics/researchLoopCounts.server";
 import { LoopCountCharts, RejectionCharts } from "./LoopCounts";
+import { KindsOfIdea } from "./KindsOfIdea";
+import { SampleSizes } from "./SampleSizes";
 import { PageAnswer } from "@/components/charts/PageAnswer";
 import { count } from "@/components/charts/answerMath";
 import "./the-loop.css";
@@ -141,7 +143,7 @@ export default function TheLoopPage() {
     <div style={{ ...wrap, paddingTop: 56, paddingBottom: 24 }}>
       <header style={{ maxWidth: 720 }}>
         <div className="overline" style={{ marginBottom: 12 }}>The research loop</div>
-        <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(2.4rem,5.5vw,3.8rem)", lineHeight: 1.05, letterSpacing: "-.02em", color: "var(--ink)", marginBottom: 16 }}>
+        <h1 className="serif an-title" style={{ marginBottom: 16 }}>
           How proposed signals are tested.
         </h1>
       </header>
@@ -159,8 +161,10 @@ export default function TheLoopPage() {
         </p>
         <VerdictLegend style={{ marginTop: 22 }} />
       </div>
-      <nav className="loop-contents" aria-label="On this page"><a href="#counts">Tested, rejected, shipped</a><a href="#the-loop">The steps</a><a href="#scoreboard">Latest results</a><a href="#flips">Changed verdicts</a><a href="#rejected">Rejected ideas</a><a href="#ledger">Every claim</a></nav>
+      <nav className="loop-contents" aria-label="On this page"><a href="#counts">Tested, rejected, shipped</a><a href="#kinds">Kinds of idea</a><a href="#samples">Sample sizes</a><a href="#the-loop">The steps</a><a href="#scoreboard">Latest results</a><a href="#flips">Changed verdicts</a><a href="#rejected">Rejected ideas</a><a href="#ledger">Every claim</a></nav>
       <LoopCountCharts counts={counts} artifactOnly={artifactOnly} />
+      <KindsOfIdea {...loadKinds()} held={loadHeldCounts(claimLedger)} />
+      <SampleSizes ledger={claimLedger} />
 
       <section id="the-loop" aria-label="The loop" style={{ marginBottom: 56 }}>
         <LoopDiagram stats={stats} />
@@ -205,6 +209,9 @@ export default function TheLoopPage() {
         <p style={{ ...lede, marginBottom: 20 }}>
           The scoreboard records multiple runs for {repeated} families. These {stats.flips} had more than one
           distinct status. Open a history to see each run in the order the scoreboard lists it.
+          CONFIRMED LOCAL: the effect held in one test of our own. NULL LOCAL: the result did not
+          clear the test's threshold; that does not show there is no effect.
+          PROVISIONAL: not settled. NOT TESTABLE: that run gave no usable test result.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {flips.map((f) => {
@@ -220,8 +227,8 @@ export default function TheLoopPage() {
             };
             return (
               <div key={`${f.sport}-${f.hypothesis}`} style={{ background: "var(--paper-raised)", border: "1px solid var(--rule)", borderRadius: "var(--radius-card)", boxShadow: "var(--shadow-card)", padding: "14px 16px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 16px" }}>
-                <span style={{ fontWeight: 700, fontSize: 11, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--accent)", flex: "0 0 46px" }}>{SPORT[f.sport] || f.sport}</span>
-                <span style={{ fontFamily: "var(--font-display)", fontSize: 17, color: "var(--ink)", flex: "1 1 200px", minWidth: 0 }}>{f.hypothesis.replace(/_/g, " ")}</span>
+                <span style={{ fontWeight: 700, fontSize: 11, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--accent)", flex: "0 0 64px" }}>{SPORT[f.sport] || f.sport}</span>
+                <span title={f.hypothesis} style={{ fontFamily: "var(--font-display)", fontSize: 17, color: "var(--ink)", flex: "1 1 200px", minWidth: 0 }}>{claimFamilyLabel(f)}</span>
                 <span style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                   {f.verdictSequence.map((v, i) => (
                     <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
@@ -250,9 +257,9 @@ export default function TheLoopPage() {
           too: the idea did not help on the data it was tested on.
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 1, background: "var(--rule)", border: "1px solid var(--rule)", borderRadius: 12 }}>
-          <StatCell num={countText(gv?.reject_row_count)} label="reject or defer rows recorded" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "reject ledger", value: gv?.reject_row_count?.toString(), verdict: "null" }} />
-          <StatCell num={countText(gv?.latest_per_signal_graveyard_count)} label="distinct signals on a reject verdict now" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "latest-verdict graveyard", value: gv?.latest_per_signal_graveyard_count?.toString(), verdict: "null" }} />
-          <StatCell num={countText(gv?.full_history_row_count)} label="total verdict rows across all reruns" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "full verdict history", value: gv?.full_history_row_count?.toString(), verdict: "descriptive_only" }} />
+          <StatCell num={countText(gv?.reject_row_count)} label="reject or defer rows recorded" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "reject ledger", verdict: "null" }} />
+          <StatCell num={countText(gv?.latest_per_signal_graveyard_count)} label="distinct signals on a reject verdict now" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "latest-verdict graveyard", verdict: "null" }} />
+          <StatCell num={countText(gv?.full_history_row_count)} label="total verdict rows across all reruns" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "full verdict history", verdict: "descriptive_only" }} />
         </div>
         <RejectionCharts counts={counts} />
       </section>

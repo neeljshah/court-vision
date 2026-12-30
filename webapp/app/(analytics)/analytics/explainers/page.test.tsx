@@ -18,8 +18,10 @@ describe("ExplainersIndexPage", () => {
   it("lists every committed explainer", () => {
     const essays = readEssays();
     const { container } = render(<ExplainersIndexPage />);
-    expect(container.querySelectorAll('a[href^="/analytics/explainers/"]')).toHaveLength(
+    expect(container.querySelectorAll('a[data-essay][href^="/analytics/explainers/"]')).toHaveLength(
       essays.length
     );
+    expect(new Set([...container.querySelectorAll("a[data-essay]")].map((a) => a.getAttribute("href"))).size).toBe(essays.length);
+    expect(container.querySelectorAll(".explainer-picture svg")).toHaveLength(2);
   });
 });

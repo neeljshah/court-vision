@@ -142,9 +142,11 @@ advanced only on a successful poll.
 
 ## 10. Live Data Feeds
 
-Updated continuously during the season:
+The intervals are targets from the design. A scheduled job is not proof of an update: capture had outages, DraftKings was blocked
+when last checked in June 2026, and the paid odds service used at first was dropped on 2026-07-22
+([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)).
 
-| Feed | File | Frequency | Contents |
+| Feed | File | Target interval | Contents |
 |------|------|-----------|----------|
 | Injuries (NBA official) | in-memory + cache | 6h | Player injury status, expected return |
 | Injuries (Rotowire) | in-memory + cache | 30min | Injury/lineup news feed |

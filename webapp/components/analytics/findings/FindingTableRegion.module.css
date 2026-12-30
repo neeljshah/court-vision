@@ -1,10 +1,11 @@
+.block { max-width: 100%; }
 .region { overflow-x: auto; max-width: 100%; }
 .cue { display: none; }
 
 @media (max-width: 720px) {
   .cue {
     display: block;
-    margin-top: 6px;
+    margin: 0 0 6px;
     color: var(--ink-3);
     font-family: var(--font-mono);
     font-size: 12px;

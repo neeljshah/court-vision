@@ -1,0 +1,16 @@
+/* RowPlot inside a team card. The card is about 700px wide at most, and RowPlot only stacks its rows
+   when the whole window is narrow, so here the name and the figures always share one line and the
+   drawing takes the next. Element selectors, because RowPlot's own class names are hashed. */
+.team-plot { margin: 14px 0; }
+.team-plot figure { margin: 0; padding: 14px; }
+.team-plot figure > ol li, .team-plot details > ol li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; padding: 8px 0; }
+.team-plot ol li > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
+.team-plot ol li > span:nth-child(3) { text-align: right; }
+.team-plot figure > div { display: block; }
+.team-plot figure > p { margin: 4px 0 0; }
+.team-plot-table { margin-bottom: 10px; }
+.team-plot-table > summary { padding: 12px 0; color: var(--accent); font-size: 14px; cursor: pointer; }
+.team-plot-table table { width: 100%; border-collapse: collapse; color: var(--ink); }
+.team-plot-table th, .team-plot-table td { padding: 7px 8px 7px 0; border-top: 1px solid var(--rule); text-align: right; font-weight: 400; }
+.team-plot-table th:first-child { text-align: left; }
+.team-plot-table thead th { border-top: 0; font-weight: 600; }

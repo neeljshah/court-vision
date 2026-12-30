@@ -1,7 +1,11 @@
 .ps-page { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
+/* Five cell steps. Light: an even mix of the two ramp tokens. Dark: five fixed steps, because the dark tokens
+   are so close that neighbours looked alike; more is lighter, and the two lightest steps take dark ink. */
+.ps-page { --ps-0: var(--chart-seq-low); --ps-1: color-mix(in srgb, var(--chart-seq-low) 75%, var(--chart-seq-high)); --ps-2: color-mix(in srgb, var(--chart-seq-low) 50%, var(--chart-seq-high)); --ps-3: color-mix(in srgb, var(--chart-seq-low) 25%, var(--chart-seq-high)); --ps-4: var(--chart-seq-high); }
+:root[data-theme="dark"] .ps-page { --ps-0: #1D3138; --ps-1: #1F5047; --ps-2: #297866; --ps-3: #5FBF9F; --ps-4: #B4ECD6; }
 .ps-kicker, .ps-detail-label { color: var(--ink-3); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .ps-page h1 { margin: 8px 0 16px; color: var(--ink); font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.03; }
-.ps-intro { max-width: 760px; color: var(--ink-2); font-size: 17px; line-height: 1.7; }
+.ps-intro { max-width: 760px; margin-top: 18px; color: var(--ink-2); font-size: 17px; line-height: 1.7; }
 .ps-shell { margin-top: 36px; }
 .ps-controls { display: flex; flex-wrap: wrap; gap: 8px; }
 .ps-controls button { min-height: 36px; border: 1px solid var(--rule-strong); border-radius: var(--radius-btn); background: var(--paper-raised); color: var(--ink-2); cursor: pointer; font: 700 12px var(--font-mono); padding: 0 12px; }
@@ -15,13 +19,20 @@
 .ps-axis-label { fill: var(--ink-3); font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .ps-scale-legend { margin: 14px 0 4px; color: var(--ink-2); font-size: 12px; line-height: 1.5; }
 .ps-cell { cursor: pointer; stroke: var(--paper-raised); stroke-width: 1; transition: stroke var(--dur-fast) var(--ease-ui), stroke-width var(--dur-fast) var(--ease-ui); }
-.ps-cell-seq-0, .ps-table-seq-0 { background: var(--chart-seq-low); fill: var(--chart-seq-low); }.ps-cell-seq-1, .ps-table-seq-1 { background: color-mix(in srgb, var(--chart-seq-low) 75%, var(--chart-seq-high)); fill: color-mix(in srgb, var(--chart-seq-low) 75%, var(--chart-seq-high)); }.ps-cell-seq-2, .ps-table-seq-2 { background: color-mix(in srgb, var(--chart-seq-low) 50%, var(--chart-seq-high)); fill: color-mix(in srgb, var(--chart-seq-low) 50%, var(--chart-seq-high)); }.ps-cell-seq-3, .ps-table-seq-3 { background: color-mix(in srgb, var(--chart-seq-low) 25%, var(--chart-seq-high)); fill: color-mix(in srgb, var(--chart-seq-low) 25%, var(--chart-seq-high)); }.ps-cell-seq-4, .ps-table-seq-4 { background: var(--chart-seq-high); fill: var(--chart-seq-high); }.ps-cell-missing, .ps-table-missing { background: var(--chart-missing); }
+.ps-cell-seq-0, .ps-table-seq-0 { background: var(--ps-0); fill: var(--ps-0); }
+.ps-cell-seq-1, .ps-table-seq-1 { background: var(--ps-1); fill: var(--ps-1); }
+.ps-cell-seq-2, .ps-table-seq-2 { background: var(--ps-2); fill: var(--ps-2); }
+.ps-cell-seq-3, .ps-table-seq-3 { background: var(--ps-3); fill: var(--ps-3); }
+.ps-cell-seq-4, .ps-table-seq-4 { background: var(--ps-4); fill: var(--ps-4); }
+.ps-cell-missing, .ps-table-missing { background: var(--chart-missing); }
 .ps-value { fill: var(--ink); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 /* Cell ink follows the cell fill's own luminance -- see lib/analytics/chartInk.ts. */
 .ps-value[data-ink="dark"], .ps-table td button[data-ink="dark"] { fill: var(--chart-ink-on-light); color: var(--chart-ink-on-light); }
 .ps-value[data-ink="light"], .ps-table td button[data-ink="light"] { fill: var(--chart-ink-on-dark); color: var(--chart-ink-on-dark); }
-/* The dark theme ramp is dark end to end, so every step takes the on-dark ink. */
+/* Dark theme: steps 0 to 2 take the on-dark ink, steps 3 and 4 the on-light ink (each at least 4.5 to 1). */
 :root[data-theme="dark"] .ps-value[data-ink], :root[data-theme="dark"] .ps-table td button[data-ink] { fill: var(--chart-ink-on-dark); color: var(--chart-ink-on-dark); }
+:root[data-theme="dark"] .ps-page :is(.ps-cell-seq-3, .ps-cell-seq-4) + .ps-value[data-ink] { fill: var(--chart-ink-on-light); }
+:root[data-theme="dark"] .ps-page .ps-table td:is(.ps-table-seq-3, .ps-table-seq-4) button[data-ink] { color: var(--chart-ink-on-light); }
 .ps-cell:hover, .ps-cell:focus { stroke: var(--accent); stroke-width: 2; }
 .ps-matrix g[role="button"]:focus .ps-cell { stroke: var(--accent); stroke-width: 2.5; }
 .ps-selected { stroke: var(--ink); stroke-width: 2.5; }
@@ -31,7 +42,11 @@
 .ps-detail dl { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 14px; }
 .ps-detail dt { color: var(--ink-3); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .ps-detail dd { color: var(--ink); font-family: var(--font-sans); font-size: 15px; font-variant-numeric: tabular-nums; margin: 2px 0 0; }
-.ps-table-wrap { max-height: 430px; margin-top: 24px; overflow: auto; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }
+.ps-table-wrap { display: none; margin-top: 12px; overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }
+.ps-table-wrap.ps-table-open { display: block; }
+.ps-table-toggle { min-height: 36px; margin: 12px 4px 4px; padding: 0 14px; border: 1px solid var(--rule-strong); border-radius: var(--radius-btn); background: var(--paper-raised); color: var(--ink); cursor: pointer; font: 600 13px var(--font-sans); }
+.ps-unit-note { display: none; }
+.ps-shell > .ps-partition:has(+ figure) { margin-bottom: 28px; }
 .ps-table { width: 100%; min-width: 620px; border-collapse: separate; border-spacing: 0; color: var(--ink-2); font-family: var(--font-sans); font-size: 12px; font-variant-numeric: tabular-nums; }
 .ps-table caption { padding: 14px 18px; color: var(--ink); font-family: var(--font-sans); font-size: 13px; font-weight: 700; text-align: left; }
 .ps-table th, .ps-table td { border-top: 1px solid var(--rule); padding: 10px 14px; text-align: right; white-space: nowrap; }
@@ -42,4 +57,15 @@
 .ps-table td button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .ps-source-fields { margin-top: 18px; color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; line-height: 1.6; }
 .ps-empty { margin-top: 20px; border: 1px dashed var(--rule-strong); border-radius: var(--radius-card); color: var(--ink-3); padding: 24px; }
-@media (max-width: 680px) { .ps-page { padding: 34px 16px 48px; } .ps-page h1 { font-size: 2.35rem; } .ps-detail { padding: 16px; } .ps-controls button, .ps-table td button { min-height: 44px; display: inline-flex; align-items: center; } }
+@media (max-width: 680px) { .ps-page { padding: 34px 16px 48px; } .ps-page h1 { font-size: 2.35rem; } .ps-detail { padding: 16px; } .ps-controls button, .ps-table td button { min-height: 44px; display: inline-flex; align-items: center; }
+  /* One view on a phone: the table, narrow enough to show all eight columns. The drawing, which holds the
+     same figures, and the button that opens the table are for wider screens. */
+  .ps-matrix-wrap, .ps-table-toggle, .ps-unit { display: none; }
+  .ps-table-wrap, .ps-unit-note { display: revert; }
+  .ps-page .ps-shell [data-scroll-region]:is(.ps-table-wrap, :has(> .ps-matrix-wrap))::before { content: none; }
+  .ps-table { min-width: 0; font-size: 11px; }
+  .ps-table caption { padding: 10px 8px; }
+  .ps-table th, .ps-table td { padding: 1px; text-align: center; }
+  .ps-table th:first-child { padding-left: 4px; }
+  .ps-table td button { width: 100%; justify-content: center; padding: 0; }
+}

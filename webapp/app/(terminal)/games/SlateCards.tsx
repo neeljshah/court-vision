@@ -1,14 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  api,
-  isUnavailable,
-  type PredictEnvelope,
-  type PredictRecord,
-  type GameEdge,
-  type BestBetsEnvelope,
-} from "@/lib/api";
+import { api, isUnavailable, type PredictEnvelope, type PredictRecord, type GameEdge, type BestBetsEnvelope } from "@/lib/api";
 import { Unavailable } from "@/components/p6/Primitives";
 import { GameCard } from "./GameCard";
 import { sharedProbIds } from "@/components/games_depth/noPick";
@@ -133,6 +126,8 @@ export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: Pub
     .filter((r) => publishedGames?.some((g) => g.sport === s.sport && g.game_id === r.game_id)).length, 0);
   const active = picked ?? firstWithGames(states);
 
+  // The archived cards need JavaScript: until a sport with games is read, one line stands for the empty boxes.
+  const waiting = isSnapshotMode && active === null && !states.every(isResolved);
   const boardEmpty = totalGames === 0 && states.every((s) => s.env && !s.err);
   const sections = states.map((s) => (
     <div id={`slate-${s.sport}`} key={s.sport} className="scroll-mt-28" hidden={!boardEmpty && active !== null && s.sport !== active}>
@@ -184,7 +179,12 @@ export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: Pub
         ))}
       </nav>}
 
-      {boardEmpty ? (
+      {waiting ? (
+        <p className="border border-border bg-card p-3 text-sm text-muted-foreground" data-testid="slate-waiting">
+          The game cards load with JavaScript. Every game is already in the{" "}
+          <a href="#board-tables" className="text-foreground underline">tables below</a>.
+        </p>
+      ) : boardEmpty ? (
         // Every sport answered, none failed, zero games: one honest line, per-sport notes folded.
         <>
           <p className="font-data text-sm text-muted-foreground" data-testid="slate-empty">
@@ -218,7 +218,7 @@ function SportSlate({
   if (err) {
     body = <div className="p-3"><Unavailable reason={err} /></div>;
   } else if (!env) {
-    body = <p className="p-3 font-data text-xs text-faint">{isSnapshotMode ? "Loading the archived games (needs JavaScript)." : "loading..."}</p>;
+    body = <p className="p-3 font-data text-xs text-faint">{isSnapshotMode ? "Loading this sport." : "loading..."}</p>;
   } else if (env.status !== "ok") {
     // Honest offseason / no-snapshot state -- never a fabricated slate.
     const why = env.reason || env.note || env.honest_note;

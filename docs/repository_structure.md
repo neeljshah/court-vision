@@ -33,7 +33,15 @@ The engine (`src/`), the API, the tracking code and the raw data are private. To
 ## The plan of March 2026 (private tree, historical)
 
 This part describes the structure intended at the time, the duplicates to remove, and the main file for each module. File
-counts and sizes in it are from then.
+counts and sizes in it are from then. Read it with these corrections (private tree checked 2026-12-30):
+
+- Gone: `run_full_game.py`, `autonomous_loop.py`, `smart_loop.py`, the two `_check_*.py` scripts named below, `bbox_crop.py`,
+  `visualize.py`, most of `src/re_id/` and the root copies `DATA_SCHEMA.md` and `MACHINE_LEARNING.md`. `run_clip.py` moved to `scripts/`.
+- "152+ modules" for prediction is a file count (151 today). An audit in June 2026 counted about 130, of which about 12 were in use.
+- Win probability is a blend of five models, not one. Play-by-play covers 3,627 of 3,685 games.
+- The basketball tracking has been paused since 2026-09-17.
+
+Current pages: [ARCHITECTURE.md](../ARCHITECTURE.md), [data_schema.md](data_schema.md), [ML_MODELS.md](ML_MODELS.md) and [TRACKING.md](TRACKING.md).
 
 ---
 
@@ -207,8 +215,8 @@ nba-ai-system/
 ├── vault/                            # Obsidian knowledge vault
 ├── notebooks/                        # Jupyter notebooks
 │
-├── run_clip.py                       # MAIN ENTRY: process a game clip
-├── run_full_game.py                  # Full game processing
+├── run_clip.py                       # process a game clip (now in scripts/)
+├── run_full_game.py                  # full game processing (gone)
 ├── README.md
 ├── SYSTEM_OVERVIEW.md
 ├── DATA_SCHEMA.md

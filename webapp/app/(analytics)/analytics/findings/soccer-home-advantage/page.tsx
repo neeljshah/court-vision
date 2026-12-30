@@ -16,6 +16,7 @@ import { FindingTableRegion } from "@/components/analytics/findings/FindingTable
 
 import { FindingUnavailable } from "@/components/analytics/findings/FindingUnavailable";
 import { FindingTemplate } from "@/components/analytics/findings/FindingTemplate";
+import { MatchTypeChart } from "@/components/analytics/findings/MatchTypeChart";
 
 export const metadata: Metadata = findingMetadata("soccer-home-advantage");
 
@@ -199,8 +200,8 @@ export default function SoccerHomeAdvantagePage() {
             </table></FindingTableRegion>
           <p style={{ ...noteBox, marginTop: 16 }}>
             The effect grew because the neutral-venue difference collapsed, not because true-home advantage rose: true-home
-            goal difference is flat across both eras (0.6743 to 0.6745), while the neutral-venue goal diff fell from
-            0.4556 to 0.1760.
+            goal difference is flat across both eras ({data.by_era[0].true_home_goal_diff} to {data.by_era[data.by_era.length - 1].true_home_goal_diff}), while the neutral-venue goal diff fell from{" "}
+            {data.by_era[0].neutral_goal_diff.toFixed(4)} to {data.by_era[data.by_era.length - 1].neutral_goal_diff.toFixed(4)}.
           </p>
         </section>
       ) : null}
@@ -208,6 +209,7 @@ export default function SoccerHomeAdvantagePage() {
       {data.by_tournament_type ? (
         <section style={{ marginTop: 40 }}>
           <p style={sectionH}>By tournament type</p>
+          <MatchTypeChart rows={data.by_tournament_type} />
           <FindingTableRegion label="Tournament measurements" style={{ marginTop: 16, overflowX: "auto", maxWidth: 700 }}>
             <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 520 }}>
               <thead>

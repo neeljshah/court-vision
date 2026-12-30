@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { datasetJsonLd } from "@/lib/seo/jsonld";
 import { OpeningLines } from "@/components/analytics/OpeningLines";
 import { WordsUsed } from "@/components/analytics/WordsUsed";
+import { ModuleChart } from "@/components/analytics/modules/ModuleChart";
 import { FINDING_SPECS, type FindingSpec } from "./findingSpecs";
 
 type R = Record<string, any>;
@@ -103,6 +104,7 @@ export function FindingTemplate({ slug, artifact, children }: { slug: string; ar
         <ReceiptChip source={source} asOf={asOf} kind={kind} quotedOn={quoted} />
         <span data-role="exploratory">{EXPLORATORY_NOTE}</span>
       </div>
+      <ModuleChart id={spec.artifactId} artifact={artifact} />
       <Block id="test" title="How it was tested">
         <ul style={{ margin: 0, paddingLeft: 20 }}>
           <li>Gate: {spec.test.gate}</li>

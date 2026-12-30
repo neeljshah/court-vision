@@ -85,9 +85,10 @@ export const FORECAST_FIGURES: Record<string, KeyFigureSpec> = {
     files: ["tennis_showcase"],
     title: "The fuller pregame model scored better than the simple one in both held-out directions",
     unit: "Brier score on held-out match states; lower is better", format: "score",
-    rows: a => Object.values(a.pregame_prior_cross_corpus.directions).flatMap((d: R, i) => [
-      { label: `Direction ${i + 1}, simple model`, value: d.brier_base, n: `${n0(d.n_test_states)} states` }, { label: `Direction ${i + 1}, fuller model`, value: d.brier_prior },
-    ]),
+    rows: a => ([["Tested on women's tour", "atp_train_wta_test"], ["Tested on men's tour", "wta_train_atp_test"]] as const).flatMap(([name, key]) => {
+      const d: R = a.pregame_prior_cross_corpus.directions[key];
+      return [{ label: `${name}, simple model`, value: d.brier_base, n: `${n0(d.n_test_states)} states` }, { label: `${name}, fuller model`, value: d.brier_prior }];
+    }),
     sample: a => `${n0(total(Object.values(a.pregame_prior_cross_corpus.directions).map((d: R) => d.n_test_states)))} held-out states in all`,
     limit: "Both are my own models; neither is compared with the market.",
   },

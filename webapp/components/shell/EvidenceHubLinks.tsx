@@ -16,7 +16,7 @@ const HUB: Array<{ label: string; href: string; note: string; external?: boolean
 export function EvidenceHubLinks() {
   return (
     <nav aria-label="Evidence">
-      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {HUB.map((h) => (
           <li key={h.label} className="rounded-md border border-border bg-card p-3">
             {h.external ? (

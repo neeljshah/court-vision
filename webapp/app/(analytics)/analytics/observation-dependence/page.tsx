@@ -59,7 +59,7 @@ export default function ObservationDependencePage() {
       <p className="od-floors">A game is used only with at least {floors?.min_rows_per_game ?? "the published minimum"} ticks and an error variance of at least {floors?.min_residual_variance ?? "the published minimum"}. Exclusions are shown by side below.</p>
     </section>
     <InspectorReadingTrail id="observation-dependence" />
-    <p className="pa-reading">How to read the charts: each dot is one game. Dots crowded near 1 mean the errors barely change from tick to tick. In the table, &quot;low rows&quot; are games with too few ticks and &quot;flat residuals&quot; are games where the error never changed; both are left out.</p>
+    <p className="pa-reading">How to read the charts: each dot is one game. The dashed line marks 0.9. Dots crowded near 1 mean the errors barely change from tick to tick. In the table, &quot;low rows&quot; are games with too few ticks and &quot;flat residuals&quot; are games where the error never changed; both are left out.</p>
     <ObservationDependence sports={sports} asOf={data.generated_at || data.as_of || undefined} dateKind={data.generated_at ? "snapshot" : "source"} />
     <div className="od-receipt"><Receipt sourceArtifact="public/data/showcase/residual_autocorrelation.json" asOf={data.generated_at || data.as_of || undefined} dateKind={data.generated_at ? "snapshot" : "source"} label="descriptive_only" verdict="descriptive_only" /></div>
     </>}

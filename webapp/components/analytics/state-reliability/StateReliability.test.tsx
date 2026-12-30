@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { StateReliability } from "./StateReliability";
 import type { StateReliabilitySport } from "@/lib/analytics/stateReliability";
 
+const bands = ["0% to 20%", "20% to 40%", "40% to 60%", "60% to 80%", "80% to 100%"];
 const buckets = ["0-.2", ".2-.4", ".4-.6", ".6-.8", ".8-1"];
 const sports: StateReliabilitySport[] = [
   { sport: "mlb", artifactDate: null, nForecastObservations: 200, nSkippedNoStateField: 26, nCells: 5, timeBuckets: ["early"], probabilityBuckets: buckets, rows: [
@@ -23,15 +24,16 @@ describe("StateReliability", () => {
   it("switches the rendered metric without changing source support", () => {
     render(<StateReliability sports={sports} />);
     const cell = screen.getByTestId("model-early-.8-1");
-    expect(within(cell).getByText("-23.58 pp")).toBeInTheDocument();
+    expect(cell).toHaveTextContent("-23.58 pp");
     expect(within(cell).getByText("n 5,037")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Support (n)" }));
-    expect(within(cell).getByText("5,037")).toBeInTheDocument();
+    expect(cell.textContent).toBe("5,037"); // the count once, not twice
+    expect(screen.getByTestId("model-early-0-.2").textContent).toBe("not published");
   });
 
   it("renders numeric columns, distinct coverage nouns, scales, and missing cells for both sports", () => {
     render(<StateReliability sports={sports} />);
-    expect(modelHeaders()).toEqual(["Time", ...buckets]);
+    expect(modelHeaders()).toEqual(["Phase", ...bands]);
     expect(within(screen.getByTestId("model-early-0-.2")).getByText("not published")).toBeInTheDocument();
     expect(screen.getByText((_, element) => element?.tagName === "P" && (element.textContent || "").includes("174 forecast observations across 5 cells; 26 more were skipped without a state field."))).toBeInTheDocument();
     expect(screen.getByText("Forecast too low")).toBeInTheDocument();
@@ -40,7 +42,8 @@ describe("StateReliability", () => {
     expect(screen.getAllByText(/of the largest count/)).toHaveLength(3);
     expect(screen.queryByText("Forecast too low")).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("State reliability sport"), { target: { value: "soccer_intl" } });
-    expect(modelHeaders()).toEqual(["Time", ...buckets]);
+    expect(modelHeaders()).toEqual(["Phase", ...bands]);
+    expect(screen.getAllByRole("rowheader", { name: "Minutes 0-15" })).toHaveLength(2);
   });
 
   it("names the selected sport in its explanation and table", () => {

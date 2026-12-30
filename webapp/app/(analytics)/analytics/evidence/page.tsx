@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EvidenceGallery } from "@/components/analytics/evidence/EvidenceGallery";
 import { PipelineLedger } from "@/components/analytics/evidence/PipelineLedger";
+import { PLAIN_DESCRIPTIONS } from "@/components/analytics/evidence/plainDescriptions";
 import { evidenceRepositoryUrl, getEvidenceCharts } from "@/lib/analytics/evidenceHub";
 import "../workspace.css";
 import "./evidence.css";
@@ -16,7 +17,10 @@ export const metadata: Metadata = pageMeta("/analytics/evidence/", {
 
 export default function EvidencePage() {
   const nbaGames = figure("nba_ml_pregame_vs_close_shin")?.n;
-  const charts = getEvidenceCharts().map((chart) => ({ ...chart, description: fullLine(chart.id, chart.description) }));
+  const charts = getEvidenceCharts().map((chart) => {
+    const line = fullLine(chart.id, chart.description), plain = chart.status === "under-review" ? undefined : PLAIN_DESCRIPTIONS[chart.id];
+    return { ...chart, description: plain ?? line, ...(plain ? { fileLine: line } : {}) };
+  });
   return <div className="cv-workspace evidence-page"><div className="cv-workspace-inner">
     <header className="evidence-hero"><div><p className="cv-eyebrow"><span className="cv-square" />CourtVision evidence</p><h1>Chart gallery</h1><p>The chart images made for the published analysis modules, each with its status, its date when recorded, and a link to the module's public file. Charts drawn directly on other pages, such as the key figure of each paper, are not listed here. No pregame model here scores better than the closing line: NBA moneyline cannot be told apart from it on {nbaGames ?? "an unpublished number of"} games (too few to settle it), and MLB moneyline and soccer over/under 2.5 trail it. The <Link href="/analytics/calibration/">calibration page</Link> shows each result, and the documented limitations remain part of the record.</p><div className="evidence-doc-links"><a href={`${evidenceRepositoryUrl}/blob/master/EVIDENCE.md`} target="_blank" rel="noreferrer">Evidence index: every claim, number and verdict</a><a href={`${evidenceRepositoryUrl}/blob/master/docs/JOB_EVIDENCE_PACKET.md`} target="_blank" rel="noreferrer">Evidence packet</a><a href={`${evidenceRepositoryUrl}/blob/master/docs/PLATFORM.md`} target="_blank" rel="noreferrer">Platform documentation</a><a href={`${evidenceRepositoryUrl}/blob/master/docs/KNOWN_LIMITATIONS.md`} target="_blank" rel="noreferrer">Known limitations</a></div></div>
       <PipelineLedger />

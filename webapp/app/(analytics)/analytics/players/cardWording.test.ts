@@ -16,8 +16,10 @@ it("keeps every card note to what was measured", () => {
     for (const line of [card.one_liner, ...card.three_things]) {
       expect(line, `${pack}/${file}`).not.toMatch(INFERRED);
       expect(line, `${pack}/${file}`).not.toMatch(FIELD_NAME);
+      expect(line, `${pack}/${file}`).not.toMatch(/manifest/i);
     }
     expect(card.context_note.length, `${pack}/${file}`).toBeGreaterThan(40);
+    expect(card.context_note, `${pack}/${file}`).not.toMatch(FIELD_NAME);
   }
   expect(cards).toBeGreaterThan(100);
 });

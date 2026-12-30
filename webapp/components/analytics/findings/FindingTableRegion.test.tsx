@@ -7,5 +7,5 @@ it("provides a keyboard-focusable, named horizontal-scroll region", () => {
   const region = screen.getByRole("region", { name: "Published measurements scroll horizontally" });
   expect(region).toHaveAttribute("tabindex", "0");
   expect(region).toHaveAttribute("data-scroll-region");
-  expect(screen.getByText("Scroll horizontally for all columns.")).toBeInTheDocument();
+  expect(region).not.toContainElement(screen.getByText("Scroll horizontally for all columns."));
 });

@@ -1,0 +1,6 @@
+/* Two columns of long cards; a last card without a neighbor takes the whole row instead of leaving a hole. */
+.finding-cards { display: grid; gap: 16px; margin-top: 14px; }
+@media (min-width: 720px) {
+  .finding-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .finding-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

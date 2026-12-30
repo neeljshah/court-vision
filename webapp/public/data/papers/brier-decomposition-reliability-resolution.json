@@ -6,7 +6,7 @@
     "CourtVision research"
   ],
   "date": "2026-09-16",
-  "revised": "2026-12-22",
+  "revised": "2026-12-30",
   "sport": "all",
   "keywords": [
     "Murphy decomposition",
@@ -17,7 +17,7 @@
     "Brier Skill Score",
     "calibration"
   ],
-  "abstract": "CourtVision splits each in-game win-probability Brier score into three Murphy components -- reliability, resolution and uncertainty -- and stores both a directly computed Brier and a reconstructed Brier evaluated on the file's own 10 bins. This paper reports that split, and the signed remainder between the two Brier figures, for the two sports murphy_decomposition.json scores on a model probability and a market-implied probability: MLB moneyline (27,351 rows across 178 files) and international soccer moneyline (4,265 rows across 27 files). In MLB both remainders are small and negative: direct minus reconstructed is -0.001568 for the model (0.166759 against 0.168327) and -0.000250 for the market (0.151008 against 0.151258). Model reliability (0.005619) is near market reliability (0.003425) while model resolution (0.087187) trails market resolution (0.102062), so the resolution term carries almost all of the 0.015752 Brier difference. In soccer both remainders are larger and negative: -0.034231 for the model and -0.035153 for the market; most of each comes from scoring a draw as 0.5 in a formula that assumes every outcome is 0 or 1. MLB Brier Skill Score against the market is negative at every grain and close to flat across the game (-0.1068 early, -0.1133 mid, -0.0918 late). Status: these are revision-2 figures on a segment-clean corpus; the revision-1 MLB figures were withdrawn on 2026-09-16 and the moves are population changes, not a sharper model.",
+  "abstract": "CourtVision splits each in-game win-probability Brier score into three Murphy components -- reliability, resolution and uncertainty -- and stores both a directly computed Brier and a reconstructed Brier evaluated on the file's own 10 bins. This paper reports that split, and the signed remainder between the two Brier figures, for the two sports murphy_decomposition.json scores on a model probability and a market-implied probability: MLB moneyline (27,351 rows across 178 files) and international soccer moneyline (4,265 rows across 27 files). In MLB both remainders are small and negative: direct minus reconstructed is -0.001568 for the model (0.166759 against 0.168327) and -0.000250 for the market (0.151008 against 0.151258). Model reliability (0.005619) is near market reliability (0.003425) while model resolution (0.087187) trails market resolution (0.102062), so the resolution term carries almost all of the 0.015751 Brier difference. In soccer both remainders are larger and negative: -0.034231 for the model and -0.035153 for the market; most of each comes from scoring a draw as 0.5 in a formula that assumes every outcome is 0 or 1. MLB Brier Skill Score against the market is negative at every grain and close to flat across the game (-0.1068 early, -0.1133 mid, -0.0918 late). Status: these are revision-2 figures on a segment-clean corpus; the revision-1 MLB figures were withdrawn on 2026-09-16 and the moves are population changes, not a sharper model.",
   "sections": [
     {
       "id": "question",
@@ -30,7 +30,7 @@
         },
         {
           "type": "p",
-          "text": "CourtVision's in-game win-probability model returns a worse Brier score than the in-play market price in every sport where both sides are scored on the same resolved games. The Murphy decomposition splits that score into three terms that add back to it: reliability (a penalty for a forecast curve that departs from the 45-degree line), resolution (a bonus for separating winners from losers) and uncertainty (the outcome's own base-rate variance). It says which term carries a difference arithmetically, not what causes it. murphy_decomposition.json carries that split for MLB moneyline (27,351 rows) and international soccer moneyline (4,265 rows), and no others."
+          "text": "CourtVision's in-game win-probability model returns a worse Brier score than the in-play market price in every sport where both sides are scored on the same resolved games. The Murphy decomposition splits that score into three terms that add back to it, up to a small remainder: reliability (a penalty for a forecast curve that departs from the 45-degree line), resolution (a bonus for separating winners from losers) and uncertainty (the outcome's own base-rate variance). It says which term carries a difference arithmetically, not what causes it. murphy_decomposition.json carries that split for MLB moneyline (27,351 rows) and international soccer moneyline (4,265 rows), and no others."
         },
         {
           "type": "p",
@@ -39,7 +39,7 @@
         {
           "type": "callout",
           "label": "Correction",
-          "text": "2026-12-22: earlier versions named the in-game market reference as the devigged closing price. It is the venue's in-play price on the same tick. They also called a strongly positive skill score against climatology the expected result for any in-game forecast; on soccer_intl that score is negative. They also said the cause of the soccer remainders could not be identified; most of each comes from scoring draws as 0.5. The halving of those remainders between revisions was put down to a smaller population; it follows the fall in the draw share. No published number changed."
+          "text": "2026-12-22: earlier versions named the in-game market reference as the devigged closing price. It is the venue's in-play price on the same tick. They also called a strongly positive skill score against climatology the expected result for any in-game forecast; on soccer_intl that score is negative. They also said the cause of the soccer remainders could not be identified; most of each comes from scoring draws as 0.5. The halving of those remainders between revisions was put down to a smaller population; it follows the fall in the draw share. No published number changed. 2026-12-30: the MLB Brier difference was printed as 0.015752; from the published six-decimal scores it is 0.015751. calibration_by_market_type.json publishes 0.015752 for the same gap; the two differ by one in the last decimal place, which is the size of rounding. Table 1b and the reliability figure in section 5 were added. No source figure changed."
         }
       ]
     },
@@ -76,7 +76,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Every number in the tables below is copied directly from the two named artifacts. Two derived quantities are computed here, and both are trivial differences of cited numbers, reported as such: remainder = brier - reconstructed_brier (the gap between the directly computed Brier and the identity's own reconstruction of it), and, in the skill-score table, the grain totals used to check whether the named grains sum to the all grain. The reliability_gap and resolution_gap figures quoted for MLB and soccer (model minus market) are copied from murphy_decomposition.json's own verdict text, not computed here."
+          "text": "Every number in the tables below is copied directly from the two named artifacts. Three derived quantities are computed here, and all are plain differences of cited numbers: remainder = brier - reconstructed_brier (the gap between the directly computed Brier and the identity's own reconstruction of it); the model-minus-market differences in Table 1b; and, in the skill-score table, the grain totals used to check whether the named grains sum to the all grain. The reliability_gap and resolution_gap figures quoted for MLB and soccer (model minus market) are copied from murphy_decomposition.json's own verdict text, not computed here."
         },
         {
           "type": "p",
@@ -160,8 +160,36 @@
           "note": "Remainder = brier - reconstructed_brier, a trivial difference of two cited fields. Both mlb remainders are small and negative; both soccer_intl remainders are near -0.035."
         },
         {
+          "type": "table",
+          "caption": "Table 1b. Where the model-minus-market Brier difference sits (differences of the rows in Table 1)",
+          "columns": [
+            "Sport",
+            "Calibration penalty (reliability, model minus market)",
+            "Lost separation (resolution, market minus model)",
+            "Difference in remainders",
+            "Brier, model minus market"
+          ],
+          "rows": [
+            [
+              "mlb",
+              "+0.002194",
+              "+0.014875",
+              "-0.001318",
+              "+0.015751"
+            ],
+            [
+              "soccer_intl",
+              "+0.103894",
+              "+0.032549",
+              "+0.000922",
+              "+0.137365"
+            ]
+          ],
+          "note": "The three middle columns add up to the last one. Positive means the model scored worse. The uncertainty term is the same on both sides and cancels."
+        },
+        {
           "type": "p",
-          "text": "In MLB the two Brier figures nearly agree. The model's direct Brier (0.166759) minus its reconstructed Brier (0.168327) leaves a remainder of -0.001568; the market's (0.151008 against 0.151258) leaves -0.000250. Both are small and negative, so the 10-bin reconstruction sits very slightly above each directly computed Brier and tracks it closely enough to read its components. Model reliability (0.005619) is near market reliability (0.003425) -- a reliability_gap of +0.0022, copied from the file's verdict text -- while model resolution (0.087187) trails market resolution (0.102062), a resolution_gap of -0.0149. The model's Brier sits 0.015752 above the market's, and the resolution term carries almost all of that difference. Which term a difference sits in is a statement about the decomposition, not about why the two forecasts differ."
+          "text": "In MLB the two Brier figures nearly agree. The model's direct Brier (0.166759) minus its reconstructed Brier (0.168327) leaves a remainder of -0.001568; the market's (0.151008 against 0.151258) leaves -0.000250. Both are small and negative, so the 10-bin reconstruction sits very slightly above each directly computed Brier and tracks it closely enough to read its components. Model reliability (0.005619) is near market reliability (0.003425) -- a reliability_gap of +0.0022, copied from the file's verdict text -- while model resolution (0.087187) trails market resolution (0.102062), a resolution_gap of -0.0149. The model's Brier sits 0.015751 above the market's, and the resolution term carries almost all of that difference. Which term a difference sits in is a statement about the decomposition, not about why the two forecasts differ."
         },
         {
           "type": "p",
@@ -185,11 +213,11 @@
         {
           "type": "figure",
           "module": "murphy_decomposition",
-          "caption": "MLB and soccer_intl 10-bin reliability curves (mean forecast vs observed outcome rate), model_prob and market_prob, the same bins the reliability and resolution terms in Table 1 are built from."
+          "caption": "Each dot is one of the file's 10 forecast bins: mean forecast across, mean outcome up. On the diagonal the two are equal. These are the bins behind the reliability and resolution terms in Table 1. Rows inside one game are not independent, and this file carries no interval. A drawn soccer game counts as 0.5."
         },
         {
           "type": "math",
-          "text": "Brier = reliability - resolution + uncertainty; reconstructed_brier = reliability - resolution + uncertainty (evaluated on the file's 10 bins); remainder = brier - reconstructed_brier"
+          "text": "reconstructed Brier = reliability - resolution + uncertainty (on the file's 10 bins); remainder = direct Brier - reconstructed Brier; so direct Brier = reliability - resolution + uncertainty + remainder"
         }
       ]
     },
@@ -306,7 +334,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The reliability curves behind Table 1 and the figure above are rendered in the score-decomposition inspector. The calibration inspector carries the wider reliability-bin context. The cross-sport-comparability inspector shows MLB and soccer_intl are not compared like for like: the corpora still differ by more than a factor of six (27,351 against 4,265 rows), and only these two sports carry a market-side decomposition."
+          "text": "The figure in section 5 draws the reliability curves behind Table 1. The score-decomposition inspector shows the components, not the curves. The calibration inspector draws the curves from calibration_stability.json, with an interval and a game count for each bin. The cross-sport-comparability inspector shows MLB and soccer_intl are not compared like for like: the corpora still differ by more than a factor of six (27,351 against 4,265 rows), and only these two sports carry a market-side decomposition."
         },
         {
           "type": "p",
@@ -328,12 +356,18 @@
         "sports.mlb.model_prob.resolution",
         "sports.mlb.model_prob.uncertainty",
         "sports.mlb.model_prob.reconstructed_brier",
+        "sports.mlb.model_prob.bins[].mean_p",
+        "sports.mlb.model_prob.bins[].mean_y",
+        "sports.mlb.model_prob.bins[].n",
         "sports.mlb.market_prob.n",
         "sports.mlb.market_prob.brier",
         "sports.mlb.market_prob.reliability",
         "sports.mlb.market_prob.resolution",
         "sports.mlb.market_prob.uncertainty",
         "sports.mlb.market_prob.reconstructed_brier",
+        "sports.mlb.market_prob.bins[].mean_p",
+        "sports.mlb.market_prob.bins[].mean_y",
+        "sports.mlb.market_prob.bins[].n",
         "sports.soccer_intl.n_rows",
         "sports.soccer_intl.model_prob.n",
         "sports.soccer_intl.model_prob.brier",
@@ -341,12 +375,18 @@
         "sports.soccer_intl.model_prob.resolution",
         "sports.soccer_intl.model_prob.uncertainty",
         "sports.soccer_intl.model_prob.reconstructed_brier",
+        "sports.soccer_intl.model_prob.bins[].mean_p",
+        "sports.soccer_intl.model_prob.bins[].mean_y",
+        "sports.soccer_intl.model_prob.bins[].n",
         "sports.soccer_intl.market_prob.n",
         "sports.soccer_intl.market_prob.brier",
         "sports.soccer_intl.market_prob.reliability",
         "sports.soccer_intl.market_prob.resolution",
         "sports.soccer_intl.market_prob.uncertainty",
         "sports.soccer_intl.market_prob.reconstructed_brier",
+        "sports.soccer_intl.market_prob.bins[].mean_p",
+        "sports.soccer_intl.market_prob.bins[].mean_y",
+        "sports.soccer_intl.market_prob.bins[].n",
         "method",
         "verdict"
       ]

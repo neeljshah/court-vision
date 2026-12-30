@@ -200,6 +200,13 @@ and Kelly sizing treats selections as independent. Until 2026-12-30 this section
 How far, and in which direction, that misstates risk on correlated slates is not measured (this line earlier said it
 overstates max-loss risk).
 
+### Tennis cross-tour test: the two directions carried each other's name (corrected 2026-12-30)
+
+The published tennis file named its two cross-tour results the wrong way round: the script that writes it read each direction from the other one's block. Trained on the men's tour and tested on 14,559 women's match states,
+adding the pregame rating moves the Brier score from 0.1550 to 0.1432. Trained on the women's tour and tested on 40,516 men's match states, it moves from 0.1698 to 0.1597. No score and no verdict changed, only the names.
+The dated record [cross-corpus replication](evidence/cross-corpus-replication.md) and its row in the [evidence list](evidence/README.md) are kept as written and still show the old names.
+Source: `scripts/platformkit/analytics_showcase/out/tennis_showcase.json`; its script now fails its own check if the names and the tour sizes disagree.
+
 ---
 
 ## Operational fragility

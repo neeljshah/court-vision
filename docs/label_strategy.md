@@ -58,9 +58,9 @@ In weekly triage, review all open issues by:
 
 Separate from GitHub triage, the *prediction* layer labels every candidate so the
 execution layer can act on quality, not just a point estimate. The honest stance
-throughout: a **REJECT is a success** (a measured null result), and the only
-money-adjacent label is CLV (holding a better number than the close). No dollar
-edge is labelled or claimed anywhere.
+throughout: a **REJECT is a success** (a measured null result). No dollar
+edge is labelled or claimed anywhere. The modules named below (`src/`, `frontend/`) are in the private
+repository, so these rules can be read here but not run.
 
 ## Prop reliability tiers
 
@@ -105,10 +105,11 @@ DEC-015.
 - It keeps the *quality* judgement (reliable/thin/reject) separate from the
   *sizing* judgement (A/B/C/no-bet), so a reliable-but-low-EV prop and a
   thin-but-high-EV prop are treated differently and on purpose.
-- It makes the no-bet outcome first-class: an efficient market means most
-  candidates land in `reject` or `no_bet`, and that is the correct, honest result.
-- CLV is the intended forward yardstick, and it has no reading yet; tiers exist to decide
-  *what to track*, not to assert a profit.
+- It makes the no-bet outcome first-class: no forecast here beat the closing price, so most
+  candidates should land in `reject` or `no_bet`.
+- Tiers decide *what to track*. They are not evidence that a tier wins. CLV (closing-line value) was the yardstick planned for
+  this workflow and has no reading. The paper series that began in October 2026 is separate: it scores Brier and log loss, with
+  the venue's mid price as the reference ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 5).
 
 See also: [decisions](decisions.md) (tier floors, no-bet policy)  - 
 [BETTING](BETTING.md) (edge/EV/CLV math)  -  [EXECUTION_GUIDE](EXECUTION_GUIDE.md)

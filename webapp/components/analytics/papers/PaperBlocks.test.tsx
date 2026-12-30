@@ -7,7 +7,7 @@ vi.mock("@/lib/analytics/papers.server", () => ({
 vi.mock("@/lib/analytics/publishedChartPresentation", () => ({
   getPublishedChartPresentation: () => ({ approved: true, reason: "" }),
 }));
-import { PaperBlockView } from "./PaperBlocks";
+import { numericColumns, PaperBlockView, tableOverflow } from "./PaperBlocks";
 
 describe("PaperBlockView", () => {
   it("names table regions with the horizontal-scroll instruction and renders the phone hint", () => {
@@ -29,5 +29,16 @@ describe("PaperBlockView", () => {
   it("forwards resolved artifact date kind to the figure receipt", () => {
     render(<PaperBlockView block={{ type: "figure", module: "fixture", caption: "Published fixture chart" }} />);
     expect(screen.getByText("Snapshot generated 2026-09-15")).toBeInTheDocument();
+  });
+});
+
+describe("paper tables", () => {
+  it("lines a gap up with the numbers of its column and leaves text columns left", () => {
+    expect(numericColumns({ columns: ["Bin", "Brier", "Reading"], rows: [["a", "0.1668", "close"], ["b", "n/a", "far"], ["c", "0.1510", "close"]] })).toEqual([false, true, false]);
+  });
+  it("asks for a sideways scroll only where the table is wider than its box", () => {
+    expect(tableOverflow({ columns: ["A", "B"], rows: [["one", "1"]] })).toBe("never");
+    expect(tableOverflow({ columns: Array(6).fill("Reading"), rows: [Array(6).fill("1,234")] })).toBe("phone");
+    expect(tableOverflow({ columns: Array(9).fill("Reconstructed"), rows: [Array(9).fill("0.166759")] })).toBe("always");
   });
 });

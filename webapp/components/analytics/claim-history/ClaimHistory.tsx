@@ -163,7 +163,7 @@ export function ClaimHistory({ ledger }: { ledger: ClaimHistoryLedger }) {
             return next;
           })}>
             <span className="ch-sport">{SPORT_LABELS[family.sport] || family.sport}</span>
-            <span className="ch-title">{claimFamilyLabel(family)}</span>
+            <span className="ch-title" title={family.hypothesis}>{claimFamilyLabel(family)}</span>
             <span className="ch-status"><VerdictDot verdict={verdictOf(family.currentStatus)} />{statusLabel(family.currentStatus)}</span>
             <span className="ch-runs">{family.history.length} {family.history.length === 1 ? "run" : "runs"}</span>
           </button>

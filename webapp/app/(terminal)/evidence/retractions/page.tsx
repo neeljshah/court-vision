@@ -5,6 +5,7 @@
 // instead") and a date. The old /evidence/retraction-story/ and
 // /analytics/findings/retraction/ routes are redirect stubs to this page.
 import type { ReactNode } from "react";
+import "@/components/depth/rows.css";
 import { githubDoc } from "@/components/shell/nav";
 import { loadPacketTable, RETRACTED_FIGURE, type PacketRow } from "./packetTable";
 import { countWord } from "@/lib/analytics/novelCards";
@@ -145,14 +146,14 @@ export default function RetractionsPage() {
       </section>
 
       {rows ? (
-        <div role="region" aria-label="Retraction table, scrolls sideways" tabIndex={0} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary overflow-x-auto rounded-md border border-border">
-          <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+        <div role="region" aria-label="Retraction table, scrolls sideways" tabIndex={0} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary relative overflow-x-auto rounded-md border border-border">
+          <table className="rows-stack w-full border-collapse text-left text-sm">
             <caption className="sr-only">Retired and retracted figures with their replacements</caption>
             <thead className="bg-secondary text-foreground">
               <tr>
-                <th scope="col" className="p-3">Status and date</th>
-                <th scope="col" className="p-3">The claim I dropped</th>
-                <th scope="col" className="p-3">Why it was wrong or unbacked</th>
+                <th scope="col" className="w-32 p-3">Status and date</th>
+                <th scope="col" className="w-[27%] p-3">The claim I dropped</th>
+                <th scope="col" className="w-[36%] p-3">Why it was wrong or unbacked</th>
                 <th scope="col" className="p-3">Replacement wording</th>
               </tr>
             </thead>
@@ -164,9 +165,9 @@ export default function RetractionsPage() {
                     <br />
                     <span className="font-normal text-muted-foreground">{rowDate(r)}</span>
                   </td>
-                  <td className="p-3 text-foreground">{inline(r.claim)}</td>
-                  <td className="p-3 text-muted-foreground">{inline(r.why)}</td>
-                  <td className="p-3 text-foreground">{inline(r.sayInstead)}</td>
+                  <td data-label="The claim I dropped" data-wide className="p-3 text-foreground [overflow-wrap:anywhere]">{inline(r.claim)}</td>
+                  <td data-label="Why it was wrong or unbacked" data-wide className="p-3 text-muted-foreground [overflow-wrap:anywhere]">{inline(r.why)}</td>
+                  <td data-label="Replacement wording" data-wide className="p-3 text-foreground [overflow-wrap:anywhere]">{inline(r.sayInstead)}</td>
                 </tr>
               ))}
             </tbody>

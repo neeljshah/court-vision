@@ -8,7 +8,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { figure } from "@/lib/canonicalFigures.server";
 import { readDoc, rewriteLinks } from "@/lib/docsPages.server";
-import type { ReliabilityBin } from "@/components/charts/ReliabilityBins";
 import type { IntervalRow } from "./IntervalRows";
 
 const ROOT = join(process.cwd(), "..");
@@ -18,10 +17,8 @@ export const CARD = "docs/evidence/pregame_vs_close/soccer_ou25_holdout_CARD.md"
 const KEY = "soccer_ou25_pregame_vs_close";
 const ROW = "Soccer over/under 2.5";
 
-type Bin = { mean_p: number; observed_rate: number; count: number };
 type Saved = {
   n: number; model_brier: number; close_brier: number; gap: number; ci95: [number, number];
-  reliability: { model: Bin[]; close: Bin[] };
 };
 export type Match = { date: string; model: number; close: number; y: number };
 export type CheckRow = { label: string; printed: string; stated: string; equal: boolean; meaning: string };
@@ -68,6 +65,14 @@ export function readmeRows(md: string): string[][] {
     .map((l) => l.replace(/^\||\|\s*$/g, "").split("|").map((c) => c.trim().replace(/\*/g, "")));
 }
 
+/** Do cells 1 to 4 of a README row show the stated figures? Cell by cell, as in the script: a row with
+ * the model and the close swapped holds the same figures and must fail. */
+export function readmeShows(cells: string[], s: { n: number; model: number; close: number; gap: number; ci95: readonly number[] }): boolean {
+  const sign = (v: number) => (v >= 0 ? "+" : "") + v.toFixed(4);
+  const want = [s.n.toLocaleString("en-US"), s.model.toFixed(4), `close ${s.close.toFixed(4)}`, `${sign(s.gap)} (${sign(s.ci95[0])} to ${sign(s.ci95[1])})`];
+  return want.every((w, i) => cells[i + 1] === w);
+}
+
 /** The paragraph on the soccer row's fault: the README's, or the FAQ's if the README drops it. */
 export function knownFault(readme: string, faq: string): string {
   const at = /^\*\*Known fault in the soccer row[\s\S]*?(?=\n\n)/m.exec(readme);
@@ -94,9 +99,7 @@ export function loadVerify() {
   const table = readmeRows(readme);
   const mine = table.filter((r) => r[0].startsWith(ROW));
   const others = table.filter((r) => !r[0].startsWith(ROW)).map((r) => r[0]);
-  const sign = (v: number) => (v >= 0 ? "+" : "") + v.toFixed(4);
-  const wanted = [sN.toLocaleString("en-US"), sModel.toFixed(4), sClose.toFixed(4), sign(sGap), sign(sLo), sign(sHi)];
-  const inReadme = mine.length === 1 && wanted.every((w) => mine[0].join(" ").includes(w));
+  const inReadme = mine.length === 1 && readmeShows(mine[0], { n: sN, model: sModel, close: sClose, gap: sGap, ci95: [sLo, sHi] });
   const num = (label: string, got: number, want: number, meaning: string): CheckRow =>
     ({ label, printed: got.toFixed(8), stated: want.toFixed(4), equal: Math.abs(got - want) <= tolerance + 1e-12, meaning });
   const rows: CheckRow[] = [
@@ -110,13 +113,11 @@ export function loadVerify() {
     { label: "README row", printed: inReadme ? "match" : "no match", stated: "figures", equal: inReadme, meaning: "The front page of the repository shows these same figures." },
   ];
   const ok = rows.every((r) => r.equal);
-  const bins = (["model", "close"] as const).flatMap((s) => saved.reliability[s].map((b): ReliabilityBin =>
-    ({ p: b.mean_p, y: b.observed_rate, n: b.count, source: s === "model" ? "model" : "market" })));
   const dates = matches.map((m) => m.date).sort();
   // The README's own sample of the last line of check_all.py (the committed report file is an older run).
   const run = /^total (\d+)\s+pass (\d+)\s+fail (\d+)\s+no_check (\d+)/m.exec(readme);
   return {
-    rows, others, ok, tolerance, bins, years: byYear(matches), first: dates[0], last: dates[dates.length - 1], n: now.n,
+    rows, others, ok, tolerance, years: byYear(matches), first: dates[0], last: dates[dates.length - 1], n: now.n,
     summary: `VERIFY: ${ok ? 1 : 0} recomputed and equal, ${others.length} not recomputable, ${ok ? 0 : 1} different`,
     fault: knownFault(readme, readDoc("docs/FAQ.md")), asOf: stated.as_of,
     saved: run ? { total: Number(run[1]), pass: Number(run[2]), fail: Number(run[3]), none: Number(run[4]) } : null,

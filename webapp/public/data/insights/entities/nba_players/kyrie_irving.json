@@ -6,9 +6,9 @@
   "three_things": [
     "40.6 percent from three and 91.0 percent on free throws.",
     "25.6 points per 36 minutes on 48.6 percent from the field.",
-    "His window here spans two seasons and 108 games, a shorter sample than the three-season stars."
+    "His window here spans two seasons and 108 games, below the median of 150 games for the 482 players in the atlas."
   ],
-  "context_note": "Numbers are per-36-minute rates over a 2-season sample (seasons_played: 2), not per-game and not a full career; the manifest is descriptive_only, with no adjustment for opponent, teammates, role, or shot difficulty and a career_min_minutes>=800 inclusion floor. The two-season window makes this a smaller sample than most stars in the pack.",
+  "context_note": "Numbers are per-36-minute rates over a 2-season sample, not per-game and not a full career; nothing is adjusted for opponent, teammates, role, or shot difficulty, and only players with at least 800 minutes are included. The two-season window makes this a smaller sample than most players in the atlas.",
   "cited": [
     {"path": "webapp/public/data/showcase/atlas_nba_manifest.json", "field": "entries[entity=Kyrie Irving].key_numbers.career_ft_pct", "value": 91.0},
     {"path": "webapp/public/data/showcase/atlas_nba_manifest.json", "field": "entries[entity=Kyrie Irving].key_numbers.career_fg3_pct", "value": 40.6},

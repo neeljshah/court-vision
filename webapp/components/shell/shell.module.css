@@ -21,7 +21,7 @@
   background: var(--sh-ink); color: var(--sh-card); border-radius: 6px; font-size: 14px; }
 .skip:focus { top: 8px; }
 
-.banner { background: var(--sh-card); color: var(--sh-warn-ink); border-bottom: 1px solid var(--sh-rule);
+.banner { text-wrap: balance; background: var(--sh-card); color: var(--sh-warn-ink); border-bottom: 1px solid var(--sh-rule);
   padding: 4px 16px; text-align: center; font-size: 12px; line-height: 1.5; }
 
 /* ---- header ---- */

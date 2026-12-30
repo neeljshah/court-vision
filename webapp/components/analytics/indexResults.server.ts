@@ -1,9 +1,10 @@
 // indexResults.server.ts -- the figures in the results band of /analytics/, read from published files.
 // Nothing is typed here: a missing file gives null and the card is left out.
 import { headlineFigures } from "@/lib/canonicalFigures.server";
+import { loadClaimHistory } from "@/lib/analytics/claimHistory.server";
 import { loadArtifact } from "@/lib/showcase.server";
 
-type Checkpoint = { n: number; model_brier: number; market_brier: number };
+type Checkpoint = { n: number; model_brier: number; market_brier: number; naive_brier: number };
 type Tally = { n_testable: number; n_confirmed: number };
 
 const SPORT: Record<string, string> = { mlb: "MLB", nba: "NBA", basketball_nba: "NBA", soccer: "Soccer", tennis: "Tennis" };
@@ -33,21 +34,46 @@ export function gapResult() {
 /** MLB in-play scores by inning. Extra innings hold too few prices to draw. */
 export function inplayResult() {
   const curve = loadArtifact("info_arrival_curve") as unknown as { checkpoints: Record<string, Record<string, Checkpoint>>; as_of: string } | null;
-  const markets = loadArtifact("calibration_by_market_type") as unknown as { market_types: Record<string, { n_files?: number }> } | null;
+  const markets = loadArtifact("calibration_by_market_type") as unknown as { market_types: Record<string, { n_files?: number; n_rows?: number }> } | null;
   if (!curve?.checkpoints?.mlb || !curve.checkpoints.soccer_intl) return null;
   const innings = Object.entries(curve.checkpoints.mlb).map(([k, c]) => ({ inning: Number(k), n: c.n, model: c.model_brier, market: c.market_brier }))
     .filter((r) => r.inning <= 9).sort((a, b) => a.inning - b.inning);
   const soccerGames = markets?.market_types.soccer_match?.n_files ?? null;
   const soccer = Object.values(curve.checkpoints.soccer_intl);
+  const minutes = Object.entries(curve.checkpoints.soccer_intl).map(([k, c]) => ({ label: k, n: c.n, market: c.market_brier, model: c.model_brier, naive: c.naive_brier }))
+    .sort((a, b) => Number(a.label) - Number(b.label));
   return {
     innings,
     behind: innings.filter((r) => r.model > r.market).length,
     prices: innings.reduce((sum, r) => sum + r.n, 0),
+    /** Prices in extra innings, and every price that the calibration page counts for the same games. */
+    extra: Object.entries(curve.checkpoints.mlb).reduce((sum, [k, c]) => sum + (Number(k) > 9 ? c.n : 0), 0),
+    allPrices: markets?.market_types.mlb_moneyline?.n_rows ?? null,
     games: markets?.market_types.mlb_moneyline?.n_files ?? null,
     soccerBehind: soccer.filter((c) => c.model_brier > c.market_brier).length,
     soccerAll: soccer.length,
     soccerGames,
+    minutes,
+    /** Checkpoints where the forecast that knows only the score did better than the model, and than the market. */
+    scoreOnlyAheadOfModel: minutes.filter((r) => r.naive < r.model).length,
+    scoreOnlyAheadOfMarket: minutes.filter((r) => r.naive < r.market).length,
     asOf: curve.as_of,
+  };
+}
+
+/** The other counts of tested ideas on this site. Each has its own unit, so none of them should match. */
+export function otherCounts() {
+  const runs = loadArtifact("mechanism_ledger_export") as unknown as { overall_counts: { confirmed: number; total: number } } | null;
+  const ledgers = loadArtifact("honesty_exhibit") as unknown as { sports: { confirmed: number; null: number }[] } | null;
+  const families = loadClaimHistory();
+  if (!runs || !ledgers || !families.families.length) return null;
+  return {
+    familiesHeld: families.byStatus.verified ?? 0,
+    families: families.families.length,
+    runsHeld: runs.overall_counts.confirmed,
+    runs: runs.overall_counts.total,
+    ledgerHeld: ledgers.sports.reduce((sum, s) => sum + s.confirmed, 0),
+    ledgerNull: ledgers.sports.reduce((sum, s) => sum + s.null, 0),
   };
 }
 

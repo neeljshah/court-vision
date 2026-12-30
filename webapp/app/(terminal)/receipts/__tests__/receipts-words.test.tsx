@@ -5,7 +5,7 @@ import { render, screen } from "@testing-library/react";
 import receipts from "@/public/receipts.json";
 import ReceiptsPage from "../page";
 import ReceiptDrillPage from "../[row]/page";
-import { verdictCounts, verdictWords } from "../ledger";
+import { checkpointWords, verdictCounts, verdictWords } from "../ledger";
 
 describe("receipts in plain words", () => {
   it("counts every row once and has words for every code in the file", () => {
@@ -14,6 +14,12 @@ describe("receipts in plain words", () => {
     render(<ReceiptsPage />);
     expect(screen.getByRole("heading", { level: 1 }).nextElementSibling?.textContent).toMatch(/^An archive from July 2026/);
     expect(screen.getByTestId("receipt-counts").textContent).toContain(`${receipts.rows.length} rows in all.`);
+  });
+
+  it("prints every moment of the file in words, and an unknown one as it is", () => {
+    for (const r of receipts.rows) expect(checkpointWords(r.checkpoint)).not.toMatch(/[|_]/);
+    expect(checkpointWords("home_margin|end_inning_3")).toBe("home winning margin, end of inning 3");
+    expect(checkpointWords("new_code")).toBe("new_code");
   });
 
   it("a row page has a readable heading and keeps the ledger key", () => {

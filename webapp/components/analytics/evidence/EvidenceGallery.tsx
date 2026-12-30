@@ -2,12 +2,28 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { Search, X } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import type { EvidenceChart } from "@/lib/analytics/evidenceHub";
 import { getPublishedChartPresentation } from "@/lib/analytics/publishedChartPresentation";
 
+/** `fileLine` is the module's own line when the card prints a plainer one. */
+type GalleryChart = EvidenceChart & { fileLine?: string };
+
 export interface EvidenceGalleryProps {
-  readonly charts: EvidenceChart[];
+  readonly charts: GalleryChart[];
+}
+
+/** The chart image with a line of text until it is there: images load late on a slow connection. */
+function Thumbnail({ src }: { src: string }) {
+  const [state, setState] = useState<"loading" | "loaded" | "failed">("loading");
+  // The image can finish before this script runs, so its load event is not enough.
+  const check = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete) setState(img.naturalWidth ? "loaded" : "failed");
+  }, []);
+  return <span className="evidence-frame" data-state={state}>
+    {state === "loaded" ? null : <span className="evidence-wait">{state === "failed" ? "The chart image did not load. Its data is linked below." : "Loading chart"}</span>}
+    <img ref={check} src={src} alt="" loading="lazy" onLoad={() => setState("loaded")} onError={() => setState("failed")} />
+  </span>;
 }
 
 function statusLabel(status: EvidenceChart["status"]): string {
@@ -27,7 +43,7 @@ function normalizeSearch(value: string): string {
 }
 
 interface ChartDialogProps {
-  readonly chart: EvidenceChart;
+  readonly chart: GalleryChart;
 }
 
 function ChartDialog({ chart }: ChartDialogProps) {
@@ -39,8 +55,8 @@ function ChartDialog({ chart }: ChartDialogProps) {
     <Dialog.Root>
       <Dialog.Trigger asChild>
         <button ref={triggerRef} className="evidence-preview" type="button" aria-label={`${action}: ${chart.title}`}>
-          {presentation.approved ? <img src={chart.imageSrc} alt="" loading="lazy" /> : <span className="evidence-data-preview" data-testid="published-data-figure"><strong>{chart.status === "under-review" ? "Under-review data preview" : "Published data figure"}</strong><span>{chart.description}</span></span>}
-          <span>{action}</span>
+          {presentation.approved ? <Thumbnail src={chart.imageSrc} /> : <span className="evidence-data-preview" data-testid="published-data-figure"><strong>{chart.status === "under-review" ? "Under-review data preview" : "Published data figure"}</strong><span>{chart.description}</span></span>}
+          <span className="evidence-action">{action}</span>
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -53,7 +69,7 @@ function ChartDialog({ chart }: ChartDialogProps) {
             <div><Dialog.Title>{chart.title}</Dialog.Title><span className={`evidence-status-chip ${chart.status}`}>{statusLabel(chart.status)}</span><p id={`chart-description-${chart.id}`}>{asOfLabel(chart.asOf)}</p></div>
             <Dialog.Close className="evidence-dialog-close" aria-label="Close chart"><X size={19} aria-hidden="true" /></Dialog.Close>
           </div>
-          {presentation.approved ? <><img src={chart.imageSrc} alt={chart.description} />{note && <p id={`chart-note-${chart.id}`}>{note}</p>}</> : <figure className="evidence-data-dialog" data-testid="published-data-figure"><figcaption>{chart.description}</figcaption><p>{presentation.reason}</p></figure>}
+          {presentation.approved ? <><img src={chart.imageSrc} alt={chart.description} /><p>{chart.description}</p>{note && <p id={`chart-note-${chart.id}`}>{note}</p>}{chart.fileLine && <p className="evidence-file-line">The file's own line: {chart.fileLine}</p>}</> : <figure className="evidence-data-dialog" data-testid="published-data-figure"><figcaption>{chart.description}</figcaption><p>{presentation.reason}</p></figure>}
           <p><a href={chart.sourceUrl} target="_blank" rel="noreferrer">Source data (JSON)</a></p>
         </Dialog.Content>
       </Dialog.Portal>
@@ -65,7 +81,7 @@ export function EvidenceGallery({ charts }: EvidenceGalleryProps) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"all" | EvidenceChart["status"]>("all");
   const results = useMemo(() => charts.filter((chart) => {
-    const terms = normalizeSearch(`${chart.title} ${chart.description} ${chart.id}`);
+    const terms = normalizeSearch(`${chart.title} ${chart.description} ${chart.fileLine ?? ""} ${chart.id}`);
     return (status === "all" || chart.status === status) && terms.includes(normalizeSearch(query));
   }), [charts, query, status]);
 

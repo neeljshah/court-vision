@@ -25,6 +25,15 @@ export function modelMinusMarketCell(deltaCi: string): string {
   return d ? `${fmt(d.delta)} [${fmt(d.ci[0])}, ${fmt(d.ci[1])}]` : deltaCi;
 }
 
+const CHECKPOINT_WORDS: Record<string, string> = {
+  pregame: "before the game", home_margin: "home winning margin", total_runs: "total runs", home_win_prob: "home win chance",
+  end_q1: "end of the first quarter", halftime: "halftime", end_q3: "end of the third quarter",
+  q4_under5: "five minutes left in the fourth quarter",
+};
+/** "home_margin|end_inning_3" -> "home winning margin, end of inning 3"; an unknown code stays as it is. */
+export const checkpointWords = (code: string): string => code.split("|").map((part) => CHECKPOINT_WORDS[part]
+  ?? part.replace(/^end_inning_(\d+)$/, "end of inning $1").replace(/^minute_(\d+)$/, "minute $1")).join(", ");
+
 /** Each ledger verdict in plain words, printed beside its code. */
 const VERDICT_WORDS: Record<string, string> = {
   UNDERPOWERED: `cannot tell (under ${CELL_FLOOR} games, or an interval that includes zero)`,

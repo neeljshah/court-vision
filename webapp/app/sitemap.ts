@@ -25,7 +25,7 @@ const ROOTS = [
   "/analytics/cross-sport-comparability", "/analytics/state-contrasts",
   "/analytics/papers", "/analytics/findings", "/analytics/novel", "/analytics/lab", "/analytics/players",
   "/analytics/browse", "/analytics/pitch-sequencing", "/analytics/blowout-timing", "/analytics/count-context",
-  "/analytics/ask", "/analytics/explainers", "/analytics/the-loop",
+  "/analytics/ask", "/analytics/research", "/analytics/explainers", "/analytics/the-loop",
   "/analytics/evidence", "/evidence", "/evidence/retractions", "/receipts",
   "/about", "/how-it-works", "/methodology", "/faq", "/verify", "/changelog",
   "/graveyard", "/desk/execution", "/desk/ingame", "/desk/model-cards",

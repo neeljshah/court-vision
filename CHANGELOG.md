@@ -1,8 +1,6 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
-
-Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+All notable changes to this project will be documented in this file. Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 > **⚠️ Retraction note (2026-06-09):** earlier entries cite headline numbers
 > (+18.38% pre-game ROI, endQ3 Brier 0.119, +54% in-play ROI, +8.94pp CLV) that a
@@ -32,13 +30,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - **Community files:** issue templates, pull request template, contributing guide, security page and citation file rewritten in plain words.
 - **[Vision](VISION.md) rewritten:** each aim names the result that would show it is met, and says what has not been shown.
 - **A check on every push:** a [workflow](.github/workflows/verify.yml) recomputes the soccer row of the README table, compares it with the stated figures and lists the five rows that need private data.
-- **Two more tracking pages:** [football tracking in depth](https://neeljshah.github.io/court-vision/soccer-tracking/details/) and [basketball tracking, every check](https://neeljshah.github.io/court-vision/tracking/basketball/).
-- **Football tracking, player by player and match by match (2026-12-30):** [the players](https://neeljshah.github.io/court-vision/soccer-tracking/players/) shows both line-ups of five matches and how long each named player was on the map (92 cards for the 139 players who took part); [match by match](https://neeljshah.github.io/court-vision/soccer-tracking/matches/) shows each broadcast minute by minute. The [main football page](https://neeljshah.github.io/court-vision/soccer-tracking/) now opens every player row and draws five moments from the matches.
+- **Four more tracking pages:** [football tracking in depth](https://neeljshah.github.io/court-vision/soccer-tracking/details/) and [basketball tracking, every check](https://neeljshah.github.io/court-vision/tracking/basketball/). [The players](https://neeljshah.github.io/court-vision/soccer-tracking/players/) shows both line-ups of five matches and how long each named player was on the map (92 cards for the 139 players who took part); [match by match](https://neeljshah.github.io/court-vision/soccer-tracking/matches/) shows each broadcast minute by minute. The [main football page](https://neeljshah.github.io/court-vision/soccer-tracking/) now opens every player row and draws five moments from the matches.
 - **Three site pages (2026-12-30):** [questions a reviewer asks](https://neeljshah.github.io/court-vision/faq/), [check a result yourself](https://neeljshah.github.io/court-vision/verify/) and [what changed, release by release](https://neeljshah.github.io/court-vision/changelog/).
 - **Analytics pages deeper (2026-12-30):** the [index](https://neeljshah.github.io/court-vision/analytics/) opens on four result pictures; the [calibration page](https://neeljshah.github.io/court-vision/analytics/calibration/) has a nine-column verdict table and twelve gaps on one axis; five game-state pages gained 21 charts; the Ask page loads its answers on first use instead of with the page.
-- **Documents (2026-12-30):** the longest ones are split in two (the system tour, the model list, the tool reference, five guide chapters and others), four code folders have a README of their own, the kernel has a short page, and the [documentation index](docs/INDEX.md) lists every new page.
-- **Corrected (2026-12-30):** seven sentences said the correlation matrix behind bet sizing was empty. It is filled; the sizing call never passes the open exposure, so the penalty has no effect. Bets are sized as independent either way; the stated cause was wrong ([known limitations](docs/KNOWN_LIMITATIONS.md#kelly-correlation-matrix-unpopulated)).
+- **Documents (2026-12-30):** the longest ones are split in two (the system tour, the model list, the tool reference, five guide chapters and others), four code folders have a README of their own, the kernel has a short page, the paused basketball video pipeline and the module list moved from [ARCHITECTURE](ARCHITECTURE.md) to [part 2](docs/ARCHITECTURE_PART2.md), and the [documentation index](docs/INDEX.md) lists every new page.
+- **Corrected (2026-12-30):** seven sentences said the correlation matrix behind bet sizing was empty. It is filled; the sizing call never passes the open exposure, so the penalty has no effect. Bets are sized as independent either way; the stated cause was wrong ([known limitations](docs/KNOWN_LIMITATIONS.md#kelly-correlation-matrix-unpopulated)). The published tennis file named its two cross-tour results the wrong way round. Trained on the men's tour and tested on the women's, adding the pre-match forecast takes the Brier score from 0.1550 to 0.1432; the other way round, from 0.1698 to 0.1597. No score changed, only the names ([known limitations](docs/KNOWN_LIMITATIONS.md#tennis-cross-tour-test-the-two-directions-carried-each-others-name-corrected-2026-12-30)).
 - **Basketball tracking in writing:** a [write-up](docs/BASKETBALL_TRACKING.md) of every check with its pass mark, failures included, and [questions and answers](docs/BASKETBALL_TRACKING_QA.md). No full game has gone through it yet.
+- **Front page and index after an outside review (2026-12-30):** the README now gives the tennis result, the paper desk's October record, what the football sample file holds, and names the NBA price as saved ESPN odds. The [index](docs/INDEX.md#the-three-papers) has a guide to the three papers and to the large folders.
 - **For a first-time reviewer:** [fifteen questions and answers](docs/FAQ.md), a [start page](docs/START_HERE.md) with three reading paths, and a table in the [documentation index](docs/INDEX.md) of every part of the system with the public files that show it.
 
 ### Changed (2026-12-23 and 2026-12-24)
@@ -296,10 +294,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 [0.19.0]: https://github.com/neeljshah/court-vision/releases/tag/v0.19.0
 [0.13.5]: https://github.com/neeljshah/court-vision/releases/tag/v0.13.5
 
----
 *An earlier footer said "last verified 2026-07-15"; it does not cover the later entries.*
-
-
----
 <!-- nav-footer -->
 **Navigate:** [Up: full doc map](docs/INDEX.md) - [Home](README.md) - [Glossary](docs/GLOSSARY.md)

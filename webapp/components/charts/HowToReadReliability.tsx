@@ -45,10 +45,12 @@ export function ReliabilityReading({ series }: { series: readonly ReliabilitySer
   const parts = series.flatMap(({ sport, side, diagnostics: d }) =>
     d.nSignificantBins === null || d.nEligibleBins === null ? [] : [`${sportName(sport)} ${side} ${d.nSignificantBins} of ${d.nEligibleBins}`]);
   const small = [...new Map(series.filter((item) => item.meta.lowPower).map((item) => [item.sport, item.meta.nGames])).entries()];
+  const thin = series.reduce((sum, item) => sum + item.bins.filter((bin) => bin.lowN).length, 0);
   if (!parts.length) return null;
   return (
     <p className="pa-reading" data-testid="reliability-reading">
       What the charts show: among bins that hold at least {series[0]?.meta.minGamesPerBinFloor ?? "the published minimum of"} games, those whose gap interval excludes zero are {parts.join("; ")}.
+      {thin ? ` ${thin} more ${thin === 1 ? "bin is" : "bins are"} drawn hollow because fewer games support ${thin === 1 ? "it" : "them"}; ${thin === 1 ? "it is" : "they are"} not counted, whatever the interval says.` : null}
       {small.map(([sport, games]) => ` ${sportName(sport)} has only ${count(games)} games, so read its bins with caution.`)}
       {" "}This counts bins against outcomes. It does not test the model against the market.
     </p>

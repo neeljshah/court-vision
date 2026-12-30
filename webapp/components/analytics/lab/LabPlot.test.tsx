@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { RankedPlot, ScatterPlot } from "./LabPlot";
+import { cutAxis, placeNames, RankedPlot, ScatterPlot } from "./LabPlot";
 import type { LabField, LabRow } from "@/lib/analytics/labTypes";
 
 const x: LabField = { key: "x", label: "X measure", unit: "number" };
@@ -72,6 +72,26 @@ describe("LabPlot", () => {
     expect(container.querySelector(".lab-bar-positive")).toHaveStyle({ left: "33.33333333333333%", width: "66.66666666666667%" });
     expect(container.querySelector(".lab-bar-negative")).toHaveStyle({ left: "0%", width: "33.33333333333333%" });
     expect(screen.getByText(/Showing 2 of 2 matching numeric rows/)).toBeInTheDocument();
+  });
+
+  it("cuts the axis near close values, says so, and draws the published range", () => {
+    expect(cutAxis(38.9, 97.7)).toEqual([30, 100]);
+    expect([cutAxis(1, 10), cutAxis(5, 5), cutAxis(-2, 5), cutAxis(-5, -3), cutAxis(.6743, .6745)]).toEqual([null, null, null, null, null]);
+    const speed = (id: string, p10: number, p50: number, p90: number): LabRow => ({ ...row(id, 0, 0), values: { p10, p50, p90 } });
+    const { container } = render(<RankedPlot rows={[speed("fast", 90, 94, 98), speed("slow", 80, 86, 90)]} field={{ key: "p50", label: "Median", unit: "mph" }} onSelect={() => {}} />);
+    expect(screen.getByText(/axis runs from 80 mph to 100 mph and does not start at 0/)).toBeVisible();
+    expect(container.querySelector(".lab-bar-positive")).toBeNull();
+    const dots = [...container.querySelectorAll<HTMLElement>(".lab-rank-dot")].map(dot => parseFloat(dot.style.left));
+    expect(dots[0]).toBeCloseTo(70);
+    expect(dots[1]).toBeCloseTo(30);
+    expect(parseFloat(container.querySelector<HTMLElement>(".lab-rank-range")!.style.width)).toBeCloseTo(40);
+  });
+
+  it("prints a point's name only where it touches no other name, dot or edge", () => {
+    const at = (id: string, px: number, py: number) => ({ id, x: px, y: py, text: "NAME" });
+    expect(placeNames([at("a", 50, 50), at("b", 200, 50)], 0, 300).map(point => point.id)).toEqual(["a", "b"]);
+    expect(placeNames([at("a", 50, 50), at("b", 52, 50)], 40, 300).map(point => point.id)).toEqual(["a"]);
+    expect(placeNames([at("edge", 290, 50)], 0, 300)[0].x).toBeLessThan(290);
   });
 
   it("keeps ranked entity rows as inspector buttons when an entity route exists", () => {

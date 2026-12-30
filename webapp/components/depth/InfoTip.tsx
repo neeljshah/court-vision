@@ -68,7 +68,7 @@ export function InfoTip({ term, text, label, ariaLabel, className }: InfoTipProp
             {/* Info glyph: an icon, not a card -- rounded-full is the icon shape, not decoration. */}
             <span
               aria-hidden
-              className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border border-current text-[9px] font-data font-semibold leading-none"
+              className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-current text-[11px] font-data font-semibold leading-none"
             >
               i
             </span>

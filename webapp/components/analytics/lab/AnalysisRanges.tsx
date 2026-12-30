@@ -7,7 +7,7 @@ import { RangeCells } from "./RangeStrip";
 export function AnalysisRanges({ analysis }: { analysis: ResearchAnalysis }) {
   const { byPopulation, rows } = analysisRanges(analysis);
   if (!rows.length) return null;
-  const review = noticesForModules([analysis.source, ...(analysis.sources || []).map(source => source.id)]).length > 0;
+  const review = noticesForModules([analysis.source, ...(analysis.sources || []).map(source => source.id)]).some(notice => notice.status === "under-review");
   return <section id="ranges" className="cv-panel ranges" aria-labelledby="analysis-ranges-title">
     <h2 id="analysis-ranges-title">{byPopulation ? `${rows[0].field.label}, one group at a time` : "Every measurement at a glance"}</h2>
     <p className="ranges-note">{byPopulation ? "These rows come from groups that should not be ranked together, so each group has its own line." : `Each line covers one measurement over the ${analysis.rows.length.toLocaleString("en-US")} published rows.`} The line runs from the lowest to the highest row, the box holds the middle half, and the tick is the median. Every drawing has its own scale. These are the published rows only, each counted once. Lines with fewer than {MIN_ROWS} values, or with one value throughout, are left out.{review ? " A source of this analysis is under review; see the notice at the top." : ""}</p>

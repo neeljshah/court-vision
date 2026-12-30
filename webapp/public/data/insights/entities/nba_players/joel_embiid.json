@@ -8,7 +8,7 @@
     "93 games and 2,977.5 minutes over three seasons.",
     "87.4 percent on free throws."
   ],
-  "context_note": "Numbers are per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not a full career; the manifest is descriptive_only, with no adjustment for opponent, teammates, role, or shot difficulty and a career_min_minutes>=800 inclusion floor. The 93-game count means the rate line rests on a smaller sample than most stars here, and per-36 rates do not reflect missed availability.",
+  "context_note": "Numbers are per-36-minute rates over a 3-season sample, not per-game and not a full career; nothing is adjusted for opponent, teammates, role, or shot difficulty, and only players with at least 800 minutes are included. The rate line rests on 93 games, below the median of 150 games for the 482 players in the atlas, and per-36 rates do not reflect missed availability.",
   "cited": [
     {"path": "webapp/public/data/showcase/atlas_nba_manifest.json", "field": "entries[entity=Joel Embiid].key_numbers.career_pts_per36", "value": 33.3},
     {"path": "webapp/public/data/showcase/atlas_nba_manifest.json", "field": "entries[entity=Joel Embiid].key_numbers.career_reb_per36", "value": 10.3},

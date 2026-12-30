@@ -2,19 +2,21 @@ import Link from "next/link";
 import { Figure } from "@/components/analytics/charts/Figure";
 import { RelatedReading } from "@/components/analytics/RelatedReading";
 import { ScoutNote, type ScoutEnvelope } from "@/components/analytics/ScoutNote";
-import { VerdictLegend } from "@/components/analytics/VerdictLegend";
 import { artifactDate, artifactUrl, provenanceDate } from "@/lib/analytics/artifactProvenance";
 import { classifyModuleEvidence } from "@/lib/analytics/moduleEvidence";
 import { getPublishedChartPresentation } from "@/lib/analytics/publishedChartPresentation";
 import { noticesForModules } from "@/lib/analytics/dataIntegrity";
 import type { Cite, Insight, Mod, Out } from "@/app/(analytics)/analytics/m/[id]/page";
 import { DataIntegrityNotice } from "@/components/analytics/DataIntegrityNotice";
+import { ModuleChart } from "./ModuleChart";
 import { ModuleEvidence } from "./ModuleEvidence";
 import { ModuleReadingGuide } from "./ModuleReadingGuide";
 import { SourceRows, sourceLimits, sourceTables } from "./SourceRows";
 import { getTimingModuleEvidence } from "@/lib/analytics/timingModuleEvidence";
 import { TimingModulePanel, TimingModuleReceipts } from "./TimingModulePanel";
 
+// These have a picture file too, but its labels are the file's raw names and shrink on a phone (one file is withheld), so the drawn chart stands beside it.
+const DRAWN_BESIDE_IMAGE = new Set(["xsport_structure", "dossier_completeness", "schedule_density", "micro_absorption"]);
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const sentinel = /^(not_buildable|not_available|not_testable|unavailable|no_data)$/i;
 const fact = (value: unknown) => value != null && (Array.isArray(value) ? value.length > 0 : typeof value !== "string" || (!!value.trim() && !sentinel.test(value.trim())));
@@ -100,6 +102,7 @@ export function ModuleDetail({ mod, out, insight, subtitle }: { mod: Mod; out: O
     && Number.isSafeInteger(pitchCount) && pitchCount >= 0
     ? `Source corpus: ${pitchCount.toLocaleString("en-US")} pitches (pitch-type mix base; panel samples may differ)`
     : topLevelCounts(mod.id, out) ?? publishedCounts(out);
+  const drawnBeside = !timing && !!chart && DRAWN_BESIDE_IMAGE.has(mod.id);
   const replacement = fallbackData(out, mod.id);
   const evidence = classifyModuleEvidence(mod.id, mod.status, out);
   const integrityNotices = noticesForModules([mod.id]);
@@ -113,19 +116,20 @@ export function ModuleDetail({ mod, out, insight, subtitle }: { mod: Mod; out: O
     : { status: "no_data", prose: "" };
 
   return <div className="wrap" style={{ paddingTop: 8 }}>
-    <div className="mv-crumbs"><Link href="/analytics/browse">Browse</Link> &rsaquo; {safeTitle}</div>
     {descriptive && <div className="mv-banner">Descriptive only - a measured pattern, not a forecast.</div>}
     <div className="mv-head"><div><div className="overline">Analytics module &middot; {asOf}</div><h1 className="serif">{safeTitle}</h1>{fatigueReview ? <p className="mv-sub">Published back-to-back counts and frequencies by team-season. The derived ORtg effect is under review.</p> : (timing?.summary || subtitle) && <p className="mv-sub">{timing?.summary || subtitle}</p>}</div>{useChartImage && <a className="mv-dl" href={chart} target="_blank" rel="noopener">View full size</a>}</div>
     <DataIntegrityNotice notices={integrityNotices} moduleIds={[mod.id]} />
-    <VerdictLegend style={{ margin: "0 0 24px" }} />
     <div className="mv-grid"><div>
       {timing && <TimingModulePanel evidence={timing} source={mod.out_path} moduleId={mod.id} />}
       {useChartImage && <Figure source={mod.out_path} {...date} title={mod.title} denominator={denominator} note={presentation.readingNote} verdict="descriptive_only"><img src={chart} alt={cited.length ? `${mod.title} chart` : `${mod.title} chart. The values behind it are in the JSON file linked under Receipts.`} style={{ width: "100%", height: "auto", display: "block" }} /></Figure>}
+      {drawnBeside && !useChartImage && <ModuleChart id={mod.id} artifact={out} table />}
       {!timing && chart && !useChartImage && <Figure source={mod.out_path} {...date} title={safeTitle} denominator={denominator} note={presentation.reason} verdict="descriptive_only"><div className="mv-data-figure" data-testid="published-data-figure" role="region" tabIndex={0} aria-label="Published replacement measurements (scrollable table)" data-scroll-region><table>{replacement.caption && <caption style={{ textAlign: "left", fontSize: 13, paddingBottom: 6 }}>{replacement.caption}</caption>}<thead><tr>{replacement.headers.map(header => <th scope="col" key={header}>{header.replaceAll("_", " ")}</th>)}</tr></thead><tbody>{replacement.rows.map((row, index) => <tr key={index}>{replacement.headers.map(header => <td key={header}>{value(row[header])}</td>)}</tr>)}</tbody></table></div></Figure>}
       {!fatigueReview && <ModuleReadingGuide howToRead={insight?.how_to_read} />}
       <ModuleEvidence evidence={evidence} moduleId={mod.id} />
+      {!underReview && !chart && !timing && <ModuleChart id={mod.id} artifact={out} />}
+      {drawnBeside && useChartImage && <ModuleChart id={mod.id} artifact={out} table />}
       {tables.length > 0 && <SourceRows tables={tables} limits={sourceLimits(out)} source={mod.out_path} asOf={date.asOf} />}
-      {!timing && !chart && !tables.length && evidence.availability === "published" && <div className="mv-nochart mono">{mod.id === "novel_stats_index" ? <>This source is the index of the experimental measurements. <Link href="/analytics/novel/">Open the experimental measurements page</Link></> : underReview ? "This source is under review because its inputs were withdrawn, so its rows are not shown here. The old file stays linked under Receipts as a record." : cited.length ? "This source has no chart. Its cited measurements appear below." : "This source has no chart or summary table on this page. Its measurements are in the source file linked under Receipts."}</div>}
+      {!timing && !chart && !tables.length && evidence.availability === "published" && <div className="mv-nochart mono">{mod.id === "novel_stats_index" ? <>This source is the index of the experimental measurements. <Link href="/analytics/novel/">Open the experimental measurements page</Link></> : underReview ? "This source is under review because its inputs were withdrawn, so its rows are not shown here. The old file stays linked under Receipts as a record." : cited.length ? "Its cited measurements appear below." : "This source has no summary table on this page. Its measurements are in the source file linked under Receipts."}</div>}
       {!fatigueReview && !timing && evidence.availability !== "unavailable" && !(tables.length && envelope.status === "no_data") && <ScoutNote envelope={envelope} />}
       {!fatigueReview && insight?.what_it_means && <section className="mv-prose"><h2 className="overline">What it means</h2><p>{insight.what_it_means}</p></section>}
       {!fatigueReview && insight?.caveat && <section className="mv-caveat"><h2 className="overline">Caveats and confounds</h2><p>{insight.caveat}</p></section>}
@@ -134,6 +138,6 @@ export function ModuleDetail({ mod, out, insight, subtitle }: { mod: Mod; out: O
       <p className="mono mv-source">{fatigueReview && "Historical source artifact: "}{sourceHref ? <a href={sourceHref} download>{source}</a> : <>{source} (not published)</>}</p>
     </section><section className="mv-box"><h2 className="serif">Continue reading</h2><Link href="/analytics/browse">Back to the catalog</Link><Link href="/analytics/">Analytics by question</Link><Link href="/methodology/">Methodology</Link><Link href="/analytics/the-loop">Mechanism ledger</Link><Link href={`/analytics/ask/?q=${encodeURIComponent(timing?.askQuestion || mod.title)}`}>Ask Scout about this module</Link></section></aside></div>
     <RelatedReading kind="module" id={mod.id} />
-    <style>{`.mv-crumbs{font-size:13px;color:var(--ink-3);padding:22px 0 6px}.mv-crumbs a{text-decoration:underline;text-underline-offset:3px}.mv-banner{display:inline-block;margin:8px 0 24px;padding:8px 14px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--paper-tint);font-size:13px}.mv-head{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:1px solid var(--rule-strong);padding-bottom:22px;margin-bottom:30px}.mv-dl{flex:none;white-space:nowrap}.mv-head h1{font-size:clamp(2.2rem,4.6vw,3.2rem);margin:4px 0;font-weight:500}.mv-sub,.mv-prose p,.mv-caveat p,.mv-reading p{color:var(--ink-2);line-height:1.6}.mv-dl,.mv-box a{color:var(--accent)}.mv-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px}.mv-nochart,.mv-caveat,.mv-reading,.mv-data-figure{margin:20px 0;padding:18px;border:1px solid var(--rule);border-radius:var(--radius-card);background:var(--paper-tint)}.mv-reading h2{margin-bottom:6px}.mv-prose{margin:24px 0}.mv-box{padding:18px;margin-bottom:20px;border:1px solid var(--rule);border-radius:var(--radius-card);background:var(--paper-raised)}.mv-box h2{font-size:19px;font-weight:500;margin-bottom:12px}.mv-box table,.mv-data-figure table{width:100%;border-collapse:collapse}.mv-data-figure table{min-width:560px}.mv-box tbody th{overflow-wrap:anywhere;padding-right:10px}.mv-data-figure,.mv-table-scroll{overflow-x:auto}.mv-box td,.mv-box th,.mv-data-figure td,.mv-data-figure th{padding:7px 0;border-bottom:1px solid var(--rule);font-size:13px;text-align:left}.mv-box th,.mv-data-figure th{color:var(--ink-3);font-weight:500}.mv-box td:last-child{text-align:right;overflow-wrap:anywhere}.mv-source{overflow-wrap:anywhere}.mv-box a{display:block;margin-top:9px;font-size:14px}@media(max-width:820px){.mv-grid{grid-template-columns:1fr}.mv-head{align-items:start;flex-direction:column}}`}</style>
+    <style>{`.mv-banner{display:inline-block;margin:8px 0 24px;padding:8px 14px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--paper-tint);font-size:13px}.mv-head{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:1px solid var(--rule-strong);padding-bottom:22px;margin-bottom:30px}.mv-dl{flex:none;white-space:nowrap}.mv-head h1{font-size:clamp(2.2rem,4.6vw,3.2rem);margin:4px 0;font-weight:500}.mv-sub,.mv-prose p,.mv-caveat p,.mv-reading p{color:var(--ink-2);line-height:1.6}.mv-dl,.mv-box a{color:var(--accent)}.mv-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px}.mv-nochart,.mv-caveat,.mv-reading,.mv-data-figure{margin:20px 0;padding:18px;border:1px solid var(--rule);border-radius:var(--radius-card);background:var(--paper-tint)}.mv-reading h2{margin-bottom:6px}.mv-prose{margin:24px 0}.mv-box{padding:18px;margin-bottom:20px;border:1px solid var(--rule);border-radius:var(--radius-card);background:var(--paper-raised)}.mv-box h2{font-size:19px;font-weight:500;margin-bottom:12px}.mv-box table,.mv-data-figure table{width:100%;border-collapse:collapse}.mv-data-figure table{min-width:560px}.mv-box tbody th{overflow-wrap:anywhere;padding-right:10px}.mv-data-figure,.mv-table-scroll{overflow-x:auto}.mv-box td,.mv-box th,.mv-data-figure td,.mv-data-figure th{padding:7px 0;border-bottom:1px solid var(--rule);font-size:13px;text-align:left}.mv-box th,.mv-data-figure th{color:var(--ink-3);font-weight:500}.mv-box td:last-child{text-align:right;overflow-wrap:anywhere}.mv-source{overflow-wrap:anywhere}.mv-box a{display:block;margin-top:9px;font-size:14px}@media(max-width:820px){.mv-grid{grid-template-columns:1fr}.mv-head{align-items:start;flex-direction:column}}`}</style>
   </div>;
 }

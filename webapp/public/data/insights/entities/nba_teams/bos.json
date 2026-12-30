@@ -8,7 +8,7 @@
     "His combined PRA-per-36 rate is 27.4.",
     "97.5 pace proxy and 114.9 points per game in the latest season."
   ],
-  "context_note": "The 'top contributor' is the player with the most total minutes for the team across the sample, not necessarily the best or highest-scoring player -- which is why a complementary starter can lead here. PRA-per-36 sums points, rebounds, and assists per 36 minutes and is a raw box rate, not an impact metric. ppg_latest_season is a single-season team average while the rest of the sample spans three seasons; pace_proxy is a proxy, not official possession-based pace. The manifest is descriptive_only with no schedule or opponent adjustment.",
+  "context_note": "The 'top contributor' is the player with the most total minutes for the team across the sample, not necessarily the best or highest-scoring player -- which is why a complementary starter can lead here. PRA-per-36 sums points, rebounds, and assists per 36 minutes and is a raw box rate, not an impact metric. Points per game is a single-season team average while the rest of the sample spans three seasons; the pace proxy is an estimate, not official possession-based pace. The table is descriptive with no schedule or opponent adjustment.",
   "cited": [
     {"path": "webapp/public/data/showcase/atlas_nba_teams_manifest.json", "field": "entries[entity=BOS].key_numbers.top_contributor", "value": "Derrick White"},
     {"path": "webapp/public/data/showcase/atlas_nba_teams_manifest.json", "field": "entries[entity=BOS].key_numbers.top_contributor_minutes", "value": 7576.2},

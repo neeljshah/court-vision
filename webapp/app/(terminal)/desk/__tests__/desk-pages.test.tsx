@@ -12,6 +12,7 @@ import DeskIngamePage from "../ingame/page";
 import DeskModelsPage from "../model-cards/page";
 import { loadPaperLedger } from "@/components/desk/paperLedger.server";
 import { loadDesk } from "@/lib/desk.server";
+import { inWords, stepText } from "@/components/desk/deskWords";
 import { receiptHref } from "@/components/desk/deskExtras.server";
 
 vi.mock("next/link", () => ({
@@ -59,7 +60,11 @@ describe("/desk Record hub", () => {
     const body = table.querySelectorAll(":scope > tbody > tr");
     expect(body.length).toBeLessThan(40);
     expect(table.textContent).toMatch(/INSUFFICIENT/);
-    expect(table.querySelectorAll(":scope > tbody > tr > td > details").length).toBe(body.length);
+    // no table inside a table cell; every cell of the export is a row or is named in a line
+    expect(document.querySelector("td table")).toBeNull();
+    const shown = screen.getAllByTestId("scoreboard-cells").reduce((a, c) => a + c.querySelectorAll("tbody > tr").length
+      + [...c.querySelectorAll("li")].reduce((b, li) => b + Number(li.getAttribute("data-cells")), 0), 0);
+    expect(shown).toBe(loadDesk()!.scoreboard!.rows.length);
     // first screen: one summary row per sport, floor 30 from figures; empty arms and mid rows explained
     const summary = screen.getByTestId("scoreboard-sport-summary").querySelectorAll("li");
     expect(summary.length).toBeGreaterThan(0);
@@ -67,7 +72,7 @@ describe("/desk Record hub", () => {
     expect(table.closest("details")?.querySelector("summary")?.textContent).toMatch(/^show the full cell grid \(\d+ cells\)$/);
     const empty = screen.getByTestId("scoreboard-empty-arms");
     expect(empty.querySelector("summary")?.textContent).toMatch(/^show \d+ empty arms$/);
-    expect(empty.textContent).not.toMatch(/cells with ticks[\s\S]*[1-9]\d* of 30/);
+    for (const tr of empty.querySelector("table")!.querySelectorAll("tbody > tr")) expect(tr.children[2].textContent).toBe("0");
     expect(screen.getByTestId("scoreboard-mid-note").textContent).toMatch(/target=mid[\s\S]*Brier 0\.0000[\s\S]*own mid price/);
     const census = screen.getByTestId("census-summary").textContent ?? "";
     expect(census).toMatch(/never judged: 79 games/);
@@ -110,6 +115,14 @@ describe("/desk/health", () => {
     // Schedules published after the receipt: 10-14 lists 6 games; 10-11 has no schedule file.
     expect(text).toMatch(/2026-10-14yes \(published later\)6 \(published later\)PARTIAL/);
     expect(text).toMatch(/2026-10-11no0none/);
+    // no code without its words: every reason and step of the export has an entry in the one map
+    for (const n of loadDesk()!.health!.nights) {
+      for (const code of [...(n.reasons ?? []), ...n.steps.map((s) => s.name)]) expect(inWords(code), code).not.toBe(code);
+    }
+    expect(inWords("a_code_nobody_knows")).toBe("a_code_nobody_knows");
+    expect(stepText({ name: "x", step_status: "KILLED", exit_code: 15, wall_s: 600, peak_mb: 212, reason: "step_deadline_exceeded" }))
+      .toBe("stopped at its time limit, exit code 15, 10 min, up to 212 MB");
+    expect(stepText({ name: "x", step_status: "RAN", exit_code: 0, wall_s: 24, peak_mb: null, reason: null })).toBe("ran, 24 s");
     expect(screen.getByTestId("check-all-count").textContent).toMatch(/\d+ of \d+ module self-checks PASS/);
     expect(screen.getByTestId("open-issues").textContent).toMatch(/\d+ open of \d+ issues/);
     commonRails();
@@ -156,7 +169,7 @@ describe("charts on the desk pages", () => {
     const figs = loadDesk()!.models!.cards.flatMap((c) => c.figures).filter((f) => f.metric === "Brier" && f.ci95);
     const items = within(screen.getByTestId("intervals-Brier")).getAllByRole("listitem");
     expect(items).toHaveLength(figs.length);
-    figs.forEach((f, i) => expect(items[i].textContent).toContain(`n=${f.n!.toLocaleString("en-US")}`));
+    for (const f of figs) expect(items.some((i) => i.textContent!.includes(`n=${f.n!.toLocaleString("en-US")}`)), f.key).toBe(true);
   });
 
   it("the models chart counts its own rows and marks the provisional one", () => {

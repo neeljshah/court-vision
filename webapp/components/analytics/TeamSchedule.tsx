@@ -4,7 +4,9 @@ import density from "@/public/data/showcase/schedule_density.json";
 import { buildNbaScheduleRows } from "@/lib/analytics/nbaSchedule";
 import { scheduleFatigueNotice } from "@/lib/analytics/dataIntegrity";
 import { DataIntegrityNotice } from "./DataIntegrityNotice";
+import { RowPlot } from "./novel/RowPlot";
 import { Receipt } from "./Receipt";
+import "./team-plots.css";
 
 const schedules = buildNbaScheduleRows(density.per_team_season_frequencies);
 const columns = [
@@ -14,6 +16,41 @@ const columns = [
 ] as const;
 const cell: CSSProperties = { padding: "8px 0", textAlign: "center", lineHeight: 1.4 };
 const secondary: CSSProperties = { display: "block", fontWeight: 400, fontSize: 12, color: "var(--ink-2)" };
+
+/** This team's back-to-back share in each season, with the lowest, middle and highest of all teams. */
+export function backToBackRange(team: string) {
+  return schedules.filter(({ label, values }) => label === team && values.b2b !== null).map(({ group: season, values }) => {
+    const league = schedules.filter((row) => row.group === season).flatMap(({ values: { b2b } }) => typeof b2b === "number" ? [b2b] : []).sort((a, b) => a - b);
+    const half = league.length / 2, own = values.b2b as number;
+    const games = schedules.filter((row) => row.group === season).map((row) => row.values.games as number);
+    return {
+      season, own, games: values.games as number, teams: league.length, low: league[0], high: league[league.length - 1],
+      middle: (league[Math.ceil(half) - 1] + league[Math.floor(half)]) / 2, larger: league.filter((share) => share > own).length,
+      fewestGames: Math.min(...games), mostGames: Math.max(...games),
+    };
+  }).sort((a, b) => b.season.localeCompare(a.season));
+}
+const everyShare = schedules.flatMap(({ values: { b2b } }) => typeof b2b === "number" ? [100 * b2b] : []);
+// One axis for every team page, in steps of two percentage points.
+const lowTick = Math.floor(Math.min(...everyShare) / 2) * 2;
+const shareTicks = Array.from({ length: Math.ceil(Math.max(...everyShare) / 2) - lowTick / 2 + 1 }, (_, i) => lowTick + 2 * i);
+const pct = (share: number) => `${(100 * share).toFixed(1)}%`;
+
+function BackToBackPlot({ team }: { team: string }) {
+  const seasons = backToBackRange(team), latest = seasons[0];
+  if (!latest) return null;
+  return <div className="team-plot"><RowPlot id={`back-to-back-${team.toLowerCase()}`}
+    title={`In ${latest.season}, ${latest.larger || "none"} of the other ${latest.teams - 1} teams had a larger back-to-back share than ${team}`}
+    axis={`Games on the second day of a back-to-back, share of games (the axis starts at ${lowTick}%, not at zero)`}
+    ticks={shareTicks} tickText={(tick) => `${tick}%`} source="schedule_density.json"
+    legend={[{ mark: "fill", text: team }, { mark: "ring", text: "Middle of all teams (median)" }, { mark: "band", text: "Lowest to highest team" }]}
+    rows={seasons.map((row) => ({
+      id: row.season, label: row.season, sub: `${row.games} games`, band: [100 * row.low, 100 * row.high],
+      points: [{ value: 100 * row.middle, mark: "ring" }, { value: 100 * row.own }],
+      text: <><strong>{pct(row.own)}</strong>; middle {pct(row.middle)}; all teams {pct(row.low)} to {pct(row.high)}</>,
+    }))}
+    caption={`${latest.teams} teams a season. The last season is incomplete for some teams: the file holds ${latest.fewestGames} to ${latest.mostGames} games a team in ${latest.season}. This counts games; it does not measure fatigue. Where the two marks meet, the dot lies over the ring.`} /></div>;
+}
 
 const unavailable = <><span aria-hidden="true">--</span><span className="sr-only">Unavailable</span></>;
 
@@ -28,6 +65,7 @@ export function TeamSchedule({ team, historicalSource }: { team?: string; histor
     <h3 style={{ fontSize: 17, color: "var(--ink)", margin: "0 0 6px" }}>Schedule density by season</h3>
     {rows.length ? <>
       <p>Each count and percentage uses the team's recorded games that season. A game can count in several columns.</p>
+      <BackToBackPlot team={rows[0].label} />
       <table aria-label={`${team} schedule counts and shares`} style={{
         margin: "8px 0", width: "100%", borderCollapse: "collapse", tableLayout: "fixed", color: "var(--ink)",
       }}>

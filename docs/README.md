@@ -55,7 +55,7 @@ disagree. The full layer-by-layer walkthrough with code paths at every arrow is
 |---|---|
 | [../README.md](../README.md) | The front door -- what this is, headline capabilities, quickstart |
 | [INDEX.md](INDEX.md) | The map of the documents, by role and by part of the system |
-| [../ARCHITECTURE.md](../ARCHITECTURE.md) | Root-level end-to-end technical map (CV pipeline lineage + funnel) |
+| [../ARCHITECTURE.md](../ARCHITECTURE.md) | Root-level technical map: what is public, the football chain, the funnel and the forecasting models. [Part 2](ARCHITECTURE_PART2.md) holds the paused basketball video pipeline |
 | [PLATFORM.md](PLATFORM.md) | The `kernel/` + `domains/<sport>/` contract -- the current architecture direction, in depth |
 | [GLOSSARY.md](GLOSSARY.md) | Every term defined once (CLV, leak-free, walk-forward, Shin devig, Brier, Kelly, devig, parity) |
 | [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) | The single honesty truth-source -- every claim's proof artifact + the do-not-claim list |

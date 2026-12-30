@@ -39,7 +39,7 @@ const GROUPS: Array<{ title: string; pages: Array<[href: string, label: string, 
   ] },
   { title: "What changes during a game?", pages: [
     ["/analytics/state-contrasts/", "Neighboring game phases", "How average outcomes differ for similar model forecasts in adjacent game phases."],
-    ["/analytics/blowout-timing/", "When a margin held", "When MLB and international soccer games reached a margin for good."],
+    ["/analytics/blowout-timing/", "When a margin held", "When MLB and international soccer games reached a margin for good, and how often an NBA lead held."],
     ["/analytics/count-context/", "MLB pitches by count", "Pitch selection and recorded outcomes for each ball-strike count."],
     ["/analytics/pitch-sequencing/", "MLB pitch sequences", "Which pitch types followed each other in the same plate appearance."],
   ] },

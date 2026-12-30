@@ -1,7 +1,7 @@
 // DecompositionDepth -- two charts above the audit table: how the model's extra Brier score splits
 // into calibration and separation, and how much each forecast range adds to the reliability part.
 // Sources: public/data/showcase/murphy_decomposition.json and calibration_stability.json.
-import { Depth } from "@/components/charts/PageDepth";
+import { Depth, Fold, PlainTable } from "@/components/charts/PageDepth";
 import { RowChart, type ChartRow } from "@/components/charts/RowChart";
 import { count, pct, sportName } from "@/components/charts/answerMath";
 import { loadCalibrationReliability, type ReliabilitySeries } from "@/lib/analytics/calibrationReliability";
@@ -50,13 +50,18 @@ export function BinContributions() {
         const top = ours.indexOf(Math.max(...ours));
         const range = (index: number) => `${pct(model.bins[index].binLo ?? 0, 0)} to ${pct(model.bins[index].binHi ?? 0, 0)}`;
         const share = ours[top] / ours.reduce((sum, value) => sum + value, 0);
-        return <RowChart key={sport} id={`bins-${sport}`} axisLabel="Added to the reliability part (Brier points)" format={(value) => value.toFixed(5)}
+        return <div key={sport}><RowChart id={`bins-${sport}`} axisLabel="Added to the reliability part (Brier points)" format={(value) => value.toFixed(5)}
           title={`${sportName(sport)}: forecasts of ${range(top)} add the most to the model's miss, ${pct(share, 0)} of it`}
           rows={model.bins.map((bin, index) => ({
-            key: `${sport}-${index}`, label: range(index), sub: `${count(bin.nGames)} games in the model's bin, ${count(market.bins[index]?.nGames)} in the market's`,
+            key: `${sport}-${index}`, label: range(index), sub: `games: ${count(bin.nGames)} model, ${count(market.bins[index]?.nGames)} market`,
             points: [{ name: "Model", value: ours[index], tone: "model" as const }, { name: "Market", value: theirs[index] ?? 0, tone: "market" as const }],
           }))}
-          caption={`Computed from the published bins of ${count(model.meta.nGames)} games (${count(model.meta.nRows)} forecasts). Model and market are each sorted into bins by their own forecast, so a row does not hold the same moments for both. One game can sit in several bins. No interval is published for these parts.`} />;
+          caption={`Computed from the published bins of ${count(model.meta.nGames)} games (${count(model.meta.nRows)} forecasts). Model and market are each sorted into bins by their own forecast, so a row does not hold the same moments for both. Games are counted per bin, and one game can sit in several bins. No interval is published for these parts.`} />
+          <Fold summary={`${sportName(sport)}: the model's ten ranges as a table`}>
+            <PlainTable title={`${sportName(sport)}, model`} head={["Forecast range", "Forecasts", "Games", "Average forecast", "What happened", "Added to the miss (approximate)"]}
+              rows={model.bins.map((bin, index) => [range(index), count(bin.n), `${count(bin.nGames)}${bin.lowN ? " (under the floor)" : ""}`, bin.meanP === null ? "not published" : pct(bin.meanP), bin.meanY === null ? "not published" : pct(bin.meanY), ours[index].toFixed(5)])} />
+            <p className="pa-reading">Approximate because the published averages are rounded to four decimals.{sport === "soccer_intl" ? " A draw counts as half in what happened." : ""}</p>
+          </Fold></div>;
       })}
     </Depth>
   );

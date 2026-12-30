@@ -9,7 +9,7 @@ export function binCounts(values: number[], bins = BINS): number[] {
   return counts;
 }
 
-function SpreadChart({ spread }: { spread: Spread }) {
+export function SpreadChart({ spread }: { spread: Spread }) {
   const { values, marked, digits } = spread, counts = binCounts(values), tallest = Math.max(...counts);
   const low = Math.min(...values), high = Math.max(...values), show = (v: number) => v.toFixed(digits);
   const at = Math.min(BINS - 1, Math.floor((marked.value - low) / ((high - low) / BINS || 1)));

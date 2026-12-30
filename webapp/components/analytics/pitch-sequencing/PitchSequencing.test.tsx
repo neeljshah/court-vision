@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { PitchSequencing } from "./PitchSequencing";
+import { contrastRatio } from "@/lib/analytics/chartInk";
 import { countClassLabel } from "@/components/analytics/pitchLabels";
 
 const data = { pitchTypes: ["FF", "SL"], rowMinN: 200, asOf: "2026-07-25", classes: [{ id: "all", definition: "all rows", overlapping: false, coverage: 0.9, transitionsInClass: 1200, transitionsInMatrix: 1080, rowNFrom: [10, 4], rowBelowFloor: [false, true], countMatrix: [[2, 3], [1, 1]], probabilityMatrix: [[0.2, 0.3], [0.25, 0.25]] }, { id: "two_strike", definition: "overlap", overlapping: true, coverage: 0.8, transitionsInClass: 800, transitionsInMatrix: 640, rowNFrom: [8, 3], rowBelowFloor: [false, false], countMatrix: [[4, 1], [1, 1]], probabilityMatrix: [[0.5, 0.125], [0.2, 0.2]] }] };
@@ -98,6 +101,27 @@ describe("PitchSequencing", () => {
     expect(screen.getByRole("button", { name: "Select SL to FF: 20.0%" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText("1")).toBeInTheDocument();
   });
+
+  it("opens the table with a button and keeps one figure per view", () => {
+    const { container } = render(<PitchSequencing data={data} />);
+    const button = screen.getByRole("button", { name: /^Show as a table/ });
+    expect(container.querySelector(".ps-table-open")).toBeNull();
+    fireEvent.click(button);
+    expect(container.querySelector(".ps-table-open")).toBeInTheDocument();
+    expect(button).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("has dark cell steps that differ from their neighbours and carry their ink", () => {
+    const css = readFileSync(join(process.cwd(), "app/(analytics)/analytics/pitch-sequencing/pitch-sequencing.css"), "utf8");
+    const dark = css.split("\n").find((line) => line.startsWith(':root[data-theme="dark"] .ps-page {'))!;
+    const steps = [...dark.matchAll(/--ps-\d: (#[0-9A-F]{6})/g)].map((match) => match[1]);
+    expect(steps).toHaveLength(5);
+    steps.forEach((fill, step) => {
+      expect(contrastRatio(fill, step < 3 ? "#FFFFFF" : "#182630")).toBeGreaterThanOrEqual(4.5);
+      if (step) expect(contrastRatio(fill, steps[step - 1])).toBeGreaterThan(1.4);
+    });
+  });
+
   it("inks each cell from its own fill and keeps the heatmap out of the img role", () => {
     render(<PitchSequencing data={data} />);
     const heatmap = screen.getByTestId("pitch-sequencing-heatmap");

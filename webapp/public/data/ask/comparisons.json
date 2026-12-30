@@ -900,7 +900,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "A constant 0.5 probability forecast has Brier 0.25 for a binary outcome regardless of its observed base rate. The MLB model scores 0.166759 and market 0.151008 across 27,351 rows, both below 0.25. The international soccer model scores 0.332522, above 0.25, while its market scores 0.195157, below 0.25, across 4,265 rows. This fixed-0.5 comparison differs from the published sport-base-rate climatology. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
+    "answer": "A constant 0.5 probability forecast has Brier 0.25 for a binary outcome regardless of its observed base rate. The MLB model scores 0.166759 and market 0.151008 across 27,351 rows, both below 0.25. The international soccer model scores 0.332522, above 0.25, while its market scores 0.195157, below 0.25, across 4,265 rows. A drawn international soccer match is scored as 0.5, so a constant 50% forecast scores 0.2156 on these soccer ticks, not 0.25. This fixed-0.5 comparison differs from the published sport-base-rate climatology. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
     "as_of": "2026-09-16",
     "date_kind": "snapshot"
@@ -1060,7 +1060,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Missing information is the larger component on the MLB in-game moneyline in this decomposition: the reliability gap is +0.0022 while the resolution gap is -0.0149. The source labels the first fixable by recalibration and the second information that recalibration cannot add, so it reads the shortfall as a feed problem rather than a fitting problem; no recalibration was tested. Generated 2026-09-17 UTC; the observation window is not published.",
+    "answer": "On the MLB in-game moneyline the larger part of the gap to the market is resolution, not miscalibration: the reliability gap is +0.0022 while the resolution gap is -0.0149. That does not show that missing information is the cause. The cause of the resolution gap was not isolated, and no recalibration was tested. Generated 2026-09-17 UTC; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/kernel_transfer.json",
     "as_of": "2026-09-17T00:05:53.901291+00:00",
     "date_kind": "snapshot"

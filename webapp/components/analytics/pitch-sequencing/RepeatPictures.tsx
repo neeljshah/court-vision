@@ -9,7 +9,7 @@ const SOURCE = "public/data/showcase/pitch_sequencing.json";
 const EXCESS = "public/data/showcase/novel_pitch_repeat_excess.json";
 
 interface ExcessCell { cell: string; n_pairs: number; repeat_rate: number; expected_repeat_rate: number; excess: number; ci95: [number, number]; excludes_zero: boolean; masked: boolean }
-export interface RepeatExcess { panels: Record<"overall" | "by_count_class" | "by_count" | "by_previous_family", { n_pairs: number; cells: ExcessCell[] }> }
+export interface RepeatExcess { as_of?: string; panels: Record<"overall" | "by_count_class" | "by_count" | "by_previous_family", { n_pairs: number; cells: ExcessCell[] }> }
 export interface RepeatRow { type: string; repeat: number; overall: number; from: number; other: { to: string; share: number; n: number } }
 
 /** For each type: how often it followed itself, how often it came next after any listed type, and the most common different pitch. */

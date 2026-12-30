@@ -7,6 +7,7 @@ import type { Desk, Refusal } from "@/lib/desk.server";
 import { Panel } from "@/components/ui/terminal";
 import { receiptHref } from "./deskExtras.server";
 import { ReceiptChip } from "@/components/showcase/ReceiptChip";
+import "@/components/depth/rows.css";
 
 export const PAPER_HEADER =
   "PAPER DESK -- PAPER ONLY, simulated maker quotes on the recorded Kalshi tape; not a verdict";
@@ -42,12 +43,17 @@ export function NotAvailable({ refusals }: { refusals: Refusal[] }) {
   );
 }
 
-/** Small table helper used by every desk page. */
+const DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?$/;
+/** On a phone a long text or a drawing takes a full line; numbers and short words sit two to a line. */
+const isWide = (c: ReactNode) => typeof c === "string" ? c.length > 20 : typeof c !== "number";
+
+/** Small table helper used by every desk page. Three columns or more stack on a phone (rows.css). */
 export function T({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
+    // relative: it holds the sr-only header inside the scroll box, which otherwise widened the whole page.
     // Focusable, so a keyboard can scroll a table wider than the screen; a group, not one landmark per table.
-    <div role="group" aria-label={`Table: ${head.filter(Boolean).join(", ")}`} tabIndex={0} className="overflow-x-auto">
-      <table className="w-full font-data text-xs">
+    <div role="group" aria-label={`Table: ${head.filter(Boolean).join(", ")}`} tabIndex={0} className="relative overflow-x-auto">
+      <table className={`w-full font-data text-xs${head.length > 2 ? " rows-stack" : ""}`}>
         <thead>
           <tr className="whitespace-nowrap border-b border-border text-left text-faint">
             {head.map((h, i) => (
@@ -61,7 +67,10 @@ export function T({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
         <tbody>
           {rows.map((r, i) => (
             <tr key={i} className="border-b border-border/50">
-              {r.map((c, j) => <td key={j} className="px-3 py-1 align-top">{c}</td>)}
+              {r.map((c, j) => (
+                <td key={j} data-label={(j > 0 && head[j]) || undefined} data-wide={isWide(c) || undefined}
+                  className={`px-3 py-1 align-top${typeof c === "string" && DATE.test(c) ? " whitespace-nowrap" : ""}`}>{c}</td>
+              ))}
             </tr>
           ))}
         </tbody>

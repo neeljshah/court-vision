@@ -101,13 +101,14 @@ export function StateContrasts({ sports, asOf = null }: { sports: StateContrastS
         <div className={`sc-table-wrap${showFullTable ? " sc-full-table-open" : ""}`} role="region" aria-label={`${sportLabel(selectedSport.sport)} state contrasts`} data-scroll-region tabIndex={0}>
         <table className="sc-table">
           <caption>{pairLabel(selectedPair.fromTime, selectedPair.toTime)}. Both groups are shown with their size.</caption>
-          <thead><tr><th scope="col">Earlier phase</th><th scope="col">Outcome frequency</th><th scope="col">Forecast observations</th><th scope="col">Later phase</th><th scope="col">Outcome frequency</th><th scope="col">Forecast observations</th><th scope="col">Difference</th><th scope="col">Smaller group</th></tr></thead>
+          <thead><tr><th scope="col">Earlier phase</th><th scope="col">Later phase</th><th scope="col">Difference in outcome frequency</th><th scope="col">Earlier outcome frequency</th><th scope="col">Later outcome frequency</th><th scope="col">Earlier forecasts</th><th scope="col">Later forecasts</th><th scope="col">Smaller group</th></tr></thead>
           <tbody>{rows.map((row, index) => {
             const points = deltaPercentagePoints(row.winprobDelta);
             return <tr key={`${stateLabel(row, "from")}-${stateLabel(row, "to")}-${index}`}>
-              <td>{stateLabel(row, "from")}</td><td>{percent(row.from.meanOutcomeFrequency)}</td><td>{row.from.n.toLocaleString("en-US")}</td>
-              <td>{stateLabel(row, "to")}</td><td>{percent(row.to.meanOutcomeFrequency)}</td><td>{row.to.n.toLocaleString("en-US")}</td>
-              <td><span className={`sc-delta ${points < 0 ? "sc-delta-negative" : "sc-delta-positive"}`}><i style={{ width: `${Math.abs(points) / scale * 100}%` }} />{percentagePoints(row.winprobDelta)}</span></td><td>{row.minSupportN.toLocaleString("en-US")}</td>
+              <td>{stateLabel(row, "from")}</td><td>{stateLabel(row, "to")}</td>
+              <td><span className={`sc-delta ${points < 0 ? "sc-delta-negative" : "sc-delta-positive"}`}><i style={{ width: `${Math.abs(points) / scale * 100}%` }} />{percentagePoints(row.winprobDelta)}</span></td>
+              <td>{percent(row.from.meanOutcomeFrequency)}</td><td>{percent(row.to.meanOutcomeFrequency)}</td>
+              <td>{row.from.n.toLocaleString("en-US")}</td><td>{row.to.n.toLocaleString("en-US")}</td><td>{row.minSupportN.toLocaleString("en-US")}</td>
             </tr>;
           })}</tbody>
         </table>

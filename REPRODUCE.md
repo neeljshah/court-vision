@@ -43,10 +43,16 @@ total <N>  pass <N>  fail 0  no_check <N>  runtime <N>s
 wrote <path to your clone>/scripts/platformkit/analytics_showcase/out/check_all_report.json
 ```
 
-The module count grows as more showcase modules are authored; the
-[October 20 public audit](docs/evidence/REPRODUCE_AUDIT_2026-10-20.md) recorded 110 module files, 96 pass, 0 fail and 14 without a
-self-check. The 96 are the files that contain a `--check` flag. One of them, `_clone_safe.py`, was a shared helper that only mentioned the flag,
-so the runner now also asks for a main guard: the [GitHub run of 2026-12-30](https://github.com/neeljshah/court-vision/actions/runs/52664485528) printed `total 110  pass 95  fail 0  no_check 15`. Checks added after that run make it `total 111  pass 100  fail 0  no_check 11`. The committed report lists 111 and 97, because it includes one private module (`agent_fleet_history.py`). Treat "0 FAIL" as the bar. `no_check` modules have no self-check yet and are listed by name in the
+Treat "0 FAIL" as the bar: the counts change when a check is added or a rule for counting changes.
+
+| Run | Files | Pass | Fail | No check | Why it differs |
+|---|---:|---:|---:|---:|---|
+| [Public audit, 2026-10-20](docs/evidence/REPRODUCE_AUDIT_2026-10-20.md) | 110 | 96 | 0 | 14 | a file counted as having a check if it contained a `--check` flag |
+| Saved report in this repository, 2026-10-20 | 111 | 97 | 0 | 14 | includes one private module (`agent_fleet_history.py`) |
+| [GitHub, 2026-12-30, first run](https://github.com/neeljshah/court-vision/actions/runs/52664485528) | 110 | 95 | 0 | 15 | the runner now also asks for a main guard, so a shared helper (`_clone_safe.py`) no longer counts |
+| [GitHub, 2026-12-30, later run](https://github.com/neeljshah/court-vision/actions/runs/52680768241) | 111 | 100 | 0 | 11 | four files got a check of their own and one check file was added |
+
+`no_check` modules have no self-check yet and are listed by name in the
 report. The run also fails if a `--check` leaves a clean tracked file modified (when Git is available; a file
 that was already modified is not caught). The runner then rewrites its own tracked `out/check_all_report.json`, so expect
 that one file in `git status` (`git checkout -- scripts/platformkit/analytics_showcase/out/check_all_report.json` restores it). `check_all.py` runs each module

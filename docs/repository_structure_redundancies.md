@@ -79,8 +79,8 @@ _fetch_gsw_pbp.py   → scripts/debug/
 
 | Script | Status | Action |
 |--------|--------|--------|
-| `run_clip.py` | ✅ Production | Keep in root |
-| `run_full_game.py` | ✅ Production | Keep in root |
+| `run_clip.py` | In use at the time; now `scripts/run_clip.py`, paused | Keep in root |
+| `run_full_game.py` | In use at the time; since removed | Keep in root |
 | `run.py` | Legacy | Archive → `scripts/legacy/` |
 | `process_game.py` | Legacy | Archive → `scripts/legacy/` |
 | `autonomous_loop.py` | Dev tool | Move → `scripts/loops/` |

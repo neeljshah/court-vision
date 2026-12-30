@@ -37,7 +37,7 @@ boxes on one player. No dot has a name or a team here.
 | Close | Court lines on NBA frames: 94 of 118 readings fully on. That leaves out four games on special floors, cup or alternate designs with a recoloured lane or a pattern. |
 | Close | Finding people: 2.12 extra boxes a frame, slightly too many. |
 | Failed | Joining broken tracks: 46 of 52 clearly judged joins right. |
-| Failed | Finding the ball: 182 of 296 frames right. |
+| Failed | Finding the ball: the first guess was on the ball in 245 of 296 frames, fewer than the 247 of my earlier network. It was right on 182 frames, which met the other mark. |
 | Failed | Reading shirt numbers: 47 of 138 readable tracks right. |
 | Measured, no pass mark | Players on a painted line: their mapped feet were a median 0.37 metres from it. |
 | Built, not checked | Sorting teams by shirt colour, and following the camera over time. |

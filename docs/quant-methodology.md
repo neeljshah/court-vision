@@ -7,12 +7,12 @@
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 This document covers the statistical and financial engineering choices in CourtVision's
-prediction and sizing stack. Four parts of it run on a public clone: the
+prediction and sizing stack. Three parts of it run on a public clone: the
 [walk-forward split](../scripts/platformkit/eval_gate/walkforward.py), the
-[Shin solver](../scripts/platformkit/eval_gate/shin.py), the
-[clustered comparison test](../scripts/platformkit/eval_gate/dm_test.py) and the
-[gate runner](../scripts/platformkit/eval_gate/run_gate.py). See also: [docs/backtest-methodology.md](backtest-methodology.md)
-for harness implementation detail.
+[Shin solver](../scripts/platformkit/eval_gate/shin.py) and the
+[clustered comparison test](../scripts/platformkit/eval_gate/dm_test.py). The
+[gate runner](../scripts/platformkit/eval_gate/run_gate.py) can be read but not run there: it needs a private package.
+See also: [docs/backtest-methodology.md](backtest-methodology.md) for harness detail.
 
 ---
 
@@ -20,17 +20,16 @@ for harness implementation detail.
 
 ### Why K-fold is wrong on time-series data
 
-K-fold cross-validation shuffles observations before splitting, so a fold's test set
-can contain games from dates earlier than its training set. On sports data this creates
-two leakage paths:
+K-fold cross-validation shuffles games before splitting, so a model can be trained on games played after
+the games it is scored on. On sports data this causes two problems:
 
-1. **Autocorrelation leakage.** A player's rolling-window features on game N partially
-   reflect game N+3 if N+3 is in the training fold. The model learns to fit on future
-   information disguised as past features.
+1. **Later games carry the answer.** The rolling averages of game N+3 include the result of game N. If game N+3 is in
+   the training fold and game N is scored, the model has seen part of the answer.
 
-2. **Season-level distribution shift.** Market efficiency, ruleset, team composition,
-   and player development all drift within a season. K-fold mixes these distributions
-   in a way that inflates in-sample R² and underestimates out-of-season degradation.
+2. **Drift.** Rules, teams, players and prices change during a season. K-fold mixes early and late games, so its
+   score can look better than a forecast of the next season would.
+
+Training on earlier games is not a leak. It is what a forecast does.
 
 CourtVision enforces a strict temporal split: train on `game_date < t`, evaluate on
 `game_date ≥ t`. The walk-forward harness is in
@@ -107,7 +106,7 @@ For a binary bet with true win probability *p* and net odds *b* (decimal odds mi
 $$f^* = \frac{bp - q}{b} = p - \frac{q}{b}$$
 
 where *q* = 1 − *p*. Betting more than *f\** increases variance without increasing
-expected log-growth; betting less sacrifices growth rate.
+expected log-growth; betting less sacrifices growth rate. In decimal odds *d* the same formula is *f\** = (*pd* − 1)/(*d* − 1).
 
 ### Why fraction, not full Kelly
 
@@ -122,7 +121,19 @@ $$g(k) \approx (2k - k^2)\, g^*(1)$$
 
 where *g\*(1)* is the full Kelly log-growth rate (small-edge approximation). At *k* = 0.25
 the stake keeps about 44% of the maximum log-growth rate and gives up about 56%, in exchange
-for a lower risk of ruin when *p* is mis-estimated. This is the operating point for new markets.
+for a lower risk of ruin when *p* is mis-estimated.
+
+**What a wrong probability costs.** Arithmetic from the formula, at -110 prices (break-even 52.4%) with the 4% cap; not a result of any model
+here. The last columns give the typical (median) change in bankroll after 1,000 such bets.
+
+| Model says | Quarter-Kelly stake | If the truth is exactly break-even (52.38%) | If the truth is 50% |
+|---:|---:|---:|---:|
+| 53% | 0.33% | -0.5% | -14.1% |
+| 54% | 0.85% | -3.2% | -34.3% |
+| 56% | 1.90% | -15.2% | -64.3% |
+| 60% | 4.00% (cap) | -51.8% | -92.2% |
+
+A smaller fraction slows the loss. It cannot turn a forecast that trails the price into a gain.
 
 **In the code:** *k* = 0.25 with a 4% cap per bet. A step up to *k* = 0.5 after 50 observations was
 planned and is not used. All stakes are paper units; no real money has been placed. Implemented in
@@ -137,9 +148,8 @@ src/prediction/betting_portfolio.py *(private repository)*.
 The 7×7 prop residual covariance matrix (pts, reb, ast, fg3m, tov, blk, stl) estimated
 from N=80 games has 28 distinct entries (21 off-diagonal) but only ~80 observations. Sample
 covariance is unbiased but has high variance: eigenvalues of the sample matrix are
-dispersed far wider than the true eigenvalues. A naive QP optimizer treating the sample
-matrix as exact will over-concentrate on spurious high-correlation pairs and
-under-diversify on real low-correlation pairs.
+dispersed wider than the true eigenvalues. An optimizer that treats the sample matrix as exact can put too much weight on
+pairs whose correlation is noise.
 
 The specific issue: pts/reb are correlated through shared minute-driven variance.
 Their sample correlation on a small window is often ρ ≈ 0.55–0.70 — too high for
@@ -156,10 +166,11 @@ $$\hat{\Sigma} = (1 - \alpha)\,\Sigma_{\text{sample}} + \alpha \cdot \mu I, \qqu
 `sklearn.covariance.LedoitWolf` estimator computes the optimal *α* analytically — it
 is a single call and requires no hyperparameter tuning.
 
-**State.** The optimizer script exists in the private repository
-(`scripts/team_system/portfolio_optimizer.py`). The residual matrix it needs is listed as unpopulated in
-[KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), so today's sizing treats bets as independent. An earlier
-version of this page gave a 20 to 40% cut in over-staking on simulated matrices; that is a development figure.
+**State.** A research script exists in the private repository (`scripts/team_system/portfolio_optimizer.py`). The daily bet
+selector does not use it. That selector has a filled matrix of plain (unshrunk) correlations, but it does not pass the open
+exposure, so the penalty has no effect and bets are sized as if independent
+([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md#kelly-correlation-matrix-unpopulated)). An earlier version of this page gave a 20 to
+40% cut in over-staking; no saved simulation supports it, and the effect is unmeasured.
 
 ---
 
@@ -204,8 +215,8 @@ well-behaved probability estimates should satisfy.
 
 **Current implementation:** Global per-stat calibrator in
 src/prediction/segment_calibrator.py *(private repository)*.
-Public reliability curves for four sports are in
-[evidence/calibration/](evidence/calibration/README.md).
+A public [reliability diagram](evidence/calibration/reliability_diagram.png) of an early win-probability model shows forecasts that were too sure
+at both ends; the picture names no sample. More is in the [calibration evidence folder](evidence/calibration/README.md).
 
 ### Cohort-segmented calibration (Phase 14.8)
 
@@ -231,7 +242,7 @@ probability error in any segment; no result against that target is published.
 
 ## Signal Research Methodology (reference)
 
-CourtVision's gate has tested 60 candidate signal classes; 0 shipped: each was rejected at the gate (verdicts only; the per-signal statistics were not archived, so the family-wide test cannot be computed) ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4). The techniques below are reference material for signal research, not a list of what is implemented:
+None of 60 candidate signal classes shipped: each was rejected at the gate (verdicts only; the per-signal statistics were not archived, so the family-wide test cannot be computed). A separate registry of 86 signals has no comparison with a market price ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4). The techniques below are reference material for signal research, not a list of what is implemented:
 
 | Technique | Purpose | Reference |
 |-----------|---------|-----------|
@@ -277,7 +288,7 @@ The four verdicts a candidate signal can get, and the rules of the regression ga
 - Benjamini, Y. & Hochberg, Y. (1995). *Controlling the False Discovery Rate.* JRSS-B.
 
 **Sibling docs:** [backtest-methodology](backtest-methodology.md) (harness construction) -
-[PROOFS](PROOFS.md) (claim -> proof index) - [MARKET_EFFICIENCY_PROOF](MARKET_EFFICIENCY_PROOF.md)
+[PROOFS](PROOFS.md) (each claim and the check behind it) - [MARKET_EFFICIENCY_PROOF](MARKET_EFFICIENCY_PROOF.md)
 (the efficiency result) - [CALIBRATION_RECORD](CALIBRATION_RECORD.md) (per-sport audit) -
 [CEILING](CEILING.md) (realistic bounds) - [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md) -
 [full doc map](INDEX.md).

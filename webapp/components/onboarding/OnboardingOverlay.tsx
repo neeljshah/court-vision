@@ -5,8 +5,10 @@
 //
 // It no longer auto-opens on a first visit: a modal over the landing page meant
 // a cold visitor saw the guide instead of the scoreboard, its headline result
-// and the evidence / analytics doors (QA pass 2026-10-20). The small fixed "?"
-// Help button (bottom-right) opens it any time.
+// and the evidence / analytics doors (QA pass 2026-10-20). The Help button opens it any
+// time. It must never cover text: it is the round "?" fixed in the bottom-right corner only
+// from 1400px, where the widest page (1280px) leaves room beside it; below that it is an
+// ordinary labelled button between the page and the footer.
 //
 // It is DISMISSIBLE and NON-BLOCKING: Radix Dialog traps focus while open,
 // closes on Escape / overlay-click / the Close button, and never gates the app.
@@ -36,7 +38,8 @@ function HelpButton({ onClick, buttonRef }: { onClick: () => void; buttonRef: Re
       onClick={onClick}
       aria-label="Open the how-to-read-this guide"
       className={cn(
-        "fixed bottom-4 right-4 z-30 flex h-11 w-11 items-center justify-center",
+        "mx-auto mt-8 flex h-11 items-center justify-center gap-2 px-4 text-sm",
+        "min-[1400px]:fixed min-[1400px]:bottom-4 min-[1400px]:right-4 min-[1400px]:z-30 min-[1400px]:m-0 min-[1400px]:w-11 min-[1400px]:p-0",
         "rounded-full border border-border bg-card text-foreground",
         "transition-colors hover:bg-surface-2",
         "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -45,6 +48,7 @@ function HelpButton({ onClick, buttonRef }: { onClick: () => void; buttonRef: Re
       <span aria-hidden className="font-data text-base font-semibold">
         ?
       </span>
+      <span aria-hidden className="min-[1400px]:hidden">Open the how-to-read-this guide</span>
     </button>
   );
 }

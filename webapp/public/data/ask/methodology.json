@@ -162,7 +162,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "A positive full-sample lift that reverses sign on the held-out half. Every pregame candidate that looked promising showed it, and the documented example is an MLB CLV-capture signal worth +0.108pp on the National League slice and -0.017pp on the American League slice -- not replicable across independent corpora, so REJECT.",
+    "answer": "A positive full-sample lift that reverses sign on the held-out half or on a second data set. Four NBA schedule signals did so between the two halves of one season. The documented MLB example is a CLV-capture signal worth +0.108pp on the National League slice and -0.017pp on the American League slice -- not replicated across the two leagues, so REJECT.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },
@@ -181,7 +181,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "No. Nothing survived the conjunction of two corpora, DM p<0.05 and N>=200 as a market-beating pregame signal, across six corpora and four sports. Every schedule, fatigue, form, head-to-head and totals candidate was rejected, and the NBA home-court probe came in at BSS 0.0000 with DM p=0.173 on N=1,156 because home-court advantage is already fully inside the devig.",
+    "answer": "No. No tested candidate met the conjunction of BSS>0, DM p<0.05 and N>=200 on two independent samples, across six corpora and four sports. The candidates covered schedule, fatigue, form, head-to-head and totals. The NBA home-court probe came in at BSS 0.0000 with DM p=0.173 on N=1,156: it added nothing to the devigged price. This is a result about the candidates tested, not about every possible signal.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },
@@ -200,7 +200,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "A per-sport append-only record of every named mechanism the system has tested, with its verdict and an evidence pointer. Across four sports it holds 287 entries: 130 confirmed, 126 null and 31 not-testable. A null or not-testable is recorded as honest market-efficiency evidence, not deleted.",
+    "answer": "A per-sport append-only record of every named mechanism the system has tested, with its verdict and an evidence pointer. Across four sports it holds 287 entries: 130 confirmed, 126 null and 31 not-testable. A null or not-testable entry is kept as a result, not deleted. A null says that this test found no effect; it does not show that a market is efficient.",
     "source_artifact": "webapp/public/data/showcase/mechanism_ledger_export.json",
     "as_of": "unknown"
    },
@@ -735,7 +735,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Because only one of them is cheap to fix. A reliability gap means the probabilities are systematically off and a recalibration map can close it; a resolution gap means the model does not know things the market knows, and no post-processing invents information. The MLB decomposition puts most of the gap in resolution, which is an honest statement about missing feeds rather than about the fitting procedure.",
+    "answer": "Because the two call for different next steps. Reliability measures how far the stated probabilities sit from the observed rates, and recalibration mainly addresses that part. Resolution measures how well the forecasts separate games that end differently. On MLB in-game moneyline most of the gap to the market is in resolution: the reliability gap is +0.0022 and the resolution gap is -0.0149. The cause of the resolution gap was not isolated, and no recalibration was tested here.",
     "source_artifact": "webapp/public/data/showcase/kernel_transfer.json",
     "as_of": "2026-09-17T00:05:53.901291+00:00",
     "date_kind": "snapshot"
@@ -834,7 +834,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Because accuracy has no scale. On its own, an accuracy figure does not say how easy the games were or how the closing line did on the same games. The devigged close is a live, adversarial, well-capitalized benchmark, so scoring against it is the only test that can distinguish a good model from an easy sample.",
+    "answer": "Because accuracy has no scale. On its own, an accuracy figure does not say how easy the games were or how the closing line did on the same games. The devigged close is a demanding benchmark scored on the same outcomes, so the comparison helps tell a good model from an easy sample.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },
@@ -1140,7 +1140,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The same conjunction that has rejected everything so far: BSS>0 against the devigged close, Diebold-Mariano p<0.05, N>=200, replicated on at least two independent corpora and surviving Benjamini-Hochberg correction. Until a candidate clears all five simultaneously, the recorded verdict stays 'the market is efficient on every pregame slice measured'.",
+    "answer": "A candidate that clears five conditions at once: BSS>0 against the devigged close, Diebold-Mariano p<0.05, N>=200, replication on at least two independent corpora, and survival of the Benjamini-Hochberg correction. No tested candidate has done so. Until one does, the recorded result stays that no forecast here scored better than the closing price.",
     "source_artifact": "docs/MARKET_EFFICIENCY_PROOF.md",
     "as_of": "2026-07-07"
    },

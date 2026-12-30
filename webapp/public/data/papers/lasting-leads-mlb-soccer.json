@@ -6,7 +6,7 @@
     "CourtVision research"
   ],
   "date": "2026-09-16",
-  "revised": "2026-12-22",
+  "revised": "2026-12-30",
   "sport": "all",
   "keywords": [
     "lead persistence",
@@ -33,7 +33,7 @@
         },
         {
           "type": "p",
-          "text": "Two things need pinning down before any number means anything. First, 'persists' means persists to the last score tick this system recorded for that game, not to a confirmed true final score; a feed that stopped short of a game's real end would have its in-progress margin read as permanent, and that truncation is invisible to this method. Second, a threshold is checked once it is reached: from the first tick where the absolute margin is at or above the threshold, does it ever drop back below at any later recorded tick in that game."
+          "text": "Two things need pinning down before any number means anything. First, 'persists' means persists to the last score tick this system recorded for that game, not to a confirmed true final score; a feed that stopped short of a game's real end would have its in-progress margin read as permanent, and that truncation is invisible to this method. Second, the start of the stretch is the first tick from which the absolute margin stays at or above the threshold through the last recorded tick. A game can reach a threshold, lose it and reach it again; only the final unbroken stretch counts. The margin is absolute, so the measure does not say which side was ahead."
         },
         {
           "type": "p",
@@ -42,7 +42,7 @@
         {
           "type": "callout",
           "label": "Correction",
-          "text": "2026-12-22: earlier versions read a median inning of 5.0 as the middle of the 5th. It is the top of the 5th. They also said the 2-run cell has the widest inning spread; it ties with the 3-run and 5-run cells."
+          "text": "2026-12-22: earlier versions read a median inning of 5.0 as the middle of the 5th. It is the top of the 5th. They also said the 2-run cell has the widest inning spread; it ties with the 3-run and 5-run cells. 2026-12-30: earlier versions described the check as starting at the first time a margin is reached. The measure starts at the last unbroken stretch, as the method section says. They also said the chart shows the masked cells; only the table does. No published number changed."
         }
       ]
     },
@@ -91,7 +91,7 @@
         },
         {
           "type": "p",
-          "text": "This is a read of the score path only. It does not touch any model output or market price, and it does not distinguish why a margin held (a blowout that never got close again versus a comeback that fell just short) -- it only asks whether the margin, once opened to the threshold, was ever crossed back."
+          "text": "This is a read of the score path only. It does not touch any model output or market price, and it does not distinguish why a margin held (a blowout that never got close again versus a comeback that fell just short) -- it only finds where the last unbroken stretch at or above the threshold begins, and earlier stretches that ended are not counted."
         },
         {
           "type": "p",
@@ -217,7 +217,7 @@
         {
           "type": "figure",
           "module": "blowout_dynamics",
-          "caption": "Point-of-no-return incidence and timing by (sport, threshold): MLB thresholds of 2-5 runs and the international-soccer 1-goal threshold; masked cells shown but excluded from the headline pattern."
+          "caption": "The chart shows median elapsed fraction for qualifying thresholds: MLB at 2 to 5 runs, with the middle half of games shaded, and international soccer at 1 goal. How often each threshold was reached and kept is in the two tables above. The soccer table also includes counts for the masked thresholds."
         },
         {
           "type": "p",
@@ -278,7 +278,7 @@
         },
         {
           "type": "p",
-          "text": "The figure above draws from the same published blowout_dynamics module cited throughout this paper; masked cells are shown on it for transparency and are visually distinguished from the cells that clear the games floor."
+          "text": "The figure above draws from the same published blowout_dynamics module cited throughout this paper. It shows only the thresholds that clear the games floor; the masked soccer thresholds appear in the table, not on the chart."
         }
       ]
     }

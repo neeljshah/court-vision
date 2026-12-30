@@ -7,6 +7,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { CommandText } from "./CommandText";
 
 export function ReproduceBlock({
   command,
@@ -47,9 +48,7 @@ export function ReproduceBlock({
           {copied ? "copied" : "copy"}
         </button>
       </div>
-      <pre className="m-0 overflow-x-auto px-3 py-2.5">
-        <code className="font-data text-[13px] text-foreground">{command}</code>
-      </pre>
+      <pre className="m-0 px-3 py-2.5"><CommandText text={command} /></pre>
       {note && (
         <p className="m-0 border-t border-border px-3 py-2 text-[11px] leading-relaxed text-faint">
           {note}

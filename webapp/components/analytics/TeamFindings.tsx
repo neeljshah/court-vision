@@ -4,9 +4,11 @@ import atlas from "@/public/data/showcase/atlas_nba_teams_manifest.json";
 import grid from "@/public/data/showcase/nba_matchup_grid.json";
 import load from "@/public/data/showcase/novel_load_bearing_index.json";
 import { entityName, entrySlugs } from "@/lib/analytics/comparisonData";
-import { nbaScoringExtremes } from "@/lib/analytics/nbaTeamMeetings";
+import { nbaScoringExtremes, nbaTeamMeetings } from "@/lib/analytics/nbaTeamMeetings";
 import { joinedFindingTarget } from "@/lib/analytics/related";
+import { RowPlot } from "./novel/RowPlot";
 import { Receipt } from "./Receipt";
+import "./team-plots.css";
 
 type Props = { team?: string; source: string };
 const entries = entrySlugs(atlas.entries);
@@ -19,6 +21,34 @@ const heading: CSSProperties = { fontSize: 17, color: "var(--ink)", margin: "0 0
 const group: CSSProperties = { marginTop: 10, paddingTop: 8, borderTop: "1px solid var(--rule)" };
 const actions: CSSProperties = { display: "flex", alignItems: "center", flexWrap: "wrap", gap: 12 };
 const link: CSSProperties = { display: "inline-flex", alignItems: "center", minHeight: 44, fontSize: 13, fontWeight: 600 };
+
+// One axis for all 30 team pages, from the whole grid, so two teams can be compared by eye.
+const STEP = 20;
+const totals = grid.pairings.map(({ mean_total }) => mean_total);
+const firstTick = Math.floor(Math.min(...totals) / STEP) * STEP;
+const scoringTicks = Array.from({ length: Math.ceil(Math.max(...totals) / STEP) - firstTick / STEP + 1 }, (_, i) => firstTick + i * STEP);
+
+/** Every opponent, highest average first. Drawn only when TeamMatchups has checked that all of them are there. */
+function OpponentPlot({ team, current, source }: { team: string; current: { name: string; slug: string }; source: string }) {
+  const rows = entries.flatMap(({ entry }) => {
+    const pair = nbaTeamMeetings(grid, team, entry.entity), other = byCode.get(entry.entity);
+    return pair && pair.total !== null && other ? [{ code: entry.entity, ...other, games: pair.games, total: pair.total }] : [];
+  }).sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+  const games = rows.map((row) => row.games);
+  return <div className="team-plot">
+    <RowPlot id={`opponents-${current.slug}`} open={10} source={source}
+      title={`Average combined points run from ${rows[rows.length - 1].total.toFixed(2)} to ${rows[0].total.toFixed(2)} across ${rows.length} opponents`}
+      axis={`Average combined points per game (the axis starts at ${firstTick}, not at zero)`} ticks={scoringTicks} tickText={String}
+      rows={rows.map((row) => ({ id: row.code, label: row.name, sub: `${row.games} meetings`, points: [{ value: row.total }], text: <strong>{row.total.toFixed(2)}</strong> }))}
+      caption={`Each dot is the average of both teams' points added together, highest first. The axis is the same on every team page. ${Math.min(...games)} to ${Math.max(...games)} meetings a pair, home and away together, no adjustment for rosters. Small samples move a lot.`} />
+    <details className="team-plot-table"><summary>All {rows.length} opponents as a table</summary>
+      <table aria-label={`${current.name}: average combined points by opponent`}>
+        <thead><tr><th scope="col">Opponent (opens the comparison)</th><th scope="col">Meetings</th><th scope="col">Points</th></tr></thead>
+        <tbody>{rows.map((row) => <tr key={row.code}><th scope="row"><Link prefetch={false} href={`/analytics/compare/?pack=nba_teams&a=${current.slug}&b=${row.slug}`}>{row.name}</Link></th><td>{row.games}</td><td>{row.total.toFixed(2)}</td></tr>)}</tbody>
+      </table>
+    </details>
+  </div>;
+}
 
 // The legacy join stores only the first opponent at each extreme. Use the same
 // public grid and reciprocal checks as Compare so every tied opponent survives.
@@ -47,6 +77,7 @@ export function TeamMatchups({ team, source }: Props) {
           })}
         </section>
       ))}
+      <OpponentPlot team={team} current={current} source={source} />
       <p style={group}>{range.seasons ? `The grid pools ${range.seasons}.` : "Grid seasons unavailable."}{" "}
         {range.cutoff ? `Its latest game was on ${range.cutoff}.` : "Grid cutoff unavailable."} Dates for individual pairs are unpublished.</p>
       <p style={{ marginTop: 6 }}>Home and away games are combined. These historical averages make no adjustment

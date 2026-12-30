@@ -5,14 +5,15 @@ export type IntervalRow = { label: string; n: number; gap: number; lo: number; h
 
 export const signed = (v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(4)}`;
 
-export function IntervalRows({ title, rows, caption, unit }: { title: string; rows: IntervalRow[]; caption: string; unit: string }) {
+/** heading: h2 when the chart stands right under the page title, so no heading level is skipped. */
+export function IntervalRows({ title, rows, caption, unit, heading: Heading = "h3" }: { title: string; rows: IntervalRow[]; caption: string; unit: string; heading?: "h2" | "h3" }) {
   const lo = Math.min(0, ...rows.map((r) => r.lo));
   const hi = Math.max(0, ...rows.map((r) => r.hi));
   const pad = (hi - lo) * 0.04 || 0.001;
   const at = (v: number) => `${(((v - lo + pad) / (hi - lo + 2 * pad)) * 100).toFixed(2)}%`;
   return (
     <figure className="m-0 border border-border bg-card p-3 sm:p-4">
-      <h3 className="m-0 text-sm font-semibold text-foreground">{title}</h3>
+      <Heading className="m-0 text-sm font-semibold text-foreground">{title}</Heading>
       <ul className="m-0 mt-3 grid list-none gap-3 p-0">
         {rows.map((r) => (
           <li key={r.label} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-4">

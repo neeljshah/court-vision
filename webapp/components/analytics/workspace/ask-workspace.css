@@ -2,6 +2,9 @@
 .ask-shell form{display:flex;align-items:center;gap:10px;background:var(--paper-raised);border:1px solid var(--rule-strong);border-radius:999px;padding:10px 10px 10px 20px}
 .ask-shell input{border:0;background:transparent;flex:1;min-width:0;min-height:44px;font-size:16px!important;color:var(--ink)}
 .ask-shell form button{border:0;background:var(--accent);color:var(--accent-ink-on);font-weight:600;font-size:15px;padding:10px 20px;min-height:44px;border-radius:999px}
+/* waiting is told by the status line, not by faded text: a disabled control keeps a contrast above 4.5 in both themes */
+.cv-workspace #search button:disabled{opacity:1;cursor:progress}
+.cv-workspace #search form button:disabled{background:var(--cv-muted)!important;color:var(--cv-surface)!important}
 .ask-shell>p{margin:8px 6px 0;font-size:12.5px;color:var(--ink-3)}
 .ask-shell section{margin:22px 0 28px;display:grid;gap:14px}
 .ask-shell .overline{display:block;margin-bottom:6px}
@@ -19,6 +22,8 @@
 .ask-bars i{display:block;height:12px}
 .ask-bars b{display:block;height:100%;background:var(--accent);border-radius:2px}
 .ask-bars strong{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ask-bars b.is-cut,.ask-split b.is-cut{background:linear-gradient(105deg,var(--accent) 80%,transparent 80% 82%,var(--accent) 82% 84%,transparent 84% 86%,var(--accent) 86%)}
+.ask-rest>summary{display:list-item;margin-top:16px;padding:12px 0;font-size:14px;font-weight:600;color:var(--accent);cursor:pointer}
 .ask-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
 .ask-card{display:flex;flex-direction:column;background:var(--paper-raised);border:1px solid var(--rule);border-radius:8px;padding:20px}
 .ask-card h3{font-size:16px;line-height:1.4;margin:6px 0 10px}
@@ -28,4 +33,31 @@
 .ask-card footer a{color:var(--accent)}
 .ask-back,.ask-more{border:1px solid var(--rule-strong);background:var(--paper-raised);color:var(--accent)!important;border-radius:6px;padding:8px 14px;min-height:44px;font-size:13px!important}
 .ask-more{margin-top:16px}
-@media(max-width:740px){.ask-cards{grid-template-columns:minmax(0,1fr)}.ask-bars{padding:6px}.ask-bars button{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px}.ask-bars i{grid-column:1/-1;grid-row:2;height:8px}.ask-shell form{padding-left:14px}.ask-shell form button{padding:10px 14px}}
+.ask-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.ask-split-panel{background:var(--paper-raised);border:1px solid var(--rule);border-radius:8px;padding:20px}
+.ask-split-panel h3{font-size:16px;margin:0 0 12px}
+.ask-split dl{display:grid;gap:8px;margin:0 0 14px;font-size:13px}
+.ask-split dl>div{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:12px;align-items:center}
+.ask-split dd{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:10px;align-items:center;margin:0}
+.ask-split i{height:12px}
+.ask-split b{display:block;height:100%;background:var(--accent);border-radius:2px}
+.ask-split strong{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+/* the test of the private answer engine (AskStressTest.tsx) */
+.ask-topics#stress{scroll-margin-top:84px}
+.ask-stress{margin:16px 0 0}
+.ask-stress ul{list-style:none}
+.ask-stress-key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--ink-2)}
+.ask-stress-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.ask-stress-rows{display:grid;gap:16px;margin:16px 0 12px}
+.ask-stress-rows p{font-size:14px}
+.ask-stress-rows p span,.ask-stress-rows .ask-stress-counts{font-size:12.5px;color:var(--ink-3)}
+.ask-stress-rows div{display:flex;gap:2px;height:22px;margin:5px 0}
+.ask-stress-rows div i{flex-basis:0;min-width:3px;border-radius:2px}
+.ask-stress .st-ok{background:var(--series-1)}
+.ask-stress .st-no_data{background:var(--null)}
+.ask-stress .st-ambiguous{background:var(--series-4)}
+.ask-stress .st-refused{background:var(--series-6)}
+.ask-stress .st-not_supported{background:var(--ink)}
+@media(max-width:740px){.ask-split{grid-template-columns:minmax(0,1fr)}.ask-cards{grid-template-columns:minmax(0,1fr)}.ask-bars{padding:6px}.ask-bars button{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px}.ask-bars i{grid-column:1/-1;grid-row:2;height:8px}.ask-shell form{padding-left:14px}.ask-shell form button{padding:10px 14px}}
+/* the typed question gets the whole width on a phone; !important because AskBox styles its form inline */
+@media(max-width:600px){#search form{flex-wrap:wrap;border-radius:18px!important;padding:10px 14px!important}#search form>span{display:none}#search form input,#search form button{flex:1 0 100%!important}}

@@ -1,12 +1,12 @@
 {
   "slug": "how-accurate-is-the-reference-forecast",
-  "title": "How accurate is the reference forecast?",
-  "subtitle": "Devigged accuracy by source, the favorite-longshot shape, and how much the close sharpens over pregame snapshots",
+  "title": "How well does the reference forecast score?",
+  "subtitle": "Devigged Brier scores by source, the favorite-longshot shape, and how much the close sharpens over pregame snapshots",
   "authors": [
     "CourtVision research"
   ],
   "date": "2026-09-16",
-  "revised": "2026-12-22",
+  "revised": "2026-12-30",
   "sport": "all",
   "keywords": [
     "calibration",
@@ -16,7 +16,7 @@
     "reliability",
     "source comparison"
   ],
-  "abstract": "This paper checks the reference forecast against itself: how much closing devigged prices from different sources actually differ, whether the classic favorite-longshot miscalibration pattern shows up in those prices, and whether accuracy improves as a snapshot gets closer to the event start. Three published artifacts back it, each reading pregame or pre-start closing-price data rather than the in-game tick feed used elsewhere on the site. bookmaker_accuracy.json compares three named sources -- Pinnacle, MarketAvg, and Bet365 -- on the shared-game subset each one quoted: on tennis match winner (n=33,664) Pinnacle's Brier of 0.1975 sits marginally below Bet365's 0.1980; on soccer over/under 2.5 goals (n=15,112) the three sit within 0.0001 of each other (0.2395, 0.2395, 0.2396). No confidence interval or significance test on these gaps is published, so this paper reports 'not published' rather than a yes/no verdict on distinguishability. market_favorite_longshot.json buckets the closing price by implied favorite probability: tennis (n_total=33,713) shows a mild, monotone favorite-longshot bias rising from a -0.0026 gap in its lowest band to +0.0176 in its highest; MLB moneyline (n_total=27,983) shows no consistent direction across its four bands, none of which excludes its own implied rate, and is graded 'essentially efficient.' micro_closing_decay.json checks whether Brier improves toward the close on the two sports it can join to a settled outcome: WNBA (30 games) sharpens on an unpaired bucket comparison, T-6h Brier 0.245445 to close 0.228045; international soccer (13 games, underpowered throughout) does not on that same bucket comparison, and its one paired same-game test (n=7) moves the same way about eleven times as far. The honest read: the named sources post similar point estimates and no pairwise uncertainty is published, favorite-longshot bias is confined to tennis and clears a Wilson interval in only two of its five bands, and the sharpening evidence here is thin and mixed: WNBA improves toward the close on an unpaired comparison, while soccer does not improve on either comparison, and is worse by about eleven times as much on its seven paired games.",
+  "abstract": "This paper checks the reference forecast against itself: how much closing devigged prices from different sources actually differ, whether the classic favorite-longshot miscalibration pattern shows up in those prices, and whether the Brier score improves as a snapshot gets closer to the event start. Three published artifacts back it, each reading pregame or pre-start closing-price data rather than the in-game tick feed used elsewhere on the site. bookmaker_accuracy.json compares three named sources -- Pinnacle, MarketAvg, and Bet365 -- on the shared-game subset each one quoted: on tennis match winner (n=33,664) Pinnacle's Brier of 0.1975 sits marginally below Bet365's 0.1980; on soccer over/under 2.5 goals (n=15,112) the three sit within 0.0001 of each other (0.2395, 0.2395, 0.2396). No confidence interval or significance test on these gaps is published, so this paper reports 'not published' rather than a yes/no verdict on distinguishability. market_favorite_longshot.json buckets the closing price by implied favorite probability: tennis (n_total=33,713) shows a mild, monotone favorite-longshot bias rising from a -0.0026 gap in its lowest band to +0.0176 in its highest; MLB moneyline (n_total=27,983) shows no consistent direction across its four bands, none of which excludes its own implied rate, and is graded 'essentially efficient.' micro_closing_decay.json checks whether Brier improves toward the close on the two sports it can join to a settled outcome: WNBA (30 games) sharpens on an unpaired bucket comparison, T-6h Brier 0.245445 to close 0.228045; international soccer (13 games, underpowered throughout) does not on that same bucket comparison, and its one paired same-game test (n=7) moves the same way about eleven times as far. The honest read: the named sources post similar point estimates and no pairwise uncertainty is published, favorite-longshot bias is confined to tennis and clears a Wilson interval in only two of its five bands, and the sharpening evidence here is thin and mixed: WNBA improves toward the close on an unpaired comparison, while soccer does not improve on either comparison, and is worse by about eleven times as much on its seven paired games.",
   "sections": [
     {
       "id": "question",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "CourtVision's pregame comparisons grade a model against the devigged closing price as reference. This one turns the lens on the reference itself and asks three narrower questions, each answered from one published artifact. First, when more than one source publishes a closing price for the same games, how much do their devigged Brier scores actually differ, and can this site's own data say whether that difference is more than noise. Second, does the closing price show the textbook favorite-longshot pattern -- realized win rates running above the priced probability for heavy favorites and below it for longshots -- and in which sport. Third, does accuracy improve as a price gets closer to the event start, which is the practical justification for treating the close as the reference in those pregame comparisons."
+          "text": "CourtVision's pregame comparisons grade a model against the devigged closing price as reference. This one turns the lens on the reference itself and asks three narrower questions, each answered from one published artifact. First, when more than one source publishes a closing price for the same games, how much do their devigged Brier scores actually differ, and can this site's own data say whether that difference is more than noise. Second, does the closing price show the textbook favorite-longshot pattern -- realized win rates running above the priced probability for heavy favorites and below it for longshots -- and in which sport. Third, does the Brier score improve as a price gets closer to the event start, which is the practical justification for treating the close as the reference in those pregame comparisons."
         },
         {
           "type": "p",
@@ -33,7 +33,7 @@
         {
           "type": "callout",
           "label": "Correction",
-          "text": "2026-12-22: the favorite-longshot pattern was defined backwards in the Question section and is now stated the right way round. The closing reference described here applies to pregame comparisons only, not to the in-game papers. The abstract now says plainly that soccer does not improve toward the close, and the method no longer describes longshots on a scale that starts at 0.50. No number changed."
+          "text": "2026-12-22: the favorite-longshot pattern was defined backwards in the Question section and is now stated the right way round. The closing reference described here applies to pregame comparisons only, not to the in-game papers. The abstract now says plainly that soccer does not improve toward the close, and the method no longer describes longshots on a scale that starts at 0.50. No number changed. 2026-12-30: the title, subtitle and text called a Brier score accuracy; they now call it a score. No number changed."
         }
       ]
     },
@@ -77,7 +77,7 @@
         },
         {
           "type": "p",
-          "text": "Comparing two sources' accuracy is only meaningful when both are scored on the same games -- otherwise a gap could just reflect one source covering an easier slate. bookmaker_accuracy.json already restricts every row to the shared-game subset all compared sources quoted, so Table 1 below is a paired, same-game comparison in that sense. What is missing is a second layer: a confidence interval or a formal test on the gap between two sources' Brier scores. The artifact reports point estimates only, so this paper marks every row in Table 1's distinguishability column 'not published' rather than inferring significance from an eyeballed gap size."
+          "text": "Comparing two sources' Brier scores is only meaningful when both are scored on the same games -- otherwise a gap could just reflect one source covering an easier slate. bookmaker_accuracy.json already restricts every row to the shared-game subset all compared sources quoted, so Table 1 below is a paired, same-game comparison in that sense. What is missing is a second layer: a confidence interval or a formal test on the gap between two sources' Brier scores. The artifact reports point estimates only, so this paper marks every row in Table 1's distinguishability column 'not published' rather than inferring significance from an eyeballed gap size."
         },
         {
           "type": "p",
@@ -86,7 +86,7 @@
         {
           "type": "callout",
           "label": "Definition",
-          "text": "The 'closing reference' in this paper is the last available devigged price before an event starts: a single named source's closing quote in bookmaker_accuracy.json and market_favorite_longshot.json (Pinnacle, or the field literally labeled 'closing line'), or the 0-to-0.5-hour-before-start snapshot labeled 'close' in micro_closing_decay.json. The in-game calibration papers use a different reference, the venue's in-play price on the same tick. It is the most complete price a source publishes because it is the last one taken before the outcome is known -- a statement about timing, not a claim that it is the most accurate snapshot in every sport measured here."
+          "text": "The 'closing reference' in this paper is the last available devigged price before an event starts: a single named source's closing quote in bookmaker_accuracy.json and market_favorite_longshot.json (Pinnacle, or the field literally labeled 'closing line'), or the 0-to-0.5-hour-before-start snapshot labeled 'close' in micro_closing_decay.json. The in-game calibration papers use a different reference, the venue's in-play price on the same tick. It is the most complete price a source publishes because it is the last one taken before the outcome is known -- a statement about timing, not a claim that it is the best-scoring snapshot in every sport measured here."
         }
       ]
     },
@@ -163,7 +163,7 @@
         },
         {
           "type": "p",
-          "text": "The artifact's confounds add that accuracy is not price leadership, and that the devig method shifts absolute Brier levels without changing the ranking."
+          "text": "The artifact's confounds add that scoring well is not price leadership, and that the devig method shifts absolute Brier levels without changing the ranking."
         },
         {
           "type": "p",

@@ -8,7 +8,7 @@
     "26.0 points per 36 minutes over 215 games.",
     "4.6 assists per 36 minutes."
   ],
-  "context_note": "Numbers are per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not a full career; the manifest is descriptive_only, with no adjustment for opponent, teammates, role, or shot difficulty and a career_min_minutes>=800 inclusion floor. A rate says nothing about usage or the quality of the shots taken.",
+  "context_note": "Numbers are per-36-minute rates over a 3-season sample, not per-game and not a full career; nothing is adjusted for opponent, teammates, role, or shot difficulty, and only players with at least 800 minutes are included. A rate says nothing about usage or the quality of the shots taken.",
   "cited": [
     {"path": "webapp/public/data/showcase/atlas_nba_manifest.json", "field": "entries[entity=Kevin Durant].key_numbers.career_fg_pct", "value": 52.3},
     {"path": "webapp/public/data/showcase/atlas_nba_manifest.json", "field": "entries[entity=Kevin Durant].key_numbers.career_fg3_pct", "value": 41.8},

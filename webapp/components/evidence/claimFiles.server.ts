@@ -1,6 +1,6 @@
 // claimFiles.server.ts -- what a file cell of a claim page points at: its receipt chip, and whether
 // the file or command is in this public repository. Split from ClaimPage.tsx. Server-only (node:fs).
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadArtifact, receiptChip, type ReceiptChipProps } from "@/lib/showcase.server";
 
@@ -14,6 +14,14 @@ export function chipForArtifact(cell: string | null): ReceiptChipProps | undefin
   if (!m) return undefined;
   const base = (m[0].split(/[/\\]/).pop() ?? "").replace(/\.json$/, "");
   return receiptChip(loadArtifact(base));
+}
+
+/** Width and height of a staged PNG, read from its header, so the page keeps its place while it loads. */
+export function pngSize(src: string): { width: number; height: number } | undefined {
+  const file = join(process.cwd(), "public", src);
+  if (!src.endsWith(".png") || !existsSync(file)) return undefined;
+  const head = readFileSync(file);
+  return { width: head.readUInt32BE(16), height: head.readUInt32BE(20) };
 }
 
 // True when a reproduce command names a script or test this repository does not hold (the

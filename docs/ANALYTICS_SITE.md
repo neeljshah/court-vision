@@ -83,7 +83,7 @@ following the same loader pattern documented in Section 3.
 | [`webapp/public/data/showcase/`](../webapp/public/data/showcase) | 102 | Raw module output JSON -- one file per analytics module, machine-generated |
 | [`webapp/public/data/insights/`](../webapp/public/data/insights) | 241 | Headline, verdict and caveat text: 59 files for showcase modules and 182 for individual atlas entities (not every module has one) |
 | [`webapp/public/data/papers/`](../webapp/public/data/papers) | 29 | Authored long-form papers with an `evidence[]` array citing showcase/insights artifacts |
-| [`webapp/public/data/ask/`](../webapp/public/data/ask) | 9 | Ask Scout's search corpus and answer index |
+| [`webapp/public/data/ask/`](../webapp/public/data/ask) | 10 | Ask Scout's search corpus and answer index |
 | [`webapp/public/data/audits/`](../webapp/public/data/audits) | 4 | Incident receipts (the in-game join-integrity finding, plus the NBA schedule-fatigue units audit) |
 | [`webapp/public/data/explainers/`](../webapp/public/data/explainers) | 1 | Methodology essays, one JSON file holding all essays |
 | [`webapp/public/data/forecaster/`](../webapp/public/data/forecaster) | 1 | Three-arm in-game record (pregame-only, score-only, combined) for the Forecaster page |

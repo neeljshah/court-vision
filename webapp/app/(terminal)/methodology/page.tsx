@@ -12,7 +12,7 @@ import { HonestBanner } from "@/components/showcase/HonestBanner";
 import { ReproduceBlock } from "@/components/showcase/ReproduceBlock";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
-import { GateStatus, GateStatusLegend, Term, gateStatusesIn, isGateStatus } from "@/components/evidence";
+import { Term } from "@/components/evidence";
 import { AsOfBadge } from "@/components/evidence/AsOfBadge";
 import { PACKET_HREF } from "@/components/evidence/kit";
 import { loadChecks } from "@/components/desk/deskExtras.server";
@@ -20,6 +20,7 @@ import { EntryMeta, MethodList } from "@/components/methodology/MethodEntries";
 import { JOIN_AUDIT_DAY, JoinAudit } from "@/components/methodology/caught";
 import { OnThisPage } from "@/components/home/OnThisPage";
 import { selfCheckSentence } from "@/components/methodology/selfCheck";
+import { SelfCheckBar } from "@/components/methodology/SelfCheckBar";
 import { FIGURES, FIGURES_AS_OF } from "@/lib/figures";
 
 export const metadata: Metadata = pageMeta("/methodology/", {
@@ -29,10 +30,12 @@ export const metadata: Metadata = pageMeta("/methodology/", {
     "one proof command, and a list of what is not claimed.",
 });
 
-// plain: the badge in everyday words, shown before its full meaning.
-const VERIFIED_ROWS: { badge: string; plain: string; tone: string; meaning: string }[] = [
+// name: the badge in two or three plain words. plain: one sentence, shown before the full meaning.
+// badge: the code as the receipts print it, kept in the title and in small print as the lookup key.
+const VERIFIED_ROWS: { badge: string; name: string; plain: string; tone: string; meaning: string }[] = [
   {
     badge: "edge_claimed:false",
+    name: "No claim made",
     plain: "Scored, with no claim against the market.",
     tone: "text-info border-info/50",
     meaning:
@@ -41,6 +44,7 @@ const VERIFIED_ROWS: { badge: string; plain: string; tone: string; meaning: stri
   },
   {
     badge: "descriptive_only",
+    name: "Summary only",
     plain: "A summary of past data.",
     tone: "text-info border-info/50",
     meaning:
@@ -49,6 +53,7 @@ const VERIFIED_ROWS: { badge: string; plain: string; tone: string; meaning: stri
   },
   {
     badge: "MODEL_SHARPER_PROVISIONAL",
+    name: "Model better, provisional",
     plain: "The model scored better, on a small sample.",
     tone: "text-success border-success/50",
     meaning:
@@ -58,6 +63,7 @@ const VERIFIED_ROWS: { badge: string; plain: string; tone: string; meaning: stri
   },
   {
     badge: "MARKET_SHARPER_PROVISIONAL",
+    name: "Market better",
     plain: "The market scored better.",
     tone: "text-danger border-danger/50",
     meaning:
@@ -66,6 +72,7 @@ const VERIFIED_ROWS: { badge: string; plain: string; tone: string; meaning: stri
   },
   {
     badge: "UNDERPOWERED",
+    name: "Cannot tell",
     plain: "Cannot tell: the sample is too small.",
     tone: "text-faint border-border",
     meaning:
@@ -74,6 +81,7 @@ const VERIFIED_ROWS: { badge: string; plain: string; tone: string; meaning: stri
   },
   {
     badge: "VALIDATION_PENDING",
+    name: "Not measured yet",
     plain: "Not measured here yet.",
     tone: "text-stale border-stale/50",
     meaning:
@@ -97,6 +105,7 @@ export default function MethodologyPage() {
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
       <header className="prose-console">
         <p className="microlabel">methodology</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
@@ -125,6 +134,8 @@ export default function MethodologyPage() {
           </ul>
         </div>
       </header>
+      {checks ? <SelfCheckBar checks={checks} /> : null}
+      </div>
 
       <HonestBanner kind="no_edge" />
 
@@ -155,8 +166,8 @@ export default function MethodologyPage() {
           asOf={checks?.asOf ?? undefined}
           stale={!checks}
         />
-        <div className="flex flex-col gap-3 p-4">
-          <p className="prose-console m-0 text-sm leading-relaxed text-muted-foreground">
+        <div className="grid gap-4 p-4 lg:grid-cols-2 lg:items-start">
+          <p className="m-0 text-sm leading-relaxed text-muted-foreground">
             Most showcase modules ship a self-check. One command runs them all, names
             the modules without one, and prints a pass ledger. On the report committed with this build:{" "}
             <span data-testid="self-check" className="font-data font-semibold text-foreground">
@@ -183,8 +194,8 @@ export default function MethodologyPage() {
 
       <Panel>
         <PanelHead title="what 'verified' means" />
-        <div id="verified" className="scroll-mt-20 p-4">
-          <p className="prose-console m-0 mb-4 text-sm leading-relaxed text-muted-foreground">
+        <div id="verified" className="grid scroll-mt-20 gap-4 p-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)] lg:gap-8">
+          <p className="m-0 text-sm leading-relaxed text-muted-foreground">
             Each receipt chip carries one of these badges. Color is meaning: blue is
             a measured result that claims nothing against the market; green is a
             provisional model win; red is a loss shown at full size; amber is pending
@@ -194,35 +205,30 @@ export default function MethodologyPage() {
             {VERIFIED_ROWS.map((r) => (
               <div
                 key={r.badge}
-                className="grid gap-1.5 sm:grid-cols-[minmax(0,220px)_1fr] sm:items-start sm:gap-4"
+                className="grid gap-1.5 sm:grid-cols-[190px_1fr] sm:items-start sm:gap-4"
               >
                 <dt>
-                  {isGateStatus(r.badge) ? (
-                    <GateStatus token={r.badge} />
-                  ) : (
-                    <span
-                      className={`inline-block border px-1.5 py-px font-data text-[11px] ${r.tone}`}
-                    >
-                      {r.badge}
-                    </span>
-                  )}
+                  <span title={r.badge} className={`inline-block whitespace-nowrap border px-1.5 py-px text-xs font-semibold ${r.tone}`}>
+                    {r.name}
+                  </span>
                 </dt>
                 <dd className="m-0 text-sm leading-relaxed text-muted-foreground">
                   <b className="text-foreground">{r.plain}</b> {r.meaning}
+                  <span className="block text-xs text-faint">
+                    Written on receipts as <span className="font-data">{r.badge}</span>
+                  </span>
                 </dd>
               </div>
             ))}
           </dl>
-          <div className="mt-4">
-            <GateStatusLegend tokens={gateStatusesIn(VERIFIED_ROWS.map((r) => r.badge))} />
-          </div>
         </div>
       </Panel>
 
       <Panel className="border-stale/40">
         <PanelHead title="do-not-claim rail" />
-        <div id="do-not-claim" className="scroll-mt-20 p-4">
-          <p className="prose-console m-0 mb-3 text-sm leading-relaxed text-muted-foreground">
+        <div id="do-not-claim" className="grid scroll-mt-20 gap-6 p-4 lg:grid-cols-2">
+          <div>
+          <p className="m-0 mb-3 text-sm leading-relaxed text-muted-foreground">
             These figures were measured, then retracted as artifacts. They are listed
             here so they can never quietly reappear as live results. Each is a
             documented measurement artifact, cited in{" "}
@@ -241,7 +247,9 @@ export default function MethodologyPage() {
               </li>
             ))}
           </ul>
-          <p className="prose-console m-0 mt-4 text-sm leading-relaxed text-muted-foreground">
+          </div>
+          <div>
+          <p className="m-0 text-sm leading-relaxed text-muted-foreground">
             The full record, each withdrawn figure beside the wording that replaces
             it, is the{" "}
             <Link
@@ -252,7 +260,7 @@ export default function MethodologyPage() {
             </Link>
             .
           </p>
-          <p data-entry="retractions" className="prose-console m-0 mt-3 text-sm leading-relaxed text-muted-foreground">
+          <p data-entry="retractions" className="m-0 mt-3 text-sm leading-relaxed text-muted-foreground">
             Each was found by the project&apos;s own audits: a source-level audit showed the
             pregame ROI grader bet the market&apos;s own devigged lean and never read the model, a
             lookahead audit found the Q4 leak, and the in-play figures proved to be an L5-proxy
@@ -266,7 +274,7 @@ export default function MethodologyPage() {
               asOf={<AsOfBadge asOf={FIGURES_AS_OF} />}
             />
           </p>
-          <p data-entry="not-claimed" className="prose-console m-0 mt-3 text-sm leading-relaxed text-muted-foreground">
+          <p data-entry="not-claimed" className="m-0 mt-3 text-sm leading-relaxed text-muted-foreground">
             Nothing on this site claims a dollar edge, ROI, bankroll result, forward track record,
             or execution quality; simulated fill counts are counts, not results.{" "}
             <EntryMeta
@@ -274,6 +282,7 @@ export default function MethodologyPage() {
               asOf={<AsOfBadge asOf={FIGURES.paper_desk_fill_counts.as_of} />}
             />
           </p>
+          </div>
         </div>
       </Panel>
     </div>

@@ -145,8 +145,8 @@ export default function GraveyardPage() {
 
       <Panel>
         <PanelHead title="ideas tested, by sport and result" asOf={honesty?.generated_at ?? null} right={<ReceiptChip {...honestyChip} />} />
-        <div role="region" aria-label="Nulls by sport" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-          <table className="w-full border-collapse text-sm">
+        <div role="region" aria-label="Nulls by sport" tabIndex={0} className="relative overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <table className="rows-stack w-full border-collapse text-sm">
             <thead>
               <tr className="border-b border-border text-left">
                 <Th label="Sport" raw="sport" right={false} />
@@ -162,12 +162,12 @@ export default function GraveyardPage() {
               {(honesty?.sports ?? []).map((s) => (
                 <tr key={s.sport} className="border-b border-border hover:bg-surface-2">
                   <td className="px-3 py-1.5 font-data" title={s.sport}>{sportName(s.sport)}</td>
-                  <td className="px-3 py-1.5 text-right"><Num>{s.total}</Num></td>
-                  <td className="px-3 py-1.5 text-right text-up"><Num>{s.confirmed}</Num></td>
-                  <td className="px-3 py-1.5 text-right text-down"><Num>{s.null}</Num></td>
-                  <td className="px-3 py-1.5 text-right text-faint"><Num>{s.not_testable}</Num></td>
-                  <td className="px-3 py-1.5 text-right text-danger"><Num>{s.failed_replication}</Num></td>
-                  <td className="px-3 py-1.5 text-right text-faint"><Num>{s.other}</Num></td>
+                  <td data-label="Ideas tested" className="px-3 py-1.5 text-right"><Num>{s.total}</Num></td>
+                  <td data-label="Held up in its own test" className="px-3 py-1.5 text-right text-up"><Num>{s.confirmed}</Num></td>
+                  <td data-label="No effect found" className="px-3 py-1.5 text-right text-down"><Num>{s.null}</Num></td>
+                  <td data-label="Could not be tested" className="px-3 py-1.5 text-right text-faint"><Num>{s.not_testable}</Num></td>
+                  <td data-label="Did not hold up when re-run" className="px-3 py-1.5 text-right text-danger"><Num>{s.failed_replication}</Num></td>
+                  <td data-label="Other (provisional or partial)" className="px-3 py-1.5 text-right text-faint"><Num>{s.other}</Num></td>
                 </tr>
               ))}
             </tbody>
@@ -251,8 +251,8 @@ export default function GraveyardPage() {
       {survival?.by_sport && (
         <Panel>
           <PanelHead title="share that held up, by sport" />
-          <div role="region" aria-label="Survival rate by sport" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-            <table className="w-full border-collapse text-sm">
+          <div role="region" aria-label="Survival rate by sport" tabIndex={0} className="relative overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <table className="rows-stack w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-border text-left">
                   <Th label="Sport" raw="sport" right={false} />
@@ -266,10 +266,10 @@ export default function GraveyardPage() {
                 {mergeSports(survival.by_sport).map(([sport, s]) => (
                   <tr key={sport} className="border-b border-border hover:bg-surface-2">
                     <td className="px-3 py-1.5 font-data">{sport}</td>
-                    <td className="px-3 py-1.5 text-right"><Num>{s.n}</Num></td>
-                    <td className="px-3 py-1.5 text-right"><Num>{s.n_testable}</Num></td>
-                    <td className="px-3 py-1.5 text-right text-up"><Num>{s.n_confirmed}</Num></td>
-                    <td className="px-3 py-1.5 text-right"><Num>{(s.survival_rate * 100).toFixed(1)}%</Num></td>
+                    <td data-label="Ideas" className="px-3 py-1.5 text-right"><Num>{s.n}</Num></td>
+                    <td data-label="Could be tested" className="px-3 py-1.5 text-right"><Num>{s.n_testable}</Num></td>
+                    <td data-label="Held up in its own test" className="px-3 py-1.5 text-right text-up"><Num>{s.n_confirmed}</Num></td>
+                    <td data-label="Share that held up" className="px-3 py-1.5 text-right"><Num>{(s.survival_rate * 100).toFixed(1)}%</Num></td>
                   </tr>
                 ))}
               </tbody>

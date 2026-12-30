@@ -5,6 +5,7 @@
 import { loadDesk, refusalsFor, fmt } from "@/lib/desk.server";
 import { DeskShell, NotAvailable, Section, T } from "@/components/desk/DeskShell";
 import { RecorderMissing } from "@/components/desk/RecorderMissing";
+import { inWords } from "@/components/desk/deskWords";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 
@@ -77,7 +78,7 @@ export default function DeskIngamePage() {
                 v.markout_through["300"] ? `${fmt(v.markout_through["300"].mean_prob_points)} (${v.markout_through["300"].n})` : "-",
                 v.verdict ?? "-"])} />
             <p className="px-3 py-2 text-[12px] text-faint">
-              Markouts in probability points per contract (through-fills). Receipt reason: {ig.reason ?? "-"};
+              Markouts in probability points per contract (through-fills). Receipt reason: {ig.reason ? inWords(ig.reason) : "-"};
               incomplete tickers {ig.incomplete_tickers}; unpaired games {ig.unpaired_games ?? "-"}.
             </p>
           </>
@@ -87,7 +88,7 @@ export default function DeskIngamePage() {
       <Section title="Refusal reasons" asOf={ig?.date} source={src}>
         {ig ? (
           <T head={["reason", "count"]}
-            rows={[...Object.entries(ig.refusals), ...Object.entries(ig.section_refusals)].map(([k, v]) => [k, v])} />
+            rows={[...Object.entries(ig.refusals), ...Object.entries(ig.section_refusals)].map(([k, v]) => [inWords(k), v])} />
         ) : <NotAvailable refusals={refusalsFor(desk, "ingame")} />}
       </Section>
 

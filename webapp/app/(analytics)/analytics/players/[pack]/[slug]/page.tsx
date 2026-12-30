@@ -13,6 +13,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Comparables } from "@/components/analytics/Comparables";
 import { EntityMeasurements } from "@/components/analytics/entities/EntityMeasurements";
+import { profileGuide } from "@/components/analytics/entities/packGuides";
+import { ProfileStanding } from "@/components/analytics/entities/ProfileStanding";
 import { JoinedFindings } from "@/components/analytics/JoinedFindings";
 import { Receipt, type ReceiptData } from "@/components/analytics/Receipt";
 import { ScoutNote, type ScoutEnvelope } from "@/components/analytics/ScoutNote";
@@ -25,6 +27,7 @@ import { nbaSimilarityWithoutThrees } from "@/lib/analytics/nbaSimilarity";
 import { entityObservationContext } from "@/lib/analytics/entityObservationContext";
 import { packComparables, packJoins, packPercentiles } from "@/lib/analytics/showcaseData";
 import { entityMeta } from "@/lib/seo/families";
+import "../../players.css";
 
 type KN = Record<string, unknown>;
 type Entry = { entity: string; card_path: string; key_numbers: KN; floors?: string; as_of?: string; card_type?: string };
@@ -74,10 +77,8 @@ function readInsight(pack: string, slug: string): Insight | null {
   try { return JSON.parse(readFileSync(join(INSIGHTS, pack, `${slug}.json`), "utf-8")) as Insight; }
   catch { return null; }
 }
-// "Where this appears" links render module titles from the SAME manifest Browse
-// uses, so they read as titles ("Player Metric Landscape") not raw lowercased slugs
-// ("player metric landscape", which looked like leftover debug text). Built once per
-// build; Title-Case fallback if an id is ever missing from the manifest.
+// Module titles come from the manifest Browse uses. Read once per build; Title-Case
+// fallback if an id is missing there.
 let _modTitles: Record<string, string> | null = null;
 function moduleTitle(id: string): string {
   if (!_modTitles) {
@@ -113,11 +114,7 @@ function fmt(v: unknown): string {
   if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(parseFloat(v.toFixed(3)));
   return String(v);
 }
-// Rate/percent cells read as a set (fg% next to 3p% next to ft%), so a whole
-// number stripped to "31" looks like a typo beside "42.5". Pad integer-valued
-// pct/per36 cells to one decimal -- lossless (never rounds; fractional values
-// keep their own precision, e.g. mlb 10.28 stays "10.28").
-function nameFor(entry: Entry): string {
+function nameFor(entry: Pick<Entry, "entity" | "key_numbers">): string {
   const full = entry.key_numbers.team_full_name;
   if (typeof full === "string" && full) return full;
   return entry.entity.replace(/^(pitch_type|team):/, "$1 ").replace(/_/g, " ");
@@ -214,6 +211,7 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
   // that phrase-resolve), never templated strings that dead-end. Empty for the thin
   // cards -> ScoutQuestions renders nothing.
   const questions = corpusQuestions(params.pack, params.slug);
+  const guide = profileGuide(params.pack, manifest.entries, entry);
 
   return (
     <div className="wrap" style={{ paddingBottom: 8 }}>
@@ -260,6 +258,7 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
             </section>
           ) : null}
 
+          <ProfileStanding pack={params.pack} slug={params.slug} name={name} guide={guide} profiles={profiles} nameFor={nameFor} />
           {joinItems.length && joinPack ? <JoinedFindings
             pack={params.pack} items={joinItems} coverage={joinPack.coverage} profile={entry}
             profilesWithFindings={params.pack === "nba_players"
@@ -273,14 +272,13 @@ export default function EntityPage({ params }: { params: { pack: string; slug: s
             similar={cmpPack.entities[params.slug].similar} antipode={cmpPack.entities[params.slug].antipode} /> : null}
           {entry.floors ? (
             <div style={box}>
-              <h2 className="serif" style={{ fontWeight: 500, fontSize: 20, marginBottom: 10 }}>Floors</h2>
-              <div className="mono" style={{ fontSize: 12, color: "var(--ink-3)", lineHeight: 1.55, wordBreak: "break-word" }}>{entry.floors}</div>
+              <h2 className="serif" style={{ fontWeight: 500, fontSize: 20, marginBottom: 10 }}>What the card measures</h2>
+              {guide ? <p style={{ fontSize: 14, color: "var(--ink-2)", lineHeight: 1.55, marginBottom: 10 }}>{guide.measures} <strong>Smallest sample:</strong> {guide.floor}</p> : null}
+              <div className="mono" style={{ fontSize: 12, color: "var(--ink-3)", lineHeight: 1.55, wordBreak: "break-word" }}>Rule in the source file: {entry.floors}</div>
             </div>
           ) : null}
           <div style={box}>
-            {/* Pack-scoped, not entity-specific: pack.related is a fixed list shared
-                by every entity in the pack. "Related analytics" reads honestly;
-                "Where this appears" over-promised per-entity placement. */}
+            {/* pack.related is one fixed list for the whole pack, not placement of this entity. */}
             <h2 className="serif" style={{ fontWeight: 500, fontSize: 20, marginBottom: 8 }}>Related analytics</h2>
             {pack.related.map((id) => (
               <Link key={id} href={`/analytics/m/${id}`} style={{ display: "block", padding: "9px 0", borderBottom: "1px solid var(--rule)", fontSize: 14 }}>

@@ -11,5 +11,5 @@ it("prints the published in-play ticks, draw baseline and after-repair figures",
   expect(soccer).toHaveTextContent("9,003 ticks");
   expect(soccer).toHaveTextContent("0.1846 (constant 50%, before repair");
   expect(container.querySelector("#soccer-join-note")).toHaveTextContent("On the 27 games kept by the repair, the Brier scores are 0.3325 for the model and 0.1952 for the market");
-  expect(container.querySelector("#ingame-join-caveat")).toHaveTextContent("The sections below use the 178-game revision (0.1668 and 0.1510)");
+  expect(container.querySelector("#ingame-join-caveat")).toHaveTextContent("The other in-play sections use the 178-game revision (0.1668 and 0.1510)");
 });

@@ -37,8 +37,9 @@ the data could not separate the two, not that they were shown to be equal. See
 
 The NBA holdout is 372 games. The gap to the closing price is +0.0069 Brier, with a 95% interval of -0.0038
 to +0.0175, and the smallest gap this sample would reliably detect is 0.0152. MLB (13,992 games) and soccer
-(7,558 matches) are large enough, and both trail. See
-[the recompute](evidence/pregame/DM_RECOMPUTE_2026-09-24.md).
+(7,558 matches) are large enough, and both trail. Tennis trails too, by 0.0149 over 7,374 men's (ATP) matches; no
+interval was computed for it. See [the recompute](evidence/pregame/DM_RECOMPUTE_2026-09-24.md) and
+[the tennis row](MARKET_EFFICIENCY_PROOF.md).
 
 ### 6. Which games and which closing price?
 
@@ -121,7 +122,7 @@ It needs marks made by people on a match I did not tune on. See
 It is a forward series started on 2026-10-06: games are named before they start, then scored against the
 market's mid price. Paper only. Through 2026-10-22 every scoreboard cell was under its 30-game floor and 0 of
 61 judged games passed the data checks, because of gaps such as laptop downtime, scorer time limits and
-recorder outages. See
+recorder outages. See [the record day by day](PAPER_DESK_RECORD.md) and
 [packet section 5](JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23).
 
 ### 15. What would you do next?

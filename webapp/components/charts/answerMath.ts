@@ -6,12 +6,14 @@ export const sportName = (id: string): string => SPORT[id] ?? id.replace(/_/g, "
 /** The same name inside a sentence: "international soccer", but still "MLB". */
 export const sportInText = (id: string): string => (id === "soccer_intl" ? "international soccer" : sportName(id));
 
-/** One-line key for the bucket codes that the published files, and so the tables, use. */
-export const BUCKET_KEY = "How to read the labels: early(inn1-3) is innings 1 to 3; 45-60 is match minutes 45 to 60; .4-.6 is a forecast between 40% and 60%.";
+/** One line above the grids and tables that are split by phase and by forecast. */
+export const BUCKET_KEY = "A row is a phase of the game. A column is a range of the forecast probability, such as 40% to 60%. The published files use short codes for both; the code shows when you point at a label.";
 
-/** "mid(inn4-6)" -> "innings 4-6"; "late(inn7+)" -> "innings 7 and later"; "45-60" -> "minutes 45-60". */
+/** "mid(inn4-6)" -> "innings 4-6"; "late(inn7+)" -> "innings 7 and later"; "45-60" -> "minutes 45-60".
+ *  A code with neither innings nor minutes in it comes back unchanged. */
 export function phaseName(code: string): string {
   const inning = code.match(/\(inn(.+)\)$/);
+  if (!inning && !/^\d/.test(code)) return code;
   const span = (inning ? inning[1] : code).replace(/^(\d+)\+$/, "$1 and later");
   return `${inning ? "innings" : "minutes"} ${span}`;
 }
@@ -21,6 +23,9 @@ export function bandName(code: string): string {
   const [lo, hi] = code.split("-").map((part) => Math.round(Number(part) * 100));
   return Number.isFinite(lo) && Number.isFinite(hi) ? `${lo}% to ${hi}%` : code;
 }
+
+/** phaseName with a capital, for a table cell. */
+export const phaseLabel = (code: string): string => phaseName(code).replace(/^[a-z]/, (letter) => letter.toUpperCase());
 
 export const pct = (value: number, digits = 1): string => `${(value * 100).toFixed(digits)}%`;
 export const count = (value: number | null | undefined): string => value == null ? "not published" : value.toLocaleString("en-US");

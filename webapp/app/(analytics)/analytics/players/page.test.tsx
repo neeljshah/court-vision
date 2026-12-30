@@ -35,7 +35,7 @@ describe("EntitiesIndexPage", () => {
     const search = screen.getByRole("searchbox", { name: "Filter entities by name" });
     const checkpoints = screen.getByRole("heading", { name: "Calibration checkpoints" }).closest("section") as HTMLElement;
     const bands = screen.getByRole("heading", { name: "Probability-band calibration" }).closest("section") as HTMLElement;
-    const jokicRow = screen.getByRole("link", { name: /^Nikola Jokic$/i }).closest("tr") as HTMLElement;
+    const jokicRow = screen.getAllByRole("link", { name: /^Nikola Jokic$/i }).map((link) => link.closest("tr")).find(Boolean) as HTMLElement;
     const bandRow = bands.querySelector("tr[data-name]") as HTMLElement;
 
     fireEvent.input(search, { target: { value: "jokic" } });
@@ -83,7 +83,7 @@ describe("EntitiesIndexPage", () => {
 
   it("keeps the sign and size of a value that rounds to zero", () => {
     render(<EntitiesIndexPage />);
-    expect(screen.getByRole("link", { name: /^Tomas Berdych/ }).closest("tr")).toHaveTextContent("-0.0003");
+    expect(screen.getByRole("link", { name: /^Tomas Berdych/ }).closest("tr")).toHaveTextContent("-0.03 pp");
   });
 
   it("points each filtered pack at its first matching table and counts all matching rows", () => {
@@ -207,4 +207,13 @@ describe("EntitiesIndexPage", () => {
       expect(within(row).getByText(value)).toBeInTheDocument();
     }
   });
+});
+
+it("shows both clean-sheet rates in the soccer table and offers every group of notes at once", () => {
+  render(<EntitiesIndexPage />);
+  const soccer = within(screen.getByRole("heading", { name: "Soccer teams" }).closest("section") as HTMLElement);
+  for (const name of ["Clean-sheet rate, prior 10 overall", "Clean-sheet rate, same season"]) expect(soccer.getByRole("columnheader", { name })).toBeInTheDocument();
+  const row = within(soccer.getByRole("row", { name: /^Juventus/ })).getAllByRole("cell").map((cell) => cell.textContent);
+  expect(row.slice(-2)).toEqual(["70.0%", "43.2%"]);
+  expect(screen.getByRole("checkbox", { name: /Show all 65 at once/ })).not.toBeChecked();
 });

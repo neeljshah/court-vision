@@ -21,7 +21,7 @@ import { ReceiptChip } from "@/components/showcase/ReceiptChip";
 import type { ClaimPageProps } from "@/lib/evidence.server";
 import { claimBrief } from "@/lib/claimBrief.server";
 import { ADDRESSED_TO_HIRERS, restOfDocument } from "./claimDocument.server";
-import { chipForArtifact, isPrivateArtifact, needsPrivateEngine } from "./claimFiles.server";
+import { chipForArtifact, isPrivateArtifact, needsPrivateEngine, pngSize } from "./claimFiles.server";
 import { claimChart } from "./claimCharts.server";
 import { BarRows } from "./BarRows";
 import { Contents } from "./Contents";
@@ -208,6 +208,7 @@ export function ClaimPage(props: ClaimPageProps) {
           key={i}
           src={f.src}
           alt={f.alt}
+          size={pngSize(f.src)}
           caption={f.caption || undefined}
         />
       ))}

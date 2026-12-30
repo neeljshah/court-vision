@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { linePath, linear, type Pt } from "@/components/analytics/charts/scale";
+import { Fold } from "@/components/charts/PageDepth";
+import { useNarrow } from "@/components/charts/useNarrow";
 import { SERIES_VAR } from "@/lib/palette";
 import type { ReliabilityBin, ReliabilitySeries, ReliabilitySide } from "@/lib/analytics/calibrationReliability";
 
@@ -12,8 +14,10 @@ const labels: Record<ReliabilitySide, string> = { model: "Model", market: "Marke
 // Validated palette (PALETTE_2026-10-20.md): model = slot 1, market = slot 2, both themes.
 const colors: Record<ReliabilitySide, string> = { model: SERIES_VAR.model, market: SERIES_VAR.market };
 const PAD = { left: 48, right: 18, top: 24, bottom: 44 };
-/** Height of one count strip under the plot: heading, bars, ticks and games per bin. */
+/** Height of one count strip under the plot: heading, bars, ticks and games per bin. On a phone the
+ *  two counts stand upright, because a bin is only 23px wide there. */
 const STRIP = 78;
+const STRIP_NARROW = 98;
 const TICKS = [0, 0.25, 0.5, 0.75, 1];
 
 function sportLabel(sport: string): string {
@@ -109,10 +113,12 @@ export function CalibrationReliability({ series }: { series: ReliabilitySeries[]
   const corpus = selected[0]?.meta;
   const allN = selected.flatMap(item => item.bins.map(bin => bin.n).filter((n): n is number => n !== null));
   const maxN = Math.max(...allN, 1);
-  const width = 620;
-  const plot = 500;
+  const narrow = useNarrow();
+  const width = narrow ? 300 : 620;
+  const plot = narrow ? 234 : 500;
+  const strip = narrow ? STRIP_NARROW : STRIP;
   const axisEnd = PAD.top + PAD.bottom + plot;
-  const height = axisEnd + 14 + selected.length * STRIP;
+  const height = axisEnd + 14 + selected.length * strip;
   const sx = linear(0, 1, PAD.left, PAD.left + plot);
   const sy = linear(0, 1, PAD.top + plot, PAD.top);
   const radius = (n: number | null) => 3 + 5 * Math.sqrt((n || 0) / maxN);
@@ -126,9 +132,10 @@ export function CalibrationReliability({ series }: { series: ReliabilitySeries[]
       <div className="cr-toggle cr-view" role="group" aria-label="Chart or table view">{(["chart", "table"] as const).map(v => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v === "chart" ? "Chart" : "Show as table"}</button>)}</div>
     </div>
     {corpus && <p className="cr-corpus"><strong>{sportLabel(sport)}:</strong> {count(corpus.nRows)} ticks from {count(corpus.nGames)} games; ticks are not independent games.{corpus.lowPower ? " This corpus is flagged low power." : ""}</p>}
-    <div className="cr-legend"><span><i className="cr-diagonal" />Perfect calibration</span>{selected.map(item => <span key={item.side}><i style={{ background: colors[item.side] }} />{labels[item.side]}</span>)}<span><i className="cr-hollow" />Low-n bin</span></div>
-    {view === "chart" && <div className="cr-chart-wrap" role="region" aria-label="Reliability diagram (scrollable)" tabIndex={0}>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${sportLabel(sport)} reliability diagram: predicted probability vs observed frequency. ${binValues(selected)}.`} data-testid="reliability-diagram">
+    <div className="cr-legend"><span><i className="cr-diagonal" />Forecast equals outcome</span>{selected.map(item => <span key={item.side}><i style={{ background: colors[item.side] }} />{labels[item.side]}</span>)}<span><i className="cr-hollow" />Low-n bin</span></div>
+    <div className={view === "chart" ? "cr-main" : undefined}>
+    {view === "chart" && <div className="cr-chart-wrap" role="region" aria-label="Reliability diagram" tabIndex={0}>
+      <svg data-narrow={narrow || undefined} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${sportLabel(sport)} reliability diagram: predicted probability vs observed frequency. ${binValues(selected)}.`} data-testid="reliability-diagram">
         <line x1={PAD.left} x2={PAD.left + plot} y1={PAD.top + plot} y2={PAD.top} className="cr-reference" />
         {TICKS.map(tick => <g key={tick}>
           <line x1={sx(tick)} x2={sx(tick)} y1={PAD.top} y2={PAD.top + plot} className="cr-grid" />
@@ -142,7 +149,7 @@ export function CalibrationReliability({ series }: { series: ReliabilitySeries[]
           const points: Pt[] = item.bins.filter(validPoint).map(bin => ({ x: bin.meanP, y: bin.meanY }));
           return <g key={item.side} className={`cr-series cr-${item.side}`}>
             <path d={linePath(points, sx, sy)} fill="none" stroke={colors[item.side]} strokeWidth="2" strokeDasharray={item.side === "market" ? "6 3" : undefined} />
-            {points.length > 0 && <text className="cr-direct" x={sx(points[points.length - 1].x) + 8} y={sy(points[points.length - 1].y) + (item.side === "market" ? 14 : -6)}>{labels[item.side]}</text>}
+            {points.length > 0 && !narrow && <text className="cr-direct" x={sx(points[points.length - 1].x) + 8} y={sy(points[points.length - 1].y) + (item.side === "market" ? 14 : -6)}>{labels[item.side]}</text>}
             {item.bins.filter(validPoint).map((bin, index) => {
               const [low, high] = bin.meanYCi;
               const hasCi = low !== null && high !== null;
@@ -155,15 +162,17 @@ export function CalibrationReliability({ series }: { series: ReliabilitySeries[]
           </g>;
         })}
         {selected.map((item, row) => {
-          const top = axisEnd + 14 + row * STRIP;
+          const top = axisEnd + 14 + row * strip;
           return <g key={`count-${item.side}`} data-testid={`bin-counts-${item.side}`}>
-            <text className="cr-count-head" x={PAD.left} y={top + 6}>{labels[item.side]}: ticks (bar and first number) and games (second number) in each bin</text>
+            <text className="cr-count-head" x={PAD.left} y={top + 6}>{narrow ? `${labels[item.side]}: ticks (bar, left), games (right)` : `${labels[item.side]}: ticks (bar and first number) and games (second number) in each bin`}</text>
             {item.bins.filter(bin => bin.binLo !== null && bin.binHi !== null).map(bin => {
               const left = sx(bin.binLo!), right = sx(bin.binHi!), tall = 24 * (bin.n || 0) / maxN;
               return <g key={bin.binLo}>
                 <rect x={left + 3} y={top + 38 - tall} width={Math.max(right - left - 6, 1)} height={tall} fill={colors[item.side]} opacity=".75" />
-                <text className="cr-count" x={(left + right) / 2} y={top + 50} textAnchor="middle">{count(bin.n)}</text>
-                <text className="cr-count" x={(left + right) / 2} y={top + 62} textAnchor="middle">{bin.nGames === null ? "" : count(bin.nGames)}</text>
+                {[count(bin.n), bin.nGames === null ? "" : count(bin.nGames)].map((text, line) => {
+                  const x = (left + right) / 2 + (narrow ? (line ? 10 : -1) : 0), y = top + (narrow ? 43 : 50 + 12 * line);
+                  return <text key={line} className="cr-count" x={x} y={y} textAnchor={narrow ? "end" : "middle"} transform={narrow ? `rotate(-90 ${x} ${y})` : undefined}>{text}</text>;
+                })}
               </g>;
             })}
           </g>;
@@ -182,9 +191,12 @@ export function CalibrationReliability({ series }: { series: ReliabilitySeries[]
         </article>;
       })}
     </div>
+    </div>
+    <Fold summary={`Every bin as a table, with an Inspect button for each (${sportLabel(sport)})`} open={view === "table"}>
     <div className="cr-table-wrap" role="region" aria-label="Reliability bins" data-scroll-region tabIndex={0}>
       <table className="cr-table"><caption>Published reliability bins for {sportLabel(sport)}</caption><thead><tr><th scope="col">Series</th><th scope="col">Bin range</th><th scope="col">Mean forecast</th><th scope="col">Observed</th><th scope="col">Gap (pp)</th><th scope="col">Gap CI (pp)</th><th scope="col">n ticks</th><th scope="col">n games</th><th scope="col">Low n</th><th scope="col">Inspect</th></tr></thead><tbody>{selected.flatMap(item => item.bins.map((bin, index) => <tr key={`${item.side}-${index}`}><td><span className={`cr-series-key cr-${item.side}`} />{labels[item.side]}</td><td>{percent(bin.binLo, 0)} to {percent(bin.binHi, 0)}</td><td>{percent(bin.meanP)}</td><td>{percent(bin.meanY)}</td><td>{percentagePoints(bin.gap)}</td><td>{gapInterval(bin.gapCi)}</td><td>{count(bin.n)}</td><td>{count(bin.nGames)}</td><td>{bin.lowN ? "Below floor" : "No"}</td><td><button type="button" className="cr-inspect" aria-pressed={matchesBinRange(bin, binRange)} aria-label={`Inspect bin, ${labels[item.side]} ${percent(bin.binLo, 0)} to ${percent(bin.binHi, 0)}`} onClick={() => { setBinRange({ lo: bin.binLo ?? 0, hi: bin.binHi ?? 0 }); document.querySelector(".cr-worked-examples")?.scrollIntoView?.({ block: "nearest" }); }}>Inspect bin</button></td></tr>))}</tbody></table>
     </div>
+    </Fold>
   </section>;
 }
 

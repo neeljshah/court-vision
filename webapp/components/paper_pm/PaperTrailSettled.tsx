@@ -17,13 +17,13 @@
 // OpenPositions.tsx to avoid duplicating that render logic.
 
 import { useMemo } from "react";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import "@/components/depth/rows.css";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { EMPTY_CELL, tierBadgeClass } from "@/lib/tokens";
 import { Badge, Unavailable } from "@/components/p6/Primitives";
 import { ClvInline } from "./ClvInline";
-import { describeBetShort } from "@/lib/betdesc"; import { FillLink } from "./FillLink";
+import { describeBetShort } from "@/lib/betdesc"; import { FillLink } from "./FillLink"; import { paperWords } from "./paperWords";
 import { TallyTile, deriveSettledTally } from "./settledTallyHelpers";
 import { OpenPositions } from "./OpenPositions";
 import type { PaperTrailRow } from "@/lib/p5api";
@@ -100,15 +100,15 @@ function SettledTableRow({ row, cols }: { row: PaperTrailRow; cols: SettledCols 
           </span>
         ) : null}
       </td>
-      <td className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground">
-        {row.market_type || EMPTY_CELL}
+      <td data-label="Market" className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground">
+        {row.market_type ? paperWords(row.market_type) : EMPTY_CELL}
       </td>
-      <td className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground">
+      <td data-label="Side" className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground">
         {row.prop_side
           ? `${row.prop_side}${row.line != null ? ` ${row.line}` : ""}`
           : describeBetShort(row)}
       </td>
-      {cols.tier && <td className="px-2 py-1.5">
+      {cols.tier && <td data-label="Tier" className="px-2 py-1.5">
         {row.tier ? (
           <span
             className={cn(
@@ -122,33 +122,28 @@ function SettledTableRow({ row, cols }: { row: PaperTrailRow; cols: SettledCols 
           <span className="text-faint">{EMPTY_CELL}</span>
         )}
       </td>}
-      {cols.prob && <td className="px-2 py-1.5 text-right font-mono tabular-nums text-foreground">
+      {cols.prob && <td data-label="Model P" className="px-2 py-1.5 text-right font-mono tabular-nums text-foreground">
         {fmtProb(row.model_prob)}
       </td>}
-      <td className="px-2 py-1.5 text-right font-mono tabular-nums text-foreground">
+      <td data-label="Entry (decimal odds)" className="px-2 py-1.5 text-right font-mono tabular-nums text-foreground">
         {fmtDec(row.taken_decimal)}
       </td>
-      <td
-        className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground"
-        data-testid="taken-book-cell"
-      >
+      <td data-label="Book" className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground" data-testid="taken-book-cell">
         {row.taken_book || EMPTY_CELL}
       </td>
-      {cols.clv && <td className="px-2 py-1.5 text-right">
+      {cols.clv && <td data-label="CLV" className="px-2 py-1.5 text-right">
         <ClvInline row={row} />
       </td>}
-      <td
-        className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground"
-        data-testid="clv-status-cell"
-      >
-        {row.clv_status ?? EMPTY_CELL}
+      <td data-label="CLV status" className="px-2 py-1.5 font-mono text-[12px] text-muted-foreground"
+        data-testid="clv-status-cell" title={row.clv_status ?? undefined}>
+        {row.clv_status ? paperWords(row.clv_status) : EMPTY_CELL}
       </td>
-      <td className="px-2 py-1.5">
+      <td data-label="Result" className="px-2 py-1.5">
         <Badge tone={RESULT_TONE[res]}>
           <span data-testid="result-label">{res}</span>
         </Badge>
       </td>
-      <td className="px-2 py-1.5 text-right font-mono tabular-nums text-foreground">
+      <td data-label="Units" className="px-2 py-1.5 text-right font-mono tabular-nums text-foreground">
         {fmtUnits(row.stake_units)}
       </td>
     </tr>
@@ -250,9 +245,9 @@ export function PaperTrailSettled({
             {tallyOverride?.nOpen ?? tally.nOpen} open.
           </p>
         )}
-        <ScrollArea aria-label="Settled paper book, scrollable" className="h-[480px] w-full rounded-lg border border-border">
+        <div role="region" aria-label="Settled paper book, scrollable" tabIndex={0} className="relative w-full overflow-x-auto rounded-lg border border-border">
           <table
-            className="min-w-full text-left"
+            className="rows-stack min-w-full text-left"
             aria-label="Settled paper book"
             data-testid="settled-records-table"
           >
@@ -260,7 +255,7 @@ export function PaperTrailSettled({
               Settled paper book -- units and probability only, no dollar amounts.
               All trades are paper-only (executed=false).
             </caption>
-            <thead className="sticky top-0 z-10 bg-bg-panel text-[12px] uppercase tracking-wide text-muted-foreground">
+            <thead className="bg-bg-panel text-[12px] uppercase tracking-wide text-muted-foreground">
               <tr className="border-b border-border">
                 <th scope="col" className="px-2 py-2">Matchup</th>
                 <th scope="col" className="px-2 py-2">Market</th>
@@ -281,7 +276,7 @@ export function PaperTrailSettled({
               ))}
             </tbody>
           </table>
-        </ScrollArea>
+        </div>
         </>
       )}
 

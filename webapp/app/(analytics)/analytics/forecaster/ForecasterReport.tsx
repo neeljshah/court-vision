@@ -13,8 +13,6 @@ const sec: CSSProperties = { marginTop: 56 };
 const eye: CSSProperties = { color: "var(--ink-3)", fontSize: 11, fontWeight: 700, letterSpacing: "0.13em", marginBottom: 10, textTransform: "uppercase" };
 const h2: CSSProperties = { color: "var(--ink)", fontFamily: "var(--font-display)", fontSize: 32, fontWeight: 500, letterSpacing: "-0.01em" };
 const lede: CSSProperties = { color: "var(--ink-2)", fontSize: 16, lineHeight: 1.62, marginTop: 12, maxWidth: "62ch" };
-const th: CSSProperties = { borderBottom: "1px solid var(--rule-strong)", color: "var(--ink-3)", fontSize: 11, letterSpacing: "0.06em", padding: "8px 12px", textAlign: "left", textTransform: "uppercase", whiteSpace: "nowrap" };
-const td: CSSProperties = { borderBottom: "1px solid var(--rule)", color: "var(--ink-2)", fontSize: 13.5, fontVariantNumeric: "tabular-nums", padding: "9px 12px", whiteSpace: "nowrap" };
 
 function display(value: number | string | null | undefined, digits = 3): string {
   if (typeof value === "number") return value.toFixed(digits);
@@ -42,7 +40,7 @@ function ArmComparison({ arm, index }: { arm: ForecasterArm; index: number }) {
         Static Brier {display(arm.static_brier)}; score-only Brier {display(arm.score_only_brier)}; combined Brier {display(arm.combined_brier)}.
       </p>
       <p className="mono" style={{ color: "var(--ink-3)", fontSize: 11.5, marginTop: 10 }}>
-        n={display(arm.n, 0)} / observed {display(arm.observed_on, 0)}
+        {arm.n === null || arm.n === undefined ? "Number of games not published" : `${count(arm.n)} games`}; {arm.observed_on ? `observed ${arm.observed_on}` : "date not published"}
       </p>
       <ReceiptLink path={`arms/${index}`} />
     </article>
@@ -54,7 +52,7 @@ export function ForecasterReport({ data, rerun = [] }: { data: ForecasterArms; r
     <div className="wrap" style={{ paddingBottom: 48, paddingTop: 56 }}>
       <header>
         <div style={eye}>In-game forecast</div>
-        <h1 className="serif" style={{ color: "var(--ink)", fontSize: "clamp(2.6rem,5.5vw,4rem)", fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1.05 }}>
+        <h1 className="serif" style={{ color: "var(--ink)", fontSize: "clamp(2rem, 4vw, 2.75rem)", fontWeight: 500, letterSpacing: "-0.015em", lineHeight: 1.1 }}>
           In-game forecasts, measured against our own pregame forecast.
         </h1>
       </header>
@@ -121,10 +119,10 @@ export function ForecasterReport({ data, rerun = [] }: { data: ForecasterArms; r
       <section style={sec}>
         <div style={eye}>First published figures, not reproduced exactly</div>
         <h2 id="split-h" style={h2}>Where the improvement comes from</h2>
-        <div aria-label="In-game conditioning measurements" data-scroll-region tabIndex={0} role="region" style={{ marginTop: 20, overflowX: "auto" }}>
-          <table style={{ borderCollapse: "collapse", minWidth: 720, width: "100%" }}>
-            <thead><tr><th scope="col" style={th}>Sport</th><th scope="col" style={th}>Static</th><th scope="col" style={th}>Score-only</th><th scope="col" style={th}>Combined</th><th scope="col" style={th}>From the score alone</th><th scope="col" style={th}>Added by the rating</th><th scope="col" style={th}>Receipt</th></tr></thead>
-            <tbody>{data.arms.map((arm, index) => <tr key={`${arm.sport}-${index}`}><th scope="row" style={{ ...td, color: "var(--ink)", fontWeight: 600 }}>{arm.sport || "not published"}</th><td style={td}>{display(arm.static_brier)}</td><td style={td}>{display(arm.score_only_brier)}</td><td style={td}>{display(arm.combined_brier)}</td><td style={td}>{display(arm.mechanical_share, 0)}</td><td style={td}>{display(arm.model_prior_share, 0)}</td><td style={td}><ReceiptLink path={`arms/${index}`} /></td></tr>)}</tbody>
+        <div aria-label="In-game conditioning measurements" data-scroll-region data-fits tabIndex={0} role="region" style={{ marginTop: 20, overflowX: "auto" }}>
+          <table className="pa-table" role="table">
+            <thead><tr><th scope="col">Sport</th><th scope="col">Static</th><th scope="col">Score-only</th><th scope="col">Combined</th><th scope="col">From the score alone</th><th scope="col">Added by the rating</th><th scope="col">Receipt</th></tr></thead>
+            <tbody role="rowgroup">{data.arms.map((arm, index) => <tr key={`${arm.sport}-${index}`} role="row"><th scope="row" role="rowheader">{arm.sport || "not published"}</th><td role="cell" data-label="Static">{display(arm.static_brier)}</td><td role="cell" data-label="Score-only">{display(arm.score_only_brier)}</td><td role="cell" data-label="Combined">{display(arm.combined_brier)}</td><td role="cell" data-label="From the score alone">{display(arm.mechanical_share, 0)}</td><td role="cell" data-label="Added by the rating">{display(arm.model_prior_share, 0)}</td><td role="cell" data-label="Source"><ReceiptLink path={`arms/${index}`} /></td></tr>)}</tbody>
           </table>
         </div>
         <p className="mono" style={{ color: "var(--ink-3)", fontSize: 11.5, marginTop: 12 }}>As of {display(data.as_of, 0)}. The last two columns split the improvement: the part from the score alone, and what the pregame rating adds on top. A negative change means a lower, better Brier score. All figures are rounded, so subtracting the scores shown can differ from the recorded share by 0.001. Each row links to the public data file it comes from.</p>

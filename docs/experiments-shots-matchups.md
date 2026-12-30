@@ -33,7 +33,7 @@ Part of [experiments.md](experiments.md), moved here on 2026-12-30 to keep both 
 | AUC-ROC | 0.69 |
 | Baseline (shot_pct = zone average) | Brier 0.248 |
 
-**Improvement over zone-average baseline:** +9.7% as logged; the two Brier scores above give 8.9%
+**Improvement over zone-average baseline:** the two Brier scores above give 8.9%: (0.248 - 0.226) / 0.248. The log said 9.7%
 
 **Feature importance:**
 1. shot_zone — 31%
@@ -44,7 +44,7 @@ Part of [experiments.md](experiments.md), moved here on 2026-12-30 to keep both 
 
 **Notes:**
 - Defender distance data came from `nba_tracking_stats.get_shot_dashboard()` — added 14% to model importance
-- Biggest gap vs. Second Spectrum xFG: they have defender position at release + contest arm angle (±10-15% Brier improvement). Both figures here, and the guess that pose estimation would close about 60% of the gap, are estimates.
+- The log also guessed at a gap to a commercial shot model (10-15% on the Brier score) and that pose estimation would close about 60% of it. These were guesses: this model was never compared with an outside one, and no gain from pose estimation was measured
 
 ---
 

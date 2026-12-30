@@ -40,7 +40,7 @@ export function StatePictures({ sports, games }: { sports: StateContrastSport[];
         if (!rows.length) return null;
         const limit = Math.ceil(Math.abs(rows[0].winprobDelta) * 10) / 10;
         return <RowPlot key={sport.sport} id={`sc-shifts-${sport.sport}`} title={`${sportName(sport.sport)}: the ${outcomeName(sport.sport)} differed by 5 points or more in ${rows.filter((row) => Math.abs(row.winprobDelta) >= 0.05).length} of ${rows.length} comparisons`}
-          axis={`${outcomeName(sport.sport).replace(/^./, (c) => c.toUpperCase())}, later phase minus earlier phase, percentage points`} ticks={[-limit, -limit / 2, 0, limit / 2, limit]} tickText={signedPoints} zero={0} bars source={SOURCE}
+          axis={`${outcomeName(sport.sport).replace(/^./, (c) => c.toUpperCase())}, later phase minus earlier phase, percentage points`} ticks={[-limit, -limit / 2, 0, limit / 2, limit]} tickText={signedPoints} zero={0} bars open={8} source={SOURCE}
           rows={rows.map((row) => ({ id: `${row.from.time}|${row.to.time}|${row.from.probabilityBand}`, label: `Forecast ${bandName(row.from.probabilityBand)}`, sub: `${phaseName(row.from.time)}, then ${phaseName(row.to.time)}`, points: [{ value: row.winprobDelta }],
             text: <><strong>{points(row.winprobDelta)}</strong>, {count(row.from.n)} and {count(row.to.n)} forecasts</> }))}
           caption={`Largest difference first. The scale fits this sport, so bar lengths cannot be compared between the two charts. The two phases can hold different games.${NOTE[sport.sport] ?? ""} No interval is published.`} />;

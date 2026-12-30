@@ -2,13 +2,13 @@
   "slug": "lauri_markkanen",
   "pack": "nba_players",
   "display_name": "Lauri Markkanen",
-  "one_liner": "Lauri Markkanen shoots 89.2 percent from the free-throw line -- the best mark among the bigs in this set -- at 25 points per 36 minutes.",
+  "one_liner": "Lauri Markkanen shoots 89.2 percent from the free-throw line -- the 17th-highest mark among the 482 players in the atlas -- at 25 points per 36 minutes.",
   "three_things": [
     "89.2 percent on free throws.",
     "25 points per 36 with 36.8 percent from three.",
     "7.7 rebounds and 2 assists per 36 minutes."
   ],
-  "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used. The comparison covers the frontcourt players with insight files in this set, not the full atlas.",
+  "context_note": "Per-36-minute rates over a 3-season sample, not per-game and not full-career figures. Nothing is adjusted for opponent, teammates, role, or shot difficulty, and only players with at least 800 minutes are included. Games and minutes measure availability, not how well those minutes were used. The rank covers all 482 players in the atlas and is not adjusted for the number of attempts, which is not published.",
   "cited": [
     {
       "path": "webapp/public/data/showcase/atlas_nba_manifest.json",

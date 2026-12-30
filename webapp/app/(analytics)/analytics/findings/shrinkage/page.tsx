@@ -16,6 +16,7 @@ import { FindingTableRegion } from "@/components/analytics/findings/FindingTable
 
 import { FindingUnavailable } from "@/components/analytics/findings/FindingUnavailable";
 import { FindingTemplate } from "@/components/analytics/findings/FindingTemplate";
+import { BeforeAfterRows } from "@/components/analytics/findings/BeforeAfterRows";
 import { SHRINKAGE_ROWS } from "@/components/analytics/findings/findingSpecs";
 
 export const metadata: Metadata = findingMetadata("shrinkage");
@@ -61,6 +62,35 @@ const confoundList: CSSProperties = { marginTop: 12, paddingLeft: 20, maxWidth: 
 
 function signed(v: number): string {
   return v >= 0 ? `+${v}` : String(v);
+}
+
+const MOVERS: Record<string, { who: string; unit: string; axis: string }> = {
+  umpire_ooz: { who: "umpires", unit: "pitches", axis: "Out-of-zone strike rate (%)" },
+  platoon_vs_lhp: { who: "batters", unit: "plate appearances", axis: "On-base rate against left-handed pitching (%)" },
+};
+
+/** The two groups that the chart at the top of the page leaves out. */
+function MoverChart({ group }: { group: Group }) {
+  const words = MOVERS[group.key];
+  if (!words) return null;
+  const rows = group.biggest_regressors;
+  const toward = rows.filter((r) => Math.abs(r.shrunk_rate - group.pooled_mean) < Math.abs(r.raw_rate - group.pooled_mean)).length;
+  const largest = Math.max(...rows.map((r) => Math.abs(r.regression)));
+  const percent = (v: number) => `${v.toFixed(1)}%`;
+  return (
+    <BeforeAfterRows
+      id={`movers-${group.key}`}
+      title={`${toward === rows.length ? `All ${toward}` : `${toward} of the ${rows.length}`} ${words.who} shown move toward the group average of ${percent(100 * group.pooled_mean)}, the largest by ${(100 * largest).toFixed(1)} percentage points`}
+      axis={words.axis}
+      names={["raw rate", "after shrinkage"]}
+      reference={100 * group.pooled_mean}
+      rows={rows.map((r) => ({ id: `${r.name}-${r.n}`, label: r.name, sub: `${r.n.toLocaleString()} ${words.unit}`, from: 100 * r.raw_rate, to: 100 * r.shrunk_rate, change: -100 * r.regression }))}
+      format={percent}
+      formatChange={(v) => `${v.toFixed(1)} points`}
+      source="mlb_shrinkage.json"
+      caption={`The ${rows.length} ${words.who} whose rate moves most, of ${group.n_entities.toLocaleString()} rows, largest move first. The vertical line is the group average. Chosen because they moved most; not a ranking. Points are percentage points. The file has no interval.`}
+    />
+  );
 }
 
 function RegressorTable({ rows, label }: { rows: RegressorRow[]; label: string }) {
@@ -166,6 +196,7 @@ export default function ShrinkagePage() {
 
           <p style={boardHead}>Biggest regressors</p>
           <p style={caption}>Published rows with the largest absolute gaps. Raw minus shrunk is the source-reported difference in rate units: negative means shrinkage raised the rate; positive means it lowered it. A gap of 0.01 equals one percentage point.</p>
+          <MoverChart group={g} />
           <RegressorTable rows={g.biggest_regressors} label={g.label} />
 
           <p style={boardHead}>Leaderboard after shrinkage</p>

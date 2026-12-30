@@ -19,20 +19,20 @@
   },
   "directions": {
    "atp_train_wta_test": {
-    "n_train_states": 14559,
-    "n_test_states": 40516,
-    "brier_base": 0.1698,
-    "brier_prior": 0.1597,
-    "brier_delta": 0.01005,
-    "dm_p": 0.0,
-    "prior_beats_base": true
-   },
-   "wta_train_atp_test": {
     "n_train_states": 40516,
     "n_test_states": 14559,
     "brier_base": 0.155,
     "brier_prior": 0.1432,
     "brier_delta": 0.01184,
+    "dm_p": 0.0,
+    "prior_beats_base": true
+   },
+   "wta_train_atp_test": {
+    "n_train_states": 14559,
+    "n_test_states": 40516,
+    "brier_base": 0.1698,
+    "brier_prior": 0.1597,
+    "brier_delta": 0.01005,
     "dm_p": 0.0,
     "prior_beats_base": true
    }

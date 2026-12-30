@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { figure } from "@/lib/canonicalFigures.server";
+import { figure, headlineFigures } from "@/lib/canonicalFigures.server";
 import AboutPage from "./page";
 import { COMMIT_COUNTS, COMMIT_COUNT_COMMANDS, COMMIT_COUNT_RECEIPT, COMMIT_HISTORY_URL, agentShare } from "./commitCounts";
 
@@ -51,7 +51,8 @@ describe("About page", () => {
     expect(COMMIT_HISTORY_URL).toBe("https://github.com/neeljshah/court-vision/commits/4f033b5a5");
     expect(chip.getAttribute("title")).toContain(COMMIT_COUNT_COMMANDS.total);
     expect(chip.getAttribute("title")).toContain(COMMIT_COUNT_COMMANDS.agentCoAuthored);
-    expect(screen.getByTestId("commit-count-command").textContent).toBe(COMMIT_COUNT_RECEIPT);
+    expect(screen.getByTestId("commit-count-command").textContent).toBe(`${COMMIT_COUNT_COMMANDS.total}\n${COMMIT_COUNT_COMMANDS.agentCoAuthored}`);
+    expect(chip.getAttribute("title")).toContain(COMMIT_COUNT_RECEIPT);
     expect(COMMIT_COUNT_COMMANDS.total).toBe("git rev-list --count 4f033b5a5");
     expect(COMMIT_COUNT_COMMANDS.agentCoAuthored).toBe("git log 4f033b5a5 -i --grep='^Co-Authored-By:.*\\(Claude\\|Codex\\)' --format=%H | wc -l");
   });
@@ -65,6 +66,16 @@ describe("About page", () => {
     const open = screen.getByTestId("open-to");
     expect(open.textContent!.trim()).toBe("Open to data-science / forecasting, quant-research, ML-engineering and analytics-engineering roles.");
     expect(open.nextElementSibling!.textContent).toMatch(/^\s*Built by Neel Shah, who has three years of data-science coursework/);
+  });
+
+  it("opens with three figures from the canonical rows, with samples and date", () => {
+    render(<AboutPage />);
+    const rows = headlineFigures();
+    const band = screen.getByTestId("figure-band").textContent!;
+    expect(band).toContain(rows.reduce((a, f) => a + f.n!, 0).toLocaleString("en-US"));
+    expect(band).toContain(`${rows.filter((f) => f.model! < f.close!).length} of ${rows.length}`);
+    for (const f of rows) expect(band).toContain(f.n!.toLocaleString("en-US"));
+    expect(band).toContain(`Measured ${rows[0].as_of}`);
   });
 
   it("gives one card per sport from the canonical figures, and says where a sport has none", () => {

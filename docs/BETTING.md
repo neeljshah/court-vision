@@ -157,9 +157,9 @@ sizing treats selections as independent
 
 **Drawdown circuit breaker**: sizing returns no bet when drawdown exceeds
 `MAX_DRAWDOWN_PCT = 15%` of the starting bankroll. It needs that starting
-balance as an input.
+balance as an input. The bet selector does not pass one, and the setting that would work it out is off by default, so the stop does not act there.
 
-**Portfolio caps**: `MAX_OPEN_BETS = 20` in-flight at once.
+**Portfolio caps**: the selector allows at most 3 bets per game, and 6% of the bankroll in total when one player has two or more bets. A constant of 20 open bets (`MAX_OPEN_BETS`) exists, but nothing reads it.
 
 Why quarter-Kelly and not full? Full Kelly maximises long-run growth in theory
 but produces extreme variance in practice when edge estimates are noisy

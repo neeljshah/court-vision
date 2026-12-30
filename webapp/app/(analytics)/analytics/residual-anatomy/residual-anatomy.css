@@ -1,7 +1,7 @@
 .ra-page { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
-.ra-kicker, .ra-sport-head p, .ra-inspector > p { color: var(--ink-3); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.ra-kicker, .ra-sport-head p, .ra-inspector > p:first-child { color: var(--ink-3); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .ra-page h1 { margin: 8px 0 16px; color: var(--ink); font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.03; }
-.ra-intro { max-width: 790px; color: var(--ink-2); font-size: 17px; line-height: 1.7; }
+.ra-intro { margin-top: 28px; max-width: 790px; color: var(--ink-2); font-size: 17px; line-height: 1.7; }
 .ra-intro code, .ra-source-fields { font-family: var(--font-mono); }
 /* Inline links in prose carry an underline, not colour alone. */
 .ra-page p a { text-decoration: underline; text-underline-offset: 3px; }
@@ -19,16 +19,18 @@
 .ra-sport-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 12px; }
 .ra-sport-head h2, .ra-inspector h2 { color: var(--ink); font-family: var(--font-display); font-size: 26px; font-weight: 500; line-height: 1.1; }
 .ra-sport-head dl, .ra-inspector dl { display: flex; gap: 20px; }
-.ra-sport-head dt, .ra-inspector dt { color: var(--ink-3); font-family: var(--font-mono); font-size: 10px; }
+.ra-sport-head dt, .ra-inspector dt { color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; }
 .ra-sport-head dd, .ra-inspector dd { color: var(--ink); font-family: var(--font-sans); font-size: 14px; font-variant-numeric: tabular-nums; }
-.ra-grid-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }
-.ra-selected-view { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, .44fr); align-items: start; gap: 16px; }
+.ra-grid-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }
+/* Two columns only where the selected cell is explained: the other sport keeps the full width. */
+.ra-selected-view { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; }
+.ra-selected-view:has(> .ra-inspector) { grid-template-columns: minmax(0, 1fr) minmax(250px, .44fr); }
 .ra-scale-legend { margin: 12px 12px 0; color: var(--ink-2); font-size: 12px; line-height: 1.5; }
-.ra-grid { width: 100%; min-width: 680px; border-collapse: separate; border-spacing: 0; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
-.ra-grid caption { caption-side: top; padding: 0 0 10px; color: var(--ink-3); font-size: 12px; text-align: left; }
-.ra-grid th { background: var(--paper-tint); color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 10px 12px; text-align: left; }
+.ra-grid { width: 100%; min-width: 580px; border-collapse: separate; border-spacing: 0; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.ra-grid caption { caption-side: top; padding: 6px 12px 10px; color: var(--ink-3); font-size: 12px; text-align: left; }
+.ra-grid th { background: var(--paper-tint); color: var(--ink-3); font-size: 12px; font-weight: 600; padding: 10px 12px; text-align: left; }
 .ra-grid thead th { position: sticky; top: 0; z-index: 2; }.ra-grid thead th:first-child { left: 0; z-index: 3; }.ra-grid tbody th { position: sticky; left: 0; z-index: 1; }
-.ra-grid td { width: 18%; min-width: 115px; height: 54px; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); padding: 5px; }
+.ra-grid td { width: 16.5%; min-width: 92px; height: 54px; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); padding: 5px; }
 .ra-grid button { width: 100%; min-height: 42px; border-radius: var(--radius-chip); font-family: var(--font-sans); font-size: 12px; font-variant-numeric: tabular-nums; }
 .ra-cell-seq-0 { background: var(--chart-seq-low) !important; }.ra-cell-seq-1 { background: color-mix(in srgb, var(--chart-seq-low) 75%, var(--chart-seq-high)) !important; }.ra-cell-seq-2 { background: color-mix(in srgb, var(--chart-seq-low) 50%, var(--chart-seq-high)) !important; }.ra-cell-seq-3 { background: color-mix(in srgb, var(--chart-seq-low) 25%, var(--chart-seq-high)) !important; }.ra-cell-seq-4 { background: var(--chart-seq-high) !important; }.ra-cell-missing { background: var(--chart-missing); }
 /* Cell ink follows the cell fill's own luminance -- see lib/analytics/chartInk.ts. */
@@ -39,10 +41,11 @@
 .ra-grid button:hover { border-color: var(--accent); }
 .ra-grid button:focus-visible { border-color: var(--accent); outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 .ra-grid button.ra-cell-selected { border: 2px solid var(--accent); font-weight: 700; }
-.ra-selected-mark { display: block; font-family: var(--font-sans); font-size: 9px; font-weight: 700; letter-spacing: .06em; line-height: 1; text-transform: uppercase; }
+.ra-selected-mark { display: block; font-family: var(--font-sans); font-size: 11px; font-weight: 600; line-height: 1.1; }
 .ra-rankings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .ra-rankings section { border-top: 1px solid var(--rule); padding-top: 10px; }
 .ra-rankings h3 { color: var(--ink); font-size: 13px; font-weight: 700; }
+.ra-rankings p { margin-top: 6px; color: var(--ink-3); font-size: 12px; line-height: 1.5; }
 .ra-rankings ol { margin: 8px 0 0 20px; color: var(--ink-2); font-size: 12px; }
 .ra-rankings li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
 .ra-rankings strong { color: var(--ink); font-family: var(--font-sans); font-size: 11px; font-variant-numeric: tabular-nums; }
@@ -55,5 +58,8 @@
 .ra-exclusions { font-family: var(--font-sans); }
 .ra-receipt { margin-top: 20px; }
 .ra-empty { margin-top: 20px; border: 1px dashed var(--rule-strong); border-radius: var(--radius-card); color: var(--ink-3); padding: 24px; }
-@media (max-width: 800px) { .ra-selected-view { grid-template-columns: 1fr; } }
-@media (max-width: 680px) { .ra-page { padding: 34px 16px 48px; } .ra-page h1 { font-size: 2.35rem; } .ra-sport-head { align-items: start; flex-direction: column; } .ra-rankings { grid-template-columns: 1fr; } .ra-controls button, .ra-grid button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; } }
+@media (max-width: 800px) { .ra-selected-view:has(> .ra-inspector) { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .ra-page { padding: 34px 16px 48px; } .ra-page h1 { font-size: 2.35rem; } .ra-sport-head { align-items: start; flex-direction: column; } .ra-rankings { grid-template-columns: 1fr; } .ra-controls button, .ra-grid button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  /* All five forecast ranges fit a 375px screen. */
+  .ra-grid { min-width: 0; table-layout: fixed; } .ra-grid th { padding: 8px 4px; font-size: 11px; line-height: 1.3; } .ra-grid thead th:first-child { width: 60px; }
+  .ra-grid td { width: auto; min-width: 0; padding: 2px 1px; } .ra-grid button { flex-direction: column; padding: 0; font-size: 11px; letter-spacing: -.01em; } }

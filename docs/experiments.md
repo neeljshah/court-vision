@@ -204,9 +204,10 @@ EXP-007: scoring against a given defender. Moved to [experiments-shots-matchups.
 | Games evaluated | **3,685** |
 
 **Notes:**
-- 70.7% winner accuracy on these games. Accuracy is not an edge: later leak-free tests against the devigged close found no pregame advantage (see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md))
+- The study measured winner picks and margin error on 3,685 games. It measured no closing-line value: that needs a price recorded before the game and one at the close
+- 70.7% winner accuracy on these games is not an edge: later tests against the devigged close found no pregame advantage (see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md))
 - Margin error of 10.2 pts is expected — game totals are inherently volatile
-- It was meant as the baseline for later closing-line tracking
+- It was meant as a baseline for closing-line tracking. It cannot serve as one, because it holds no prices
 - Phase 4.6 goal: push winner accuracy to ~73% with 22 new features
 
 ---
@@ -222,9 +223,18 @@ EXP-007: scoring against a given defender. Moved to [experiments-shots-matchups.
 | YOLOv8n, imgsz=1280 | 2.0 fps | ISSUE-021: bottleneck |
 | YOLOv8n, imgsz=640 | 5.1 fps | After ISSUE-021 fix |
 | YOLOv8n, imgsz=640 + embedding fix | **5.7 fps** | +12% from ISSUE-022 fix |
-| YOLOv8x, imgsz=640 (target) | ~3.5 fps | Phase 2.5 (higher accuracy) |
+| YOLOv8x, imgsz=640 (target) | ~3.5 fps | Phase 2.5 (expected to detect more) |
 
-**Key fix (ISSUE-021):** Dropped `imgsz` from 1280 → 640. YOLOv8n doesn't benefit from high resolution at this scale; only the large models do.
+**Key fix (ISSUE-021):** Dropped `imgsz` from 1280 → 640. The log's reason was that the small model gains nothing from a larger input. **A later test disagrees.**
+On 2026-09-04 one AI model marked 143 foot positions on 15 frames of one women's basketball shot, in a stretch the record calls friendlier than the clip as a whole. Players found within 100 pixels:
+
+| Model | Input size | Found, of 143 |
+|---|---:|---:|
+| YOLOv8n (the setting in use) | 640 | 25 |
+| YOLOv8n | 1920 | 73 |
+| YOLOv8x (larger model) | 1920 | 65 |
+
+The test did not count wrong boxes or measure speed at 1920 ([record](evidence/tracking/g298_detector_capacity_and_input_resolution_2026-09-04.md)).
 
 **Key fix (ISSUE-022):** Pre-compute `det["deep_emb"]` before the cost matrix loop. Was computing 256-dim embedding per match attempt, causing O(n²) GPU calls.
 
@@ -240,7 +250,9 @@ EXP-007: scoring against a given defender. Moved to [experiments-shots-matchups.
 
 ### EXP-010: Phase 2 Tracking Quality Metrics (2026-03-16)
 
-> These are estimates written down at the time. No labelled ground truth exists, so no accuracy figure in this entry is a validated metric (see [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4).
+> These are estimates from watching clips in March 2026. No labelled ground truth exists, so none of the figures below is a measured
+> result. A court map worked on selected footage and did not carry over to other footage
+> ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4).
 
 **Baseline (before Phase 2 fixes):**
 - Team separation accuracy: ~45% (all players labeled same team)
@@ -254,11 +266,11 @@ EXP-007: scoring against a given defender. Moved to [experiments-shots-matchups.
 - Ball detection rate: ~78%
 - Shot detection: ~17 per clip (EventDetector fixed)
 
-**Phase 2.5 targets:**
+**Phase 2.5 targets (never reached or tested):**
 - Team separation: ~92% (pose keypoints + jersey OCR voting)
 - ID switch rate: ~3% (ByteTrack)
 - Ball detection: ~88%
-- Position accuracy: ±6-8 inches (from ±12-15 with pose estimation)
+- Position: the log aimed for 6 to 8 inches, from an assumed 12 to 15. Neither was ever measured, and the starting figure is withdrawn
 
 ---
 

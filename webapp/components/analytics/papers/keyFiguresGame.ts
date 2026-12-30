@@ -84,7 +84,7 @@ export const GAME_FIGURES: Record<string, KeyFigureSpec> = {
   },
   "how-unequal-are-the-leagues": {
     files: ["league_parity_index"],
-    title: "Wins were a little less evenly spread in each later season",
+    title: "By the Gini coefficient, wins were a little less evenly spread in each later season",
     unit: "Gini of win shares; zero means every team won equally often", format: "score",
     rows: a => a.seasons.map((s: R) => ({ label: s.season, value: s.win_share_gini, n: gamesN(s.n_games) })),
     sample: a => `${gamesN(a.input_coverage.games_total)}, NBA only`,

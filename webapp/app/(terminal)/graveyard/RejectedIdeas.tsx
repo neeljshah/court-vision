@@ -1,6 +1,7 @@
 // RejectedIdeas.tsx -- the rejected ideas by name: a chart of reasons for each sport, three
 // rejections worked through, and the full list. All of it from the four public ledgers
 // (components/evidence/ledgerIdeas.server). Server component.
+import "@/components/depth/rows.css";
 import { Panel, PanelHead, Num } from "@/components/ui/terminal";
 import { BarRows } from "@/components/evidence/BarRows";
 import { blobUrl } from "@/components/evidence";
@@ -78,13 +79,16 @@ export function IdeaList({ sports }: { sports: SportIdeas[] }) {
       <PanelHead title="the rejected ideas, by name" />
       <p className="m-0 px-4 pt-4 text-sm leading-relaxed text-muted-foreground">
         Each line puts one tested belief in plain words. It is on this list because the data did not back it here.
-        That does not show the belief is false everywhere.
+        That does not show the belief is false everywhere. Open a sport to read its list.
       </p>
-      {sports.map((s) => (
-        <section key={s.key} id={`ideas-${s.key}`} className="scroll-mt-20 px-4 py-4">
-          <h3 className="m-0 text-base font-semibold text-foreground">{s.name}</h3>
-          <div role="region" aria-label={`${s.name} rejected ideas`} tabIndex={0} className="mt-2 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-            <table className="stack-table w-full border-collapse text-left text-sm" data-testid={`ideas-${s.key}`}>
+      {sports.map((s, n) => (
+        <section key={s.key} id={`ideas-${s.key}`} className="scroll-mt-20 border-b border-border px-4 py-3 last-of-type:border-0">
+          <details open={n === 0}>
+          <summary className="cursor-pointer py-1 text-base text-foreground">
+            <h3 className="m-0 inline text-base font-semibold">{s.name}</h3> <span className="text-sm text-muted-foreground">{s.ideas.length} ideas</span>
+          </summary>
+          <div role="region" aria-label={`${s.name} rejected ideas`} tabIndex={0} className="relative mt-2 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <table className="rows-stack rows-compact w-full border-collapse text-left text-sm" data-testid={`ideas-${s.key}`}>
               <thead>
                 <tr className="border-b border-border">
                   <th scope="col" className="microlabel py-1.5 pr-3">Idea</th>
@@ -96,15 +100,16 @@ export function IdeaList({ sports }: { sports: SportIdeas[] }) {
               <tbody>
                 {s.ideas.map((i) => (
                   <tr key={i.key} className="border-b border-border align-top hover:bg-surface-2">
-                    <td data-wide data-label="Idea" className="py-1.5 pr-3 text-foreground" title={i.key}>{i.name}</td>
-                    <td data-label="Why it is here" className="px-3 py-1.5 text-muted-foreground">{REASONS[i.reason].label}</td>
-                    <td data-label="Test rows" className="px-3 py-1.5 text-right"><Num>{i.runs}</Num></td>
-                    <td data-label="Largest sample" className="py-1.5 pl-3 text-right"><Num>{i.sample == null ? "not recorded" : i.sample.toLocaleString("en-US")}</Num></td>
+                    <td className="py-1.5 pr-3 text-foreground" title={i.key}>{i.name}</td>
+                    <td className="px-3 py-1.5 text-muted-foreground">{REASONS[i.reason].label}</td>
+                    <td data-prefix="test rows" className="px-3 py-1.5 text-right"><Num>{i.runs}</Num></td>
+                    <td data-prefix="largest sample" className="py-1.5 pl-3 text-right"><Num>{i.sample == null ? "not recorded" : i.sample.toLocaleString("en-US")}</Num></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          </details>
         </section>
       ))}
       <p className="m-0 border-t border-border px-4 py-3 text-xs leading-relaxed text-muted-foreground">

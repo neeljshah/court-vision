@@ -12,7 +12,7 @@ const sports = [
 describe("ScoreDecomposition", () => {
   it("carries the actual snapshot source date through the page to its chart receipt", () => {
     render(<ScoreDecompositionPage />);
-    const figure = screen.getByTestId("score-decomposition-chart").closest("figure")!;
+    const figure = screen.getByTestId("score-decomposition-chart").querySelector("figure")!;
     expect(within(figure).getByText(`Source as of ${publishedDecomposition.as_of}`)).toBeInTheDocument();
     expect(within(figure).queryByText("Date not published.")).not.toBeInTheDocument();
     expect(within(figure).queryByText(/Observation window|Snapshot generated/)).not.toBeInTheDocument();
@@ -39,9 +39,8 @@ describe("ScoreDecomposition", () => {
   it("shows real published sport and source denominators for both sports", () => {
     render(<ScoreDecomposition sports={sports} />);
     const table = screen.getByRole("table", { name: /brier reconstruction audit/i });
-    expect(within(table).getAllByText("n rows=78,986")).toHaveLength(2);
+    expect(screen.getByText(/MLB n rows=78,986; International soccer n rows=9,003/)).toBeInTheDocument();
     expect(within(table).getAllByText("n=78,986")).toHaveLength(2);
-    expect(within(table).getAllByText("n rows=9,003")).toHaveLength(2);
     expect(within(table).getAllByText("n=9,003")).toHaveLength(2);
   });
 
@@ -62,7 +61,7 @@ describe("ScoreDecomposition", () => {
     publishedRows.forEach(({ sport, side, source }, index) => {
       const cells = within(rows[index]).getAllByRole("cell");
       expect(cells[0]).toHaveTextContent(sport === "mlb" ? "MLB" : "International soccer");
-      expect(cells[2]).toHaveTextContent(side === "model" ? "Model" : "Market");
+      expect(cells[1]).toHaveTextContent(side === "model" ? "Model" : "Market");
       for (const [key, label] of [["reliability", "Reliability"], ["resolution", "Resolution"], ["uncertainty", "Uncertainty"]] as const) {
         expect(cells[headings.indexOf(label)]).toHaveTextContent(source[key].toFixed(6));
       }
@@ -75,6 +74,6 @@ describe("ScoreDecomposition", () => {
     render(<ScoreDecomposition sports={[{ ...sports[0], rows: [row] }]} />);
     const table = screen.getByRole("table", { name: /published brier reconstruction audit/i });
     const cells = within(within(table).getAllByRole("row")[1]).getAllByRole("cell");
-    expect(cells.slice(4, 7).map(cell => cell.textContent)).toEqual(["Not published", "0.000000", "Not published"]);
+    expect(cells.slice(3, 6).map(cell => cell.textContent)).toEqual(["Not published", "0.000000", "Not published"]);
   });
 });

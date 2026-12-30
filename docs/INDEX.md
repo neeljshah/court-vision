@@ -12,8 +12,6 @@
 > the single truth-source for any number is
 > [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).
 
----
-
 ## Pick your path
 
 | You are a... | Read in this order |
@@ -23,14 +21,12 @@
 | **Quant / methodology** | [quant-methodology](quant-methodology.md) -> [backtest-methodology](backtest-methodology.md) -> [research/validation-methodology](research/validation-methodology.md) -> [MARKET_EFFICIENCY_PROOF](MARKET_EFFICIENCY_PROOF.md) |
 | **Market-efficiency researcher** | [MARKET_EFFICIENCY_PROOF](MARKET_EFFICIENCY_PROOF.md) -> [quant-methodology](quant-methodology.md) -> [JOB_EVIDENCE_PACKET](JOB_EVIDENCE_PACKET.md) -> [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md) |
 | **Operator / deployer** | [PRODUCTION_RUNBOOK](PRODUCTION_RUNBOOK.md) -> operations/data-pipeline *(private repository)* -> [LIVE_OPERATOR_RUNBOOK](LIVE_OPERATOR_RUNBOOK.md) -> [DEPLOY_RAILWAY](DEPLOY_RAILWAY.md) |
-| **Tracking reviewer** | [football sample](FOOTBALL_TRACKING.md) -> [checks and limits](FOOTBALL_TRACKING_QA.md) -> [basketball checks](BASKETBALL_TRACKING.md) -> [earlier basketball audit](TRACKING.md) |
+| **Tracking reviewer** | [where each sport stands](TRACKING.md#where-each-sport-stands) -> [football sample](FOOTBALL_TRACKING.md) -> [checks and limits](FOOTBALL_TRACKING_QA.md) -> [basketball checks](BASKETBALL_TRACKING.md) -> [the September 2026 audit](TRACKING.md#the-september-2026-audit-frozen) |
 | **Curious how AI built it** | [BUILT_WITH_CLAUDE](BUILT_WITH_CLAUDE.md) |
 | **Want the long-form tour** | [SYSTEM_TOUR](SYSTEM_TOUR.md) and [part 2](SYSTEM_TOUR_PART2.md) (the pre-2026-09-17 README, kept in two parts) |
 
 New to the vocabulary? Keep the [GLOSSARY](GLOSSARY.md) open in a tab (CLV, leak-free,
 walk-forward, Shin devig, Brier, Kelly, devig, parity, ...).
-
----
 
 ## Every part of the system, and the public files that show it
 
@@ -57,11 +53,29 @@ Some private experiments have no public description and are not listed.
 | **American football tracking** | Earlier tries only; the field could not be placed in the frames tried | [earlier audit](TRACKING.md), [yard-number report](evidence/tracking/FOOTBALL_WAVE6H_OCR_REPORT.md) | earlier code and footage |
 | **The site** | Static pages, built from files in this repository | [source](../webapp/), [page-by-page map](ANALYTICS_SITE.md), [build workflow](../.github/workflows/deploy-demo.yml), [site checks](../.github/workflows/webapp-qa.yml) | the live dashboard it grew from |
 | **Evidence records** | One row can be recomputed here; the others need private data | [claim index](../EVIDENCE.md), [evidence packet](JOB_EVIDENCE_PACKET.md), [evidence pages](evidence/README.md), [withdrawn figures](evidence/retraction-story.md), [recompute command](../scripts/platformkit/eval_gate/verify_public.py), [saved-result checks](../REPRODUCE.md) | inputs of the other rows |
-| **Paper desk** | Paper only. No verdict in the published window, 2026-10-06 to 2026-10-22 | [record](JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23), [nightly receipts](evidence/forward/nights/), [nights it missed](evidence/DESK_UPTIME_2026-10-20.md), [order and fee code](../scripts/platformkit/execution/), [conditions before any real order](GO_LIVE_GATES.md) | desk runner, price recordings |
+| **Paper desk** | Paper only. No verdict in the published window, 2026-10-06 to 2026-10-22 | [record](JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23), [day by day](PAPER_DESK_RECORD.md), [nightly receipts](evidence/forward/nights/), [nights it missed](evidence/DESK_UPTIME_2026-10-20.md), [order and fee code](../scripts/platformkit/execution/), [conditions before any real order](GO_LIVE_GATES.md) | desk runner, price recordings |
 | **Build pipeline** | AI agents write most of the code; I direct them and decide what ships | [how it works](BUILT_WITH_CLAUDE.md), [evidence page](evidence/agent-fleet-direction.md), [claims check](../scripts/platformkit/eval_gate/claim_consistency.py), [guard on what goes public](../scripts/hooks/prepush_guard.py) | agent prompts and work logs |
 | **Running it unattended** | Described; whether it runs now is not checked here | [background jobs](DAEMONS.md), [evidence page](evidence/operations-reliability.md), [API](API.md) | service code |
 
----
+## The three papers
+
+| Paper | Question | Sample | Read this first | What a reader can check |
+|---|---|---|---|---|
+| [Pregame pricing against the close](papers/PREGAME_VS_CLOSE_2026.md) | Can a model built from public results match the closing price? | MLB 13,992 games, soccer 7,558, NBA 372 | The soccer forecasts are provisional: they could use results from earlier the same day | The soccer row, in [one command](../README.md#verify-it-yourself). MLB and NBA need private data |
+| [In-game models against the live price](papers/INGAME_VS_MARKET_2026.md) | During play, is my model or the market's mid price closer to the result? | MLB 177 games after cleaning | The first corpora failed a data check. After cleaning, MLB is still behind; soccer has 11 games and no verdict | The saved results only; the price recordings are private |
+| [How stale is the in-play view](papers/INPLAY_LATENCY_2026.md) | How far behind the game does my recording run? | 20 nights, 2026-09-24 to 2026-10-16 | Only MLB has enough nights to pool: a median delay of 17.0 to 24.0 seconds a night | The tables, from public files (section 7 of the paper). Its check now prints `STALE`, because later nights were added after the paper |
+
+## Where to start in the large folders
+
+| Folder | What it holds | Open first |
+|---|---|---|
+| [evidence/forward/](evidence/forward/) | The paper desk's own files, one per day and step. A schedule names the games, a qualification file judges the records, a scoreboard compares the forecasts, a night receipt says what ran | [The desk day by day](PAPER_DESK_RECORD.md), then one night: [22 October](evidence/forward/nights/2026-10-22.json) |
+| [evidence/harness/](evidence/harness/) | Dated work records of forecasting checks, in internal shorthand. An `S` number is a task number | [The cleaned MLB comparison](evidence/harness/S541_gate_a0_rederive_2026-09-29.md) |
+| [evidence/tracking/](evidence/tracking/) | Records of the earlier tracking work, mostly September 2026. The football and basketball work of December is not here | [Where each sport stands](TRACKING.md) |
+| [webapp/public/data/](../webapp/public/data/) | The files the site's pages read | [The table of pages and their files](ANALYTICS_SITE.md#1-site-map) |
+| [webapp/public/demo-data/](../webapp/public/demo-data/) | A frozen export behind the games and paper trading pages | the same table |
+
+These files are dated records. Many name private inputs, and some links in them point to private files.
 
 ## The whole system as one funnel
 
@@ -83,8 +97,6 @@ reprice. Follow the links to go as deep as you want at any stage.
 | **6. EXECUTION** | Line-shopping across books -> Shin-devig -> EV -> tier floors (A/B/C) -> CLV-flat-unit + capped quarter-Kelly, units only, never $; below floor = no bet; paper-only | [EXECUTION_GUIDE](EXECUTION_GUIDE.md) - [BETTING](BETTING.md) - [architecture/execution-engine](architecture/execution-engine.md) - [risk-framework](risk-framework.md) - [decisions](decisions.md) |
 | **7. SELF-IMPROVE** | Autonomous discovery -> 5-gate ratchet -> reject-ledger -> recalibration, replication-gated, versioned artifacts + auto-rollback | [BUILT_WITH_CLAUDE](BUILT_WITH_CLAUDE.md) |
 
----
-
 ## Full document tree
 
 ### Front door / orientation
@@ -96,13 +108,13 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [START_HERE](START_HERE.md) -- three reading paths: five minutes, thirty minutes, a code review
 - [FAQ](FAQ.md) -- fifteen reviewer questions, each with its source
 - [USE_WITH_CLAUDE](USE_WITH_CLAUDE.md) -- local fail-closed Claude client setup
-- [ARCHITECTURE](../ARCHITECTURE.md) -- end-to-end technical map (root)
+- [ARCHITECTURE](../ARCHITECTURE.md) -- end-to-end technical map (root); [part 2: the paused basketball video pipeline and the module list](ARCHITECTURE_PART2.md)
 - [VISION](../VISION.md) -- the long-form thesis: what it is, what it is not
 - [CLAUDE](../CLAUDE.md) / [AGENTS](../AGENTS.md) -- agent-onboarding (how an AI picks up the repo cold)
 - [PROJECT_INDEX](PROJECT_INDEX.md) -- the older role-based doc hub (this INDEX supersedes it)
 - [repository_structure](repository_structure.md) -- what the public repository holds today, then the March 2026 plan; [the redundancies listed then](repository_structure_redundancies.md)
 - [ROADMAP](ROADMAP.md) -- the development roadmap, with the phase log of the earlier work
-- [SYSTEM_OVERVIEW](SYSTEM_OVERVIEW.md) -- one-screen system summary
+- [SYSTEM_OVERVIEW](SYSTEM_OVERVIEW.md) -- one-screen summary of the private tree, superseded by ARCHITECTURE
 - [GLOSSARY](GLOSSARY.md) -- every term defined once
 - [CHANGELOG](../CHANGELOG.md) -- version history
 
@@ -126,7 +138,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 
 ### Evidence pages (claim -> receipt -> reproduce, one per claim family)
 - [evidence/README](evidence/README.md) -- **the evidence hub**: all pages grouped (honesty / calibration-market / engineering / frontier), each with its strongest receipt, plus the one-command `check_all.py` proof
-- [evidence/model_cards](evidence/model_cards/INDEX.json) -- one model card per forecaster a public number comes from (intended use, data, validation, measured result, limits, artifact sha256); `python -m scripts.platformkit.eval_gate.model_card_check` checks them, and on the public tree of 2026-12-29 it fails (exit 1): the sha256 pinned on the forward desk card for `walkforward.py` no longer matches the file. It also skips artifacts that are private
+- [evidence/model_cards](evidence/model_cards/INDEX.json) -- one model card per forecaster a public number comes from (intended use, data, validation, measured result, limits, artifact sha256); `python -m scripts.platformkit.eval_gate.model_card_check` checks them, and on the public tree of 2026-12-29 it fails (exit 1): the sha256 pinned on the forward desk card for `walkforward.py` no longer matches the file. The card describes [the version of 2026-09-07](https://github.com/neeljshah/court-vision/blob/7f44e33f49e7ee4f6ab6c8e91950ec60416236e9/scripts/platformkit/eval_gate/walkforward.py). It also skips artifacts that are private
 - [evidence/SESSION_2026-09-01_INDEX](evidence/SESSION_2026-09-01_INDEX.md) -- public-safe session index: tracking audit, harness hardening, and paper-execution receipts
 - [evidence/retraction-story](evidence/retraction-story.md) -- the flagship: the instruments that refuted my own headline numbers
 - [evidence/ingame-conditioning](evidence/ingame-conditioning.md) -- a static-to-conditional calibration finding, market-comparison losses stated plainly
@@ -241,7 +253,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [FOOTBALL_TRACKING_QA](FOOTBALL_TRACKING_QA.md) -- football tracking questions and answers: checks, failures, what carries to a new match (first published 2026-12-14; text updated 2026-12-29)
 - Three more football pages: [the numbers in depth](https://neeljshah.github.io/court-vision/soccer-tracking/details/), [the players](https://neeljshah.github.io/court-vision/soccer-tracking/players/) (both line-ups of five matches, player by player) and [match by match](https://neeljshah.github.io/court-vision/soccer-tracking/matches/) (each broadcast, minute by minute); the last two added 2026-12-30
 - [Basketball tracking page](https://neeljshah.github.io/court-vision/tracking/basketball/), [write-up](BASKETBALL_TRACKING.md), [checks one by one](BASKETBALL_TRACKING_CHECKS.md) and [questions](BASKETBALL_TRACKING_QA.md) -- the new basketball version, in development: each check, passed or failed
-- [TRACKING](TRACKING.md) -- the frozen September 2026 audit of the earlier generation: multi-sport tracking status, coordinate contract, demo evidence (2026-09-01)
+- [TRACKING](TRACKING.md) -- where each sport stands (first table, 2026-12-30), then the frozen September 2026 audit of the earlier generation: coordinate contract, status by sport, demo evidence
 - [CV_TRACKING](CV_TRACKING.md) -- the earlier basketball broadcast-video CV pipeline internals (paused since 2026-09-17)
 - [tracking_pipeline](tracking_pipeline.md) -- the tracking orchestrator
 
@@ -266,8 +278,6 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [improvements](improvements.md) -- historical CV/tracking improvement log
 
 *(Other internal research -- competitive landscape, market microstructure, edge taxonomy, the organization-sprint and betting-product folders -- is kept LOCAL-ONLY and gitignored, so it is intentionally not linked from this public index.)*
-
----
 
 ## Contributing
 - [CONTRIBUTING](../CONTRIBUTING.md) -- dev setup, branch/PR workflow, ML ship-gate, repo hygiene

@@ -16,7 +16,8 @@ fits your time.
 2. [Pregame pricing against the close](papers/PREGAME_VS_CLOSE_2026.md): models, method, intervals.
 3. [Evidence packet](JOB_EVIDENCE_PACKET.md): sections 3 to 5 hold the numbers, the retired figures and the paper record.
 4. [Known limitations](KNOWN_LIMITATIONS.md).
-5. [Football tracking](FOOTBALL_TRACKING.md): a separate work sample, with its checks and limits.
+5. [The paper desk in October 2026](PAPER_DESK_RECORD.md), day by day: 130 games served, no verdict, and why.
+6. [Football tracking](FOOTBALL_TRACKING.md): a separate work sample, with its checks and limits.
    [Basketball tracking](BASKETBALL_TRACKING.md) is in development, with no full-game result.
 
 ## A code review

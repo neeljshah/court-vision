@@ -52,7 +52,7 @@ describe("pitch profiles lab dataset", () => {
 
   it("keeps published but unmatched pitch types unavailable, without inventing a zero denominator", () => {
     const dataset = getPitchProfilesLabDataset();
-    for (const label of ["UNK", "UN", "SC"]) {
+    for (const label of ["UNK (missing pitch type)", "UN (unknown)", "SC (screwball)"]) {
       const row = dataset.rows.find(candidate => candidate.label === label)!;
       expect(row.values.velocity_n).toBeNull();
       expect(row.values.velocity_span).toBeNull();

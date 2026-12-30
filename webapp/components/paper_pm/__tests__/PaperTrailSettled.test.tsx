@@ -260,14 +260,14 @@ describe("PaperTrailSettled -- loading state", () => {
 // ---------------------------------------------------------------------------
 
 describe("PaperTrailSettled -- CLV status column", () => {
-  it("clv-status-cell shows 'true_close' for a win row", () => {
+  it("clv-status-cell says a closing price is recorded, with the code in the title", () => {
     const row = makeRow({ outcome: "win", clv_status: "true_close" });
     render(<PaperTrailSettled rows={[row]} loading={false} />);
     const clvCells = screen.getAllByTestId("clv-status-cell");
-    expect(clvCells.some((el) => el.textContent === "true_close")).toBe(true);
+    expect(clvCells.some((el) => el.textContent === "closing price recorded" && el.title === "true_close")).toBe(true);
   });
 
-  it("clv-status-cell shows 'no_close' for a push row with no close", () => {
+  it("clv-status-cell says there is no closing price for a push row with no close", () => {
     const row = makeRow({
       outcome: "push",
       clv_status: "no_close",
@@ -276,7 +276,7 @@ describe("PaperTrailSettled -- CLV status column", () => {
     });
     render(<PaperTrailSettled rows={[row]} loading={false} />);
     const clvCells = screen.getAllByTestId("clv-status-cell");
-    expect(clvCells.some((el) => el.textContent === "no_close")).toBe(true);
+    expect(clvCells.some((el) => el.textContent === "no closing price")).toBe(true);
   });
 });
 

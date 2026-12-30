@@ -5,12 +5,12 @@ import { PlotSection, points, RowPlot, signedPoints, wholePct } from "./RowPlot"
 
 type CI = [number, number];
 export interface NovelPictureData {
-  rest: { panels: { rest_differential: { n_games: number; cells: Array<{ cell: string; n_games: number; home_win_frequency: number | null; ci95: CI; masked: boolean }> };
+  rest: { as_of?: string; panels: { rest_differential: { n_games: number; cells: Array<{ cell: string; n_games: number; home_win_frequency: number | null; ci95: CI; masked: boolean }> };
     contrast_vs_equal_rest: Array<{ cell: string; excludes_zero: boolean }>;
     season_stability: Array<{ season: string; n_games: number; home_more_minus_away_more: number | null; cells: Array<{ cell: string; n_games: number; home_win_frequency: number | null }> }> } };
-  starter: { panels: { rest_buckets: { n_starts: number; cells: Array<{ cell: string; n_starts: number; win_frequency: number | null; ci95: CI; masked: boolean }> }; contrast_vs_standard: Array<{ cell: string; n_starts: number; delta_vs_standard: number; ci95: CI; excludes_zero: boolean }>; season_stability: Array<{ season: string }> } };
+  starter: { as_of?: string; panels: { rest_buckets: { n_starts: number; cells: Array<{ cell: string; n_starts: number; win_frequency: number | null; ci95: CI; masked: boolean }> }; contrast_vs_standard: Array<{ cell: string; n_starts: number; delta_vs_standard: number; ci95: CI; excludes_zero: boolean }>; season_stability: Array<{ season: string }> } };
   line: { window_caption: string; results: Array<{ sport: string; n_move_pairs: number; observation_window: { start: string; end: string; days: number }; cumulative_fraction_by_boundary_h: Record<string, number> }> };
-  foresight: { results: Record<string, { checkpoints: Array<{ checkpoint: string; n: number; market_skill: number; model_skill: number }> }> };
+  foresight: { as_of?: string; results: Record<string, { checkpoints: Array<{ checkpoint: string; n: number; market_skill: number; model_skill: number }> }> };
   /** Games per sport in the same recorded set, from calibration_stability.json. */
   games: Record<string, { n_games: number }>;
 }
@@ -84,7 +84,7 @@ export function NovelPictures({ data }: { data: NovelPictureData }) {
         const low = Math.min(...checkpoints.flatMap((item) => [item.model_skill, item.market_skill]));
         const ticks = low < -0.5 ? [-1.6, -1.2, -0.8, -0.4, 0, 0.4, 0.8] : [-0.2, 0, 0.2, 0.4, 0.6];
         return <RowPlot key={sport} id={`nv-market-${sport}`} title={`${sportName(sport)}: the market price was closer than my model at ${behind} of ${checkpoints.length} points in the game`}
-          axis="Improvement on the scoreboard-only forecast (Brier score, share)" ticks={ticks} tickText={wholePct} zero={0} source={file("novel_market_foresight_premium")}
+          axis="Improvement on the scoreboard-only forecast (Brier score, share)" ticks={ticks} tickText={wholePct} zero={0} open={10} source={file("novel_market_foresight_premium")}
           legend={[{ mark: "ring", text: "Market price" }, { mark: "fill", text: "My model" }]}
           rows={checkpoints.map((item) => ({ id: item.checkpoint, label: `${unit} ${item.checkpoint}`, sub: `${count(item.n)} forecasts`, points: [{ value: item.market_skill, mark: "ring" as const }, { value: item.model_skill }],
             text: <>market {pct(item.market_skill)}, model {pct(item.model_skill)}</> }))}

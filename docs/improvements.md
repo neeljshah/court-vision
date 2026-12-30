@@ -45,7 +45,7 @@ All data sources that Phase 4.6 features depend on have been fetched and cached.
 
 - Method: predict winner from win probability model vs. actual outcomes
 - Result: 70.7% correct winner, MAE=10.2 pts, 3,685 games
-- Baseline for all future CLV improvement tracking
+- Logged as a baseline for CLV tracking. It cannot serve as one: it holds no prices, only predictions and final scores
 - Implemented: `src/analytics/betting_edge.py → backtest_clv()`
 
 ---
@@ -98,11 +98,11 @@ this log are unaudited too.
 
 **Problem:** YOLOv8n with imgsz=1280 was bottlenecking at 2.0 fps.
 
-**Fix:** Dropped imgsz from 1280 → 640. YOLOv8n does not benefit from high input resolution (it was designed for 640). Only YOLOv8x gains meaningful accuracy at 1280+.
+**Fix:** Dropped imgsz from 1280 → 640. The log's reason, that only the larger YOLOv8x gains from a bigger input, did not hold in the later test below.
 
 **Impact:** 2.0 → 5.1 fps from the smaller input, then 5.7 fps (+12%) after the embedding fix. **Later finding:** a
 2026-09-04 test on 15 frames of one clip looked for 143 players located by an AI model: 73 were found within 100 pixels at the full
-1920-pixel input against 25 at 640, so the smaller input cost many detections ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4).
+1920-pixel input against 25 at 640, and 65 with the larger YOLOv8x at 1920. On those frames the smaller input cost many detections ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4).
 
 ---
 
@@ -110,7 +110,7 @@ this log are unaudited too.
 
 **Problem:** Homography matrix M1 was calibrated for `pano_enhanced` angle only. All other broadcast angles mapped incorrectly.
 
-**Fix:** `detect_court_homography()` — auto-detect court lines per clip via 300-frame scan. Builds per-clip M1 from detected court line intersections. 3/4 clips now detect correctly; 1 falls back to EMA.
+**Fix:** `detect_court_homography()` — auto-detect court lines per clip via 300-frame scan. Builds per-clip M1 from detected court line intersections. Of four clips, three looked right by eye and one fell back to EMA. A September 2026 check found that court maps did not carry over to other footage ([JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 4).
 
 ---
 
@@ -118,9 +118,9 @@ this log are unaudited too.
 
 **Problem:** Dynamic KMeans clustering was not warming up — first 50 frames produced degenerate clusters.
 
-**Fix:** Added 50-frame warm-up period with accumulated detections before first KMeans fit. After warm-up, team separation works correctly.
+**Fix:** Added 50-frame warm-up period with accumulated detections before first KMeans fit. After warm-up, the two teams looked separated on the clips watched.
 
-**Impact:** Team separation accuracy: ~45% → ~87%.
+**Impact (estimate, not measured):** team separation ~45% → ~87%.
 
 ---
 
@@ -176,7 +176,7 @@ this log are unaudited too.
 - When team hue centroids within 20°: appearance weight +0.10 in Hungarian cost
 - Jersey OCR tiebreaker window widened +0.10 in gallery re-ID
 
-**Impact:** Team separation on similar uniforms: ~42% → ~79%.
+**Impact (estimate, not measured):** team separation on similar uniforms ~42% → ~79%.
 
 ---
 
@@ -189,7 +189,7 @@ this log are unaudited too.
 
 **Fix (02-02):** `JerseyVotingBuffer(deque, maxlen=3)` — only confirm jersey number when same value appears 2+ times in last 3 frames.
 
-**Impact:** Jersey number confidence: ~31% → ~68% per player per clip.
+**Impact (estimate, not measured):** jersey number confidence ~31% → ~68% per player per clip.
 
 ---
 
@@ -231,7 +231,7 @@ Self-improving data collection loop for player statistics:
 
 **Fix:** Added Lucas-Kanade optical flow as tertiary fallback. When CSRT tracking error >30px/frame, switch to optical flow for ball position interpolation.
 
-**Impact:** Ball detection on shots: ~42% → ~78%.
+**Impact (estimate, not measured):** ball detection on shots ~42% → ~78%.
 
 ---
 
@@ -241,7 +241,7 @@ Self-improving data collection loop for player statistics:
 
 **Fix:** Extended gallery TTL from 50 → 300 frames. MAX_LOST from 30 → 90.
 
-**Impact:** ID continuity for players returning after timeouts/substitutions: ~55% → ~88%.
+**Impact (estimate, not measured):** ID continuity for players returning after timeouts/substitutions ~55% → ~88%.
 
 ---
 
@@ -251,7 +251,7 @@ Self-improving data collection loop for player statistics:
 
 **Fix:** Migrated to YOLOv8n via ultralytics. Detection call: `model(frame, classes=[0], conf=0.35)`.
 
-**Impact:** Unblocked all CV development. Detection accuracy similar (~87% vs ~85% for Mask R-CNN on sports footage).
+**Impact:** Unblocked the video work. The log put detection at ~87% against ~85% for Mask R-CNN; both are estimates, not measured on this footage.
 
 ---
 
@@ -263,7 +263,7 @@ Self-improving data collection loop for player statistics:
 
 | Fix | Expected Impact | Effort |
 |-----|-----------------|--------|
-| Pose estimation (ankle keypoints) | Position ±15" → ±6-8" | 3 days |
+| Pose estimation (ankle keypoints) | aimed for a position within 6 to 8 inches; the assumed starting 15 was never measured and is withdrawn | 3 days |
 | ByteTrack replacement | ID switches 15% → 3% | 2 days |
 | YOLOv8x upgrade | Detection 87% → 94% | 1 day |
 | Per-clip court homography | Correct mapping for all broadcast angles | 2 days |

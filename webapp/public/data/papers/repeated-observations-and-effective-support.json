@@ -6,7 +6,7 @@
     "CourtVision research"
   ],
   "date": "2026-09-16",
-  "revised": "2026-12-22",
+  "revised": "2026-12-30",
   "sport": "all",
   "keywords": [
     "effective sample size",
@@ -39,7 +39,7 @@
         {
           "type": "callout",
           "label": "Correction",
-          "text": "2026-12-22: earlier versions said every MLB bin interval is wider after segmentation. On the model side four of the ten are wider and six are narrower."
+          "text": "2026-12-22: earlier versions said every MLB bin interval is wider after segmentation. On the model side four of the ten are wider and six are narrower. 2026-12-30: the MLB bin table now prints each interval instead of only yes or no, and a soccer bin table was added. No published number changed."
         }
       ]
     },
@@ -186,7 +186,8 @@
             "Games, n_games",
             "Rows per game",
             "Calibration gap",
-            "95% gap CI excludes zero"
+            "95% interval of the gap",
+            "Interval excludes zero"
           ],
           "rows": [
             [
@@ -195,6 +196,7 @@
               "86",
               "24.1",
               "0.0119",
+              "-0.0366 to 0.0821",
               "no"
             ],
             [
@@ -203,6 +205,7 @@
               "73",
               "26.0",
               "-0.1099",
+              "-0.1530 to -0.0456",
               "yes"
             ],
             [
@@ -211,6 +214,7 @@
               "69",
               "25.7",
               "-0.1384",
+              "-0.2157 to -0.0448",
               "yes"
             ],
             [
@@ -219,6 +223,7 @@
               "80",
               "27.7",
               "-0.1232",
+              "-0.2303 to 0.0139",
               "no"
             ],
             [
@@ -227,6 +232,7 @@
               "100",
               "38.6",
               "-0.0867",
+              "-0.2195 to 0.0512",
               "no"
             ],
             [
@@ -235,6 +241,7 @@
               "114",
               "49.4",
               "0.0087",
+              "-0.1026 to 0.1217",
               "no"
             ],
             [
@@ -243,6 +250,7 @@
               "95",
               "42.4",
               "-0.0043",
+              "-0.1475 to 0.1340",
               "no"
             ],
             [
@@ -251,6 +259,7 @@
               "70",
               "28.9",
               "0.0752",
+              "-0.0376 to 0.1775",
               "no"
             ],
             [
@@ -259,6 +268,7 @@
               "81",
               "29.7",
               "0.0927",
+              "0.0298 to 0.1376",
               "yes"
             ],
             [
@@ -267,10 +277,125 @@
               "61",
               "23.6",
               "0.0282",
+              "-0.0063 to 0.0488",
               "no"
             ]
           ],
           "note": "calibration_stability.json sports.mlb.sides.model_prob.bins[].{bin_lo,bin_hi,n,n_games,gap,gap_ci,significant}, as of 2026-09-16; rows per game is n divided by n_games, a direct ratio of the two published columns."
+        },
+        {
+          "type": "p",
+          "text": "Read one row in full. The MLB model's 0.1-0.2 bin has 1,900 rows, but they come from 73 games. Outcomes ran 10.99 percentage points below the forecast, and the 95 percent interval that resamples those games runs from -15.30 to -4.56 points. An interval built on 1,900 independent rows would be much narrower, and it would be wrong."
+        },
+        {
+          "type": "table",
+          "caption": "International soccer model-side reliability bins: rows versus games (segment-clean corpus, flagged low power)",
+          "columns": [
+            "Bin",
+            "Rows, n",
+            "Games, n_games",
+            "Rows per game",
+            "Calibration gap",
+            "95% interval of the gap",
+            "Interval excludes zero"
+          ],
+          "rows": [
+            [
+              "0.0-0.1",
+              "1,284",
+              "19",
+              "67.6",
+              "0.6217",
+              "0.3572 to 0.8280",
+              "yes"
+            ],
+            [
+              "0.1-0.2",
+              "792",
+              "20",
+              "39.6",
+              "0.3752",
+              "0.1324 to 0.6526",
+              "yes"
+            ],
+            [
+              "0.2-0.3",
+              "669",
+              "15",
+              "44.6",
+              "0.1929",
+              "0.0047 to 0.4585",
+              "yes"
+            ],
+            [
+              "0.3-0.4",
+              "449",
+              "11",
+              "40.8",
+              "0.3664",
+              "0.0269 to 0.6176",
+              "yes"
+            ],
+            [
+              "0.4-0.5",
+              "180",
+              "5",
+              "36.0",
+              "0.5524",
+              "0.5087 to 0.5812",
+              "yes"
+            ],
+            [
+              "0.5-0.6",
+              "202",
+              "5",
+              "40.4",
+              "0.4488",
+              "0.4356 to 0.4550",
+              "yes"
+            ],
+            [
+              "0.6-0.7",
+              "136",
+              "5",
+              "27.2",
+              "0.3133",
+              "-0.2935 to 0.3922",
+              "no"
+            ],
+            [
+              "0.7-0.8",
+              "198",
+              "5",
+              "39.6",
+              "0.2445",
+              "0.2106 to 0.2853",
+              "yes"
+            ],
+            [
+              "0.8-0.9",
+              "194",
+              "2",
+              "97.0",
+              "0.1591",
+              "0.1123 to 0.1633",
+              "not judged, under 5 games"
+            ],
+            [
+              "0.9-1.0",
+              "161",
+              "6",
+              "26.8",
+              "0.0381",
+              "0.0214 to 0.0860",
+              "yes"
+            ]
+          ],
+          "note": "calibration_stability.json sports.soccer_intl.sides.model_prob.bins[], as of 2026-09-16. The file sets low_power to true for this corpus: 27 games in all."
+        },
+        {
+          "type": "p",
+          "text": "Soccer shows the same problem with less data. The 0.1-0.2 bin has 792 rows from 20 games, a gap of 37.52 percentage points and an interval from 13.24 to 65.26. The file flags the whole soccer corpus as low power. In five of the ten bins every recorded outcome was 1. Resampling the same few games can then never produce another outcome, so those narrow intervals understate the uncertainty."
         },
         {
           "type": "p",
@@ -431,6 +556,16 @@
         "sports.soccer_intl.n_rows",
         "sports.soccer_intl.n_games",
         "sports.soccer_intl.sides.model_prob.brier",
+        "sports.soccer_intl.low_power",
+        "sports.soccer_intl.sides.model_prob.bins[].bin_lo",
+        "sports.soccer_intl.sides.model_prob.bins[].bin_hi",
+        "sports.soccer_intl.sides.model_prob.bins[].n",
+        "sports.soccer_intl.sides.model_prob.bins[].n_games",
+        "sports.soccer_intl.sides.model_prob.bins[].mean_y",
+        "sports.soccer_intl.sides.model_prob.bins[].gap",
+        "sports.soccer_intl.sides.model_prob.bins[].gap_ci",
+        "sports.soccer_intl.sides.model_prob.bins[].significant",
+        "sports.soccer_intl.sides.model_prob.bins[].low_n",
         "sports.soccer_intl.sides.model_prob.n_significant_bins",
         "sports.soccer_intl.sides.model_prob.n_within_noise_bins",
         "sports.soccer_intl.sides.market_prob.brier",

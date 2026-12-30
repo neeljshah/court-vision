@@ -12,7 +12,8 @@ import { EMPTY_CELL, tierBadgeClass } from "@/lib/tokens";
 import { Badge, Unavailable, Panel } from "@/components/p6/Primitives";
 import { ClvInline } from "./ClvInline";
 import { deriveResult } from "./PmTradeRow";
-import { humanizeMatchup, describeBet } from "@/lib/betdesc";
+import { describeBet } from "@/lib/betdesc";
+import { gameName, paperWords } from "./paperWords";
 import type { PaperTrailRow } from "@/lib/p5api";
 
 function fmtProb(p: number | null): string {
@@ -105,7 +106,7 @@ export function ExecutionDetail({ row, loading, error }: Props) {
       ? (1 / row.model_prob).toFixed(3)
       : EMPTY_CELL;
 
-  const selection = `${humanizeMatchup(row.matchup || row.game_id)} / ${describeBet(row)}`;
+  const selection = `${gameName(row)} / ${describeBet(row)}`;
 
   return (
     <>
@@ -121,11 +122,11 @@ export function ExecutionDetail({ row, loading, error }: Props) {
         <DetailRow label="Selection">
           <span data-testid="detail-selection" className="font-mono text-base text-foreground">{selection}</span>
         </DetailRow>
-        <DetailRow label="Matchup">{humanizeMatchup(row.matchup || row.game_id)}</DetailRow>
+        <DetailRow label="Matchup">{gameName(row)}</DetailRow>
         <DetailRow label="Sport">
           <span className="font-mono uppercase">{row.sport || EMPTY_CELL}</span>
         </DetailRow>
-        <DetailRow label="Market">{row.market_type || EMPTY_CELL}</DetailRow>
+        <DetailRow label="Market">{row.market_type ? paperWords(row.market_type) : EMPTY_CELL}</DetailRow>
         <DetailRow label="Side">{row.side || EMPTY_CELL}</DetailRow>
         {/* A yes/no side only means something next to the contract it was taken on (-CWS vs -CLE). */}
         {row.matchup?.startsWith("KX") ? (

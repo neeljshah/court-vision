@@ -69,6 +69,12 @@ a.ev-chip:hover .ev-chip__status { color: var(--ev-link); }
 .ev-chip[data-status="validation_pending"] .ev-chip__asof,
 .ev-chip[data-status="validation_pending"] .ev-chip__status { color: var(--ev-caution-ink); }
 
+/* A chip that names a file wraps on a phone instead of cutting the name. */
+@media (max-width: 767px) {
+  .ev-chip { flex-wrap: wrap; white-space: normal; }
+  .ev-chip__src { max-width: none; overflow: visible; overflow-wrap: anywhere; }
+}
+
 /* AsOfBadge: the one way an as-of date is written. */
 .ev-asof {
   display: inline-flex;

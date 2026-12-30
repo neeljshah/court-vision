@@ -11,7 +11,10 @@ import { pageMeta } from "@/lib/seo/meta";
 import { findingHref } from "@/lib/analytics/findingHref";
 import { EXPLORATORY_NOTE } from "@/components/analytics/findings/FindingTemplate";
 import { FINDING_SPECS } from "@/components/analytics/findings/findingSpecs";
+import { FINDING_NUMBERS } from "@/components/analytics/findings/findingNumbers";
 import { loadArtifact } from "@/lib/showcase.server";
+import { ModuleChart } from "@/components/analytics/modules/ModuleChart";
+import "./findings.css";
 import integrity from "@/public/data/audits/mlb-ingame-integrity.json";
 
 export const metadata: Metadata = pageMeta("/analytics/findings/", {
@@ -39,7 +42,8 @@ const lede: CSSProperties = {
   marginTop: 16,
 };
 const card: CSSProperties = {
-  display: "block",
+  display: "flex",
+  flexDirection: "column",
   padding: "20px 22px",
   background: "var(--paper-raised)",
   border: "1px solid var(--rule)",
@@ -70,13 +74,17 @@ export default function FindingsIndexPage() {
         {groups.map((g) => <a key={g.sport} href={`#${g.sport}`} style={{ padding: "10px 0" }}>{SPORT[g.sport] ?? g.sport} ({g.items.length})</a>)}
       </nav>
 
+      <ModuleChart id="murphy_decomposition" artifact={loadArtifact("murphy_decomposition")} />
+      <p style={{ fontSize: 14 }}><Link href={findingHref("reliability")} prefetch={false}>The finding behind this chart</Link></p>
+
       {groups.map((g) => (
         <section key={g.sport} id={g.sport} aria-labelledby={`${g.sport}-h`} style={{ marginTop: 36, scrollMarginTop: 76 }}>
           <h2 id={`${g.sport}-h`} className="serif" style={{ fontSize: 25, fontWeight: 500, color: "var(--ink)" }}>{SPORT[g.sport] ?? g.sport}</h2>
-          <div style={{ display: "grid", gap: 16, marginTop: 14, gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,320px),1fr))" }}>
+          <div className="finding-cards">
             {g.items.map((f) => {
               const spec = FINDING_SPECS[f.slug];
-              const artifact = spec && loadArtifact(spec.artifactId);
+              // the join-integrity file is an audit record, not a showcase file
+              const artifact = spec && (f.slug === "ingame-join-integrity" ? integrity : loadArtifact(spec.artifactId));
               const review = integrity.derived_artifacts_under_review.find((entry) => f.artifactIds.includes(entry.artifact));
               return (
                 // prefetch={false}: static export has no RSC prefetch payload, so the
@@ -84,13 +92,14 @@ export default function FindingsIndexPage() {
                 <Link key={f.slug} href={findingHref(f.slug)} style={card} prefetch={false}>
                   <h3 className="serif" style={{ fontWeight: 500, fontSize: 21, color: "var(--ink)", marginBottom: 8 }}>{f.title}</h3>
                   <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--ink-2)" }}>{spec?.claim ?? f.dek}</p>
+                  {artifact ? <p data-role="numbers" style={{ marginTop: 10, paddingLeft: 12, borderLeft: "2px solid var(--accent)", fontSize: 14.5, lineHeight: 1.55, color: "var(--ink)" }}>{FINDING_NUMBERS[f.slug]?.(artifact)}</p> : null}
                   {spec ? <p style={{ marginTop: 8, fontSize: 13.5, lineHeight: 1.5, color: "var(--ink-3)" }}>Limit: {spec.limit}</p> : null}
                   {review ? <p style={{ marginTop: 8, fontSize: 13.5, lineHeight: 1.5, color: "var(--ink)" }}><strong>Under review.</strong> {review.note}</p> : null}
                   {artifact ? <p style={{ marginTop: 8, fontSize: 13.5, lineHeight: 1.5, color: "var(--ink-2)" }}>Sample: {spec.n(artifact)}</p> : null}
-                  <p className="mono" style={{ marginTop: 12, fontSize: 12, color: "var(--ink-3)" }}>
+                  <p className="mono" style={{ marginTop: "auto", paddingTop: 12, fontSize: 12, color: "var(--ink-3)" }}>
                     {f.asOf ? `as of ${f.asOf.slice(0, 10)}` : "date not published"} / {SPORT[f.sport] ?? f.sport}
                   </p>
-                  <p className="mono" style={{ marginTop: 4, fontSize: 12, color: "var(--ink-3)" }}>{f.artifactStatus}</p>
+                  <p className="mono" style={{ marginTop: 4, fontSize: 12, color: "var(--ink-3)", overflowWrap: "anywhere" }}>{f.artifactStatus}</p>
                 </Link>
               );
             })}

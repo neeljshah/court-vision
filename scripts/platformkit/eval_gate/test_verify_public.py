@@ -51,3 +51,11 @@ def test_readme_row_with_another_figure_fails(tmp_path):
     path = tmp_path / "README.md"
     path.write_text(text.replace("| 0.2465 |", "| 0.2365 |"), encoding="utf-8")
     assert verify(readme=path) == 1
+
+
+def test_readme_row_with_model_and_close_swapped_fails(tmp_path):
+    text = README.read_text(encoding="utf-8")
+    assert "| 0.2465 | close 0.2390 |" in text
+    path = tmp_path / "README.md"
+    path.write_text(text.replace("| 0.2465 | close 0.2390 |", "| 0.2390 | close 0.2465 |"), encoding="utf-8")
+    assert verify(readme=path) == 1

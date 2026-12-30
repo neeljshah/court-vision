@@ -1,8 +1,8 @@
 // Explainers index -- method guides (DESIGN Sec 2 editorial
 // typography). Reads public/data/explainers/explainers.json at build time; every
 // number inside each essay is already verbatim-sourced there (see its own
-// generated_note + "cited" list) -- this index only lists them. No showcase JSON
-// needed, so nothing here can be missing on a fresh clone.
+// generated_note + "cited" list) -- this index only lists them. The one
+// picture is drawn from a showcase file and is left out when that file is missing.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CSSProperties } from "react";
@@ -10,6 +10,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo/meta";
 import { typeset } from "@/lib/analytics/format";
+import { PaperReliabilityCurves, reliabilityCurves } from "@/components/analytics/papers/PaperReliabilityCurves";
+import "../papers/papers.css";
+import "./explainers.css";
 
 export const metadata: Metadata = pageMeta("/analytics/explainers/", {
   title: "Explainers",
@@ -42,42 +45,22 @@ const lede: CSSProperties = {
   maxWidth: 640,
   marginTop: 14,
 };
-const row: CSSProperties = {
-  display: "block",
-  padding: "26px 0",
-  borderTop: "1px solid var(--rule)",
-  textDecoration: "none",
-  color: "inherit",
-};
-const num: CSSProperties = {
-  fontFamily: "var(--font-mono)",
-  fontSize: 12,
-  color: "var(--ink-3)",
-};
-const title: CSSProperties = {
-  fontFamily: "var(--font-display)",
-  fontWeight: 500,
-  fontSize: 25,
-  letterSpacing: "-.01em",
-  color: "var(--ink)",
-  marginTop: 6,
-};
-const dek: CSSProperties = {
-  fontSize: 15.5,
-  lineHeight: 1.6,
-  color: "var(--ink-2)",
-  marginTop: 8,
-  maxWidth: 640,
-};
-const meta: CSSProperties = {
-  fontFamily: "var(--font-mono)",
-  fontSize: 11.5,
-  color: "var(--ink-3)",
-  marginTop: 12,
-};
+// The order in which to read them. An essay that no group names is listed in the last one.
+const GROUPS: { title: string; slugs: string[] }[] = [
+  { title: "How the project works", slugs: ["how-a-possession-simulator-thinks", "what-calibration-means", "the-graveyard", "how-ai-agents-built-this", "what-the-ask-ai-can-and-cannot-tell-you"] },
+  { title: "Reading a forecast score", slugs: ["how-to-read-a-reliability-diagram", "what-a-brier-score-can-and-cannot-tell-you", "why-repeated-ticks-are-not-repeated-evidence", "reading-a-score-decomposition-receipt", "reading-residual-anatomy-by-state"] },
+  { title: "Reading the profile and game pages", slugs: ["reading-an-entity-card", "reading-an-atlas-analysis", "calculation-inputs-how-a-derived-row-is-reproduced", "reading-blowout-timing", "reading-adjacent-state-contrasts"] },
+];
+const PICTURE = "murphy_decomposition";
 
 export default function ExplainersIndexPage() {
   const essays = readEssays();
+  const named = new Set(GROUPS.flatMap((group) => group.slugs));
+  const groups = GROUPS.map((group, index) => ({
+    title: group.title,
+    essays: [...group.slugs.flatMap((slug) => essays.filter((e) => e.slug === slug)), ...(index === GROUPS.length - 1 ? essays.filter((e) => !named.has(e.slug)) : [])],
+  }));
+  const curves = reliabilityCurves(PICTURE);
 
   return (
     <div className="wrap" style={{ paddingTop: 48, paddingBottom: 64 }}>
@@ -90,18 +73,27 @@ export default function ExplainersIndexPage() {
         artifact &mdash; see each essay&rsquo;s sources at the bottom of the page.
       </p>
 
-      <div style={{ marginTop: 28 }}>
-        {essays.map((e, i) => (
-          <Link key={e.slug} href={`/analytics/explainers/${e.slug}`} style={row}>
-            <span style={num}>{String(i + 1).padStart(2, "0")}</span>
-            <div style={title}>{e.title}</div>
-            <p style={dek}>{typeset(e.dek)}</p>
-            <p style={meta}>
-              {e.cited.length} source{e.cited.length === 1 ? "" : "s"} cited
-            </p>
-          </Link>
-        ))}
-      </div>
+      {curves ? <figure className="explainer-picture" aria-labelledby="explainer-picture-title">
+        <h2 id="explainer-picture-title">{curves.spec.title}</h2>
+        <p>Many of these essays are about one kind of chart. This is it: how often things happened, against how often the forecast said they would.</p>
+        <PaperReliabilityCurves curves={curves} />
+        <figcaption>{curves.sample}. Rows from one game are close to copies of each other, so they are fewer independent observations than they look. <Link href="/analytics/explainers/how-to-read-a-reliability-diagram" prefetch={false} data-picture-link>How to read this chart</Link></figcaption>
+      </figure> : null}
+
+      {groups.map((group) => (
+        <section key={group.title} className="explainer-group" aria-label={group.title}>
+          <h2>{group.title}</h2>
+          <div className="explainer-cards">
+            {group.essays.map((e) => (
+              <Link key={e.slug} href={`/analytics/explainers/${e.slug}`} className="explainer-card" data-essay>
+                <h3>{e.title}</h3>
+                <p>{typeset(e.dek)}</p>
+                <small>{e.cited.length} source{e.cited.length === 1 ? "" : "s"} cited</small>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

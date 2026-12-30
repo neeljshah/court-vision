@@ -66,10 +66,11 @@ export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
       <Panel className="mt-2">
         <PanelHead title="paired Brier / CRPS difference, 95% CI, verdict (lower is better)" asOf={day} />
         <div role="region" aria-label="In-game scoreboard table" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-          {/* whitespace-nowrap once, on the table: every cell inherits it inside the scroll wrapper;
-              only the small-sample note opts back out (whitespace-normal). Under 1200px stack-table
+          {/* whitespace-nowrap and overflow-wrap normal once, on the table: a number never breaks inside.
+              The word columns opt back out (whitespace-normal), so the interval drawing keeps its full
+              width instead of being the one part that shrinks. Under 1200px stack-table
               (globals.css) stacks each row; the explicit roles keep the semantics display: grid drops. */}
-          <table role="table" className="stack-table w-full border-collapse whitespace-nowrap text-[13.5px]">
+          <table role="table" className="stack-table w-full border-collapse whitespace-nowrap text-[13.5px] [overflow-wrap:normal]">
             <thead>
               <tr className="text-left">
                 <th scope="col" className="microlabel px-3 py-2">sport</th>
@@ -87,15 +88,15 @@ export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
                 const small = r.verdict.startsWith("MODEL_SHARPER");
                 return (
                   <tr key={`${r.sport}|${r.checkpoint}`} role="row" className="border-t border-border hover:bg-surface-2">
-                    <td role="cell" className="px-3 py-2" title={r.sport}>{sportName(r.sport)}</td>
+                    <td role="cell" className="whitespace-normal px-3 py-2" title={r.sport}>{sportName(r.sport)}</td>
                     <td role="cell" className="px-3 py-2">{r.market.replace("total_runs", "total runs")}</td>
-                    <td role="cell" className="px-3 py-2 text-xs" title={r.checkpoint}>{checkpointName(r.checkpoint)}</td>
+                    <td role="cell" className="whitespace-normal px-3 py-2 text-xs" title={r.checkpoint}>{checkpointName(r.checkpoint)}</td>
                     <td role="cell" data-prefix="n =" className="px-3 py-2 text-right font-data tabular">{r.n}</td>
-                    <td role="cell" data-label="model &minus; market" className="px-3 py-2">
+                    <td role="cell" data-wide data-label="model &minus; market" className="px-3 py-2">
                       {d ? (
                         <div className="flex items-center gap-2">
-                          <DeltaBars delta={d.delta} ci={d.ci} verdict={r.verdict} />
-                          <span className="font-data tabular text-foreground">{fmt(d.delta)}</span>
+                          <span className="flex w-[132px] shrink-0"><DeltaBars delta={d.delta} ci={d.ci} verdict={r.verdict} /></span>
+                          <span className="whitespace-nowrap font-data tabular text-foreground">{fmt(d.delta)}</span>
                           <ReceiptChip sourceArtifact={r.source} asOf={asOf} verified="edge_claimed:false"
                             verdict={r.verdict} n={r.n} ci={d.ci} />
                         </div>
@@ -104,9 +105,9 @@ export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
                       )}
                     </td>
                     <td role="cell" data-label="95% CI" className="px-3 py-2 text-right font-data tabular text-muted-foreground">
-                      {d ? `[${fmt(d.ci[0])}, ${fmt(d.ci[1])}]` : "-"}
+                      {d ? <span className="whitespace-nowrap">{`[${fmt(d.ci[0])}, ${fmt(d.ci[1])}]`}</span> : "-"}
                     </td>
-                    <td role="cell" data-wide className="px-3 py-2">
+                    <td role="cell" data-wide className="whitespace-normal px-3 py-2">
                       {PLAIN_VERDICT[r.verdict] && <div className="text-foreground">{PLAIN_VERDICT[r.verdict]}</div>}
                       <span className="inline-block border border-border px-1.5 py-px font-data text-xs text-foreground">
                         {r.verdict}

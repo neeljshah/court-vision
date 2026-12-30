@@ -8,12 +8,24 @@
 .rf-sport h2 { color: var(--ink); font-family: var(--font-display); font-size: 24px; font-weight: 500; }
 .rf-denominator { margin-top: 8px; font-family: var(--font-mono); font-size: 13px; }
 .rf-table-wrap { margin-top: 14px; max-width: 100%; overflow-x: auto; }
-.rf-table { width: 100%; min-width: 850px; border-collapse: collapse; font-feature-settings: "tnum" 1; }
+.rf-table { width: 100%; min-width: 780px; border-collapse: collapse; font-feature-settings: "tnum" 1; }
 .rf-table caption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.rf-table th { padding: 8px 12px; border-bottom: 1px solid var(--rule-strong); color: var(--ink-3); font-size: 11px; letter-spacing: .06em; text-align: left; text-transform: uppercase; white-space: nowrap; }
-.rf-table td { padding: 11px 12px; border-bottom: 1px solid var(--rule); color: var(--ink); font-family: var(--font-mono); font-size: 12px; vertical-align: top; }
+.rf-table thead th { padding: 8px 12px; border-bottom: 1px solid var(--rule-strong); color: var(--ink-3); font-size: 12px; text-align: right; vertical-align: bottom; }
+.rf-table thead th:first-child, .rf-table thead th:last-child, .rf-table td:last-child { text-align: left; }
+.rf-table tbody th { padding: 11px 12px; border-bottom: 1px solid var(--rule); color: var(--ink); font-size: 14px; text-align: left; vertical-align: top; }
+.rf-table td { padding: 11px 12px; border-bottom: 1px solid var(--rule); color: var(--ink); font-family: var(--font-mono); font-size: 13px; text-align: right; vertical-align: top; }
 .rf-table td:last-child { font-family: var(--font-sans); min-width: 255px; }
 .rf-detail { margin-top: 12px; max-width: 800px; font-size: 14px; }
 .rf-links { margin-top: 28px; font-size: 14px; }
 .rf-receipt { margin-top: 24px; }
 .rf-empty { color: var(--ink-2); }
+/* On a phone every row is a short list, the remainder first: in the wide table it was off screen. */
+@media (max-width: 640px) {
+  .rf-table { display: block; min-width: 0; }
+  .rf-table tbody, .rf-table tr { display: block; }
+  .rf-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rf-table tr { padding: 10px 0; border-top: 1px solid var(--rule-strong); }
+  .rf-table tbody th, .rf-table td { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; border: 0; }
+  .rf-table td[data-label]::before { content: attr(data-label); color: var(--ink-3); font-family: var(--font-sans); }
+  .rf-table td:last-child { min-width: 0; }
+}

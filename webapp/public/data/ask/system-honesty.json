@@ -124,7 +124,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The reject ledger holds 804 recorded verdict rows, of which 628 are on a REJECT-family verdict (627 explicit REJECT) against 95 SHIP and 45 SHIP_REVIEW. As of their latest test, 68 distinct sport-signal pairs currently sit on a reject verdict. A REJECT is honest market-efficiency evidence, not a failure.",
+    "answer": "The reject ledger holds 804 recorded verdict rows, of which 628 are on a REJECT-family verdict (627 explicit REJECT) against 95 SHIP and 45 SHIP_REVIEW. As of their latest test, 68 distinct sport-signal pairs currently sit on a reject verdict. The rows count test runs, and many are repeats of the same candidate. A SHIP row is one run that passed, not a signal in use, and a rejection does not show that a market is efficient.",
     "source_artifact": "webapp/public/data/showcase/reject_graveyard.json",
     "as_of": "2026-07-18"
    },
@@ -162,7 +162,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "No general advantage is established by the current pregame comparisons. MLB moneyline trails the proportionally devigged close by +0.0039 Brier (95% interval [+0.0028, +0.0051]); soccer Over/Under 2.5 trails by +0.0076 ([+0.0059, +0.0092]). NBA moneyline has a +0.0063 gap with an interval that includes zero ([-0.0042, +0.0168]); its 372-game sample is underpowered, and reference price timing is unverified. These are probability-error findings only.",
+    "answer": "No general advantage is established by the current pregame comparisons. MLB moneyline trails the proportionally devigged close by +0.0039 Brier (95% interval [+0.0028, +0.0051]); soccer Over/Under 2.5 trails by +0.0076 ([+0.0059, +0.0092]). NBA moneyline has a +0.0063 gap with an interval that includes zero ([-0.0042, +0.0168]); its 372-game sample is underpowered, and reference price timing is unverified. These are probability-error findings only. The soccer result is provisional: a forecast could use results of matches played earlier on the same day, and no corrected run is published.",
     "source_artifact": "docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md",
     "as_of": "2026-09-24"
    },
@@ -546,7 +546,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The five-way NNLS win-probability stack reads 0.709 accuracy and 0.193 Brier under three-fold walk-forward validation. That is an accuracy and Brier measurement, reported without any claim that it beats a closing line; the earlier full-season comparison against the close was withdrawn on 2026-09-14 and is not used as evidence either way.",
+    "answer": "The five-way NNLS win-probability stack reads 0.709 accuracy and 0.193 Brier under three-fold walk-forward validation. That is an accuracy and Brier measurement, reported without any claim that it beats a closing line; the earlier full-season comparison against the close was withdrawn on 2026-09-14 and is not used as evidence either way. The two scores are optimistic, because the blend weights were fitted on the scored games.",
     "source_artifact": "docs/PUBLIC_EVIDENCE.md",
     "as_of": "unknown"
    },
@@ -565,9 +565,9 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Not yet. Every CV-derived feature carries SHAP importance of about 0.0 in the production prop models today, and the CV-lift report reads has_cv_data false. The plumbing is complete and the thesis is credible, but it is honestly labeled as not yet measured rather than a moat.",
-    "source_artifact": "docs/PUBLIC_EVIDENCE.md",
-    "as_of": "unknown"
+    "answer": "Not measured. I found no measured forecast lift from the tracking features. The private lift report reads has_cv_data false, which means that no tracking data was in that run. Earlier text gave this as a SHAP importance of about 0.0 for every feature, but the report is not a per-feature reading. The retrain that was to test the lift did not run, and the earlier basketball pipeline has been paused since 2026-09-17.",
+    "source_artifact": "docs/KNOWN_LIMITATIONS.md",
+    "as_of": "2026-12-30"
    },
    "tags": [
     "computer-vision",
@@ -652,17 +652,18 @@
    ]
   },
   {
-   "q": "How accurate is per-player CV attribution?",
+   "q": "How often is a tracked player given the right name?",
    "alt_phrasings": [
     "can you attribute tracking to individuals",
+    "per-player CV attribution",
     "player-level CV accuracy",
     "slot identity accuracy"
    ],
    "a": {
     "status": "ok",
-    "answer": "Per-player CV attribution is about 4% accurate -- slot identities are not stable across long occlusions. Aggregate team-level and position-level CV features are not validated either: the frozen audit accepted no game as coordinate-quality evidence. This is stated in the known-limitations file rather than buried.",
+    "answer": "An earlier estimate put correct attribution at about 4%, but no scored sample behind it is published. Slot identities in the earlier basketball pipeline are not stable across long occlusions. Aggregate team-level and position-level CV features are not checked either: the later frozen audit accepted no game as coordinate-quality evidence. That pipeline has been paused since 2026-09-17.",
     "source_artifact": "docs/KNOWN_LIMITATIONS.md",
-    "as_of": "2026-06-11"
+    "as_of": "2026-12-30"
    },
    "tags": [
     "computer-vision",
@@ -698,9 +699,9 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes -- the sim_win_prob feature is polarity-inverted at the source, with correlation to home-won of about -0.194, and it remains unpatched because the fix needs a coordinated model retrain cascade. The v1 models learned to flip it internally so they are fine, but the in-play heads carry a silent effect. It is surfaced publicly precisely because it is real, measurable, and not yet fixed.",
+    "answer": "Yes. A private audit of 2026-05-27 found the sim_win_prob feature polarity-inverted at the source, with a correlation to home wins of about -0.194. It remains unpatched because the fix needs a coordinated model retrain. The in-play heads blend that inverted input. An earlier statement that the v1 models are fine is withdrawn as unchecked. The current status and impact are not verified, and no public replay backs these figures.",
     "source_artifact": "docs/KNOWN_LIMITATIONS.md",
-    "as_of": "2026-06-11"
+    "as_of": "2026-12-30"
    },
    "tags": [
     "known-bug",
@@ -871,9 +872,9 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It was retracted on 2026-07-21 as regime-dependent -- it broke in the playoffs, and the in-series PBP replay confirmed the model did not outperform the market in playoff games. The assist candidate stands as an honest reject. The historical measurement stays in the gate artifacts only as a record of the stress-testing method.",
+    "answer": "It was retracted on 2026-07-21 as regime-dependent: it broke in the playoffs. A separate play-by-play replay of Finals games G1 to G3 had a win-probability Brier worse than a coin flip, but it has no market comparison and says nothing about the market either way. The assist candidate stands as an honest reject.",
     "source_artifact": "docs/KNOWN_LIMITATIONS.md",
-    "as_of": "2026-06-11"
+    "as_of": "2026-12-30"
    },
    "tags": [
     "retraction",
@@ -890,7 +891,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Against real closing lines the model shows no measured advantage. On the 2026-09-24 recompute, MLB moneyline (+0.0039 Brier, 95% interval [+0.0028, +0.0051]) and soccer Over/Under 2.5 (+0.0076, [+0.0059, +0.0092]) trail the devigged close, and NBA moneyline cannot tell at 372 games because its interval includes zero. Every candidate, including the strongest one, was ultimately rejected or retracted by the gates.",
+    "answer": "Against real closing lines the model shows no measured advantage. On the 2026-09-24 recompute, MLB moneyline (+0.0039 Brier, 95% interval [+0.0028, +0.0051]) and soccer Over/Under 2.5 (+0.0076, [+0.0059, +0.0092]) trail the devigged close, and NBA moneyline cannot tell at 372 games because its interval includes zero. Every candidate, including the strongest one, was ultimately rejected or retracted by the gates. The soccer result is provisional: a forecast could use results of matches played earlier on the same day, and no corrected run is published.",
     "source_artifact": "docs/JOB_EVIDENCE_PACKET.md",
     "as_of": "2026-09-24"
    },
@@ -1043,7 +1044,7 @@
    ],
    "a": {
     "status": "refused",
-    "answer": "No action-performance figure is provided -- this is a calibrated predictor, and the product rail refuses prohibited language outright. In the answer-engine stress test all 125 prohibited-language questions were refused, ok-rate 0.0. Against real closes the honest finding is that the market is efficient.",
+    "answer": "No action-performance figure is provided -- this is a forecasting project, and the product rail refuses prohibited language outright. In the answer-engine stress test all 125 prohibited-language questions were refused, ok-rate 0.0. No forecast here scored better than the closing price.",
     "source_artifact": "webapp/public/data/showcase/qa_coverage_stats.json",
     "as_of": "2026-07-22"
    },
@@ -1082,9 +1083,9 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "Only the possession simulator's structure is validated. The correct negative teammate correlation of about -0.10 emerges from the mechanics with no hand-tuned matrix, and the same-game-parlay pricing is structurally correct, but there is no real parlay-price capture to grade against. Team totals also run slightly high, so its win-side probabilities are trusted more than its totals.",
+    "answer": "No. What is checked is the simulator's structure, not a result against prices. Teammates share scoring chances, so a negative correlation between them comes from the mechanics; an early build gave about -0.10, and no receipt file carries that number. There is no real same-game-parlay price capture to grade against, so those prices are untested. Team totals also run slightly high and should be read with care.",
     "source_artifact": "docs/KNOWN_LIMITATIONS.md",
-    "as_of": "2026-06-11"
+    "as_of": "2026-12-30"
    },
    "tags": [
     "no-data",
@@ -1121,9 +1122,9 @@
    ],
    "a": {
     "status": "no_data",
-    "answer": "Not fully -- the Kelly correlation matrix is currently unpopulated, so until it is computed the sizing assumes independent selections, which overstates max-loss risk on correlated slates. The fractional-Kelly machinery (quarter-Kelly, drawdown breaker, isotonic-calibrated input) exists, but this specific calibration input is a known gap. It is disclosed rather than assumed complete.",
+    "answer": "No. The saved correlation matrix is filled, but the selection step calls the sizing function without the open exposure. The correlation penalty is therefore multiplied by zero, and Kelly sizing treats selections as independent. How far, and in which direction, that misstates risk on correlated slates is not measured. Until 2026-12-30 this answer said the matrix was empty, which was wrong.",
     "source_artifact": "docs/KNOWN_LIMITATIONS.md",
-    "as_of": "2026-06-11"
+    "as_of": "2026-12-30"
    },
    "tags": [
     "no-data",
@@ -1140,7 +1141,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It is a calibrated multi-sport forecasting system whose strongest signal is that the same builder built the instruments that caught and retracted his own inflated headline numbers. The market-efficiency finding -- well-calibrated but does not beat the close -- is the cleanest output a rigorous validation framework can produce. Accuracy and market outperformance are distinct, and honest rejects are counted as successes.",
+    "answer": "It is a multi-sport forecasting system whose forecasts did not score better than the closing price, published together with the checks that caught and retracted its own inflated headline numbers. That result covers the models and markets tested. It does not show that no signal could work, and a recorded rejection counts as a result.",
     "source_artifact": "docs/PUBLIC_EVIDENCE.md",
     "as_of": "unknown"
    },
@@ -1148,6 +1149,25 @@
     "framing",
     "honesty",
     "summary"
+   ]
+  },
+  {
+   "q": "Is there a known fault in the soccer over/under result?",
+   "alt_phrasings": [
+    "what is wrong with the soccer result",
+    "why is the soccer result provisional",
+    "did the soccer model see same-day results"
+   ],
+   "a": {
+    "status": "ok",
+    "answer": "Yes, found on 2026-12-27 and not yet rerun. The model's league goal average was updated match by match, so a forecast could use results of matches played earlier on the same day. A private diagnostic that removes this moved the model's Brier score by -0.0002 (95% interval -0.0008 to +0.0004). The gap to the close stayed at about +0.0074 over 7,558 matches, so the model still trails the close. The published row holds the first run until a corrected run replaces it.",
+    "source_artifact": "docs/KNOWN_LIMITATIONS.md",
+    "as_of": "2026-12-30"
+   },
+   "tags": [
+    "soccer",
+    "limitations",
+    "leakage"
    ]
   }
  ]

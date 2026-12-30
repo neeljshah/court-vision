@@ -14,10 +14,15 @@ export function PercentileBar({ pct, nRanked, published }: PercentileBarProps) {
   const caption = nRanked
     ? `Percentile rank ${rank} among ${nRanked} ${published ? "published" : "measured"} profiles`
     : `Percentile rank ${rank}`;
+  const end = { fontSize: 12, lineHeight: 1, color: "var(--ink-3)" };
   return (
     <div role="img" aria-label={caption} style={{ marginTop: 6 }}>
+      {/* The ends of the scale are printed, so a bar can be read without its caption. */}
+      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+      <span aria-hidden="true" style={end}>0</span>
       <div
         style={{
+          flex: 1,
           height: 4,
           borderRadius: 2,
           background: "var(--rule)",
@@ -33,7 +38,9 @@ export function PercentileBar({ pct, nRanked, published }: PercentileBarProps) {
           }}
         />
       </div>
-      <div aria-hidden="true" style={{ marginTop: 3, fontSize: 11, color: "var(--ink-3)" }}>
+      <span aria-hidden="true" style={end}>100</span>
+      </div>
+      <div aria-hidden="true" style={{ marginTop: 3, fontSize: 12, color: "var(--ink-3)" }}>
         {caption}
       </div>
     </div>

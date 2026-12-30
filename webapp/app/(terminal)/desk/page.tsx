@@ -10,6 +10,7 @@ import { DeskShell, NotAvailable, Section, T } from "@/components/desk/DeskShell
 import { ScoreboardCompact } from "@/components/desk/ScoreboardCompact";
 import { StatusCard, CensusSummary, DeskNotClaimed } from "@/components/desk/DeskStatus";
 import { CENSUS, CENSUS_SRC, loadUptime, receiptHref } from "@/components/desk/deskExtras.server";
+import { inWords } from "@/components/desk/deskWords";
 import { PaperSummary } from "@/components/desk/PaperSummary";
 import { LedgerNightsChart } from "@/components/desk/NightCharts";
 import { OnThisPage } from "@/components/depth/OnThisPage";
@@ -101,7 +102,7 @@ export default function DeskRecordPage() {
           A refusal is a tick, game or section the scorer declined to use, with the receipt&apos;s reason code.
           Refused rows are counted, never dropped silently.
         </p>
-        {refusalRows.length ? <T head={["stage", "reason code", "count"]} rows={refusalRows} />
+        {refusalRows.length ? <T head={["reason", "code", "stage", "count"]} rows={refusalRows.map(([stage, code, n]) => [inWords(code), inWords(code) === code ? "" : code, stage, n])} />
           : <p className="px-3 py-2 text-xs">No scoreboard or coverage refusals in this export.</p>}
         {desk && desk.refusals.length > 0 && <NotAvailable refusals={desk.refusals} />}
       </Section>

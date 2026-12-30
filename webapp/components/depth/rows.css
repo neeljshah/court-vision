@@ -1,0 +1,18 @@
+/* rows.css -- the one phone layout of the wide tables on the desk, games, receipts, paper and
+   evidence pages: under 768px each row becomes a block, every cell carries its column name
+   (data-label), a data-wide cell takes a full line, and an empty cell takes none. From 768px up
+   it is an ordinary table. `rows-compact` is the short form for long lists: names left, no labels.
+   The child selectors outrank the Tailwind utilities on the cells whatever the load order. */
+@media (max-width: 767px) {
+  .rows-stack, .rows-stack > tbody { display: block; width: 100%; }
+  .rows-stack > thead { display: none; }
+  .rows-stack > tbody > tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; padding: 10px 12px; }
+  .rows-stack > tbody > tr > * { display: block; min-width: 0; padding: 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .rows-stack > tbody > tr > :first-child, .rows-stack > tbody > tr > [data-wide] { grid-column: 1 / -1; }
+  .rows-stack > tbody > tr > :empty { display: none; }
+  .rows-stack > tbody > tr > [data-label]::before { content: attr(data-label); display: block; font: 600 11px/1.5 ui-sans-serif, system-ui, sans-serif; color: hsl(var(--muted-foreground)); }
+
+  .rows-compact > tbody > tr { display: block; padding: 6px 0; }
+  .rows-compact > tbody > tr > :not(:first-child) { display: inline; font-size: 12px; }
+  .rows-compact > tbody > tr > :nth-child(n + 3)::before { content: " / " attr(data-prefix) " "; }
+}

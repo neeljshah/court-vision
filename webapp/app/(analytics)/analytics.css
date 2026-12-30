@@ -56,6 +56,9 @@ body {
   background: var(--paper); color: var(--ink);
   font-family: var(--font-sans); font-size: 16px; line-height: 1.6;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  /* Plex Mono ships in 400 and 500 only (lib/analytics/fonts.ts). Without this line the browser smears a
+     fake bold over the 500 face wherever a rule asks for 600 or 700. The other two faces are variable. */
+  font-synthesis-weight: none;
   min-height: 100vh; display: flex; flex-direction: column;
 }
 main { flex: 1 0 auto; max-width: 100%; overflow-x: clip; overflow-wrap: break-word; }
@@ -253,7 +256,12 @@ main input:where([type="search"], [type="text"], :not([type])) { min-height: 24p
 .an-toc a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 @media (pointer: coarse) { .an-toc a { min-height: 44px; } }
 /* link card: the whole card opens its one link, and the focus ring goes round the card */
-.an-cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; margin-top: 14px; }
+/* rows fill their width: four cards a row, or three where four would leave a hole or one card alone (3, 5, 6, 9) */
+.an-cards { --card: 22%; list-style: none; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+.an-cards:has(> li:first-child:is(:nth-last-child(3), :nth-last-child(4n + 5), :nth-last-child(6))) { --card: 30%; }
+.an-cards > li { flex: 1 1 var(--card); }
+@media (max-width: 999px) { .an-cards > li { flex-basis: 45%; } }
+@media (max-width: 599px) { .an-cards > li { flex-basis: 100%; } }
 .an-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); transition: border-color var(--dur-fast) var(--ease-ui); }
 .an-card:hover { border-color: var(--accent); }
 .an-card > a { font-size: 16px; font-weight: 600; line-height: 1.35; }

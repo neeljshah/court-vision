@@ -1,7 +1,7 @@
 .cc-page { max-width: 1120px; margin: 0 auto; padding: 48px 24px 64px; }
 .cc-kicker, .cc-section-head > div > p, .cc-outcomes > p, .cc-classes > p { color: var(--ink-3); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .cc-page h1 { margin: 8px 0 16px; color: var(--ink); font-family: var(--font-display); font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.03; }
-.cc-intro { max-width: 780px; color: var(--ink-2); font-size: 17px; line-height: 1.7; }
+.cc-intro { max-width: 780px; margin-top: 18px; color: var(--ink-2); font-size: 17px; line-height: 1.7; }
 .cc-shell { margin-top: 36px; }
 .cc-selector { display: flex; flex-wrap: wrap; gap: 8px; }
 .cc-selector button { min-height: 36px; border: 1px solid var(--rule-strong); border-radius: var(--radius-btn); background: var(--paper-raised); color: var(--ink-2); cursor: pointer; font: 700 12px var(--font-mono); padding: 0 12px; }

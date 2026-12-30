@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PitchSequencing } from "@/components/analytics/pitch-sequencing/PitchSequencing";
 import { RepeatPictures, type RepeatExcess } from "@/components/analytics/pitch-sequencing/RepeatPictures";
-import { PageContents } from "@/components/analytics/novel/RowPlot";
+import { FigureBand, PageContents, points } from "@/components/analytics/novel/RowPlot";
 import { InspectorReadingTrail } from "@/components/analytics/InspectorReadingTrail";
 import { snapshot } from "@/lib/analytics/labHelpers";
 import { loadPitchSequencing } from "@/lib/analytics/pitchSequencing.server";
@@ -26,6 +26,11 @@ export default function PitchSequencingPage() {
   const overall = excess.panels.overall.cells[0];
   const first = cells[0]?.[0];
   return <div className="ps-page"><p className="ps-kicker">MLB / Pitch order</p><h1>After one pitch, which pitch comes next?</h1>
+    {first?.probability != null ? <FigureBand items={[
+      { value: `${repeats} of ${data.pitchTypes.length}`, text: "pitch types were followed most often by the same type again", sample: `${count(all?.transitionsInClass)} pairs of pitches, 2025 MLB season`, date: data.asOf, share: repeats / data.pitchTypes.length },
+      { value: pct(first.probability), text: `of the time, a ${pitchName(first.from).toLowerCase()} was followed by another`, sample: `${count(first.count)} of ${count(first.denominator)} pairs, no interval`, date: data.asOf, share: first.probability },
+      { value: points(overall.excess), text: "more repeats than each pitcher's own mix of pitches would give by chance", sample: `${count(overall.n_pairs)} pairs, 95% interval ${(overall.ci95[0] * 100).toFixed(1)} to ${(overall.ci95[1] * 100).toFixed(1)}`, date: excess.as_of },
+    ]} /> : null}
     {first?.probability != null ? <PageAnswer
       question="Do pitchers tend to throw the same pitch twice in a row?"
       answer={<>Often. For {repeats} of the {data.pitchTypes.length} pitch types shown, the same type again was the most common next pitch. After a {pitchName(first.from).toLowerCase()}, another followed {pct(first.probability)} of the time. Most of that comes from each pitcher's own favourites: his usual mix alone would give {pct(overall.expected_repeat_rate)} repeats over all types, and the record shows {pct(overall.repeat_rate)}.</>}

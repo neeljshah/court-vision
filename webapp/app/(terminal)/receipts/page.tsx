@@ -17,10 +17,11 @@ import { PRODUCT_NAME } from "@/lib/api";
 import { Panel, PanelHead, Num } from "@/components/ui/terminal";
 import { OnThisPage } from "@/components/depth/OnThisPage";
 import { IntervalChart } from "./IntervalChart";
+import "@/components/depth/rows.css";
 import { githubDoc } from "@/components/shell/nav";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
-import { DELTA_HEADER, CELL_FLOOR, FAILED_CORPUS, modelMinusMarketCell, underFloor, verdictCounts, verdictWords } from "./ledger";
+import { DELTA_HEADER, CELL_FLOOR, FAILED_CORPUS, checkpointWords, modelMinusMarketCell, underFloor, verdictCounts, verdictWords } from "./ledger";
 
 export const metadata: Metadata = pageMeta("/receipts/", {
   title: "Receipts: every scored comparison",
@@ -154,44 +155,43 @@ export default function ReceiptsPage() {
           <Panel>
             <span id="receipts-ledger" className="block scroll-mt-28" />
             <PanelHead title="calibration ledger" asOf={data.generated_at} />
-            <div role="region" aria-label="Calibration ledger" tabIndex={0} className="overflow-x-auto">
-              <table className="w-full border-collapse text-sm">
+            <div role="region" aria-label="Calibration ledger" tabIndex={0} className="relative overflow-x-auto">
+              <table className="rows-stack w-full border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-border text-left">
-                    <th scope="col" className="microlabel px-3 py-1.5">sport/market</th>
-                    <th scope="col" className="microlabel px-3 py-1.5">checkpoint</th>
-                    <th scope="col" className="microlabel px-3 py-1.5">model</th>
-                    <th scope="col" className="microlabel px-3 py-1.5">market</th>
-                    <th scope="col" className="microlabel px-3 py-1.5">{DELTA_HEADER}</th>
-                    <th scope="col" className="microlabel px-3 py-1.5 text-right">n</th>
-                    <th scope="col" className="microlabel px-3 py-1.5">verdict</th>
-                    <th scope="col" className="microlabel px-3 py-1.5">source</th>
+                    <th scope="col" className="microlabel px-2 py-1.5">sport and moment</th>
+                    <th scope="col" className="microlabel px-2 py-1.5">model</th>
+                    <th scope="col" className="microlabel px-2 py-1.5">market</th>
+                    <th scope="col" className="microlabel min-w-[12rem] px-2 py-1.5">{DELTA_HEADER}</th>
+                    <th scope="col" className="microlabel px-2 py-1.5 text-right">n</th>
+                    <th scope="col" className="microlabel px-2 py-1.5">verdict</th>
+                    <th scope="col" className="microlabel px-2 py-1.5">source</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.rows.map((r, i) => (
-                    <tr key={i} className="border-b border-border hover:bg-surface-2">
-                      <td className="px-3 py-1.5">
+                    <tr key={i} className="border-b border-border align-top hover:bg-surface-2">
+                      <td className="px-2 py-1.5">
                         <Link
                           href={`/receipts/${i}`}
                           className="text-primary underline decoration-dotted underline-offset-2 hover:no-underline"
                         >
-                          {r.sport_market}<span className="sr-only">{" at " + r.checkpoint.replace(/[|_]/g, " ")}</span>
+                          {r.sport_market}<span className="sr-only">{" at " + checkpointWords(r.checkpoint)}</span>
                         </Link>
+                        <span className="block text-xs text-muted-foreground" title={r.checkpoint}>{checkpointWords(r.checkpoint)}</span>
                       </td>
-                      <td className="px-3 py-1.5">{r.checkpoint}</td>
-                      <td className="px-3 py-1.5 font-data">{r.model}</td>
-                      <td className="px-3 py-1.5 font-data">{r.market}</td>
-                      <td className="px-3 py-1.5 font-data" data-role="delta">{modelMinusMarketCell(r.delta_ci)}</td>
-                      <td className="px-3 py-1.5 text-right">
+                      <td data-label="model" className="px-2 py-1.5 font-data text-xs">{r.model}</td>
+                      <td data-label="market" className="px-2 py-1.5 font-data text-xs">{r.market}</td>
+                      <td data-label={DELTA_HEADER} data-wide className="whitespace-nowrap px-2 py-1.5 font-data text-xs" data-role="delta">{modelMinusMarketCell(r.delta_ci)}</td>
+                      <td data-label="n (games)" className="px-2 py-1.5 text-right text-xs">
                         <Num>{r.n}</Num>
                       </td>
-                      <td className={`px-3 py-1.5 font-mono text-[11px] font-bold ${verdictClass(r.verdict, r.n)}`}>
+                      <td data-label="verdict" data-wide className={`px-2 py-1.5 font-mono text-[11px] font-bold [overflow-wrap:anywhere] ${verdictClass(r.verdict, r.n)}`}>
                         {underFloor(r.verdict, r.n) ? (
                           <span data-role="qualifier" title={r.verdict}>cannot tell (n below the {CELL_FLOOR}-game floor)</span>
                         ) : <>{r.verdict}<span className="block font-sans text-xs font-normal text-muted-foreground">{verdictWords(r.verdict, r.n)}</span></>}
                       </td>
-                      <td className="px-3 py-1.5 font-data text-[11px] text-faint"><a className="underline" href={githubDoc(r.src)}>{r.src}</a></td>
+                      <td data-label="source file" data-wide className="px-2 py-1.5 font-data text-[11px] text-faint [overflow-wrap:anywhere]"><a className="underline" title={r.src} href={githubDoc(r.src)}>{r.src.split("/").pop()}</a></td>
                     </tr>
                   ))}
                 </tbody>

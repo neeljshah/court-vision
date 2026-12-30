@@ -7,13 +7,16 @@ import Link from "next/link";
 import { CONTACT_EMAIL, GITHUB, PORTFOLIO, githubDoc } from "@/components/shell/nav";
 import type { Metadata } from "next";
 import { basePath, pageMeta } from "@/lib/seo/meta";
-import { FIGURES } from "@/lib/figures";
+import { FIGURES, RETRACTED_TOKENS } from "@/lib/figures";
+import { headlineFigures } from "@/lib/canonicalFigures.server";
+import { CommandText } from "@/components/showcase/CommandText";
+import { FigureBand } from "@/components/home/FigureBand";
 import { OnThisPage } from "@/components/home/OnThisPage";
 import { SoccerFault } from "@/components/home/SoccerFault";
 import { SportTable } from "./SportTable";
 import { ReceiptChip, Term } from "@/components/evidence";
 import {
-  COMMIT_COUNTS, COMMIT_COUNT_RECEIPT, COMMIT_HISTORY_URL, agentShare, fmtCommits,
+  COMMIT_COUNTS, COMMIT_COUNT_COMMANDS, COMMIT_COUNT_RECEIPT, COMMIT_HISTORY_URL, agentShare, fmtCommits,
 } from "./commitCounts";
 
 export const metadata: Metadata = pageMeta("/about/", {
@@ -33,7 +36,12 @@ const H2 = "scroll-mt-20 text-lg font-semibold text-foreground";
 const P = "text-sm leading-relaxed text-muted-foreground";
 const A = "text-foreground underline underline-offset-2";
 
+const MARKET: Record<string, string> = { mlb: "MLB winner", soccer: "soccer over/under 2.5 goals", nba: "NBA winner" };
+
 export default function AboutPage() {
+  const pregame = headlineFigures();
+  if (pregame.some((f) => f.n == null || f.model == null || f.close == null)) throw new Error("about: a pregame row has no n, model or close");
+  const better = pregame.filter((f) => f.model! < f.close!).length;
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-8">
       <header>
@@ -49,6 +57,16 @@ export default function AboutPage() {
         </p>
         <p className={`mt-2 ${P}`} data-testid="about-why">The aim is a forecaster whose every number someone else can check against the market.</p>
       </header>
+
+      <FigureBand
+        label="The project in three figures"
+        items={[
+          { value: pregame.reduce((a, f) => a + f.n!, 0).toLocaleString("en-US"), text: "games scored against the market price before the start" },
+          { value: `${better} of ${pregame.length}`, text: "comparisons in which my model scored better than that price" },
+          { value: String(RETRACTED_TOKENS.length), text: "headline figures withdrawn after my own checks" },
+        ]}
+        note={`Games: ${pregame.map((f) => `${MARKET[f.sport] ?? f.sport} ${f.n!.toLocaleString("en-US")}`).join(", ")}. Measured ${[...new Set(pregame.map((f) => f.as_of))].join(", ")}. The NBA price is a saved ESPN price, not established as the final one, and the soccer row is provisional.`}
+      />
 
       <OnThisPage stops={[
         { href: "#sports", label: "Sport by sport" }, { href: "#how", label: "How it is built" },
@@ -96,7 +114,8 @@ export default function AboutPage() {
           failed later checks were withdrawn in public and are listed on the{" "}
           <Link href="/evidence/retractions/" prefetch={false} className={A}>retraction record</Link>.
         </p>
-        <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[12px] text-muted-foreground">
+        <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-muted-foreground">
+          The two commands behind the counts:
           <ReceiptChip
             source="git log (public master)"
             asOf={COMMIT_COUNTS.asOf}
@@ -104,10 +123,10 @@ export default function AboutPage() {
             href={COMMIT_HISTORY_URL}
             note={COMMIT_COUNT_RECEIPT}
           />
-          <code data-testid="commit-count-command" className="break-all font-data text-[11px] text-faint">
-            {COMMIT_COUNT_RECEIPT}
-          </code>
         </p>
+        <pre data-testid="commit-count-command" className="m-0 mt-2 border border-border bg-card px-3 py-2.5">
+          <CommandText text={`${COMMIT_COUNT_COMMANDS.total}\n${COMMIT_COUNT_COMMANDS.agentCoAuthored}`} />
+        </pre>
       </section>
 
       <section aria-labelledby="tracking">

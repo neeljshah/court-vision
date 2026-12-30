@@ -1,12 +1,12 @@
 // The results band prints what its files say, and its fixed sentences stay true of them.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { PALETTE } from "@/lib/palette";
 import { NBA_PRICE_NOTE, SOCCER_PROVISIONAL } from "./calibration/CalibrationVerdictTable";
 import { IndexResults } from "./IndexResults";
-import { gapResult, inplayResult, patternResult } from "./indexResults.server";
+import { gapResult, inplayResult, otherCounts, patternResult } from "./indexResults.server";
 
 const read = (path: string) => JSON.parse(readFileSync(join(process.cwd(), path), "utf8"));
 const card = (name: RegExp) => screen.getByRole("article", { name });
@@ -49,6 +49,42 @@ describe("/analytics/ results band", () => {
     expect(box).toHaveTextContent(`${d.soccerBehind} of ${d.soccerAll} checkpoints`);
     expect(box).toHaveTextContent(d.prices.toLocaleString("en-US"));
     expect(screen.getByRole("img", { name: /Inning 9: model/ })).toBeInTheDocument();
+  });
+
+  it("draws every soccer checkpoint beside the baseball picture, the score-only line included", () => {
+    render(<IndexResults />);
+    const soccer = read("public/data/showcase/info_arrival_curve.json").checkpoints.soccer_intl as Record<string, { n: number; model_brier: number; market_brier: number; naive_brier: number }>;
+    const d = inplayResult()!;
+    expect(d.minutes.map((r) => Number(r.label))).toEqual(Array.from({ length: 19 }, (_, i) => i * 5));
+    for (const r of d.minutes) expect([r.n, r.model, r.market, r.naive]).toEqual([soccer[r.label].n, soccer[r.label].model_brier, soccer[r.label].market_brier, soccer[r.label].naive_brier]);
+    expect(d.scoreOnlyAheadOfModel).toBe(19);
+    expect(d.scoreOnlyAheadOfMarket).toBe(9);
+    const box = card(/^During soccer games, my model scored worse than the score alone at 19 of 19 checkpoints/);
+    expect(box).toHaveTextContent("The market scores better than the model at 19 of 19 checkpoints");
+    expect(box).toHaveTextContent("27 international games");
+    expect(within(box).getAllByRole("row", { hidden: true })).toHaveLength(20);
+    expect(box).toHaveTextContent("falls to 33 at minute 90. A draw is scored as half a win.");
+    expect(screen.getByRole("heading", { level: 2, name: "The results in five pictures" })).toBeInTheDocument();
+    expect(screen.getAllByRole("article")).toHaveLength(5);
+  });
+
+  it("draws the baseball lines in the style of the soccer card: market solid, model dashed", () => {
+    const css = readFileSync(join(process.cwd(), "components/analytics/IndexResults.module.css"), "utf8");
+    const curves = readFileSync(join(process.cwd(), "components/analytics/findings/CheckpointCurves.tsx"), "utf8");
+    expect(curves).toContain('["market", "Market", "var(--series-2)", undefined], ["model", "Model", "var(--series-1)", "7 3"]');
+    expect(css).toContain(".model { stroke: var(--series-1); stroke-dasharray: 7 3; }");
+    expect(css).toContain(".market { stroke: var(--series-2); }");
+    expect(css).toContain(".keyMarket { border-top: 3px solid var(--series-2); }");
+    expect(css).toContain(".keyModel { border-top: 3px dashed var(--series-1); }");
+  });
+
+  it("explains counts that differ between pages", () => {
+    render(<IndexResults />);
+    const d = inplayResult()!;
+    expect(d.allPrices! - d.prices - d.extra).toBe(668);
+    expect(card(/^During MLB games/)).toHaveTextContent("counts 27,351 prices for these games: 52 of the difference are extra innings, and the file does not explain the other 668.");
+    expect(otherCounts()).toEqual({ familiesHeld: 121, families: 259, runsHeld: 130, runs: 287, ledgerHeld: 168, ledgerNull: 351 });
+    expect(card(/checks of known sports patterns held up/)).toHaveTextContent("121 of 259 held");
   });
 
   it("adds the sports up to the published totals", () => {

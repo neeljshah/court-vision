@@ -8,7 +8,7 @@
     "53.5 percent from the field. The atlas does not report shot locations.",
     "27.6 percent from three."
   ],
-  "context_note": "Numbers are per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not a full career; the manifest is descriptive_only, with no adjustment for opponent, teammates, role, or shot difficulty and a career_min_minutes>=800 inclusion floor. A low three-point rate reflects a limited-volume, interior-focused shot profile.",
+  "context_note": "Numbers are per-36-minute rates over a 3-season sample, not per-game and not a full career; nothing is adjusted for opponent, teammates, role, or shot difficulty, and only players with at least 800 minutes are included. A low three-point rate reflects a limited-volume, interior-focused shot profile.",
   "cited": [
     {"path": "webapp/public/data/showcase/atlas_nba_manifest.json", "field": "entries[entity=Anthony Davis].key_numbers.career_pts_per36", "value": 25.4},
     {"path": "webapp/public/data/showcase/atlas_nba_manifest.json", "field": "entries[entity=Anthony Davis].key_numbers.career_reb_per36", "value": 12.7},

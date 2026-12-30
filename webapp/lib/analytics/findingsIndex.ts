@@ -41,7 +41,7 @@ export const findingsIndex: Finding[] = [
   define("reliability", "Reliability decomposition and its closure check", "Murphy decomposition tables for in-game MLB and international soccer forecasts, with the part of the score they do not account for.", "all", ["murphy_decomposition"]),
   define("forecast-life", "The life of a forecast", "When information arrives before a game, and how the forecast scores as the game goes on.", "all", ["novel_line_half_life", "info_arrival_curve"]),
   define("soccer-home-advantage", "Home advantage in international football", "International matches split on the observed neutral-site flag.", "soccer", ["soccer_home_advantage"]),
-  define("bookmaker-accuracy", "How accurate were the market sources?", "Proportional-devig Brier measurements on shared-game subsets.", "all", ["bookmaker_accuracy"]),
+  define("bookmaker-accuracy", "How close were the market sources' scores?", "Proportional-devig Brier measurements on shared-game subsets.", "all", ["bookmaker_accuracy"]),
   define("rim-deterrence", "Rim deterrence: an on/off leaderboard", "An NBA on/off rim-deterrence leaderboard with its roster confound.", "nba", ["rim_deterrence"]),
   define("league-parity", "How competitive is each season?", "A three-season NBA win-share concentration ledger with scope caveats.", "nba", ["league_parity_index"]),
   define("lineup-synergy", "Lineup synergy: a five-man residual ledger", "A five-man residual ledger published with its small-minutes limitation.", "nba", ["lineup_synergy"]),

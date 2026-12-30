@@ -85,6 +85,11 @@ describe("artifact provenance", () => {
   });
 });
 
+it("shows a document's month as its date", () => {
+  expect(describeDate("December 2026", "source")).toBe("Source as of December 2026");
+  expect(describeDate("Winter 2026", "source")).toBe("Date not published.");
+});
+
 it("keeps a labelled season window and still rejects placeholders", () => {
   expect(describeDate("2025-26 regular season (through 2026-04-12)", "window")).toBe("Observation window 2025-26 regular season (through 2026-04-12)");
   expect(describeDate("Published snapshot", "window")).toBe("Date not published.");

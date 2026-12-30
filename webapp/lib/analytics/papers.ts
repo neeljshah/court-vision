@@ -195,10 +195,18 @@ export function excerpt(text: string, limit = 220): string {
 export type PaperCard = Pick<Paper, "slug" | "title" | "subtitle" | "date" | "revised" | "sport" | "keywords" | "abstract"> & {
   minutes: number;
   artifacts: number;
+  soccer: boolean;
 };
 
 /** Either shape works for the index helpers below; the card is the lighter one. */
 export type PaperListItem = Paper | PaperCard;
+
+/** True when a paper reads soccer data or lists soccer as a keyword; "Cross-sport" alone does not say so. */
+export function coversSoccer(item: PaperListItem): boolean {
+  if ("soccer" in item) return item.soccer;
+  return item.sport === "soccer_intl" || item.keywords.some(word => /soccer/i.test(word))
+    || item.evidence.some(entry => /soccer/i.test([entry.artifact, ...entry.fields].join(" ")));
+}
 
 /** Data files a paper cites: a file cited twice counts once. */
 const citedFiles = (paper: Pick<Paper, "evidence">): number =>
@@ -206,7 +214,7 @@ const citedFiles = (paper: Pick<Paper, "evidence">): number =>
 
 export function toPaperCard(paper: Paper): PaperCard {
   const { slug, title, subtitle, date, revised, sport, keywords, abstract } = paper;
-  return { slug, title, subtitle, date, ...(revised ? { revised } : {}), sport, keywords, abstract, minutes: readingMinutes(paper), artifacts: citedFiles(paper) };
+  return { slug, title, subtitle, date, ...(revised ? { revised } : {}), sport, keywords, abstract, minutes: readingMinutes(paper), artifacts: citedFiles(paper), soccer: coversSoccer(paper) };
 }
 
 export function cardMinutes(item: PaperListItem): number {

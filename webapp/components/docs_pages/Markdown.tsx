@@ -3,6 +3,7 @@
 // withdrawn lines. Long file paths break instead of widening a phone screen. Server component.
 import type { ReactNode } from "react";
 import { inline } from "@/components/evidence/inline";
+import { CommandText } from "@/components/showcase/CommandText";
 import type { Block, ListItem } from "@/lib/docsPages.server";
 
 export function Inline({ text }: { text: string }) {
@@ -27,7 +28,7 @@ function Items({ items, ordered = false }: { items: ListItem[]; ordered?: boolea
 function BlockView({ b }: { b: Block }) {
   switch (b.kind) {
     case "code":
-      return <pre tabIndex={0} aria-label="Command" className="m-0 overflow-x-auto border border-border bg-card px-3 py-2.5"><code className="font-data text-[13px] text-foreground">{b.text}</code></pre>;
+      return <pre className="m-0 border border-border bg-card px-3 py-2.5"><CommandText text={b.text} /></pre>;
     case "quote":
       return <blockquote className="m-0 border-l-2 border-border pl-3"><Inline text={b.text} /></blockquote>;
     case "list":

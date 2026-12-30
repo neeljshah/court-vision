@@ -1,11 +1,13 @@
 // ScoreboardCompact.tsx -- the sealed in-game scoreboard folded to one row per
 // (sport, arm) behind a disclosure, under one summary row per sport. Every cell is
-// kept, INSUFFICIENT included; arms with no ticks fold under their own <details>.
+// kept, INSUFFICIENT included: the cells with prices in a table under the arm table (never a
+// table inside a table cell), the cells without any named in one line per arm.
 // Server component, no client JS. PAPER ONLY: arm A is the venue mid, not a model.
 
 import type { Desk, ScoreRow } from "@/lib/desk.server";
 import { fmt } from "@/lib/desk.server";
 import { T } from "./DeskShell";
+import { inWords } from "./deskWords";
 import { FIGURES } from "@/lib/figures";
 
 const FLOOR = FIGURES.forward_cell_floor_games.value;
@@ -57,32 +59,51 @@ function ArmRows({ groups, arms }: { groups: ArmGroup[]; arms: Record<string, st
     <>
       <thead>
         <tr className="whitespace-nowrap border-b border-border text-left text-faint">
-          {["sport", "arm", "cells", "cells with ticks", "most games in a cell", "verdicts", "detail"].map((h) =>
-            <th key={h} scope="col" className="px-3 py-1 font-normal">{h}</th>)}
+          {ARM_HEAD.map((h) => <th key={h} scope="col" className="px-3 py-1 font-normal">{h}</th>)}
         </tr>
       </thead>
       <tbody>
         {groups.map((g) => (
           <tr key={`${g.sport}-${g.arm}`} className="border-b border-border/50 align-top">
-            <td className="px-3 py-1">{g.sport}</td>
-            <td className="px-3 py-1" title={arms?.[g.arm] ?? undefined}>{g.arm}</td>
-            <td className="px-3 py-1">{g.cells}</td>
-            <td className="px-3 py-1">{g.scored}</td>
-            <td className="px-3 py-1">{g.maxGames} of {FLOOR}</td>
-            <td className="px-3 py-1">{verdictText(g.verdicts)}</td>
-            <td className="px-3 py-1">
-              <details>
-                <summary className="cursor-pointer py-1 underline">show {g.cells} cells</summary>
-                <T head={["segment", "target", "Brier", "log loss", "Brier minus A", "ticks", "games", "verdict", "reason"]}
-                  rows={g.rows.map((r) => [r.segment, r.target, fmt(r.brier), fmt(r.logloss), fmt(r.brier_minus_A),
-                    r.n_ticks ?? "-", r.n_games ?? "-", r.verdict ?? "-",
-                    r.target === "mid" && r.arm === "A" && r.brier === 0 ? MID_NOTE : r.reason ?? ""])} />
-              </details>
-            </td>
+            <th scope="row" className="px-3 py-1 text-left font-normal" title={arms?.[g.arm] ?? undefined}>{g.sport}, arm {g.arm}</th>
+            <td data-label={ARM_HEAD[1]} className="px-3 py-1">{g.cells}</td>
+            <td data-label={ARM_HEAD[2]} className="px-3 py-1">{g.scored}</td>
+            <td data-label={ARM_HEAD[3]} className="px-3 py-1">{g.maxGames} of {FLOOR}</td>
+            <td data-label={ARM_HEAD[4]} className="px-3 py-1">{verdictText(g.verdicts)}</td>
           </tr>
         ))}
       </tbody>
     </>
+  );
+}
+
+const ARM_HEAD = ["sport and arm", "cells", "cells with ticks", "most games in a cell", "verdicts"];
+
+/** Every cell of the groups: the ones that hold prices as rows, the others named with their reason. */
+function Cells({ groups }: { groups: ArmGroup[] }) {
+  const has = (r: ScoreRow) => (r.n_ticks ?? 0) > 0;
+  const rows = groups.flatMap((g) => g.rows.filter(has));
+  return (
+    <div data-testid="scoreboard-cells">
+      {rows.length ? (
+        <T head={["cell", "target", "Brier", "log loss", "Brier minus A", "ticks", "games", "verdict", "note"]}
+          rows={rows.map((r) => [`${r.sport}, arm ${r.arm}, ${r.segment}`, r.target, fmt(r.brier), fmt(r.logloss), fmt(r.brier_minus_A),
+            r.n_ticks ?? "-", r.n_games ?? "-", r.verdict ?? "-",
+            r.target === "mid" && r.arm === "A" && r.brier === 0 ? MID_NOTE : r.reason ? inWords(r.reason) : ""])} />
+      ) : null}
+      <ul className="flex flex-col gap-1 py-2 text-muted-foreground">
+        {groups.filter((g) => g.scored < g.cells).map((g) => {
+          const none = g.rows.filter((r) => !has(r));
+          return (
+            <li key={`${g.sport}-${g.arm}`} data-cells={none.length}>
+              <span className="text-foreground">{g.sport}, arm {g.arm}:</span> {none.length} of {g.cells} cells empty
+              ({[...new Set(none.map((r) => (r.reason ? inWords(r.reason) : "no reason given")))].join("; ")}):{" "}
+              {none.map((r) => `${r.segment} ${r.target}`).join(", ")}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -114,15 +135,17 @@ export function ScoreboardCompact({ sb, arms }: { sb: Sb; arms: Record<string, s
           until it holds {FLOOR} games. This export: {sb.games} games, {sb.ticks} ticks, {sb.rows.length} cells.
           Lower loss is better. The column for most games in a cell counts target=mid cells too.
         </p>
-        <div role="group" aria-label="Scoreboard by sport and arm" tabIndex={0} className="overflow-x-auto">
-          <table className="w-full font-data text-xs" data-testid="scoreboard-compact"><ArmRows groups={live} arms={arms} /></table>
+        <div role="group" aria-label="Scoreboard by sport and arm" tabIndex={0} className="relative overflow-x-auto">
+          <table className="rows-stack w-full font-data text-xs" data-testid="scoreboard-compact"><ArmRows groups={live} arms={arms} /></table>
         </div>
+        <Cells groups={live} />
         {empty.length > 0 && (
           <details className="py-2" data-testid="scoreboard-empty-arms">
             <summary className="cursor-pointer py-1 underline">show {empty.length} empty arms</summary>
-            <div role="group" aria-label="Empty arms by sport" tabIndex={0} className="overflow-x-auto">
-              <table className="w-full font-data text-xs"><ArmRows groups={empty} arms={arms} /></table>
+            <div role="group" aria-label="Empty arms by sport" tabIndex={0} className="relative overflow-x-auto">
+              <table className="rows-stack w-full font-data text-xs"><ArmRows groups={empty} arms={arms} /></table>
             </div>
+            <Cells groups={empty} />
           </details>
         )}
         {arms && (

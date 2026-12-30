@@ -1,5 +1,5 @@
 // PageDepth.tsx -- the small parts the forecast-quality pages share below their short answer: a
-// contents list, a section, and a plain table that stacks into labelled lines on a phone.
+// contents list, a section, a fold, and a plain table that stacks into labelled lines on a phone.
 import type { ReactNode } from "react";
 import "./page-answer.css";
 import "./row-chart.css";
@@ -10,6 +10,11 @@ export function PageContents({ items }: { items: ReadonlyArray<readonly [id: str
 
 export function Depth({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return <section className="depth" aria-labelledby={id}><h2 id={id}>{title}</h2>{children}</section>;
+}
+
+/** Reference material behind one summary line. Nothing in it is hidden for good: a click opens it. */
+export function Fold({ summary, open, children }: { summary: ReactNode; open?: boolean; children: ReactNode }) {
+  return <details className="fold" open={open}><summary>{summary}</summary>{children}</details>;
 }
 
 export function PlainTable({ title, head, rows }: { title: string; head: string[]; rows: string[][] }) {

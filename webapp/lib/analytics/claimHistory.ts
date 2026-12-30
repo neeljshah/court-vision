@@ -103,8 +103,25 @@ export function claimFamilyId(family: Pick<ClaimHistoryFamily, "sport" | "hypoth
   return `claim-family-${encodeURIComponent(family.sport)}-${encodeURIComponent(family.hypothesis)}`;
 }
 
+// Plain words for the short forms in claim names. A form whose meaning the published files do not state stays as written.
+const PLAIN: Record<string, string> = {
+  boxdetail: "box score:", ast: "assists", pts: "points", tov: "turnover", dreb: "defensive rebounds", offrtg: "offensive rating",
+  ft: "free-throw", b2b: "back-to-back", "3in3d": "two or more outings in the last three days", dayafter: "day-after", "14d": "14-day",
+  q1: "first quarter", q2: "second quarter", q3: "third quarter", q4: "fourth quarter", h1: "first half", h2: "second half",
+  x: "by", tto: "times through the order", velo: "velocity", xbh: "extra-base hit", gb: "ground-ball", babip: "BABIP", hr: "home-run", bb: "walks", oaa: "outs above average", milb: "minor-league",
+  xg: "expected goals", ppda: "PPDA", gk: "goalkeeper", sot: "shots on target", setpiece: "set-piece", openplay: "open-play",
+  bp: "break point", h2h: "head-to-head", kmh: "km/h", pooled3season: "three seasons pooled", orig: "original",
+};
+const SAMPLE: Record<string, string> = {
+  combined: "combined sample", h1: "first half of the sample", h2: "second half of the sample",
+  split_A: "sample half A", split_B: "sample half B", split_competition_A: "competition group A", split_competition_B: "competition group B",
+};
+const plainWords = (code: string): string => code.split("_").map(word => PLAIN[word] ?? word).join(" ");
+
+/** A claim's name in plain words. The part after "__" names the sample it was tested on. */
 export function claimFamilyLabel(family: Pick<ClaimHistoryFamily, "hypothesis">): string {
-  return family.hypothesis.replaceAll("_", " ");
+  const [name, ...sample] = family.hypothesis.split("__");
+  return plainWords(name) + sample.map(part => ` (${SAMPLE[part] ?? part.replaceAll("_", " ")})`).join("");
 }
 
 /** Returns only flip links that resolve to a rendered family in this ledger. */

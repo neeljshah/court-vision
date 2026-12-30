@@ -1,7 +1,8 @@
 // StartHere.tsx -- two blocks for the /analytics/ index, both read from published files at build time.
 // StartFindings: the three findings that rest on the most distinct games or matches. RejectedStrip:
-// how many recorded tests ended in a rejection, as a card of the results band. Server components.
+// how many recorded tests ended in a reject or a defer, as a card of the results band. Server components.
 import Link from "next/link";
+import { FINDING_NUMBERS } from "./findings/findingNumbers";
 import { FINDING_SPECS } from "./findings/findingSpecs";
 import { findingAsOf } from "./findings/FindingTemplate";
 import { loadArtifact } from "@/lib/showcase.server";
@@ -13,7 +14,7 @@ export function largestFindings(limit = 3) {
   return Object.entries(FINDING_SPECS).flatMap(([slug, spec]) => {
     const artifact = loadArtifact(spec.artifactId);
     const games = artifact && spec.games?.(artifact);
-    return artifact && games ? [{ slug, title: spec.title, found: spec.claim, games, asOf: findingAsOf(artifact) }] : [];
+    return artifact && games ? [{ slug, title: spec.title, found: spec.claim, numbers: FINDING_NUMBERS[slug]?.(artifact), games, asOf: findingAsOf(artifact) }] : [];
   }).sort((a, b) => b.games - a.games).slice(0, limit);
 }
 
@@ -29,6 +30,7 @@ export function StartFindings() {
           <li key={f.slug} className="an-card">
             <Link href={`/analytics/findings/${f.slug}/`} prefetch={false}>{f.title}</Link>
             <p>{f.found}</p>
+            {f.numbers ? <p>{f.numbers}</p> : null}
             <p className="an-meta">{n(f.games)} games or matches{f.asOf ? `, file dated ${f.asOf}` : ""}</p>
           </li>
         ))}
@@ -47,14 +49,14 @@ export function RejectedStrip() {
   const bulk = g.rejects_by_reason_category.asof_reclaim_sweep;
   const parts: [string, number, string][] = [
     ["var(--series-1)", bulk, "rejected in one bulk re-check"],
-    ["var(--series-2)", g.reject_row_count - bulk, "rejected in separate tests"],
+    ["var(--series-2)", g.reject_row_count - bulk, "rejected or deferred in separate tests"],
     ["var(--null)", all - g.reject_row_count, "any other result, passes included"],
   ];
   return (
     <article className="an-panel" data-testid="rejected-strip" aria-labelledby="res-tests">
-      <h3 id="res-tests">{n(g.reject_row_count)} of {n(all)} recorded tests of new ideas ended in a rejection</h3>
+      <h3 id="res-tests">{n(g.reject_row_count)} of {n(all)} recorded tests of new ideas ended in a reject or a defer</h3>
       <p className="an-text">
-        The tests cover fewer ideas than that, because many were run again: {n(g.latest_per_signal_graveyard_count)} separate ideas have a rejection as their latest result. Passing one test here is not a release.
+        The tests cover fewer ideas than that, because many were run again: {n(g.latest_per_signal_graveyard_count)} separate ideas have one of these as their latest result. A defer is a decision put off. Passing one test here is not a release.
       </p>
       <div className="an-stack" aria-hidden="true">
         {parts.map(([color, value, label]) => <i key={label} style={{ width: `${(value / all) * 100}%`, background: color }} />)}

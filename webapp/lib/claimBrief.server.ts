@@ -93,7 +93,7 @@ const SPECS: Record<string, Spec> = {
     file: out("tennis_showcase"),
     fields: () => ["atp_train_wta_test", "wta_train_atp_test"].flatMap((dir) =>
       ["brier_base", "brier_prior", "n_test_states"].map((k) => ["pregame_prior_cross_corpus", "directions", dir, k])),
-    show: (b1, p1, n1, b2, p2, n2) => ({ number: `${b4(b1)} to ${b4(p1)}, and ${b4(b2)} to ${b4(p2)}`, of: "Brier score without and then with the pregame rating, each way round (lower is better)", sample: `${n(n1)} and ${n(n2)} match states from the tour that was held out` }),
+    show: (b1, p1, n1, b2, p2, n2) => ({ number: `${b4(b1)} to ${b4(p1)}, and ${b4(b2)} to ${b4(p2)}`, of: "Brier score without and then with the pregame rating: men's tour to women's, then women's to men's (lower is better)", sample: `${n(n1)} and ${n(n2)} match states from the tour that was held out` }),
     limit: "This compares my model with a simpler version of itself, not with the market.",
   },
   "cv-pipeline": {

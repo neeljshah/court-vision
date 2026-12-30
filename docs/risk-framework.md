@@ -15,11 +15,15 @@ refer to the build plan of spring 2026. No model here scored better than the clo
 
 | Part | State |
 |---|---|
-| Quarter-Kelly sizing with a 4% cap per bet, 20 open bets and a 15% drawdown stop | in the private code; the constants below were read from it on 2026-12-30 |
+| Quarter-Kelly sizing with a 4% cap per bet | in use in the paper bet selector; read from the private code on 2026-12-30 |
+| At most 3 bets per game, and at most 6% of the bankroll on one player | in use in the paper bet selector |
+| 15% drawdown stop | in the code, but it acts only when a starting balance is passed, and the bet selector does not pass one |
+| Limit of 20 open bets | a constant in the code that nothing reads, so it is not enforced |
 | Live betting switch, off by default | in the private code |
-| Correlation penalty | in the code, but its matrix is unpopulated, so it has no effect |
+| Correlation penalty | in the code with a filled matrix, but the bet selector does not pass the open exposure, so the penalty has no effect |
+| Adaptive sizing (larger or smaller fractions by market age, size of gap or drawdown) | not built; its effect is unmeasured |
 | In-play breaker and API kill switch that fail closed | built and tested ([GO_LIVE_GATES.md](GO_LIVE_GATES.md), gate G4) |
-| Portfolio optimizer in `src/prediction/`, per-game and per-player caps | not built there; a separate research script exists |
+| Portfolio optimizer in `src/prediction/`, and the slate, game, player and cluster caps in the first table below | not built there; a separate research script exists |
 | Bet-level filters and intraday breakers | not built |
 | Daily risk report, monthly packet, stress tests, factor hedging | not built |
 
@@ -28,12 +32,12 @@ refer to the build plan of spring 2026. No model here scored better than the clo
 ## Position Sizing Rules
 
 Position sizes are intended to be computed by a QP optimizer (Phase 15.7,
-`src/prediction/portfolio_optimizer.py`) subject to the constraints below. Phase 15.7
-is not shipped -- that module does not exist yet -- so greedy fractional Kelly in
-src/prediction/betting_portfolio.py *(private repository)* applies
-the same numeric limits as soft constraints today.
+`src/prediction/portfolio_optimizer.py`) subject to the constraints below. That module
+does not exist. The paper path uses quarter-Kelly from
+src/prediction/betting_portfolio.py *(private repository)* with the three limits marked "in use" above, and treats
+bets as independent. The limits in the next table are proposals.
 
-### Per-bet constraints
+### Per-bet constraints (proposed)
 
 | Constraint | Limit | Rationale |
 |-----------|-------|-----------|
@@ -44,25 +48,24 @@ the same numeric limits as soft constraints today.
 
 ### Kelly scaling
 
-Fractional Kelly multiplier *k* varies by market maturity:
+Proposal, not built. The paper path uses *k* = 0.25 everywhere. The fractional Kelly multiplier *k* would vary by market maturity:
 - *k* = 0.25 for markets with fewer than 50 calibrated observations
 - *k* = 0.50 after 50+ observations with ECE < 0.05 on that market
 - *k* = 0.10 when model and Pinnacle disagree on direction (Phase 14.7 triangulation)
 
-When the QP optimizer is active (Phase 15.7), it further scales stakes by:
+The optimizer would further scale stakes by:
 - 0.25× for edge 4–6%
 - 0.50× for edge 6–10%
 - Capped at 0.25× for edge > 10% (a gap that large is more likely a stale line or a model error)
 
 ### Drawdown-adaptive scaling
 
-When the portfolio drawdown exceeds 10% of the high-water mark, all stake multipliers
-are reduced by 0.5 until the drawdown recovers. This is enforced by the QP optimizer
-and the daily orchestrator (Phase 16).
+Proposal, not built: when the portfolio drawdown exceeds 10% of the high-water mark, all stake multipliers
+would be halved until the drawdown recovers.
 
 ### Kelly math as implemented
 
-The greedy fractional-Kelly path that backs these soft constraints is
+The function that computes the stake is
 `src/prediction/betting_portfolio.py::kelly_corr`. The numeric chain:
 
 ```
@@ -78,14 +81,16 @@ stake       = f * bankroll
 | `KELLY_FRACTION` | 0.25 | quarter-Kelly de-risking of noisy edges |
 | `MAX_BET_PCT` | 0.04 | hard per-bet cap (fraction of bankroll) |
 | `KELLY_PCT_MAX` | 0.25 | absolute clamp on any reported Kelly fraction |
-| `MAX_OPEN_BETS` | 20 | portfolio in-flight cap |
-| `MAX_DRAWDOWN_PCT` | 0.15 | `check_drawdown_ok` returns False past this -> stake 0 |
+| `MAX_OPEN_BETS` | 20 | meant as a cap on open bets; nothing reads it |
+| `MAX_DRAWDOWN_PCT` | 0.15 | `check_drawdown_ok` returns False past this -> stake 0, if a starting balance is given |
 
 **Win probability source.** When a calibrated `win_prob_override` is supplied
 (isotonic-calibrated `P(win)`), Kelly uses it directly; otherwise it falls back to
 `implied_prob + edge`, clamped to `[0.05, 0.95]`. **Correlation** is resolved from
 the persisted residual matrix `data/models/prop_corr_matrix.json` (residual, not
-raw-prediction, correlations -- to avoid the inflated `pts-tov=0.80` artifact).
+raw-prediction, correlations -- to avoid the inflated `pts-tov=0.80` artifact). The penalty multiplies that correlation by the
+open exposure, which the bet selector leaves at its default of zero, so it changes nothing there
+([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md#kelly-correlation-matrix-unpopulated)).
 
 **Drawdown guard is a real-money behavior gate.** When the caller omits
 `bankroll_start`, the drawdown guard is **skipped by default** (byte-identical to
@@ -134,8 +139,7 @@ treated as running before any bet_selector output is executed.
 ### Failure alerting
 
 Circuit breaker events are logged to `data/output/alerts/ALERT_{date}.txt` and
-`vault/alerts.log`. Phase 35 adds a Telegram push notification on any circuit breaker
-activation.
+`vault/alerts.log`. A push message on a circuit breaker (Phase 35) was planned.
 
 ---
 
@@ -143,7 +147,7 @@ activation.
 
 ### Daily risk metrics (Phase 37)
 
-Computed on the open portfolio at end-of-day and written to
+Planned, not built. The report would be computed on the open portfolio at end-of-day and written to
 `data/output/risk/risk_YYYYMMDD.json`:
 
 | Metric | Method | Frequency |
@@ -153,7 +157,7 @@ Computed on the open portfolio at end-of-day and written to
 | Expected Shortfall (ES) | Mean loss in worst 5% of scenarios | Daily |
 | Max drawdown (rolling 30 days) | HWM − current P&L | Daily |
 | Sharpe ratio (annualized) | Daily P&L mean / std x √252 | Weekly |
-| CLV beat rate | % bets with positive CLV vs Pinnacle close | Per settled bet |
+| CLV beat rate | % bets with positive CLV vs Pinnacle close (no reading exists) | Per bet with a recorded close |
 | Per-bet risk contribution | Each bet's % contribution to portfolio VaR | Per slate |
 
 ### Monthly risk packet
@@ -214,7 +218,9 @@ factor contributes equally to total portfolio variance.
 
 ## Live Capital Gate (Phase 19)
 
-**Superseded 2026-09-17.** The six pre-registered gates in [GO_LIVE_GATES](GO_LIVE_GATES.md) are the bar for live capital. The checklist below is the earlier, looser one and is not sufficient by itself. It lists these conditions for setting `LIVE_BETTING=1`:
+**Superseded 2026-09-17; kept as history.** All six gates in [GO_LIVE_GATES](GO_LIVE_GATES.md) must pass before a person can consider live use. None has passed. One asks for at least eight weeks in a row of paper quoting with fee-adjusted markouts, and no week has been collected.
+
+The earlier checklist, which no longer decides anything, asked for this before setting `LIVE_BETTING=1`:
 
 | Condition | Threshold |
 |-----------|-----------|
@@ -225,14 +231,8 @@ factor contributes equally to total portfolio variance.
 | Backtest ROI vs paper ROI | Backtest >= 0.7 x paper |
 | Circuit breaker events (last 7 days) | 0 |
 
-All six must pass simultaneously. Partial passes do not unlock live capital.
-
-The gate is **default-deny and human-gated**: `LIVE_BETTING=0` is hard-enforced
-in `src/prediction/bet_selector.py` (it exits non-zero otherwise), and flipping
-the flag is a human action taken only after all six conditions hold. The
-condition that matters most is **CLV beat rate**, not ROI: CLV (holding a better
-number than the close, scored by `src/betting/clv.py`) settles sooner; ROI swings widely
-in small samples and is a diagnostic only. Neither has a reading yet. No real money has been placed.
+The switch is still off by default: `src/prediction/bet_selector.py` exits with an error unless `LIVE_BETTING=0`, and only a
+person may change it. No closing-line value has been measured, and no return is quoted. No real money has been placed.
 
 ---
 

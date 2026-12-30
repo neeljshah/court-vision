@@ -1,0 +1,10 @@
+.figure { max-width: 900px; margin: 20px 0 0; }
+.figure h3 { font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 14px; font-size: 13px; color: var(--ink-2); }
+.key span { display: inline-flex; align-items: center; gap: 7px; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 22px; }
+.panels svg { display: block; width: 100%; height: auto; }
+.panels text { font-size: 13px; fill: var(--ink-2); }
+.name { font-size: 15px; font-weight: 600; color: var(--ink); }
+.sample, .figure figcaption { font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+.figure figcaption { margin-top: 12px; }

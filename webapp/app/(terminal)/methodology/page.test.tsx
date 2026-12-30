@@ -123,14 +123,23 @@ describe("Methodology page", () => {
     expect(BANNED_COPY.test(txt)).toBe(false);
   });
 
-  it("renders the gate ledger token among the badges in its own style, with the one-line legend", () => {
+  it("names each badge in plain words, with the receipt's own code as the lookup key", () => {
     const { container } = render(<MethodologyPage />);
-    const el = container.querySelector('#verified [data-gate="VALIDATION_PENDING"]');
-    expect(el).toHaveClass("ev-gate");
-    expect(el).toHaveTextContent("not yet validated");
-    expect(el?.getAttribute("title")).toBe("VALIDATION_PENDING: not yet validated. gate ledger status, not a packet verdict.");
-    expect(container.querySelectorAll("[data-gate]").length).toBe(1); // the packet badges keep their own style
-    const legend = container.querySelector('#verified [data-testid="gate-status-legend"]');
-    expect(legend?.textContent).toBe("Gate ledger statuses, not packet verdicts: VALIDATION_PENDING = not yet validated.");
+    const badges = [...container.querySelectorAll("#verified dt span[title]")];
+    expect(badges).toHaveLength(6);
+    for (const b of badges) {
+      expect(b.textContent).toMatch(/^[A-Z][a-z, ]+$/);
+      expect(b.closest("div")!.querySelector("dd")!.textContent).toContain(`Written on receipts as ${b.getAttribute("title")}`);
+    }
+    expect(badges.map((b) => b.getAttribute("title"))).toContain("VALIDATION_PENDING");
+  });
+
+  it("draws the self-checks from the same report, and the two parts add up", () => {
+    render(<MethodologyPage />);
+    const c = loadChecks()!;
+    const bar = screen.getByTestId("self-check-bar");
+    expect(c.pass + c.noCheck).toBe(c.total);
+    expect(bar.textContent).toContain(`${c.pass} of ${c.total} analysis scripts passed`);
+    expect(bar.textContent).toContain(`Report of ${c.asOf}.`);
   });
 });

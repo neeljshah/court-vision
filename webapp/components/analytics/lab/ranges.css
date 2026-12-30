@@ -1,6 +1,7 @@
 /* Range tables of the lab catalogue and the analysis pages. Below 740 px each row becomes a block. */
 .ranges{margin:24px 0;scroll-margin-top:84px}.ranges h2{font-size:21px;margin-bottom:8px}
 .ranges-note{font-size:13px;line-height:1.7;color:var(--cv-muted);max-width:820px}
+.ranges-fold{margin-top:14px}.ranges-fold>summary{display:list-item;padding:12px 0;font-size:14px;font-weight:600;color:var(--cv-blue);cursor:pointer}
 .ranges-scroll{overflow-x:auto;margin-top:16px}
 .ranges table{width:100%;min-width:820px;border-collapse:collapse;font-size:13px}
 .ranges th,.ranges td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--cv-line);font-weight:400}

@@ -1,7 +1,8 @@
 // ReliabilityBins.tsx -- calibration diagram (inline SVG, DESIGN tokens only).
 //
-// Predicted probability (x) vs observed frequency (y), against the 45-degree
-// perfect-calibration ideal (thin grey dashed). Model bins render amber and solid
+// Predicted probability (x) vs observed frequency (y), against the 45-degree line on which the two
+// agree (grey dashed). Both axes cover the same range: 0 to 1, or the tenths around the bins when
+// they fill half of that or less; the axis titles then say so. Model bins render amber and solid
 // (--s-model), market bins blue and dashed (--s-market); a bin's row count n shows on
 // hover via a native <title> (the only interactivity DESIGN allows).
 //
@@ -21,12 +22,24 @@ export interface ReliabilityBinsProps {
   height?: number;
 }
 
-const PAD = { l: 34, r: 10, t: 10, b: 26 };
+const PAD = { l: 44, r: 14, t: 10, b: 42 };
+const FONT = { fontSize: 11 };
 
 const SRC_COLOR: Record<ReliabilityBin["source"], string> = {
   model: "hsl(var(--s-model))",
   market: "hsl(var(--s-market))",
 };
+
+/** Same low and high end for both axes, in whole tenths. */
+export function binRange(bins: ReliabilityBin[]): [number, number] {
+  const values = bins.flatMap((b) => [b.p, b.y]);
+  const lo = Math.max(0, Math.floor(Math.min(...values) * 10 + 1e-9) / 10);
+  const hi = Math.min(1, Math.ceil(Math.max(...values) * 10 - 1e-9) / 10);
+  return hi - lo > 0 && hi - lo <= 0.5 ? [lo, hi] : [0, 1];
+}
+
+/** 0 -> "0", 0.25 -> ".25", 1 -> "1". */
+export const tickLabel = (t: number) => (t === 0 || t === 1 ? String(t) : t.toFixed(2).slice(1));
 
 export function ReliabilityBins({
   bins,
@@ -35,10 +48,6 @@ export function ReliabilityBins({
 }: ReliabilityBinsProps) {
   const plotW = width - PAD.l - PAD.r;
   const plotH = height - PAD.t - PAD.b;
-  // x,y in [0,1] -> pixel space; y inverted (0 at bottom).
-  const px = (p: number) => PAD.l + Math.max(0, Math.min(1, p)) * plotW;
-  const py = (v: number) => PAD.t + (1 - Math.max(0, Math.min(1, v))) * plotH;
-
   if (!bins || bins.length === 0) {
     return (
       <span className="font-data text-[10px] text-faint">
@@ -47,7 +56,14 @@ export function ReliabilityBins({
     );
   }
 
-  const ticks = [0, 0.25, 0.5, 0.75, 1];
+  const [lo, hi] = binRange(bins);
+  const whole = lo === 0 && hi === 1;
+  const ticks = whole ? [0, 0.25, 0.5, 0.75, 1] : Array.from({ length: Math.round((hi - lo) * 10) + 1 }, (_, i) => Math.round(lo * 10 + i) / 10);
+  const at = (v: number) => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo);
+  // probability -> pixel space; y inverted (low end at the bottom).
+  const px = (p: number) => PAD.l + at(p) * plotW;
+  const py = (v: number) => PAD.t + (1 - at(v)) * plotH;
+  const span = whole ? "" : `, ${tickLabel(lo)} to ${tickLabel(hi)} only`;
   const bySource = (s: ReliabilityBin["source"]) =>
     bins
       .filter((b) => b.source === s)
@@ -72,7 +88,7 @@ export function ReliabilityBins({
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       role="img"
-      aria-label={`calibration diagram: predicted probability vs observed frequency. ${values}.`}
+      aria-label={`calibration diagram: predicted probability vs observed frequency${whole ? "" : `, both axes from ${lo} to ${hi}`}. ${values}.`}
       className="max-w-full"
     >
       {/* grid + axis ticks */}
@@ -96,36 +112,36 @@ export function ReliabilityBins({
           />
           <text
             x={px(t)}
-            y={height - 8}
+            y={PAD.t + plotH + 15}
             textAnchor="middle"
             fill="hsl(var(--faint))"
             className="font-data"
-            style={{ fontSize: 9 }}
+            style={FONT}
           >
-            {t.toFixed(2).slice(1)}
+            {tickLabel(t)}
           </text>
           <text
             x={PAD.l - 6}
-            y={py(t) + 3}
+            y={py(t) + 4}
             textAnchor="end"
             fill="hsl(var(--faint))"
             className="font-data"
-            style={{ fontSize: 9 }}
+            style={FONT}
           >
-            {t.toFixed(2).slice(1)}
+            {tickLabel(t)}
           </text>
         </g>
       ))}
 
-      {/* perfect-calibration ideal */}
+      {/* forecast equals outcome */}
       <line
-        x1={px(0)}
-        y1={py(0)}
-        x2={px(1)}
-        y2={py(1)}
-        stroke="hsl(var(--faint))"
-        strokeWidth={1}
-        strokeDasharray="3 3"
+        x1={px(lo)}
+        y1={py(lo)}
+        x2={px(hi)}
+        y2={py(hi)}
+        stroke="hsl(var(--muted-foreground))"
+        strokeWidth={1.25}
+        strokeDasharray="4 3"
       />
 
       {/* per-source polyline + dots */}
@@ -155,24 +171,24 @@ export function ReliabilityBins({
       {/* axis microlabels */}
       <text
         x={PAD.l + plotW / 2}
-        y={height - 18}
+        y={height - 6}
         textAnchor="middle"
-        fill="hsl(var(--faint))"
+        fill="hsl(var(--muted-foreground))"
         className="microlabel"
-        style={{ fontSize: 9 }}
+        style={FONT}
       >
-        PREDICTED
+        {`PREDICTED${span}`}
       </text>
       <text
-        x={9}
+        x={11}
         y={PAD.t + plotH / 2}
-        transform={`rotate(-90 9 ${PAD.t + plotH / 2})`}
+        transform={`rotate(-90 11 ${PAD.t + plotH / 2})`}
         textAnchor="middle"
-        fill="hsl(var(--faint))"
+        fill="hsl(var(--muted-foreground))"
         className="microlabel"
-        style={{ fontSize: 9 }}
+        style={FONT}
       >
-        OBSERVED
+        {`OBSERVED${span}`}
       </text>
     </svg>
   );

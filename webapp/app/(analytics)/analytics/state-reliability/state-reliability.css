@@ -6,6 +6,7 @@
 .sr-lede { max-width: 840px; margin-top: 16px; color: var(--ink-2); font-size: 17px; line-height: 1.7; }
 .sr-lede a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
 .sr-grid-wrap:focus-visible, .sr-table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.depth + .sr-lede { margin-top: 28px; }
 .sr-artifact-date { margin-top: 16px; color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; }
 .sr-shell { margin-top: 32px; }
 .sr-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 18px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
@@ -23,9 +24,10 @@
 .sr-grid-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 26px; }
 .sr-grid-panel { min-width: 0; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); padding: 18px; }
 .sr-grid-panel h2 { color: var(--ink); font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; letter-spacing: -.015em; }
-.sr-grid-wrap { max-height: 390px; overflow: auto; margin-top: 14px; }
+.sr-grid-wrap { overflow-x: auto; margin-top: 14px; }
 .sr-grid-table { width: 100%; min-width: 500px; border-collapse: separate; border-spacing: 4px; font-variant-numeric: tabular-nums; }
 .sr-grid-table caption { caption-side: top; color: var(--ink-3); font-size: 12px; line-height: 1.45; padding-bottom: 7px; text-align: left; }
+.sr-grid-table th [title], .sr-table [title] { cursor: help; }
 .sr-grid-table th { background: var(--paper-raised); color: var(--ink-3); font-size: 12px; font-weight: 700; line-height: 1.45; text-align: center; white-space: nowrap; }
 .sr-grid-table thead th { position: sticky; top: 0; z-index: 2; }.sr-grid-table th:first-child { text-align: left; }.sr-grid-table thead th:first-child { left: 0; z-index: 3; }.sr-grid-table tbody th { position: sticky; left: 0; z-index: 1; padding-right: 8px; }
 .sr-grid-table td { min-width: 115px; border: 1px solid var(--rule); border-radius: 6px; padding: 9px 8px; text-align: center; vertical-align: top; }
@@ -34,7 +36,7 @@
 .sr-table-wrap { overflow-x: auto; margin-top: 28px; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-raised); }
 .sr-table { width: 100%; min-width: 760px; border-collapse: collapse; color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
 .sr-table caption { caption-side: top; padding: 12px 14px; color: var(--ink-3); font-size: 12px; text-align: left; }.sr-table th, .sr-table td { padding: 11px 13px; border-top: 1px solid var(--rule); text-align: left; }.sr-table :is(th, td):nth-child(n+4) { text-align: right; }
-.sr-table thead th { border-top: 0; background: var(--paper-tint); color: var(--ink-3); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sr-table thead th { border-top: 0; background: var(--paper-tint); color: var(--ink-3); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .sr-source-fields { max-width: 940px; margin-top: 18px; color: var(--ink-3); font-size: 12px; line-height: 1.45; }.sr-receipt { margin-top: 20px; }.sr-empty { margin-top: 18px; padding: 24px; border: 1px dashed var(--rule-strong); border-radius: var(--radius-card); color: var(--ink-3); }
 .sr-row-inspector { margin-top: 32px; }
 .sr-row-inspector h2 { color: var(--ink); font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; }
@@ -43,4 +45,10 @@
 .sr-reset { min-height: 44px; padding: 8px 14px; border: 1px solid var(--rule-strong); border-radius: var(--radius-btn); background: var(--paper-raised); color: var(--ink); font: 600 13px var(--font-sans); cursor: pointer; }
 .sr-reset:disabled { color: var(--ink-3); cursor: default; }
 .sr-controls select:focus-visible, .sr-reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 680px) { .sr-page { padding: 34px 16px 48px; }.sr-controls select { min-width: min(280px, calc(100vw - 32px)); min-height: 44px; }.sr-toggle button { min-height: 44px; }.sr-grid-panel { padding: 14px; } }
+@media (max-width: 680px) { .sr-page { padding: 34px 16px 48px; }.sr-controls select { min-width: min(280px, calc(100vw - 32px)); min-height: 44px; }.sr-toggle button { min-height: 44px; }.sr-grid-panel { padding: 14px 8px; }
+  /* All five forecast ranges fit a 375px screen: equal narrow columns, the unit is in the button and caption. */
+  .sr-grid-table { min-width: 0; table-layout: fixed; border-spacing: 2px; }
+  .sr-grid-table thead th { font-size: 11px; white-space: normal; }.sr-grid-table th:first-child { width: 58px; padding-right: 2px; font-size: 11px; white-space: normal; }
+  .sr-grid-table td { min-width: 0; padding: 7px 1px; }.sr-grid-table td strong { font-size: 12px; }.sr-cell-support { font-size: 11px; }.sr-unit { display: none; }
+  /* The words stay for a screen reader; the shaded cell and the legend say it to the eye. */
+  .sr-grid-table td.sr-cell-missing strong { font-size: 0; }.sr-grid-table td.sr-cell-missing strong::after { content: "\2013"; font-size: 12px; } }

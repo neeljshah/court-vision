@@ -1,0 +1,159 @@
+{
+ "bucket": "football-tracking",
+ "entries": [
+  {
+   "q": "What is the football tracking work?",
+   "alt_phrasings": [
+    "tell me about the football tracking",
+    "what does the soccer tracker do",
+    "show me the football tracking page"
+   ],
+   "a": {
+    "status": "ok",
+    "answer": "I turned recorded Premier League TV broadcasts into a moving pitch map of the players I could see, and I trained every network in it myself. I ran seven full broadcasts and left out one that failed my camera check. On the other six the map is on for 99.2 of their 587 minutes (17%), and it never shows all 22 players. It works on recorded matches, not live TV. The map, the players and the matches are at /soccer-tracking/.",
+    "source_artifact": "docs/FOOTBALL_TRACKING.md",
+    "as_of": "December 2026"
+   },
+   "tags": [
+    "soccer",
+    "tracking",
+    "football",
+    "overview"
+   ]
+  },
+  {
+   "q": "How much of a match does the football map cover?",
+   "alt_phrasings": [
+    "how often is the football map on",
+    "football tracking coverage"
+   ],
+   "a": {
+    "status": "ok",
+    "answer": "The map is on for 99.2 of 587 broadcast minutes over six matches (17%), from 30.1 minutes on Man United 1-6 Man City down to 4.1 on Crystal Palace 0-3 Chelsea. In 53 sampled wide-shot stills from three of the matches it held 45 of 586 outfield player sightings (8%), because it was on at only 5 of the 53. Those stills come from matches I also used for tuning, and two AI readers judged them, not people.",
+    "source_artifact": "docs/FOOTBALL_TRACKING.md",
+    "as_of": "December 2026"
+   },
+   "tags": [
+    "soccer",
+    "tracking",
+    "football",
+    "coverage"
+   ]
+  },
+  {
+   "q": "How many people does the football detector find?",
+   "alt_phrasings": [
+    "how good is the football player detector",
+    "football detection rate"
+   ],
+   "a": {
+    "status": "ok",
+    "answer": "In wide shots it had not trained on, my detector found 511 of 556 people (92%), with 0.80 extra boxes a frame, on 45 frames. An earlier test on 54 frames gave 664 of 752 (88%). The reference boxes were drawn by an AI model, not by a person, and the frames come from 4 matches.",
+    "source_artifact": "docs/FOOTBALL_TRACKING.md",
+    "as_of": "December 2026"
+   },
+   "tags": [
+    "soccer",
+    "tracking",
+    "football",
+    "detector"
+   ]
+  },
+  {
+   "q": "How often does the football tracker read shirt numbers right?",
+   "alt_phrasings": [
+    "football shirt number reading",
+    "can the football tracker read jersey numbers"
+   ],
+   "a": {
+    "status": "ok",
+    "answer": "My first read, one number per player track, matched an AI reader on 212 of the 215 tracks that reader could see clearly. The tracks come from four matches I also used for tuning. These are clear reads only, and many players are never named. Names come from the shirt number and the public team sheet, and I did not check them separately.",
+    "source_artifact": "docs/FOOTBALL_TRACKING.md",
+    "as_of": "December 2026"
+   },
+   "tags": [
+    "soccer",
+    "tracking",
+    "football",
+    "shirt numbers",
+    "names"
+   ]
+  },
+  {
+   "q": "How well is the football itself tracked?",
+   "alt_phrasings": [
+    "can it track the football itself",
+    "is the football itself on the map"
+   ],
+   "a": {
+    "status": "ok",
+    "answer": "Poorly. It marked 10 of 53 visible balls on Chelsea 3-2 Arsenal and 14 of 65 on Chelsea 4-0 Man United. When it does draw a mark, the mark is usually on the ball: 276 of 295 marks an AI reader could judge, over five matches. All of these are matches I also used for tuning.",
+    "source_artifact": "docs/FOOTBALL_TRACKING.md",
+    "as_of": "December 2026"
+   },
+   "tags": [
+    "soccer",
+    "tracking",
+    "football",
+    "ball"
+   ]
+  },
+  {
+   "q": "Who checked the football tracking results?",
+   "alt_phrasings": [
+    "were the football tracking results checked by people",
+    "football tracking validation"
+   ],
+   "a": {
+    "status": "ok",
+    "answer": "No person has marked the test pictures yet. In every picture check the judge was an AI model, and two AI readers are two runs of the same model. Camera, tracker, position, team, shirt and ball checks were run on matches also used to tune the system, so they do not show how it would do on a new broadcast. The player detector was tested on 45 and 54 wide-shot frames it never trained on, from 4 matches; the stadium of 1 of those matches also appears in training.",
+    "source_artifact": "docs/FOOTBALL_TRACKING.md",
+    "as_of": "December 2026"
+   },
+   "tags": [
+    "soccer",
+    "tracking",
+    "football",
+    "checks"
+   ]
+  },
+  {
+   "q": "How far is a tracked footballer from his true spot on the pitch?",
+   "alt_phrasings": [
+    "football tracking error in metres",
+    "football player location error"
+   ],
+   "a": {
+    "status": "ok",
+    "answer": "I have not measured that. It needs marks made by people, which do not exist yet. What I measured is the drawn pitch against the painted lines: on frames I kept, the median gap was 0.16 m sideways to a line and 0.30 m at a crossing. That covers places near painted lines only and says nothing direct about a player.",
+    "source_artifact": "docs/FOOTBALL_TRACKING.md",
+    "as_of": "December 2026"
+   },
+   "tags": [
+    "soccer",
+    "tracking",
+    "football",
+    "limits"
+   ]
+  },
+  {
+   "q": "What can the football tracking not do yet?",
+   "alt_phrasings": [
+    "football tracking limits",
+    "what is missing from the football tracking"
+   ],
+   "a": {
+    "status": "ok",
+    "answer": "It has no player error in metres and no standard tracking score such as HOTA or IDF1. The map is off in most wide shots, and most visible balls are missed. Paths and names end at every camera cut, and gaps make speed and distance unreliable. No goalkeeper is labelled as one, there is no event feed, and it does not show who has the ball.",
+    "source_artifact": "docs/FOOTBALL_TRACKING.md",
+    "as_of": "December 2026"
+   },
+   "tags": [
+    "soccer",
+    "tracking",
+    "football",
+    "limits"
+   ]
+  }
+ ]
+}

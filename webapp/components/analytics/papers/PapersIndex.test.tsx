@@ -90,6 +90,23 @@ describe("PapersIndex", () => {
     expect(screen.getByLabelText("Keyword")).toHaveValue("pitch mix");
   });
 
+  it("filters to papers that read soccer data, beside the sport buttons, and keeps the choice in the URL", async () => {
+    const cross: Paper = { ...papers[0], slug: "cross", title: "Cross paper", sport: "all", evidence: [{ ...papers[0].evidence[0], fields: ["sports.soccer_intl.n"] }] };
+    const { unmount } = render(<PapersIndex papers={[...papers, cross]} />);
+    const button = screen.getByRole("button", { name: "Covers soccer" });
+    await waitFor(() => expect(button).toBeEnabled());
+    fireEvent.click(button);
+    expect(screen.getByRole("status")).toHaveTextContent("1 of 4 papers");
+    expect(screen.getByRole("link", { name: /Cross paper/ })).toBeInTheDocument();
+    expect(new URLSearchParams(window.location.search).get("covers")).toBe("soccer");
+    unmount();
+    render(<PapersIndex papers={[...papers, cross]} />);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("1 of 4 papers"));
+    fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
+    expect(screen.getByRole("status")).toHaveTextContent("4 of 4 papers");
+    expect(window.location.search).toBe("");
+  });
+
   it("shows the published-empty state without filter controls", () => {
     render(<PapersIndex papers={[]} />);
     expect(screen.getByText(/No papers are published yet/)).toBeInTheDocument();

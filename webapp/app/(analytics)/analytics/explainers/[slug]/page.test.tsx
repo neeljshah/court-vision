@@ -94,7 +94,22 @@ describe("ExplainerPage", () => {
       unmount();
       return Boolean(block);
     });
-    expect(shown).toHaveLength(9);
+    // 11 of 15: the other four have no paper figure drawn from the file they discuss.
+    expect(shown).toHaveLength(11);
+  });
+
+  it("draws the atlas guide from the manifest the guide quotes", () => {
+    const { entries } = JSON.parse(readFileSync(join(process.cwd(), "public", "data", "showcase", "atlas_mlb_pitch_manifest.json"), "utf8")) as { entries: { entity: string; key_numbers: { velo_p50: number } }[] };
+    const types = entries.filter((entry) => entry.entity.startsWith("pitch_type:")).sort((a, b) => b.key_numbers.velo_p50 - a.key_numbers.velo_p50);
+    expect(types).toHaveLength(19);
+    render(<ExplainerPage params={{ slug: "reading-an-atlas-analysis" }} />);
+    const figure = screen.getByTestId("atlas-figure");
+    expect(figure.querySelectorAll("ol > li")).toHaveLength(types.length);
+    const title = within(figure).getByRole("heading", { level: 3 });
+    expect(title).toHaveTextContent(`(${types[0].entity.slice(11)}) at ${types[0].key_numbers.velo_p50.toFixed(1)} mph`);
+    expect(title).toHaveTextContent(`(${types[18].entity.slice(11)}) at ${types[18].key_numbers.velo_p50.toFixed(1)} mph`);
+    expect(figure).toHaveTextContent("Slow Curve (CS)393 pitches, 0.06% of all72.4 mph"); // the row the guide works through
+    expect(figure.textContent).not.toMatch(/undefined|NaN/);
   });
 
   it("gives each new inspector guide a concrete inspector destination", () => {

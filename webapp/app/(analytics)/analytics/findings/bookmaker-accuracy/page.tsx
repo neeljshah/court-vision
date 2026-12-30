@@ -14,8 +14,13 @@ import { FindingTableRegion } from "@/components/analytics/findings/FindingTable
 
 import { FindingUnavailable } from "@/components/analytics/findings/FindingUnavailable";
 import { FindingTemplate } from "@/components/analytics/findings/FindingTemplate";
+import { FINDING_SPECS } from "@/components/analytics/findings/findingSpecs";
 
-export const metadata: Metadata = findingMetadata("bookmaker-accuracy");
+// The browser title is the page's own heading; the findings index still holds an older title.
+export const metadata: Metadata = { ...findingMetadata("bookmaker-accuracy"), title: FINDING_SPECS["bookmaker-accuracy"].title };
+
+// The published file calls a Brier score "accuracy" in one note. The file stays as published; the page prints it in plain words.
+const plainNote = (note: string) => note.replace(/^accuracy is not the same as/, "a low Brier score is not the same as");
 
 type BookRow = { book: string; brier: number; n: number };
 type SportBlock = { market: string; outcome: string; n_shared: number; books: BookRow[] };
@@ -127,7 +132,7 @@ export default function BookmakerAccuracyPage() {
     return (
       <div className="wrap" style={{ paddingTop: 48, paddingBottom: 64 }}>
         <p className="overline">Findings / Grading the books</p>
-        <h1 style={h1}>How accurate were the market sources?</h1>
+        <h1 style={h1}>How close were the market sources&apos; scores?</h1>
         <FindingUnavailable artifactId="bookmaker_accuracy" />
       </div>
     );
@@ -135,35 +140,41 @@ export default function BookmakerAccuracyPage() {
 
   const { tennis, soccer } = data.sports;
   const win = data.observation_window;
+  // Lowest and highest Brier score of each sport, printed as published.
+  const ends = (block: SportBlock) => [...block.books].sort((a, b) => a.brier - b.brier).filter((_, i, all) => i === 0 || i === all.length - 1);
+  const [tennisLow, tennisHigh] = ends(tennis);
+  const [soccerLow, soccerHigh] = ends(soccer);
+  const gap = (low: BookRow, high: BookRow) => (high.brier - low.brier).toFixed(4);
+  const widest = Math.max(tennisHigh.brier - tennisLow.brier, soccerHigh.brier - soccerLow.brier).toFixed(4);
 
   return (
     <FindingTemplate slug="bookmaker-accuracy" artifact={data}>
       <p style={lede}>{data.method}</p>
 
       <p style={headline}>
-        Pinnacle has the lowest Brier on tennis match-winner (0.1975 against 0.1980 for Bet365). On soccer over/under
-        the three sources are within 0.0001 of each other. No significance test was run.
+        {tennisLow.book} has the lowest Brier score on tennis match winner ({tennisLow.brier.toFixed(4)} against {tennisHigh.brier.toFixed(4)} for {tennisHigh.book}).
+        On soccer over/under the {soccer.books.length} sources are within {gap(soccerLow, soccerHigh)} of each other. No significance test was run.
       </p>
 
       <LeaderboardTable
         sport="Tennis -- match winner"
         block={tennis}
-        verdict="In this published subset, Pinnacle has the lowest Brier score; the difference is 0.0005."
+        verdict={`In this published subset, ${tennisLow.book} has the lowest Brier score; ${tennisHigh.book} is ${gap(tennisLow, tennisHigh)} higher.`}
       />
 
       <LeaderboardTable
         sport="Soccer -- over/under 2.5 goals"
         block={soccer}
-        verdict="Pinnacle and the market average are both 0.2395. Bet365 is 0.0001 higher. No interval was computed, so this table does not say whether that difference is more than noise."
+        verdict={`The scores run from ${soccerLow.brier.toFixed(4)} to ${soccerHigh.brier.toFixed(4)}; ${soccerHigh.book} is ${gap(soccerLow, soccerHigh)} above the lowest. No interval was computed, so this table does not say whether that difference is more than noise.`}
       />
 
       <div style={{ marginTop: 32, maxWidth: 700 }}>
         <p style={sectionH}>How close they all are</p>
         <p style={lede}>
-          Across both sports the spread between the sharpest and least-sharp source never exceeds 0.0005 Brier. The
+          In both sports the lowest and the highest source score are at most {widest} apart. The
           published sources are closely grouped on these markets -- the honest headline is the
-          closeness itself, not a ranking. Being sharp is also not the same as being first: this exhibit measures
-          accuracy at the timestamps captured, not who posts a line first.
+          closeness itself, not a ranking. A good score is also not the same as being first: this exhibit scores
+          the prices at the timestamps captured, not who posts a line first.
         </p>
       </div>
 
@@ -190,7 +201,7 @@ export default function BookmakerAccuracyPage() {
           </p>
           <ul style={{ ...lede, marginTop: 0, paddingLeft: 20, fontSize: 14, color: "var(--ink-2)" }}>
             {data.confounds.map((c) => (
-              <li key={c}>{c}</li>
+              <li key={c}>{plainNote(c)}</li>
             ))}
             <li>Results report published source-level Brier values in the stated observation windows.</li>
           </ul>

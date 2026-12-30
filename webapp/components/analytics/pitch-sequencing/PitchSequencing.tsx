@@ -12,6 +12,9 @@ function percent(value: number | null): string {
   return value === null ? "Not published" : `${(value * 100).toFixed(1)}%`;
 }
 
+/** The % sign is a separate span: on a phone the caption says "in percent" and the sign is left out. */
+const cellPercent = (value: number | null) => value === null ? percent(value) : <>{(value * 100).toFixed(1)}<span className="ps-unit">%</span></>;
+
 function count(value: number | null): string {
   return value === null ? "Not published" : value.toLocaleString("en-US");
 }
@@ -24,6 +27,7 @@ export function PitchSequencing({ data }: { data: PitchSequencingData }) {
   const defaults = { classId: data.classes[0]?.id || "", from: data.pitchTypes[0] || "", to: data.pitchTypes[0] || "" };
   const [view, setView] = useState<PitchSequencingViewState>(defaults);
   const [restored, setRestored] = useState(false);
+  const [showTable, setShowTable] = useState(false);
   const selectedClass = data.classes.find(item => item.id === view.classId) || data.classes[0];
   const row = data.pitchTypes.indexOf(view.from);
   const column = data.pitchTypes.indexOf(view.to);
@@ -86,7 +90,7 @@ export function PitchSequencing({ data }: { data: PitchSequencingData }) {
           <text className="ps-axis-label" x="116" y="17">Next pitch</text>
           {data.pitchTypes.map((type, column) => <text key={`column-${type}`} className="ps-axis" x={143 + column * 76} y="44" textAnchor="middle">{type}</text>)}
           {data.pitchTypes.map((from, row) => <g key={from}>
-            <text className="ps-axis" x="102" y={82 + row * 58} textAnchor="end">{from}</text>
+            <text className="ps-axis" x="102" y={88 + row * 58} textAnchor="end">{from}</text>
             {data.pitchTypes.map((to, column) => {
               const cell = pitchCell(data, selectedClass, row, column);
               if (!cell) return null;
@@ -103,21 +107,22 @@ export function PitchSequencing({ data }: { data: PitchSequencingData }) {
           </g>)}
         </svg>
       </div>
-    </Figure>
-    <div className="ps-table-wrap" role="region" aria-label={`${countClassLabel(selectedClass.id)} pitch sequencing table`} data-scroll-region tabIndex={0}>
+      <button type="button" className="ps-table-toggle" aria-expanded={showTable} onClick={() => setShowTable(open => !open)}>{showTable ? "Hide the table" : "Show as a table, with the pairs in each row"}</button>
+    <div className={`ps-table-wrap${showTable ? " ps-table-open" : ""}`} role="region" aria-label={`${countClassLabel(selectedClass.id)} pitch sequencing table`} data-scroll-region tabIndex={0}>
       <table className="ps-table">
-        <caption>{countClassLabel(selectedClass.id)}: conditional pitch sequencing probabilities</caption>
-        <thead><tr><th scope="col">Previous pitch</th><th scope="col">Published row denominator</th>{data.pitchTypes.map(type => <th scope="col" key={type}>{type}</th>)}</tr></thead>
+        <caption>{countClassLabel(selectedClass.id)}: conditional pitch sequencing probabilities<span className="ps-unit-note" aria-hidden="true">, in percent</span></caption>
+        <thead><tr><th scope="col">After</th><th scope="col">Pairs</th>{data.pitchTypes.map(type => <th scope="col" key={type}>{type}</th>)}</tr></thead>
         <tbody>{data.pitchTypes.map((from, rowIndex) => <tr key={from}><th scope="row">{from}</th><td>{count(selectedClass.rowNFrom[rowIndex] ?? null)}</td>{data.pitchTypes.map((to, columnIndex) => {
           const cell = pitchCell(data, selectedClass, rowIndex, columnIndex);
           if (!cell) return <td key={to}>Not published</td>;
           const detail = cell.masked ? "masked row; denominator below published floor" : `${percent(cell.probability)}; count ${count(cell.count)}`;
           const selectedCell = view.from === from && view.to === to;
           const step = cell.probability === null ? 0 : scaleStep(cell.probability, probabilityMaximum);
-          return <td key={to} className={cell.masked ? "ps-table-missing" : `ps-table-seq-${step}`} title={`${from} to ${to}: ${detail}`} aria-label={`${from} to ${to}: ${detail}`}><button type="button" data-ink={cell.masked ? undefined : sequentialInk(step)} aria-pressed={selectedCell} aria-label={`Select ${from} to ${to}: ${cell.masked ? "Masked below floor" : percent(cell.probability)}`} onClick={() => setView({ classId: selectedClass.id, from, to })}>{cell.masked ? "Masked below floor" : percent(cell.probability)}</button></td>;
+          return <td key={to} className={cell.masked ? "ps-table-missing" : `ps-table-seq-${step}`} title={`${from} to ${to}: ${detail}`} aria-label={`${from} to ${to}: ${detail}`}><button type="button" data-ink={cell.masked ? undefined : sequentialInk(step)} aria-pressed={selectedCell} aria-label={`Select ${from} to ${to}: ${cell.masked ? "Masked below floor" : percent(cell.probability)}`} onClick={() => setView({ classId: selectedClass.id, from, to })}>{cell.masked ? "Masked below floor" : cellPercent(cell.probability)}</button></td>;
         })}</tr>)}</tbody>
       </table>
     </div>
+    </Figure>
     <div className="ps-detail" aria-live="polite">
       <p className="ps-detail-label">Selected transition</p>
       {activeCell && <><h2>{activeCell.from} to {activeCell.to}</h2>{activeCell.masked ? <p>This previous-pitch row is masked because its published denominator is below the floor of {count(data.rowMinN)} transitions.</p> : <dl><div><dt>Count</dt><dd>{count(activeCell.count)}</dd></div><div><dt>Row denominator</dt><dd>{count(activeCell.denominator)}</dd></div><div><dt>Conditional probability</dt><dd>{percent(activeCell.probability)}</dd></div></dl>}</>}

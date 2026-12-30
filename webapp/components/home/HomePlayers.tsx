@@ -34,7 +34,7 @@ export function HomePlayers() {
         from the shirt number I read and the public team sheet, and was not checked separately.
       </p>
       <div className="mt-3 grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <svg viewBox="-1.5 -35.5 55.5 71" role="img" className="h-auto w-full max-w-[460px] border border-border bg-surface-2"
+        <svg viewBox="-1.5 -35.5 55.5 71" role="img" className="h-auto w-full max-w-[400px] border border-border bg-surface-2"
           aria-label={`Half a pitch with the paths of the tracked players over the sample. ${t.players.length} named players are marked with shirt numbers at the last place I saw them.`}>
           <HalfPitch />
           {t.paths.map((p, i) => (
@@ -68,15 +68,15 @@ export function HomePlayers() {
               </ul>
             </div>
           ))}
+          <p className="m-0 text-xs leading-relaxed text-muted-foreground sm:col-span-2">
+            Lines: every club dot, broken where I lost it. Numbered dots: the last place I saw each named player. Bars: in how many of the{" "}
+            {t.moments} moments (five a second) he was on the map. Of {t.clubDots.toLocaleString("en-US")} club dots, {t.namedDots.toLocaleString("en-US")} carry
+            a name. One short stretch of one match that I also used for tuning. How far a dot is from the player&apos;s
+            true spot is not measured, so do not read speed or distance from it. The ball and the officials are left out.{" "}
+            <a href={`${basePath()}/soccer-tracking/sample_output.csv`} className="text-foreground underline underline-offset-2">Download the sample file</a>
+          </p>
         </div>
       </div>
-      <p className="m-0 mt-3 max-w-3xl text-xs leading-relaxed text-muted-foreground">
-        Lines: every club dot, broken where I lost it. Numbered dots: the last place I saw each named player. Bars: in how many of the{" "}
-        {t.moments} moments (five a second) he was on the map. Of {t.clubDots.toLocaleString("en-US")} club dots, {t.namedDots.toLocaleString("en-US")} carry
-        a name. One short stretch of one match that I also used for tuning. How far a dot is from the player&apos;s
-        true spot is not measured, so do not read speed or distance from it. The ball and the officials are left out.{" "}
-        <a href={`${basePath()}/soccer-tracking/sample_output.csv`} className="text-foreground underline underline-offset-2">Download the sample file</a>
-      </p>
     </section>
   );
 }

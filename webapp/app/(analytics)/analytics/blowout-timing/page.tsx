@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BlowoutDepth, type BlowoutSource } from "@/components/analytics/blowout-timing/BlowoutDepth";
 import { BlowoutTiming } from "@/components/analytics/blowout-timing/BlowoutTiming";
-import { PageContents } from "@/components/analytics/novel/RowPlot";
+import { LeadGrid, type LeadSource } from "@/components/analytics/blowout-timing/LeadGrid";
+import { FigureBand, PageContents } from "@/components/analytics/novel/RowPlot";
 import { InspectorReadingTrail } from "@/components/analytics/InspectorReadingTrail";
 import { Receipt } from "@/components/analytics/Receipt";
 import { snapshot } from "@/lib/analytics/labHelpers";
 import { loadBlowoutTiming } from "@/lib/analytics/blowoutTiming.server";
 import { PageAnswer } from "@/components/charts/PageAnswer";
-import { count, pct, sportName, wilson95 } from "@/components/charts/answerMath";
+import { count, pct, sportInText, sportName, wilson95 } from "@/components/charts/answerMath";
 import "./blowout-timing.css";
 import { pageMeta } from "@/lib/seo/meta";
 
 export const metadata: Metadata = pageMeta("/analytics/blowout-timing/", {
   title: "Blowout timing",
-  description: "How many recorded MLB and international soccer games had a given margin at the last recorded score, and when that margin was reached for good.",
+  description: "When MLB and international soccer games reached a margin for good, and how often a home lead held in the NBA, by size and minutes left.",
 });
 
 export default function BlowoutTimingPage() {
@@ -32,15 +33,19 @@ export default function BlowoutTimingPage() {
       <p className="bt-lede">The published blowout dynamics artifact is not available in this build.</p>
       <Link href="/analytics/browse/">Browse published modules</Link>
     </> : <>
+    <FigureBand items={answers.map(({ sport, unit, clockField, first, interval }) => ({ value: pct(first.incidence!), share: first.incidence!, date: sports[0].asOf,
+      text: `of ${sportInText(sport)} games had a margin of at least ${first.threshold} ${unit} at the last recorded score; half of those had it for good by ${clockField} ${first.median}`,
+      sample: `${count(first.nGamesDecided)} of ${count(first.nGamesTotal)} games, 95% interval ${pct(interval[0])} to ${pct(interval[1])}` }))} />
     <PageAnswer
       question="How often did a game end with a clear margin, and when did the margin reach that size for good?"
       answer={<>{answers.map(({ sport, unit, clockField, first }) => `${sportName(sport)}: ${count(first.nGamesDecided)} of ${count(first.nGamesTotal)} games (${pct(first.incidence!)}) had a margin of at least ${first.threshold} ${unit} at the last recorded score. In half of those games it was there for good by ${clockField} ${first.median}.`).join(" ")}</>}
       sample={<>{answers.map(({ sport, interval }) => `${sportName(sport)} share, 95% interval ${pct(interval[0])} to ${pct(interval[1])}`).join("; ")} (Wilson interval, worked out on this page from the game counts). No interval is published for the timing.</>}
-      notShown={<>The chance that a lead holds. Leads that were lost are not counted here, and the label is only known after the game.</>}
+      notShown={<>The chance that a baseball or soccer lead holds: leads that were lost are not counted here, and the label is only known after the game. For the NBA alone, <a href="#nba-leads">the grid below</a> gives how often a home lead ended in a win.</>}
     />
-    <PageContents items={[["margins", "Last margins"], ["clock-share", "Share of the game gone"], ["bt-reading", "How to read the panels"], ["bt-panels", "Every threshold"]]} />
-    <p className="bt-lede">For recorded MLB and international soccer games, this page counts how many had a margin of at least a given size at the last recorded score, and when the margin reached that size for good. A threshold becomes permanent at the first recorded score tick from which the margin stays at or above that threshold through the last recorded score tick. The data file does not record whether that final tick is a complete final score.</p>
+    <PageContents items={[["margins", "Last margins"], ["clock-share", "Share of the game gone"], ["nba-leads", "NBA: how often a lead held"], ["bt-reading", "How to read the panels"], ["bt-panels", "Every threshold"]]} />
+    <p className="bt-lede">For recorded MLB and international soccer games, this page counts how many had a margin of at least a given size at the last recorded score, and when the margin reached that size for good. A threshold becomes permanent at the first recorded score tick from which the margin stays at or above that threshold through the last recorded score tick. The data file does not record whether that final tick is a complete final score. {sports.flatMap((sport) => sport.nGamesRaw !== null && sport.nGamesUsable !== null ? [`${sportName(sport.sport)}: ${count(sport.nGamesUsable)} of ${count(sport.nGamesRaw)} recorded games are used, those with at least ${count(sport.minTicksFloor)} readable score records.`] : []).join(" ")}</p>
     <BlowoutDepth sports={sports} source={snapshot<BlowoutSource>("blowout_dynamics")} />
+    <LeadGrid source={snapshot<LeadSource>("comeback_atlas")} />
     <section className="bt-explanation" aria-labelledby="bt-reading">
       <h2 id="bt-reading">How to read the panels</h2>
       <p>The first panel gives the number and share of games whose last recorded margin was at least that size. It is not the chance that such a lead holds. The second panel covers only those games. It lists three times: a quarter of the games had the margin for good by the first (P25), half by the second (the median) and three quarters by the third (P75). A usable game has enough readable score records; that is not proof that the last one is the final score. The baseball clock is the inning number, plus 0.5 for the bottom half, so 7.5 is the bottom of the 7th; quartiles can fall between two half-innings. Rows with too few games keep their counts, but their bars, percentages and times are left out.</p>

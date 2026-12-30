@@ -29,14 +29,16 @@ function published(value: boolean): string {
 function ReliabilityChart({ rows }: { rows: CrossSportRow[] }) {
   const maximum = Math.max(...rows.flatMap(row => [row.reliability_model || 0, row.reliability_market || 0]), 0.01);
   const scale = (value: number) => 180 - (value / maximum) * 132;
-  return <svg className="csc-chart" viewBox="0 0 640 230" role="img" aria-label="Comparable model and market Brier reliability components in squared-probability units; lower is better" data-testid="comparability-chart">
-    <text x="64" y="24">Brier reliability (squared-probability units)</text>
-    {[0, maximum / 2, maximum].map(value => <g key={value}><line className="csc-grid" x1="64" x2="616" y1={scale(value)} y2={scale(value)} /><text x="54" y={scale(value) + 4} textAnchor="end">{value.toFixed(3)}</text></g>)}
+  // About 330 wide for two sports, so the text stays readable at phone width without scrolling.
+  const width = 62 + rows.length * 134;
+  return <svg className="csc-chart" viewBox={`0 0 ${width} 230`} role="img" aria-label="Comparable model and market Brier reliability components in squared-probability units; lower is better" data-testid="comparability-chart">
+    <text x="4" y="16">Brier reliability (squared-probability units)</text>
+    {[0, maximum / 2, maximum].map(value => <g key={value}><line className="csc-grid" x1="50" x2={width - 4} y1={scale(value)} y2={scale(value)} /><text x="44" y={scale(value) + 4} textAnchor="end">{value.toFixed(3)}</text></g>)}
     {rows.map((row, index) => {
-      const start = 150 + index * 240;
+      const start = 66 + index * 134;
       const model = row.reliability_model || 0;
       const reference = row.reliability_market || 0;
-      return <g key={row.id} data-testid="comparable-chart-row"><rect x={start} y={scale(model)} width="54" height={180 - scale(model)} rx="3" fill="var(--accent)"><title>{`${sportLabel(row.sport)} model reliability ${formatReliability(row.reliability_model)}`}</title></rect><rect x={start + 66} y={scale(reference)} width="54" height={180 - scale(reference)} rx="3" fill="var(--signal)"><title>{`${sportLabel(row.sport)} market reliability ${formatReliability(row.reliability_market)}`}</title></rect><text className="csc-axis" x={start + 60} y="202" textAnchor="middle">{sportLabel(row.sport)}</text><text className="csc-axis" x={start + 60} y="218" textAnchor="middle">n={count(row.n)}</text></g>;
+      return <g key={row.id} data-testid="comparable-chart-row"><rect x={start} y={scale(model)} width="52" height={180 - scale(model)} rx="3" fill="var(--series-1)"><title>{`${sportLabel(row.sport)} model reliability ${formatReliability(row.reliability_model)}`}</title></rect><rect x={start + 56} y={scale(reference)} width="52" height={180 - scale(reference)} rx="3" fill="var(--series-2)"><title>{`${sportLabel(row.sport)} market reliability ${formatReliability(row.reliability_market)}`}</title></rect><text className="csc-axis" x={start + 54} y="202" textAnchor="middle">{sportLabel(row.sport)}</text><text className="csc-axis" x={start + 54} y="218" textAnchor="middle">n={count(row.n)}</text></g>;
     })}
   </svg>;
 }

@@ -18,6 +18,7 @@ import { FindingTableRegion } from "@/components/analytics/findings/FindingTable
 
 import { FindingUnavailable } from "@/components/analytics/findings/FindingUnavailable";
 import { FindingTemplate } from "@/components/analytics/findings/FindingTemplate";
+import { BeforeAfterRows } from "@/components/analytics/findings/BeforeAfterRows";
 
 export const metadata: Metadata = findingMetadata("q4-shift");
 
@@ -87,6 +88,24 @@ function NoteWithRefusalLink({ note }: { note: string }) {
       </Link>
       {note.slice(end)}
     </>
+  );
+}
+
+/** The five largest rises for a stat that the chart at the top of the page does not draw. */
+function RiseChart({ board, statKey, stat, qualified }: { board: ShiftBoard; statKey: "reb" | "ast"; stat: string; qualified?: number }) {
+  const rows = board.top_risers.slice(0, 5);
+  if (!rows.length) return null;
+  return (
+    <BeforeAfterRows
+      id={`rises-${statKey}`}
+      title={`The five largest rises are between ${rows[rows.length - 1].shift.toFixed(2)} and ${rows[0].shift.toFixed(2)} ${stat} per 36 minutes`}
+      axis={`${stat[0].toUpperCase()}${stat.slice(1)} per 36 minutes`}
+      names={["quarters 1 to 3", "quarter 4"]}
+      rows={rows.map((r) => ({ id: r.player_name, label: r.player_name, sub: `${r.q4_games.toLocaleString()} fourth-quarter games`, from: Number(r[`q13_${statKey}_per36`]), to: Number(r[`q4_${statKey}_per36`]), change: r.shift }))}
+      format={(v) => v.toFixed(2)}
+      source="nba_q4_shift.json"
+      caption={`The first ${rows.length} of the ${board.top_risers.length} players in the table below, from ${qualified?.toLocaleString() ?? "an unpublished number of"} who qualified. ${board.top_fallers?.length ? "" : `The file lists no falls for ${stat}. `}These are the ends of a long list; some shifts this large appear by chance. The file has no interval.`}
+    />
   );
 }
 
@@ -178,6 +197,7 @@ export default function Q4ShiftPage() {
       {reb_shift ? (
         <>
           <p style={sectionLabel}>Rebound shift</p>
+          <RiseChart board={reb_shift} statKey="reb" stat="rebounds" qualified={n_qualified} />
           <div style={boardsRow}>
             <div style={boardCol}><ShiftTable rows={reb_shift.top_risers} statKey="reb" headLabel="Top risers" /></div>
           </div>
@@ -187,6 +207,7 @@ export default function Q4ShiftPage() {
       {ast_shift ? (
         <>
           <p style={sectionLabel}>Assist shift</p>
+          <RiseChart board={ast_shift} statKey="ast" stat="assists" qualified={n_qualified} />
           <div style={boardsRow}>
             <div style={boardCol}><ShiftTable rows={ast_shift.top_risers} statKey="ast" headLabel="Top risers" /></div>
           </div>

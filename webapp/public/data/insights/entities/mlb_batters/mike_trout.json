@@ -4,7 +4,7 @@
  "display_name": "Mike Trout",
  "one_liner": "45.5% of the pitches Mike Trout saw in 2025 were four-seam fastballs, the third-highest four-seam share among the 485 batters in this pull.",
  "three_things": [
-  "The median pitch he saw was 92.5 mph, the highest median velocity in this pull.",
+  "The median pitch he saw was 92.5 mph, the highest median velocity among the 485 batters.",
   "90th-percentile exit velocity 104.6 mph, .361 estimated wOBA on contact.",
   "A comparatively small exit-velocity sample: 589 recorded rows over 2,440 pitches seen."
  ],

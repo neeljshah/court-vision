@@ -157,7 +157,7 @@ it("labels ranked NBA measurements by their corpus observation window", () => {
   expect(within(ladder).getByText("Corpus games")).toBeInTheDocument();
   expect(within(ladder).getByText("Seasons in corpus")).toBeInTheDocument();
   expect(within(ladder).getByText("50")).toBeInTheDocument();
-  expect(within(ladder).getByText("100")).toBeInTheDocument();
+  expect(within(ladder).getByText("100", { selector: "b" })).toBeInTheDocument();
   expect(within(ladder).getByText("Percentile rank 80 among 2 measured profiles")).toBeInTheDocument();
   expect(within(ladder).queryByText("career games")).not.toBeInTheDocument();
 });

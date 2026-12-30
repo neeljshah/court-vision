@@ -1,10 +1,11 @@
-// IndexResults.tsx -- the results band at the top of /analytics/: four cards, each with one finding,
+// IndexResults.tsx -- the results band at the top of /analytics/: five cards, each with one finding,
 // one small chart, its sample and its date. Every figure comes from indexResults.server.ts or, for the
 // recorded tests, from StartHere.tsx. Server component; charts are HTML and plain SVG.
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { CheckpointCurves } from "./findings/CheckpointCurves";
 import { RejectedStrip } from "./StartHere";
-import { gapResult, inplayResult, patternResult } from "./indexResults.server";
+import { gapResult, inplayResult, otherCounts, patternResult } from "./indexResults.server";
 import styles from "./IndexResults.module.css";
 
 const n = (x: number) => x.toLocaleString("en-US");
@@ -63,7 +64,7 @@ function GapCard() {
   );
 }
 
-const W = 360, H = 190, L = 40, R = 8, T = 12, B = 38;
+const W = 360, H = 190, L = 40, R = 8, T = 26, B = 38;
 
 function InplayCard() {
   const d = inplayResult();
@@ -80,18 +81,42 @@ function InplayCard() {
       <p className="an-text">
         The gap is smallest in the last inning drawn. International soccer is my weakest result: the market was closer at {d.soccerBehind} of {d.soccerAll} checkpoints{d.soccerGames ? `, on only ${n(d.soccerGames)} games` : ""}.
       </p>
-      <p className={styles.legend} aria-hidden="true"><span><i className={styles.keyModel} />Model</span><span><i className={styles.keyMarket} />Market price</span></p>
+      <p className={styles.legend} aria-hidden="true"><span><i className={styles.keyMarket} />Market price</span><span><i className={styles.keyModel} />Model</span></p>
       <svg viewBox={`0 0 ${W} ${H}`} className={styles.lines} role="img" aria-label={text}>
         {grid.map((v) => (
           <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} className={styles.grid} /><text x={L - 6} y={y(v) + 4} textAnchor="end">{v.toFixed(1)}</text></g>
         ))}
+        <text x={0} y={12}>Brier score</text>
         {d.innings.map((r) => <text key={r.inning} x={x(r.inning)} y={H - B + 16} textAnchor="middle">{r.inning}</text>)}
         <text x={(L + W - R) / 2} y={H - 4} textAnchor="middle">Inning</text>
         <polyline points={path("market")} className={styles.market} />
         <polyline points={path("model")} className={styles.model} />
         {d.innings.map((r) => <circle key={r.inning} cx={x(r.inning)} cy={y(r.model)} r={3} className={styles.dot} />)}
       </svg>
-      <p className="an-note">Brier score, lower is better. No interval is published for these points, and extra innings are left out because they hold few prices.</p>
+      <p className="an-note">Brier score, lower is better. No interval is published for these points, and extra innings are left out because they hold few prices.
+        {d.allPrices ? ` The calibration page counts ${n(d.allPrices)} prices for these games: ${n(d.extra)} of the difference are extra innings, and the file does not explain the other ${n(d.allPrices - d.prices - d.extra)}.` : ""}</p>
+    </Card>
+  );
+}
+
+function SoccerCard() {
+  const d = inplayResult();
+  if (!d || d.minutes.length < 2) return null;
+  const last = d.minutes.at(-1)!;
+  return (
+    <Card id="res-soccer" title={`During soccer games, my model scored worse than the score alone at ${d.scoreOnlyAheadOfModel} of ${d.minutes.length} checkpoints`} href="/analytics/findings/forecast-life/" link="What each part of a forecast adds"
+      sample={`${d.soccerGames ? `${n(d.soccerGames)} international games. ` : ""}File dated ${d.asOf}.`}>
+      <p className="an-text">
+        The dotted line is a fixed curve on the score difference: it knows neither the teams nor the clock. The market price also scores worse than that line, at {d.scoreOnlyAheadOfMarket} of the {d.minutes.length} checkpoints. With this few games, read all three lines with care.
+      </p>
+      <CheckpointCurves panels={[{ name: "International soccer", unit: "Match minute", rows: d.minutes }]} />
+      <details className={styles.values}><summary>Show the {d.minutes.length} checkpoints as a table</summary>
+        <table><caption className="sr-only">Brier score by match minute, international soccer</caption>
+          <thead><tr>{["Minute", "Rows", "Market", "Model", "Score only"].map((head) => <th key={head} scope="col">{head}</th>)}</tr></thead>
+          <tbody>{d.minutes.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{n(r.n)}</td>{[r.market, r.model, r.naive].map((v, i) => <td key={i}>{v.toFixed(3)}</td>)}</tr>)}</tbody>
+        </table>
+      </details>
+      <p className="an-note">The number of rows falls to {n(last.n)} at minute {last.label}. A draw is scored as half a win.</p>
     </Card>
   );
 }
@@ -99,6 +124,7 @@ function InplayCard() {
 function PatternCard() {
   const p = patternResult();
   if (!p) return null;
+  const o = otherCounts();
   return (
     <Card id="res-patterns" title={`${n(p.confirmed)} of ${n(p.tested)} checks of known sports patterns held up`} href="/analytics/m/mechanism_survival/" link="The checks by sport and type"
       sample={`${n(p.tested)} checks that could be tested, repeat runs included. ${p.asOf ? `File dated ${p.asOf}.` : "The file carries no date."}`}>
@@ -112,7 +138,9 @@ function PatternCard() {
           </li>
         ))}
       </ul>
+      <div className={styles.barAxis} aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
       <p className="an-note">Share of checks recorded as confirmed or replicated. A full bar would be every check.</p>
+      {o ? <p className="an-note">Other pages count other things. By idea, on its latest result: {n(o.familiesHeld)} of {n(o.families)} held. By recorded run, untestable ones included: {n(o.runsHeld)} of {n(o.runs)}. With a fifth ledger of paired signals added: {n(o.ledgerHeld)} confirmed and {n(o.ledgerNull)} with no effect.</p> : null}
     </Card>
   );
 }
@@ -120,10 +148,11 @@ function PatternCard() {
 export function IndexResults() {
   return (
     <section id="results" aria-labelledby="results-h" className="an-section">
-      <h2 id="results-h">The results in four pictures</h2>
+      <h2 id="results-h">The results in five pictures</h2>
       <div className={styles.band}>
         <GapCard />
         <InplayCard />
+        <SoccerCard />
         <RejectedStrip />
         <PatternCard />
       </div>

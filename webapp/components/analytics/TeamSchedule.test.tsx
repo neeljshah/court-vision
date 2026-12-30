@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import EntityPage from "@/app/(analytics)/analytics/players/[pack]/[slug]/page";
 import density from "@/public/data/showcase/schedule_density.json";
 import atlas from "@/public/data/showcase/atlas_nba_teams_manifest.json";
-import { TeamSchedule } from "./TeamSchedule";
+import { backToBackRange, TeamSchedule } from "./TeamSchedule";
 
 const historicalSource = "scripts/platformkit/analytics_showcase/out/novel_schedule_fatigue_tax.json";
 const panel = () => screen.getByRole("article", { name: "Schedule density by season" });
@@ -26,7 +26,7 @@ it("puts all recorded counts and source shares next to each team's own denominat
         [r.b2b_freq, r.freq_3in4, r.freq_4in6].map(share => (share * 100).toFixed(1) + "%"));
       checked++;
     });
-    expect(container.querySelector("a")).toHaveAttribute("href",
+    expect(container.querySelector('a[href*="/analytics/research/"]')).toHaveAttribute("href",
       `/analytics/research/nba-schedule-compression-profile?view=table&q=${entity}`);
     unmount();
   }
@@ -63,4 +63,32 @@ it("never substitutes another schedule or an unverified rate for a missing team"
   expect(within(panel()).queryByRole("table")).toBeNull();
   expect(within(panel()).getByRole("link", { name: "Read analysis" })).toHaveAttribute(
     "href", "/analytics/research/nba-schedule-compression-profile?view=table");
+});
+
+it("sets each team's back-to-back share against the range of all 30 teams", () => {
+  for (const { entity } of atlas.entries) {
+    const seasons = backToBackRange(entity);
+    expect(seasons.map(row => row.season)).toEqual(["2025-26", "2024-25", "2023-24"]);
+    for (const row of seasons) {
+      const league = density.per_team_season_frequencies.filter(r => r.season === row.season).map(r => r.b2b_freq).sort((a, b) => a - b);
+      expect(league).toHaveLength(30);
+      expect([row.teams, row.low, row.high]).toEqual([30, league[0], league[29]]);
+      expect(row.middle).toBeCloseTo((league[14] + league[15]) / 2, 10);
+      expect(row.larger).toBe(league.filter(share => share > row.own).length);
+    }
+  }
+  const [mem, den] = ["MEM", "DEN"].map(team => backToBackRange(team)[0]);
+  expect([mem.own, mem.low, mem.larger]).toEqual([0.156, 0.156, 29]);
+  expect([den.own, den.high, den.larger]).toEqual([0.218, 0.218, 0]);
+  expect([den.fewestGames, den.mostGames]).toEqual([73, 82]);
+});
+
+it("draws one row a season above the table, with the sample and the limit", () => {
+  const { container } = render(<TeamSchedule team="DEN" historicalSource={historicalSource} />);
+  const figure = container.querySelector("figure")!;
+  expect(figure.querySelectorAll("ol li")).toHaveLength(3);
+  expect(figure.querySelector("h3")).toHaveTextContent("In 2025-26, none of the other 29 teams had a larger back-to-back share than DEN");
+  expect(figure.querySelector("ol li")).toHaveTextContent("21.8%; middle 17.3%; all teams 15.6% to 21.8%");
+  expect(figure).toHaveTextContent("73 to 82 games a team in 2025-26. This counts games; it does not measure fatigue.");
+  expect(figure.compareDocumentPosition(container.querySelector("table")!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
 });

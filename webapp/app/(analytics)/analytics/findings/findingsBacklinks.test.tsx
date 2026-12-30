@@ -41,13 +41,12 @@ const pages: Record<string, ComponentType> = {
   "verdict-flips": VerdictFlipsPage,
 };
 
-it.each(findingsIndex)("renders index links before and after $slug", ({ slug }) => {
+it.each(findingsIndex)("renders the index link after $slug", ({ slug }) => {
   const Page = pages[slug];
   const { container } = render(<FindingsLayout><Page /></FindingsLayout>);
   const heading = screen.getByRole("heading", { level: 1 });
   const links = screen.getAllByRole("link", { name: "Findings" });
-  expect(links).toHaveLength(2);
-  expect(links[0].compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  expect(heading.compareDocumentPosition(links[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(links).toHaveLength(1);
+  expect(heading.compareDocumentPosition(links[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(container.textContent).toContain(heading.textContent);
 });

@@ -43,6 +43,14 @@ it("prints every shown claim's reading and the file's own limits", () => {
   }
 });
 
+it("names the ideas in words, keeps the code on the cell and labels every value for the phone layout", () => {
+  const { container } = render(<SourceRows limits={[]} tables={sourceTables(out("nba_momentum_tested"))} source="x.json" asOf="2026-07-25" />);
+  const cell = container.querySelector('td[title="timeout_interrupts_opponent_run__h1"]');
+  expect(cell).toHaveTextContent("Opponent scoring after a timeout");
+  expect(container.textContent).not.toMatch(/__h1/);
+  for (const td of container.querySelectorAll("td:not([colspan])")) expect(td.getAttribute("data-label")).toBeTruthy();
+});
+
 it("prints no rows of a source whose inputs are withdrawn", () => {
   const mod = siteManifest.modules.find(({ id }) => id === "ess_ledger")!;
   const { container } = render(<ModuleDetail mod={mod as never} out={out("ess_ledger")} insight={null} subtitle="" />);

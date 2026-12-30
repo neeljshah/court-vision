@@ -24,12 +24,12 @@ export default function ScoreDecompositionPage() {
     if (model?.brier == null || market?.brier == null || model.reliability === null || market.reliability === null || model.resolution === null || market.resolution === null) return [];
     const calibration = model.reliability - market.reliability;
     const separation = market.resolution - model.resolution;
-    return [{ sport, n: model.n, model: model.brier, market: market.brier, calibration, separation }];
+    return [{ sport, n: model.n, model: model.brier, market: market.brier, calibration, separation, left: model.brier - market.brier - calibration - separation }];
   });
   return <div className="sd-page"><p className="sd-kicker">Calibration / Parts of the Brier score</p><h1>What the Brier score is made of.</h1>
     <PageAnswer
       question="Why does the in-game model score worse than the market?"
-      answer={<>{answers.map((a) => `${sportName(a.sport)}: Brier ${a.model.toFixed(4)} for the model against ${a.market.toFixed(4)} for the market, and more of the gap comes from ${a.separation > a.calibration ? "separating likely from unlikely outcomes less well" : "probabilities that sit further from what happened"} (${a.separation.toFixed(4)} from separation, ${a.calibration.toFixed(4)} from calibration).`).join(" ")}</>}
+      answer={<>{answers.map((a) => `${sportName(a.sport)}: Brier ${a.model.toFixed(4)} for the model against ${a.market.toFixed(4)} for the market, and more of the gap comes from ${a.separation > a.calibration ? "separating likely from unlikely outcomes less well" : "probabilities that sit further from what happened"} (${a.separation.toFixed(4)} from separation, ${a.calibration.toFixed(4)} from calibration, and ${a.left.toFixed(4)} that ten bins cannot split; together ${(a.model - a.market).toFixed(4)}).`).join(" ")}</>}
       sample={<>{answers.map((a) => `${sportName(a.sport)} ${count(a.n)} ticks from ${count(games[a.sport]?.n_games)} games`).join("; ")}. No interval is published for the parts.</>}
       notShown={<>Pregame forecasts, and whether the split would hold in other games. The soccer split is approximate, because drawn games are scored as 0.5.</>}
     />

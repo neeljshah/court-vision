@@ -117,7 +117,8 @@ docs below document that CV pipeline as engineering evidence:
 | [BASKETBALL_TRACKING.md](BASKETBALL_TRACKING.md) | The new basketball tracker, in development: each check, what passed, came close and failed (2026-12-30). |
 | [BASKETBALL_TRACKING_QA.md](BASKETBALL_TRACKING_QA.md) | Questions a reviewer asks about those checks (2026-12-30). |
 | [BASKETBALL_TRACKING_CHECKS.md](BASKETBALL_TRACKING_CHECKS.md) | The basketball checks one by one: what I tried, the result, the pass mark, the games (2026-12-30). |
-| [CV_TRACKING.md](CV_TRACKING.md) | The CV pipeline: YOLOv8n -> SIFT homography -> Kalman + Hungarian -> OSNet re-ID. |
+| [TRACKING.md](TRACKING.md) | Where each sport stands (first table, 2026-12-30), then the frozen September 2026 audit. |
+| [CV_TRACKING.md](CV_TRACKING.md) | The earlier basketball CV pipeline, paused since 2026-09-17: YOLOv8n -> SIFT homography -> Kalman + Hungarian -> OSNet re-ID. |
 | [architecture/cv-pipeline.md](architecture/cv-pipeline.md) | Full CV layer design. |
 | [ML_MODELS.md](ML_MODELS.md) | The NBA prop / win-prob model stack. |
 | [INTELLIGENCE.md](INTELLIGENCE.md) | The 151-file NBA intelligence-layer manifest. |

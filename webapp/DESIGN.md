@@ -48,7 +48,9 @@ on cool near-black. Tokens are LIVE in `app/globals.css`; primitives in
    Running text stays under 72 characters a line (`.an-lede`).
 4. Contents list: `.an-toc`, a wrapping row of links near the top.
 5. Link card: `.an-cards` (a list) with `.an-card` items: one link, one
-   sentence, and `.an-meta` for a count or a date. The whole card opens the
+   sentence, and `.an-meta` for a count or a date. A row always fills the
+   width: from 1000px four cards a row, or three when the list has 3, 5, 6 or
+   9; two a row from 600px; one below. The whole card opens the
    link and the focus ring goes round the card. One link per card only.
 6. Result panel: `.an-panel`: the finding as an h3, one or two sentences, the
    chart, `.an-note` (axis, unit, limit), `.an-meta` (sample and date), then
@@ -60,6 +62,25 @@ on cool near-black. Tokens are LIVE in `app/globals.css`; primitives in
 8. A chart has a title that states its finding, its unit, its sample and a
    text alternative. A figure without a published interval says so.
 9. Tables use tabular figures and scroll inside their own box
-   (`data-scroll-region`).
+   (`data-scroll-region`). The column a table exists for stands within the
+   first three, so that it shows before any scrolling. No fixed height: a
+   table never scrolls in two directions.
 10. No page scrolls sideways at 375px. A row that holds a name, a drawing and
-    a value puts the drawing on its own line there.
+    a value puts the drawing on its own line there, under the name and value.
+11. First screen: `FigureBand` (`components/analytics/novel/RowPlot.tsx`)
+    stands under the h1 on the game-state pages and on /analytics/novel/:
+    two to four figures, the weakest result among them, each with its sample
+    and the date of its file. Text and notices come after it.
+12. Folds: a long tail of rows (`open` on `RowPlot`), file lists and method
+    steps stand under a native `details` whose summary says what is inside.
+    Results, samples and limits stay in the open.
+13. Weights: Plex Mono is loaded in 400 and 500 only. `analytics.css` turns
+    off the browser's fake bold (`font-synthesis-weight: none`), so a rule
+    that asks for 600 or 700 in mono shows the real 500 face. Use the sans
+    face where a figure must be bolder.
+14. Shaded cells: neighbouring steps differ in both themes (contrast above
+    1.4 in the dark one) and each step's ink has at least 4.5 to 1. The pitch
+    grid sets its own dark steps, `--ps-0` to `--ps-4`.
+15. A heading, a paragraph or a figure keeps at least 18px from a card or a
+    rule above it. The "swipe sideways" hint stands only above a box that
+    scrolls.

@@ -3,9 +3,11 @@ import { render, screen } from "@testing-library/react";
 import ChangelogPage, { metadata as changelogMeta } from "@/app/(terminal)/changelog/page";
 import FaqPage, { metadata as faqMeta } from "@/app/(terminal)/faq/page";
 import VerifyPage, { metadata as verifyMeta } from "@/app/(terminal)/verify/page";
-import { loadChangelog, loadFaq } from "@/lib/docsPages.server";
+import { CommandText } from "@/components/showcase/CommandText";
+import { loadChangelog, loadFaq, readDoc } from "@/lib/docsPages.server";
 import { RETRACTED_TOKENS } from "@/lib/packetVerdicts";
-import { byYear, knownFault, loadVerify, readmeRows, score } from "./verify.server";
+import { figure } from "@/lib/canonicalFigures.server";
+import { byYear, knownFault, loadVerify, readmeRows, readmeShows, score } from "./verify.server";
 
 const PAGES = [["faq", FaqPage, faqMeta], ["verify", VerifyPage, verifyMeta], ["changelog", ChangelogPage, changelogMeta]] as const;
 
@@ -66,6 +68,22 @@ describe("/verify/", () => {
     expect(s.close).toBeCloseTo(0.1, 12);
     expect(s.gap).toBeCloseTo(0.15, 12);
     expect(byYear([...rows, ...rows]).map((y) => [y.label, y.n])).toEqual([["2024", 2], ["2025", 2]]);
+  });
+
+  it("reads the README row cell by cell: the model and the close swapped is a refusal", () => {
+    const f = figure("soccer_ou25_pregame_vs_close")!;
+    const stated = { n: f.n!, model: f.model!, close: f.close!, gap: f.gap!, ci95: f.ci95! };
+    const row = readmeRows(readDoc("README.md")).find((r) => r[0].startsWith("Soccer over/under 2.5"))!;
+    expect(readmeShows(row, stated)).toBe(true);
+    const swapped = [...row];
+    [swapped[2], swapped[3]] = [f.close!.toFixed(4), `close ${f.model!.toFixed(4)}`];
+    expect(readmeShows(swapped, stated)).toBe(false);
+    expect(readmeShows([row[0], row[1], row[3], row[2], ...row.slice(4)], stated)).toBe(false);
+  });
+
+  it("folds a long command without adding a character to it", () => {
+    const text = "cd x\npython -m a.b.c --flag value";
+    expect(render(<CommandText text={text} />).container.textContent).toBe(text);
   });
 
   it("falls back to the FAQ for the fault, and stops when neither file states it", () => {

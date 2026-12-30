@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import receipts from "@/public/receipts.json";
-import { groupFinding } from "@/components/depth/IntervalGroup";
+import { groupFinding, scaleGroups } from "@/components/depth/IntervalGroup";
 import { IntervalChart, intervalRows } from "../IntervalChart";
 import { CELL_FLOOR } from "../ledger";
 
@@ -28,6 +28,11 @@ describe("receipts interval chart", () => {
     expect(q1.delta).toBeGreaterThan(0);
     expect(q1.lo).toBeLessThan(q1.delta);
     expect(q1.hi).toBeGreaterThan(q1.delta);
+  });
+
+  it("gives narrow intervals their own scale, and loses no row", () => {
+    expect(scaleGroups([row(40, -1, 6), row(40, -0.1, 0.2), row(40, 1, 5)]).map((g) => g.map((r) => r.hi))).toEqual([[0.2], [6, 5]]);
+    expect(scaleGroups([row(40, -1, 6), row(40, 1, 5)])).toHaveLength(1);
   });
 
   it("a small sample is called small, whatever its interval", () => {

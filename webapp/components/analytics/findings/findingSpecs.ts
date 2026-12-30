@@ -10,8 +10,8 @@ export type { FindingSpec } from "./findingSpecHelpers";
 
 export const FINDING_SPECS: Record<string, FindingSpec> = {
   "bookmaker-accuracy": {
-    title: "How accurate were the market sources?",
-    asked: "How close are different sources of closing prices to each other in accuracy?",
+    title: "How close were the market sources' scores?",
+    asked: "How close are the Brier scores of different sources of closing prices?",
     claim: "On shared games the tennis match-winner and soccer over/under 2.5 sources sit within a few ten-thousandths of a Brier point of each other.",
     limit: "This is a descriptive comparison, not a test, so the sources are close but not ranked.",
     artifactId: "bookmaker_accuracy",
@@ -23,7 +23,7 @@ export const FINDING_SPECS: Record<string, FindingSpec> = {
     limitations: [
       "Sample and independence: rows are games priced by several sources; the sources share games, so their scores are not independent draws.",
       "Scope: two markets (tennis match winner, soccer over/under 2.5) over the stated observation windows only.",
-      "Does not establish which source is sharper in general, or which posts a line first; it measures accuracy at the captured timestamps.",
+      "Does not establish which source is sharper in general, or which posts a line first; it scores the prices at the captured timestamps.",
     ],
   },
   "effective-sample-size": {

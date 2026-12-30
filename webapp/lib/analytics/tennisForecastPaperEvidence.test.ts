@@ -1,6 +1,6 @@
 // Locks the tennis paper to tennis_showcase.json and tennis_grain_and_myths.json: the
 // brier_delta sign convention (base minus prior), the fold totals that are a subset of the
-// joined states, the tour attribution the two blocks disagree on, and the exact verdict
+// joined states, the tour behind each direction (corrected 2026-12-30), and the exact verdict
 // each altitude and travel claim carries.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -86,7 +86,7 @@ describe("tennis paper evidence", () => {
     }
   });
 
-  it("separates the joined states from the fold-test totals and flags the tour attribution", () => {
+  it("separates the joined states from the fold-test totals and names the tour behind each direction", () => {
     const atp = showcase.ingame_surface_context.tours.atp;
     const wta = showcase.ingame_surface_context.tours.wta;
     const atpFolds = atp.n_folds.reduce((sum, fold) => sum + fold.n_test, 0);
@@ -98,12 +98,14 @@ describe("tennis paper evidence", () => {
     expect(table("Surface-specific (H1) versus surface-blind (H0)").note)
       .toContain("the three folds sum to 26340 of ATP's 40516 joined states and 7937 of WTA's 14559");
 
-    // the same 40516 is the WTA test side in one block and the ATP joined set in the other
-    expect(showcase.pregame_prior_cross_corpus.directions.atp_train_wta_test.n_test_states).toBe(atp.n_states_joined);
-    expect(showcase.pregame_prior_cross_corpus.directions.wta_train_atp_test.n_test_states).toBe(wta.n_states_joined);
-    const flag = text("They are not usable as tour labels");
-    expect(flag).toContain("the pregame block puts 40516 states on the WTA test side while the in-game block puts the same 40516 on ATP");
-    expect(flag).toContain("The artifact does not reconcile that");
+    // each direction is tested on the other tour's states, in both blocks
+    expect(showcase.pregame_prior_cross_corpus.directions.atp_train_wta_test.n_test_states).toBe(wta.n_states_joined);
+    expect(showcase.pregame_prior_cross_corpus.directions.wta_train_atp_test.n_test_states).toBe(atp.n_states_joined);
+    const named = text("Corpus A is ATP and corpus B is WTA");
+    expect(named).toContain("Until 2026-12-30 the published file had the two direction names swapped");
+    expect(prose).not.toContain("They are not usable as tour labels");
+    expect(prose).not.toContain("does not reconcile");
+    expect(prose).not.toContain("the two blocks disagree on");
   });
 
   it("states the per-tour uncertainty rather than claiming the challenger simply loses", () => {

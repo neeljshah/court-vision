@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Receipt, type ReceiptData } from "./Receipt";
 import { DataIntegrityNotice } from "./DataIntegrityNotice";
 import type { Verdict } from "./VerdictDot";
+import { answerSourceUrl } from "@/lib/analytics/askTopics";
 import { typeset } from "@/lib/analytics/format";
 import { isReadingRoomPath } from "@/lib/analytics/scoutInspectorAnswers";
 import { scoutIntegrity } from "@/lib/analytics/scoutIntegrity";
@@ -59,8 +60,7 @@ export function AskAnswerEnvelope({ entry, result, query, onAsk, excludedQuestio
 }): ReactNode {
   const integrity = scoutIntegrity(entry.a);
   const neutral = entry.a.status !== "ok";
-  const publicArtifact = /^webapp\/public\/data\/(?:showcase|papers|explainers)\/[a-z0-9_-]+\.json$/i.test(entry.a.source_artifact);
-  const sourceHref = publicArtifact ? entry.a.source_artifact.slice("webapp/public".length) : "/data/ask/corpus.json";
+  const sourceUrl = answerSourceUrl(entry.a.source_artifact);
   const explorePath = explorePathFor(entry, entries);
   const destinationLabel = DESTINATION_LABELS[entry.bucket] || "Read analysis";
   const followUps = result.followUps.filter(question => question !== query && !excludedQuestions.has(question));
@@ -77,7 +77,7 @@ export function AskAnswerEnvelope({ entry, result, query, onAsk, excludedQuestio
           {explorePath ? <Link href={explorePath} style={chipLink}>{destinationLabel}</Link> : null}
           <Receipt {...receiptFor(entry.a)} />
           <span style={{ fontSize: 12, color: "var(--ink-3)", overflowWrap: "anywhere" }}>Source file: {entry.a.source_artifact}</span>
-          <a href={`${BASE_PATH}${sourceHref}`} target="_blank" rel="noreferrer" style={{ fontSize: 12, color: "var(--accent)" }}>{publicArtifact ? "Open published source" : "Open published answer record"}</a>
+          <a href={sourceUrl ?? `${BASE_PATH}/data/ask/corpus.json`} target="_blank" rel="noreferrer" style={{ fontSize: 12, color: "var(--accent)" }}>{sourceUrl ? "Open published source" : "Open published answer record"}</a>
         </div>
         {followUps.length > 0 ? (
           <div style={{ marginTop: 16 }}>

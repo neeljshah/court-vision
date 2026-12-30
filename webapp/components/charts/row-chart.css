@@ -33,13 +33,16 @@
 .depth { margin-top: 42px; }
 .depth > h2 { color: var(--ink); font-family: var(--font-display); font-size: 24px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
 .depth > p { max-width: 860px; margin-top: 8px; color: var(--ink-2); font-size: 14.5px; line-height: 1.65; }
+.fold { margin-top: 12px; }
+.fold > summary { min-height: 44px; padding: 10px 0; color: var(--accent); font-size: 14px; font-weight: 600; cursor: pointer; }
+.fold > .pa-block:first-of-type { margin-top: 10px; }
 .depth > h2, .calibration-section > h2, .cal-limits > h2 { scroll-margin-top: 84px; }
 
 @media (max-width: 760px) {
   .rc { padding: 16px 14px; }
   .rc-row { grid-template-columns: minmax(0, 1fr); padding: 4px 0 8px; }
   .rc-label { padding: 4px 0 0; } .rc-value { grid-row: 2; padding: 0 0 2px; }
-  .rc-track { min-height: 24px; }
+  .rc-track { min-height: 28px; }
   .rc-axis > span:not(.rc-track) { display: none; }
   .rc-axis .rc-track { grid-row: 1; }
 }

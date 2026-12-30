@@ -8,9 +8,10 @@ Run:   python -m scripts.platformkit.analytics_showcase.build_ask_corpus
 Check: python -m scripts.platformkit.analytics_showcase.build_ask_corpus --check
 --check does no filesystem writes.
 
-Note: the first question in the committed corpus.json was edited by hand and differs from
-calibration-market.json (scoutCorpus.test.ts expects both wordings). A plain run overwrites
-that edit, so change the topic file and corpus.json together instead of rebuilding.
+The answers are written by hand in the topic files; this script only merges them. One question
+is published under a different wording than in its topic file (_PUBLISHED_WORDING;
+scoutCorpus.test.ts expects both), so edit a topic file and rerun. --check also fails when
+corpus.json is not what the topic files give.
 """
 import json
 import sys
@@ -19,6 +20,16 @@ from pathlib import Path
 _REPO = Path(__file__).resolve().parents[3]
 _ASK_DIR = _REPO / "webapp" / "public" / "data" / "ask"
 _CORPUS = _ASK_DIR / "corpus.json"
+_PUBLISHED_WORDING = {
+    "Does the model actually beat the market?": {
+        "q": "How does forecast calibration compare with the closing reference?",
+        "alt_phrasings": [
+            "how does model calibration compare with the close",
+            "is the model calibration lower than the closing reference",
+            "does the forecast match the close",
+        ],
+    },
+}
 
 
 def _iter_bucket_files(ask_dir):
@@ -40,7 +51,7 @@ def _merge(ask_dir=_ASK_DIR):
                 n_dupes += 1
                 continue
             seen.add(q)
-            tagged = dict(e)
+            tagged = {**e, **_PUBLISHED_WORDING.get(q, {})}
             tagged["bucket"] = bucket
             entries.append(tagged)
     return entries, len(files), n_dupes
@@ -53,7 +64,7 @@ def _rel(p):
 def build():
     entries, n_files, n_dupes = _merge()
     _CORPUS.write_text(
-        json.dumps({"entries": entries}, indent=1, ensure_ascii=True), encoding="utf-8")
+        json.dumps({"entries": entries}, indent=1, ensure_ascii=True) + "\n", encoding="utf-8")
     print(f"corpus: merged {n_files} bucket files -> {len(entries)} entries "
           f"({n_dupes} duplicate q dropped) -> {_rel(_CORPUS)}")
     return entries
@@ -68,6 +79,8 @@ def check():
     assert len(qs) == len(set(qs)), "duplicate q survived dedupe"
     for e in entries:
         assert "bucket" in e and "q" in e and "a" in e, f"malformed entry: {e.get('q')}"
+    published = json.loads(_CORPUS.read_text(encoding="utf-8"))["entries"]
+    assert published == entries, "corpus.json differs from the topic files: rerun without --check"
     print(f"PASS -- {n_files} bucket files, {len(entries)} deduped entries, "
           f"{n_dupes} duplicates dropped (no writes)")
 

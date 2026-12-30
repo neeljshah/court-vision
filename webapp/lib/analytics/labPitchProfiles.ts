@@ -1,6 +1,6 @@
 import { field as f, snapshot, sourceAsOf } from "./labHelpers";
 import type { LabDataset, LabDefinition, LabRow } from "./labTypes";
-import { commonPitchNames } from "./pitchTypeSearch";
+import { pitchSearchNames } from "./pitchTypeSearch";
 
 type Source = {
   sport?: unknown;
@@ -11,9 +11,9 @@ type Source = {
 };
 type Entry = Record<string, unknown>;
 
-// Names for the common Statcast codes only; every other code keeps its bare published form.
+// The code with its name, rare types included; a code outside MLB's list keeps its bare published form.
 export const pitchLabel = (code: string): string =>
-  Object.hasOwn(commonPitchNames, code) ? `${code} (${commonPitchNames[code].toLowerCase()})` : code;
+  Object.hasOwn(pitchSearchNames, code) ? `${code} (${pitchSearchNames[code].toLowerCase()})` : code;
 
 const entry = (value: unknown): value is Entry =>
   value !== null && typeof value === "object" && !Array.isArray(value);

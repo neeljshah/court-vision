@@ -1,6 +1,6 @@
 // The life of a forecast -- traces how a betting market absorbs information
 // twice: how the pre-game line finishes moving (novel_line_half_life), and how
-// in-game accuracy sharpens as the game resolves (info_arrival_curve). Sibling
+// in-game scores improve as the game resolves (info_arrival_curve). Sibling
 // to findings/reliability -- same honest conclusion (the market is ahead of
 // us), just shown pregame and in-game instead of one snapshot. Server
 // component, static export, no client JS -- reads the two staged exhibits via
@@ -15,6 +15,7 @@ import { findingMetadata } from "@/lib/seo/findings.server";
 
 import { FindingTableRegion } from "@/components/analytics/findings/FindingTableRegion";
 
+import { CheckpointCurves } from "@/components/analytics/findings/CheckpointCurves";
 import { FindingUnavailable } from "@/components/analytics/findings/FindingUnavailable";
 import { FindingTemplate } from "@/components/analytics/findings/FindingTemplate";
 
@@ -61,7 +62,7 @@ const headlineBox: CSSProperties = { marginTop: 16, padding: "16px 20px", backgr
 const windowChip: CSSProperties = { marginTop: 12, display: "inline-block", padding: "8px 14px", background: "var(--paper-tint)", border: "1px solid var(--rule-strong)", borderRadius: "var(--radius-chip)", fontFamily: "var(--font-mono)", fontSize: 12.5, color: "var(--ink-2)", lineHeight: 1.5 };
 const noteBox: CSSProperties = { marginTop: 16, padding: "14px 18px", background: "var(--paper-tint)", borderLeft: "2px solid var(--rule-strong)", borderRadius: "var(--radius-card)", maxWidth: 760, fontSize: 14, color: "var(--ink-2)", lineHeight: 1.6 };
 const th: CSSProperties = { textAlign: "left", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-3)", padding: "8px 14px", borderBottom: "1px solid var(--rule-strong)", whiteSpace: "nowrap" };
-const td: CSSProperties = { fontSize: 14.5, color: "var(--ink)", padding: "10px 14px", borderBottom: "1px solid var(--rule)", whiteSpace: "nowrap" };
+const td: CSSProperties = { textAlign: "left", fontSize: 14.5, color: "var(--ink)", padding: "10px 14px", borderBottom: "1px solid var(--rule)", whiteSpace: "nowrap" };
 const tableWrap: CSSProperties = { marginTop: 16, overflowX: "auto", maxWidth: 900 };
 const confoundList: CSSProperties = { marginTop: 12, paddingLeft: 20, maxWidth: 760, fontSize: 14, lineHeight: 1.7, color: "var(--ink-3)" };
 
@@ -158,6 +159,11 @@ export default function ForecastLifePage() {
         }).join(" and ")}
         . The naive baseline is a fixed curve on the score difference, with no clock.
       </p>
+
+      <CheckpointCurves panels={inGameSports.map((sport) => ({
+        name: sportLabel(sport), unit: sport === "soccer_intl" ? "Minutes played" : "Inning",
+        rows: Object.entries(checkpoints[sport]).map(([key, c]) => ({ label: checkpointLabel(sport, key), n: c.n, market: c.market_brier, model: c.model_brier, naive: c.naive_brier })),
+      }))} />
 
       {inGameSports.map((sport) => (
         <div key={sport} style={{ marginTop: 28 }}>
