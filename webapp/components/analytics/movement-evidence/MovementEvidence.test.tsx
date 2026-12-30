@@ -27,4 +27,10 @@ describe("MovementEvidence", () => {
     expect(within(table).getByText("Unavailable")).toBeInTheDocument();
     expect(screen.getByText(/Independent-game counts are not published/)).toBeInTheDocument();
   });
+
+  it("does not turn a final hour without pairs into a zero share", () => {
+    const row = (n: number) => buildMovementEvidence({}, { sports: { soccer: { status: "ok", final_hour_movement_share: 0, move_by_bucket: { "0-1h": { n, mean_abs_move: 0 } } } } }).absorption.rows[0];
+    expect(row(0)).toMatchObject({ finalHourMovementShare: null, movementByBucket: { "0-1h": null } });
+    expect(row(4)).toMatchObject({ finalHourMovementShare: 0, movementByBucket: { "0-1h": 0 } });
+  });
 });

@@ -13,7 +13,8 @@
     "status": "ok",
     "answer": "Nine descriptive modules are published: Line Half-Life (LHL), Live-Clock Fraction (LCF), Load-Bearing Index (LBI), Market Foresight Premium (MFP), Overreaction Harvest Gap (OHG), Repeat-Pitch Excess (RPE), Rest Asymmetry (RA), Schedule Fatigue Tax (SFT), and Starter Rest Absorption (SRA). SFT is under review because its claimed points-per-100 offensive-rating unit is not supported by the cited rest receipt. OHG and SRA are honest nulls. The OHG figures are also under review, because they were composed from an earlier in-game corpus that failed the join-integrity check.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16T21:29:55.878078+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "novel-stats",
@@ -31,7 +32,8 @@
     "status": "ok",
     "answer": "The prior-art labels describe how much of each module's packaging is new, not whether every measurement is valid. LHL is NOVEL_PACKAGING, LCF is INCREMENTAL_NOVEL, LBI / MFP / RPE / RA / SFT / SRA are INCREMENTAL, and OHG is NOVEL_SELF_CRITICAL_CROSS. The SFT measurement is under review because its claimed offensive-rating unit is unsupported by the cited rest receipt.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16T21:29:55.878078+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "novel-stats",
@@ -49,7 +51,8 @@
     "status": "refused",
     "answer": "No, and none of them is built to. All nine cards are stamped descriptive_only=true, and the one that comes closest to a market angle -- the Overreaction Harvest Gap -- records that the model cannot identify the overshoot it measures in advance. These stats publish no financial outcome figure.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16T21:29:55.878078+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "novel-stats",
@@ -277,7 +280,8 @@
     "status": "ok",
     "answer": "Live-Clock Fraction (LCF) is the median fraction of each qualifying game's observed clock at the first tick after which the absolute score gap stays at least the chosen threshold through the final observed tick. It is conditional on reaching that threshold and uses 3 runs for MLB and 1 goal for international soccer. This is retrospective, not a live point-of-no-return forecast. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_live_clock_fraction.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_live_clock_fraction"
    },
    "tags": [
@@ -297,7 +301,8 @@
     "status": "ok",
     "answer": "In these observed score paths, MLB LCF is 0.7368 at 3 runs (97 of 174 usable games) and international-soccer LCF is 0.5994 at 1 goal (12 of 26). Among qualifying games, the absolute gap remains at least the threshold from a later fraction of the observed clock in MLB. Runs and goals, and innings and minutes, are not equated, so this is no universal ranking or live prediction. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_live_clock_fraction.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_live_clock_fraction"
    },
    "tags": [
@@ -317,7 +322,8 @@
     "status": "no_data",
     "answer": "NBA and tennis have no blowout corpus in this exhibit, so LCF is explicitly not_buildable for them; no LCF value is inferred. The published LCF results cover only MLB and international soccer. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_live_clock_fraction.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_live_clock_fraction"
    },
    "tags": [
@@ -336,7 +342,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Once the in-game market price crosses 0.85, the favorite holds 98.54% of the time and the comeback rate is 1.46%, measured over 23 usable buckets and 171,220 ticks. The map covers 1,593 games; the per-bucket game counts add up to 5,578 because one game can enter several buckets. About half of the rows in the source corpus were recorded after the final buzzer, so the rate looks better than it would on live prices alone. This is a market-price-conditioned rate, not a score-margin rule.",
+    "answer": "The file does not follow each game from a price crossing, so it gives a share of observations, not of games. In 23 NBA game-state groups whose average home win probability was at least 85% in the market, 98.54% of 171,220 observations came from home wins and 1.46% from home losses. The groups are set by score and time left, and each has at least 30 games. The map covers 1,593 games; the per-group game counts add up to 5,578 because one game can enter several groups. About half of the rows in the source corpus were recorded after the final buzzer, so the share looks better than it would on live prices alone.",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -358,7 +364,8 @@
     "status": "ok",
     "answer": "Select the non-masked score-gap threshold whose decided_frac_of_games is closest to 0.50, then report its decided_clockfrac_median among games where the absolute score gap remains at least the threshold through the final observed tick; each fraction uses that game's final observed clock. MLB selects 3 runs: 0.5575, or 97 of 174 games, with LCF 0.7368. International soccer has only one non-masked choice, 1 goal: 0.4615, or 12 of 26 games, with LCF 0.5994. The clock fraction is retrospective and conditional on permanence. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_live_clock_fraction.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_live_clock_fraction"
    },
    "tags": [
@@ -378,7 +385,8 @@
     "status": "ok",
     "answer": "The exhibit grades LCF INCREMENTAL_NOVEL. Bill James safe-lead heuristics and win-probability clinch points precede its within-sport method; the claimed contribution is the normalized cross-sport live-clock axis. The current result covers only MLB and international soccer, whose score thresholds and clock units are not equated, so novelty does not establish a general ranking. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_live_clock_fraction.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_live_clock_fraction"
    },
    "tags": [
@@ -398,7 +406,8 @@
     "status": "ok",
     "answer": "The current LCF denominators are 174 MLB games with usable score paths, 97 decided at the selected 3-run gap, and 26 international-soccer games, 12 decided at the 1-goal gap. The integrity receipt also reports 178 MLB and 27 soccer stored segmented games, but those are not the LCF denominators after the score-path floor. These small, conditional samples and unmatched thresholds limit cross-sport comparisons. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_live_clock_fraction.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_live_clock_fraction"
    },
    "tags": [
@@ -592,7 +601,8 @@
     "status": "ok",
     "answer": "Market Foresight Premium (MFP) compares the in-game market price's excess Brier skill with one scoreboard-only model's skill relative to a naive baseline, per bit of market uncertainty, at retrospective game-time checkpoints. The price is the one recorded on the same in-game tick, not a closing reference. A positive value describes this specific paired comparison; it does not isolate a causal information advantage or establish a trading benefit. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -612,7 +622,8 @@
     "status": "ok",
     "answer": "At each retrospective checkpoint, market_skill = (naive Brier - market Brier) / naive Brier and model_skill = (naive Brier - scoreboard-only-model Brier) / naive Brier. MFP = (market_skill - model_skill) / max(market entropy in bits, 0.15). The market side is the price on the same in-game tick, not a closing reference. The 0.15-bit floor prevents a near-zero denominator. A checkpoint n counts observations, not games, and the comparison cannot separate market information from model misspecification. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -632,7 +643,8 @@
     "status": "ok",
     "answer": "MFP compares the market price on the same in-game tick, not a closing reference, with the specific scoreboard-only model. It is non-monotonic across MLB checkpoints: 0.051 at inning 1 (n=3,589), 0.0159 at inning 9 (n=1,110), then 0.411 at checkpoint 10 (n=46, the thin extra-innings tail). The unweighted mean across 10 checkpoints is 0.1487. These n values count checkpoint observations, not games; the last value does not establish a rising trend. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -652,7 +664,8 @@
     "status": "ok",
     "answer": "MFP compares the market price on the same in-game tick, not a closing reference, with the scoreboard-only model. For international soccer it is 0.6779 at kickoff (n=150) and 1.4861 at minute 90 (n=33), with an unweighted mean of 0.9225 over 19 checkpoints. The series is non-monotonic (1.7802 at minute 85, n=98). Counts are checkpoint observations, not games; the thin final row does not establish a trend. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -672,7 +685,8 @@
     "status": "ok",
     "answer": "This exhibit cannot identify a sport with the biggest causal in-game information advantage. The in-game market price has a larger unweighted mean MFP against one scoreboard-only model in international soccer (0.9225 across 19 checkpoints) than MLB (0.1487 across 10), but the sports use 5-minute and inning checkpoints, different populations and one model per comparison. The market side is the price on the same in-game tick, not a closing reference; model misspecification also contributes. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -692,7 +706,8 @@
     "status": "ok",
     "answer": "It may reflect model misspecification, information in the in-game market price, or both. The comparison uses one specific scoreboard-only model, and MFP cannot isolate a cause. The price is the one on the same in-game tick, not a closing reference. A high checkpoint value is not proof that the market knew more, that the model worsened during play, or that a trade had a trading benefit. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -712,7 +727,8 @@
     "status": "ok",
     "answer": "The source grades MFP INCREMENTAL and cites a Kalshi/NBA paired model/reference/naive Brier instrument and Shannon entropy as prior components; the citation is the source's attribution, not an independent literature verification. Only the skill-gap-per-bit combination is claimed as the contribution. This retrospective comparison uses in-game prices, not a closing reference, and is not a first-ever in-game market discovery. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -732,7 +748,8 @@
     "status": "ok",
     "answer": "Against the naive Brier baseline, the specific scoreboard-only model's MLB skill by checkpoint 1-10 is -0.0154, -0.0805, -0.0406, -0.0951, +0.0350, +0.0648, +0.1612, +0.3574, +0.5474, -0.0631. It is positive at checkpoints 5-9; checkpoint 10 has only 46 observations, not 46 games. These retrospective rows pair the model with the market price on the same in-game tick, not a closing reference, and do not show a steadily degrading model. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -1117,7 +1134,8 @@
     "status": "ok",
     "answer": "None of them is a model. Six of the nine (LHL, LCF, LBI, MFP, OHG and SFT) are composed from other published showcase files. The other three (RPE, RA and SRA) are computed directly from pitch and game records that are not published. Nothing is refit, and every card names its source files.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16T21:29:55.878078+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "novel-stats",
@@ -1135,7 +1153,8 @@
     "status": "ok",
     "answer": "Schedule Fatigue Tax, with 90 team-season rows, followed by Load-Bearing Index at 30 teams. The market-structure stats are the thinnest by row count -- Line Half-Life covers 5 sports, and LCF, MFP and OHG cover 2 each -- because they are per-sport rather than per-entity.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16T21:29:55.878078+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "novel-stats",
@@ -1153,7 +1172,8 @@
     "status": "ok",
     "answer": "Three of the nine are mainly about the market: Line Half-Life (when the pre-game price gets made), Market Foresight Premium (how much the in-game market knows per bit of remaining uncertainty) and Overreaction Harvest Gap (overshoot we cannot harvest). Load-Bearing Index and Schedule Fatigue Tax are team-side; Live-Clock Fraction is game-structure only and reads the score path, not any price. Rest Asymmetry and Starter Rest Absorption are about schedule, but both also compare results with a recorded market forecast. Repeat-Pitch Excess reads pitch records only.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16T21:29:55.878078+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "novel-stats",
@@ -1171,7 +1191,8 @@
     "status": "ok",
     "answer": "They do not support one hardest-to-read ranking. LCF measures when a selected score gap became permanent in the measured games: MLB 0.7368 at 3 runs (97/174) and international soccer 0.5994 at 1 goal (12/26). MFP instead compares the in-game market price with one scoreboard-only model at retrospective checkpoints; their unweighted means are 0.1487 for MLB and 0.9225 for soccer. Different outcomes, populations, thresholds and clocks prevent a shared ranking, and neither statistic establishes an information advantage. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_live_clock_fraction.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_live_clock_fraction",
     "source_module_ids": [
      "novel_live_clock_fraction",
@@ -1195,7 +1216,8 @@
     "status": "ok",
     "answer": "On coverage and comparability, Live-Clock Fraction needs the most caution: it is buildable only for MLB (174 usable games, 97 decided at 3 runs) and international soccer (26 usable games, 12 decided at 1 goal). Its thresholds and clock units are not equated, so the two values are conditional descriptions, not a universal sport ranking. This is a limitation of this exhibit, not a measured quality ranking of every novel stat. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_live_clock_fraction.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_live_clock_fraction"
    },
    "tags": [
@@ -1214,7 +1236,8 @@
     "status": "no_data",
     "answer": "Yes, Line Half-Life includes tennis, but its half-life is null because the 50% crossing lies in the open 6h+ bucket; '>6.0' is a bound, not a precise hour estimate. Its 809,986 move pairs are dense snapshots within the published 2026-07-03 to 2026-07-17 line-history window, not games. Tennis LCF is explicitly not_buildable because this exhibit has no tennis blowout corpus. These modules do not establish how hard tennis is to read overall. LCF published snapshot dated 2026-09-17; its observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_live_clock_fraction.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_live_clock_fraction",
     "source_module_ids": [
      "novel_live_clock_fraction",
@@ -1256,7 +1279,8 @@
     "status": "ok",
     "answer": "All nine cards are on /analytics/lab. Six are composed from modules you can open directly in the browse surface: micro_absorption behind Line Half-Life, blowout_dynamics and xsport_structure behind Live-Clock Fraction, cf_star_removal and ctx_lineup_proxy behind Load-Bearing Index, info_arrival_curve and market_convergence behind Market Foresight Premium, market_overreaction and market_disagreement_profile behind the Overreaction Harvest Gap, and schedule_density behind the Schedule Fatigue Tax. The other three, Repeat-Pitch Excess, Rest Asymmetry and Starter Rest Absorption, are computed from pitch and game records that are not published.",
     "source_artifact": "webapp/public/data/showcase/novel_stats_index.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16T21:29:55.878078+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "novel-stats",

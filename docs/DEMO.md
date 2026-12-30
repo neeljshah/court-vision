@@ -218,8 +218,8 @@ python scripts/daily_run.py --settle --date 2026-05-24
 
 The earlier basketball computer-vision pipeline (paused since 2026-09-17; the newer football sample is in
 [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md)) converted broadcast video into player court
-coordinates and behavioral features. Cost: ~$0.10-$0.13 per game on a
-consumer RTX 4060 (earlier estimate, not re-measured).
+coordinates and behavioral features. Cost on a consumer RTX 4060: an estimated ~$0.48 per game in compute (about 6 hours at $0.08 an hour; not re-measured; 
+[CV_TRACKING](CV_TRACKING.md)).
 
 ```bash
 # Requires a local NBA broadcast video file

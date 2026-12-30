@@ -27,7 +27,7 @@ export function InspectorReadingTrail({ id }: { id: string }) {
     {inspector.prerequisiteId ? <p style={{ marginTop: 6 }}>Start here: {prerequisite ? <Link href={prerequisite.href}>{inspector.prerequisite}</Link> : inspector.prerequisite}</p> : null}
     {next ? <p style={{ marginTop: 4 }}>Next question: <Link href={next.route}>{inspector.nextQuestion}</Link></p> : null}
     {paper ? <p style={{ marginTop: 4 }}>Read the analysis: <Link href={paper.href}>{paper.title}</Link></p> : null}
-    {links.length ? <RelatedReadingLinks links={links} /> : null}
+    {links.length ? <details open={links.length <= 3} style={{ marginTop: 6 }}><summary style={{ cursor: "pointer" }}>Related reading ({links.length})</summary><RelatedReadingLinks links={links} /></details> : null}
     </section>
   </>;
 }

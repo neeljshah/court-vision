@@ -2,6 +2,8 @@ export type PublishedChartPresentation = {
   moduleId: string;
   approved: boolean;
   reason: string;
+  /** What a reader needs to know to read this image correctly; shown beside it wherever it appears. */
+  readingNote?: string;
 };
 
 const MODULE_IDS = [
@@ -14,11 +16,17 @@ const DISAPPROVED: Record<string, string> = {
   novel_schedule_fatigue_tax: "The image presents an ORtg tax whose cited anchor is a scoring-margin contrast. Derived effects are under review; the replacement table shows schedule frequency only.",
 };
 
+const READING_NOTES: Record<string, string> = {
+  comeback_atlas: "A gray cell is either a state with fewer than 30 games or a state with no published record; the line under the chart title counts both.",
+  cross_sport_scoreboard: "The two panels have separate scales. The top panel is CRPS, error on run distributions, in runs; the bottom panel is Brier, squared error on win probabilities. Compare lengths only within one panel. Both show market error minus model error; the home page table shows the opposite sign.",
+};
+
 export const publishedChartPresentation: Record<string, PublishedChartPresentation> = Object.fromEntries(
   MODULE_IDS.map((moduleId) => [moduleId, {
     moduleId,
     approved: !DISAPPROVED[moduleId],
     reason: DISAPPROVED[moduleId] || "Reviewed against the manifest description and available chart presentation.",
+    ...(READING_NOTES[moduleId] ? { readingNote: READING_NOTES[moduleId] } : {}),
   }]),
 );
 

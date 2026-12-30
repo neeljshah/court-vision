@@ -1,10 +1,10 @@
 {
  "id": "pitch_sequencing",
  "title": "Pitch Sequencing",
- "headline_insight": "Pitchers lean on the fastball when they are behind: after a four-seamer in a three-ball count the very next pitch is another four-seamer 57.85% of the time, versus 43.23% across all counts.",
- "what_it_means": "In three-ball counts the fastball types repeat more often: four-seamer after four-seamer rises from 43.23% to 57.85%, and sinkers and cutters rise too. The other five types repeat less often there: slider after slider falls from 35.35% to 30.13%. When the pitcher is ahead, the four-seamer repeat is 39.44%.",
- "how_to_read": "Each cell is P(next pitch type given the previous pitch type) within one plate appearance, one matrix per count-leverage class. Rows sum to at most 1; the remainder is next-pitch types off the top-8 axis.",
- "why_it_matters": "It is a readable Markov view of how sequences build, and it shows count pressure narrowing a pitcher's choices, descriptive context over 512,289 transitions.",
+ "headline_insight": "After a four-seamer, the next pitch was also a four-seamer 57.85% of the time when that next pitch began with three balls, versus 43.23% across all counts.",
+ "what_it_means": "When the next pitch began with three balls, the fastball types repeated more often: four-seamer after four-seamer rises from 43.23% to 57.85%, and sinkers and cutters rise too. The other five types repeat less often there: slider after slider falls from 35.35% to 30.13%. Across all counts with the pitcher behind on the next pitch, the four-seamer repeat is 51.42%; with the pitcher ahead it is 39.44%.",
+ "how_to_read": "Each cell is P(next pitch type given the previous pitch type) within one plate appearance, one matrix per count-leverage class. The count is the one the next pitch began with. Rows sum to at most 1; the remainder is next-pitch types off the top-8 axis.",
+ "why_it_matters": "It is a readable Markov view of how sequences build, and it shows how often each type repeats in each count class, descriptive context over 512,289 transitions.",
  "caveat": "Descriptive only; strict pitch-number adjacency within a plate appearance; pitch_type is Statcast's auto-classified code. It reports observed sequencing rather than a forecast.",
  "cited": [
   {
@@ -21,6 +21,11 @@
    "path": "webapp/public/data/showcase/pitch_sequencing.json",
    "field": "by_class[ahead].prob_matrix[FF][FF]",
    "value": 0.3944
+  },
+  {
+   "path": "webapp/public/data/showcase/pitch_sequencing.json",
+   "field": "by_class[behind].prob_matrix[FF][FF]",
+   "value": 0.5142
   },
   {
    "path": "webapp/public/data/showcase/pitch_sequencing.json",

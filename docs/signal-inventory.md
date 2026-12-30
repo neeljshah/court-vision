@@ -82,8 +82,8 @@ homography → Kalman+Hungarian → OSNet re-ID → EasyOCR → EventDetector).
 Post-homography computation in `src/features/feature_engineering.py`::`compute_spatial_features`.
 
 **~85 games tracked**; **7 games with full feature extraction** end-to-end
-(defender_distance / spacing / fatigue). Target: 80 CLEAN for the production CV-feature
-gate (Tier 3/4 model retrain). Features marked "Partial" are in the model feature set but
+(defender_distance / spacing / fatigue). Target at the time: 80 CLEAN for the production CV-feature
+gate (Tier 3/4 model retrain); that pipeline has been paused since 2026-09-17. Features marked "Partial" are in the model feature set but
 carry imputed means for non-CV games.
 
 | Feature | Definition | Source function | Wired |
@@ -185,8 +185,8 @@ the bet_selector triangulation gate; Phase 16.7 adds the timing optimizer.**
 | load_signal | NLP-detected load management language in pregame reports | `nlp_models.py` | Partial |
 
 **Total: ~5 NLP features. Phase 9 wired; coverage is partial because beat reporter
-data collection is not fully automated. `dnp_predictor.py` (AUC 0.979) is the most
-production-ready NLP model.**
+data collection is not fully automated. `dnp_predictor.py` (AUC 0.979, from a private metrics file, not checkable here) is the most
+complete NLP model.**
 
 ---
 
@@ -242,7 +242,7 @@ The discipline: record honest rejects; never fabricate a dollar ROI.
 |-------|-------|--------|
 | API box-score | ~20 | ✅ Fully wired |
 | API derived | ~12 | ✅ Fully wired |
-| CV spatial | ~8 | Partial (7 full-feature / 85 tracked; 80 CLEAN target) |
+| CV spatial | ~8 | Partial (7 full-feature / 85 tracked; 80 CLEAN was the target before the pause) |
 | CV temporal | ~12 | ✅ Fully wired |
 | CV biomechanical | ~6 | Partial (not in betting stack) |
 | Market microstructure | ~6 | Partial (filter only) |

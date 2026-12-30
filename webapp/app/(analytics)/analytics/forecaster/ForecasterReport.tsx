@@ -1,7 +1,11 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { VerdictDot } from "@/components/analytics/VerdictDot";
-import type { ForecasterArm, ForecasterArms } from "./forecaster.server";
+import { PageAnswer } from "@/components/charts/PageAnswer";
+import { count, pct } from "@/components/charts/answerMath";
+import type { ForecasterArm, ForecasterArms, RerunRow } from "./forecaster.server";
+
+const RERUN_URL = "https://github.com/neeljshah/court-vision/blob/master/docs/evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md";
 
 const sec: CSSProperties = { marginTop: 56 };
 const eye: CSSProperties = { color: "var(--ink-3)", fontSize: 11, fontWeight: 700, letterSpacing: "0.13em", marginBottom: 10, textTransform: "uppercase" };
@@ -22,7 +26,7 @@ function artifactHref(path: string): string {
 }
 
 function ReceiptLink({ path }: { path: string }) {
-  return <a className="mono" href={artifactHref(path)} style={{ color: "var(--ink-3)", fontSize: 11.5 }}>Receipt: #{path}</a>;
+  return <a className="mono" href={artifactHref(path)} style={{ color: "var(--ink-3)", fontSize: 11.5 }}>{path.startsWith("arms/") ? "Receipt: row in the data file" : `Receipt: #${path}`}</a>;
 }
 
 function ArmComparison({ arm, index }: { arm: ForecasterArm; index: number }) {
@@ -43,30 +47,50 @@ function ArmComparison({ arm, index }: { arm: ForecasterArm; index: number }) {
   );
 }
 
-export function ForecasterReport({ data }: { data: ForecasterArms }) {
+export function ForecasterReport({ data, rerun = [] }: { data: ForecasterArms; rerun?: RerunRow[] }) {
   return (
     <div className="wrap" style={{ paddingBottom: 48, paddingTop: 56 }}>
       <header>
-        <div style={eye}>The Forecaster</div>
+        <div style={eye}>In-game forecast</div>
         <h1 className="serif" style={{ color: "var(--ink)", fontSize: "clamp(2.6rem,5.5vw,4rem)", fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1.05 }}>
           In-game forecasts, measured against our own pregame forecast.
         </h1>
-        <section aria-label="Reading trail" style={{ borderTop: "1px solid var(--rule)", color: "var(--ink-2)", fontSize: 14, margin: "18px 0 26px", paddingTop: 14 }}>
-          <p className="overline">Reading trail</p>
-          <p style={{ marginTop: 6 }}>Start here: <Link href="/analytics/calibration/">Calibration reliability</Link></p>
-          <p style={{ marginTop: 4 }}>Next: <Link href="/analytics/state-reliability/">State reliability</Link></p>
-        </section>
-        <p style={{ ...lede, fontSize: 18 }}>
-          How much does knowing the score improve our win probability? This page compares three versions of our own forecast for NBA and MLB games. Static uses only the pregame team ratings. Score-only uses only the game state. Combined uses both. Each is graded by Brier score, the mean squared error of the probability, where lower is better.
-        </p>
-        <p style={lede}>
-          This is not a market comparison. Against live market prices the in-game win-probability models are behind on MLB and international soccer; on NBA they are behind at the end of the first quarter and unresolved at the later checkpoints. See the <Link href="/analytics/calibration/">calibration page</Link> and section B of <a href="https://github.com/neeljshah/court-vision/blob/master/EVIDENCE.md">EVIDENCE.md</a>.
-        </p>
       </header>
+      {rerun.length ? <PageAnswer
+        question="How much does knowing the score improve our own pregame win probability?"
+        answer={<>A lot, and most of it comes from the score itself. {rerun.map((row) => `${row.sport}: the Brier score (squared error, lower is better) falls from ${row.staticBrier.toFixed(3)} to ${row.combinedBrier.toFixed(3)}, and our pregame rating supplies ${pct(row.ratingShare)} of that drop.`).join(" ")}</>}
+        sample={<>{rerun.map((row) => `${row.sport} ${count(row.games)} games; 95% interval on the rating's part ${pct(row.ratingShareCi[0])} to ${pct(row.ratingShareCi[1])}`).join(". ")}. From the <a href={RERUN_URL}>stricter re-run of 2026-09-04</a>.</>}
+        notShown={<>A market comparison. Against live market prices the in-game win-probability models are behind on MLB and international soccer; on NBA they are behind at the end of the first quarter and unresolved at the later checkpoints. See the <Link href="/analytics/calibration/">calibration page</Link> and section B of <a href="https://github.com/neeljshah/court-vision/blob/master/EVIDENCE.md">EVIDENCE.md</a>.</>}
+      /> : <p style={lede}>This is not a market comparison. The re-run record is not available in this build.</p>}
+      <p style={lede}>
+        The page compares three versions of our own forecast. Static uses only the pregame team ratings. Score-only uses only the game state. Combined uses both.
+      </p>
+      <section aria-label="Reading trail" style={{ borderTop: "1px solid var(--rule)", color: "var(--ink-2)", fontSize: 14, margin: "18px 0 26px", paddingTop: 14 }}>
+        <p className="overline">Reading trail</p>
+        <p style={{ marginTop: 6 }}>Start here: <Link href="/analytics/calibration/">Calibration reliability</Link></p>
+        <p style={{ marginTop: 4 }}>Next: <Link href="/analytics/state-reliability/">State reliability</Link></p>
+      </section>
+
+      {rerun.length ? <section style={{ ...sec, marginTop: 32 }} aria-labelledby="rerun-h">
+        <h2 id="rerun-h" style={h2}>The stricter re-run</h2>
+        <p style={lede}>These are the figures to quote. The re-run scored every admitted game with the test games held out in blocks of time. It did not reproduce the first published values below: the order of the three versions is the same, and the pregame rating adds less.</p>
+        <table className="pa-table" role="table" aria-label="Stricter re-run">
+          <thead><tr><th scope="col">Sport</th><th scope="col">Games</th><th scope="col">Static</th><th scope="col">Score-only</th><th scope="col">Combined</th><th scope="col">Part of the drop from the rating, 95% interval</th></tr></thead>
+          <tbody role="rowgroup">{rerun.map((row) => <tr key={row.sport} role="row">
+            <th scope="row" role="rowheader">{row.sport}</th>
+            <td role="cell" data-label="Games">{count(row.games)}</td>
+            <td role="cell" data-label="Static Brier">{row.staticBrier.toFixed(3)}</td>
+            <td role="cell" data-label="Score-only Brier">{row.scoreOnlyBrier.toFixed(3)}</td>
+            <td role="cell" data-label="Combined Brier">{row.combinedBrier.toFixed(3)}</td>
+            <td role="cell" data-label="Part from the rating">{pct(row.ratingShare)} [{pct(row.ratingShareCi[0])}, {pct(row.ratingShareCi[1])}]</td>
+          </tr>)}</tbody>
+        </table>
+      </section> : null}
 
       <section style={sec}>
-        <div style={eye}>Published in-game calibration comparison</div>
-        <h2 style={h2}>{data.measurement?.identity || "not published"}</h2>
+        <div style={eye}>First published figures, not reproduced exactly</div>
+        <h2 style={h2}>The first published figures</h2>
+        <p style={lede}>{data.measurement?.identity || "not published"}</p>
         <p style={lede}>Both results come from one public data file. The analysis scripts it names are not in the public repository. Most of the improvement comes from the score itself, as the method document explains: <a href="https://github.com/neeljshah/court-vision/blob/master/docs/INGAME_PROOF.md">docs/INGAME_PROOF.md</a>.</p>
         {data.arms.length ? (
           <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", marginTop: 24 }}>
@@ -76,18 +100,15 @@ export function ForecasterReport({ data }: { data: ForecasterArms }) {
       </section>
 
       <section style={sec}>
-        <div style={eye}>Three-arm measurement</div>
+        <div style={eye}>First published figures, not reproduced exactly</div>
         <h2 style={h2}>Where the improvement comes from</h2>
         <div aria-label="In-game conditioning measurements" data-scroll-region tabIndex={0} role="region" style={{ marginTop: 20, overflowX: "auto" }}>
           <table style={{ borderCollapse: "collapse", minWidth: 720, width: "100%" }}>
-            <thead><tr><th scope="col" style={th}>Sport</th><th scope="col" style={th}>Static</th><th scope="col" style={th}>Score-only</th><th scope="col" style={th}>Combined</th><th scope="col" style={th}>Mechanical share</th><th scope="col" style={th}>Model-prior share</th><th scope="col" style={th}>Receipt</th></tr></thead>
+            <thead><tr><th scope="col" style={th}>Sport</th><th scope="col" style={th}>Static</th><th scope="col" style={th}>Score-only</th><th scope="col" style={th}>Combined</th><th scope="col" style={th}>From the score alone</th><th scope="col" style={th}>Added by the rating</th><th scope="col" style={th}>Receipt</th></tr></thead>
             <tbody>{data.arms.map((arm, index) => <tr key={`${arm.sport}-${index}`}><th scope="row" style={{ ...td, color: "var(--ink)", fontWeight: 600 }}>{arm.sport || "not published"}</th><td style={td}>{display(arm.static_brier)}</td><td style={td}>{display(arm.score_only_brier)}</td><td style={td}>{display(arm.combined_brier)}</td><td style={td}>{display(arm.mechanical_share, 0)}</td><td style={td}>{display(arm.model_prior_share, 0)}</td><td style={td}><ReceiptLink path={`arms/${index}`} /></td></tr>)}</tbody>
           </table>
         </div>
-        <p className="mono" style={{ color: "var(--ink-3)", fontSize: 11.5, marginTop: 12 }}>As of {display(data.as_of, 0)}. Mechanical share is the part of the improvement that comes from the score alone; model-prior share is what the pregame rating adds on top. A negative change means a lower, better Brier score. All figures are rounded, so subtracting the scores shown can differ from the recorded share by 0.001. Each row links to the public data file it comes from.</p>
-        <p style={lede}>
-          A stricter re-run on 2026-09-04 did not reproduce these exact values: NBA 0.219 / 0.172 / 0.163 on 1,313 games and MLB 0.249 / 0.128 / 0.128 on 23,279 games, in the same column order. The order is the same; the rating prior adds less than shown here. See <a href="https://github.com/neeljshah/court-vision/blob/master/docs/evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md">the re-run record</a>.
-        </p>
+        <p className="mono" style={{ color: "var(--ink-3)", fontSize: 11.5, marginTop: 12 }}>As of {display(data.as_of, 0)}. The last two columns split the improvement: the part from the score alone, and what the pregame rating adds on top. A negative change means a lower, better Brier score. All figures are rounded, so subtracting the scores shown can differ from the recorded share by 0.001. Each row links to the public data file it comes from.</p>
       </section>
     </div>
   );

@@ -1,15 +1,16 @@
 // Pure builders for Ask Scout's committed corpus. Filesystem loading is server-only.
+import type { DateKind } from "./artifactProvenance";
 import type { AskEntry } from "./askSearch";
 import { entrySlugs } from "./comparisonData";
 import { getResearchAnalyses } from "./researchData";
 import { buildReadingRoomAnswers, type ExplainerEssay, type PaperRecord, type SourceArtifact } from "./scoutInspectorAnswers";
 import { buildSoccerCleanSheetAnswers } from "./scoutSoccerAnswers";
 
-type RawEntry = { entity: string; card_path: string; key_numbers: Record<string, unknown>; as_of?: string | null; floors?: string };
+type RawEntry = { entity: string; card_path: string; key_numbers: Record<string, unknown>; as_of?: string | null; floors?: string; card_type?: string };
 type Manifest = { entries: RawEntry[] };
 type Metric = { key: string; label: string; unit: string; scale?: number };
 type Pack = { file: string; routePack: string; sport: string; kind: string; metrics: Metric[] };
-type ModuleManifest = { modules: { id: string; title: string; one_line: string; status: string; as_of: string | null }[] };
+type ModuleManifest = { modules: { id: string; title: string; one_line: string; status: string; as_of: string | null; date_kind?: DateKind }[] };
 
 export type ScoutSources = { curated: { entries: AskEntry[] }; manifests: Record<string, Manifest>; siteManifest: ModuleManifest; inspectorArtifacts: SourceArtifact[]; explainers: ExplainerEssay[]; papers: PaperRecord[] };
 
@@ -28,7 +29,7 @@ function words(name: string): string[] { return cleanName(name).toLowerCase().re
 function format(value: number, metric: Metric): string { const scaled = value * (metric.scale || 1); return `${scaled.toFixed(Number.isInteger(scaled) ? 0 : scaled < 1 ? 4 : 1)} ${metric.unit}`; }
 
 function bandValues(entry: RawEntry): string[] {
-  const fields = [["mean_y_overall", "overall observed outcome rate"], ["band_reference", "band reference"], ["n", "published support"], ["by_time_bucket", "time-bucket observations"]] as const;
+  const fields = [["mean_y_overall", "overall observed outcome rate"], ["band_reference", "band reference"], ["n", "in-game observations"], ["by_time_bucket", "time-bucket observations"]] as const;
   return fields.flatMap(([key, label]) => {
     const value = entry.key_numbers[key];
     if (key === "by_time_bucket" && Array.isArray(value)) return [`${label}: ${value.length} published buckets`];
@@ -36,9 +37,29 @@ function bandValues(entry: RawEntry): string[] {
   });
 }
 
+/** Two packs hold more than one kind of card, so the card names itself; every other pack has one kind. */
+function cardKind(pack: Pack, entry: RawEntry): { prose: string; tag: string } {
+  if (pack.routePack === "mlb_pitch") {
+    const kind = /^team:/i.test(entry.entity) ? "pitching team" : /^count:/i.test(entry.entity) ? "count state" : pack.kind;
+    return { prose: kind, tag: kind };
+  }
+  if (pack.routePack === "calibration") return entry.card_type === "prob_band"
+    ? { prose: "probability band", tag: "probability band" } : { prose: "time checkpoint", tag: pack.kind };
+  return { prose: pack.kind, tag: pack.kind };
+}
+
+function metricValue(metric: Metric, entry: RawEntry): string[] {
+  const value = entry.key_numbers[metric.key];
+  if (typeof value !== "number" || !Number.isFinite(value)) return [];
+  const topType = entry.key_numbers.top_pitch_type;
+  if (metric.key === "top_pitch_type_pct" && typeof topType === "string") return [`top pitch type: ${topType}, ${value.toFixed(1)}% of pitches`];
+  return [`${metric.label}: ${format(value, metric)}`];
+}
+
 function entityEntry(pack: Pack, entry: RawEntry, slug: string, aliases: Set<string>): AskEntry {
   const name = cleanName(entry.entity);
-  const standard = pack.metrics.flatMap(metric => { const value = entry.key_numbers[metric.key]; return typeof value === "number" && Number.isFinite(value) ? [`${metric.label}: ${format(value, metric)}`] : []; });
+  const kind = cardKind(pack, entry);
+  const standard = pack.metrics.flatMap(metric => metricValue(metric, entry));
   const values = standard.length ? standard : pack.routePack === "calibration" ? bandValues(entry) : [];
   const surname = words(name).at(-1) || "";
   const alternates = [`${name} profile`, `Tell me about ${name}`];
@@ -49,7 +70,7 @@ function entityEntry(pack: Pack, entry: RawEntry, slug: string, aliases: Set<str
     && entry.floors.trim()
     ? ` Published pitch-type coverage and limits: ${entry.floors}`
     : "";
-  return { q: `What public metrics are available for ${name}?`, alt_phrasings: alternates, tags: [pack.sport, pack.kind, "public-profile", ...words(name)], bucket: "public-entity-profile", entity: { name: entry.entity, pack: pack.routePack, slug }, a: { status: "ok", answer: values.length ? `Public ${pack.sport} ${pack.kind} profile for ${name}. As of ${entry.as_of || "date unrecorded"}: ${values.join("; ")}. This is a descriptive committed snapshot, not a current projection or live feed.${pitchTypeLimits}` : `Public ${pack.sport} ${pack.kind} profile for ${name}. As of ${entry.as_of || "date unrecorded"}, the manifest has no configured numeric metrics for this profile. This is a descriptive committed snapshot, not a current projection or live feed.${pitchTypeLimits}`, source_artifact: `webapp/public/data/showcase/${pack.file}.json`, as_of: entry.as_of || "unknown", explore_path: `/analytics/players/${pack.routePack}/${slug}` } };
+  return { q: `What public metrics are available for ${name}?`, alt_phrasings: alternates, tags: [pack.sport, kind.tag, "public-profile", ...words(name)], bucket: "public-entity-profile", entity: { name: entry.entity, pack: pack.routePack, slug }, a: { status: "ok", answer: values.length ? `Public ${pack.sport} ${kind.prose} profile for ${name}. As of ${entry.as_of || "date unrecorded"}: ${values.join("; ")}. This is a descriptive committed snapshot, not a current projection or live feed.${pitchTypeLimits}` : `Public ${pack.sport} ${kind.prose} profile for ${name}. As of ${entry.as_of || "date unrecorded"}, the manifest has no configured numeric metrics for this profile. This is a descriptive committed snapshot, not a current projection or live feed.${pitchTypeLimits}`, source_artifact: `webapp/public/data/showcase/${pack.file}.json`, as_of: entry.as_of || "unknown", explore_path: `/analytics/players/${pack.routePack}/${slug}` } };
 }
 
 function entityEntries(manifests: Record<string, Manifest>): AskEntry[] {
@@ -61,7 +82,7 @@ function entityEntries(manifests: Record<string, Manifest>): AskEntry[] {
 }
 
 function moduleEntries(manifest: ModuleManifest): AskEntry[] {
-  return manifest.modules.map(record => ({ q: `What does the ${record.title} analytics module cover?`, alt_phrasings: [record.title, `${record.title} module`], tags: ["analytics-module", record.status, ...words(record.title), ...record.id.split("_")], bucket: "public-analytics-module", a: { status: "ok", answer: `Public analytics module: ${record.title}. Status: ${record.status}. As of ${record.as_of || "date unrecorded"}. ${record.one_line.trim() || "No one-line methodology note is recorded in the public manifest."} This is a committed module artifact, not a live result.`, source_artifact: `webapp/public/data/showcase/${record.id}.json`, as_of: record.as_of || "unknown", explore_path: `/analytics/m/${record.id}` } }));
+  return manifest.modules.map(record => ({ q: `What does the ${record.title} analytics module cover?`, alt_phrasings: [record.title, `${record.title} module`], tags: ["analytics-module", record.status, ...words(record.title), ...record.id.split("_")], bucket: "public-analytics-module", a: { status: "ok", answer: `Public analytics module: ${record.title}. Status: ${record.status}. ${record.date_kind === "snapshot" && record.as_of ? `Index generated ${record.as_of.split("T")[0]}` : `As of ${record.as_of || "date unrecorded"}`}. ${record.one_line.trim() || "No one-line methodology note is recorded in the public manifest."} This is a committed module artifact, not a live result.`, source_artifact: `webapp/public/data/showcase/${record.id}.json`, as_of: record.as_of || "unknown", ...(record.date_kind ? { date_kind: record.date_kind } : {}), explore_path: `/analytics/m/${record.id}` } }));
 }
 
 export function buildScoutCorpus(sources: ScoutSources): AskEntry[] {

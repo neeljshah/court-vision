@@ -15,11 +15,13 @@ import { ClaimHistory } from "@/components/analytics/claim-history/ClaimHistory"
 import { pickQuestions } from "@/lib/analytics/askPicks";
 import { claimFamilyId, flipDestinations } from "@/lib/analytics/claimHistory";
 import { loadClaimHistory } from "@/lib/analytics/claimHistory.server";
+import { PageAnswer } from "@/components/charts/PageAnswer";
+import { count } from "@/components/charts/answerMath";
 import "./the-loop.css";
 import { pageMeta } from "@/lib/seo/meta";
 
 export const metadata: Metadata = pageMeta("/analytics/the-loop/", {
-  title: "The Loop",
+  title: "How an idea is tested",
   description:
     "How CourtVision tests proposed signals on past data, and a searchable record of claim families with each recorded verdict, including nulls and retractions.",
 });
@@ -33,7 +35,7 @@ function readJson<T>(name: string): T | null {
   try {
     // Strip bare NaN (some ledgers carry a p-value NaN) before parse -- matches the
     // Home page guard. Without it JSON.parse throws, is swallowed, and the census
-    // silently falls back to hardcoded counts while Home shows the live ones.
+    // reads "not available" while Home shows the live ones.
     return JSON.parse(readFileSync(join(DIR, `${name}.json`), "utf-8").replace(/\bNaN\b/g, "null")) as T;
   } catch {
     return null;
@@ -67,6 +69,8 @@ const STAGE_NAME: Record<string, string> = {
 function shortVerdict(s: string): string {
   return s.replace(/_/g, " ");
 }
+/** A count from its file, or plain words when the file or field is missing: never a typed figure. */
+const countText = (n?: number) => n?.toLocaleString("en-US") ?? "not available";
 const day = (iso?: string) => (iso ? iso.slice(0, 10) : undefined);
 
 const wrap: CSSProperties = { maxWidth: 1120, margin: "0 auto", padding: "0 24px" };
@@ -143,31 +147,43 @@ export default function TheLoopPage() {
 
   return (
     <div style={{ ...wrap, paddingTop: 56, paddingBottom: 24 }}>
-      <header style={{ maxWidth: 720, marginBottom: 40 }}>
+      <header style={{ maxWidth: 720 }}>
         <div className="overline" style={{ marginBottom: 12 }}>The research loop</div>
         <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(2.4rem,5.5vw,3.8rem)", lineHeight: 1.05, letterSpacing: "-.02em", color: "var(--ink)", marginBottom: 16 }}>
           How proposed signals survive testing.
         </h1>
-        <p style={{ ...lede, fontSize: 18, maxWidth: 620 }}>
-          CourtVision proposes signals, tests them under a leak-free gate, and keeps every null, not-testable, and
+      </header>
+      {families ? <PageAnswer
+        question="How many of the tested ideas held up?"
+        answer={<>{count(verified)} of {count(families)} claim families held in our own latest test; {count(graveyard)} did not, could not be tested, or were withdrawn; {count(provisional)} are undecided.</>}
+        sample={<>{count(claimLedger.families.reduce((sum, family) => sum + family.history.length, 0))} recorded runs of {count(families)} families, as listed on {sbAsOf ?? "an unpublished date"}. Halves and seasons of one idea are listed separately, so no interval on the share would be meaningful.</>}
+        notShown={<>Any comparison with a market price. Most of the ideas that held did so in one local test and have not been repeated on other data.</>}
+      /> : null}
+      <div style={{ maxWidth: 720, margin: "20px 0 40px" }}>
+        <p style={{ ...lede, maxWidth: 620 }}>
+          CourtVision proposes signals, tests them under a leak-free gate (no information from after the forecast time), and keeps every null, not-testable, and
           retraction in the same ledger it confirms from. &ldquo;Confirmed&rdquo; means the effect held in our own
           test; it does not mean the signal shipped. None of the 60 candidate signal classes has shipped.
         </p>
         <VerdictLegend style={{ marginTop: 22 }} />
-      </header>
+      </div>
 
       <section aria-label="The loop" style={{ marginBottom: 56 }}>
         <LoopDiagram stats={stats} />
       </section>
 
       <section aria-label="Scoreboard" style={{ marginBottom: 56 }}>
-        <h2 style={{ ...h2, marginBottom: 18 }}>The scoreboard grades every claim</h2>
+        <h2 style={{ ...h2, marginBottom: 18 }}>The count, by latest result</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 1, background: "var(--rule)", border: "1px solid var(--rule)", borderRadius: 12 }}>
           <StatCell num={families.toLocaleString("en-US")} label="claim families tracked" chip={fwdChip({ value: String(families), label: "self-grading scoreboard" })} />
           <StatCell num={String(verified)} label="verified (confirmed)" chip={fwdChip({ value: String(verified), label: "verified families", verdict: "confirmed" })} />
           <StatCell num={String(graveyard)} label="null, not-testable, or retracted" chip={fwdChip({ value: String(graveyard), label: "kept in the ledger", verdict: "null" })} />
-          <StatCell num={String(stats.flips)} label="with a verdict change across runs" chip={fwdChip({ value: String(stats.flips), label: "self-corrections", verdict: "not_testable" })} />
+          <StatCell num={String(provisional)} label="provisional" chip={fwdChip({ value: String(provisional), label: "provisional families" })} />
         </div>
+        <p style={{ ...lede, marginTop: 12, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 10px" }}>
+          <span><strong style={{ color: "var(--ink)" }}>{stats.flips}</strong> families changed status across runs. They are already counted above.</span>
+          <Receipt {...fwdChip({ value: String(stats.flips), label: "families with a status change", verdict: "not_testable" })} />
+        </p>
         {artifactOnly.map(family => (
           <p key={claimFamilyId(family)} style={{ ...lede, marginTop: 18 }}>
             One of the verified families is not a finding: <strong style={{ color: "var(--ink)" }}>{family.hypothesis.replace(/_/g, " ")}</strong> ({SPORT[family.sport] || family.sport}).
@@ -177,10 +193,7 @@ export default function TheLoopPage() {
         ))}
         <p style={{ ...lede, marginTop: 18, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 10px" }}>
           <span>
-            The scoreboard above counts each claim family once, by its latest verdict. The mechanism ledger counts every recorded run of those same families, so a family tested twice appears twice. Across <strong style={{ color: "var(--ink)" }}>{oc.total ?? 287}</strong> recorded runs:{" "}
-            <strong style={{ color: "var(--ink)" }}>{oc.confirmed ?? 130}</strong> confirmed,{" "}
-            <strong style={{ color: "var(--ink)" }}>{oc.null ?? 126}</strong> null,{" "}
-            <strong style={{ color: "var(--ink)" }}>{oc.not_testable ?? 31}</strong> not-testable.
+            The scoreboard above counts each claim family once, by its latest verdict. The mechanism ledger counts every recorded run of those same families, so a family tested twice appears twice. Recorded runs: <strong style={{ color: "var(--ink)" }}>{countText(oc.total)}</strong>. Confirmed: <strong style={{ color: "var(--ink)" }}>{countText(oc.confirmed)}</strong>. Null: <strong style={{ color: "var(--ink)" }}>{countText(oc.null)}</strong>. Not testable: <strong style={{ color: "var(--ink)" }}>{countText(oc.not_testable)}</strong>.
           </span>
           <Receipt sourceArtifact={`${OUT}/mechanism_ledger_export.json`} label="mechanism ledger (4 sports)" verdict="descriptive_only" />
         </p>
@@ -237,18 +250,19 @@ export default function TheLoopPage() {
       </section>
 
       <section aria-label="The graveyard" style={{ marginBottom: 56 }}>
-        <h2 style={{ ...h2, marginBottom: 8 }}>The graveyard is a feature</h2>
+        <h2 style={{ ...h2, marginBottom: 8 }}>Rejected ideas stay on the record</h2>
         <p style={{ ...lede, marginBottom: 20 }}>
-          Every reject and defer is recorded, categorized, and counted. A discarded signal is honest
-          market-efficiency evidence, not a failure to bury.
+          Every reject and defer is recorded, categorized, and counted. A rejected signal is a result
+          too: the idea did not help on the data it was tested on.
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 1, background: "var(--rule)", border: "1px solid var(--rule)", borderRadius: 12 }}>
-          <StatCell num={(gv?.reject_row_count ?? 628).toLocaleString("en-US")} label="reject or defer rows recorded" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "reject ledger", value: String(gv?.reject_row_count ?? 628), verdict: "null" }} />
-          <StatCell num={String(gv?.latest_per_signal_graveyard_count ?? 68)} label="distinct signals on a reject verdict now" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "latest-verdict graveyard", value: String(gv?.latest_per_signal_graveyard_count ?? 68), verdict: "null" }} />
-          <StatCell num={(gv?.full_history_row_count ?? 804).toLocaleString("en-US")} label="total verdict rows across all reruns" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "full verdict history", value: String(gv?.full_history_row_count ?? 804), verdict: "descriptive_only" }} />
+          <StatCell num={countText(gv?.reject_row_count)} label="reject or defer rows recorded" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "reject ledger", value: gv?.reject_row_count?.toString(), verdict: "null" }} />
+          <StatCell num={countText(gv?.latest_per_signal_graveyard_count)} label="distinct signals on a reject verdict now" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "latest-verdict graveyard", value: gv?.latest_per_signal_graveyard_count?.toString(), verdict: "null" }} />
+          <StatCell num={countText(gv?.full_history_row_count)} label="total verdict rows across all reruns" chip={{ sourceArtifact: `${OUT}/reject_graveyard.json`, label: "full verdict history", value: gv?.full_history_row_count?.toString(), verdict: "descriptive_only" }} />
         </div>
         <p style={{ ...lede, marginTop: 16 }}>
           Rejects by test stage, largest three:{" "}
+          {topReasons.length ? null : "not available."}
           {topReasons.map(([k, v], i) => (
             <span key={k}>
               {i > 0 ? "; " : ""}

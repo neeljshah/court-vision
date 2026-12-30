@@ -130,28 +130,32 @@ def plot(payload):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    # CRPS (runs) and Brier (squared probability) have no common unit: one panel each.
     rows = sorted(payload["rows"], key=lambda r: (r["sport"], r["market"], r["checkpoint"]))
-    labels = [f"{r['sport']} / {r['market']} / {r['checkpoint']} (n={r['n']})" for r in rows]
-    deltas = [r["paired_delta_mean"] for r in rows]
-    lo = [r["paired_delta_mean"] - r["paired_delta_95ci"][0] for r in rows]
-    hi = [r["paired_delta_95ci"][1] - r["paired_delta_mean"] for r in rows]
-    colors = [_verdict_color(r["verdict"]) for r in rows]
+    panels = [
+        ("Run distributions (CRPS, runs)", [r for r in rows if "CRPS" in r["market"]]),
+        ("Win probabilities (Brier, squared probability)", [r for r in rows if "Brier" in r["market"]]),
+    ]
+    assert sum(len(p) for _, p in panels) == len(rows), "a row fits neither panel"
 
-    fig, ax = plt.subplots(figsize=(10, max(4, 0.4 * len(rows))))
-    y = range(len(rows))
-    ax.errorbar(deltas, y, xerr=[lo, hi], fmt="o", ecolor="#999999",
-                elinewidth=1.5, capsize=3, markersize=0)
-    ax.scatter(deltas, y, c=colors, s=60, zorder=3)
-    ax.axvline(0, color="black", linewidth=0.8, linestyle="--")
-    # ponytail: CRPS (runs) and Brier (probability) share one x-axis here --
-    # units differ by sport, only the sign/CI-vs-zero is comparable across rows.
-    ax.set_yticks(list(y))
-    ax.set_yticklabels(labels, fontsize=8)
-    ax.invert_yaxis()
-    ax.set_xlabel("paired delta = market_error - model_error  (positive = model sharper)")
-    ax.set_title("Cross-sport calibration scoreboard: model vs market (95% CI)\n"
-                  "edge_claimed=False -- verdicts copied verbatim from source artifacts",
-                  fontsize=10)
+    fig, axes = plt.subplots(
+        2, 1, figsize=(10, max(4, 0.4 * len(rows))),
+        gridspec_kw={"height_ratios": [max(1, len(p)) for _, p in panels]})
+    for ax, (title, part) in zip(axes, panels):
+        deltas = [r["paired_delta_mean"] for r in part]
+        lo = [r["paired_delta_mean"] - r["paired_delta_95ci"][0] for r in part]
+        hi = [r["paired_delta_95ci"][1] - r["paired_delta_mean"] for r in part]
+        y = range(len(part))
+        ax.errorbar(deltas, y, xerr=[lo, hi], fmt="o", ecolor="#999999",
+                    elinewidth=1.5, capsize=3, markersize=0)
+        ax.scatter(deltas, y, c=[_verdict_color(r["verdict"]) for r in part], s=60, zorder=3)
+        ax.axvline(0, color="black", linewidth=0.8, linestyle="--")
+        ax.set_yticks(list(y))
+        ax.set_yticklabels([f"{r['sport']} / {r['market']} / {r['checkpoint']} (n={r['n']})" for r in part], fontsize=8)
+        ax.invert_yaxis()
+        ax.set_xlabel("Market error minus model error (positive = model sharper)", fontsize=9)
+        ax.set_title(title, fontsize=10)
+    fig.suptitle("Cross-sport scoreboard: model vs market (95% CI)", fontsize=11)
 
     from matplotlib.lines import Line2D
     legend = [
@@ -159,7 +163,7 @@ def plot(payload):
         Line2D([0], [0], marker="o", color="w", markerfacecolor="#c0392b", markersize=8, label="MARKET_SHARPER*"),
         Line2D([0], [0], marker="o", color="w", markerfacecolor="#888888", markersize=8, label="UNDERPOWERED"),
     ]
-    ax.legend(handles=legend, loc="lower right", fontsize=8)
+    axes[0].legend(handles=legend, loc="lower right", fontsize=8)
     fig.tight_layout()
     IMG_PATH.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(IMG_PATH, dpi=150)

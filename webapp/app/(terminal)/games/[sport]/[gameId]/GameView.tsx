@@ -9,7 +9,7 @@
 // HONESTY RAILS: UNITS / probability only -- NO $ anywhere. no_bet below floor
 // is shown honestly; vs_close is UNPROVEN; paper mode only; local only.
 
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import Link from "next/link";
 import {
   api,
@@ -34,9 +34,11 @@ import {
   ValidatedSignalsStrip,
 } from "@/components/games_depth";
 import { Degraded, Unavailable } from "@/components/honest/HonestState";
+import { Panel, PanelHead } from "@/components/ui/terminal";
 import { PanelErrorBoundary } from "@/components/honest/PanelErrorBoundary";
 import { LiveInGamePanel } from "@/components/live/LiveInGamePanel";
 import { humanizeMatchup } from "@/lib/betdesc";
+import { clubName, clubNames } from "@/lib/mlbTeams";
 import { useSearchParams } from "next/navigation";
 import type { Unavailable as UnavailableT } from "@/lib/types";
 import { isSnapshotMode } from "@/lib/fetchHonest";
@@ -46,6 +48,7 @@ export function GameView({
   gameId,
   matchup = null,
   capturedAt = null,
+  closeNote,
 }: {
   sport: string;
   gameId: string;
@@ -53,17 +56,23 @@ export function GameView({
   matchup?: string | null;
   /** Day the published snapshot was captured; null on a live build. */
   capturedAt?: string | null;
+  /** How this sport's model compares with the close over many games (lib/canonicalFigures.server). */
+  closeNote?: string;
 }) {
   const searchParams = useSearchParams();
   // SSE is the primary channel; pollMs only governs the fallback cadence when
   // SSE is unavailable. 15s matches the "live" cadence target -- ponytail:
   // a single sensible constant rather than a pregame/live split that would
   // need the report itself (circular) to decide; SSE covers the live case anyway.
-  const { data: report, mode } = useStream<Report>({
+  const { data: rawReport, mode } = useStream<Report>({
     sseUrl: streamUrl(sport, gameId),
     pollFn: async (s) => (await api.report(sport, gameId, s)) as Report,
     pollMs: 15_000,
   });
+  const report = useMemo(
+    () => (rawReport?.pregame ? { ...rawReport, pregame: clubNames(sport, rawReport.pregame) } : rawReport),
+    [rawReport, sport],
+  );
 
   // Migrate bestbetsGame from bespoke setInterval to the canonical useLiveData hook.
   // On a failed poll the hook retains the last-good GameEdge and marks isStale --
@@ -108,8 +117,8 @@ export function GameView({
   const live = report?.live ?? null;
   const pregameProb: number | null =
     report?.pregame?.model_probs?.["home_ml"] ?? null;
-  const home = report?.pregame?.home ?? edge?.home ?? null;
-  const away = report?.pregame?.away ?? edge?.away ?? null;
+  const home = report?.pregame?.home ?? (edge?.home ? clubName(sport, edge.home) : null);
+  const away = report?.pregame?.away ?? (edge?.away ? clubName(sport, edge.away) : null);
   const matchupLabel: string | null = home && away ? `${away} @ ${home}` : null;
   // Fallback chain for the header: streamed report names -> the ?m= label the
   // linking page already knew -> humanized game id -> generic sport label.
@@ -117,6 +126,9 @@ export function GameView({
   const headerMatchup = matchupLabel
     ? humanizeMatchup(matchupLabel)
     : linkedLabel || matchup || humanizeMatchup(gameId) || `${sportLabel(sport)} game`;
+  // A snapshot taken before the start holds no score, in-game forecast or box score: one line says
+  // so, instead of three panels that each repeat the pregame number or "unavailable".
+  const beforeStart = isSnapshotMode && !!report && (!live || live.state === "pre" || live.status === "unavailable");
   const isLiveNow = !!live && /live|progress|in_play/i.test(live.status ?? live.state ?? "");
 
   // Honest "not found": both feeds have been tried at least once (not the
@@ -177,6 +189,7 @@ export function GameView({
         {capturedAt ? (
           <p className="text-xs text-muted-foreground">
             Archived on {capturedAt} and not updated. It shows what the model gave then; it is not a current pick.
+            Paper only: no order was placed.
           </p>
         ) : null}
       </header>
@@ -211,12 +224,22 @@ export function GameView({
           <div className="grid grid-cols-12 gap-4">
             <div className="col-span-12 flex flex-col gap-4 lg:col-span-7">
               {/* The ONE coherent prediction: provenance + uncertainty (no $). */}
-              <CoherentPrediction report={report} sport={sport} />
+              <CoherentPrediction report={report} sport={sport} closeNote={closeNote} />
               <GameReport report={report} />
               {/* The FULL coherent market surface off one engine matrix (no $). */}
               <GameMarketSurface report={report} sport={sport} />
             </div>
             <div className="col-span-12 flex flex-col gap-4 lg:col-span-5">
+              {beforeStart ? (
+                <Panel>
+                  <PanelHead title="Not in this snapshot" />
+                  <p className="p-3 text-xs leading-relaxed text-muted-foreground" data-testid="before-start">
+                    This page was saved before the game started{capturedAt ? ` (on ${capturedAt})` : ""}, so it has no score,
+                    no in-game forecast and no box score. How in-game forecasts are made and checked is on{" "}
+                    <Link href="/desk/ingame/" className="underline">the desk&apos;s in-game page</Link>.
+                  </p>
+                </Panel>
+              ) : <>
               <InGameNumber sport={sport} gameId={gameId} notStarted={live?.state === "pre"} />
               {/* LiveInGamePanel: score/clock/win-prob bar depth block.
                   Wrapped in PanelErrorBoundary so a render crash here cannot
@@ -231,6 +254,7 @@ export function GameView({
                 />
               </PanelErrorBoundary>
               <BoxScorePanel sport={sport} gameId={gameId} />
+              </>}
               <ClvScoreboard clv={clv} />
               {/* Which gate-tested signals feed this sport (verdict chips). */}
               <ValidatedSignalsStrip sport={sport} />
@@ -241,9 +265,9 @@ export function GameView({
 
       <footer className="mt-2 text-center font-data text-[11px] text-faint">
         Market prices come from the named books and are separate from the model
-        forecast. Stakes are units; there is no dollar column. Before the game the
-        model trails the closing price on MLB moneyline and soccer over/under 2.5;
-        on NBA moneyline we cannot tell. Paper only; no $ edge is claimed.
+        forecast. Stakes are units; there is no dollar column. Paper only; no $ edge
+        is claimed. How each sport compares with the closing price is on{" "}
+        <Link href="/games/" className="underline">the forecast board</Link>.
       </footer>
     </div>
   );

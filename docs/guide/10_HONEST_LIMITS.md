@@ -61,6 +61,7 @@ forecaster:
 
 - NBA: Brier 0.209 -> 0.159 (real-corpus OOS)
 - MLB: Brier 0.241 -> 0.126 (real-corpus OOS)
+- The first published values did not reproduce in the [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
 
 Proof files: `scripts/platformkit/ingame_scoreboard.py`,
 `scripts/platformkit/proof_nba/ingame_accuracy.py`,
@@ -142,7 +143,7 @@ sample.
 ### The in-play CLV gap
 
 NBA offseason means no liquid in-play closing prices exist at testing time. In-game
-conditioning is proven on calibration (Brier lift, OOS real-corpus) but **not** on
+conditioning is measured as sharper than a static pregame prior (Brier, OOS real-corpus) but **not** on
 vs-close CLV for the in-game layer. The distinction matters: calibration shows the
 forecaster is sharper; CLV would show whether that sharpness translates to a market
 advantage when a live book also sees the score. That test awaits in-season liquid prices.
@@ -153,7 +154,7 @@ CV-derived features (spatial / behavioral / biomechanical from broadcast video) 
 into the feature matrix and fully plumbed. They do **NOT** yet move the model:
 `cv_lift_report.json: has_cv_data = false`; SHAP ~= 0 in production prop models.
 
-The moat thesis is the **cost barrier** (~$0.10/game vs six/seven-figure optical-tracking
+The moat thesis is the **cost barrier** (about $0.48/game at ~6 hours of compute, an estimate that was not re-measured, vs six/seven-figure optical-tracking
 contracts), not a demonstrated predictive edge. Per-player CV attribution is ~4% accurate;
 MOTA/IDF1/positional-RMSE are not benchmarked against labeled ground truth.
 

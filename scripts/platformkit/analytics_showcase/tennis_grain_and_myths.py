@@ -1,4 +1,17 @@
-"Tennis grain and myths -- three honest stories curated from committed tennis verdicts.\n\nPure filtering/grouping of ONE already-committed artifact (fwd_claim_scoreboard.json):\npicks specific tennis claim families and groups them into three stories -- momentum's\ngrain limit, two null tiebreak myths, and confirmed/replicated altitude+travel effects.\nNo new data, no new science -- just an honest curated re-statement of verdicts already\non the record.\n\nDESCRIPTIVE_ONLY, edge_claimed=False -- no money/return claim, no new corpus.\n\nUsage:\n    python -m scripts.platformkit.analytics_showcase.tennis_grain_and_myths\n    python -m scripts.platformkit.analytics_showcase.tennis_grain_and_myths --check\n"
+"""Tennis grain and myths -- three honest stories curated from committed tennis verdicts.
+
+Pure filtering/grouping of ONE already-committed artifact (fwd_claim_scoreboard.json):
+picks specific tennis claim families and groups them into three stories -- momentum's
+grain limit, two null tiebreak myths, and confirmed/replicated altitude+travel effects.
+No new data, no new science -- just an honest curated re-statement of verdicts already
+on the record.
+
+DESCRIPTIVE_ONLY, edge_claimed=False -- no money/return claim, no new corpus.
+
+Usage:
+    python -m scripts.platformkit.analytics_showcase.tennis_grain_and_myths
+    python -m scripts.platformkit.analytics_showcase.tennis_grain_and_myths --check
+"""
 import json
 import math
 import os

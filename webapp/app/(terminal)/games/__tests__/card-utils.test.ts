@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  matchSlateGame,
   coherentPick,
   keyMarkets,
   bestBetChip,
@@ -161,5 +162,19 @@ describe("no /games source file emits a $/pnl/roi/bankroll field", () => {
     };
     walk(root);
     expect(offenders).toEqual([]);
+  });
+});
+
+describe("matchSlateGame", () => {
+  const game = (game_id: string) => ({ game_id, home: "Philadelphia Phillies", away: "New York Mets", tipoff: null });
+  const slate = { sport: "mlb", status: "ok", games: [game("401816143"), game("KXMLBGAME-26JUL181605NYMPHI")] };
+
+  it("takes the row of the same game when two games share a team pair", () => {
+    expect(matchSlateGame(slate, game("KXMLBGAME-26JUL181605NYMPHI"))?.game_id).toBe("KXMLBGAME-26JUL181605NYMPHI");
+  });
+
+  it("falls back to the team pair when the ids differ between services", () => {
+    expect(matchSlateGame(slate, game("fd:1"))?.game_id).toBe("401816143");
+    expect(matchSlateGame(slate, { home: "Boston Red Sox", away: "New York Mets" })).toBeNull();
   });
 });

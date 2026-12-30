@@ -2,11 +2,11 @@
  "slug": "liverpool",
  "pack": "soccer",
  "display_name": "Liverpool",
- "one_liner": "Liverpool scored 2.0 goals per game over its last 10 but conceded 1.7 -- an open, high-event profile.",
+ "one_liner": "Liverpool scored 2.0 goals per game over its last 10 and conceded 1.7.",
  "three_things": [
-  "The attack carries it: 2.0 goals per game over the last 10, yet the goal difference is only +0.3 per game because of the leaky defense.",
-  "Shutouts are rare lately -- a 0.1 clean-sheet rate, one clean sheet in the last 10.",
-  "Home is where the points are: 1.9 points per game over the prior 10 at home vs 1.1 over the prior 10 away (win rate 0.4 over the last 10 overall)."
+  "2.0 goals per game over the last 10, with a goal difference of +0.3 per game.",
+  "A 0.1 clean-sheet rate, one clean sheet in the last 10.",
+  "1.9 points per game over the prior 10 at home vs 1.1 over the prior 10 away (win rate 0.4 over the last 10 overall)."
  ],
  "context_note": "Descriptive last-10 and season rates as of the corpus end, not a prediction and not a causal claim. A one-in-ten clean-sheet count is small-sample by nature; these figures carry no opponent, injury, or venue adjustment and can swing sharply as the window rolls.",
  "cited": [

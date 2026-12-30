@@ -69,6 +69,8 @@ reproduces on the fixture, not the numbers below.
 | Soccer | 1X2 0.626 -> 0.502; O/U 0.264 -> 0.176 | half-time               | direction reproduces on the fixture |
 | Tennis | 0.219 -> 0.151               | after set 1 (leak-free leader)     | direction reproduces on the fixture |
 
+The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
+
 Source: `vault/_Edge_Maps/_Ingame_Scoreboard.md`. edge_claimed = False.
 
 **The thesis.** Pregame is indistinguishable from the devigged close on NBA moneyline (underpowered, n=372) and TRAILS it on MLB moneyline and soccer O/U 2.5 (2026-09-24 recompute), and is also BEHIND on

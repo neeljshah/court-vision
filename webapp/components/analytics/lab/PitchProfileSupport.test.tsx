@@ -16,7 +16,7 @@ describe("pitch-profile velocity support", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Search measurement rows" }), { target: { value: "FF" } });
     const measurements = screen.getByRole("table");
     expect(within(measurements).getByRole("cell", { name: "6.4 mph" })).toBeInTheDocument();
-    expect(within(measurements).getByRole("cell", { name: "99.999%" })).toBeInTheDocument();
+    expect(within(measurements).getByRole("cell", { name: "99.99909%" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Inspect FF (four-seam fastball)" }));
     const details = screen.getByRole("region", { name: "Selected measurement" });
     expect(details).toHaveTextContent("pitch_type_distribution[0]");

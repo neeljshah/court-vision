@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you reference this work, please cite it as below."
-title: "CourtVision: calibrated multi-sport forecasting with a leak-free validation harness and a published reject ledger"
+title: "CourtVision: calibrated multi-sport forecasting and football broadcast tracking, with published rejects"
 type: software
 authors:
   - family-names: Shah
@@ -12,14 +12,19 @@ abstract: >-
   An NBA-origin, multi-sport forecasting and decision-research system. The documented
   result is market efficiency: the pregame model is indistinguishable from the Shin-devigged
   closing line on NBA moneyline (underpowered, n=372) and trails it on MLB moneyline and
-  soccer over/under 2.5, and every candidate signal is recorded with its verdict, including
-  rejects and retractions. Calibration evidence only; no edge claim.
+  soccer over/under 2.5. Tested hypotheses are published with their verdicts, rejects and
+  retractions included. Calibration evidence only; no edge claim.
+  Also includes a football broadcast tracking work sample (TV footage to player
+  positions on the pitch); player position error in metres is not measured.
 keywords:
   - forecasting
   - probability calibration
   - walk-forward validation
   - sports analytics
   - prediction markets
+  - computer vision
+  - player tracking
+  - football tracking
 license-url: "https://github.com/neeljshah/court-vision/blob/master/LICENSE"
 version: "0.20.0"
 date-released: "2026-12-14"

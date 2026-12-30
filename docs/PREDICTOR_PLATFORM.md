@@ -103,6 +103,8 @@ reproduces on the fixture; the fixture prints its own demo numbers (section 7).*
 | Soccer | half-time | Brier (1X2) | **0.502** | 0.626 | WIN | direction reproduces on the fixture; O/U-2.5 0.264 -> 0.176 also WIN |
 | Tennis | after set 1 | Brier | **0.151** | 0.219 | WIN | direction reproduces on the fixture (leak-free leader framing) |
 
+The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
+
 **Reading it:** where a leak-free per-period corpus exists, the conditional-on-state forecaster
 is decisively sharper than the static pregame line. The strongest forecaster fuses the pregame
 prior with the realized state. For MLB/Soccer/Tennis the direction reproduces on the fixture in under

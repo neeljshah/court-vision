@@ -95,8 +95,8 @@ export function selectNovelMeasurement(id: string, artifact: Row): NovelMeasurem
   if (id === "novel_rest_asymmetry") {
     const panels = record(artifact.panels);
     const contrast = rows(panels.contrast_vs_equal_rest).find((item) => item.cell === "home +2 or more") || {};
-    const base = record(panels.rest_differential);
-    return { lead: number(contrast.delta_vs_equal), leadLabel: "home +2 vs equal-rest contrast", denominator: `${count(contrast.n_games)} home +2 games, from ${count(base.n_games)} NBA games`, interval: interval(contrast.ci95), verdict: artifactVerdict(artifact), result: first(artifact.verdict, headline), limitation: fallback };
+    const equal = rows(record(panels.rest_differential).cells).find((item) => item.cell === "equal") || {};
+    return { lead: number(contrast.delta_vs_equal), leadLabel: "home win-rate difference with at least two extra rest days versus equal rest", denominator: `${count(contrast.n_games)} games with at least two extra home rest days versus ${count(equal.n_games)} equal-rest games`, interval: interval(contrast.ci95), verdict: artifactVerdict(artifact), result: first(artifact.verdict, headline), limitation: fallback };
   }
   if (id === "novel_starter_rest_absorption") {
     const restBuckets = record(record(artifact.panels).rest_buckets);

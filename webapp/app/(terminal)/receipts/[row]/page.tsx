@@ -20,7 +20,7 @@ import { loadArtifact, receiptChip, type Artifact } from "@/lib/showcase.server"
 import { receiptMeta } from "@/lib/seo/families";
 import { githubDoc } from "@/components/shell/nav";
 import { VERDICT_QUALIFIER, isPacketVerdict } from "@/lib/packetVerdicts";
-import { DELTA_HEADER, modelMinusMarketCell } from "../ledger";
+import { DELTA_HEADER, modelMinusMarketCell, verdictWords } from "../ledger";
 
 type ReceiptRow = {
   sport_market: string;
@@ -106,6 +106,7 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
         <Link href="/receipts" className="microlabel text-primary hover:underline">
           &larr; receipts
         </Link>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Receipt unavailable</h1>
         <Panel className="p-6 text-center text-sm text-muted-foreground">
           No ledger row with id <span className="font-data">{params.row}</span>.
         </Panel>
@@ -114,6 +115,7 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
   }
 
   const sport = sportKey(r.sport_market);
+  const meta = receiptMeta({ index: idx, sportMarket: r.sport_market, checkpoint: r.checkpoint, verdict: r.verdict, src: r.src });
   const murphy = sport ? loadArtifact("murphy_decomposition") : null;
   const calib = sport ? loadArtifact("calibration_stability") : null;
   const brier = sport ? loadArtifact("brier_skill_scores") : null;
@@ -139,14 +141,18 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
           &larr; receipts / scoreboard
         </Link>
         <h1 className="mt-2 break-words text-2xl font-semibold tracking-tight text-foreground">
-          {r.sport_market} -- {r.checkpoint}
+          {String(meta.title)}
         </h1>
+        <p className="mt-1 break-words font-data text-xs text-faint">ledger key: {r.sport_market} -- {r.checkpoint}</p>
+        <p className="mt-2 text-sm leading-relaxed text-foreground">
+          One score from the July 2026 archive, on past games: {verdictWords(r.verdict, r.n)}. Lower is better. This is not a pick.
+        </p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           The figures in this header are the ledger row. The panels below, where
           shown, are context from a different measurement: the in-game win
           probability for this sport across all recorded ticks, not a
-          breakdown of this row. Every figure is read from a staged artifact on
-          disk (cited per panel); this page describes calibration
+          breakdown of this row. Every figure is read from a published file
+          (named on each panel); this page describes calibration
           and sharpness only -- no dollar edge, ROI, or bankroll is claimed.
         </p>
         <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 font-data text-[12px] sm:grid-cols-4">
@@ -163,9 +169,9 @@ export default function ReceiptDrillPage({ params }: { params: { row: string } }
       {!sport || !mModel ? (
         <Panel className="flex items-center justify-between gap-3 p-6 text-sm text-muted-foreground">
           <span>
-            No Murphy decomposition or bootstrap-CI stability is staged for this
-            surface on this clone. Only the mlb and soccer_intl in-game corpora
-            carry one; this row is shown from the ledger figures above.
+            There is no further breakdown for this row. Only the MLB and international
+            soccer in-game data have a published one (Murphy decomposition and
+            intervals per bin), so this page shows the ledger figures above.
           </span>
           <ReceiptChip {...receiptChip(null)} />
         </Panel>

@@ -27,6 +27,10 @@ function liveFreshness(asOf: string | null | undefined): "fresh" | "stale" | "ab
 // fresh -> green (genuinely recent feed).
 function LiveFreshnessPill({ asOf }: { asOf: string | null | undefined }) {
   const status = liveFreshness(asOf);
+  // A frozen export has one capture date; an age that grows every day says nothing more.
+  if (isSnapshotMode && status !== "absent") {
+    return <Badge tone="slate">{`captured ${(asOf as string).slice(0, 10)}`}</Badge>;
+  }
   if (status === "fresh") {
     return <Badge tone="green">{`fresh ${timeAgoIso(asOf as string)}`}</Badge>;
   }
@@ -133,6 +137,7 @@ export function GameReport({ report }: { report: Report | null }) {
           Markets ({report.markets?.length ?? 0})
         </div>
         {report.markets && report.markets.length ? (
+          <div role="group" aria-label="Market rows" tabIndex={0} className="overflow-x-auto">
           <table className="w-full text-xs">
             <tbody className="divide-y divide-slate-800">
               {report.markets.map((m, i) => (
@@ -157,6 +162,11 @@ export function GameReport({ report }: { report: Report | null }) {
               ))}
             </tbody>
           </table>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Decimal odds, then the market&apos;s probability with the bookmaker&apos;s margin taken out (devig).
+            &quot;proxy&quot; marks a price recorded early, not the closing price.
+          </p>
+          </div>
         ) : (
           <Unavailable reason="no market rows" />
         )}

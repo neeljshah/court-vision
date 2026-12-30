@@ -10,12 +10,14 @@ import { DeskShell, NotAvailable, Section, T } from "@/components/desk/DeskShell
 import { ScoreboardCompact } from "@/components/desk/ScoreboardCompact";
 import { StatusCard, CensusSummary, DeskNotClaimed } from "@/components/desk/DeskStatus";
 import { CENSUS, CENSUS_SRC, loadUptime, receiptHref } from "@/components/desk/deskExtras.server";
+import { PaperSummary } from "@/components/desk/PaperSummary";
+import { LEDGER_REL, loadPaperLedger } from "@/components/desk/paperLedger.server";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 
 export const metadata: Metadata = pageMeta("/desk/", {
-  title: "Paper desk record",
-  description: "Paper only: simulated maker quotes on the recorded Kalshi tape; nights, scoreboard cells, coverage. Not a verdict.",
+  title: "Paper desk: simulated quotes only",
+  description: "Simulated quotes on recorded Kalshi prices, night by night: what was captured, scored and refused. Paper only, no verdict on the model yet.",
 });
 
 const SRC = "docs/evidence/forward";
@@ -28,6 +30,8 @@ export default function DeskRecordPage() {
   const cov = desk?.coverage ?? null;
   const ledger = [...(rec?.ledger ?? [])].sort((a, b) => a.date.localeCompare(b.date));
   const ledgerEnd = ledger[ledger.length - 1]?.date;
+  const published = loadPaperLedger();
+  const later = (published ?? []).filter((n) => ledgerEnd && n.date > ledgerEnd);
   const nights = [...(desk?.health?.nights ?? [])].reverse();
   const refusalRows: [string, string, number][] = [
     ...Object.entries(sb?.refusal_counts ?? {}).map(([k, v]) => ["scoreboard", k, v] as [string, string, number]),
@@ -36,6 +40,11 @@ export default function DeskRecordPage() {
 
   return (
     <DeskShell desk={desk} title="Paper desk record" active="/desk">
+      <Section title="The paper record in short" asOf={published?.[published.length - 1]?.date} source={LEDGER_REL}
+        verdict="INSUFFICIENT">
+        <PaperSummary ledger={published} sb={sb} />
+      </Section>
+
       <Section title="Status" asOf={desk?.date} source="webapp/public/data/desk/latest.json">
         <StatusCard desk={desk} uptime={uptime} />
       </Section>
@@ -71,6 +80,7 @@ export default function DeskRecordPage() {
         ) : <NotAvailable refusals={refusalsFor(desk, "record")} />}
         <p className="px-3 py-2 text-xs text-muted-foreground">
           {ledgerEnd ? `The newest ledger night in this export is ${ledgerEnd}; later nights have no ledger row here. ` : ""}
+          {later.length ? `The ledger file has since gained ${later.map((n) => `${n.date} (${n.fills} fills)`).join(", ")}; the summary at the top counts them. ` : ""}
           The fills themselves are on the <Link href="/paper-trading/" className="underline">paper record</Link>.
         </p>
       </Section>

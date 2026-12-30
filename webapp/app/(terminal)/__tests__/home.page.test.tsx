@@ -56,10 +56,26 @@ describe("Home (/) first screen", () => {
 
   it("every verdict slot in the first screen uses a packet word", () => {
     const { container } = render(<Home />);
+    const slots = container.querySelectorAll('#results [data-role="verdict"], #results [data-role="qualifier"]');
+    expect(slots.length).toBeGreaterThan(3);
+    for (const el of slots) expect(PACKET_VERDICTS as readonly string[]).toContain(el.textContent);
+  });
+
+  it("gives each pregame result one plain line with n and interval, and no verdict code, on the first screen", () => {
+    const { container } = render(<Home />);
     const first = container.querySelector("section")!;
-    for (const el of first.querySelectorAll('[data-role="verdict"], [data-role="qualifier"]')) {
-      expect(PACKET_VERDICTS as readonly string[]).toContain(el.textContent);
-    }
+    for (const code of PACKET_VERDICTS) expect(first.textContent).not.toContain(code);
+    expect(within(first).getByRole("link", { name: "Five-minute tour" }).getAttribute("href")).toBe("/start/");
+    const lines = within(screen.getByTestId("result-lines")).getAllByRole("listitem").map((l) => l.textContent!);
+    expect(lines).toHaveLength(3);
+    const f4 = (v: number) => (v >= 0 ? "+" : "") + v.toFixed(4);
+    ["mlb_ml_pregame_vs_close", "soccer_ou25_pregame_vs_close", "nba_ml_pregame_vs_close_shin"].forEach((key, i) => {
+      const f = canon.figures.find((x: { key: string }) => x.key === key);
+      expect(lines[i]).toContain(`${f4(f.ci95[0])} to ${f4(f.ci95[1])}`);
+      expect(lines[i]).toContain(`${f.n.toLocaleString("en-US")} games`);
+      expect(lines[i]).toMatch(f.verdict === "TRAILS_CLOSE" ? /trails the close/ : /cannot tell, sample too small/);
+    });
+    expect(screen.getByTestId("home-plain").textContent).toMatch(/No model here scored better than that price/);
   });
 
   it("shows the forward series status with a receipt, and the what-this-is-not block", () => {
@@ -87,7 +103,9 @@ describe("Home (/) first screen", () => {
     expect(evidence.getAttribute("href")).toBe("/evidence/");
     expect(board.getAttribute("href")).toBe("/games/");
     const primary = screen.getAllByRole("link").filter((a) => /\bbg-primary\b/.test(a.className));
-    expect(primary).toHaveLength(2);
+    expect(primary.map((a) => a.textContent)).toEqual(["Explore football tracking", "Check the forecasts"]);
+    expect(primary[0].compareDocumentPosition(screen.getByTestId("home-h2")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("link", { name: /See the map and its checks/ }).querySelector("img")).not.toBeNull();
     expect(within(screen.getByTestId("byline")).getByRole("link", { name: /@/ }).getAttribute("href"))
       .toMatch(/^mailto:/);
     const byline = screen.getByTestId("byline").textContent ?? "";

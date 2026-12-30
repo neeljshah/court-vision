@@ -314,6 +314,8 @@ Conditioning on the realized game state sharpens the win-probability forecaster
 | Soccer O/U-2.5 | half-time | 0.264 | 0.176 | -0.088 |
 | Tennis | after set 1 | 0.219 | 0.151 | -0.068 |
 
+The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
+
 Source: `scripts/platformkit/proof_<sport>/ingame_accuracy.py`, rolled up in
 `scripts/platformkit/ingame_scoreboard.py`.
 

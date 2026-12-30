@@ -2,11 +2,11 @@
  "slug": "vladimir_guerrero_jr",
  "pack": "mlb_batters",
  "display_name": "Vladimir Guerrero Jr.",
- "one_liner": "Vladimir Guerrero Jr. hit the ball hard as a rule in 2025: 86.2 mph average exit velocity across 752 rows with recorded exit velocity.",
+ "one_liner": "Vladimir Guerrero Jr. averaged 86.2 mph off the bat in 2025 across 752 rows with recorded exit velocity.",
  "three_things": [
-  "Real top-end power too: 90th-percentile exit velocity 108.5 mph.",
-  "That translated to a .386 estimated wOBA on contact.",
-  "He saw 2,450 pitches -- 26.9% four-seam fastballs, 50.8% in the rulebook zone."
+  "90th-percentile exit velocity 108.5 mph.",
+  "His estimated wOBA on contact was .386.",
+  "He saw 2,450 pitches -- 26.9% four-seam fastballs; 50.8% of pitches with a classified location were in the rulebook zone."
  ],
  "context_note": "Descriptive only, from a single 2025 Statcast pull (>=300 pitches-faced floor). Exit-velocity figures use the 752 rows with recorded exit velocity from 2,450 pitches seen. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model -- it ignores walks and strikeouts. No swing/miss or launch-angle column in this pull, so no whiff rate or barrel profile. Not park- or opponent-adjusted; not a prediction.",
  "cited": [

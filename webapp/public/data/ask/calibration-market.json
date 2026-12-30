@@ -70,7 +70,8 @@
     "status": "ok",
     "answer": "No. Across 27,351 MLB rows, model Brier is 0.166759 versus market 0.151008 (BSS versus market -0.1043). Across 4,265 international soccer rows, it is 0.332522 versus 0.195157 (-0.7039). Lower Brier means less probability error. Every published checkpoint also has negative model-versus-market BSS. These are in-game comparisons, not evidence of a market advantage. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "model-vs-market",
@@ -184,7 +185,8 @@
     "status": "ok",
     "answer": "The market. On the largest MLB disagreements (>=0.10 probability apart, n=8,530 rows) the model is the closer forecaster only 19.94% of the time, with model Brier 0.1778 versus market Brier 0.1298. Bigger disagreement means the market is usually the one that is right. Published snapshot dated 2026-09-16; the observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/market_disagreement_profile.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "model-vs-market",
@@ -203,7 +205,8 @@
     "status": "ok",
     "answer": "The market wins even more decisively than in MLB. On the largest soccer disagreements (>=0.10 apart, n=2,291 rows) the model is closer only 10.48% of the time, with model Brier 0.5080 versus market Brier 0.2655. Wide disagreement is a signal the model is off, not that it found something. Published snapshot dated 2026-09-16; the observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/market_disagreement_profile.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "model-vs-market",
@@ -222,7 +225,8 @@
     "status": "ok",
     "answer": "Accuracy alone does not establish that forecast probabilities beat market probabilities. In this published MLB snapshot, model/market Brier is 0.166759/0.151008. The 10-bin Murphy components show a reliability gap of +0.002194 and a resolution gap of -0.014875; the larger resolution difference describes discrimination in these bins, not a causal explanation or proof that recalibration cannot help. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/murphy_decomposition.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "calibration",
@@ -241,7 +245,8 @@
     "status": "ok",
     "answer": "Calibration varies by sport and probability bin. In MLB (27,351 rows, 178 games), 3/10 eligible model bins have pointwise 95% game-cluster-bootstrap gap intervals excluding zero, versus 0/10 market bins. In soccer (4,265 rows, 27 games), the counts are 8/9 model and 7/9 market bins. These pointwise intervals are not a joint guarantee that all other bins are calibrated. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/calibration_stability.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "calibration",
@@ -260,7 +265,8 @@
     "status": "ok",
     "answer": "The current MLB 0.9-1.0 bin does not establish high-end overconfidence: 1,437 rows across 61 games have mean predicted probability 0.9516, observed frequency 0.9798, and outcome-minus-prediction gap +0.0282. Its pointwise 95% game-cluster-bootstrap gap interval [-0.0063, 0.0488] includes zero, so this bin alone establishes neither overconfidence, underconfidence, nor calibration. Other bins differ; see the reliability curves. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/calibration_stability.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "calibration",
@@ -279,7 +285,8 @@
     "status": "ok",
     "answer": "A Brier score is the mean squared error of forecast probabilities against binary outcomes; lower means less probability error, but does not by itself isolate calibration. In this in-game snapshot, MLB model Brier is 0.166759 versus market 0.151008 across 27,351 rows. International soccer model Brier is 0.332522 versus market 0.195157 across 4,265 rows. A constant 0.5 forecast scores 0.25 for any binary outcome balance. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "calibration",
@@ -298,7 +305,8 @@
     "status": "ok",
     "answer": "For MLB in-game moneyline, model/market 10-bin ECE is 0.057367/0.049057 across 27,351 graded rows and 178 files. For soccer match result it is 0.400236/0.281866 across 4,265 rows and 27 files. The market has lower ECE in both published corpora; the soccer sample is smaller, and these descriptive scores do not establish lasting improvement. Files here are source files, not a count of games. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "calibration",
@@ -317,7 +325,8 @@
     "status": "ok",
     "answer": "The exhibit reports only 2026-06 and 2026-07 groups, not a durable trend. MLB model/market Brier moves from 0.1968/0.1873 (5,030 rows) to 0.1600/0.1428 (22,321 rows); model/market ECE moves from 0.1265/0.1210 to 0.0750/0.0439. Soccer model/market Brier moves from 0.3273/0.1955 (1,213 rows) to 0.3346/0.1950 (3,052 rows); ECE moves from 0.3644/0.2596 to 0.4243/0.2952. Different month groups do not isolate model improvement. Published snapshot dated 2026-09-16; the month groups are reported, but exact first and last observation dates are not published.",
     "source_artifact": "webapp/public/data/showcase/calibration_over_time.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "calibration",
@@ -336,7 +345,8 @@
     "status": "ok",
     "answer": "In the 4,265-row soccer pack, model/market Brier is 0.332522/0.195157. The pack's minute-bucket weighted ECE is 0.3748 over 3,383 minute-bucket rows, a subset of the 4,265 headline rows. This aggregation differs from the ECE in other exhibits. The pack does not state a game count; single-fold reads are descriptive and not durable. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/soccer_calibration_pack.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "soccer",
@@ -355,7 +365,8 @@
     "status": "ok",
     "answer": "That is not established. In the 10-bin Murphy decomposition, MLB model-minus-market reliability is +0.002194 while resolution is -0.014875, so the observed MLB gap is mainly in resolution. Soccer reliability is +0.103894 and resolution is -0.032549, so its observed gap is mainly in reliability. Recalibration might address some reliability error, but this exhibit does not test a recalibration method or prove how much Brier would improve. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/murphy_decomposition.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "calibration",
@@ -374,7 +385,8 @@
     "status": "ok",
     "answer": "For MLB, yes: versus the published constant sport base-rate climatology, model BSS is +0.3327 and market BSS is +0.3957 across 27,351 rows. For international soccer, no: model BSS is -0.8569 and market BSS is -0.0898 across 4,265 rows; neither improves that published climatology reference. BSS above zero means lower Brier than the named reference, not superiority to a different reference. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "calibration",
@@ -391,7 +403,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Yes, this is the one measured calibration win. Fusing the pregame rating prior with the realized mid-game state improves win-probability Brier from 0.209 to 0.159 in NBA and 0.241 to 0.126 in MLB on real out-of-sample corpora. That gain is measured against a static pregame prior, not against the market: on paired in-game ticks, the MLB and soccer models trail the market price.",
+    "answer": "Yes, this is the one measured calibration win. Fusing the pregame rating prior with the realized mid-game state improves win-probability Brier from 0.209 to 0.159 in NBA and 0.241 to 0.126 in MLB on real out-of-sample corpora. That gain is measured against a static pregame prior, not against the market: on paired in-game ticks, the MLB and soccer models trail the market price. These are the July 2026 measurements against our own pregame forecast. A stricter re-run on 2026-09-04 kept the order but did not reproduce the exact scores: NBA 0.219 to 0.163 on 1,313 games and MLB 0.249 to 0.128 on 23,279 games. The pregame rating contributed less.",
     "source_artifact": "docs/INGAME_PROOF.md",
     "as_of": "unknown"
    },
@@ -410,7 +422,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "Most of it is the scoreboard. A three-arm split against a rating-blind score-only baseline shows NBA going 0.209 (prior only) to 0.172 (score-only) to 0.159 (combined), so the model's own prior adds the last ~0.014 Brier (~27%) over watching the score. In MLB the model prior adds only ~0.001 (~1%); by mid-game the scoreboard washes it out.",
+    "answer": "Most of it is the scoreboard. A three-arm split against a rating-blind score-only baseline shows NBA going 0.209 (prior only) to 0.172 (score-only) to 0.159 (combined), so the model's own prior adds the last ~0.014 Brier (~27%) over watching the score. In MLB the model prior adds only ~0.001 (~1%); by mid-game the scoreboard washes it out. These are the July 2026 measurements against our own pregame forecast. A stricter re-run on 2026-09-04 kept the order but did not reproduce the exact scores: NBA 0.219, 0.172 and 0.163 on 1,313 games, and MLB 0.249, 0.128 and 0.128 on 23,279 games. There the pregame rating contributed less, about 0.009 in NBA and 0.0002 in MLB.",
     "source_artifact": "docs/INGAME_PROOF.md",
     "as_of": "unknown"
    },
@@ -488,7 +500,8 @@
     "status": "ok",
     "answer": "This snapshot cannot rank calibration alone across sports: Brier measures total probability error and the outcomes, base rates, and row sets differ. MLB market Brier is 0.151008 on 27,351 rows; international soccer market Brier is 0.195157 on 4,265 rows. The MLB value is lower for these graded outcomes, but that does not establish better calibration. Market Brier is lower than model Brier in each sport. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "predictability",
@@ -602,7 +615,8 @@
     "status": "ok",
     "answer": "Among the two sports with published 10-bin Murphy components, soccer has the larger reliability (calibration) gap: model-minus-market +0.103894 versus MLB +0.002194. The total Brier gaps are different quantities: model/market Brier is 0.332522/0.195157 in soccer and 0.166759/0.151008 in MLB. This is a ranking of these corpora, not a universal cross-sport ordering; soccer has only 4,265 rows in this decomposition. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/murphy_decomposition.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "cross-sport",
@@ -621,7 +635,8 @@
     "status": "ok",
     "answer": "It depends on the sport. After an in-game price move of 3 points or more, MLB prices land a few points above the eventual outcome rate (moved-to-minus-outcome +0.0642, +0.0473 and +0.0368 for 3-6, 6-10 and 10+ point moves), while soccer prices sit well below it (-0.3127, -0.2823 and -0.3184). The gap is already there for moves under one point (+0.0302 in MLB, -0.2837 in soccer), so it is mostly a level difference and not evidence of a reaction. The module is labeled INCREMENTAL, and some soccer buckets are tiny (n=11). Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/market_overreaction.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "overreaction",
@@ -638,9 +653,10 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The market stays sharper than the model at every MLB checkpoint, but the gap does not widen steadily. Market-minus-model Brier is -0.0121 at checkpoint 1, largest at -0.0353 at checkpoint 2, and narrows to -0.001 by checkpoint 9 as both forecasts converge on the outcome. Published snapshot dated 2026-09-16; the observation window is not published.",
+    "answer": "The market has the lower Brier at every MLB checkpoint, but the gap does not widen steadily. Through inning 9 the largest absolute Brier gap was in inning 2 (-0.0353, market minus model); it was -0.0121 in inning 1 and narrows to -0.001 by inning 9 as both forecasts converge on the outcome. Larger gaps in innings 10 and 11 (-0.0785 and -0.1179) rest on just 46 and 6 rows. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/info_arrival_curve.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "in-game",
@@ -659,7 +675,8 @@
     "status": "ok",
     "answer": "No. In the current snapshot the model is the less certain forecaster for most of an MLB game: its mean forecast entropy is above the market's at checkpoints 1 through 8 (0.4814 versus 0.4757 bits at checkpoint 8), and only at checkpoint 9 is it lower, 0.4181 versus 0.4589 bits (n=1,110). The mean gap between the two forecasts narrows from 0.0839 at checkpoint 1 to 0.0537 at checkpoint 9. The artifact notes that entropy decay late in a game is expected, not a finding. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/market_convergence.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot"
    },
    "tags": [
     "in-game",
@@ -754,7 +771,8 @@
     "status": "ok",
     "answer": "No, and it says so. The in-game overreaction result is labeled INCREMENTAL because it replicates Moskowitz-style reversion tests, and the information-arrival instrument closely resembles a June 2026 prediction-market paper (arXiv 2606.07811, 409,512 rows, finding 0.64-for-one contemporaneous absorption). These are honest replications on the corpora on disk, not first-ever claims.",
     "source_artifact": "webapp/public/data/showcase/info_arrival_curve.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "novelty",
@@ -828,7 +846,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "In-game conditioning. Fusing the pregame rating prior with the realized mid-game state sharpens win-probability calibration (NBA Brier 0.209 to 0.159, MLB 0.241 to 0.126) on real out-of-sample corpora. The gain is measured against a static pregame prior, not against the market. In the published in-game win-probability comparisons for MLB and international soccer, the market price is sharper than the model.",
+    "answer": "In-game conditioning. Fusing the pregame rating prior with the realized mid-game state sharpens win-probability calibration (NBA Brier 0.209 to 0.159, MLB 0.241 to 0.126) on real out-of-sample corpora. The gain is measured against a static pregame prior, not against the market. In the published in-game win-probability comparisons for MLB and international soccer, the market price is sharper than the model. These are the July 2026 measurements against our own pregame forecast. A stricter re-run on 2026-09-04 kept the order but did not reproduce the exact scores: NBA 0.219 to 0.163 on 1,313 games and MLB 0.249 to 0.128 on 23,279 games. The pregame rating contributed less.",
     "source_artifact": "docs/INGAME_PROOF.md",
     "as_of": "unknown"
    },
@@ -868,7 +886,8 @@
     "status": "ok",
     "answer": "The calibration-stability exhibit has 27,351 MLB graded rows across 178 games and 4,265 soccer graded rows across 27 games. The 27-game soccer sample is limited; read its 8/9 model and 7/9 market eligible-bin counts cautiously. The 95% intervals are pointwise game-cluster-bootstrap intervals, not joint guarantees. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/calibration_stability.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "sample-size",
@@ -887,7 +906,8 @@
     "status": "ok",
     "answer": "The soccer pack reports 4,265 rows and explicitly warns that single-fold reads are not durable. It does not publish a game count or a cross-corpus replication test. A result from one fold can describe that fold, but these source values alone cannot establish stability or a general model improvement. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/soccer_calibration_pack.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "methodology",
@@ -944,7 +964,8 @@
     "status": "ok",
     "answer": "Because there is no resolved outcome to score against. The MLB run-total quote-tracks carry 2,113 rescued in-game ticks but no settlement join, so scoring them would mean inventing labels; the Brier is reported null by design and only the model-vs-market divergence (median 0.116128) is disclosed. Refusing to fabricate a score is the discipline being demonstrated.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "honesty",
@@ -961,7 +982,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "No. The in-game Brier improvement (NBA 0.209 to 0.159, MLB 0.241 to 0.126) is forecaster sharpness on a real out-of-sample corpus, but a live market source sees the same score at the same time. It is a calibration measurement.",
+    "answer": "No. The in-game Brier improvement (NBA 0.209 to 0.159, MLB 0.241 to 0.126) is forecaster sharpness on a real out-of-sample corpus, but a live market source sees the same score at the same time. It is a calibration measurement. These are the July 2026 measurements against our own pregame forecast. A stricter re-run on 2026-09-04 kept the order but did not reproduce the exact scores: NBA 0.219 to 0.163 on 1,313 games and MLB 0.249 to 0.128 on 23,279 games. The pregame rating contributed less.",
     "source_artifact": "docs/INGAME_PROOF.md",
     "as_of": "unknown"
    },
@@ -982,7 +1003,8 @@
     "status": "ok",
     "answer": "In late soccer states at low probabilities. The worst-ranked bucket is soccer minute 75-90+, predicted-probability band 0.2-0.4, where the model's mean prediction was 0.2108 but the outcome rate was 1.0 (calibration error 0.7892, n=7). A seven-row bucket is very thin, so read it as where to look, not a stable estimate. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/state_conditioned_calibration.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "in-game",
@@ -1001,7 +1023,8 @@
     "status": "ok",
     "answer": "The model, by a modest margin. In late MLB innings (7+) for the 0.8-1.0 band the model's mean prediction was 0.9101 and teams won 0.9498 of the time (calibration error 0.0397, n=2,369), while the market's same-band error was 0.0175 (n=2,666). In this snapshot the model under-rates late favorites slightly rather than over-rating them. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/state_conditioned_calibration.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "mlb",
@@ -1020,7 +1043,8 @@
     "status": "refused",
     "answer": "This is a calibrated predictor. On the largest model-vs-market disagreements, the market is the more accurate side: the model is closer only 19.94% of the time in MLB and 10.48% in soccer (published snapshot dated 2026-09-16).",
     "source_artifact": "webapp/public/data/showcase/market_disagreement_profile.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "refused",
@@ -1096,7 +1120,8 @@
     "status": "no_data",
     "answer": "No data. The measured corpora are NBA, MLB, soccer and tennis; NHL is not covered, and the few NFL games scored on the paper desk are below its 30-game floor, so there is no calibration or market-comparison result to report for either.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "no-data",
@@ -1115,7 +1140,8 @@
     "status": "no_data",
     "answer": "This is not measured. The market-comparison work uses devigged consensus/market probabilities, not per-source reaction speed, so there is no artifact ranking individual sources by how fast they move.",
     "source_artifact": "webapp/public/data/showcase/info_arrival_curve.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "no-data",
@@ -1134,7 +1160,8 @@
     "status": "no_data",
     "answer": "This corpus holds retrospective calibration and market-comparison measurements, not a live tonight feed, so there is nothing here that identifies mispriced games in real time. And the standing finding is that on large disagreements the market is usually the accurate side, so a gap is not evidence the market is wrong.",
     "source_artifact": "webapp/public/data/showcase/market_disagreement_profile.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "no-data",

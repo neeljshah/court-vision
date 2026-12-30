@@ -8,7 +8,9 @@
 import PaperTradingPageClient from "./PaperTradingPageClient";
 import { isSnapshotMode } from "@/lib/fetchHonest";
 import { loadBakedPaperPayload } from "./paperTrading.server";
+import { loadPaperLedger } from "@/components/desk/paperLedger.server";
 
 export default function PaperTradingPage() {
-  return <PaperTradingPageClient initial={isSnapshotMode ? loadBakedPaperPayload() : undefined} />;
+  return <PaperTradingPageClient initial={isSnapshotMode ? loadBakedPaperPayload() : undefined}
+    ledger={isSnapshotMode ? loadPaperLedger() : null} />;
 }

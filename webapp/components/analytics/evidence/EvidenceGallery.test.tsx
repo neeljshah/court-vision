@@ -25,10 +25,11 @@ describe("EvidenceGallery", () => {
 
   it("opens an accessible larger chart view and closes on Escape", async () => {
     render(<EvidenceGallery charts={charts} />);
-    const trigger = screen.getByRole("button", { name: "View chart: Alpha Archive" });
+    const trigger = screen.getByRole("button", { name: "View data and limitations: Alpha Archive" });
     trigger.focus();
     fireEvent.click(trigger);
-    expect(screen.getByRole("dialog", { name: "Alpha Archive" })).toBeInTheDocument();
+    const dialog = screen.getByRole("dialog", { name: "Alpha Archive" });
+    expect(within(dialog).getAllByRole("link", { name: "Source data (JSON)" })).toHaveLength(1);
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     await waitFor(() => expect(trigger).toHaveFocus());
@@ -53,9 +54,18 @@ describe("EvidenceGallery", () => {
     const card = screen.getByRole("article");
     expect(within(card).getByTestId("published-data-figure")).toHaveTextContent("Published team measurements.");
     expect(within(card).queryByRole("img")).not.toBeInTheDocument();
-    fireEvent.click(within(card).getByRole("button", { name: "View chart: Team states" }));
+    fireEvent.click(within(card).getByRole("button", { name: "View data and limitations: Team states" }));
     expect(screen.getByRole("dialog", { name: "Team states" })).toHaveTextContent("Published team measurements.");
     expect(screen.getByRole("dialog").querySelector("img")).toBeNull();
+  });
+
+  it("describes a shown chart by its description and reading note, with one source link", () => {
+    render(<EvidenceGallery charts={[{ ...charts[0], id: "comeback_atlas" }]} />);
+    fireEvent.click(screen.getByRole("button", { name: "View chart: Alpha Archive" }));
+    const dialog = screen.getByRole("dialog", { name: "Alpha Archive" });
+    expect(within(dialog).getByRole("img")).toHaveAttribute("alt", "Published calibration record.");
+    expect(dialog).toHaveAccessibleDescription(/2026-07-01.*gray cell/);
+    expect(within(dialog).getAllByRole("link", { name: "Source data (JSON)" })).toHaveLength(1);
   });
 
   it("separates an under-review card from Published and preserves its source-backed preview", () => {
@@ -72,7 +82,7 @@ describe("EvidenceGallery", () => {
     expect(screen.getByRole("status")).toHaveTextContent("2 charts shown");
     fireEvent.change(selector, { target: { value: "under-review" } });
     expect(screen.getByRole("status")).toHaveTextContent("1 chart shown");
-    fireEvent.click(screen.getByRole("button", { name: "View chart: Novel Schedule Fatigue Tax" }));
+    fireEvent.click(screen.getByRole("button", { name: "View data and limitations: Novel Schedule Fatigue Tax" }));
     const dialog = screen.getByRole("dialog", { name: "Novel Schedule Fatigue Tax" });
     expect(within(dialog).getByText("Under review")).toBeVisible();
     expect(within(dialog).getByText("As-of not stamped")).toBeInTheDocument();

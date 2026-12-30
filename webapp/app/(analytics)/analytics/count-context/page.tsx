@@ -5,6 +5,9 @@ import { PitchMixComparison } from "@/components/analytics/count-context/PitchMi
 import { ExactCountExplorer } from "@/components/analytics/count-context/ExactCountExplorer";
 import { InspectorReadingTrail } from "@/components/analytics/InspectorReadingTrail";
 import { loadCountContext, loadExactCountContext } from "@/lib/analytics/countContext.server";
+import { PageAnswer } from "@/components/charts/PageAnswer";
+import { count, pct } from "@/components/charts/answerMath";
+import { pitchName } from "@/components/analytics/pitchLabels";
 import "./count-context.css";
 import { pageMeta } from "@/lib/seo/meta";
 
@@ -16,14 +19,25 @@ export const metadata: Metadata = pageMeta("/analytics/count-context/", {
 export default function CountContextPage() {
   const data = loadCountContext();
   const exact = loadExactCountContext();
+  const zones = exact.rows.filter((row) => row.inZoneRate !== null).sort((a, b) => a.inZoneRate! - b.inZoneRate!);
+  const low = zones[0];
+  const high = zones[zones.length - 1];
+  const tops = [...new Set(exact.rows.flatMap((row) => row.topPitchType ? [row.topPitchType] : []))];
+  const pitches = exact.rows.reduce((sum, row) => sum + (row.n ?? 0), 0);
   return <div className="cc-page">
-    <p className="cc-kicker">MLB / Descriptive count context</p>
+    <p className="cc-kicker">MLB / Pitching by the count</p>
     <h1>Pitch profiles for every count.</h1>
-    <p className="cc-intro">Explore pitch selection and recorded outcomes by the balls and strikes before a pitch. Compare individual counts, then inspect broader count classes in the published local 2025 Statcast snapshot.</p>
+    {low && high ? <PageAnswer
+      question="Do pitchers throw differently depending on the count?"
+      answer={<>Yes. The share of pitches in the strike zone runs from {pct(low.inZoneRate!)} at {low.id} to {pct(high.inZoneRate!)} at {high.id} (balls first, then strikes).{tops.length === 1 ? ` The ${pitchName(tops[0]).toLowerCase()} is the most common pitch at every count.` : ""}</>}
+      sample={<>{count(pitches)} pitches from the 2025 MLB season: {count(low.n)} at {low.id} and {count(high.n)} at {high.id}. No interval is published.</>}
+      notShown={<>Why it happens, or a forecast of the next pitch. Pitchers, batters and game situations differ between counts.</>}
+    /> : null}
+    <p className="cc-intro">Explore pitch selection and recorded outcomes by the balls and strikes before a pitch. Compare individual counts, then inspect broader count classes in the 2025 Statcast data (MLB pitch tracking).</p>
     <nav className="cc-section-links" aria-label="Count-context sections"><Link href="/analytics/count-context/#exact-count">Explore exact counts</Link><Link href="/analytics/count-context/#pitch-mix">Compare pitch mixes</Link><Link href="/analytics/count-context/#count-classes">Compare count classes</Link></nav>
     <div id="exact-count" className="cc-anchor"><ExactCountExplorer data={exact} /></div>
     <PitchMixComparison data={data} />
-    <section id="count-classes" className="cc-class-section" aria-labelledby="cc-classes-heading"><h2 id="cc-classes-heading">The broader count classes</h2><p className="cc-intro">These grouped views publish separate rate denominators. Their overlapping samples cannot be added to the partition.</p><CountContext data={data} /></section>
+    <section id="count-classes" className="cc-class-section" aria-labelledby="cc-classes-heading"><h2 id="cc-classes-heading">The broader count classes</h2><p className="cc-intro">Behind, even and ahead cover every pitch once. Two strikes and three balls overlap those groups, so the five cannot be added up. Each rate prints its own sample.</p><CountContext data={data} /></section>
     <InspectorReadingTrail id="count-context" />
   </div>;
 }

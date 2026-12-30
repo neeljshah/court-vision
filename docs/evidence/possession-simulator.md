@@ -70,8 +70,8 @@ legs as a boolean mask over the sims (fraction where all legs hit) and reports t
 lift versus the independence product, so the direction of the error in an independence assumption is explicit -- same-player legs
 correlate positive (lift > 1), teammate scoring legs negative (lift < 1). **Honest scope:** the
 `validate_joint_calibration` harness grades the sim-joint against the realized joint on
-historical games at the sim's own median lines (each leg ~50/50, isolating the joint), and the
-sim-joint beats the independence model on Brier where correlation matters. No SGP ROI is
+historical games at the sim's own median lines (each leg ~50/50, isolating the joint), and compares
+the sim-joint with the independence model on Brier; those scores are not published here. No SGP ROI is
 claimed -- the repo has no real same-game-parlay price capture to grade against.
 
 ---

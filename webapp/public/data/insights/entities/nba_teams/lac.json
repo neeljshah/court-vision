@@ -4,8 +4,8 @@
   "display_name": "LA Clippers",
   "one_liner": "The Clippers' minutes leader over the sample is James Harden, at 6,820.8 minutes and a 35.9 PRA-per-36 rate.",
   "three_things": [
-    "6,820.8 minutes from a veteran guard is a heavy, sustained load.",
-    "The 35.9 PRA rate reflects a creation-first role, not a scoring-only one.",
+    "He played 6,820.8 minutes, the most on the team.",
+    "35.9 is points, rebounds and assists added together, per 36 minutes.",
     "The team ran a 98.4 pace proxy, among the four slowest here, scoring 113.6 per game."
   ],
   "context_note": "The 'top contributor' is the player with the most total minutes for that team across the 3-season sample, not necessarily its best or highest-scoring player. PRA-per-36 sums points, rebounds, and assists per 36 minutes -- a raw box rate, not an impact metric. ppg_latest_season and pace_proxy_latest_season are single-season figures while games_total spans three seasons, and pace_proxy is a proxy, not official possession-based pace. The manifest is descriptive_only, with no schedule, opponent, or roster-continuity adjustment. League-wide rank statements were computed by sorting all 30 teams in this manifest on the named field; the underlying values are read verbatim.",

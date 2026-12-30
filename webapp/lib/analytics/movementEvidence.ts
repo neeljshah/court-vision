@@ -76,8 +76,10 @@ export function buildMicroAbsorptionEvidence(source: unknown): AbsorptionEvidenc
     const pairs = number(entry.n_move_pairs);
     const totalMovement = number(entry.total_abs_move);
     const movement = isRecord(entry.move_by_bucket) ? entry.move_by_bucket : {};
+    // A bucket with no pairs is a coverage gap, not a measured zero.
+    const noPairs = (bucket: string) => isRecord(movement[bucket]) && (movement[bucket] as Record<string, unknown>).n === 0;
     const movementByBucket = Object.fromEntries(Object.entries(movement).map(([bucket, value]) => {
-      const bucketValue = isRecord(value) ? number(value.mean_abs_move) : null;
+      const bucketValue = isRecord(value) && !noPairs(bucket) ? number(value.mean_abs_move) : null;
       return [bucket, bucketValue];
     }));
     return {
@@ -89,7 +91,7 @@ export function buildMicroAbsorptionEvidence(source: unknown): AbsorptionEvidenc
       nMovePairs: pairs,
       nSeriesUsed: number(entry.n_series_used),
       meanMovementPerPair: available && pairs !== null && pairs > 0 && totalMovement !== null ? rounded(totalMovement / pairs) : null,
-      finalHourMovementShare: available ? number(entry.final_hour_movement_share) : null,
+      finalHourMovementShare: available && !noPairs("0-1h") ? number(entry.final_hour_movement_share) : null,
       movementByBucket,
     } satisfies AbsorptionRow;
   });

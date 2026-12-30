@@ -4,8 +4,8 @@
   "display_name": "Jalen Williams",
   "one_liner": "Jalen Williams shoots 50.6 percent from the field and 38 percent from three at 22.8 points per 36 minutes.",
   "three_things": [
-    "Both efficiency numbers are high at once: 50.6 percent overall, 38 percent from deep.",
-    "He splits duties evenly, 5.4 rebounds and 5.7 assists per 36.",
+    "50.6 percent from the field, 38 percent from three.",
+    "5.4 rebounds and 5.7 assists per 36 minutes.",
     "Free-throw accuracy is 80.7 percent."
   ],
   "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used.",

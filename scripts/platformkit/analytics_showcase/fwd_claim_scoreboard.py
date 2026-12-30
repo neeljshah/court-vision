@@ -1,4 +1,23 @@
-'Claim scoreboard: every claim family\'s test record on games already played.\n\nThe product IS the self-grading. From the per-sport validation ledgers\n(domains/<sport>/knowledge/validation_ledger.jsonl) this builds, for each claim\nfamily (sport x hypothesis), its verdict history over time, first-seen date,\nand current status -- verified / null / not_testable / retracted / provisional.\nFamilies whose verdict FLIPPED across runs (e.g. confirmed -> failed replication,\nor null -> confirmed) are surfaced explicitly: an honest retraction is the whole\npoint, not a blemish.\n\nHeadline honest ratio = nulls-or-worse vs confirms across families. A system that\nonly ever "confirmed" would be lying; the ratio is the credibility receipt.\n\nedge_claimed=False. This is a calibration/honesty exhibit, not a forecast comparison signal.\n\nData source: 4 git-tracked ledgers (present on a fresh clone). On the off chance\nthey are absent, --check falls back to verifying the committed out/ artifact.\n\nUsage:\n    python -m scripts.platformkit.analytics_showcase.fwd_claim_scoreboard\n    python -m scripts.platformkit.analytics_showcase.fwd_claim_scoreboard --check\n'
+"""Claim scoreboard: every claim family's test record on games already played.
+
+From the per-sport validation ledgers
+(domains/<sport>/knowledge/validation_ledger.jsonl) this builds, for each claim
+family (sport x hypothesis), its verdict history over time, first-seen date,
+and current status -- verified / null / not_testable / retracted / provisional.
+Families whose verdict FLIPPED across runs (e.g. confirmed -> failed replication,
+or null -> confirmed) are listed explicitly.
+
+Headline ratio = nulls-or-worse vs confirms across families.
+
+edge_claimed=False. A record of test outcomes, not a comparison with the market.
+
+Data source: 4 git-tracked ledgers (present on a fresh clone). If
+they are absent, --check falls back to verifying the committed out/ artifact.
+
+Usage:
+    python -m scripts.platformkit.analytics_showcase.fwd_claim_scoreboard
+    python -m scripts.platformkit.analytics_showcase.fwd_claim_scoreboard --check
+"""
 import argparse
 import json
 import os

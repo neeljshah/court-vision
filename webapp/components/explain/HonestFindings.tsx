@@ -31,8 +31,7 @@ function PlateauHeadline() {
         Adding deeper data mostly did not improve on the base model. These gates score
         against the base model, not the devigged close. Across the nine layers listed below:{" "}
         <span className="font-semibold text-foreground font-data">{rejects} recorded REJECTs</span>{" "}
-        and <span className="font-semibold text-foreground font-data">{blocked} TIER-3 BLOCKED</span>{" "}
-        (the project does not have the data), against{" "}
+        and {blocked} not tested, no data (<span className="font-semibold text-foreground font-data">{blocked} TIER-3 BLOCKED</span>), against{" "}
         <span className="font-semibold text-tier-a font-data">1 CALIBRATION survivor</span>. In NBA,
         MLB and soccer, extra detail about the state of play did not improve the forecast once the
         margin and the time left were known.
@@ -124,7 +123,7 @@ function VerdictTable() {
 export function HonestFindings() {
   return (
     <section aria-label="honest findings" className="flex flex-col gap-3">
-      <h2 className="microlabel">honest findings -- the recorded gate verdicts</h2>
+      <h2 className="microlabel">what the tests found</h2>
       <PlateauHeadline />
       <SurvivorCard />
       <VerdictTable />

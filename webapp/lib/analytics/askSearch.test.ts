@@ -245,7 +245,7 @@ describe("resolveQuestion", () => {
     for (const band of bands) {
       expect(band.a.answer).toContain("overall observed outcome rate:");
       expect(band.a.answer).toContain("band reference:");
-      expect(band.a.answer).toContain("published support:");
+      expect(band.a.answer).toContain("in-game observations:");
       expect(band.a.answer).toContain("time-bucket observations:");
       expect(band.a.answer).not.toContain("no configured numeric metrics");
     }

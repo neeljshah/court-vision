@@ -4,8 +4,8 @@
   "display_name": "Atlanta Hawks",
   "one_liner": "Atlanta plays at a 103.8 pace proxy while its most-used player, Onyeka Okongwu, logged 5,630.6 minutes -- the third-lightest top-contributor load in the league.",
   "three_things": [
-    "A fast-ish 103.8 pace proxy paired with 117.9 points per game in the latest season.",
-    "Minutes were spread out: the leader, Onyeka Okongwu, cleared only 5,630.6.",
+    "103.8 pace proxy and 117.9 points per game in the latest season.",
+    "The minutes leader, Onyeka Okongwu, played 5,630.6 minutes.",
     "His combined PRA rate is 29.7 per 36 minutes."
   ],
   "context_note": "The 'top contributor' is the player with the most total minutes for that team across the 3-season sample, not necessarily its best or highest-scoring player. PRA-per-36 sums points, rebounds, and assists per 36 minutes -- a raw box rate, not an impact metric. ppg_latest_season and pace_proxy_latest_season are single-season figures while games_total spans three seasons, and pace_proxy is a proxy, not official possession-based pace. The manifest is descriptive_only, with no schedule, opponent, or roster-continuity adjustment. League-wide rank statements were computed by sorting all 30 teams in this manifest on the named field; the underlying values are read verbatim.",

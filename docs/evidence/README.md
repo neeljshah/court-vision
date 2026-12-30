@@ -90,6 +90,7 @@ total 27  pass 27  fail 0  no_check 0  runtime 12.60s
 ```
 
 The linked report now holds the later run of 2026-10-20: 111 modules, 97 PASS, 14 NO_CHECK, 0 FAIL.
+PASS there counts the files that contain a `--check` flag; one of them, `_clone_safe.py`, is a shared helper that only mentions it.
 
 The trail matters as much as the green: the runner's FIRST real run returned
 `pass 23 fail 1 no_check 3` and exited nonzero -- `residual_anatomy.py` failed under package

@@ -89,12 +89,12 @@ describe("CoherentPrediction -- the one coherent pick", () => {
     assertNoDollar(container);
   });
 
-  it("renders provenance (engine + pregame phase) and vs-close UNPROVEN", () => {
+  it("renders provenance (engine + pregame phase) and what one game can say about the close", () => {
     render(<CoherentPrediction report={report()} sport="nba" />);
     // possession MC is the NBA engine label; phase is pregame.
     expect(screen.getByText(/possession MC/i)).toBeInTheDocument();
     expect(screen.getByText(/pregame/i)).toBeInTheDocument();
-    expect(screen.getByText(/vs-close UNPROVEN/i)).toBeInTheDocument();
+    expect(screen.getByTestId("close-note")).toHaveTextContent(/^One game cannot be scored against the close/);
   });
 
   it("shows the leak-free chip when the report is leak-free", () => {
@@ -255,9 +255,9 @@ describe("ValidatedSignalsStrip -- gate verdict chips per sport", () => {
     ).toBeInTheDocument();
   });
 
-  it("keeps the calibration / vs-close UNPROVEN framing and no $", () => {
+  it("keeps the calibration / nothing-improves-on-the-close framing and no $", () => {
     const { container } = render(<ValidatedSignalsStrip sport="soccer" />);
-    expect(screen.getByText(/vs-close UNPROVEN/i)).toBeInTheDocument();
+    expect(screen.getByText(/none has been shown to improve on the closing price/i)).toBeInTheDocument();
     assertNoDollar(container);
   });
 });

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ForecasterReport } from "./ForecasterReport";
-import type { ForecasterArms } from "./forecaster.server";
+import { loadRerun, parseRerun, type ForecasterArms } from "./forecaster.server";
 
 const currentArmLiterals = [
   { sport: "NBA", static_brier: 0.209, score_only_brier: 0.172, combined_brier: 0.159, mechanical_share: "~73%", model_prior_share: "-0.014 (~27%)" },
@@ -39,6 +39,21 @@ describe("ForecasterPage", () => {
     const trail = screen.getByRole("region", { name: "Reading trail" });
     expect(within(trail).getByRole("link", { name: "Calibration reliability" }).getAttribute("href")).toMatch(/^\/analytics\/calibration\/?$/);
     expect(within(trail).getByRole("link", { name: "State reliability" }).getAttribute("href")).toMatch(/^\/analytics\/state-reliability\/?$/);
+  });
+
+  it("reads the stricter re-run and its intervals from the public record", () => {
+    const rerun = loadRerun();
+    expect(rerun.map((row) => [row.sport, row.games, row.staticBrier.toFixed(3), row.scoreOnlyBrier.toFixed(3), row.combinedBrier.toFixed(3)])).toEqual([
+      ["NBA", 1313, "0.219", "0.172", "0.163"], ["MLB", 23279, "0.249", "0.128", "0.128"],
+    ]);
+    rerun.forEach((row) => {
+      expect(row.ratingShare).toBeGreaterThan(row.ratingShareCi[0]);
+      expect(row.ratingShare).toBeLessThan(row.ratingShareCi[1]);
+    });
+    render(<ForecasterReport data={artifact()} rerun={rerun} />);
+    expect(screen.getByRole("region", { name: "The answer in short" })).toHaveTextContent("1,313 games");
+    expect(within(screen.getByRole("table", { name: "Stricter re-run" })).getAllByRole("row")).toHaveLength(3);
+    expect(parseRerun("| NBA | 1 |")).toEqual([]);
   });
 
   it("renders not published when a fixture omits a measurement", () => {

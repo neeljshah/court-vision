@@ -7,6 +7,8 @@ import { readManifest } from "@/lib/manifest.server";
 import { gameMeta } from "@/lib/seo/families";
 import { isSnapshotMode } from "@/lib/fetchHonest";
 import { humanizeMatchup } from "@/lib/betdesc";
+import { clubName } from "@/lib/mlbTeams";
+import { closeNote } from "@/lib/canonicalFigures.server";
 
 // The baked slate (public/demo-data/api_board_slate_sport_<sport>.json) names the teams; a game
 // it does not list falls back to the id (KX tickers decode to "AWAY @ HOME" in lib/betdesc).
@@ -15,7 +17,8 @@ function slateGame(sport: string, gameId: string): SlateGame | null {
   if (!/^[a-z_]+$/.test(sport)) return null;
   try {
     const raw = readFileSync(join(process.cwd(), "public", "demo-data", `api_board_slate_sport_${sport}.json`), "utf-8");
-    return ((JSON.parse(raw).games ?? []) as SlateGame[]).find((g) => g.game_id === gameId) ?? null;
+    const g = ((JSON.parse(raw).games ?? []) as SlateGame[]).find((row) => row.game_id === gameId);
+    return g ? { ...g, home: g.home && clubName(sport, g.home), away: g.away && clubName(sport, g.away) } : null;
   } catch {
     return null;
   }
@@ -65,7 +68,7 @@ export default async function GamePage({
         </div>
       }
     >
-      <GameView sport={params.sport} gameId={params.gameId} matchup={matchup} capturedAt={capturedAt} />
+      <GameView sport={params.sport} gameId={params.gameId} matchup={matchup} capturedAt={capturedAt} closeNote={closeNote(params.sport)} />
     </Suspense>
   );
 }

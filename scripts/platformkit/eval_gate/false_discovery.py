@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Sequence
 
-# S40b / RT-5. The rule used to be `len(survivors) <= math.ceil(expected)`, and ceil of any
+# The rule used to be `len(survivors) <= math.ceil(expected)`, and ceil of any
 # expectation in (0,1] is 1 -- so ONE survivor was ALWAYS "within the noise floor", however
 # small the expectation (measured: 85 rows, expected_false_survivors=0.050000, observed=1,
 # within_noise_floor=True). That allowance is real but it is a POLICY, not arithmetic, so it
@@ -19,7 +19,7 @@ MIN_SURVIVORS_ALLOWED = 1
 
 
 def accounting_row(rows: Sequence[dict]) -> dict:
-    """Build an R1-compatible row for one eval-gate screen sweep.
+    """Return one false-discovery accounting row for one eval-gate screen sweep.
 
     Callers append this row to the existing nightly false-discovery ledger; this
     pure helper intentionally owns no data/cache writer.

@@ -43,7 +43,7 @@ describe("CommandPalette", () => {
     await openPalette();
     expect(await screen.findByText("Measurement lab")).toBeInTheDocument();
     expect(screen.getByText("Compare profiles")).toBeInTheDocument();
-    expect(screen.getByText("Evidence & Platform")).toBeInTheDocument();
+    expect(screen.getByText("Chart gallery")).toBeInTheDocument();
   });
 
   it("scopes fuzzy hits before applying the result limit", async () => {
@@ -57,6 +57,22 @@ describe("CommandPalette", () => {
     fireEvent.click(screen.getByRole("button", { name: "Entities" }));
     await waitFor(() => expect(screen.getByText("Archive entity")).toBeInTheDocument());
     expect(screen.queryByText("Archive module 0")).not.toBeInTheDocument();
+  });
+
+  it("lists entities or modules under their scope before anything is typed", async () => {
+    fetchMock.mockReturnValue(response([
+      { id: "m", title: "Zeta module", subtitle: "module", href: "/analytics/m/zeta", type: "module", keywords: [] },
+      { id: "e", title: "Zeta entity", subtitle: "entity", href: "/analytics/players/zeta", type: "entity", keywords: [] },
+    ]));
+    render(<CommandPalette />);
+    await openPalette();
+    await screen.findByText("Chart gallery");
+    expect(screen.queryByText("Zeta entity")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Entities" }));
+    expect(await screen.findByText("Zeta entity")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Modules" }));
+    expect(await screen.findByText("Zeta module")).toBeInTheDocument();
+    expect(screen.queryByText("No results.")).not.toBeInTheDocument();
   });
 
   it("does not open the first result when Enter is pressed on a scope button", async () => {
@@ -97,7 +113,7 @@ describe("CommandPalette", () => {
     await openPalette();
     expect(await screen.findByText(/Search unavailable/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
-    expect(await screen.findByText("Evidence & Platform")).toBeInTheDocument();
+    expect(await screen.findByText("Chart gallery")).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -129,6 +145,7 @@ describe("CommandPalette", () => {
     vi.stubGlobal("location", { ...window.location, pathname: "/desk/", assign });
     fetchMock.mockReturnValue(response([
       { id: "a", title: "Zeta analytics", subtitle: "x", href: "/analytics/zeta/", type: "module", keywords: ["zeta"] },
+      { id: "c", title: "Zeta tracking", subtitle: "x", href: "/tracking", type: "page", keywords: ["zeta"] },
       { id: "b", title: "Zeta desk", subtitle: "x", href: "/desk/zeta/", type: "module", keywords: ["zeta"] },
     ]));
     render(<CommandPalette />);
@@ -136,6 +153,11 @@ describe("CommandPalette", () => {
     fireEvent.change(screen.getByRole("combobox", { name: "Search CourtVision" }), { target: { value: "zeta" } });
     fireEvent.click(await screen.findByText("Zeta analytics"));
     expect(assign).toHaveBeenCalledWith("/analytics/zeta/");
+    // A plain HTML page in public/ gets a full load even from its own route group.
+    await openPalette();
+    fireEvent.change(screen.getByRole("combobox", { name: "Search CourtVision" }), { target: { value: "zeta" } });
+    fireEvent.click(await screen.findByText("Zeta tracking"));
+    expect(assign).toHaveBeenLastCalledWith("/tracking/");
     expect(push).not.toHaveBeenCalled();
     vi.unstubAllGlobals();
   });
@@ -172,7 +194,7 @@ describe("CommandPalette", () => {
     const titles = () => screen.getAllByRole("option").map((option) => option.querySelector(".serif")?.textContent);
 
     await screen.findByText("Paper record");
-    expect(titles()).toEqual(expect.arrayContaining(["Paper record", "Retraction record", "Verdict flips", "Working papers"]));
+    expect(titles()).toEqual(expect.arrayContaining(["Paper record", "Retraction record", "Verdict flips", "Research papers"]));
     expect(screen.queryByText("Page moved")).not.toBeInTheDocument();
 
     fireEvent.change(input, { target: { value: "calibration" } });
@@ -192,7 +214,7 @@ describe("CommandPalette", () => {
     fetchMock.mockReturnValue(response([{ id: "a", title: "Zeta module", subtitle: "x", href: "/analytics/m/zeta", type: "module", keywords: ["zeta"] }]));
     render(<CommandPalette />);
     await openPalette();
-    await screen.findByText("Evidence & Platform");
+    await screen.findByText("Chart gallery");
     fireEvent.change(screen.getByRole("combobox", { name: "Search CourtVision" }), { target: { value: "qqzzxx" } });
     expect(await screen.findByRole("status")).toHaveTextContent('No results for "qqzzxx". Three good starting points:');
     const titles = screen.getAllByRole("option").map((option) => option.querySelector(".serif")?.textContent);

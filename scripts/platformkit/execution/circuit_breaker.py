@@ -7,7 +7,7 @@ continues at low volume rather than freezing blind. Pure dict-in/dict-out; no
 file IO.
 
 PRE-REGISTERED DECISION (2026-07-15, made BEFORE any forward measurement --
-see docs/research/execution-quality/moneyline_clv_mean_audit.md): the arithmetic
+the audit note behind it is not published): the arithmetic
 mean_clv_pct on real ledger data is a fat-right-tail artifact -- a handful of
 collapsed longshot moneyline rows (clv_pct up to +2918) drag the mean to +25.9
 while the true-close median sits at +1.87. state()/allow_placement therefore

@@ -5,7 +5,7 @@ import TheLoopPage from "./page";
 describe("TheLoopPage", () => {
   it("distinguishes repeated runs from changed verdicts in the published scoreboard", () => {
     const { container } = render(<TheLoopPage />);
-    expect(screen.getByText("with a verdict change across runs")).toBeVisible();
+    expect(screen.getByText(/families changed status across runs/)).toBeVisible();
     expect(container).toHaveTextContent("25 families have multiple recorded runs. Of those, 5 changed verdict.");
     expect(container).not.toHaveTextContent("more than one recorded verdict");
     const ledger = within(screen.getByRole("region", { name: "Claim family ledger" }));

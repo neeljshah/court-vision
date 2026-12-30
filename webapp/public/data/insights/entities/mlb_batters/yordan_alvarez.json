@@ -2,9 +2,9 @@
   "slug": "yordan_alvarez",
   "pack": "mlb_batters",
   "display_name": "Yordan Alvarez",
-  "one_liner": "Yordan Alvarez saw only 750 pitches in 2025 but hit the ball 107.7 mph at the 90th percentile -- eighth-hardest in this pull.",
+  "one_liner": "Yordan Alvarez saw 750 pitches in 2025; his 90th-percentile exit velocity of 107.7 mph is eighth-highest in this pull.",
   "three_things": [
-    "107.7 mph at the 90th percentile, from a season a third the length of his peers'.",
+    "107.7 mph is the 90th percentile of his recorded exit velocities.",
     "235 rows with recorded exit velocity is the smallest exit-velocity sample of any hitter profiled here.",
     "Estimated wOBA on contact was .399."
   ],

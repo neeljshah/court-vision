@@ -128,6 +128,8 @@ def _render_png(atlas: Dict[str, Any], out_path: Path) -> bool:
             grid[i, j] = c["model_market_gap"]
 
     masked_grid = np.ma.masked_array(grid, mask=mask_grid | np.isnan(grid))
+    n_thin = sum(1 for c in by_pos.values() if c["masked_n_lt_30"])
+    n_absent = len(leads) * len(times) - len(by_pos)
     fig, ax = plt.subplots(figsize=(9, 8))
     vmax = np.nanmax(np.abs(masked_grid)) if masked_grid.count() else 0.1
     im = ax.imshow(masked_grid, cmap="RdBu_r", vmin=-vmax, vmax=vmax, aspect="auto")
@@ -135,7 +137,8 @@ def _render_png(atlas: Dict[str, Any], out_path: Path) -> bool:
     ax.set_yticks(range(len(leads))); ax.set_yticklabels(leads)
     ax.set_xlabel("time-remaining band"); ax.set_ylabel("home-lead band")
     ax.set_title("Comeback atlas: model - market prob gap by (lead, time)\n"
-                  'gray = masked (n_games < %d) | calibration measurement, not advantage' % MIN_GAMES)
+                  'Gray means fewer than %d games (%d cells) or no published state (%d cells)'
+                  % (MIN_GAMES, n_thin, n_absent))
     for i in range(len(leads)):
         for j in range(len(times)):
             if mask_grid[i, j]:

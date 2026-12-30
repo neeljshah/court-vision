@@ -340,6 +340,8 @@ The following calibration numbers are from `docs/PLATFORM.md` and
 | Soccer 1X2 (half-time) | 0.626 -> 0.502 | direction reproduces on the fixture |
 | Tennis (after set 1) | 0.219 -> 0.151 | direction reproduces on the fixture |
 
+The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
+
 The thesis: pregame matches (NBA moneyline) or trails (MLB moneyline, soccer O/U 2.5) the efficient close.
 In-game conditioning is the one measured calibration gain, against a static pregame prior; against the live market price, measured on MLB and soccer, it is behind. It works by fusing
 the pregame intelligence prior with the realized score state.

@@ -183,7 +183,8 @@
     "status": "ok",
     "answer": "In the published in-game comparison, the model has higher Brier probability error than the market in both sports: MLB 0.166759 versus 0.151008 across 27,351 rows (model-versus-market BSS -0.1043), and international soccer 0.332522 versus 0.195157 across 4,265 rows (-0.7039). Every published checkpoint is negative. MLB model and market both improve on their published sport-base-rate climatology; in soccer neither does. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "brier",
@@ -219,7 +220,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The one measured calibration win is in-game conditioning: fusing the pregame rating prior with the realized mid-game state sharpens the win-probability forecaster, moving Brier from 0.209 to 0.159 for NBA and 0.241 to 0.126 for MLB on real out-of-sample corpora. The gain is measured against a static pregame prior, not against the market. In the published in-game win-probability comparisons for MLB and international soccer, the market price is sharper than the model.",
+    "answer": "The one measured calibration win is in-game conditioning: fusing the pregame rating prior with the realized mid-game state sharpens the win-probability forecaster, moving Brier from 0.209 to 0.159 for NBA and 0.241 to 0.126 for MLB on real out-of-sample corpora. The gain is measured against a static pregame prior, not against the market. In the published in-game win-probability comparisons for MLB and international soccer, the market price is sharper than the model. These are the July 2026 measurements against our own pregame forecast. A stricter re-run on 2026-09-04 kept the order but did not reproduce the exact scores: NBA 0.219 to 0.163 on 1,313 games and MLB 0.249 to 0.128 on 23,279 games. The pregame rating contributed less.",
     "source_artifact": "docs/JOB_EVIDENCE_PACKET.md",
     "as_of": "2026-07-23"
    },
@@ -756,7 +757,8 @@
     "status": "ok",
     "answer": "No. The paper execution ledger has 83 logged entries, every one with executed=false -- none were real fills -- and realized closing-line-value is null for all 37 settled rows because no independent close feed was captured for that channel. The only quantity it can speak to is placement-time divergence (model versus taken price), median about 0.092 probability points, which is an execution measurement. It records no-close honestly rather than backfilling a number.",
     "source_artifact": "webapp/public/data/showcase/paper_execution_audit.json",
-    "as_of": "unknown"
+    "as_of": "2026-07-25T11:13:31.118202+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "paper-trading",
@@ -813,7 +815,8 @@
     "status": "ok",
     "answer": "In the published 10-bin Murphy decomposition, both sports trail the market on Brier, but the component pattern differs. MLB model/market Brier is 0.166759/0.151008, with reliability gap +0.002194 and resolution gap -0.014875; the larger binned difference is resolution. Soccer is 0.332522/0.195157, with reliability gap +0.103894 and resolution gap -0.032549; the larger binned difference is reliability. These are descriptive components, not causal proof or a tested recalibration result. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/murphy_decomposition.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "murphy-decomposition",
@@ -830,7 +833,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "By sport the generated claims break down as NBA 62,227, MLB 21,519, tennis 13,709, and soccer 4,275, with smaller unlabeled cross-sport and WNBA sets. All are ranking-kind claims validated against their own sidecars, with the descriptive-only flag throughout. The counts are volume of descriptive statements, not proven differences.",
+    "answer": "By sport the generated claims break down as NBA 62,227, MLB 21,519, tennis 13,709, and soccer 4,275, with smaller unlabeled cross-sport and WNBA sets. The corpus contains rankings and verdicts. Validation files cover 99 of 103 families. Of 103,048 generated claims, 101,865 were sampled, 101,864 verified and one could not be verified. The counts are volume of descriptive statements, not proven differences.",
     "source_artifact": "webapp/public/data/showcase/claims_corpus_meta.json",
     "as_of": "2026-07-22"
    },
@@ -1003,7 +1006,8 @@
     "status": "no_data",
     "answer": "There is no realized-return measurement to report: zero real money has been placed. The paper execution ledger's 83 logged entries are all executed=false, and realized closing-line-value is null for the settled rows. The honest yardstick, better-than-close CLV, cannot be measured until an independent close feed accumulates; the forward paper record is in docs/JOB_EVIDENCE_PACKET.md section 5.",
     "source_artifact": "webapp/public/data/showcase/paper_execution_audit.json",
-    "as_of": "unknown"
+    "as_of": "2026-07-25T11:13:31.118202+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "no-data",
@@ -1060,7 +1064,8 @@
     "status": "no_data",
     "answer": "There is no realized closing-line-value track record yet: in the paper execution ledger, clv_pct is null for all 37 settled rows because no independent close feed was captured for that channel. No historical sharp-market-source closing archive exists publicly either, so there is no first reading yet; the forward paper series and its status are in docs/JOB_EVIDENCE_PACKET.md section 5. The methodology to measure it is built; the number is honestly absent.",
     "source_artifact": "webapp/public/data/showcase/paper_execution_audit.json",
-    "as_of": "unknown"
+    "as_of": "2026-07-25T11:13:31.118202+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "no-data",
@@ -1098,7 +1103,8 @@
     "status": "no_data",
     "answer": "There is no real-money track record, by design -- zero money has been placed and the paper ledger's entries are all executed=false. The paper execution audit records INSUFFICIENT_DATA for CLV, because no close was captured. What exists is a units-only paper track and the harnesses that will grade a real one once a sharp-market-source close feed accumulates.",
     "source_artifact": "webapp/public/data/showcase/paper_execution_audit.json",
-    "as_of": "unknown"
+    "as_of": "2026-07-25T11:13:31.118202+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "no-data",

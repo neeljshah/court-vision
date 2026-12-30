@@ -8,6 +8,7 @@
 
 import { timeAgoIso } from "@/components/p6/Primitives";
 import { cn } from "@/lib/utils";
+import { isSnapshotMode } from "@/lib/fetchHonest";
 
 const STALE_AFTER_SEC = 30 * 60; // 30 min
 
@@ -28,6 +29,11 @@ export function SlateAgeBar({
         no timestamp
       </span>
     );
+  }
+
+  // A frozen export has one capture date; an age that grows every day says nothing more.
+  if (isSnapshotMode) {
+    return <span className="font-data text-[11px] text-faint">captured {generatedAt.slice(0, 10)}</span>;
   }
 
   const ageSec = ageSeconds(generatedAt);

@@ -6,6 +6,7 @@ import type { MetadataRoute } from "next";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { getResearchAnalyses } from "@/lib/analytics/researchData";
+import { findingsIndex } from "@/lib/analytics/findingsIndex";
 import { loadPapers } from "@/lib/analytics/papers.server";
 import { resolveRedirect } from "@/lib/redirects";
 import { sitemapFamilies } from "@/lib/sitemapFamilies.server";
@@ -15,19 +16,20 @@ export const dynamic = "force-static";
 const ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || "https://neeljshah.github.io";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-// Section roots in nav order: Home, Desk, Calibration, Research, Evidence, About.
+// Section roots, grouped by section.
 const ROOTS = [
-  "/", "/games",
+  "/", "/start", "/games",
   "/desk", "/desk/health", "/paper-trading",
-  "/analytics/calibration", "/analytics/state-reliability", "/analytics/forecaster", "/analytics/compare",
+  "/analytics", "/analytics/calibration", "/analytics/state-reliability", "/analytics/forecaster", "/analytics/compare",
   "/analytics/score-decomposition", "/analytics/residual-anatomy", "/analytics/observation-dependence",
   "/analytics/cross-sport-comparability", "/analytics/state-contrasts",
   "/analytics/papers", "/analytics/findings", "/analytics/novel", "/analytics/lab", "/analytics/players",
   "/analytics/browse", "/analytics/pitch-sequencing", "/analytics/blowout-timing", "/analytics/count-context",
+  "/analytics/ask", "/analytics/explainers", "/analytics/the-loop",
   "/analytics/evidence", "/evidence", "/evidence/retractions", "/receipts",
   "/about", "/how-it-works", "/methodology",
   "/graveyard", "/desk/execution", "/desk/ingame", "/desk/model-cards",
-  "/soccer-tracking", "/tracking",
+  "/soccer-tracking", "/soccer-tracking/details", "/tracking", "/tracking/basketball",
 ];
 
 /** True when a page.tsx in either route group, or a plain public/<route>/index.html, backs this route. */
@@ -58,10 +60,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   const research = getResearchAnalyses().map((a) => `/analytics/research/${a.id}`);
   const papers = loadPapers().map((p) => `/analytics/papers/${p.slug}`);
+  const findings = findingsIndex.map((x) => `/analytics/findings/${x.slug}`); // retired slugs fall out in isKept
   const f = sitemapFamilies();
   const seen = new Set<string>();
   const urls: MetadataRoute.Sitemap = [];
-  for (const h of [...ROOTS.filter(exists), ...hrefs, ...research, ...papers,
+  for (const h of [...ROOTS.filter(exists), ...hrefs, ...findings, ...research, ...papers,
     ...f.claims, ...f.fills, ...f.receipts, ...f.explainers, ...f.games]) {
     if (seen.has(h) || !isKept(h)) continue;
     seen.add(h);

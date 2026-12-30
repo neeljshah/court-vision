@@ -30,7 +30,7 @@ describe("pitch profiles lab dataset", () => {
     const si = dataset.rows.find(row => row.label === "SI (sinker)")!;
     const ch = dataset.rows.find(row => row.label === "CH (changeup)")!;
     expect(ff.values).toEqual({
-      p50: 94.5, p10: 91.3, p90: 97.7, pct: 31.78,
+      p50: 94.5, p10: 91.3, p90: 97.7, pct: 100 * 220235 / 693037,
       mix_n: 220235, velocity_n: 220233,
       velocity_span: 6.4, velocity_coverage: 220233 / 220235,
     });
@@ -40,7 +40,9 @@ describe("pitch profiles lab dataset", () => {
     expect(ch.values.mix_n).toBe(71270);
     expect(ch.values.velocity_n).toBe(71270);
     expect(ch.values.velocity_coverage).toBe(1);
-    expect(displayMeasurement(ff.values.velocity_coverage, dataset.fields[7])).toBe("99.999%");
+    expect(displayMeasurement(ff.values.velocity_coverage, dataset.fields[7])).toBe("99.99909%");
+    const rare = dataset.rows.find(row => row.values.mix_n === 7)!;
+    expect(rare.values.pct).toBeCloseTo(0.00101, 5);
     expect(ff.note).toContain("pitch_type_distribution[0]");
     expect(ff.note).toContain("velo_percentiles_by_pitch_type[0]");
     expect(ff.note).toContain("matched by pitch_type");
@@ -79,7 +81,7 @@ describe("pitch profiles lab dataset", () => {
     expect(dataset.rows.map(row => row.values.mix_n)).toEqual([30, 30, null, 0, null, null, null]);
     expect(dataset.rows[0].values.velocity_n).toBe(19);
     expect(dataset.rows[1].values.velocity_n).toBe(31);
-    expect(dataset.rows[0].values.pct).toBe(0);
+    expect(dataset.rows[0].values.pct).toBeNull();
     expect(dataset.rows[2].note).toContain("coverage unavailable unless mix_n is a positive safe integer");
     expect(dataset.scope).toContain("total unavailable");
   });

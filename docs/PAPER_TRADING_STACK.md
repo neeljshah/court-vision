@@ -56,7 +56,7 @@ Everything appends to one canonical ledger: `data/frontend/clv_ledger.jsonl`
 ## 1. Placement -- `scripts/platformkit/pm_trading/pm_game_placer.py`
 
 Prices live Kalshi (and Polymarket) game moneyline markets with the calibrated
-model and paper-places the +EV side(s). Defaults: `DEFAULT_PM_GAME_SPORTS =
+model and paper-places the side(s) the model prices above the market (no edge is claimed). Defaults: `DEFAULT_PM_GAME_SPORTS =
 ("mlb", "soccer_intl")`.
 
 - **Matching, never guessing.** Kalshi city sides ("Toronto") bridge to model

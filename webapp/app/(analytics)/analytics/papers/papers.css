@@ -5,7 +5,7 @@
 .paper-page { padding: 40px 0 72px; }
 
 .paper-index-head { max-width: 72ch; }
-.paper-index-head h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 500; letter-spacing: -.015em; margin-top: 8px; }
+.paper-index-head h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 500; line-height: 1.12; letter-spacing: -.015em; margin-top: 8px; }
 .paper-sub { font-size: 17.5px; line-height: 1.65; color: var(--ink-2); max-width: 72ch; margin-top: 14px; }
 
 .paper-filters { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; }
@@ -116,6 +116,7 @@
   .paper-index,
   .paper-page { padding-left: 16px; padding-right: 16px; }
   .paper-cards { grid-template-columns: 1fr; }
+  .paper-card-abstract { display: none; } /* title and subtitle are enough in a one-column list */
   .paper-filter-controls { align-items: stretch; }
   .paper-keyword { flex: 1 1 180px; }
   .paper-keyword select { width: 100%; }

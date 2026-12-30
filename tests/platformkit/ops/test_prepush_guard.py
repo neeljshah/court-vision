@@ -1,8 +1,8 @@
-"""S28 -- CONSTRUCT test for the pre-push guard (n = 5 enumerated cases).
+"""Tests for the pre-push guard, on throwaway repositories.
 
 Each case builds a throwaway git repo with a bare remote, plants one commit,
 and drives scripts/hooks/prepush_guard.py with a faked pre-push stdin line.
-Cases: (1) data/ touched, (2) vault/ touched, (3) credential literal added,
+The first five cases: (1) data/ touched, (2) vault/ touched, (3) credential literal added,
 (4) clean docs commit, (5) non-fast-forward ref update.
 """
 import subprocess

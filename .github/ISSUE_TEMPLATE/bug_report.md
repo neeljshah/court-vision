@@ -1,33 +1,16 @@
 ---
 name: Bug report
-about: Something is broken
+about: A public command or a page on the site is broken
 labels: bug
 ---
 
-## Expected behavior
+Remove secrets, personal details and private paths from anything you paste. For a disputed number use
+"Report an error in a number or claim"; for security, see SECURITY.md.
 
-<!-- What should happen? -->
+**Command or page URL:**
 
-## Actual behavior
+**Expected:**
 
-<!-- What happens instead? -->
+**Actual** (paste the output or describe what you see):
 
-## Reproduction steps
-
-```bash
-# Minimal command or script to reproduce
-```
-
-## Environment
-
-- OS:
-- Python:
-- conda env: `basketball_ai` (yes/no)
-- GPU / CUDA:
-- Branch / commit:
-
-## Logs
-
-```
-# Paste relevant logs here
-```
+**Environment** (OS, Python version or browser, commit SHA or clone date):

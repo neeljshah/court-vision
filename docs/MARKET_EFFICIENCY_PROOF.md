@@ -110,7 +110,8 @@ a SUCCESS, not a failure. The harness that proves it -- and that catches my own 
 full-sample lifts -- is the credential.
 
 The one genuine, measured, calibrated win is IN-GAME conditioning (NBA Brier 0.209 -> 0.159,
-MLB 0.241 -> 0.126; fusing the pregame intelligence prior with the realized mid-game state).
+MLB 0.241 -> 0.126; fusing the pregame intelligence prior with the realized mid-game state;
+the first published values did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128).
 That is FORECASTER QUALITY / calibration, badged [model in-corpus, real-corpus], NOT a dollar
 edge -- a live book also sees the score, so no DM-vs-close test applies and no $ is claimed.
 The real-corpus OOS result is the win; on the committed synthetic fixture the NBA row prints
@@ -167,7 +168,7 @@ The section-1 table was re-run live on 2026-07-07 with
 odds, MLB 2010-2021, soccer 2019-2026, ATP). Every row reproduced the recorded numbers to 4
 decimal places (NBA ML Brier 0.1735/0.1672 n=372, MLB ML 0.2429/0.2390 n=13,992, Soccer O/U-2.5
 0.2465/0.2390 n=7,558, ATP 0.2177/0.2028 n=7,374; NBA/MLB totals RMSE unchanged). No drift since
-last verification — the table below stays current, not stale.
+last verification at that date.
 
 **What would falsify the efficiency conclusion.** This is a condition stated in advance, not a
 formal pre-registration: if a freshness feed (injury/lineup wire, starting-pitcher confirmation, live

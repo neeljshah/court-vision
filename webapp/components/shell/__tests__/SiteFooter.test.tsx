@@ -15,7 +15,12 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "Model cards" })).toHaveAttribute("href", expect.stringMatching(/^\/desk\/model-cards\/?$/));
     expect(screen.getByRole("link", { name: "Football tracking" })).toHaveAttribute("href", expect.stringMatching(/\/soccer-tracking\/$/));
     expect(screen.getByRole("link", { name: "Tracking plan by sport" })).toHaveAttribute("href", expect.stringMatching(/\/tracking\/$/));
-    expect(document.body.textContent).toContain("model data as of 2026-07-16 (analysis files carry their own dates); paper desk record through 2026-10-16");
+    expect(screen.getByRole("link", { name: "Football tracking: the numbers in depth" })).toHaveAttribute("href", expect.stringMatching(/\/soccer-tracking\/details\/$/));
+    expect(screen.getByRole("link", { name: "Basketball tracking: every check" })).toHaveAttribute("href", expect.stringMatching(/\/tracking\/basketball\/$/));
+    expect(screen.getByRole("link", { name: "Rejected ideas (graveyard)" })).toHaveAttribute("href", expect.stringMatching(/^\/graveyard\/?$/));
+    expect(screen.getByRole("link", { name: "Analytics by question" })).toHaveAttribute("href", expect.stringMatching(/^\/analytics\/?$/));
+    expect(screen.getByRole("link", { name: "Paper record (simulated fills)" })).toHaveAttribute("href", expect.stringMatching(/^\/paper-trading\/?$/));
+    expect(document.body.textContent).toContain("model data captured 2026-07-16, not updated since (analysis files carry their own dates); paper desk record ends 2026-10-16");
   });
 
   it("states the request inventory's finding: no analytics, no cookies, no third-party requests", () => {

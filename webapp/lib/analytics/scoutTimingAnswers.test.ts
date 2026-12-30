@@ -55,7 +55,7 @@ describe("revision 2 timing Scout answers", () => {
       expect(bucket?.a, q).toMatchObject({
         source_artifact: `webapp/public/data/showcase/${id}.json`,
         explore_path: `/analytics/m/${id}`,
-        as_of: "unknown",
+        as_of: "2026-09-17", date_kind: "snapshot",
       });
       if (q === "Is there a novel stat for tennis?") {
         expect(answer(q)).toContain("LCF published snapshot dated 2026-09-17; its observation window is not published");

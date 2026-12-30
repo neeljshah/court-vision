@@ -67,7 +67,7 @@ Conditioning the SAME pregame intelligence prior on the realized mid-game state 
 | NBA | end Q1/Q2/Q3 | 0.209 | 0.172 | 0.159 | -0.050 (prior adds -0.014, ~27%) | [model in-corpus, real-corpus] | real-corpus OOS = the win; committed fixture prints no-improvement (synthetic-anchor) |
 | MLB | after inning 3/5/7 | 0.241 | 0.128 | 0.126 | -0.115 (prior adds -0.001, ~1%) | [model in-corpus, real-corpus] | real-corpus OOS; direction reproduces on the fixture |
 
-For the MLB/Soccer/Tennis in-game wins the direction reproduces on the fixture; the NBA win is real-corpus-only (VALIDATION_PENDING on a fresh clone). Honest attribution: most of the lift is conditioning on the realized score itself -- a rating-blind score-only arm already reaches 0.172 (NBA) / 0.128 (MLB). In NBA the pregame rating prior still adds a measured -0.014 Brier over score-only; in MLB the prior is washed out by mid-game (-0.001) and the realized state carries essentially the whole gain. Full three-arm table: docs/INGAME_PROOF.md section 2a. No $ edge; edge_claimed = False.
+The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128. For the MLB/Soccer/Tennis in-game wins the direction reproduces on the fixture; the NBA win is real-corpus-only (VALIDATION_PENDING on a fresh clone). Honest attribution: most of the lift is conditioning on the realized score itself -- a rating-blind score-only arm already reaches 0.172 (NBA) / 0.128 (MLB). In NBA the pregame rating prior still adds a measured -0.014 Brier over score-only; in MLB the prior is washed out by mid-game (-0.001) and the realized state carries essentially the whole gain. Full three-arm table: docs/INGAME_PROOF.md section 2a. No $ edge; edge_claimed = False.
 
 ## 3a. Per-sport calibration record (consolidated, vs the devigged close)
 
@@ -102,6 +102,8 @@ artifact). Source: `proof_<sport>/ingame_accuracy.py` rolled up in `ingame_score
 | Soccer 1X2 | half-time | 0.626 -> 0.502 | -0.124 | direction reproduces on the fixture |
 | Soccer O/U-2.5 | half-time | 0.264 -> 0.176 | -0.088 | direction reproduces on the fixture |
 | Tennis | after set 1 | 0.219 -> 0.151 | -0.068 | direction reproduces on the fixture |
+
+The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
 
 ### How each verdict is computed (the labels are not editorial)
 

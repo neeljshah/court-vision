@@ -107,6 +107,10 @@ export default function BetDetailPageClient({ initial }: { initial?: FillSeed })
     return null;
   })();
 
+  // A maker fill has one venue, no model probability and no decision, so the execution trail
+  // below would only repeat blanks; a sentence at the top says so instead.
+  const makerFill = row?.market_type === "kalshi_ingame_contract" && row.model_prob == null && !!row.ts;
+
   // Stale-or-error flag drives the freshness badge colour.
   const isStaleOrErr = isStale || (error !== null && data !== null);
 
@@ -131,15 +135,26 @@ export default function BetDetailPageClient({ initial }: { initial?: FillSeed })
       </nav>
 
       <PaperOnlyBanner />
+      {makerFill && row ? (
+        <p data-testid="fill-plain" className="mb-4 text-sm leading-relaxed text-foreground">
+          A simulated fill, not a trade. When I replayed this paper quote against the recorded Kalshi trades, the replay
+          counted it as filled on {row.ts.slice(0, 10)} at {row.ts.slice(11, 19)} UTC. The fill receipt stores no model
+          probability, no tier and no closing price, so those lines below are blank or read INSUFFICIENT_DATA.
+        </p>
+      ) : null}
 
       {/* Freshness badge (LiveBadge-equivalent inline indicator).
           Honesty rails:
             - Never green-on-stale: amber colour when isStale or error with last-good.
             - Green pulse ONLY when live (!isStale, no error, has data).
             - "checking" when no data yet (never "loading" / never red-failed).
+            - An archived (snapshot) build names its export day only: a file read is not live data.
             - data-testid lets tests assert the element is present. */}
       <div className="mb-4 flex items-center justify-end">
-        <span
+        {isSnapshotMode ? <span data-testid="bet-detail-last-updated" role="status" className="text-[12px] font-mono text-muted-foreground">
+          Archived fill. Data as of {(data as { as_of?: string } | null)?.as_of?.slice(0, 10) ?? "date unavailable"}.
+          {error ? ` The fill record could not be read again: ${error}` : null}
+        </span> : <span
           data-testid="bet-detail-last-updated"
           className={[
             "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[12px] font-mono",
@@ -180,8 +195,8 @@ export default function BetDetailPageClient({ initial }: { initial?: FillSeed })
               aria-hidden="true"
             />
           )}
-          <span>{isSnapshotMode ? `as of ${(data as { as_of?: string } | null)?.as_of?.slice(0, 10) ?? "not stated"}` : fmtAge(ageSec, isStaleOrErr)}</span>
-        </span>
+          <span>{fmtAge(ageSec, isStaleOrErr)}</span>
+        </span>}
       </div>
 
       <ExecutionDetail
@@ -195,7 +210,7 @@ export default function BetDetailPageClient({ initial }: { initial?: FillSeed })
           and decision trail (tier / units / CLV) -- all via the pure adapter.
           UNITS only. No $ field. CLV may be INSUFFICIENT_DATA.
           On failed poll with last-good row, the trail is still visible. */}
-      {!showLoading && row && (
+      {!showLoading && row && !makerFill && (
         <ExecutionTrail
           className="mt-4"
           {...paperRowToExecutionTrail(row)}

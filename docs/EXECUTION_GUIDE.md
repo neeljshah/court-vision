@@ -186,8 +186,8 @@ The intended uses were (none was validated; tracking quality was later measured 
 - ✅ Model training (player_name enables roster matching)
 - ✅ Spatial feature analysis (nearest_opponent, spacing)
 - ✅ Possession simulator (clean shot + possession data)
-- ✅ Analytics dashboard (accurate player tracking)
-- ✅ Betting predictions (high-quality input data)
+- Analytics dashboard (intended; tracking quality was later measured as poor)
+- Prediction inputs (intended; tracking features show no measured lift)
 
 ## Notes
 

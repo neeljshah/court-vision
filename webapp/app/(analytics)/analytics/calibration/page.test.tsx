@@ -56,6 +56,15 @@ describe("/analytics/calibration/ (T2)", () => {
     expect(labels).toEqual([...want.matchAll(new RegExp(VERDICT_WORD.source, "g"))].map((m) => m[1]));
   });
 
+  it("prints no baseline for an unscored market and tells the soccer baselines apart by repair state", () => {
+    render(<CalibrationPage />);
+    const summary = within(screen.getByRole("region", { name: "Calibration summary by market" }));
+    const totals = summary.getAllByRole("row").map((r) => within(r).queryAllByRole("cell").map((c) => c.textContent)).filter((c) => c.length);
+    expect(totals.find((c) => c[0] === "MLB" && c[2] === "Not scored")?.[4]).toBe("Not scored");
+    expect(totals.find((c) => c[0] === "International soccer")?.[4]).toMatch(/^0\.\d{4} \(after repair, \d+ games\)$/);
+    expect(document.querySelector('[data-key="soccer_ingame_vs_kalshi_mid"]')).toHaveTextContent("before repair");
+  });
+
   it("no verdict word appears outside a VerdictLabel or the generated sentence", () => {
     const { container } = render(<CalibrationPage />);
     expect(prose(container)).toMatch(VERDICT_WORD); // the page does print verdicts
@@ -98,6 +107,25 @@ describe("/analytics/calibration/ (T2)", () => {
     const soccer = container.querySelector('tr[data-key="soccer_ingame_vs_kalshi_mid"]')!;
     expect(soccer.querySelector('[data-role="caveat-ref"] a')!.getAttribute("href")).toBe("#soccer-join-note");
     expect(container.querySelector("#soccer-join-note")!.textContent).toContain("Measured before the join-integrity repair; not re-established after it.");
+  });
+
+  it("says which parts compare with a market and whether each pregame sample could tell", () => {
+    const { container } = render(<CalibrationPage />);
+    const guide = screen.getByRole("heading", { name: "Which numbers compare with a market" }).closest("section")!;
+    expect(within(guide).getAllByRole("cell", { name: "Yes" })).toHaveLength(2);
+    expect(within(guide).getAllByRole("cell", { name: "No" })).toHaveLength(2);
+    const sized = (canon.figures as Array<Fig & { gap?: number; mde?: number }>).filter((f) => f.metric === "Brier" && f.mde != null);
+    expect(container.querySelectorAll("[data-power-key]")).toHaveLength(sized.length);
+    for (const f of sized) {
+      const row = container.querySelector(`[data-power-key="${f.key}"]`)!;
+      expect(row).toHaveTextContent(f.mde!.toFixed(4));
+      expect(row).toHaveTextContent(Math.abs(f.gap!) >= f.mde! ? "the gap is resolved" : "cannot tell");
+    }
+    const answer = screen.getByRole("region", { name: "The answer in short" });
+    const worse = canon.figures.filter((f) => f.metric === "Brier" && f.ci95 && f.ci95[0] > 0).length;
+    expect(answer).toHaveTextContent(`No. In ${worse} of`);
+    // the two soccer baselines still come out of the regeneration receipt as published
+    expect(container).toHaveTextContent("scores about 0.1846 on the 51-game in-play row");
   });
 
   it("prints a Limitations block with at least three bullets and no banned copy", () => {

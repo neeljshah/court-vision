@@ -4,8 +4,8 @@
 // to findings/reliability -- same honest conclusion (the market is ahead of
 // us), just shown pregame and in-game instead of one snapshot. Server
 // component, static export, no client JS -- reads the two staged exhibits via
-// the shared loadArtifact() reader and renders every number verbatim, never
-// recomputed, never re-rounded.
+// the shared loadArtifact() reader and renders the numbers verbatim, except the
+// share moved by one hour before, which is 1 minus the measured final-hour share.
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -47,6 +47,12 @@ function sportLabel(sport: string): string {
   return SPORT_LABEL[sport] || sport.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+/** Soccer keys are five-minute groups, the last one open-ended; MLB keys are innings. */
+function checkpointLabel(sport: string, key: string): string {
+  if (sport !== "soccer_intl") return key;
+  return key === "90" ? "90+" : `${key}-${Number(key) + 4}`;
+}
+
 const h1: CSSProperties = { fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(2rem,4vw,2.75rem)", lineHeight: 1.08, letterSpacing: "-.015em", color: "var(--ink)", marginTop: 8 };
 const lede: CSSProperties = { fontSize: 18, lineHeight: 1.6, color: "var(--ink-2)", maxWidth: 720, marginTop: 16 };
 const sectionH: CSSProperties = { ...lede, fontSize: 21, fontWeight: 600, color: "var(--ink)", marginTop: 40, maxWidth: 760 };
@@ -83,6 +89,7 @@ export default function ForecastLifePage() {
   const winEnd = ends.reduce((a, b) => (b > a ? b : a));
   const winDays = Math.round((Date.parse(winEnd) - Date.parse(winStart)) / 86400000) + 1;
 
+  const marketBrier = (sport: string, key: string) => checkpoints[sport]?.[key]?.market_brier ?? "not published";
   const inGameSports = ["mlb", "soccer_intl"].filter((s) => checkpoints[s]);
 
   return (
@@ -109,9 +116,9 @@ export default function ForecastLifePage() {
             <tr>
               <th scope="col" style={th}>Sport</th>
               <th scope="col" style={th}>Half-life (h)</th>
-              <th scope="col" style={th}>Frac. by 6h</th>
-              <th scope="col" style={th}>by 3h</th>
-              <th scope="col" style={th}>by 1h</th>
+              <th scope="col" style={th}>Estimated by 6h</th>
+              <th scope="col" style={th}>Estimated by 3h</th>
+              <th scope="col" style={th}>By 1h</th>
               <th scope="col" style={th}>Final-hour share</th>
               <th scope="col" style={th}>Move-pairs</th>
             </tr>
@@ -123,7 +130,7 @@ export default function ForecastLifePage() {
                 <td style={td} className="mono">{r.half_life_label}</td>
                 <td style={td} className="mono">{r.cumulative_fraction_by_boundary_h["6.0"]}</td>
                 <td style={td} className="mono">{r.cumulative_fraction_by_boundary_h["3.0"]}</td>
-                <td style={td} className="mono">{r.cumulative_fraction_by_boundary_h["1.0"]}</td>
+                <td style={td} className="mono">{(1 - r.final_hour_movement_share).toFixed(4)}</td>
                 <td style={td} className="mono">{r.final_hour_movement_share}</td>
                 <td style={td} className="mono">{r.n_move_pairs.toLocaleString()}</td>
               </tr>
@@ -131,12 +138,12 @@ export default function ForecastLifePage() {
           </tbody>
         </table></FindingTableRegion>
       <p style={{ ...standfirst, fontStyle: "normal", fontSize: 13, color: "var(--ink-3)" }}>
-        Fractions are cumulative share of total absolute line motion completed by that many hours before tip (0..1, not a percent).
+        Fractions are cumulative share of total absolute line motion completed by that many hours before the start (0..1, not a percent). Earlier shares use rounded bucket averages.
       </p>
 
       <p style={sectionH}>During the game: how the Brier score changes</p>
       <p style={headlineBox}>
-        In MLB the market&apos;s Brier score falls from 0.2382 in the 1st inning to 0.0610 in the 9th. In international soccer (27 games) it is higher late than early: 0.1177 at kickoff, 0.2640 at minute 85. In both sports it stays BELOW the
+        In MLB the market&apos;s Brier score falls from {marketBrier("mlb", "1")} in the 1st inning to {marketBrier("mlb", "9")} in the 9th. In international soccer (27 games) it is higher late than early: {marketBrier("soccer_intl", "0")} in minutes 0-4 and {marketBrier("soccer_intl", "85")} in minutes 85-89. In both sports it stays BELOW the
         model&apos;s the whole way -- market_minus_model_brier is negative at every checkpoint shown here. The market
         is ahead of us throughout the game, not just at the opening line. See{" "}
         <Link href="/analytics/findings/reliability" style={{ color: "var(--accent)", fontWeight: 600 }}>
@@ -160,8 +167,8 @@ export default function ForecastLifePage() {
             <table className="tnum" style={{ borderCollapse: "collapse", width: "100%", minWidth: 560 }}>
               <thead>
                 <tr>
-                  <th scope="col" style={th}>Checkpoint</th>
-                  <th scope="col" style={th}>n</th>
+                  <th scope="col" style={th}>{sport === "soccer_intl" ? "Minutes" : "Inning"}</th>
+                  <th scope="col" style={th}>Rows</th>
                   <th scope="col" style={th}>Market Brier</th>
                   <th scope="col" style={th}>Model Brier</th>
                   <th scope="col" style={th}>Naive Brier</th>
@@ -171,7 +178,7 @@ export default function ForecastLifePage() {
               <tbody>
                 {Object.entries(checkpoints[sport]).map(([key, c]) => (
                   <tr key={key}>
-                    <th scope="row" style={{ ...td, fontWeight: 600 }} className="mono">{key}</th>
+                    <th scope="row" style={{ ...td, fontWeight: 600 }} className="mono">{checkpointLabel(sport, key)}</th>
                     <td style={td} className="mono">{c.n.toLocaleString()}</td>
                     <td style={td} className="mono">{c.market_brier}</td>
                     <td style={td} className="mono">{c.model_brier}</td>

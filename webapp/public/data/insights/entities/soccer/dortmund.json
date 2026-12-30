@@ -4,11 +4,11 @@
  "display_name": "Dortmund",
  "one_liner": "Dortmund averaged 2.4 points per game at home over its last 10 against 1.8 on the road, scoring 1.9 goals a game overall.",
  "three_things": [
-  "The home/away split is real but not extreme: 2.4 vs 1.8 points per game.",
-  "gf_l10 1.9 against ga_l10 1.2 for a +0.7 difference.",
-  "Clean sheets are the weak point at 0.3 in the window."
+  "2.4 points per game at home, 1.8 away.",
+  "1.9 goals scored per game against 1.2 conceded, a +0.7 difference.",
+  "Clean sheets in 0.3 of the last 10 matches."
  ],
- "context_note": "Descriptive trailing-10 and season rates as of the corpus end -- not a prediction and not a causal claim. Ten-match windows are small: one hot or cold stretch moves ppg_l10, gd_l10, and the clean-sheet rates substantially. Home and away splits each use their own 10 prior matches, so they can reach back further than the overall window. Nothing here adjusts for roster, injuries, competition, or fixture strength.",
+ "context_note": "Descriptive trailing-10 and season rates as of the corpus end -- not a prediction and not a causal claim. Ten-match windows are small: one hot or cold stretch moves points per game, goal difference and the clean-sheet rates substantially. Home and away splits each use their own 10 prior matches, so they can reach back further than the overall window. Nothing here adjusts for roster, injuries, competition, or fixture strength.",
  "cited": [
   {
    "path": "webapp/public/data/showcase/atlas_soccer_manifest.json",

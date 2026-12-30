@@ -28,7 +28,7 @@
       "alt_phrasings": ["Giannis strengths and weaknesses", "Is Giannis a good shooter?", "Tell me about Giannis Antetokounmpo"],
       "a": {
         "status": "ok",
-        "answer": "Giannis posts 32.0 points and 12.1 rebounds per 36 minutes on 60.9 percent shooting -- elite efficiency that mostly reflects a rim-heavy shot diet. The clear weak spots are outside and at the line: 27.4 percent from three and 64.0 percent on free throws. The high field-goal rate is about where the shots come from, not touch from range.",
+        "answer": "Giannis posts 32.0 points and 12.1 rebounds per 36 minutes on 60.9 percent shooting. His lowest rates are outside and at the line: 27.4 percent from three and 64.0 percent on free throws. The data here do not report where his shots come from, so the field-goal rate cannot be split by location.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/giannis_antetokounmpo.json",
         "as_of": "2026-04-12"
       },
@@ -50,7 +50,7 @@
       "alt_phrasings": ["Tell me about Luka Doncic", "Luka stat line", "How much does Luka do on the floor?"],
       "a": {
         "status": "ok",
-        "answer": "Luka produces 31.9 points, 8.6 assists, and 8.4 rebounds per 36 minutes -- a heavy scoring-plus-playmaking load, with the rebounding rate high for a lead guard. Efficiency is solid but not elite at 47.4 percent from the field and 37.3 percent from three. The numbers are per-36 rates over three seasons and say nothing about usage or shot quality.",
+        "answer": "Luka produces 31.9 points, 8.6 assists, and 8.4 rebounds per 36 minutes -- a heavy scoring-plus-playmaking load, with the rebounding rate high for a lead guard. He shoots 47.4 percent from the field and 37.3 percent from three. The numbers are per-36 rates over three seasons and say nothing about usage or shot quality.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/luka_doncic.json",
         "as_of": "2026-04-12"
       },
@@ -61,7 +61,7 @@
       "alt_phrasings": ["SGA stat line", "Tell me about Shai Gilgeous-Alexander", "Is SGA an efficient scorer?"],
       "a": {
         "status": "ok",
-        "answer": "SGA scores 33.3 points per 36 minutes on unusually clean guard efficiency -- 53.5 percent from the field and 88.4 percent from the line -- across 218 games, among the highest game counts in this pack. High field-goal percentage for a guard often reflects a mid-range and rim-heavy diet, which the raw rate does not separate. It is a per-36 rate over three seasons, not opponent-adjusted.",
+        "answer": "SGA scores 33.3 points per 36 minutes on unusually clean guard efficiency -- 53.5 percent from the field and 88.4 percent from the line -- across 218 games, among the highest game counts in this pack. The data here do not report where his shots come from, so the raw rate cannot be split by location. It is a per-36 rate over three seasons, not opponent-adjusted.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/shai_gilgeous_alexander.json",
         "as_of": "2026-04-12"
       },
@@ -72,7 +72,7 @@
       "alt_phrasings": ["Curry shooting numbers", "Tell me about Stephen Curry", "How good a shooter is Curry?"],
       "a": {
         "status": "ok",
-        "answer": "The shooting is the whole story: 40.0 percent from three and 92.7 percent at the free-throw line, alongside 28.9 points per 36 minutes over 187 games. His overall field-goal mark is a comparatively modest 45.3 percent, which is consistent with a high three-point diet rather than worse touch. Field-goal percentage here is unadjusted for shot location.",
+        "answer": "The shooting is the whole story: 40.0 percent from three and 92.7 percent at the free-throw line, alongside 28.9 points per 36 minutes over 187 games. His overall field-goal mark is a comparatively modest 45.3 percent. That rate counts threes and twos alike, and it is unadjusted for shot location.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/stephen_curry.json",
         "as_of": "2026-04-12"
       },
@@ -83,7 +83,7 @@
       "alt_phrasings": ["Durant shooting splits", "Tell me about Kevin Durant", "Is KD still efficient?"],
       "a": {
         "status": "ok",
-        "answer": "Durant's line reads 52.3 / 41.8 / 85.8 from the field, three, and the line -- rare efficiency across all three zones -- while scoring 26.0 points per 36 minutes over 215 games. Playmaking is secondary at 4.6 assists per 36, in line with a score-first role. A rate says nothing about usage or the quality of the shots taken.",
+        "answer": "Durant's line reads 52.3 / 41.8 / 85.8 from the field, three, and the line while scoring 26.0 points per 36 minutes over 215 games. Playmaking is secondary at 4.6 assists per 36, in line with a score-first role. A rate says nothing about usage or the quality of the shots taken.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/kevin_durant.json",
         "as_of": "2026-04-12"
       },
@@ -127,7 +127,7 @@
       "alt_phrasings": ["Tell me about Joel Embiid", "Embiid availability", "Is Embiid durable?"],
       "a": {
         "status": "ok",
-        "answer": "When on the floor Embiid is dominant -- 33.3 points and 10.3 rebounds per 36 minutes, plus a guard-like 87.4 percent from the line for a center. The headline caveat is availability: just 93 games and 2,977.5 minutes over three seasons, a smaller sample than most stars here. Per-36 rates do not reflect that missed availability.",
+        "answer": "Embiid averages 33.3 points and 10.3 rebounds per 36 minutes, and shoots 87.4 percent from the line. The headline caveat is availability: just 93 games and 2,977.5 minutes over three seasons, a smaller sample than most stars here. Per-36 rates do not reflect that missed availability.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/joel_embiid.json",
         "as_of": "2026-04-12"
       },
@@ -149,7 +149,7 @@
       "alt_phrasings": ["Tell me about James Harden", "Does Harden pass or score more?", "Harden scoring vs playmaking"],
       "a": {
         "status": "ok",
-        "answer": "Harden averaged 8.7 assists and 21.7 points per 36 minutes over 219 games in the seasons covered. His 42.4 percent field-goal mark reflects a heavy three-point and drawn-foul diet the raw rate does not separate, and he stays reliable at the line at 87.7 percent.",
+        "answer": "Harden averaged 8.7 assists and 21.7 points per 36 minutes over 219 games in the seasons covered. He shot 42.4 percent from the field, threes included, and 87.7 percent at the line. The data here do not report how many threes or free throws he took.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/james_harden.json",
         "as_of": "2026-04-12"
       },
@@ -160,7 +160,7 @@
       "alt_phrasings": ["Tell me about Kawhi Leonard", "Kawhi shooting line", "How efficient is Kawhi?"],
       "a": {
         "status": "ok",
-        "answer": "Kawhi's shooting line is 51.1 / 40.4 / 87.9 from the field, three, and the line -- efficient in every zone -- while scoring 27.1 points per 36 minutes over 164 games. His assist rate is low at 3.8 per 36, a scorer more than a distributor. Shooting percentages are unadjusted for shot difficulty.",
+        "answer": "Kawhi's shooting line is 51.1 / 40.4 / 87.9 from the field, three, and the line while scoring 27.1 points per 36 minutes over 164 games. His assist rate is low at 3.8 per 36, a scorer more than a distributor. Shooting percentages are unadjusted for shot difficulty.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/kawhi_leonard.json",
         "as_of": "2026-04-12"
       },
@@ -171,7 +171,7 @@
       "alt_phrasings": ["Tell me about Anthony Edwards", "Ant Edwards shooting", "Is Anthony Edwards durable?"],
       "a": {
         "status": "ok",
-        "answer": "Edwards logs 27.7 points per 36 minutes with real range at 38.6 percent from three, and he is durable -- 217 games and 7,730.4 minutes in the window, backed by an 82.4 percent free-throw mark. Minutes and games speak to availability, not to how efficiently those minutes were used. All figures are per-36 rates over three seasons.",
+        "answer": "Edwards logs 27.7 points per 36 minutes with real range at 38.6 percent from three. He appeared in 217 games and 7,730.4 minutes in the window, and made 82.4 percent of his free throws. Games and minutes count past appearances; they do not measure durability. All figures are per-36 rates over three seasons.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/anthony_edwards.json",
         "as_of": "2026-04-12"
       },
@@ -182,7 +182,7 @@
       "alt_phrasings": ["Tell me about Anthony Davis", "AD two-way profile", "Is Anthony Davis a floor spacer?"],
       "a": {
         "status": "ok",
-        "answer": "Davis posts a true two-way big line -- 25.4 points and 12.7 rebounds per 36 minutes on strong 53.5 percent interior shooting. The floor-spacing is limited, with a 27.6 percent three-point mark that reflects a low-volume, interior-focused shot profile. These are per-36 rates over three seasons, unadjusted for role or opponent.",
+        "answer": "Davis posts a true two-way big line -- 25.4 points and 12.7 rebounds per 36 minutes on 53.5 percent shooting from the field and 27.6 percent from three. The data here do not report shot locations or how many threes he took. These are per-36 rates over three seasons, unadjusted for role or opponent.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/anthony_davis.json",
         "as_of": "2026-04-12"
       },
@@ -193,7 +193,7 @@
       "alt_phrasings": ["Tell me about Zion Williamson", "Zion interior scoring", "Zion free throw problem"],
       "a": {
         "status": "ok",
-        "answer": "Zion's interior scoring is elite -- 26.9 points per 36 minutes on 58.0 percent from the field -- but the free-throw line is a clear weak point at 69.6 percent, and his 28.6 percent three-point mark shows the range is limited. He appears in 157 games across the three-season window. The high field-goal rate reflects a rim-heavy shot diet.",
+        "answer": "Zion averages 26.9 points per 36 minutes on 58.0 percent from the field. His lower rates are 69.6 percent at the free-throw line and 28.6 percent from three. He appears in 157 games across the three-season window. The data here do not report where his shots come from, so no claim is made about scoring near the rim.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/zion_williamson.json",
         "as_of": "2026-04-12"
       },
@@ -204,7 +204,7 @@
       "alt_phrasings": ["Tell me about Jimmy Butler", "Jimmy Butler efficiency", "How does Butler score?"],
       "a": {
         "status": "ok",
-        "answer": "Butler's scoring is efficient rather than high-volume: 21.5 points per 36 minutes on 50.6 percent shooting, plus 6.0 rebounds and 5.7 assists per 36 across 152 games and an 85.5 percent free-throw mark. A lower per-36 scoring rate reflects role and shot volume, not necessarily lower impact.",
+        "answer": "Butler's scoring is efficient rather than high-volume: 21.5 points per 36 minutes on 50.6 percent shooting, plus 6.0 rebounds and 5.7 assists per 36 across 152 games and an 85.5 percent free-throw mark. The rate does not measure impact, and the data here do not say why it is not higher.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/jimmy_butler_iii.json",
         "as_of": "2026-04-12"
       },
@@ -215,7 +215,7 @@
       "alt_phrasings": ["Tell me about Kyrie Irving", "Kyrie shooting numbers", "Is Kyrie an efficient guard?"],
       "a": {
         "status": "ok",
-        "answer": "Kyrie's efficiency is guard-elite: 40.6 percent from three and 91.0 percent at the free-throw line, on a 25.6-points-per-36 rate and 48.6 percent overall shooting. His window here spans two seasons and 108 games, a smaller sample than the three-season stars. Numbers are per-36 rates, unadjusted for shot difficulty.",
+        "answer": "Kyrie shoots 40.6 percent from three and 91.0 percent at the free-throw line, on a 25.6-points-per-36 rate and 48.6 percent overall shooting. His window here spans two seasons and 108 games, a smaller sample than the three-season stars. Numbers are per-36 rates, unadjusted for shot difficulty.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/kyrie_irving.json",
         "as_of": "2026-04-12"
       },
@@ -226,7 +226,7 @@
       "alt_phrasings": ["Tell me about Damian Lillard", "Dame free throw percentage", "Lillard scoring and playmaking"],
       "a": {
         "status": "ok",
-        "answer": "Lillard's 92.1 percent free-throw mark is among the best in this pack of stars, and he blends scoring and playmaking at 24.8 points and 7.1 assists per 36 minutes. His overall 43.5 percent field-goal rate is consistent with a deep-range, high-volume shot diet. The two-season window is a smaller sample than most.",
+        "answer": "Lillard's 92.1 percent free-throw mark is among the best in this pack of stars, and he blends scoring and playmaking at 24.8 points and 7.1 assists per 36 minutes. His overall field-goal rate is 43.5 percent, threes included; the data here do not report shot locations. The two-season window is a smaller sample than most.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/damian_lillard.json",
         "as_of": "2026-04-12"
       },
@@ -237,7 +237,7 @@
       "alt_phrasings": ["Tell me about Devin Booker", "Booker assists", "Booker free throw shooting"],
       "a": {
         "status": "ok",
-        "answer": "Booker is a scorer who also runs offense: 26.5 points and 6.8 assists per 36 minutes, and he is excellent at the line at 88.4 percent. Durability is a plus with 207 games and 7,387.8 minutes in the window, while his 34.1 percent three-point efficiency is unadjusted for shot mix.",
+        "answer": "Booker is a scorer who also runs offense: 26.5 points and 6.8 assists per 36 minutes, and he is excellent at the line at 88.4 percent. He played 207 games and 7,387.8 minutes in the window, and his 34.1 percent three-point efficiency is unadjusted for shot mix.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/devin_booker.json",
         "as_of": "2026-04-12"
       },
@@ -248,7 +248,7 @@
       "alt_phrasings": ["Tell me about Jayson Tatum", "Tatum rebounding and scoring", "Is Tatum a good three-point shooter?"],
       "a": {
         "status": "ok",
-        "answer": "Tatum is a wing scorer who also rebounds -- 26.5 points and 8.6 rebounds per 36 minutes over 162 games -- and he gets to the line and converts at 82.4 percent. His three-point efficiency is average at 35.5 percent, a volume-over-touch profile from deep. Numbers are per-36 rates unadjusted for shot difficulty.",
+        "answer": "Tatum is a wing scorer who also rebounds -- 26.5 points and 8.6 rebounds per 36 minutes over 162 games -- and he makes 82.4 percent of his free throws. He shoots 35.5 percent from three. The data here do not report how many of either he took. Numbers are per-36 rates unadjusted for shot difficulty.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/jayson_tatum.json",
         "as_of": "2026-04-12"
       },
@@ -513,7 +513,7 @@
       "alt_phrasings": ["Is the win-prob model calibrated late in games?", "How well does it read game state?", "Late lead win probability accuracy"],
       "a": {
         "status": "ok",
-        "answer": "In the bulk of regulation states it tracks reality closely: when the home team leads by 1 to 5 points with 24-36 minutes left, the model's mean home win probability is 0.6204 across 898 games and the home team actually won 62.03 percent of the time. The match is not that close everywhere: when the home team trails by 1 to 5 in the same time band, the model says 0.4113 and the home team won 47.9 percent. The largest exception is overtime -- with a 1-5 home lead in OT the model says 0.7113 while the home team actually won 98.3 percent and the market priced 97.6 percent, so the market is closer there. That cell averages 78.9 ticks per game, against 4.5 for tied overtime, and appears to be dominated by rows recorded after the game ended and held at the final score, so the gap is not a finding about late leads. This is a calibration exhibit.",
+        "answer": "In the bulk of regulation states it tracks reality closely: with a 1 to 5 point home lead and 24-36 minutes left, 62.03 percent of 10,533 observations came from games the home team won, and the model averaged 62.04 percent. Those observations span 898 games, and games sampled more often carry more weight, so these are shares of observations, not of games. The match is not that close everywhere: when the home team trails by 1 to 5 in the same time band, the model averaged 41.13 percent and 47.9 percent of observations came from home wins. The largest exception is overtime -- with a 1-5 home lead in OT the model averaged 71.13 percent, while 98.3 percent of observations came from home wins and the market averaged 97.6 percent, so the market is closer there. That cell averages 78.9 ticks per game, against 4.5 for tied overtime, and appears to be dominated by rows recorded after the game ended and held at the final score, so the gap is not a finding about late leads. This is a calibration exhibit.",
         "source_artifact": "webapp/public/data/insights/comeback_atlas.json",
         "as_of": "2026-09-17"
       },
@@ -590,7 +590,7 @@
       "alt_phrasings": ["Is Giannis a good shooter because of 60 percent FG?", "What does Giannis's 60.9 percent really mean?", "Giannis shooting vs finishing"],
       "a": {
         "status": "ok",
-        "answer": "Not in the way it sounds -- his 60.9 percent from the field largely reflects a rim-heavy shot diet, not touch from range. The range and line numbers tell the other half: 27.4 percent from three and 64.0 percent on free throws. So the elite field-goal rate is about where the shots come from, which the raw percentage does not separate from shooting skill.",
+        "answer": "This data cannot say. He makes 60.9 percent from the field, but only 27.4 percent from three and 64.0 percent on free throws. The raw field-goal percentage mixes shots from every distance, and the data here do not report shot locations, so it cannot be read as shooting skill.",
         "source_artifact": "webapp/public/data/insights/entities/nba_players/giannis_antetokounmpo.json",
         "as_of": "2026-04-12"
       },
@@ -645,7 +645,7 @@
       "alt_phrasings": ["What is the data coverage for player metrics?", "How big is the box-score sample?", "How many rows feed the player analytics?"],
       "a": {
         "status": "ok",
-        "answer": "The box-score layer covers 77,744 player-game rows spanning 807 unique players and 3,611 games, with full box scores at zero percent missing. That coverage supports box-only value, per-36 rates, and unadjusted on/off, but it is the reason branded impact metrics are declined -- the raw inputs for RAPM or continuous tracking are not present. Coverage means input-column completeness, not a claim about any adjusted metric.",
+        "answer": "The box-score layer covers 77,744 player-game rows with 807 distinct player IDs and 3,611 games, with full box scores at zero percent missing. Some players appear under two spellings with two IDs, so 807 is not a count of people. That coverage supports box-only value, per-36 rates, and unadjusted on/off, but it is the reason branded impact metrics are declined -- the raw inputs for RAPM or continuous tracking are not present. Coverage means input-column completeness, not a claim about any adjusted metric.",
         "source_artifact": "webapp/public/data/insights/player_metric_landscape.json",
         "as_of": "not stamped in artifact"
       },

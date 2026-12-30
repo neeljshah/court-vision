@@ -6,11 +6,15 @@ const require = createRequire(import.meta.url);
 
 const DESTINATIONS = [
   ["Home", "/"],
+  ["Football tracking", "/soccer-tracking/"],
+  ["Calibration", "/analytics/calibration"],
   ["Games", "/games"],
   ["Desk", "/desk"],
   ["Paper record", "/paper-trading"],
   ["Desk health", "/desk/health"],
   ["How it works", "/how-it-works"],
+  ["Evidence", "/evidence"],
+  ["Retraction record", "/evidence/retractions"],
 ] as const;
 
 beforeEach(() => {
@@ -42,11 +46,13 @@ describe("OnboardingOverlay page guide", () => {
   it.each([
     ["snapshot", "/court-vision"],
     ["root", ""],
-  ])("uses the six correct %s deployment links", async (_mode, basePath) => {
+  ])("uses the correct %s deployment links", async (_mode, basePath) => {
     const links = await renderGuide(basePath);
     expect(links).toHaveLength(DESTINATIONS.length);
     DESTINATIONS.forEach(([label, destination], index) => {
       expect(links[index].textContent).toContain(label);
+      // A static page outside the router: a plain <a>, prefixed by NEXT_PUBLIC_BASE_PATH (unset here).
+      if (label === "Football tracking") return expect(links[index]).toHaveAttribute("href", destination);
       expect(links[index]).toHaveAttribute(
         "href",
         `${basePath}${destination}`.replace(/\/$/, "") || "/",

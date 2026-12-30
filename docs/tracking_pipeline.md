@@ -11,7 +11,7 @@
 ## Honest framing
 
 This pipeline outputs court coordinates, identities, and events from broadcast
-video at **~$0.10-0.13 per full game** on one consumer GPU (an earlier estimate, not re-measured). The downstream spatial
+video on one consumer GPU, at an estimated ~$0.48 per game in compute (about 6 hours at $0.08 an hour; not re-measured; [CV_TRACKING](CV_TRACKING.md)). The downstream spatial
 features it produces are wired into the prop models but carry **SHAP importance
 ~ 0.0** in production — real plumbing, not a demonstrated predictive edge. Position
 accuracy is **not** benchmarked against ground truth (no MOTA/IDF1); the active

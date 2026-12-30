@@ -7,6 +7,10 @@ import { join } from "node:path";
 import { render, screen, cleanup, within } from "@testing-library/react";
 import DeskRecordPage from "../page";
 import DeskHealthPage from "../health/page";
+import DeskExecutionPage from "../execution/page";
+import DeskIngamePage from "../ingame/page";
+import DeskModelsPage from "../model-cards/page";
+import { loadPaperLedger } from "@/components/desk/paperLedger.server";
 import { loadDesk } from "@/lib/desk.server";
 import { receiptHref } from "@/components/desk/deskExtras.server";
 
@@ -109,6 +113,40 @@ describe("/desk/health", () => {
     expect(screen.getByTestId("check-all-count").textContent).toMatch(/\d+ of \d+ module self-checks PASS/);
     expect(screen.getByTestId("open-issues").textContent).toMatch(/\d+ open of \d+ issues/);
     commonRails();
+  });
+});
+
+describe("plain words on every desk page", () => {
+  it.each([["record", DeskRecordPage], ["health", DeskHealthPage], ["execution", DeskExecutionPage],
+    ["ingame", DeskIngamePage], ["models", DeskModelsPage]] as const)("%s says what it is right under its h1", (_n, Page) => {
+    render(<Page />);
+    const h1 = screen.getByRole("heading", { level: 1 });
+    expect(h1.nextElementSibling).toBe(screen.getByTestId("desk-plain"));
+    expect(document.body.textContent).toMatch(/PAPER ONLY/);
+  });
+
+  it("the summary counts every night of the published ledger and gives no verdict", () => {
+    const ledger = loadPaperLedger()!;
+    render(<DeskRecordPage />);
+    const text = screen.getByTestId("paper-summary").textContent ?? "";
+    expect(text).toContain(`${ledger.length}, from ${ledger[0].date} to ${ledger[ledger.length - 1].date}`);
+    expect(text).toContain(`Simulated fills${ledger.reduce((a, n) => a + n.fills, 0)} `);
+    expect(text).toMatch(/not enough to judge \(INSUFFICIENT\): a verdict needs 30 games/);
+  });
+
+  it("a missing recorder receipt names the night and links the newest published one", () => {
+    render(<DeskIngamePage />);
+    const note = screen.getByTestId("recorder-missing");
+    expect(note.textContent).toContain(`left no receipt for ${loadDesk()!.date}`);
+    expect(within(note).getByRole("link").getAttribute("href")).toMatch(/live_shadow\/\d{4}-\d{2}-\d{2}\.json$/);
+  });
+
+  it("model cards put words beside each verdict code and say when a sport has no score", () => {
+    render(<DeskModelsPage />);
+    const text = document.body.textContent ?? "";
+    expect(text).toMatch(/TRAILS_CLOSE \(the model scored worse than the closing price\)/);
+    expect(text).toMatch(/MATCHES_CLOSE \(cannot tell: the interval includes zero\)/);
+    expect(screen.getAllByTestId("no-figure").length).toBeGreaterThan(0);
   });
 });
 

@@ -1,5 +1,12 @@
 # webapp -- the CourtVision site and the local dashboard UI (:3000)
 
+**Open the site:** [home](https://neeljshah.github.io/court-vision/) -
+[football tracking](https://neeljshah.github.io/court-vision/soccer-tracking/)
+([sample coordinates](public/soccer-tracking/sample_output.csv), [limits](../docs/FOOTBALL_TRACKING.md)) -
+[tracking by sport](https://neeljshah.github.io/court-vision/tracking/) -
+[forecast calibration](https://neeljshah.github.io/court-vision/analytics/calibration/)
+([data check](scripts/verify-public-json.mjs))
+
 This Next.js app has two builds. The **public site**
 (https://neeljshah.github.io/court-vision/) is a static export of committed
 snapshot data, built with `NEXT_PUBLIC_DATA_MODE=snapshot` by

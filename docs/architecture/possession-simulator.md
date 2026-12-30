@@ -8,7 +8,7 @@
 
 ## Concept
 
-The possession simulator is the reason this system generates probability distributions rather than point estimates. Every other retail tool predicts a number. This generates a full distribution over each player's statistical output.
+The possession simulator is the reason this system generates probability distributions rather than point estimates. It generates a full distribution over each player's statistical output.
 
 Given the lineup on the floor, the score, the time remaining, and the spatial/context features for this game, the simulator runs a batch of possession sequences (`n_sims` -- default 1,000 on the reference CPU engine `basketball_sim.py`, 10,000 on the GPU engine `fast_sim.py`) and produces: `P(stat > X)` for every player, every stat, at any threshold X.
 
@@ -285,7 +285,7 @@ def evaluate_sgp(legs: list[BetLeg], n_paths=10_000) -> float:
     return hits / n_paths
 ```
 
-The joint probability naturally captures game-level correlation (all legs that depend on pace, opponent defense, game script fire or miss together). Compare to the book's SGP price (multiply individual leg probabilities x formulaic discount). When yours is higher: +EV SGP. (Edge 20 in the internal edge-taxonomy corpus, local-only.)
+The joint probability naturally captures game-level correlation (all legs that depend on pace, opponent defense, game script fire or miss together). Compare to the book's SGP price (multiply individual leg probabilities x formulaic discount). When yours is higher, the two prices disagree; no real parlay prices have been captured, so nothing is claimed. (Edge 20 in the internal edge-taxonomy corpus, local-only.)
 
 ### How the joint matrix is built (it isn't a matrix -- it's the samples)
 
@@ -319,8 +319,8 @@ the independence product of the same marginals:
 for any leg list, so the direction of the error in an independence assumption is explicit. **Honest scope:** the joint
 *structure* is validated -- `validate_joint_calibration` grades the sim-joint vs the
 realized joint outcome on historical games at the sim's own median lines (each leg
-~50/50, isolating the joint), and the sim-joint model beats the independence model on
-Brier when correlation matters. **No SGP ROI is claimed**: the repo has no real
+~50/50, isolating the joint), and compares the sim-joint with the independence model on
+Brier; those scores are not published here. **No SGP ROI is claimed**: the repo has no real
 same-game-parlay price capture to grade against. See
 [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).
 

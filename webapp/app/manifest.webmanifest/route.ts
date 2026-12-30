@@ -7,10 +7,10 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export function GET() {
   const manifest: MetadataRoute.Manifest = {
-    name: "CourtVision Board",
-    short_name: "CV Board",
-    description: "Calibrated sports forecasts vs book prices. Paper intent logging only.",
-    start_url: `${BASE_PATH}/games/`,
+    name: "CourtVision",
+    short_name: "CourtVision",
+    description: "Explore football tracking, archived sports forecasts and the checks behind them.",
+    start_url: `${BASE_PATH}/`,
     scope: `${BASE_PATH}/`,
     display: "standalone",
     background_color: "#0C0F15",

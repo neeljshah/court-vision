@@ -69,7 +69,7 @@ export function ValidationDiscipline() {
   return (
     <section aria-label="validation discipline">
     <Panel>
-      <PanelHead title="validation discipline -- why most signals honestly reject" />
+      <PanelHead title="eight checks, and why most signals are rejected" />
       <div className="flex flex-col gap-3 p-4">
         <p className="text-xs leading-relaxed text-muted-foreground">
           Markets are efficient, so most candidate signals carry no real information once

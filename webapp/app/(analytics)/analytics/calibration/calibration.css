@@ -26,7 +26,7 @@
 .cr-legend .cr-diagonal { width: 18px; height: 0; border-radius: 0; border-top: 1px dashed var(--rule-strong); }
 .cr-legend .cr-hollow { border: 2px solid var(--ink-3); background: var(--paper-raised); }
 .cr-chart-wrap { overflow-x: auto; }
-.cr-chart-wrap svg { display: block; min-width: 570px; width: 100%; color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; }
+.cr-chart-wrap svg { display: block; min-width: 570px; width: 100%; max-width: 640px; color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; }
 .cr-worked-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
 .cr-worked-example { padding: 16px; border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper-tint); }.cr-worked-label { color: var(--ink-3); font: 700 10px var(--font-mono); letter-spacing: .07em; text-transform: uppercase; }.cr-worked-example h3 { margin-top: 5px; color: var(--ink); font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; }.cr-worked-example p:not(.cr-worked-label) { margin-top: 8px; color: var(--ink-2); font-size: 13px; line-height: 1.55; }.cr-worked-example dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 16px; margin-top: 13px; }.cr-worked-example dt { color: var(--ink-3); font-size: 10px; text-transform: uppercase; }.cr-worked-example dd { margin-top: 2px; color: var(--ink); font: 700 12px var(--font-mono); }
 .cr-grid { stroke: var(--rule); stroke-width: 1; }
@@ -51,6 +51,31 @@
 .calibration-table td { border-top: 1px solid var(--rule); padding: 12px 14px; vertical-align: top; }
 .calibration-table td:not(:first-child) { font-family: var(--font-mono); }
 .calibration-table td:last-child { font-family: var(--font-sans); color: var(--ink-2); }
+/* Verdict table: eleven columns fit the 1072px content box, so gap and verdict are never cut. Below
+   that each row becomes a block of labelled cells instead of a sideways scroll. */
+.calibration-table caption { padding: 10px 14px; text-align: left; }
+.cal-verdicts { min-width: 0; font-size: 12px; }
+.cal-verdicts th { padding: 12px 8px; vertical-align: bottom; white-space: normal; }
+.cal-verdicts td { padding: 12px 8px; }
+.cal-verdicts th:first-child, .cal-verdicts td:first-child { padding-left: 14px; }
+.cal-nowrap { white-space: nowrap; }
+.cal-verdicts ~ p { padding: 0 14px 10px; }
+@media (max-width: 1139px) {
+  .cal-verdicts, .cal-verdicts caption, .cal-verdicts tbody { display: block; }
+  .cal-verdicts thead { display: none; }
+  .cal-verdicts tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px 12px; padding: 14px; border-top: 1px solid var(--rule); }
+  .cal-verdicts td, .cal-verdicts td:first-child { padding: 0; border-top: 0; }
+  .cal-verdicts td::before { content: attr(data-label); display: block; color: var(--ink-3); font: 700 10px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; }
+}
+/* Edge shadow on a table that still scrolls sideways (same recipe as globals.css). */
+.calibration-table-wrap, .cr-table-wrap {
+  background:
+    linear-gradient(to right, var(--paper-raised), transparent) left / 36px 100% no-repeat local,
+    linear-gradient(to left, var(--paper-raised), transparent) right / 36px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--rule-strong), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--rule-strong), transparent) right / 14px 100% no-repeat scroll,
+    var(--paper-raised);
+}
 .calibration-note { max-width: 790px; margin-top: 16px !important; padding-left: 14px; border-left: 2px solid var(--signal); }
 .calibration-receipt { margin-top: 22px; }
 @media (max-width: 680px) { .calibration-page { padding: 34px 16px 48px; } .cr-shell { margin-left: -2px; margin-right: -2px; padding: 17px; } .cr-controls { align-items: stretch; flex-direction: column; } .cr-controls select, .cr-toggle, .cr-toggle button { min-height: 44px; } .cr-toggle { width: fit-content; } .cr-worked-examples { grid-template-columns: 1fr; }.calibration-title { font-size: 2.35rem; } }

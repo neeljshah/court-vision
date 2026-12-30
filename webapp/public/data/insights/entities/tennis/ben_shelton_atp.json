@@ -5,7 +5,7 @@
  "one_liner": "Ben Shelton's clay win rate is 0.5294 in both the career and recent windows -- the same number twice, with a -0.0946 recent gap to his hard-court form.",
  "three_things": [
   "Career and recent clay rates are identical at 0.5294.",
-  "Hard court is the better surface: 0.6183 career, 0.624 recent.",
+  "0.6183 on hard courts over his career, 0.624 in the recent window.",
   "Grass rates are n/a in both windows; a career grass-minus-overall win rate of -0.0687 is what exists."
  ],
  "context_note": "Descriptive career and recent-form surface win rates as of the corpus end -- not a prediction and not a causal claim. Per-surface floors apply (n>=30 career for a surface win rate, n>=25 each side for the clay-minus-hard gap, n>=15 for grass adaptation), evaluated independently for career and recent form; a metric below its floor shows n/a and is never fabricated. Nothing here adjusts for era, opponent quality, draw, or injury.",

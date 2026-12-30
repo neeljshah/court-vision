@@ -7,6 +7,9 @@ import { resolveRelated } from "@/lib/analytics/papers.server";
 import { readingMinutes, SPORT_LABELS, type Paper, type PaperBlock } from "@/lib/analytics/papers";
 import { noticesForPaper } from "@/lib/analytics/dataIntegrity";
 import { DataIntegrityNotice } from "@/components/analytics/DataIntegrityNotice";
+import { OpeningLines } from "@/components/analytics/OpeningLines";
+import { WordsUsed } from "@/components/analytics/WordsUsed";
+import { PAPER_OPENINGS } from "./paperOpenings";
 
 const kindLabels: Record<string, string> = {
   inspector: "Inspector", analysis: "Analysis", module: "Source module", paper: "Paper", finding: "Finding",
@@ -56,6 +59,7 @@ function MobileResult({ paper }: { paper: Paper }) {
 }
 
 export function PaperArticle({ paper }: { paper: Paper }) {
+  const opening = PAPER_OPENINGS[paper.slug];
   const related = resolveRelated(paper.related);
   const integrityNotices = noticesForPaper(paper.evidence.filter((entry): entry is typeof entry & { module: string } => typeof entry.module === "string"), paper.sport);
   const evidenceModuleIds = paper.evidence.flatMap(entry => entry.module ? [entry.module] : []);
@@ -71,7 +75,8 @@ export function PaperArticle({ paper }: { paper: Paper }) {
         </p>
       </header>
 
-      <MobileResult paper={paper} />
+      {opening ? <OpeningLines {...opening} /> : <MobileResult paper={paper} />}
+      <WordsUsed text={JSON.stringify([paper.abstract, paper.sections, paper.limitations])} />
 
       <section className="paper-abstract" aria-labelledby="paper-abstract-heading">
         <h2 id="paper-abstract-heading" className="overline">Abstract</h2>

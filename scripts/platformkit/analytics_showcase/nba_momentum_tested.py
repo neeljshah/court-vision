@@ -1,4 +1,22 @@
-'NBA momentum tested -- an honest split curated from committed NBA verdicts.\n\nPure filtering/grouping of ONE already-committed artifact (fwd_claim_scoreboard.json):\npicks specific basketball_nba claim families and splits them into what\'s REAL\n(structural fatigue/rest/clutch momentum-shaped effects; one, the timeout effect, also replicated)\nvs what\'s NULL (individual game-to-game "hot/cold" carryover shapes). No new data,\nno new science -- just an honest curated re-statement of verdicts already on record.\n\nThis is NOT "momentum is a myth." Structural effects (back-to-backs, three-in-four\nfatigue, clutch-lineup shortening, timeouts breaking runs) held in our own\ntests, and one, the timeout effect, also replicated. It\'s the individual streak/carryover shapes (player B2B\nscoring dips, foul-trouble shifts, rest-differential margin) that come back null.\n\nDESCRIPTIVE_ONLY, edge_claimed=False -- no money/return claim, no new corpus.\n\nUsage:\n    python -m scripts.platformkit.analytics_showcase.nba_momentum_tested\n    python -m scripts.platformkit.analytics_showcase.nba_momentum_tested --check\n'
+"""NBA momentum tested -- an honest split curated from committed NBA verdicts.
+
+Pure filtering/grouping of ONE already-committed artifact (fwd_claim_scoreboard.json):
+picks specific basketball_nba claim families and splits them into what's REAL
+(structural fatigue/rest/clutch momentum-shaped effects; one, the timeout effect, also replicated)
+vs what's NULL (individual game-to-game "hot/cold" carryover shapes). No new data,
+no new science -- just an honest curated re-statement of verdicts already on record.
+
+This is NOT "momentum is a myth." Structural effects (back-to-backs, three-in-four
+fatigue, clutch-lineup shortening, timeouts breaking runs) held in our own
+tests, and one, the timeout effect, also replicated. It's the individual streak/carryover shapes (player B2B
+scoring dips, foul-trouble shifts, rest-differential margin) that come back null.
+
+DESCRIPTIVE_ONLY, edge_claimed=False -- no money/return claim, no new corpus.
+
+Usage:
+    python -m scripts.platformkit.analytics_showcase.nba_momentum_tested
+    python -m scripts.platformkit.analytics_showcase.nba_momentum_tested --check
+"""
 import json
 import math
 import os

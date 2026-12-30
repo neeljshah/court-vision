@@ -4,9 +4,9 @@
   "display_name": "Austin Reaves",
   "one_liner": "Austin Reaves posts 20.6 points, 6 assists and 4.8 rebounds per 36 minutes on 36.9 percent three-point shooting.",
   "three_things": [
-    "The profile is balanced rather than specialized: 20.6 / 4.8 / 6 per 36.",
-    "Efficiency holds at 47.7 percent from the field.",
-    "He gets to the line and converts: 86.8 percent."
+    "20.6 points, 4.8 rebounds and 6 assists per 36 minutes.",
+    "47.7 percent from the field.",
+    "86.8 percent on free throws. The atlas does not report how many he took."
   ],
   "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used.",
   "cited": [

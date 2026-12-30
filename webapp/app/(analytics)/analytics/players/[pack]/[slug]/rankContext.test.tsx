@@ -201,7 +201,7 @@ describe("entity rank context", () => {
     ["calibration", "mlb_band_0_2", "4 individual values and 1 table are available. Sample notes appear below."],
   ])("summarizes all published measurement sections for %s/%s", (pack, slug, expected) => {
     render(<EntityPage params={{ pack, slug }} />);
-    expect(screen.getByRole("complementary", { name: "Scout note" })).toHaveTextContent(expected);
+    expect(screen.getByRole("complementary", { name: "Available measurements" })).toHaveTextContent(expected);
   });
 
   it("retains an authored Scout summary when one is published", () => {

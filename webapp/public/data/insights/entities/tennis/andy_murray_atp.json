@@ -5,7 +5,7 @@
  "one_liner": "Murray's recent hard-court win rate (0.4878) sits well below his career mark on the surface (0.6732).",
  "three_things": [
   "Best career surface is grass (win rate 0.7455), just ahead of clay (0.7344).",
-  "Recent hard-court form has fallen off: a 0.4878 win rate against a 0.6732 career rate.",
+  "Recent hard-court win rate 0.4878 against a 0.6732 career rate. The two windows overlap.",
   "Clay career win rate outpaces hard (clay minus hard +0.0612)."
  ],
  "context_note": "Descriptive career and recent-form surface win rates as of the corpus end, not a prediction and not a causal claim. Recent-form gaps can reflect thin post-floor samples as much as true decline; per-surface floors apply (n>=30) and below-floor metrics show n/a. No adjustment for era, opponent quality, or draw.",

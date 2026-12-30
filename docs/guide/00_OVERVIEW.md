@@ -35,7 +35,7 @@ hold everywhere in this guide:
    [docs/MARKET_EFFICIENCY_PROOF.md](../MARKET_EFFICIENCY_PROOF.md).
 3. **The one measured win is IN-GAME conditioning.** Fusing the pregame prior with the
    realized mid-game state sharpens the win-prob forecaster (NBA Brier 0.209 -> 0.159,
-   MLB 0.241 -> 0.126, real-corpus OOS). This is forecaster quality, **not** a dollar edge
+   MLB 0.241 -> 0.126, real-corpus OOS; the first published values did not reproduce in the [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128). This is forecaster quality, **not** a dollar edge
    -- a live book also sees the score. `edge_claimed = False` everywhere.
 
 Everything is **paper / units only**. No real money has been placed; the execution layer
@@ -71,8 +71,8 @@ Every stage is re-validated by an agentic loop and a fail-closed ship gate.
   correct *negative* teammate correlation emerges from the mechanics instead of a hand-tuned
   matrix. One simulation prices many markets coherently off one anchor.
 - **PREDICTIONS** -- raw outputs pass through **Shin (1992)** de-vig
-  (`src/prediction/devig.py`) and **Platt / isotonic** calibration, producing probabilities
-  whose confidence is trustworthy. This is the load-bearing deliverable.
+  (`src/prediction/devig.py`) and **Platt / isotonic** calibration, producing calibrated
+  probabilities (measured results: [CALIBRATION_RECORD.md](../CALIBRATION_RECORD.md)). This is the load-bearing deliverable.
 - **INTELLIGENCE** -- a person-free Obsidian concept graph of playstyles, schemes, and
   ~1,249 per-player dossiers, fully reachable from one index. Scouting context, explicitly
   *not* a betting edge.

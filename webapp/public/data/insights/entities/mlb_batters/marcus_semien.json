@@ -2,11 +2,11 @@
   "slug": "marcus_semien",
   "pack": "mlb_batters",
   "display_name": "Marcus Semien",
-  "one_liner": "Marcus Semien averaged 82.1 mph off the bat across 711 rows with recorded exit velocity -- soft contact by the standards of this pull. His estimated wOBA on contact was .323.",
+  "one_liner": "Marcus Semien averaged 82.1 mph off the bat across 711 rows with recorded exit velocity. His estimated wOBA on contact was .323.",
   "three_things": [
-    "82.1 mph average exit velocity is well below the group's power hitters.",
-    "The 90th-percentile figure, 100.9 mph, shows the top end is muted too.",
-    "He saw 1,981 pitches with a 49.5 percent rulebook-zone rate."
+    "82.1 mph is his average over every row with a recorded exit velocity.",
+    "The 90th-percentile exit velocity was 100.9 mph.",
+    "He saw 1,981 pitches; 49.5 percent of those with a classified location were in the rulebook zone."
   ],
   "context_note": "Descriptive only, from a single 2025 Statcast pull (pitches_faced_2025>=300 floor, 485 of 671 batters). Exit-velocity figures use rows with recorded exit velocity. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model: it says nothing about walks, strikeouts, or actual results. This pull carries no swing/miss or launch-angle column, so there is no whiff rate and no barrel profile here. Not park-, role-, or opponent-adjusted, and not a prediction.",
   "cited": [

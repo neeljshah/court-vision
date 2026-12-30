@@ -35,8 +35,9 @@ import {
   EMPTY_CELL, fetchPaperCombined, type CombinedPayload,
 } from "./paperTradingHelpers";
 import { payloadAsOfMs } from "./paperPayload";
+import type { LedgerNight } from "@/components/desk/paperLedger.server";
 
-export default function PaperTradingPageClient({ initial }: { initial?: CombinedPayload }) {
+export default function PaperTradingPageClient({ initial, ledger = null }: { initial?: CombinedPayload; ledger?: LedgerNight[] | null }) {
   const fetcher = useCallback(fetchPaperCombined, []);
 
   const {
@@ -98,7 +99,8 @@ export default function PaperTradingPageClient({ initial }: { initial?: Combined
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold text-foreground">Paper record</h1>
-          <PaperRecordIntro asOf={trailMeta.as_of ?? null} lastNight={trailMeta.last_night ?? null} />
+          <PaperRecordIntro asOf={trailMeta.as_of ?? null} lastNight={trailMeta.last_night ?? null}
+            listed={trailRows.length} ledger={ledger} />
           <p className="mt-0.5 text-[12px] text-muted-foreground">
             Settled book first, then open fills{showPm ? " and the venue breakdown" : ""}. Units and probability only. No dollars.
             {!loading && pmTrail !== null && (

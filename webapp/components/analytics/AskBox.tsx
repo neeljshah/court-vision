@@ -94,7 +94,7 @@ export function AskBox({ entries, tours }: { entries: AskEntry[]; tours: AskTour
           onKeyDown={(event) => {
             if (event.key === "Escape") clear();
           }}
-          placeholder="Search the prepared answers: a player, team, metric, or method..."
+          placeholder="Search prepared answers"
           aria-label="Ask Scout a question"
           aria-describedby="scout-help"
           enterKeyHint="search"

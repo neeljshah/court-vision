@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ModuleDetail } from "@/components/analytics/modules/ModuleDetail";
 import { getTimingModuleEvidence } from "@/lib/analytics/timingModuleEvidence";
 import { moduleMeta } from "@/lib/seo/families";
+import { fullLine } from "@/components/analytics/fullLine.server";
 
 const data = join(process.cwd(), "public", "data");
 export type Mod = { id: string; title: string; one_line?: string; out_path: string; chart_path?: string; status: string; as_of: string };
@@ -13,11 +14,11 @@ export type Insight = { title?: string; headline_insight?: string; what_it_means
 export type Out = Record<string, unknown>;
 const readJson = <T,>(path: string): T | null => { try { return JSON.parse(readFileSync(path, "utf-8")) as T; } catch { return null; } };
 const manifest = () => readJson<{ modules: Mod[] }>(join(data, "showcase", "site_manifest.json"));
-// Prefer the insight headline when one_line is only the descriptive flag or was cut off with "...".
+// A one_line cut off with "..." gives way to the insight headline, then to the module's own full sentence.
 const subtitle = (mod: Mod, insight: Insight | null) => {
   const line = mod.one_line?.trim() || "";
   const flag = /^descriptive[ _-]?only\.?$/i.test(line);
-  return line && !flag && !line.endsWith("...") ? line : insight?.headline_insight?.trim() || (flag ? "" : line);
+  return line && !flag && !line.endsWith("...") ? line : insight?.headline_insight?.trim() || (flag ? "" : fullLine(mod.id, line));
 };
 export function generateStaticParams() { return (manifest()?.modules || []).map(mod => ({ id: mod.id })); }
 export function generateMetadata({ params }: { params: { id: string } }): Metadata {

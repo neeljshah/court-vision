@@ -14,12 +14,22 @@ import { pageMeta } from "@/lib/seo/meta";
 export const metadata: Metadata = pageMeta("/evidence/retractions/", {
   title: "Retraction record",
   description:
-    "Every figure this project withdrew or never verified, copied from section 4 of the evidence packet, each with the wording that replaces it.",
+    "Figures I withdrew because they were wrong, each with its cause and what replaces it, copied from section 4 of the evidence packet.",
 });
 
 // The packet's own withdrawal record for the four retracted rows was published 2026-07-23.
 const RETRACTION_RECORD_DATE = "2026-07-23";
 const PACKET_URL = githubDoc("docs/JOB_EVIDENCE_PACKET.md");
+
+// One line per Retracted row: what the figure was, and what was wrong with it. Keyed by the figure
+// the row carries, so a row without a cause here fails the page test. No figure is typed: the
+// list prints the matched text out of the packet row, beside the word Withdrawn.
+const CAUSES: Array<{ figure: RegExp; what: string; cause: string; found?: string }> = [
+  { figure: /\+18\.38%/, what: "a return on pregame bets", cause: "The scoring code picked the market's own favourite and never read my forecast.", found: "Found by reading the scoring code line by line." },
+  { figure: /0\.119\d*/, what: "a forecast error after three quarters of an NBA game", cause: "Two inputs came from the fourth quarter, the part still to be played.", found: "Found by checking the inputs of my own model." },
+  { figure: /\+54\.57%[^"]*?78\.11%/, what: "a return and a hit rate on in-game bets", cause: "The bets were scored against a stand-in line, not real closing prices." },
+  { figure: /\+8\.94pp/, what: "an average gain over the closing line", cause: "It was computed on the same bets, whose side came from the market, so it was circular." },
+];
 
 /** Minimal inline markdown: **bold**, `code`, [text](url) (relative links go to GitHub). */
 function inline(text: string): ReactNode[] {
@@ -52,19 +62,46 @@ export default function RetractionsPage() {
     <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6">
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">Retraction record</h1>
+        <p className="mt-2 text-base leading-relaxed text-foreground">
+          I withdrew {figureCount} of my own headline figures because they were wrong. None of them is a current result.
+        </p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Every figure this project withdrew or could not verify, copied from section 4 of
-          the evidence packet (notes on how to phrase an answer, and return figures, are left out of the
-          replacement wording; the long tracking row is shortened to three sentences). Each row names the figure, why it fails, the wording that replaces it
-          and a date. The largest withdrawal is the former headline return figure: it was a
-          market-follow artifact, and the honest replacement is calibration: the pregame model trails the
-          devigged close on MLB moneyline and soccer O/U 2.5, and on NBA moneyline the interval includes
-          zero, so we cannot tell. The {figureCount} withdrawn figures sit in {countWord(retracted.length).toLowerCase()} rows, each marked Retracted. A
-          retracted number appears on this site only inside retraction framing: here and the methodology
-          do-not-claim list. Source:{" "}
-          <a href={PACKET_URL} className="underline">docs/JOB_EVIDENCE_PACKET.md</a>, section 4.
+          What stands instead: before a game, my model scores worse than the closing price on MLB winners and on
+          soccer over/under 2.5 goals; on NBA winners the sample is too small to tell.
         </p>
       </header>
+
+      {retracted.length > 0 && (
+        <section aria-labelledby="withdrawn">
+          <h2 id="withdrawn" className="text-lg font-semibold text-foreground">The withdrawn figures and their causes</h2>
+          <ul className="mt-3 grid list-none gap-3 p-0 sm:grid-cols-2" data-testid="withdrawn-list">
+            {retracted.map((r) => {
+              const c = CAUSES.find((x) => x.figure.test(r.claim));
+              return (
+                <li key={r.claim} data-status="Retracted" className="rounded-md border border-border bg-card p-3 text-sm leading-relaxed">
+                  <p className="text-muted-foreground">
+                    Withdrawn (retracted {rowDate(r)}): <del>{c ? c.figure.exec(r.claim)![0] : inline(r.claim)}</del>{c ? `, ${c.what}` : ""}
+                  </p>
+                  {c && <p className="mt-1 text-foreground"><strong>Cause:</strong> {c.cause}</p>}
+                  {c?.found && <p className="mt-1 text-muted-foreground">{c.found}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      <section aria-labelledby="full-record">
+        <h2 id="full-record" className="text-lg font-semibold text-foreground">The full record</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          The {figureCount} withdrawn figures sit in {countWord(retracted.length).toLowerCase()} rows, each marked Retracted. The rows
+          marked Retired are other claims I stopped making because nothing backed them or a later check went against them. A
+          retracted number appears on this site only inside retraction framing: here and the methodology
+          do-not-claim list. The rows are copied from{" "}
+          <a href={PACKET_URL} className="underline">docs/JOB_EVIDENCE_PACKET.md</a>, section 4; return figures are left out of
+          the last column, and the long tracking row is shortened to three sentences.
+        </p>
+      </section>
 
       {rows ? (
         <div role="region" aria-label="Retraction table, scrolls sideways" tabIndex={0} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary overflow-x-auto rounded-md border border-border">
@@ -73,9 +110,9 @@ export default function RetractionsPage() {
             <thead className="bg-secondary text-foreground">
               <tr>
                 <th scope="col" className="p-3">Status and date</th>
-                <th scope="col" className="p-3">Do not claim</th>
-                <th scope="col" className="p-3">Why it fails</th>
-                <th scope="col" className="p-3">Say instead (replacement)</th>
+                <th scope="col" className="p-3">The claim I dropped</th>
+                <th scope="col" className="p-3">Why it was wrong or unbacked</th>
+                <th scope="col" className="p-3">Replacement wording</th>
               </tr>
             </thead>
             <tbody>

@@ -64,6 +64,7 @@ export function BoxScorePanel({ sport, gameId }: { sport: string; gameId: string
             <div className="mb-1 font-data text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
               {team}
             </div>
+            <div role="group" aria-label={`${team} box score`} tabIndex={0} className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-border text-left">
@@ -86,6 +87,7 @@ export function BoxScorePanel({ sport, gameId }: { sport: string; gameId: string
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         ))}
       </div>

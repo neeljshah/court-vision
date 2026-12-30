@@ -262,7 +262,7 @@ fatigue proxy, game clock, shot clock.
 
 | Model | File | Algorithm | Key metric |
 |-------|------|-----------|------------|
-| DNP predictor | `data/models/dnp_model.pkl` | LogisticRegression | AUC 0.979 |
+| DNP predictor | `data/models/dnp_model.pkl` | LogisticRegression | AUC 0.979 (private metrics file, not checkable here) |
 | Matchup model | `data/models/matchup_model.json` | XGBoost | R² 0.796 |
 | Overtime probability | `data/models/overtime_probability.pkl` | Classifier | — |
 | Referee FTA tendency | `data/nba/ref_fta_tendency.json` | Lookup table | Integrated into win-prob features |
@@ -328,7 +328,7 @@ kelly_f = min(kelly_f, 0.05)  # cap at 5% of bankroll
 **CLV tracking:** `src/prediction/betting_portfolio.py` records predicted prob
 vs Pinnacle closing line when available. Historical Gate 1 ran on DK/FD/MGM/BetRivers
 closes (8,360 bets); no Pinnacle closing-line
-reading exists as of 2026-10-23 ([packet section 5](JOB_EVIDENCE_PACKET.md)).
+reading existed as of 2026-10-23, the last published summary ([packet section 5](JOB_EVIDENCE_PACKET.md)).
 
 ---
 

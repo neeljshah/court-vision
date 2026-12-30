@@ -56,8 +56,8 @@ No paid odds-API key is needed for the default slate. Prices come from ESPN
 (republishing one book's line), Kalshi, and Polymarket. Every provider degrades
 to an explicit `UNAVAILABLE` sentinel on failure -- **we never fabricate a price.**
 
-**Track 1 (CV)** -- see section 4 -- adds spatial/behavioral features at ~$0.10/game
-on a consumer RTX 4060. It is fully plumbed but currently carries SHAP ~= 0 in the
+**Track 1 (CV)** -- see section 4 -- added spatial/behavioral features
+on a consumer RTX 4060 (paused since 2026-09-17). It is fully plumbed but currently carries SHAP ~= 0 in the
 production models (a credible thesis, not yet a demonstrated advantage).
 
 ### Leak-free by construction
@@ -141,7 +141,7 @@ real NBA player IDs across 241 games** (`data/nba_ai.db` `cv_features`, 17,254 r
 but per-player CV attribution is ~4% accurate and no ground-truth labels exist, so
 MOTA/IDF1/positional-RMSE are **not benchmarked** -- only self-consistency gates. CV
 features carry **SHAP ~= 0** in production (`cv_lift_report.json: has_cv_data = false`).
-The moat thesis is the **cost barrier** (~$0.10/game vs six/seven-figure optical-tracking
+The moat thesis is the **cost barrier** (about $0.48/game at ~6 hours of compute, an estimate that was not re-measured, vs six/seven-figure optical-tracking
 contracts), not a demonstrated predictive edge. (See [DATA.md](../DATA.md),
 [KNOWN_LIMITATIONS.md](../KNOWN_LIMITATIONS.md).)
 
@@ -187,7 +187,7 @@ Backing primitives, all enforced in code:
   full-sample then **sign-flipped** out-of-sample -- the overfit signature, caught.
 - **The one measured win is in-game conditioning** (calibration, not $): fusing the
   pregame rating prior with realized mid-game state sharpens the win-prob forecaster
-  (NBA Brier 0.209 -> 0.159, MLB 0.241 -> 0.126), scoped real-corpus-only with
+  (NBA Brier 0.209 -> 0.159, MLB 0.241 -> 0.126; the first published values did not reproduce in the [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128), scoped real-corpus-only with
   `edge_claimed=False`. A live book sees the score too -- this is sharpness, not edge.
 - **Self-caught leaks ARE the strength:** a 0.79-CV-vs-0.06-holdout overfit, hard-corrected;
   a full-season walk-forward with CLV ~= 0 (its Brier pair was withdrawn 2026-09-14, no artifact);

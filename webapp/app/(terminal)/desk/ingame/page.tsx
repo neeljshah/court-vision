@@ -4,6 +4,7 @@
 
 import { loadDesk, refusalsFor, fmt } from "@/lib/desk.server";
 import { DeskShell, NotAvailable, Section, T } from "@/components/desk/DeskShell";
+import { RecorderMissing } from "@/components/desk/RecorderMissing";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 
@@ -100,9 +101,7 @@ export default function DeskIngamePage() {
       </Section>
       </> : (
         <Section title="Live quote recorder">
-          <p className="px-3 py-2 text-xs">
-            This export holds no live quote recorder receipt for its night, so there are no per-arm counts to show.
-          </p>
+          <RecorderMissing night={desk?.date} what="counts per arm" />
         </Section>
       )}
     </DeskShell>

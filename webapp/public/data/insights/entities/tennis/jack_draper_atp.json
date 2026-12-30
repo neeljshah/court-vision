@@ -2,10 +2,10 @@
  "slug": "jack_draper_atp",
  "pack": "tennis",
  "display_name": "Jack Draper (ATP)",
- "one_liner": "Jack Draper's recent hard-court rate of 0.6829 tops his career 0.6509, while his clay-minus-hard gap has widened to -0.0947.",
+ "one_liner": "Jack Draper's recent hard-court rate is 0.6829 and his career rate 0.6509; his recent clay-minus-hard gap is -0.0947.",
  "three_things": [
-  "Hard is the strength and it is improving: 0.6829 recent against 0.6509 career.",
-  "Clay lags in both windows -- 0.5833 career, 0.5882 recent.",
+  "Hard is his higher surface rate of the two in both windows: 0.6829 recent, 0.6509 career.",
+  "Clay: 0.5833 career, 0.5882 recent.",
   "The career and recent grass-court win rates are both n/a, though a recent grass-minus-overall win rate of 0.0833 clears its own lower floor."
  ],
  "context_note": "Descriptive career and recent-form surface win rates as of the corpus end -- not a prediction and not a causal claim. Per-surface floors apply (n>=30 career for a surface win rate, n>=25 each side for the clay-minus-hard gap, n>=15 for grass adaptation), evaluated independently for career and recent form; a metric below its floor shows n/a and is never fabricated. Nothing here adjusts for era, opponent quality, draw, or injury.",

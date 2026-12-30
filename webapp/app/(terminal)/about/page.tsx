@@ -14,7 +14,7 @@ import {
 } from "./commitCounts";
 
 export const metadata: Metadata = pageMeta("/about/", {
-  title: "About",
+  title: "About the project and Neel Shah",
   description:
     "What CourtVision is, how it was built, what it is not, and how to contact its author.",
 });
@@ -37,9 +37,10 @@ export default function AboutPage() {
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">About CourtVision</h1>
         <p className={`mt-2 ${P}`}>
           A calibrated sports forecaster that publishes its own scorecard against the market,
-          including losses, nulls and retractions. Its headline finding: the pregame model does not
+          including the losses, the tests that found nothing and the figures I withdrew. Its headline finding: the pregame model does not
           price games better than the market. It trails the{" "}
-          <Term id="devigged-close">devigged closing price</Term> on MLB moneyline and soccer
+          <Term id="devigged-close">devigged closing price</Term> (the last market price before the
+          start, with the bookmaker&apos;s margin removed) on MLB moneyline and soccer
           over/under 2.5; on NBA moneyline the interval includes zero, so we cannot tell.
           Each headline figure names its source artifact and as-of date, and the evidence packet is the truth source.
         </p>
@@ -63,9 +64,9 @@ export default function AboutPage() {
       <section aria-labelledby="how">
         <h2 id="how" className={H2}>How it is built</h2>
         <p className={`mt-2 ${P}`}>
-          One person directed coding agents to build it. The owner set the goals, the
-          validation rules and the acceptance bars; agents wrote most of the code, tests and
-          documentation. One owner decision, for example: the former headline return figure was
+          I directed coding agents to build it. I set the goals, the validation rules and the
+          acceptance bars; agents wrote most of the code, tests and documentation. One decision
+          of mine, for example: the former headline return figure was
           withdrawn once its grader was found never to read the model. Counted from git log at commit {COMMIT_COUNTS.sha} on {COMMIT_COUNTS.asOf},{" "}
           {fmtCommits(COMMIT_COUNTS.agentCoAuthored)} of the {fmtCommits(COMMIT_COUNTS.total)} commits
           on the public {COMMIT_COUNTS.branch} branch ({agentShare()}) carry a Co-Authored-By trailer
@@ -94,7 +95,7 @@ export default function AboutPage() {
         <p className={`mt-2 ${P}`}>
           A football broadcast goes in and player positions on the pitch come out, with teams,
           shirt numbers, names and the ball. It is a work sample with spot checks and stated limits:
-          position accuracy in metres has not been scored. The earlier basketball pipeline is
+          the map is off in most wide shots, and the error of a player&apos;s position is not measured yet. The earlier basketball pipeline is
           paused and a new one has no public result yet, and tennis and baseball are planned. See the{" "}
           <a href={`${basePath()}/soccer-tracking/`} className={A}>football tracking page</a> and the{" "}
           <a href={`${basePath()}/tracking/`} className={A}>tracking plan by sport</a>. The{" "}

@@ -2,11 +2,11 @@
   "slug": "michael_porter_jr",
   "pack": "nba_players",
   "display_name": "Michael Porter Jr.",
-  "one_liner": "Michael Porter Jr. shoots 38.5 percent from three while recording just 2.3 assists per 36 minutes -- a pure finisher's line.",
+  "one_liner": "Michael Porter Jr. shoots 38.5 percent from three while recording 2.3 assists per 36 minutes.",
   "three_things": [
-    "38.5 percent from three on a 21.1-point-per-36 scoring rate.",
-    "2.3 assists per 36 is among the lowest playmaking rates of any high-scoring wing here.",
-    "He rebounds at 7.7 per 36, more than the assist and playmaking numbers suggest."
+    "38.5 percent from three at 21.1 points per 36 minutes.",
+    "2.3 assists per 36 minutes.",
+    "7.7 rebounds per 36 minutes."
   ],
   "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used.",
   "cited": [

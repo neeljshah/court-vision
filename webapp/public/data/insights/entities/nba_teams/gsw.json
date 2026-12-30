@@ -2,9 +2,9 @@
   "slug": "gsw",
   "pack": "nba_teams",
   "display_name": "Golden State Warriors",
-  "one_liner": "The Golden State Warriors' most-used player by total minutes across the 3-season sample is Brandin Podziemski (6,018.4 minutes), not Stephen Curry.",
+  "one_liner": "The Golden State Warriors' most-used player by total minutes across the 3-season sample is Brandin Podziemski (6,018.4 minutes).",
   "three_things": [
-    "Brandin Podziemski leads the team in total minutes at 6,018.4, so the minutes-based 'top contributor' is a young wing, not the franchise star.",
+    "Most total minutes is a playing-time count; it does not rank players by value.",
     "His combined PRA-per-36 rate is 27.1.",
     "The team scored 114.6 points per game in the latest season at a 101.7 pace proxy."
   ],

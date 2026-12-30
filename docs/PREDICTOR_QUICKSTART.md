@@ -181,7 +181,8 @@ gitignored (real prices and outcomes). The canonical numbers live in:
   all 4 sports (NBA, MLB, Soccer 1X2 + O/U-2.5, Tennis). For the MLB/Soccer/Tennis WIN
   rows the direction reproduces on the fixture. NBA in-game WIN (0.209->0.159 Brier) is
   real-corpus-only (VALIDATION_PENDING without the private corpus -- committed fixture prints
-  no-improvement for NBA = SYNTHETIC ANCHOR ARTIFACT); edge_claimed = False.
+  no-improvement for NBA = SYNTHETIC ANCHOR ARTIFACT);
+  the first published values did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128; edge_claimed = False.
 - `docs/JOB_EVIDENCE_PACKET.md` -- the SINGLE honesty truth-source. Every prediction
   number is cited there, adversarially audited, with self-caught retractions documented.
   Cite this for any number; do not restate retracted figures.

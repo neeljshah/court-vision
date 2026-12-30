@@ -28,6 +28,10 @@
 - .github/workflows/ci.yml
 - .github/workflows/ci-cd.yml
 - .github/workflows/injury-feed-scrape.yml
+- .github/ISSUE_TEMPLATE/experiment.md
+- .github/ISSUE_TEMPLATE/feature_request.md
+- .github/ISSUE_TEMPLATE/research_task.md
+- .github/ISSUE_TEMPLATE/validation_gate.md
 
 # documentation and evidence (written memos stay; bulk binaries and buyer/ops material do not)
 + docs/
@@ -54,6 +58,7 @@
 # the engineering sample: validated machinery, the eval gate, execution discipline
 + kernel/
 + scripts/platformkit/eval_gate/
+- scripts/platformkit/eval_gate/promptfoo.yaml
 + scripts/platformkit/execution/__init__.py
 + scripts/platformkit/execution/thresholds.py
 + scripts/platformkit/execution/venue_fees.py
@@ -70,9 +75,11 @@
 
 # the four per-sport hypothesis ledgers (every verdict, NULLs included) -- read by the showcase
 + domains/*/knowledge/validation_ledger.jsonl
++ domains/README.md
 
 # the guard itself, and the tests a reviewer can run on this tree
 + scripts/hooks/
+- scripts/hooks/sessionstart_context.py
 + tests/platform/test_no_leak_paths_staged.py
 + tests/platformkit/ops/test_prepush_guard.py
 + tests/README.md

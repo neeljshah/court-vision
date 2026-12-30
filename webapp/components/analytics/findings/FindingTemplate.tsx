@@ -10,6 +10,8 @@ import { quotedOn } from "@/lib/quotedOn.server";
 import { isPacketVerdict, type PacketVerdict } from "@/lib/packetVerdicts";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { datasetJsonLd } from "@/lib/seo/jsonld";
+import { OpeningLines } from "@/components/analytics/OpeningLines";
+import { WordsUsed } from "@/components/analytics/WordsUsed";
 import { FINDING_SPECS, type FindingSpec } from "./findingSpecs";
 
 type R = Record<string, any>;
@@ -21,7 +23,6 @@ export const FINDING_BLOCKS = [
 
 const REPO = "https://github.com/neeljshah/court-vision";
 const h1: CSSProperties = { fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(2rem,4vw,2.75rem)", lineHeight: 1.08, letterSpacing: "-.015em", color: "var(--ink)", marginTop: 8 };
-const claimS: CSSProperties = { fontSize: 18, lineHeight: 1.6, color: "var(--ink)", maxWidth: 760, marginTop: 16, fontWeight: 600 };
 const blockS: CSSProperties = { marginTop: 24, maxWidth: 760, fontSize: 15, lineHeight: 1.6, color: "var(--ink-2)" };
 const headS: CSSProperties = { fontSize: 13, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ink-3)", margin: "0 0 6px" };
 const statusS: CSSProperties = { ...blockS, marginTop: 16, display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" };
@@ -92,7 +93,8 @@ export function FindingTemplate({ slug, artifact, children }: { slug: string; ar
     <div className="wrap" style={{ paddingTop: 48, paddingBottom: 64 }} data-template="T4">
       <p className="overline">Findings</p>
       <h1 style={h1}>{spec.title}</h1>
-      <p data-block="claim" style={claimS}>{spec.claim}</p>
+      <div data-block="claim"><OpeningLines asked={spec.asked} found={spec.claim} limit={spec.limit} /></div>
+      <WordsUsed text={JSON.stringify([spec, a])} />
       <div data-block="status" role="group" aria-label="Status" style={statusS}>
         {verdicts.length ? verdicts.map((v) => <VerdictLabel key={v} verdict={v} />) : <span data-verdict="none">no packet verdict (descriptive exhibit)</span>}
         <span className="mono">n = {spec.n(a)}</span>

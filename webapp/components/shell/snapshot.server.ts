@@ -31,11 +31,18 @@ export function snapshotDates(): SnapshotDates {
   return { modelAsOf, deskThrough };
 }
 
-/** "model data as of 2026-07-16 (analysis files carry their own dates); paper desk record through 2026-10-16" (parts omitted when unknown). */
+/** "2026-10-22" -> "22 Oct 2026"; anything that is not a date passes through. */
+export function plainDay(iso: string): string {
+  const t = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(t.getTime()) ? iso
+    : t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/** "model data captured 2026-07-16, not updated since (analysis files carry their own dates); paper desk record ends 2026-10-16" (parts omitted when unknown). */
 export function snapshotLine(d: SnapshotDates): string | null {
   const parts = [
-    d.modelAsOf ? `model data as of ${d.modelAsOf} (analysis files carry their own dates)` : null,
-    d.deskThrough ? `paper desk record through ${d.deskThrough}` : null,
+    d.modelAsOf ? `model data captured ${d.modelAsOf}, not updated since (analysis files carry their own dates)` : null,
+    d.deskThrough ? `paper desk record ends ${d.deskThrough}` : null,
   ].filter(Boolean);
   return parts.length ? parts.join("; ") : null;
 }

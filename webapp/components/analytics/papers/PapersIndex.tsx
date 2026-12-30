@@ -54,6 +54,7 @@ export default function PapersIndex({ papers }: { papers: PaperListItem[] }) {
           what the measurement does not establish. Calibration and description only.
         </p>
         <nav aria-label="More research" style={{ display: "flex", flexWrap: "wrap", gap: "8px 18px", marginTop: 16 }}>
+          <Link href="/analytics/" prefetch={false}>Analytics by question</Link>
           <Link href="/analytics/findings/" prefetch={false}>Findings</Link>
           <Link href="/analytics/browse/" prefetch={false}>Analytics library</Link>
           <Link href="/analytics/players/" prefetch={false}>Players and teams</Link>
@@ -61,6 +62,7 @@ export default function PapersIndex({ papers }: { papers: PaperListItem[] }) {
           <Link href="/analytics/lab/" prefetch={false}>Measurement lab</Link>
           <Link href="/analytics/novel/" prefetch={false}>Experimental measurements</Link>
           <Link href="/analytics/the-loop/" prefetch={false}>Research loop</Link>
+          <Link href="/graveyard/" prefetch={false}>Rejected ideas</Link>
         </nav>
       </header>
 

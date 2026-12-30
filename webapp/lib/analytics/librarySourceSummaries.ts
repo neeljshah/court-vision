@@ -11,8 +11,11 @@ export type LibrarySourceSummary = {
 
 type Artifact = Record<string, unknown>;
 const number = (value: unknown) => typeof value === "number" && Number.isFinite(value) ? value : null;
-const label = (key: string) => key.replace(/^n_/, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-const format = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: Math.abs(value) < 10 ? 2 : 0 });
+const FIELD_LABELS: Record<string, string> = { "floors min_residual_variance": "Minimum residual variance" };
+const label = (key: string) => FIELD_LABELS[key] || key.replace(/^n_/, "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+// A nonzero value that two decimals would print as 0 keeps two significant digits (0.0031, 1e-9).
+const format = (value: number) => value !== 0 && Math.abs(value) < 0.005 ? String(Number(value.toPrecision(2)))
+  : value.toLocaleString("en-US", { maximumFractionDigits: Math.abs(value) < 10 ? 2 : 0 });
 const measure = (data: Artifact, ...keys: string[]): PreviewPair[] => keys.flatMap(key => {
   const value = number(data[key]); return value === null ? [] : [{ label: label(key), value: format(value) }];
 });
@@ -84,8 +87,28 @@ function genericSummary(data: Artifact): Pick<LibrarySourceSummary, "scope" | "m
   return { scope, measurements: facts, previewRows: [] };
 }
 
+/** Observations per sport for the two binned calibration sources; model and market series share one population. */
+function binnedCalibrationSummary(data: Artifact): Pick<LibrarySourceSummary, "scope" | "measurements" | "previewRows"> | null {
+  const sports = Object.entries((data.sports || {}) as Record<string, Artifact>);
+  const measurements = sports.flatMap(([sport, row]) => number(row.n_rows) === null ? []
+    : [{ label: `${sport === "soccer_intl" ? "International soccer" : sport.toUpperCase()} observations`, value: format(row.n_rows as number) }]);
+  if (!sports.length || measurements.length !== sports.length) return null;
+  const bins = new Set(sports.flatMap(([, row]) => Object.values((row.sides || row) as Artifact)
+    .flatMap(series => Array.isArray((series as Artifact | null)?.bins) ? [((series as Artifact).bins as unknown[]).length] : [])));
+  const perSeries = bins.size === 1 ? `. ${[...bins][0]} bins per series` : "";
+  return { scope: `${measurements.map(item => item.label.replace(/observations$/, `${item.value} observations`)).join(". ")}${perSeries}.`, measurements, previewRows: [] };
+}
+
 function adapter(id: string, data: Artifact): Pick<LibrarySourceSummary, "scope" | "measurements" | "previewRows"> | null {
   switch (id) {
+    case "calibration_stability":
+    case "murphy_decomposition": return binnedCalibrationSummary(data);
+    case "novel_schedule_fatigue_tax": {
+      if (!Array.isArray(data.results)) return null;
+      const n = format(data.results.length);
+      return { scope: `${n} team-seasons. Offensive rating effect withheld because the source measured scoring margin.`,
+        measurements: [{ label: "Team-seasons", value: n }], previewRows: rows(data.results, ["team", "season", "b2b_games"]) };
+    }
     case "statcast_showcase": return { scope: `${format(data.n_pitches as number)} pitches, ${(data.pitch_type_distribution as unknown[]).length} pitch types`, measurements: measure(data, "n_pitches"), previewRows: rows(data.pitch_type_distribution, ["pitch_type", "n", "pct"]) };
     case "ctx_player_splits": return { scope: `${(data.coverage as Artifact).players_analysed} players, ${(data.coverage as Artifact).seasons} seasons`, measurements: measure(data.coverage as Artifact, "players_analysed", "seasons"), previewRows: rows(data.players, ["player_name", "total_games", "overall_ts_pct", "context_sensitivity_score"]) };
     case "ctx_lineup_proxy": {
@@ -97,8 +120,13 @@ function adapter(id: string, data: Artifact): Pick<LibrarySourceSummary, "scope"
         measurements: [{ label: "Player-team records", value: String(records.length) }, { label: "Players", value: String(players) }],
         previewRows: rows(records, ["player_name", "team", "n_active", "n_missed", "delta_win_rate"]) };
     }
-    case "on_off_showcase": { const seasons = data.seasons as Artifact; const first = Object.values(seasons)[0] as Artifact; return { scope: `${Object.keys(seasons).length} seasons: ${(first.top_15 as unknown[]).length} top and ${(first.bottom_15 as unknown[]).length} bottom player rows`, measurements: measure(first, "n_considered", "n_ranked"), previewRows: rows(first.top_15, ["player_name", "net_rating_delta", "min_on"]) }; }
-    case "comeback_atlas": return { scope: `${format(data.n_buckets_unmasked as number)} published buckets, ${format(data.n_buckets_total as number)} total`, measurements: measure(data, "n_buckets_total", "n_buckets_unmasked", "n_buckets_masked_n_lt_30"), previewRows: rows(data.cells, ["label", "n_games", "model_brier"]) };
+    case "on_off_showcase": {
+      const seasons = Object.entries(data.seasons as Record<string, Artifact>).map(([key, row]) => ({ name: key.replace("_", "-"), row }));
+      const first = seasons[0];
+      return { scope: `${seasons.map(({ name, row }) => `${name} had ${format(row.n_ranked as number)} ranked of ${format(row.n_considered as number)} considered`).join(". ")}. Each season lists the top ${(first.row.top_15 as unknown[]).length} and bottom ${(first.row.bottom_15 as unknown[]).length}.`,
+        measurements: [], previewRows: rows(first.row.top_15, ["player_name", "net_rating_delta", "min_on"]).map(pairs => [{ label: "Season", value: first.name }, ...pairs]) };
+    }
+    case "comeback_atlas": return { scope: `${format(data.n_buckets_total as number)} published states, ${format(data.n_buckets_unmasked as number)} with at least 30 games`, measurements: measure(data, "n_buckets_total", "n_buckets_unmasked", "n_buckets_masked_n_lt_30"), previewRows: rows(data.cells, ["bucket", "n_games", "n_ticks"]) };
     case "schedule_density": return { scope: `${(data.per_team_season_frequencies as unknown[]).length} team-seasons`, measurements: [{ label: "Team seasons", value: String((data.per_team_season_frequencies as unknown[]).length) }], previewRows: rows(data.per_team_season_frequencies, ["team", "season", "games"]) };
     case "pitch_sequencing": return { scope: `${format(data.n_pitches_kept as number)} pitches, ${format(data.n_transitions as number)} transitions`, measurements: measure(data, "n_pitches_total", "n_pitches_kept", "n_transitions"), previewRows: (data.pitch_types as unknown[]).slice(0, 2).map(value => [{ label: "Pitch Type", value: String(value) }]) };
     case "mlb_velo_bands": return { scope: `${format(data.n_analyzed as number)} pitches, ${(data.chart_pitch_types as unknown[]).length} charted pitch types`, measurements: measure(data, "n_pitches_raw", "n_analyzed"), previewRows: rows(data.velo_band_shares_by_pitch_type, ["pitch_type", "n", "median_velo"]) };

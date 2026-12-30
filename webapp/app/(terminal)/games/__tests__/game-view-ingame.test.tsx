@@ -1,6 +1,6 @@
 // game-view-ingame.test.tsx -- RTL guards for the per-game detail experience:
 //   * InGameNumber: live calibration number vs pregame prior p0 vs honest
-//     Unavailable; "vs close UNPROVEN" always shown; calibration-not-edge framing
+//     Unavailable; "one game, no verdict" always shown; calibration-not-edge framing
 //   * InGameNumber useLiveData migration: no raw setInterval; keeps last-good on
 //     a failed poll (stale badge, not blank/red); pauses when document.hidden;
 //     shows last-updated age ("updated Ns ago"); stale-never-green.
@@ -124,7 +124,7 @@ describe("InGameNumber -- live calibration vs pregame prior", () => {
       expect(screen.getByText(/live P\(home win\)/i)).toBeInTheDocument(),
     );
     expect(screen.getByText(pct(0.68))).toBeInTheDocument();
-    expect(screen.getByText(/vs close UNPROVEN/i)).toBeInTheDocument();
+    expect(screen.getByText("one game, no verdict")).toBeInTheDocument();
     assertNoDollar(container);
   });
 

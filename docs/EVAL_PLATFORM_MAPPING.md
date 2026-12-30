@@ -14,7 +14,8 @@
 > This is an engineering-parity claim, **not** a performance or edge claim. Nothing
 > here asserts a dollar, ROI, or betting edge. The one measured quality win in the
 > system is in-game win-probability **calibration** (NBA Brier 0.209 -> 0.159, MLB
-> 0.241 -> 0.126, `edge_claimed=False`; see [INGAME_PROOF.md](INGAME_PROOF.md)) -- a
+> 0.241 -> 0.126, `edge_claimed=False`; see [INGAME_PROOF.md](INGAME_PROOF.md);
+> the first published values did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128) -- a
 > calibration result a live book could also see, never a claim of beating anyone.
 > Truth-source for any number: [JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md).
 

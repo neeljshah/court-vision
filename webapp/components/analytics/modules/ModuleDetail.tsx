@@ -19,12 +19,12 @@ const sentinel = /^(not_buildable|not_available|not_testable|unavailable|no_data
 const fact = (value: unknown) => value != null && (Array.isArray(value) ? value.length > 0 : typeof value !== "string" || (!!value.trim() && !sentinel.test(value.trim())));
 const text = (value: unknown) => value == null ? "" : typeof value === "number" && !Number.isInteger(value) ? String(Number(value.toPrecision(6))) : String(value);
 const name = (path?: string) => path?.split(/[\\/]/).pop() || "";
-type FigureData = { headers: string[]; rows: Array<Record<string, unknown>> };
+type FigureData = { caption?: string; headers: string[]; rows: Array<Record<string, unknown>> };
 
 function fallbackData(out: Out, moduleId: string): FigureData {
   if (moduleId === "novel_schedule_fatigue_tax") {
-    const results = Array.isArray(out.results) ? out.results : [];
-    return { headers: ["team", "season", "b2b_games", "b2b_freq"], rows: results.filter(row => row && typeof row === "object" && !Array.isArray(row)).slice(0, 6) as Array<Record<string, unknown>> };
+    const results = (Array.isArray(out.results) ? out.results : []).filter(row => row && typeof row === "object" && !Array.isArray(row)) as Array<Record<string, unknown>>;
+    return { caption: `All ${results.length} team-seasons`, headers: ["team", "season", "b2b_games", "b2b_freq"], rows: results };
   }
   const teams = out.teams;
   const league = out.league_mean_reversion;
@@ -34,11 +34,16 @@ function fallbackData(out: Out, moduleId: string): FigureData {
     return { headers: ["measurement", "published value"], rows: Object.entries(labels).map(([key, measurement]) => ({ measurement, "published value": (league as Record<string, unknown>)[key] })) };
   }
   if (Array.isArray(teams) && teams.every(team => team && typeof team === "object" && !Array.isArray(team))) {
-    return { headers: ["team", "n_games", "front_runner_2h_margin", "comeback_2h_margin", "masked_below_floor"], rows: teams.slice(0, 6) as Array<Record<string, unknown>> };
+    return { headers: ["team", "n_games", "front_runner_2h_margin", "comeback_2h_margin", "masked_below_floor"], rows: teams as Array<Record<string, unknown>> };
   }
   const sports = out.sports;
   if (sports && typeof sports === "object" && !Array.isArray(sports)) {
-    return { headers: ["sport", "n_series_used", "n_move_pairs", "final_hour_movement_share"], rows: Object.entries(sports as Record<string, Record<string, unknown>>).slice(0, 6).map(([sport, values]) => ({ sport, ...values })) };
+    const feeds = Object.entries(sports as Record<string, Record<string, unknown>>);
+    return { caption: `All ${feeds.length} feeds`, headers: ["sport", "status", "n_series_used", "n_move_pairs", "final_hour_movement_share"], rows: feeds.map(([sport, values]) => {
+      // No price pairs in the last hour is a coverage gap; the share is a measured zero only when that count is positive.
+      const finalHour = (values.move_by_bucket as Record<string, { n?: unknown }> | null | undefined)?.["0-1h"];
+      return { sport, ...values, ...(finalHour?.n === 0 ? { final_hour_movement_share: "Unavailable (no final-hour pairs)" } : {}) };
+    }) };
   }
   return { headers: ["measurement", "published value"], rows: Object.entries(out).filter(([, value]) => ["string", "number", "boolean"].includes(typeof value)).slice(0, 6).map(([measurement, value]) => ({ measurement, "published value": value })) };
 }
@@ -63,6 +68,21 @@ function publishedCounts(out: Out): string | undefined {
   return parts.length ? `Source counts: ${parts.join("; ")}` : undefined;
 }
 
+/** Sample sizes two MLB sources publish at the top level instead of per sport. */
+function topLevelCounts(moduleId: string, out: Out): string | undefined {
+  const count = (n: unknown) => typeof n === "number" && Number.isSafeInteger(n) && n >= 0 ? n.toLocaleString("en-US") : null;
+  if (moduleId === "pitch_sequencing") {
+    const total = count(out.n_transitions), all = Array.isArray(out.by_class) ? out.by_class.find(row => row?.class === "all") : undefined;
+    const matrix = count(all?.n_in_matrix);
+    return total && matrix ? `${total} transitions overall, ${matrix} in the all-count matrix` : undefined;
+  }
+  if (moduleId === "mlb_velo_bands") {
+    const analyzed = count(out.n_analyzed), raw = count(out.n_pitches_raw);
+    return analyzed && raw ? `${analyzed} pitches analyzed of ${raw} raw` : undefined;
+  }
+  return undefined;
+}
+
 export function ModuleDetail({ mod, out, insight, subtitle }: { mod: Mod; out: Out; insight: Insight | null; subtitle: string }) {
   const fatigueReview = mod.id === "novel_schedule_fatigue_tax";
   const timing = getTimingModuleEvidence(mod.id, out);
@@ -78,7 +98,7 @@ export function ModuleDetail({ mod, out, insight, subtitle }: { mod: Mod; out: O
   const denominator = mod.id === "statcast_showcase" && typeof pitchCount === "number"
     && Number.isSafeInteger(pitchCount) && pitchCount >= 0
     ? `Source corpus: ${pitchCount.toLocaleString("en-US")} pitches (pitch-type mix base; panel samples may differ)`
-    : publishedCounts(out);
+    : topLevelCounts(mod.id, out) ?? publishedCounts(out);
   const replacement = fallbackData(out, mod.id);
   const evidence = classifyModuleEvidence(mod.id, mod.status, out);
   const integrityNotices = noticesForModules([mod.id]);
@@ -96,8 +116,8 @@ export function ModuleDetail({ mod, out, insight, subtitle }: { mod: Mod; out: O
     <VerdictLegend style={{ margin: "0 0 24px" }} />
     <div className="mv-grid"><div>
       {timing && <TimingModulePanel evidence={timing} source={mod.out_path} moduleId={mod.id} />}
-      {useChartImage && <Figure source={mod.out_path} {...date} title={mod.title} denominator={denominator} verdict="descriptive_only"><img src={chart} alt={cited.length ? `${mod.title} chart` : `${mod.title} chart. The values behind it are in the JSON file linked under Receipts.`} style={{ width: "100%", height: "auto", display: "block" }} /></Figure>}
-      {!timing && chart && !useChartImage && <Figure source={mod.out_path} {...date} title={safeTitle} denominator={denominator} note={presentation.reason} verdict="descriptive_only"><div className="mv-data-figure" data-testid="published-data-figure" role="region" tabIndex={0} aria-label="Published replacement measurements (scrollable table)" data-scroll-region><table><thead><tr>{replacement.headers.map(header => <th scope="col" key={header}>{header.replaceAll("_", " ")}</th>)}</tr></thead><tbody>{replacement.rows.map((row, index) => <tr key={index}>{replacement.headers.map(header => <td key={header}>{value(row[header])}</td>)}</tr>)}</tbody></table></div></Figure>}
+      {useChartImage && <Figure source={mod.out_path} {...date} title={mod.title} denominator={denominator} note={presentation.readingNote} verdict="descriptive_only"><img src={chart} alt={cited.length ? `${mod.title} chart` : `${mod.title} chart. The values behind it are in the JSON file linked under Receipts.`} style={{ width: "100%", height: "auto", display: "block" }} /></Figure>}
+      {!timing && chart && !useChartImage && <Figure source={mod.out_path} {...date} title={safeTitle} denominator={denominator} note={presentation.reason} verdict="descriptive_only"><div className="mv-data-figure" data-testid="published-data-figure" role="region" tabIndex={0} aria-label="Published replacement measurements (scrollable table)" data-scroll-region><table>{replacement.caption && <caption style={{ textAlign: "left", fontSize: 13, paddingBottom: 6 }}>{replacement.caption}</caption>}<thead><tr>{replacement.headers.map(header => <th scope="col" key={header}>{header.replaceAll("_", " ")}</th>)}</tr></thead><tbody>{replacement.rows.map((row, index) => <tr key={index}>{replacement.headers.map(header => <td key={header}>{value(row[header])}</td>)}</tr>)}</tbody></table></div></Figure>}
       {!fatigueReview && <ModuleReadingGuide howToRead={insight?.how_to_read} />}
       <ModuleEvidence evidence={evidence} moduleId={mod.id} />
       {!timing && !chart && evidence.availability === "published" && <div className="mv-nochart mono">{mod.id === "novel_stats_index" ? <>This source is the index of the experimental measurements. <Link href="/analytics/novel/">Open the experimental measurements page</Link></> : cited.length ? "This source has no chart. Its cited measurements appear below." : "This source has no chart or summary table on this page. Its measurements are in the source file linked under Receipts."}</div>}
@@ -107,7 +127,7 @@ export function ModuleDetail({ mod, out, insight, subtitle }: { mod: Mod; out: O
     </div><aside className="mv-side"><section className="mv-box"><h2 className="serif">Receipts</h2>
       {fatigueReview ? <p className="mono">Derived effect receipts are under review; the schedule counts above remain available.</p> : timing ? <TimingModuleReceipts evidence={timing} /> : cited.length ? <div className="mv-table-scroll" role="region" tabIndex={0} aria-label="Published module receipts (scrollable table)" data-scroll-region><table><caption className="sr-only">Published module receipts</caption><tbody>{cited.map((cite: Cite, index) => <tr key={index}><th scope="row">{cite.field || "value"}</th><td className="tnum">{text(cite.value)}</td></tr>)}</tbody></table></div> : <p className="mono">No cited measurements are published for this module.</p>}
       <p className="mono mv-source">{fatigueReview && "Historical source artifact: "}{sourceHref ? <a href={sourceHref} download>{source}</a> : <>{source} (not published)</>}</p>
-    </section><section className="mv-box"><h2 className="serif">Continue reading</h2><Link href="/analytics/browse">Back to the catalog</Link><Link href="/">Analytics hub</Link><Link href="/methodology/">Methodology</Link><Link href="/analytics/the-loop">Mechanism ledger</Link><Link href={`/analytics/ask/?q=${encodeURIComponent(timing?.askQuestion || mod.title)}`}>Ask Scout about this module</Link></section></aside></div>
+    </section><section className="mv-box"><h2 className="serif">Continue reading</h2><Link href="/analytics/browse">Back to the catalog</Link><Link href="/analytics/">Analytics by question</Link><Link href="/methodology/">Methodology</Link><Link href="/analytics/the-loop">Mechanism ledger</Link><Link href={`/analytics/ask/?q=${encodeURIComponent(timing?.askQuestion || mod.title)}`}>Ask Scout about this module</Link></section></aside></div>
     <RelatedReading kind="module" id={mod.id} />
     <style>{`.mv-crumbs{font-size:13px;color:var(--ink-3);padding:22px 0 6px}.mv-crumbs a{text-decoration:underline;text-underline-offset:3px}.mv-banner{display:inline-block;margin:8px 0 24px;padding:8px 14px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--paper-tint);font-size:13px}.mv-head{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:1px solid var(--rule-strong);padding-bottom:22px;margin-bottom:30px}.mv-dl{flex:none;white-space:nowrap}.mv-head h1{font-size:clamp(2.2rem,4.6vw,3.2rem);margin:4px 0;font-weight:500}.mv-sub,.mv-prose p,.mv-caveat p,.mv-reading p{color:var(--ink-2);line-height:1.6}.mv-dl,.mv-box a{color:var(--accent)}.mv-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px}.mv-nochart,.mv-caveat,.mv-reading,.mv-data-figure{margin:20px 0;padding:18px;border:1px solid var(--rule);border-radius:var(--radius-card);background:var(--paper-tint)}.mv-reading h2{margin-bottom:6px}.mv-prose{margin:24px 0}.mv-box{padding:18px;margin-bottom:20px;border:1px solid var(--rule);border-radius:var(--radius-card);background:var(--paper-raised)}.mv-box h2{font-size:19px;font-weight:500;margin-bottom:12px}.mv-box table,.mv-data-figure table{width:100%;border-collapse:collapse}.mv-data-figure table{min-width:560px}.mv-box tbody th{overflow-wrap:anywhere;padding-right:10px}.mv-data-figure,.mv-table-scroll{overflow-x:auto}.mv-box td,.mv-box th,.mv-data-figure td,.mv-data-figure th{padding:7px 0;border-bottom:1px solid var(--rule);font-size:13px;text-align:left}.mv-box th,.mv-data-figure th{color:var(--ink-3);font-weight:500}.mv-box td:last-child{text-align:right;overflow-wrap:anywhere}.mv-source{overflow-wrap:anywhere}.mv-box a{display:block;margin-top:9px;font-size:14px}@media(max-width:820px){.mv-grid{grid-template-columns:1fr}.mv-head{align-items:start;flex-direction:column}}`}</style>
   </div>;

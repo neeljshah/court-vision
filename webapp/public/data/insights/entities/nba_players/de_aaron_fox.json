@@ -4,9 +4,9 @@
   "display_name": "De'Aaron Fox",
   "one_liner": "De'Aaron Fox scores 24 points per 36 minutes on 47 percent shooting while hitting 34.1 percent of his threes.",
   "three_things": [
-    "Interior scoring holds the efficiency up: 47 percent overall against 34.1 percent from deep.",
-    "Playmaking is real but secondary at 6.3 assists per 36.",
-    "Free-throw accuracy sits at 77.2 percent."
+    "47 percent from the field overall against 34.1 percent from three.",
+    "6.3 assists per 36 minutes.",
+    "77.2 percent on free throws."
   ],
   "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used.",
   "cited": [

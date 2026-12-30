@@ -1,11 +1,11 @@
 ---
 name: Reproduction attestation
-about: Report a pass or fail running REPRODUCE.md on your own machine
+about: Report a pass, fail or blocked run of REPRODUCE.md on your own machine
 ---
 
-Ran the four commands in [REPRODUCE.md](https://github.com/neeljshah/court-vision/blob/master/REPRODUCE.md) on a fresh clone.
-Pass and fail reports are both welcome -- a fail gets fixed and thanked
-publicly.
+Pass, fail and "could not start" reports are all welcome. Steps:
+[REPRODUCE.md](https://github.com/neeljshah/court-vision/blob/master/REPRODUCE.md).
+Remove secrets, personal details and private paths from anything you paste.
 
 ## Environment
 
@@ -15,22 +15,16 @@ publicly.
 
 ## Result
 
-- [ ] PASS -- `check_all.py` exited 0
-- [ ] FAIL -- see anomalies below
+- [ ] PASS: `check_all.py` exited 0
+- [ ] FAIL: it ran and reported a failure or a guard warning
+- [ ] BLOCKED: I could not get that far (say which step)
 
-Paste the `check_all.py` summary line (the `total N pass N fail N no_check N
-runtime <N>s` line) here:
+Paste the `check_all.py` summary line (`total N pass N fail N no_check N runtime <N>s`) and the first
+error, if any:
 
 ```
 ```
 
-## Pass / fail counts
+`no_check` modules have no self-check yet; they are not failures.
 
-- Pass:
-- Fail:
-- No-check (expected, not a failure):
-
-## Anomalies / notes (free text)
-
-<!-- Anything unexpected: an error you had to work around, a slower/faster
-runtime than the recorded one, an OS-specific quirk. -->
+## What differed from the guide (free text)

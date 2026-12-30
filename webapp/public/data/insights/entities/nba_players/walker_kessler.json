@@ -5,8 +5,8 @@
   "one_liner": "Walker Kessler converts 66.1 percent of his field goals and 56.2 percent of his free throws -- the widest split of its kind in this set.",
   "three_things": [
     "66.1 percent from the field and 26.2 percent from three. The atlas does not report shot locations.",
-    "56.2 percent from the line is a real tactical liability late in games.",
-    "13.2 rebounds per 36 is the reason the minutes exist."
+    "56.2 percent on free throws.",
+    "13.2 rebounds per 36 minutes."
   ],
   "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used. The comparison is scoped to the players with insight files in this set. This manifest has no shot-blocking or rim-protection column, so the defensive half of his value is not represented here at all.",
   "cited": [

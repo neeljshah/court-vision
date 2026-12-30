@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { summarizeLibrarySource } from "./librarySourceSummaries";
 
@@ -31,6 +33,22 @@ describe("summarizeLibrarySource", () => {
     const summary = summarizeLibrarySource("other", { n_games: 42, observations: [{ team: "A", count: 4 }] });
     expect(summary.measurements).toContainEqual({ label: "Games", value: "42" });
     expect(summary.measurements).toContainEqual({ label: "Observations", value: "1 entries" });
+  });
+  it("states each published source's own population and never its withheld effect", () => {
+    const published = (id: string) => summarizeLibrarySource(id, JSON.parse(readFileSync(join(process.cwd(), "public", "data", "showcase", `${id}.json`), "utf8")));
+    const fatigue = published("novel_schedule_fatigue_tax");
+    expect(fatigue.scope).toBe("90 team-seasons. Offensive rating effect withheld because the source measured scoring margin.");
+    expect(JSON.stringify(fatigue)).not.toMatch(/per100|ortg/i);
+    for (const id of ["calibration_stability", "murphy_decomposition"]) {
+      expect(published(id).scope).toBe("MLB 27,351 observations. International soccer 4,265 observations. 10 bins per series.");
+    }
+    const onOff = published("on_off_showcase");
+    expect(onOff.scope).toBe("2024-25 had 353 ranked of 653 considered. 2025-26 had 350 ranked of 686 considered. Each season lists the top 15 and bottom 15.");
+    expect(onOff.previewRows[0][0]).toEqual({ label: "Season", value: "2024-25" });
+    const comeback = published("comeback_atlas");
+    expect(comeback.scope).toBe("84 published states, 77 with at least 30 games");
+    expect(comeback.previewRows[0].map(item => item.label)).toEqual(["Bucket", "Games", "Ticks"]);
+    expect(published("residual_autocorrelation").measurements).toContainEqual({ label: "Minimum residual variance", value: "1e-9" });
   });
   it("finds named nested row populations", () => {
     const summary = summarizeLibrarySource("other", { sports: { mlb: Array.from({ length: 8 }, (_, index) => ({ bucket: String(index) })), soccer: Array.from({ length: 8 }, (_, index) => ({ bucket: String(index) })) } });

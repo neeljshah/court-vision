@@ -1,5 +1,11 @@
 # Tests: where they live and how to run one
 
+**On the public repository** this folder holds two checks:
+[staged private paths](platform/test_no_leak_paths_staged.py) and the
+[pre-push guard](platformkit/ops/test_prepush_guard.py). Published claims are checked by
+[test_claim_consistency.py](../scripts/platformkit/eval_gate/test_claim_consistency.py).
+The rest of this page describes the full private tree.
+
 Counts below are as of 2026-10-20, on the full tree (master), from the command shown.
 
 ## Run ONE file, never the whole suite

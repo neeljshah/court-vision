@@ -1,5 +1,12 @@
+# The three forms beside this file: report_an_error.md, bug_report.md, reproduction-attestation.md
 blank_issues_enabled: false
 contact_links:
   - name: Evidence index
     url: https://github.com/neeljshah/court-vision/blob/master/EVIDENCE.md
     about: Check the claim-by-claim evidence index before opening an issue.
+  - name: Questions, hiring, access to the private engine
+    url: https://github.com/neeljshah/court-vision#contact
+    about: Email addresses and links are in the Contact section.
+  - name: Security problem
+    url: https://github.com/neeljshah/court-vision/blob/master/SECURITY.md
+    about: Report by email, not in a public issue.

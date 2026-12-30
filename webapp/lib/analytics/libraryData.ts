@@ -9,7 +9,7 @@ import type { Sport } from "./dashboardTypes";
 import type { LibraryEntry } from "./libraryTypes";
 import { summarizeLibrarySource } from "./librarySourceSummaries";
 import { loadPapers } from "./papers.server";
-import { noticesForModules } from "./dataIntegrity";
+import { noticesForModules, scheduleFatigueNotice } from "./dataIntegrity";
 import { moduleIdsForCitations } from "./sourceIntegrity.server";
 import { artifactDate, describeDate } from "./artifactProvenance";
 import { moduleDescription } from "./evidenceHub";
@@ -65,8 +65,13 @@ export function derivedAsOf(analysis: Pick<ResearchAnalysis, "asOf" | "sources">
 function integrityNotice(moduleIds: readonly string[]): string | undefined {
   const notices = noticesForModules(moduleIds);
   if (!notices.length) return undefined;
-  return notices.some(notice => notice.status === "under-review")
-    ? "Source integrity: under review (a stale input awaits recomposition)."
+  const underReview = notices.filter(notice => notice.status === "under-review");
+  const reasons = [
+    ...(underReview.some(notice => notice !== scheduleFatigueNotice) ? ["a stale input awaits recomposition"] : []),
+    ...(underReview.includes(scheduleFatigueNotice) ? ["offensive rating effect withheld because the source measured scoring margin"] : []),
+  ];
+  return reasons.length
+    ? `Source integrity: under review (${reasons.join("; ")}).`
     : "Source integrity: revision 2 on the segment-clean corpus; revision 1 values withdrawn.";
 }
 

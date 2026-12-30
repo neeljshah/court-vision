@@ -5,7 +5,7 @@
   "one_liner": "Orlando's Paolo Banchero carried a 37.3 PRA-per-36 rate over 6,621.6 minutes as the team's minutes leader.",
   "three_things": [
     "37.3 combined points, rebounds and assists per 36 minutes.",
-    "6,621.6 minutes makes it a durable, not a flash, sample.",
+    "The rate covers 6,621.6 minutes.",
     "The team scored 115.5 per game on a 102.9 pace proxy."
   ],
   "context_note": "The 'top contributor' is the player with the most total minutes for that team across the 3-season sample, not necessarily its best or highest-scoring player. PRA-per-36 sums points, rebounds, and assists per 36 minutes -- a raw box rate, not an impact metric. ppg_latest_season and pace_proxy_latest_season are single-season figures while games_total spans three seasons, and pace_proxy is a proxy, not official possession-based pace. The manifest is descriptive_only, with no schedule, opponent, or roster-continuity adjustment.",

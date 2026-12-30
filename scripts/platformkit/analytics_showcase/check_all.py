@@ -1,11 +1,9 @@
 """One-command proof that every analytics_showcase module still works.
 
-Discovers every *.py in this directory that exposes a --check mode (the
-literal substring "--check" appears somewhere in the file -- same signal a
-human would grep for), runs each SEQUENTIALLY via subprocess (one process at
-a time, never parallel), and reports pass/fail/duration. Modules that don't
-expose --check are listed too (status NO_CHECK) instead of silently
-skipped -- this is a proof tool, it doesn't get to hide gaps.
+Discovery looks for both "--check" and a main guard in the file text. This is a
+heuristic: it does not prove what a module's --check verifies. Each check runs in
+its own process, one at a time, and is reported with pass/fail and duration.
+Modules without --check are listed as NO_CHECK instead of being silently skipped.
 
 Read-only w.r.t. this file's own logic: it does not fix, build, or modify
 any other module. A module whose --check fails because its out/*.json
@@ -35,7 +33,7 @@ def discover():
         if path == SELF:
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
-        (has_check if "--check" in text else no_check).append(path)
+        (has_check if "--check" in text and "__main__" in text else no_check).append(path)
     return has_check, no_check
 
 

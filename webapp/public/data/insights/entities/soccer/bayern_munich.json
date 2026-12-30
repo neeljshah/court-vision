@@ -2,11 +2,11 @@
  "slug": "bayern_munich",
  "pack": "soccer",
  "display_name": "Bayern Munich",
- "one_liner": "Bayern Munich scored 3.2 goals per game over its last 10 -- the heaviest attack in this set.",
+ "one_liner": "Bayern Munich scored 3.2 goals per game over its last 10 -- the highest rate in this set.",
  "three_things": [
-  "Firepower drives the profile: 3.2 goals per game over the last 10 and a goal difference of +1.8 per game, the widest goal margin here.",
-  "Strong on the road too: 2.6 points per game over the prior 10 away matches, above 2.3 over the prior 10 at home.",
-  "The attack outshines the defense -- 1.4 goals conceded per game is ordinary, so the advantage is scoring, not shutouts (season clean-sheet rate 0.3636)."
+  "3.2 goals per game over the last 10 and a goal difference of +1.8 per game, the widest goal margin here.",
+  "2.6 points per game over the prior 10 away matches, 2.3 over the prior 10 at home.",
+  "1.4 goals conceded per game; season clean-sheet rate 0.3636."
  ],
  "context_note": "Descriptive last-10 and season rates as of the corpus end, not a prediction and not a causal claim. Goals-for over 10 matches swings with schedule strength; these rates carry no opponent, injury, or venue adjustment and revert as the window rolls.",
  "cited": [

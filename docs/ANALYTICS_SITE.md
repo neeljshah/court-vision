@@ -161,7 +161,7 @@ Everything below runs from a bare clone; nothing reads `data/` or `vault/`
 | Command | What it checks | Needs `node_modules`? |
 |---|---|---|
 | `cd scripts/platformkit/analytics_showcase && python check_all.py` | Every showcase module's own `--check` self-test | No (Python only) |
-| `python -m scripts.platformkit.analytics_showcase.build_site_manifest --check` | The manifest builder reproduces the committed manifest | No |
+| `python -m scripts.platformkit.analytics_showcase.build_site_manifest --check` | The committed manifest has the expected fields, and its check totals match the check report | No |
 | `python -m scripts.platformkit.analytics_showcase.validate_webapp_artifacts` | Shape-validates every committed showcase artifact | No |
 | `cd webapp && npm ci` | Installs deps -- required before any command below | -- |
 | `npm run typecheck` | TypeScript contract (hard gate in CI) | Yes |

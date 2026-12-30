@@ -46,6 +46,12 @@ function validPoint(bin: ReliabilityBin): bin is ReliabilityBin & { meanP: numbe
   return bin.meanP !== null && bin.meanY !== null;
 }
 
+/** The label carries the bin values: role="img" hides the per-point titles from screen readers. */
+function binValues(selected: ReliabilitySeries[]): string {
+  return selected.map(item => ({ side: item.side, bins: item.bins.filter(validPoint) })).filter(item => item.bins.length)
+    .map(item => `${labels[item.side]} ${item.bins.map(bin => `${bin.meanP.toFixed(2)} predicted, ${bin.meanY.toFixed(2)} observed`).join("; ")}`).join(". ");
+}
+
 function readState(series: ReliabilitySeries[]): { sport: string; choice: SeriesChoice; binRange: BinRange } {
   const params = new URLSearchParams(window.location.search);
   const requestedSport = params.get("sport");
@@ -90,8 +96,12 @@ export function CalibrationReliability({ series }: { series: ReliabilitySeries[]
     const url = new URL(window.location.href);
     url.searchParams.set("sport", sport);
     url.searchParams.set("series", choice);
+    if (binRange) {
+      url.searchParams.set("bin_lo", String(binRange.lo));
+      url.searchParams.set("bin_hi", String(binRange.hi));
+    }
     window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
-  }, [choice, restored, sport]);
+  }, [binRange, choice, restored, sport]);
 
   const selected = series.filter(item => item.sport === sport && (choice === "both" || item.side === choice));
   const corpus = selected[0]?.meta;
@@ -115,7 +125,7 @@ export function CalibrationReliability({ series }: { series: ReliabilitySeries[]
     {corpus && <p className="cr-corpus"><strong>{sportLabel(sport)}:</strong> {count(corpus.nRows)} ticks from {count(corpus.nGames)} games; ticks are not independent games.{corpus.lowPower ? " This corpus is flagged low power." : ""}</p>}
     <div className="cr-legend"><span><i className="cr-diagonal" />Perfect calibration</span>{selected.map(item => <span key={item.side}><i style={{ background: colors[item.side] }} />{labels[item.side]}</span>)}<span><i className="cr-hollow" />Low-n bin</span></div>
     {view === "chart" && <div className="cr-chart-wrap" role="region" aria-label="Reliability diagram (scrollable)" tabIndex={0}>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${sportLabel(sport)} reliability diagram`} data-testid="reliability-diagram">
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${sportLabel(sport)} reliability diagram: predicted probability vs observed frequency. ${binValues(selected)}.`} data-testid="reliability-diagram">
         <line x1={PAD.left} x2={PAD.left + plot} y1={PAD.top + plot} y2={PAD.top} className="cr-reference" />
         {TICKS.map(tick => <g key={tick}>
           <line x1={sx(tick)} x2={sx(tick)} y1={PAD.top} y2={PAD.top + plot} className="cr-grid" />

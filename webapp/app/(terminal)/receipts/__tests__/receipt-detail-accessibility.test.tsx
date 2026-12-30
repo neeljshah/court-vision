@@ -14,6 +14,7 @@ describe("receipt detail accessibility", () => {
     expect(screen.getAllByRole("main")).toHaveLength(1);
     expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
     expect(screen.getByRole("link", { name: /receipts/ })).toBeVisible();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 
   it.each(["8", "15"])("makes the model confidence-interval table keyboard reachable for row %s", (row) => {

@@ -8,6 +8,7 @@ import { ReceiptChip } from "@/components/showcase/ReceiptChip";
 import { DeltaBars } from "@/components/charts/DeltaBars";
 import { modelMinusMarket, DELTA_LEGEND } from "@/lib/scoreboardDelta";
 import { blobUrl } from "@/components/evidence";
+import { FIGURES } from "@/lib/figures";
 
 export type ScoreRow = {
   sport: string; market: string; checkpoint: string; n: number;
@@ -28,6 +29,13 @@ const SPORT: Record<string, string> = {
 const WHAT: Record<string, string> = { home_margin: "home margin", total_runs: "total runs", home_win_prob: "home win" };
 const WHEN: Record<string, string> = { end_q1: "end of Q1", end_q3: "end of Q3", q4_under5: "Q4, under 5 minutes" };
 
+/** Plain words shown before each verdict code; an unknown code is shown alone. */
+export const PLAIN_VERDICT: Record<string, string> = {
+  UNDERPOWERED: "Cannot tell: sample too small",
+  MARKET_SHARPER_PROVISIONAL: "Market scored better, on one data set",
+  MODEL_SHARPER_PROVISIONAL: "Model scored better, too few games to count",
+};
+
 export const sportName = (raw: string) => SPORT[raw] ?? raw;
 
 /** "total_runs|end_inning_7" -> "Total runs, end of inning 7"; an unknown key stays as it is. */
@@ -46,15 +54,22 @@ export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
   const asOf = board.generated_at;
   const day = asOf.slice(0, 10);
   const rows = byEvidenceWeight(board.rows);
+  const count = (prefix: string) => rows.filter((r) => r.verdict.startsWith(prefix)).length;
   return (
     <section aria-labelledby="scoreboard-h" className="mt-10">
       <h2 id="scoreboard-h" className="microlabel">In-game scoreboard: model minus market</h2>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground" data-testid="scoreboard-reading">
+        How to read it: {count("UNDERPOWERED")} of {rows.length} rows have too few games for a verdict,{" "}
+        {count("MARKET_SHARPER")} favours the market, and {count("MODEL_SHARPER")} favour the model on small
+        samples that I do not treat as a result. The separate live-price test under the table found the model behind the market on MLB.
+      </p>
       <Panel className="mt-2">
         <PanelHead title="paired Brier / CRPS difference, 95% CI, verdict (lower is better)" asOf={day} />
-        <div role="region" aria-label="In-game scoreboard table, scrolls sideways" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <div role="region" aria-label="In-game scoreboard table" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           {/* whitespace-nowrap once, on the table: every cell inherits it inside the scroll wrapper;
-              only the small-sample note opts back out (whitespace-normal). */}
-          <table className="w-full border-collapse whitespace-nowrap text-[13.5px]">
+              only the small-sample note opts back out (whitespace-normal). Under 1200px stack-table
+              (globals.css) stacks each row; the explicit roles keep the semantics display: grid drops. */}
+          <table role="table" className="stack-table w-full border-collapse whitespace-nowrap text-[13.5px]">
             <thead>
               <tr className="text-left">
                 <th scope="col" className="microlabel px-3 py-2">sport</th>
@@ -66,17 +81,17 @@ export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
                 <th scope="col" className="microlabel px-3 py-2">verdict</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {rows.map((r) => {
                 const d = modelMinusMarket(r.paired_delta_mean, r.paired_delta_95ci);
                 const small = r.verdict.startsWith("MODEL_SHARPER");
                 return (
-                  <tr key={`${r.sport}|${r.checkpoint}`} className="border-t border-border hover:bg-surface-2">
-                    <td className="px-3 py-2" title={r.sport}>{sportName(r.sport)}</td>
-                    <td className="px-3 py-2">{r.market.replace("total_runs", "total runs")}</td>
-                    <td className="px-3 py-2 text-xs" title={r.checkpoint}>{checkpointName(r.checkpoint)}</td>
-                    <td className="px-3 py-2 text-right font-data tabular">{r.n}</td>
-                    <td className="px-3 py-2">
+                  <tr key={`${r.sport}|${r.checkpoint}`} role="row" className="border-t border-border hover:bg-surface-2">
+                    <td role="cell" className="px-3 py-2" title={r.sport}>{sportName(r.sport)}</td>
+                    <td role="cell" className="px-3 py-2">{r.market.replace("total_runs", "total runs")}</td>
+                    <td role="cell" className="px-3 py-2 text-xs" title={r.checkpoint}>{checkpointName(r.checkpoint)}</td>
+                    <td role="cell" data-prefix="n =" className="px-3 py-2 text-right font-data tabular">{r.n}</td>
+                    <td role="cell" data-label="model &minus; market" className="px-3 py-2">
                       {d ? (
                         <div className="flex items-center gap-2">
                           <DeltaBars delta={d.delta} ci={d.ci} verdict={r.verdict} />
@@ -88,10 +103,11 @@ export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
                         <span className="text-xs text-stale">delta not finite in the artifact; not shown</span>
                       )}
                     </td>
-                    <td className="px-3 py-2 text-right font-data tabular text-muted-foreground">
+                    <td role="cell" data-label="95% CI" className="px-3 py-2 text-right font-data tabular text-muted-foreground">
                       {d ? `[${fmt(d.ci[0])}, ${fmt(d.ci[1])}]` : "-"}
                     </td>
-                    <td className="px-3 py-2">
+                    <td role="cell" data-wide className="px-3 py-2">
+                      {PLAIN_VERDICT[r.verdict] && <div className="text-foreground">{PLAIN_VERDICT[r.verdict]}</div>}
                       <span className="inline-block border border-border px-1.5 py-px font-data text-xs text-foreground">
                         {r.verdict}
                       </span>
@@ -116,8 +132,9 @@ export function HomeScoreboard({ board }: { board: Scoreboard | null }) {
         </div>
       </Panel>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground" data-testid="live-price-test">
-        A separate test on paired live prices (2026-09-14) found the in-game model behind the market on win
-        probability: MLB, 227 games, and soccer, 51 games. That corpus later failed our own join-integrity check;
+        A separate test on paired live prices ({FIGURES.mlb_ingame_vs_kalshi_mid.as_of}) found the in-game model behind the market on win
+        probability: MLB, {FIGURES.mlb_ingame_vs_kalshi_mid.n} games, and soccer, {FIGURES.soccer_ingame_vs_kalshi_mid.n} games.
+        Those games later failed my own data-matching (join-integrity) check;
         the revised MLB run gives the same verdict. The soccer verdict has not been re-established.{" "}
         <a href={blobUrl("docs/evidence/ingame/GATE_A0_2026-09-14.md")} className="text-foreground underline underline-offset-2">Read the test record</a>.
       </p>

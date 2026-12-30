@@ -14,11 +14,16 @@ const EVIDENCE_LINKS: Array<{ label: string; href: string; external?: boolean; s
   { label: "Retraction record", href: "/evidence/retractions/" },
   { label: "Model cards", href: "/desk/model-cards/" },
   { label: "Methodology", href: "/methodology/" },
+  { label: "Paper record (simulated fills)", href: "/paper-trading/" },
   { label: "Desk health", href: "/desk/health/" },
+  { label: "Analytics by question", href: "/analytics/" },
   { label: "Findings", href: "/analytics/findings/" },
+  { label: "Rejected ideas (graveyard)", href: "/graveyard/" },
   { label: "About", href: "/about/" },
   { label: "Football tracking", href: "/soccer-tracking/", static: true },
+  { label: "Football tracking: the numbers in depth", href: "/soccer-tracking/details/", static: true },
   { label: "Tracking plan by sport", href: "/tracking/", static: true },
+  { label: "Basketball tracking: every check", href: "/tracking/basketball/", static: true },
 ];
 
 export function SiteFooter({ dates }: { dates: SnapshotDates }) {

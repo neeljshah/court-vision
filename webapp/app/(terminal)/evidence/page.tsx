@@ -3,6 +3,7 @@
 
 import { buildClaimIndex } from "@/lib/evidence.server";
 import { ClaimIndex } from "@/components/evidence/ClaimIndex";
+import Link from "next/link";
 import { EvidenceHubLinks } from "@/components/shell/EvidenceHubLinks";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
@@ -12,10 +13,9 @@ import { pageMeta } from "@/lib/seo/meta";
 const INDEX = buildClaimIndex();
 
 export const metadata: Metadata = pageMeta("/evidence/", {
-  title: "Evidence",
+  title: "Evidence: what was built and measured",
   description:
-    `The ${INDEX.claimCount} evidence claims, grouped into ${INDEX.buckets.length} buckets, each with its strongest receipt. ` +
-    "Calibration and engineering evidence only -- no dollar edge claimed.",
+    `${INDEX.claimCount} pages on what was built or measured, how it was checked, and the file each one comes from. No return or profit is claimed.`,
 });
 
 export default function EvidencePage() {
@@ -29,11 +29,14 @@ export default function EvidencePage() {
           Evidence
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          CourtVision forecasts NBA, MLB, soccer and tennis games and scores itself
-          against market prices. These {index.claimCount} pages say what was built or
-          measured, how, and which file it comes from. No dollar
-          edge, ROI, or bankroll result is claimed anywhere on this page --
-          calibration and engineering evidence only.
+          This is the place to check a claim. Each of the {index.claimCount} pages below opens with
+          the claim in one sentence, its number and sample, the file it is read from, and how to
+          check it yourself; where the code is private, the page says so. No model here scored
+          better than the closing price, and no return or profit is claimed.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Short on time? Take the <Link href="/start/" className="text-foreground underline underline-offset-2">five-minute tour</Link>,
+          or read the <Link href="/evidence/retractions/" className="text-foreground underline underline-offset-2">figures I withdrew</Link>.
         </p>
       </header>
 

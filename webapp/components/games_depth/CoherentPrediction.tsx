@@ -9,7 +9,8 @@
 // if a residual band is not supplied the bar honestly shows the point only.
 //
 // HONESTY RAILS: probability only -- NO $ anywhere. A missing prob renders an
-// honest empty state, never a fabricated number. vs_close is UNPROVEN.
+// honest empty state, never a fabricated number. One game is never a
+// verdict against the close; closeNote carries the many-game one.
 
 import * as React from "react";
 import type { Report } from "@/lib/api";
@@ -22,6 +23,8 @@ export interface CoherentPredictionProps {
   report: Report | null;
   sport: string;
   className?: string;
+  /** How this sport's model compares with the close over many games; read from data by the page. */
+  closeNote?: string;
 }
 
 // Descriptive per-sport engine label for the ProvenanceBadge. soccer family is
@@ -68,6 +71,7 @@ export function CoherentPrediction({
   report,
   sport,
   className,
+  closeNote = "One game cannot be scored against the close (the last market price before the start).",
 }: CoherentPredictionProps) {
   const pick = headlinePick(report);
   const leak = report?.pregame?.leak_guard;
@@ -116,10 +120,8 @@ export function CoherentPrediction({
           ) : (
             <ProvenanceBadge model={engineLabel(sport)} phase="pregame" />
           )}
-          <span className="font-data text-[10px] text-faint">
-            vs-close UNPROVEN
-          </span>
         </div>
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground" data-testid="close-note">{closeNote}</p>
       </div>
     </Panel>
   );

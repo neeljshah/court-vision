@@ -1,7 +1,7 @@
-"""Track-record ledger + calibration-drift monitor (blueprint X3 / mcp-and-ledger).
+"""Track-record ledger + calibration-drift monitor.
 
 Self-contained (numpy + stdlib). An APPEND-ONLY log of every prediction (and its eventual outcome)
-is the trust moat: an auditable, timestamped calibration record a skeptic can replay. The drift
+gives an auditable, timestamped calibration record that a skeptic can replay. The drift
 monitor flags when recent calibration degrades vs a rolling baseline (catches silent data drift).
 
 It logs probabilities + outcomes and reports Brier/ECE only -- it never logs or implies a dollar
@@ -113,7 +113,7 @@ def drift_report(rows: List[LedgerRow], now_iso: str, recent_days: float = 7.0,
     return DriftReport(rb, bb, delta, threshold, bool(rb > threshold), len(recent), len(baseline))
 
 
-# --- FWER charge-ledger schema (S13) -------------------------------------------------
+# --- Schema of the family-wise error (FWER) charge ledger -------------------------------------------------
 # A DIFFERENT file from the LedgerRow track-record above: data/cache/eval_gate/backtest_fwer.jsonl
 # holds the cumulative-K charge rows written by backtest_runner._charge_ledger. Kept here so the
 # writer, the loader and any future reader (results index, nightly backup) share one shape.
@@ -125,7 +125,7 @@ FWER_TIERS = ("T2", "T3")
 def load_fwer(path) -> List[dict]:
     """Load the FWER charge ledger; absent optional fields read back as None.
 
-    Additive by construction: a pre-S13 row is returned exactly as written except that the
+    Additive by construction: a row written before those fields existed is returned exactly as written except that the
     five optional keys appear with value None, so old and new rows present one shape to readers.
     """
     rows: List[dict] = []
@@ -143,7 +143,7 @@ def load_fwer(path) -> List[dict]:
 def next_k_family(rows: List[dict], family: Optional[str]) -> Optional[int]:
     """1 + the charges already made to `family`; first row of a family = 1, no family -> None.
 
-    S89: COUNT, not max. Rows charged before a family was frozen each carry k_family 1
+    COUNT, not max. Rows charged before a family was frozen each carry k_family 1
     (families of one), so a max over the aliased set would undercount. Aliases resolve
     through family_bars.FAMILY_ALIASES; with no alias the count and the max agree.
     """
@@ -152,7 +152,7 @@ def next_k_family(rows: List[dict], family: Optional[str]) -> Optional[int]:
     from scripts.platformkit.eval_gate.family_bars import resolve_family
 
     target = resolve_family(family)
-    # S134: the count rule is `family` (aliases resolved); k_family is NOT part of it -- a
-    # pre-S13 row with family set and k_family None is still a charge against that family.
+    # The count rule is `family` (aliases resolved); k_family is NOT part of it -- a
+    # older row with family set and k_family None is still a charge against that family.
     return 1 + sum(1 for r in rows if r.get("family") is not None
                    and resolve_family(r.get("family")) == target)

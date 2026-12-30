@@ -1,7 +1,6 @@
-"""Per-file tests for the eval-gate pure core (blueprint N1).
+"""Tests for the eval-gate core: scoring math, leak guard and the clustered Diebold-Mariano test.
 
-Runs under pytest. numpy + stdlib only.
-Proves the math + the leak guard + the cluster-robust DM behavior the gate relies on.
+Each metric is checked against known values. numpy + stdlib only; runs under pytest.
 """
 from __future__ import annotations
 from math import atan, pi
@@ -188,7 +187,7 @@ if __name__ == "__main__":
 
 
 def test_s40b_rt4_interval_uses_the_same_t_distribution_as_the_p_value():
-    """RT-4: ci95 used the normal 1.96 while p_value used Student-t with g-1 df.
+    """ci95 once used the normal 1.96 while p_value used Student-t with g-1 df.
     Measured before the fix (g=4, d=[0.7,0.2,0.2,0.7]): p_value(t,3)=0.0526, NOT
     significant, yet ci95=(0.16710, 0.73290) EXCLUDED 0 and read as significant --
     and run_gate._verdict / hedge_trial_runner.verdict_of both read that sign."""

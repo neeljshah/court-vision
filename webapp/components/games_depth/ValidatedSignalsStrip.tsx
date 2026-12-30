@@ -66,7 +66,7 @@ export function ValidatedSignalsStrip({
 
         <p className="mt-2 border-t border-border pt-2 font-data text-[10px] leading-relaxed text-faint">
           Gate verdicts are scouting notes; none feeds the published prediction. Calibration, not a
-          market edge. vs-close UNPROVEN. No $.
+          market edge: none has been shown to improve on the closing price. No $.
         </p>
       </div>
     </Panel>

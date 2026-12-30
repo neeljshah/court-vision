@@ -80,8 +80,8 @@ describe("BetDetailPage (server) first render", () => {
     render(<BetDetailPage params={{ betId: fillParam(first) }} />);
 
     const badge = screen.getByTestId("bet-detail-last-updated");
-    expect(badge).toHaveTextContent(`as of ${baked.as_of.slice(0, 10)}`);
-    expect(badge).not.toHaveTextContent("not stated");
+    expect(badge).toHaveTextContent(`Archived fill. Data as of ${baked.as_of.slice(0, 10)}.`);
+    expect(badge).not.toHaveAttribute("aria-label");
     expect(screen.queryByText("loading...")).not.toBeInTheDocument();
     expect(screen.queryByText(/trade not found/)).not.toBeInTheDocument();
     expect(screen.getByTestId("detail-units")).toHaveTextContent(`${(first.stake_units as number).toFixed(2)}u`);
@@ -96,6 +96,8 @@ describe("BetDetailPage (server) first render", () => {
     expect(banner).toHaveTextContent("PAPER ONLY");
     expect(banner).toHaveAttribute("role", "alert");
     expect(document.body.textContent).not.toMatch(/\$\s*\d/);
+    expect(screen.getByTestId("fill-plain")).toHaveTextContent(`filled on ${first.ts.slice(0, 10)}`);
+    expect(screen.queryByTestId("decision-trail")).toBeNull();
   });
 
   it("seeds nothing on a live (non-snapshot) build: the client loads as before, banner still shown", () => {
@@ -105,6 +107,7 @@ describe("BetDetailPage (server) first render", () => {
     render(<BetDetailPage params={{ betId: fillParam(first) }} />);
     expect(screen.getByTestId("bet-detail-last-updated")).toHaveTextContent("checking");
     expect(screen.getByText("loading...")).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent)).toEqual(["Paper fill"]);
     expect(screen.getByTestId("real-money-deny-banner")).toHaveTextContent("PAPER ONLY");
   });
 
@@ -113,7 +116,7 @@ describe("BetDetailPage (server) first render", () => {
     const unknown = encodeURIComponent("nba|KXNBAGAME-NONE|no|2026-10-09T00:00:00Z|1");
     mode.betId = unknown;
     render(<BetDetailPage params={{ betId: unknown }} />);
-    expect(screen.getByTestId("bet-detail-last-updated")).toHaveTextContent("as of not stated");
+    expect(screen.getByTestId("bet-detail-last-updated")).toHaveTextContent("Data as of date unavailable.");
     expect(screen.getByText("loading...")).toBeInTheDocument();
   });
 });

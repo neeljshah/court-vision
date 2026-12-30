@@ -2,11 +2,11 @@
   "slug": "paolo_banchero",
   "pack": "nba_players",
   "display_name": "Paolo Banchero",
-  "one_liner": "Paolo Banchero carries 24.2 points and 5.3 assists per 36 minutes on 45.5 percent shooting -- volume ahead of efficiency.",
+  "one_liner": "Paolo Banchero averages 24.2 points and 5.3 assists per 36 minutes on 45.5 percent from the field.",
   "three_things": [
-    "24.2 points per 36 with 5.3 assists: a forward asked to initiate.",
-    "The efficiency has not caught up: 45.5 percent from the field, 32.5 percent from three.",
-    "Rebounding contributes 7.8 per 36."
+    "24.2 points per 36 minutes with 5.3 assists.",
+    "45.5 percent from the field, 32.5 percent from three.",
+    "7.8 rebounds per 36 minutes."
   ],
   "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used.",
   "cited": [

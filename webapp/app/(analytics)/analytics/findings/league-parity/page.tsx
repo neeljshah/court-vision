@@ -6,7 +6,7 @@
 // partial-vs-full-season, and games are pooled with any playoff rows (no
 // game-type split), so this is 3 seasons of description, never a trend claim
 // and never a forecast. Server component, static export, no client JS, verbatim
-// numbers (never toFixed, never re-rounded).
+// numbers, except the win-rate spread, shown in percentage points.
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { loadArtifact, type Artifact } from "@/lib/showcase.server";
@@ -149,9 +149,9 @@ export default function LeagueParityPage() {
               <th scope="col" style={th}>Games</th>
               <th scope="col" style={th}>Teams</th>
               <th scope="col" style={th}>Win-share Gini</th>
-              <th scope="col" style={th}>Win% stdev</th>
+              <th scope="col" style={th}>Win-rate standard deviation (percentage points)</th>
               <th scope="col" style={th}>Mean abs margin</th>
-              <th scope="col" style={th}>% close (&le;5)</th>
+              <th scope="col" style={th}>Close games (&le;5)</th>
             </tr>
           </thead>
           <tbody>
@@ -167,9 +167,9 @@ export default function LeagueParityPage() {
                 <td style={td} className="mono">{s.n_games}</td>
                 <td style={td} className="mono">{s.n_teams}</td>
                 <td style={{ ...td, fontWeight: 600 }} className="mono">{s.win_share_gini}</td>
-                <td style={td} className="mono">{s.win_pct_stdev}</td>
+                <td style={td} className="mono">{(100 * s.win_pct_stdev).toFixed(2)}</td>
                 <td style={td} className="mono">{s.margin_mean_abs}</td>
-                <td style={td} className="mono">{s.pct_close_games_le5}</td>
+                <td style={td} className="mono">{s.pct_close_games_le5}%</td>
               </tr>
             ))}
           </tbody>

@@ -54,7 +54,7 @@ describe("revision 2 Brier Scout answers", () => {
       expect(answer, question).toContain("rows, not games");
       expect(result?.entry?.a, question).toMatchObject({
         source_artifact: source,
-        as_of: "unknown",
+        as_of: bss.as_of, date_kind: "snapshot",
         status: question === "Is any sport's market beatable?" ? "refused" : "ok",
       });
     }

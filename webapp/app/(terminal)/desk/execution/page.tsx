@@ -2,7 +2,9 @@
 // markouts and the latency ledger. Build-time read via desk.server.
 
 import { loadDesk, refusalsFor, fmt, counts } from "@/lib/desk.server";
+import { receiptHref } from "@/components/desk/deskExtras.server";
 import { DeskShell, NotAvailable, Section, T } from "@/components/desk/DeskShell";
+import { RecorderMissing } from "@/components/desk/RecorderMissing";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
 
@@ -47,26 +49,31 @@ export default function DeskExecutionPage() {
             rows={arms.map(([a, v]) => [a, fmt(v.quote_hours, 2),
               v.quote_hours == null ? "-" : <PaceBar key="p" hours={v.quote_hours} max={maxH} />])} />
         ) : (
-          <p className="px-3 py-2 text-xs">
-            This export holds no live quote recorder receipt for its night, so there are no quote hours to show.
-          </p>
+          <RecorderMissing night={desk?.date} what="quote hours" />
         )}
       </Section>
 
       <Section title={`Fill realism${fr ? ` (night ${fr.date})` : ""}`} asOf={fr?.date} source={fr?.source}>
         {fr ? (
           <>
-            <T head={["TTL s", "units", "quotes placed", "fills credited"]}
+            <T head={["quote life, s", "contracts", "quotes placed", "fills credited"]}
               rows={fr.grid_table.map((g) => [g.ttl_s, g.units, g.quotes_placed ?? "-", g.fills_credited ?? "-"])} />
             <p className="px-3 py-2 font-data text-[12px] text-faint">
               by side: {counts(fr.by_side)}; by fill basis: {counts(fr.by_fill_basis)};
               quote-life expiries {fr.quote_life_expiry ?? "-"}
+            </p>
+            <p className="px-3 pb-2 text-xs text-muted-foreground">
+              Quote life is how long a quote stays up before it is withdrawn. &quot;through&quot; means a recorded trade
+              went past the quote&apos;s price; &quot;touch_queue&quot; means trades at that price used up the queue ahead of it.
             </p>
           </>
         ) : <NotAvailable refusals={refusalsFor(desk, "execution.fill_realism")} />}
       </Section>
 
       <Section title="Markouts (fill realism; probability points x 100 per contract, fill-weighted; a diagnostic)" asOf={fr?.date} source={fr?.source}>
+        <p className="px-3 pt-2 text-xs text-muted-foreground">
+          A markout is the market price some seconds after the fill minus the fill price, with the fee taken off. INSUFFICIENT means too few fills to judge.
+        </p>
         {fr ? (
           // Every horizon in the fill_realism receipts carries the verdict INSUFFICIENT; the export drops that field.
           <T head={["horizon s", "n", "mean", "verdict"]}
@@ -85,6 +92,12 @@ export default function DeskExecutionPage() {
                 q.p99 ?? "-", p.book_moved_first_share == null ? "-" : fmt(p.book_moved_first_share, 3)];
             })} />
         ) : <NotAvailable refusals={refusalsFor(desk, "execution.latency")} />}
+        {lat && lat.pooled.every((p) => !p.first_mid_change_minus_event_s?.n) ? (
+          <p className="px-3 py-2 text-xs text-muted-foreground" data-testid="latency-empty">
+            Empty because the receipt timed no game event, so there is no delay to report. Other nights are in{" "}
+            <a className="underline" href={receiptHref("docs/evidence/forward/latency") ?? undefined}>the latency receipts</a>.
+          </p>
+        ) : null}
       </Section>
 
       <Section title="Execution-quality receipt" source={eq?.source}>

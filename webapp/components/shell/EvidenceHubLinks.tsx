@@ -4,9 +4,11 @@ import Link from "next/link";
 import { githubDoc } from "./nav";
 
 const HUB: Array<{ label: string; href: string; note: string; external?: boolean }> = [
+  { label: "Five-minute tour", href: "/start/", note: "five stops for a reviewer" },
   { label: "Receipts ledger", href: "/receipts/", note: "every scored row, losses included" },
-  { label: "Model cards", href: githubDoc("docs/evidence/model_cards/INDEX.json"), note: "what each model is scored on", external: true },
+  { label: "Model cards", href: "/desk/model-cards/", note: "how each sport's models work, with their scores" },
   { label: "Retraction record", href: "/evidence/retractions/", note: "withdrawn figures and their replacements" },
+  { label: "Rejected ideas", href: "/graveyard/", note: "ideas tested, with the ones that failed" },
   { label: "Reproduce", href: githubDoc("REPRODUCE.md"), note: "commands to re-run the checks", external: true },
   { label: "Evidence packet", href: githubDoc("docs/JOB_EVIDENCE_PACKET.md"), note: "the source for every number", external: true },
 ];

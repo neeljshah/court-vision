@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ReceiptChip } from "@/components/showcase/ReceiptChip";
 import type { Desk } from "@/lib/desk.server";
+import { plainDay } from "@/components/shell/snapshot.server";
 
 export function HomeForwardStatus({ desk }: { desk: Desk | null }) {
   const nights = desk?.health?.nights ?? [];
@@ -10,16 +11,16 @@ export function HomeForwardStatus({ desk }: { desk: Desk | null }) {
   return (
     <div className="metric border border-border bg-card p-3 text-sm" data-testid="forward-status">
       <p className="m-0 text-foreground">
-        PAPER ONLY: a prospective, receipt-backed series started on 2026-10-06. The published record
+        <b>No verdict yet: too few qualifying games.</b> PAPER ONLY: a prospective, receipt-backed series started on 2026-10-06. The published record
         ends on the date below and has no calibration verdict yet.
       </p>
       <div className="mt-1 font-data text-xs text-muted-foreground">
         <span data-role="verdict" className="border border-border px-1.5 text-foreground">INSUFFICIENT</span>{" "}
         {last ? (
           <>
-            <span data-role="n">latest published night {last.date}: {last.status ?? "status not recorded"}</span>
+            <span data-role="n">last published night {plainDay(last.date)}: {last.status ?? "status not recorded"}</span>
             {last.reasons?.length ? ` (${last.reasons.join(", ")})` : ""} &middot;{" "}
-            <span data-role="asof">as of {desk!.date}</span>
+            <span data-role="asof">export ends {plainDay(desk!.date)}</span>
             <span data-role="receipt">
               <ReceiptChip sourceArtifact="webapp/public/data/desk/latest.json" asOf={desk!.date}
                 verified="descriptive_only" verdict="INSUFFICIENT" />

@@ -13,7 +13,8 @@
     "status": "ok",
     "answer": "This snapshot does not establish which sport is inherently most predictable. For the graded in-game outcomes, MLB market Brier is 0.151008 and model Brier 0.166759 on 27,351 rows; international soccer market Brier is 0.195157 and model Brier 0.332522 on 4,265 rows. Outcomes, base rates, and observation sets differ, so raw Brier is not an overall cross-sport predictability ranking. Against each published climatology, MLB model/market BSS are +0.3327/+0.3957; soccer values are -0.8569/-0.0898. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "cross-sport",
@@ -32,7 +33,8 @@
     "status": "ok",
     "answer": "Among the two published all-row sport aggregates, international soccer is further behind on relative BSS versus market: -0.7039 across 4,265 rows, compared with MLB -0.1043 across 27,351 rows. The soccer 0-15 minute checkpoint is the most negative published relative score, -1.1707 on 566 rows. This is a comparison of published rows and checkpoints, not a ranking of all sports or games. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "cross-sport",
@@ -51,7 +53,8 @@
     "status": "ok",
     "answer": "Relative to the market, MLB late innings are closest: model-versus-market BSS is -0.0918 in innings 7+ (7,442 rows), versus -0.1068 in innings 1-3 (9,489) and -0.1133 in innings 4-6 (9,752). All three are negative. Absolute model Brier also falls from 0.230077 early to 0.094548 late, but these checkpoints contain different observations; this does not show causal improvement or learning within games. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "mlb",
@@ -70,7 +73,8 @@
     "status": "ok",
     "answer": "Of the two scored market types in this exhibit, MLB in-game moneyline has the lower market 10-bin ECE: 0.049057 over 27,351 graded rows and 178 files, versus soccer match result 0.281866 over 4,265 rows and 27 files. Their model ECE values are 0.057367 and 0.400236, respectively. This compares these corpora and outcomes only; files are not games. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "calibration",
@@ -89,7 +93,8 @@
     "status": "ok",
     "answer": "The market-type exhibit reports MLB in-game moneyline model/market Brier 0.166759/0.151008, with its reported model-minus-market gap +0.015752 over 27,351 rows. Soccer match result is 0.332522/0.195157, gap +0.137365 over 4,265 rows. Lower Brier is better, so the market leads in both published corpora. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "calibration",
@@ -165,7 +170,8 @@
     "status": "ok",
     "answer": "In these observed score paths, MLB LCF is 0.7368 at 3 runs (97/174 usable games) and international-soccer LCF is 0.5994 at 1 goal (12/26). Each is the median fraction of the observed clock at the first tick after which the absolute score gap stays at least the threshold through the final observed tick, among qualifying games. Runs and goals, and innings and minutes, are not equated, so this is no universal ranking or live point-of-no-return forecast. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_live_clock_fraction.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_live_clock_fraction"
    },
    "tags": [
@@ -185,7 +191,8 @@
     "status": "ok",
     "answer": "MFP cannot answer where the in-game market knows the most. It compares the market price recorded on the same in-game tick, not a closing reference, with one scoreboard-only model at retrospective checkpoints. The unweighted mean MFP is 0.9225 across 19 international-soccer checkpoints versus 0.1487 across 10 MLB checkpoints; the final rows are 1.4861 (n=33) and 0.411 (n=46). Counts are checkpoint observations, not games, and different clocks, populations and model misspecification prevent a causal sport ranking. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -413,7 +420,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The artifact does not rank control, but it shows a clear shift in location. When the pitcher is ahead, the in-zone rate is 0.4039 and the strike rate 0.4034 on 204,283 pitches, against 0.5855 and 0.4981 when he is behind. On two-strike counts, which overlap those classes, the in-zone rate is 0.4324 and the strike rate 0.4210. Pitchers throw outside the zone more often when they are ahead.",
+    "answer": "The artifact does not rank control, but it shows a clear shift in location. When ahead, pitchers were in the zone on 40.39% of 204,107 classified locations. The strike code appeared on 40.34% of 204,283 pitches. When behind, they were in the zone on 58.55% of 181,462 classified locations, and the strike code appeared on 49.81% of 183,042 pitches. On two-strike counts, which overlap those classes, the in-zone rate is 43.24% and the strike-code rate 42.10%. Pitches put in play have their own code and are not in the strike rate.",
     "source_artifact": "webapp/public/data/showcase/mlb_count_leverage.json",
     "as_of": "2026-07-25"
    },
@@ -470,7 +477,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "It gets much more fastball-heavy. In pitcher-behind counts the four-seamer is 35.25% of pitches and the sinker 19.28%, against 31.30% and 16.54% in even counts. Sliders move the other way -- 13.14% behind versus 14.22% even -- because a breaking ball is a luxury you cannot afford at 3-1.",
+    "answer": "Fastballs take a larger share. Among pitches with a recorded type, four-seamers made up 35.25% when behind and 31.30% when even, and sinkers 19.28% and 16.54%. Sliders move the other way, 13.14% behind versus 14.22% even. These shares do not show why pitchers chose them.",
     "source_artifact": "webapp/public/data/showcase/mlb_count_leverage.json",
     "as_of": "2026-07-25"
    },
@@ -643,7 +650,8 @@
     "status": "ok",
     "answer": "Over 27,351 graded rows, the MLB model/market Brier is 0.1668/0.1510 in this kernel-transfer summary. Its Murphy reliability gap is +0.002194 and resolution gap is about -0.0149; the binned decomposition shows the larger difference in resolution. These descriptive components do not establish how a tested recalibration would perform. Generated 2026-09-17 UTC; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/kernel_transfer.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-17T00:05:53.901291+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "mlb",
@@ -662,7 +670,8 @@
     "status": "ok",
     "answer": "Only where both sides are the same kind of quantity. The kernel-transfer module marks the Murphy reliability component comparable across sports because both are Brier scores of a probability against a binary outcome, and explicitly marks the CRPS totals row not comparable, because CRPS scores a full run-count distribution and Murphy reliability is undefined for it. It is never forced onto the Brier axis.",
     "source_artifact": "webapp/public/data/showcase/kernel_transfer.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-17T00:05:53.901291+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "cross-sport",
@@ -698,7 +707,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The market is measurably sharper at the first checkpoint and the rest are noise. End of Q1 gives a model-minus-market delta of +0.0084 with a 95% CI of [+0.0008, +0.0161] over 1,592 games, labeled MARKET_SHARPER_PROVISIONAL; halftime (+0.0040), end of Q3 (-0.0011) and the final five minutes (-0.0019) all carry CIs spanning zero and are labeled UNDERPOWERED.",
+    "answer": "The market had the lower Brier at the first checkpoint, and the later three are unresolved. End of Q1 gives a model-minus-market delta of +0.0084 with a 95% CI of [+0.0008, +0.0161] over 1,592 games, labeled MARKET_SHARPER_PROVISIONAL; halftime (+0.0040), end of Q3 (-0.0011) and the final five minutes (-0.0019) all carry CIs that include zero and are labeled UNDERPOWERED. After Q1 the NBA intervals include zero, so the comparison remains unresolved.",
     "source_artifact": "webapp/public/data/showcase/cross_sport_scoreboard.json",
     "as_of": "2026-07-22"
    },
@@ -719,7 +728,8 @@
     "status": "ok",
     "answer": "The only rows where the model is provisionally sharper are MLB total-runs checkpoints, not win probability -- 3 MODEL_SHARPER_PROVISIONAL out of 10 MLB in-game checkpoints, with the other 7 (including every home-margin row) underpowered, while pregame total_runs is underpowered at n=300. On binary win probability no row favors the model with a verdict: the market is sharper or the row is underpowered.",
     "source_artifact": "webapp/public/data/showcase/kernel_transfer.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-17T00:05:53.901291+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "model-vs-market",
@@ -852,7 +862,8 @@
     "status": "ok",
     "answer": "The scored MLB moneyline corpus has 27,351 graded rows across 178 files; soccer match result has 4,265 rows across 27 files. MLB has about 6.4 times as many graded rows. The exhibit separately excludes byte-identical mlb_clean to avoid double-counting. File counts are not game counts, and corpus size alone does not determine a verdict. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "cross-sport",
@@ -871,7 +882,8 @@
     "status": "ok",
     "answer": "International soccer has the higher published sport-level graded-outcome base rate, 0.6911 versus MLB 0.4897. The constant sport base-rate climatology has Brier 0.179077 for soccer and 0.249895 for MLB on their respective all-row aggregates. The outcome definitions and row sets differ; these rates are descriptive, not a cross-sport model ranking. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "cross-sport",
@@ -890,7 +902,8 @@
     "status": "ok",
     "answer": "A constant 0.5 probability forecast has Brier 0.25 for a binary outcome regardless of its observed base rate. The MLB model scores 0.166759 and market 0.151008 across 27,351 rows, both below 0.25. The international soccer model scores 0.332522, above 0.25, while its market scores 0.195157, below 0.25, across 4,265 rows. This fixed-0.5 comparison differs from the published sport-base-rate climatology. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "cross-sport",
@@ -909,7 +922,8 @@
     "status": "ok",
     "answer": "Against the published constant sport base-rate climatology, MLB market BSS is +0.3957 versus model +0.3327; international soccer market BSS is -0.0898 versus model -0.8569. Directly versus market Brier, model BSS is -0.1043 in MLB and -0.7039 in soccer. Each sport uses its own outcome and row set (27,351 MLB rows; 4,265 soccer rows), so these values describe those published comparisons only. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "cross-sport",
@@ -928,7 +942,8 @@
     "status": "ok",
     "answer": "By relative model-versus-market Brier skill score, international soccer's 0-15 minute window is most negative: -1.1707 on 566 rows (model Brier 0.267653; market 0.123304). By absolute Brier difference, 75-90+ minutes is largest: 0.409424 minus 0.245001 = 0.164423 on 390 rows. These windows grade different observations, so neither difference establishes a cause or an advantage outside this snapshot. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "soccer",
@@ -1005,7 +1020,8 @@
     "status": "ok",
     "answer": "The MFP exhibit records the entropy of in-game market prices at retrospective checkpoints. The prices come from the same ticks as the model forecasts, not from a closing reference. In MLB it is 0.9553 bits at inning 1, 0.4589 at inning 9, then 0.8488 in the thin checkpoint-10 extra-innings tail (n=46). International soccer records 0.8152 bits at kickoff and 0.3970 at minute 90 (n=33). Each n counts checkpoint observations, not games. The rows are different populations and clocks, so this does not establish a smooth within-game convergence rate or a cross-sport decisiveness ranking. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -1025,7 +1041,8 @@
     "status": "ok",
     "answer": "For the specific scoreboard-only model, MLB skill relative to a naive Brier baseline is -0.0154 at checkpoint 1 (n=3,589), +0.5474 at checkpoint 9 (n=1,110), and -0.0631 in the extra-innings checkpoint 10 (n=46). International soccer is -0.0643 at kickoff (n=150) and -0.8324 at minute 90 (n=33). Each n counts checkpoint observations, not games. These are different checkpoint populations, not a monotonic within-game degradation; the comparison uses the market price on the same in-game tick, not a closing reference, and cannot diagnose a cause. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -1045,7 +1062,8 @@
     "status": "ok",
     "answer": "Missing information is the larger component on the MLB in-game moneyline in this decomposition: the reliability gap is +0.0022 while the resolution gap is -0.0149. The source labels the first fixable by recalibration and the second information that recalibration cannot add, so it reads the shortfall as a feed problem rather than a fitting problem; no recalibration was tested. Generated 2026-09-17 UTC; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/kernel_transfer.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-17T00:05:53.901291+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "murphy",
@@ -1062,7 +1080,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "The atlas holds 1,549 cards across seven packs: MLB batters 485, NBA players 482, tennis 278, soccer 187, MLB pitch 61, NBA teams 30 and calibration 26. The NBA player pack has a floor of at least 800 career minutes, which admits 482 of 807 players. Cards are descriptive summaries, not projections.",
+    "answer": "The atlas holds 1,549 cards across seven packs: MLB batters 485, NBA players 482, tennis 278, soccer 187, MLB pitch 61, NBA teams 30 and calibration 26. The NBA player pack has a floor of at least 800 career minutes, which admits 482 of 807 player IDs. Cards are descriptive summaries, not projections.",
     "source_artifact": "webapp/public/data/showcase/atlas_nba_manifest.json",
     "as_of": "2026-04-12"
    },
@@ -1083,7 +1101,8 @@
     "status": "ok",
     "answer": "In this retrospective paired instrument, the in-game market price has higher normalized Brier skill than one scoreboard-only model at every reported MLB and international-soccer checkpoint: MFP stays positive (MLB 0.0159-0.4110; soccer 0.6779-1.7802). The price comes from the same in-game tick as the model forecast, not from a closing reference. The comparison does not isolate causal information or establish a tradable advantage. Checkpoint observations are not game counts. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -1141,7 +1160,8 @@
     "status": "refused",
     "answer": "The published in-game snapshot does not support naming a beatable market. Model-versus-market Brier skill is negative in every reported MLB and international soccer checkpoint, including the all-row scores -0.1043 across 27,351 MLB rows and -0.7039 across 4,265 soccer rows. These descriptive comparisons do not establish what another model or future period could achieve. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "cross-sport",

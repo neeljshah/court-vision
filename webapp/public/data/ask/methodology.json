@@ -657,7 +657,8 @@
     "status": "ok",
     "answer": "The mean squared error of a probability against a binary outcome: lower is better, and 0.25 is what you get by always saying 50%. It is the primary yardstick here because it punishes both miscalibration and vagueness, unlike accuracy which only asks whether you picked the right side.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "brier",
@@ -676,7 +677,8 @@
     "status": "ok",
     "answer": "BSS = 1 - Brier/Brier_ref, the fractional improvement over a reference forecast. Two references are used here: climatology, meaning a constant sport-level base rate, and the market. A BSS above 0 against climatology is easy; against the market it is the number that matters, and it is negative at every checkpoint in this exhibit, which covers MLB and international soccer.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "bss",
@@ -695,7 +697,8 @@
     "status": "ok",
     "answer": "Expected calibration error: bin the forecasts, compare the mean predicted probability to the mean outcome inside each bin, and take the n-weighted mean absolute gap. This system computes it over 10 bins. It isolates calibration specifically -- a forecast can have a decent Brier and still be systematically overconfident.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "ece",
@@ -714,7 +717,8 @@
     "status": "ok",
     "answer": "It splits a Brier score into reliability -- how miscalibrated you are -- and resolution -- how much genuine discrimination you have. That matters diagnostically: on MLB in-game moneyline the model's reliability gap versus the market is +0.0022 while the resolution gap is -0.0149, so the shortfall is mostly in resolution, which the source describes as information recalibration cannot add.",
     "source_artifact": "webapp/public/data/showcase/kernel_transfer.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-17T00:05:53.901291+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "murphy",
@@ -733,7 +737,8 @@
     "status": "ok",
     "answer": "Because only one of them is cheap to fix. A reliability gap means the probabilities are systematically off and a recalibration map can close it; a resolution gap means the model does not know things the market knows, and no post-processing invents information. The MLB decomposition puts most of the gap in resolution, which is an honest statement about missing feeds rather than about the fitting procedure.",
     "source_artifact": "webapp/public/data/showcase/kernel_transfer.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-17T00:05:53.901291+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "murphy",
@@ -752,7 +757,8 @@
     "status": "ok",
     "answer": "They are per-module and always declared. The Brier skill module requires n>=30 rows per grain; calibration by market type requires n>=30 usable rows for a Brier or ECE over 10 bins; the count-leverage module uses a class minimum of 500 pitches; Line Half-Life requires at least 20 move pairs. Below the floor the cell is flagged rather than filled.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "floors",
@@ -771,7 +777,8 @@
     "status": "ok",
     "answer": "Disclose it rather than score it. The MLB in-game totals quote-tracks -- 5 files, 2,113 rows, 21 quote-tracks -- carry no resolved outcome because the settlement join is unavailable, so their Brier is null by design and only the model-versus-market divergence is reported (median 0.116128, mean 0.124782, p90 0.224736). Scoring them would require fabricating labels.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "unscorable",
@@ -790,7 +797,8 @@
     "status": "ok",
     "answer": "The market-type artifact records mlb_clean_moneyline as skipped because mlb_clean is a byte-identical duplicate of mlb. The scored MLB moneyline total therefore remains 27,351 rows across 178 files, without adding that duplicate a second time. These are file counts, not game counts. Published snapshot dated 2026-09-16; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "dedupe",
@@ -942,7 +950,8 @@
     "status": "ok",
     "answer": "Pregame validation scores a forecast made before a game against its outcome and a pregame reference. In-game validation scores updated forecasts at recorded checkpoints. The published in-game Brier skill artifact compares the model with the market and a constant sport base rate over 27,351 MLB rows and 4,265 soccer rows; rows are observations, not distinct games. It was generated 2026-09-16, and its observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "ingame",
@@ -999,7 +1008,8 @@
     "status": "ok",
     "answer": "The evidence packet governs what may be claimed, and every module points back to it. Modules that touch marketable ground -- calibration by market type, the Brier skill pack -- name it as truth_source in the artifact itself, and the answer contract requires quoting source_artifact and as_of with any number.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "truth-source",

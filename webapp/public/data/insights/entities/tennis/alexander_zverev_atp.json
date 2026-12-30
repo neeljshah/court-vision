@@ -2,11 +2,11 @@
  "slug": "alexander_zverev_atp",
  "pack": "tennis",
  "display_name": "Alexander Zverev (ATP)",
- "one_liner": "Clay is Zverev's best surface in both windows -- a clay-court win rate of 0.7466 over his career and 0.7531 recently.",
+ "one_liner": "Clay had Zverev's highest career win rate in this sample (74.66%). Recently he won 75.31% on clay and 69.33% on hard courts. His recent grass rate is unavailable.",
  "three_things": [
-  "Remarkably steady career-to-recent: clay 0.7466/0.7531 and hard 0.6906/0.6933.",
+  "Career and recent rates: clay 0.7466 and 0.7531, hard 0.6906 and 0.6933.",
   "Clay tops hard in both windows (clay minus hard-court win rate +0.056 career, +0.0598 recent).",
-  "Grass is the softest of the three surfaces (career grass-court win rate 0.6618)."
+  "Grass has his lowest career win rate of the three surfaces (0.6618)."
  ],
  "context_note": "Descriptive career and recent-form surface win rates as of the corpus end, not a prediction and not a causal claim. Per-surface floors apply (n>=30 career, independent floors for recent form); below-floor metrics show n/a, and nothing here adjusts for era, opponent quality, or draw.",
  "cited": [

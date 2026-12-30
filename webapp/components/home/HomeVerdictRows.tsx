@@ -1,6 +1,7 @@
 // HomeVerdictRows -- the home first screen's headline verdicts (DESIGN_PRINCIPLES P2.1 item 2).
 // Every block carries verdict word, n, interval, as-of and a receipt chip (P2.4); rows come
 // from CANONICAL_FIGURES.json via lib/canonicalFigures.server, largest n first (P2.3).
+// HomeResultLines is the first-screen form: the same three results, one plain line each.
 import { ReceiptChip } from "@/components/showcase/ReceiptChip";
 import { VerdictLabel, type PacketVerdict } from "@/components/evidence";
 import type { CanonicalFigure } from "@/lib/canonicalFigures.server";
@@ -12,6 +13,31 @@ const SPORT: Record<string, string> = { mlb: "MLB", nba: "NBA", soccer: "Soccer"
 function qualifier(f: CanonicalFigure): PacketVerdict | null {
   if (f.verdict !== "MATCHES_CLOSE" || f.mde == null || f.ci95 == null) return null;
   return f.ci95[1] - f.ci95[0] > f.mde ? "UNDERPOWERED" : null;
+}
+
+const MARKET: Record<string, string> = { moneyline: "winner", "O/U 2.5": "over/under 2.5 goals" };
+
+/** The verdict in plain words; a verdict these three rows never carried stays as the packet word. */
+export function plainVerdict(f: CanonicalFigure): string {
+  if (f.verdict === "TRAILS_CLOSE") return "trails the close";
+  if (f.verdict === "MATCHES_CLOSE" && f.ci95 && f.ci95[0] <= 0 && f.ci95[1] >= 0) return "cannot tell, sample too small";
+  return f.verdict;
+}
+
+export function HomeResultLines({ figures }: { figures: CanonicalFigure[] }) {
+  return (
+    <ul className="m-0 grid list-none gap-2 p-0 text-sm" aria-label="Pregame results" data-testid="result-lines">
+      {figures.map((f) => (
+        <li key={f.key} className="border-l-2 border-border pl-3">
+          <b className="text-foreground">{SPORT[f.sport] ?? f.sport} {MARKET[f.market] ?? f.market}: {plainVerdict(f)}.</b>{" "}
+          <span className="text-muted-foreground">
+            Gap {f.gap != null ? f4(f.gap) : "--"}
+            {f.ci95 ? ` (95% interval ${f4(f.ci95[0])} to ${f4(f.ci95[1])})` : ""}, {f.n?.toLocaleString("en-US") ?? "--"} games.
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function HomeVerdictRows({ figures }: { figures: CanonicalFigure[] }) {
@@ -27,6 +53,7 @@ export function HomeVerdictRows({ figures }: { figures: CanonicalFigure[] }) {
             <div className="text-xs text-muted-foreground">
               {SPORT[f.sport] ?? f.sport} {f.market}, pregame vs devigged close
             </div>
+            <div className="mt-1 text-sm font-semibold text-foreground">{plainVerdict(f).replace(/^./, (c) => c.toUpperCase())}</div>
             <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
               {/* VerdictLabel throws on a non-packet word, so a stray artifact verdict fails the build. */}
               <span data-role="verdict"><VerdictLabel verdict={f.verdict as PacketVerdict} qualifier={false} /></span>

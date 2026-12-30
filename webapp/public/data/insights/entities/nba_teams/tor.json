@@ -2,9 +2,9 @@
   "slug": "tor",
   "pack": "nba_teams",
   "display_name": "Toronto Raptors",
-  "one_liner": "Toronto's Scottie Barnes logged 6,640 minutes at a 34.9 PRA-per-36 rate as the team's clear minutes leader.",
+  "one_liner": "Toronto's Scottie Barnes logged 6,640 minutes, the most on the team, at a 34.9 PRA-per-36 rate.",
   "three_things": [
-    "6,640 minutes, a full three-season workload with no interruption large enough to change the leader.",
+    "The 6,640 minutes cover the three-season sample.",
     "34.9 combined points, rebounds and assists per 36 minutes.",
     "The team scored 113.7 per game on a 100.8 pace proxy."
   ],

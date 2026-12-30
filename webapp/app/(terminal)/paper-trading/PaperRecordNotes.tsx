@@ -5,25 +5,37 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ReceiptChip } from "@/components/evidence";
+import type { LedgerNight } from "@/components/desk/paperLedger.server";
 
 export const LEDGER_SRC = "docs/evidence/forward/paper_result/LEDGER.jsonl";
 
-/** One-paragraph definition of the book; dates come from the trail export, never the viewer clock. */
-export function PaperRecordIntro({ asOf, lastNight }: { asOf: string | null; lastNight: string | null }) {
+const names = (nights: LedgerNight[]) => nights.map((n) => n.date).join(", ");
+
+/** What the book is, then its counts: dates come from the trail export and the published ledger, never the viewer clock. */
+export function PaperRecordIntro({ asOf, lastNight, listed = 0, ledger = null }: {
+  asOf: string | null; lastNight: string | null; listed?: number; ledger?: LedgerNight[] | null;
+}) {
+  const shown = lastNight ? (ledger ?? []).filter((n) => n.date <= lastNight) : [];
+  const later = lastNight ? (ledger ?? []).filter((n) => n.date > lastNight) : [];
   return (
-    <p data-testid="paper-record-intro" className="mt-1 max-w-3xl text-[12px] text-muted-foreground">
-      The paper fill ledger: simulated maker fills on the recorded Kalshi in-game tape, read from the desk
-      ledger. This page lists 29 fills from four ledger nights. The ledger file has since gained 2026-10-20,
-      10-21 and 10-22 (40 more fills, not listed here). The four nights are 2026-10-03, 10-04, 10-05 and 10-08
-      (the first three come before
-      the prospective series that starts 2026-10-06); counts, contracts and probabilities only. stake_units =
-      contracts per fill. A count only: not an execution-quality result, not a money result, and not a verdict on the model.{" "}
+    <div data-testid="paper-record-intro" className="max-w-3xl">
+    <p className="mt-2 text-sm leading-relaxed text-foreground">
+      Simulated fills, not real trades: my paper quotes replayed against recorded Kalshi prices. No order was
+      sent. This is an archive that ends with the night of {lastNight ?? "(not stated)"}, and it is too small to judge the model.
+    </p>
+    <p className="mt-2 text-[12px] text-muted-foreground">
+      {listed ? `This page lists ${listed} fills${shown.length ? ` from ${shown.length} ledger nights (${names(shown)})` : ""}. ` : ""}
+      {later.length ? `The ledger file has since gained ${names(later)} (${later.reduce((a, n) => a + n.fills, 0)} more fills, not listed here). ` : ""}
+      Nights before 2026-10-06 come before the series whose schedules were written before the games. Counts,
+      contracts and probabilities only; stake_units = contracts per fill. This is not an execution-quality
+      result, not a money result, and not a verdict on the model.{" "}
       <span className="font-data text-foreground">
         Fills through night {lastNight ?? "not stated"}; ledger as of {asOf ? asOf.slice(0, 10) : "not stated"}.
       </span>{" "}
       <ReceiptChip source={LEDGER_SRC} asOf={asOf} status="descriptive_only" />{" "}
       Nights, coverage and the scoreboard are on the <Link href="/desk/" className="underline">desk record</Link>.
     </p>
+    </div>
   );
 }
 

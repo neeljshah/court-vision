@@ -6,7 +6,7 @@
 // failed poll, shows stale badge + updated age -- never crashes the page).
 //
 // HONESTY RAILS: this is a CALIBRATION number, not a market edge. vs_close is
-// always shown UNPROVEN (we never claim a beat). When there is no live state we
+// never given for one game (we never claim a beat). When there is no live state we
 // fall back to the pregame prior p0 and say so; an endpoint error degrades to an
 // honest stale display (last-good retained), never a red-failed blank. NO $ anywhere.
 // stale-never-green: the live pulse / green badge is shown ONLY when fresh.
@@ -124,7 +124,7 @@ export function InGameNumber({
         title={noInGame ? "Pregame probability (no in-game data captured)" : "In-game number (calibration)"}
         right={
           <span className="border border-warning px-1.5 py-px font-data text-[10px] font-bold uppercase tracking-wider text-warning">
-            vs close UNPROVEN
+            one game, no verdict
           </span>
         }
       />

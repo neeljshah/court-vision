@@ -16,7 +16,8 @@ test use MockKalshiExchange.
 INVARIANTS: <=300 LOC; ASCII; stdlib only; never writes data/registry/;
 never flips a flag; no $/ROI/edge language; politeness 1 req/s on any
 (unreachable) live path via a dedicated governor share.
-Test: cd /c/Users/neelj/nba-ai-system && python -m pytest scripts/platformkit/execution/executor/test_lifecycle.py -q
+Test: private tree only. Even the mock test needs scripts.platformkit.odds_provider.
+kalshi_rate_governor, which is not published; the public copy is source to read.
 """
 from __future__ import annotations
 

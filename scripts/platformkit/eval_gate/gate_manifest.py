@@ -4,7 +4,7 @@ Walks (never writes into, except the --out manifest itself):
   (a) data/cache/eval_gate/*.json + *.jsonl  -- ledgers (fwer cumulative K, backtest charges)
   (b) docs/evidence/**/*.json                -- harness sweeps / packets (absence tolerated)
   (c) data/cache/**/*_lock*.json, null_ship*.json -- lock + null-ship-calibration artifacts
-  (d) data/intelligence/**            -- the intelligence layer (S57), category "intelligence"
+  (d) data/intelligence/**            -- the intelligence layer, category "intelligence"
 
 For each artifact this records: name, verdict (if the file exposes one), an as_of
 timestamp (from the file's own fields, else mtime), explicit measurement-time
@@ -19,9 +19,9 @@ is UNREADABLE, or (under --max-age-days) if any row is stale.
 
 Staleness is a SEPARATE `stale` flag, never a status value: overwriting status
 with "STALE" erased UNREADABLE/EMPTY and hid unparseable artifacts from every
-reader that filters on status (S45a). A measurement time in the FUTURE beyond
+reader that filters on status. A measurement time in the FUTURE beyond
 _FUTURE_TOLERANCE_DAYS is invalid evidence, not fresh evidence, and the row says
-so in `measured_at_invalid` (RT-7).
+so in `measured_at_invalid`.
 
 This is an audit/calibration tool. It reports verdicts already present in gate
 artifacts; it computes and claims no $ edge / ROI of its own. ASCII + stdlib only.
@@ -40,7 +40,7 @@ _VERDICT_KEYS = ("verdict", "gate_verdict", "result")
 _ASOF_KEYS = ("as_of", "frozen_at", "at", "extracted_at", "ts", "generated_at")
 
 # Freshness is SELF-DECLARED, so an artifact can claim a measurement time in the
-# future and read as fresh forever (RT-7 measured as_of=2031-01-01 -> staleness
+# future and read as fresh forever (one measured case: as_of=2031-01-01 -> staleness
 # -1581.0 days, status OK). A measurement time beyond `as_of` by more than this
 # clock-skew tolerance is INVALID evidence, never fresh evidence. Knob, not a
 # bar: widen it for a fleet with looser clocks, never to admit a claim.
@@ -125,7 +125,7 @@ def _scan(repo_root: Path, bad_dirs: List[str],
         if p.suffix == ".json" and ("_lock" in p.name or p.name.startswith("null_ship")):
             claim(p, "lock_or_null_ship")
 
-    # S57: the intelligence layer was outside freshness governance entirely --
+    # The intelligence layer was outside freshness governance entirely --
     # 0 of its artifacts appeared here, so nothing dated (or could block) a
     # stale intelligence answer. EVERY file counts, not just .json: 99 of the
     # 151 are parquet, and registering only the readable half would understate
@@ -175,7 +175,7 @@ def _row_for(path: Path, category: str, repo_root: Path, as_of: datetime) -> dic
     effective = effective or mtime
     staleness = (round((as_of - effective).total_seconds() / 86400.0, 2)
                  if effective is not None else None)
-    # RT-7: a measurement time AFTER the reference "today" is not fresh evidence,
+    # A measurement time AFTER the reference "today" is not fresh evidence,
     # it is a broken clock or a self-serving stamp. Keep the declared value in the
     # row (that is the honest record) and name why it cannot be trusted.
     invalid = ("future" if staleness is not None and staleness < -_FUTURE_TOLERANCE_DAYS
@@ -250,7 +250,7 @@ def render_table(manifest: dict) -> str:
                           (invalid or "YES").upper() if r.get("stale") else "-",
                           r["verdict"] or "-", stale, r["source_path"]]))
     s = manifest["summary"]
-    # S45(b): the STALE count a human reads. It is a SEPARATE column from the
+    # The STALE count a human reads. It is a SEPARATE column from the
     # status counts now, so OK+EMPTY+UNREADABLE still sums to TOTAL.
     lines.append(f"TOTAL={s['total']} OK={s['ok']} EMPTY={s['empty']} "
                  f"UNREADABLE={s['unreadable']} STALE={s.get('stale', 0)}  "
@@ -278,7 +278,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     # exclude our own output: otherwise run N+1 audits run N's manifest as a "ledger".
     manifest = build_manifest(args.repo_root, as_of=as_of, exclude=out)
     stale_rows = _stale_rows(manifest, args.max_age_days) if args.max_age_days is not None else []
-    # S45(a): staleness is its own flag. Overwriting status with "STALE" ERASED
+    # Staleness is its own flag. Overwriting status with "STALE" ERASED
     # UNREADABLE and EMPTY -- an artifact nobody can parse then reported as merely
     # old, and gate_manifest_tool / harness_health_report counted zero unreadables.
     for row in stale_rows:

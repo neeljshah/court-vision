@@ -4,9 +4,9 @@
   "display_name": "CJ McCollum",
   "one_liner": "CJ McCollum shoots 39.3 percent from three while scoring 22.6 points per 36 minutes.",
   "three_things": [
-    "39.3 percent from deep on a 22.6-point-per-36 scoring rate.",
-    "Overall field-goal percentage of 45.1 reflects a jumper-heavy shot diet.",
-    "Playmaking is a secondary duty at 4.7 assists per 36."
+    "39.3 percent from three at 22.6 points per 36 minutes.",
+    "45.1 percent from the field, threes included. The atlas does not report shot locations.",
+    "4.7 assists per 36 minutes."
   ],
   "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used.",
   "cited": [

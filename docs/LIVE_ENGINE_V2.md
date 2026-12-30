@@ -185,7 +185,8 @@ Discipline (hard-learned -- single-fold lifts are artifacts):
 **HONESTY RAIL (non-negotiable):** every number here is forecaster QUALITY
 (calibration / sharpness), NOT a dollar edge. A live book sees the same game state
 we do; in-game conditioning is a measured CALIBRATION gain over a static pregame prior
-(NBA static->conditional Brier ~0.209 -> ~0.159; leak-free walk-forward endQ3 Brier
+(NBA static->conditional Brier ~0.209 -> ~0.159, a first published value that did not reproduce in the
+[stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): 0.219 -> 0.163; leak-free walk-forward endQ3 Brier
 ~0.141). Against the live market price the in-game models are behind: MLB Brier 0.2377 vs
 0.2067 over 227 games (Gate A-0), and NBA at the end of Q1 0.2006 vs 0.1922, n=1,592
 (provisional); corpus caveats and the later NBA checkpoints are in

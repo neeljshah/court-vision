@@ -13,6 +13,14 @@ export const metadata: Metadata = pageMeta("/desk/model-cards/", {
   description: "Paper only: how each sport's pregame and in-game models work, with calibration figures.",
 });
 
+/** The verdict code in plain words; a code with no entry prints alone. */
+function verdictWords(verdict?: string | null, ci?: [number, number] | null): string {
+  if (verdict === "TRAILS_CLOSE") return " (the model scored worse than the closing price)";
+  if (verdict === "MATCHES_CLOSE" && ci && ci[0] <= 0 && ci[1] >= 0) return " (cannot tell: the interval includes zero)";
+  if (verdict === "BEHIND") return " (the model scored worse than the live Kalshi price)";
+  return "";
+}
+
 export default function DeskModelsPage() {
   const desk = loadDesk();
   const m = desk?.models ?? null;
@@ -44,12 +52,14 @@ export default function DeskModelsPage() {
             <T head={["figure", "metric", "model", "reference", "gap", "95% CI", "n", "verdict", "as of", ""]}
               rows={c.figures.map((f) => [f.market ?? f.key, f.metric ?? "-", fmt(f.model ?? null),
                 fmt(f.close ?? null), fmt(f.gap ?? null), f.ci95 ? `[${f.ci95[0]}, ${f.ci95[1]}]` : "-",
-                f.n ?? "-", f.verdict ?? "-", f.as_of ?? "-",
+                f.n ?? "-", `${f.verdict ?? "-"}${verdictWords(f.verdict, f.ci95)}`, f.as_of ?? "-",
                 f.source ? <ReceiptChip key="r" sourceArtifact={f.source} asOf={f.as_of ?? null}
                   verified="descriptive_only" verdict={f.verdict ?? null} /> : "-"])} />
           ) : (
-            <NotAvailable refusals={[{ section: `models.${c.sport}.figures`,
-              reason: "no canonical calibration figure for this sport in CANONICAL_FIGURES.json" }]} />
+            <p className="px-3 py-2 text-xs text-muted-foreground" data-testid="no-figure">
+              No score to show: this sport has no published comparison with the closing price (none in
+              CANONICAL_FIGURES.json), so nothing is claimed for it.
+            </p>
           )}
           {c.figures.map((f) => f.licenses ? (
             <p key={f.key} className="px-3 pb-2 text-[12px] text-faint">{f.licenses} (source {f.source})</p>

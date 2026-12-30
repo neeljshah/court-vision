@@ -106,9 +106,9 @@ describe("a11y smoke -- OnboardingOverlay", () => {
       within(dialog).getByText(/Calibration, not a market edge/i),
     ).toBeInTheDocument();
     expect(
-      within(dialog).getByText(/READY but INERT/i),
+      within(dialog).getByText(/The model does not change itself/i),
     ).toBeInTheDocument();
-    expect(within(dialog).getByText(/Real money: DENY/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/No real money/i)).toBeInTheDocument();
     // Page map links every product area (the six shell destinations, in order).
     const mapLinks = within(dialog).getAllByRole("link").map((l) => l.textContent ?? "");
     ["Home", "Games", "Desk", "Paper record", "Desk health", "How it works"].forEach((label, i) => {

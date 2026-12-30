@@ -1,8 +1,9 @@
 // ClaimPage.tsx -- one evidence claim, rendered from parsed markdown + the staged
-// artifact index (props built by lib/evidence.server buildClaimPage). Composes:
-// bucket + title + lede, the strongest-receipt chip, the claim / how-it-works /
-// why-matters prose, the Receipts table (artifact chips resolved at build time),
-// the figures, and the reproduce block. Server component; the only client islands
+// artifact index (props built by lib/evidence.server buildClaimPage). Opens with the
+// brief (lib/claimBrief.server): the claim in one sentence, its number, sample, interval
+// and file, and the command that prints it. Then the document's own words, the Receipts
+// table (artifact chips resolved at build time), the figures, the remaining sections of
+// the document (folded) and its reproduce block. Server component; the only client islands
 // are the ReceiptChip and ReproduceBlock it mounts.
 //
 // Honesty: status VALIDATION_PENDING (md absent on this clone) renders the amber
@@ -23,6 +24,8 @@ import {
   type ReceiptChipProps,
 } from "@/lib/showcase.server";
 import type { ClaimPageProps } from "@/lib/evidence.server";
+import { ADDRESSED_TO_HIRERS, claimBrief, restOfDocument } from "@/lib/claimBrief.server";
+import { ClaimBriefPanel } from "./ClaimBriefPanel";
 import { ReceiptTable, type ReceiptTableRow } from "./ReceiptTable";
 import { FigureWithSource } from "./FigureWithSource";
 import { inline } from "./inline";
@@ -51,21 +54,72 @@ function needsPrivateEngine(command: string): boolean {
   return [...paths, ...modules].some((p) => !existsSync(join(process.cwd(), "..", p)));
 }
 
+// True when a receipt cell names files and none of them is in this repository.
+function isPrivateArtifact(cell: string): boolean {
+  // Repo links were rewritten to GitHub URLs; read them as repo paths again.
+  const text = cell.replace(/https:\/\/github\.com\/neeljshah\/court-vision\/(?:blob|tree)\/master\//g, "./");
+  const paths = text.match(/[\w.-]+(?:\/[\w.-]+)+\.(?:py|jsonl?|md|csv|parquet|ts|tsx)\b/g) ?? [];
+  const roots = [join(process.cwd(), ".."), join(process.cwd(), "..", "docs"), join(process.cwd(), "..", "docs", "evidence")];
+  return paths.length > 0 && !paths.some((p) => roots.some((r) => existsSync(join(r, p.replace(/^(\.\.\/)+/, "")))));
+}
+
 // A markdown horizontal rule: a block of only --- / *** / ___ (>=3).
 const isHr = (b: string) => /^([-*_])\1{2,}$/.test(b.trim());
+
+/** Blank-line blocks; a fenced code block stays one block, blank lines included. */
+function blocksOf(md: string): string[] {
+  const out: string[] = [];
+  let cur: string[] = [];
+  let fenced = false;
+  const flush = () => { if (cur.some((l) => l.trim())) out.push(cur.join("\n").replace(/^\n+|\s+$/g, "")); cur = []; };
+  for (const line of md.split("\n")) {
+    const fence = /^\s*```/.test(line);
+    if (fence && !fenced) { flush(); fenced = true; cur.push(line); continue; }
+    if (fence) { cur.push(line); fenced = false; flush(); continue; }
+    if (!fenced && !line.trim()) { flush(); continue; }
+    cur.push(line);
+  }
+  flush();
+  while (out.length && isHr(out[out.length - 1])) out.pop(); // the rule that only separated two sections
+  return out;
+}
+
+const cellsOf = (row: string) => row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+
+function MdTable({ rows }: { rows: string[] }) {
+  const [head, , ...body] = rows.map(cellsOf);
+  return (
+    <div role="region" aria-label="Table, scrolls sideways" tabIndex={0} className="my-3 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+      <table className="w-full border-collapse text-left text-sm">
+        <thead>
+          <tr className="border-b border-border">{head.map((c, i) => <th key={i} scope="col" className="px-2 py-1.5 font-medium text-foreground">{inline(c)}</th>)}</tr>
+        </thead>
+        <tbody>
+          {body.map((r, i) => (
+            <tr key={i} className="border-b border-border align-top">{r.map((c, j) => <td key={j} className="px-2 py-1.5">{inline(c)}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 const LIST_MARKERS = [/^[-*] /, /^\d{1,2}\. /];
 
 function Prose({ md }: { md: string }) {
-  const blocks = md
-    .split(/\n{2,}/)
-    .map((b) => b.trim())
-    .filter(Boolean);
+  const blocks = blocksOf(md);
   return (
     <div className="prose-console text-sm text-muted-foreground">
       {blocks.map((b, i) => {
         if (isHr(b)) return <hr key={i} />;
+        if (/^\s*```/.test(b)) {
+          return <pre key={i}><code>{b.replace(/^\s*```.*\n?/, "").replace(/\n?\s*```\s*$/, "")}</code></pre>;
+        }
         const lines = b.split("\n").map((l) => l.trim());
+        if (lines.length > 2 && lines[0].startsWith("|") && /^\|[\s:|-]+\|$/.test(lines[1])) return <MdTable key={i} rows={lines} />;
+        if (lines.every((l) => l.startsWith(">"))) {
+          return <blockquote key={i} className="border-l-2 border-border pl-3">{inline(lines.map((l) => l.replace(/^>\s?/, "")).join(" "))}</blockquote>;
+        }
         if (lines.length === 1 && /^#{3,4} /.test(b)) return <h3 key={i}>{inline(b.replace(/^#+ /, ""))}</h3>;
         const marker = LIST_MARKERS.find((m) => m.test(lines[0]));
         if (marker) {
@@ -102,12 +156,25 @@ export function ClaimPage(props: ClaimPageProps) {
   if (!props.slug) notFound();
   const privateCommands = needsPrivateEngine(props.reproduce ?? "");
   const pending = props.status === "VALIDATION_PENDING";
+  const brief = claimBrief(props.slug);
+  const rest = restOfDocument(props.slug);
+  // Prose written to a hirer stays in the source document; the page names it as left out.
+  const forReader = (md: string) => (ADDRESSED_TO_HIRERS.test(md) ? "" : md);
+  const claim = brief ? forReader(props.claim) : props.claim;
+  const whyMatters = forReader(props.whyMatters);
+  const lede = brief ? forReader(props.lede) : "";
+  const leftOut = [
+    ...(props.claim && !claim ? ["The claim, as the document words it"] : []),
+    ...(props.whyMatters && !whyMatters ? ["Why this matters"] : []),
+    ...rest.kept,
+  ];
 
   const receiptRows: ReceiptTableRow[] = props.receipts.map((r) => ({
     label: r.guarantee,
     value: r.receipt || undefined,
     artifact: r.artifact.trim(),
     chip: chipForArtifact(r.artifact),
+    isPrivate: isPrivateArtifact(r.artifact),
   }));
   // Fresh-clone / 2-column tables yield no parsed receipts: fall back to the
   // index's cited artifacts so every claim still shows where to look.
@@ -154,14 +221,17 @@ export function ClaimPage(props: ClaimPageProps) {
       <header className="prose-console">
         <p className="microlabel">evidence / {props.bucket || "claim"}</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-          {props.title}
+          {brief?.title ?? props.title}
         </h1>
-        {props.lede && (
+        {brief && <p className="text-base leading-relaxed text-foreground" data-role="says">{brief.says}</p>}
+        {!brief && props.lede && (
           <p className="text-sm leading-relaxed text-muted-foreground">
             {inline(props.lede)}
           </p>
         )}
       </header>
+
+      {brief && <ClaimBriefPanel brief={brief} />}
 
       {pending && <HonestBanner kind="validation_pending" />}
 
@@ -172,7 +242,7 @@ export function ClaimPage(props: ClaimPageProps) {
         </p>
       )}
 
-      {props.strongestReceipt.label && (
+      {!brief && props.strongestReceipt.label && (
         <Panel>
           <PanelHead title="strongest single receipt" />
           <div className="flex items-baseline gap-1 p-4 text-sm leading-relaxed text-foreground">
@@ -183,7 +253,7 @@ export function ClaimPage(props: ClaimPageProps) {
       )}
 
       {/* On a fresh clone props.claim is the index teaser, never fabricated prose. */}
-      <Section title="the claim" md={props.claim} />
+      <Section title={brief ? "the claim, as its document words it" : "the claim"} md={[lede, claim].filter(Boolean).join("\n\n")} />
 
       <Section title="how it works" md={props.howItWorks} />
 
@@ -211,15 +281,29 @@ export function ClaimPage(props: ClaimPageProps) {
         />
       ))}
 
-      <Section title="why this matters" md={props.whyMatters} />
-
-      {props.omittedSections?.length ? (
+      {rest.sections.length > 0 && (
         <Panel>
-          <PanelHead title="sections not shown on this page" />
+          <PanelHead title="details and tables from the document" />
+          <div className="divide-y divide-border">
+            {rest.sections.map((s) => (
+              <details key={s.heading} className="px-4 py-3">
+                <summary className="cursor-pointer text-sm font-medium text-foreground">{inline(s.heading.replace(/ -- /g, ": "))}</summary>
+                <Prose md={s.md} />
+              </details>
+            ))}
+          </div>
+        </Panel>
+      )}
+
+      <Section title="why this matters" md={whyMatters} />
+
+      {leftOut.length ? (
+        <Panel>
+          <PanelHead title="not shown on this page" />
           <div className="prose-console p-4 text-sm text-muted-foreground">
-            <p>This page leaves out these sections of the source document:</p>
+            <p>These parts of the source document are only on GitHub:</p>
             <ul>
-              {props.omittedSections.map((heading) => <li key={heading}>{inline(heading)}</li>)}
+              {leftOut.map((heading) => <li key={heading}>{inline(heading)}</li>)}
             </ul>
             <p>
               <a href={`https://github.com/neeljshah/court-vision/blob/master/docs/evidence/${props.slug}.md`}>
@@ -232,7 +316,7 @@ export function ClaimPage(props: ClaimPageProps) {
 
       {props.reproduce && (
         <Panel>
-          <PanelHead title="reproduce" />
+          <PanelHead title="commands I used to produce the result" />
           <div className="p-4">
             <ReproduceBlock
               command={props.reproduce}

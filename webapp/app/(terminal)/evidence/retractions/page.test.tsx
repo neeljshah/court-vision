@@ -24,9 +24,18 @@ describe("retraction record", () => {
       expect(cells[3].textContent?.trim().length).toBeGreaterThan(10);
       expect(cells[0].textContent).toMatch(/\d{4}-\d{2}-\d{2}/);
     }
-    // Nothing outside the table carries a retracted figure.
+    // Each withdrawn figure is also listed with a one-line cause; every one sits in a struck-out, labelled item.
+    const items = [...container.querySelectorAll('[data-testid="withdrawn-list"] > li')];
+    expect(items).toHaveLength(4);
+    for (const li of items) {
+      expect(li.textContent).toMatch(/^Withdrawn \(retracted \d{4}-\d{2}-\d{2}\): /);
+      expect(li.textContent).toContain("Cause: ");
+      expect(FIG.test(li.querySelector("del")!.textContent!)).toBe(true);
+    }
+    // Nothing outside the table and those items carries a retracted figure.
     const outside = container.cloneNode(true) as HTMLElement;
     outside.querySelector("table")?.remove();
+    outside.querySelectorAll("del").forEach((d) => d.remove());
     expect(new RegExp(RETRACTED_FIGURE.source).test(outside.textContent ?? "")).toBe(false);
   });
 
@@ -46,8 +55,9 @@ describe("retraction record", () => {
     expect(why.split(/(?<=\.)\s+(?=[A-Z])/).length).toBe(3);
     expect(why).toMatch(/2026-09-04/);
     expect(why).toMatch(/G267/);
-    expect(container.querySelector("header")!.textContent).toContain("The six withdrawn figures sit in four rows");
-    expect(container.querySelector("header")!.textContent).toMatch(/only inside retraction framing: here and the methodology\s+do-not-claim list/);
+    expect(container.querySelector("header")!.textContent).toContain("I withdrew six of my own headline figures because they were wrong.");
+    expect(txt).toContain("The six withdrawn figures sit in four rows");
+    expect(txt).toMatch(/only inside retraction framing: here and the methodology\s+do-not-claim list/);
     expect(container.querySelectorAll('tbody tr[data-status="Retracted"]').length).toBe(4);
   });
 

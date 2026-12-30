@@ -32,7 +32,7 @@ vi.mock("@/components/games_depth", () => ({
   ValidatedSignalsStrip: () => null,
 }));
 vi.mock("@/components/live/LiveInGamePanel", () => ({ LiveInGamePanel: () => null }));
-vi.mock("../[sport]/[gameId]/InGameNumber", () => ({ InGameNumber: () => null }));
+vi.mock("../[sport]/[gameId]/InGameNumber", () => ({ InGameNumber: () => <div data-testid="ingame-number" /> }));
 
 import { GameView } from "../[sport]/[gameId]/GameView";
 
@@ -102,6 +102,19 @@ describe("GameView published snapshot header", () => {
     state.report = report({ ...live, away_score: 88, home_score: 92 });
     render(<GameView sport="nba" gameId="g1" />);
     expect(within(header()).queryByText(/^Q3(?:\s|$)|^live$|^final$/i)).toBeNull();
+  });
+});
+
+describe("GameView snapshot taken before the start", () => {
+  it.each([
+    [true, { state: "pre" }, true], [true, { status: "unavailable" }, true],
+    [true, { status: "Final", away_score: 1, home_score: 2 }, false], [false, { state: "pre" }, false],
+  ])("snapshot %s with live %o: one line replaces the in-game panels = %s", (snapshot, live, oneLine) => {
+    state.snapshot = snapshot;
+    state.report = report(live as NonNullable<Report["live"]>);
+    render(<GameView sport="nba" gameId="g1" capturedAt="2026-07-16" />);
+    expect(screen.queryByTestId("before-start") !== null).toBe(oneLine);
+    expect(screen.queryByTestId("ingame-number") !== null).toBe(!oneLine);
   });
 });
 

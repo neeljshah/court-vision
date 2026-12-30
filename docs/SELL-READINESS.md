@@ -56,7 +56,7 @@ collapses.
       Shin-devigged close within noise on NBA moneyline only; it TRAILS on MLB moneyline and soccer O/U 2.5 (corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24) -- the rigorously-proven,
       honest result. "No edge / market efficient" is the FEATURE.
 - [x] **In-game conditioning lever surfaced as a calibration win** -- the static->conditional
-      Brier gain (NBA 0.209 -> 0.159, MLB 0.241 -> 0.126) is presented in
+      Brier gain (NBA 0.209 -> 0.159, MLB 0.241 -> 0.126; the first published values did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128) is presented in
       [docs/CALIBRATION_RECORD.md](CALIBRATION_RECORD.md) badged `[model in-corpus, real-corpus]`,
       with the honest "not a $ edge; a live book sees the score" caveat and the
       synthetic-fixture (no-improvement) vs real-corpus (the win) scoping. `edge_claimed=False`.

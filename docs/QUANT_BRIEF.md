@@ -90,6 +90,8 @@ REB 1.92, AST 1.39, FG3M 0.89. Accuracy only; no market comparison exists for th
 
 ## Forward record update (2026-10-23)
 
+This is the last published summary of the forward record.
+
 The forward paper series has run since 2026-10-06, with a schedule on 14 of the 17 days to 2026-10-22 (the 2026-10-05 version of this page said it had
 not started). All numbers come from
 [JOB_EVIDENCE_PACKET.md section 5](JOB_EVIDENCE_PACKET.md#5-forward-paper-record-2026-10-06--2026-10-22-as-of-2026-10-23), which carries the receipt paths under

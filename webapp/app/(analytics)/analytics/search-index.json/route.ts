@@ -5,16 +5,21 @@ import { resolveRedirect } from "@/lib/redirects";
 import { getLibraryEntries } from "@/lib/analytics/libraryData";
 import { inspectorSearchRecords } from "@/lib/analytics/analysisDestinations";
 import { buildClaimIndex, RETRACTION_SLUG } from "@/lib/evidence.server";
+import { claimBrief } from "@/lib/claimBrief.server";
 export const dynamic = "force-static";
 // Site-root pages, listed here once (the palette adds only the papers hub).
 const SITE_PAGES: Array<[href: string, title: string, keywords?: string[]]> = [
-  ["/", "Home"], ["/games", "Games"], ["/desk", "Desk"], ["/desk/health", "Desk health"], ["/paper-trading", "Paper record"],
+  ["/", "Home"], ["/start", "Five minutes with this project", ["tour", "start here", "reviewer"]], ["/analytics", "Analytics by question"], ["/games", "Games"], ["/desk", "Desk"], ["/desk/health", "Desk health"], ["/paper-trading", "Paper record"],
   ["/desk/execution", "Execution (paper)"], ["/desk/ingame", "How in-game works"], ["/desk/model-cards", "How the models work", ["model cards"]],
   ["/evidence", "Evidence"], ["/evidence/retractions", "Retraction record"], ["/receipts", "Receipts"],
-  ["/about", "About CourtVision"], ["/how-it-works", "How it works"], ["/methodology", "Methodology"], ["/graveyard", "Graveyard"],
+  ["/about", "About CourtVision"], ["/how-it-works", "How it works"], ["/methodology", "Methodology"], ["/graveyard", "Rejected ideas", ["graveyard", "nulls", "rejects"]],
   // Plain static pages in public/ (no RSC payload, so a palette jump ends in a full page load).
   ["/soccer-tracking", "Football tracking", ["soccer", "computer vision", "video"]], ["/tracking", "Tracking plan by sport", ["computer vision", "video"]],
 ];
+// Two frozen records keep an old page name: show the current one, keep the old as a keyword.
+const RETITLED: Record<string, string> = {
+  "/analytics/forecaster": "In-game versus pregame forecasts", "/analytics/the-loop": "How proposed signals are tested",
+};
 function abbrev(id: string): string {
   const artifact = snapshot<{ abbrev?: string; index_card?: { abbrev?: string } }>(id);
   return artifact.abbrev || artifact.index_card?.abbrev || "";
@@ -32,7 +37,7 @@ export function GET() {
   }));
   // The retraction story is a redirect to /evidence/retractions, which SITE_PAGES already lists.
   const claims = buildClaimIndex().buckets.flatMap(b => b.claims).filter(c => c.slug !== RETRACTION_SLUG).map(c => ({
-    id: `evidence-${c.slug}`, title: c.title.split(" -- ")[0].trim(), subtitle: "Evidence claim", href: `/evidence/${c.slug}`, type: "module",
+    id: `evidence-${c.slug}`, title: claimBrief(c.slug)?.title ?? c.title.split(" -- ")[0].trim(), subtitle: "Evidence claim", href: `/evidence/${c.slug}`, type: "module",
     keywords: ["evidence", c.slug.replace(/-/g, " "), c.title, c.claim],
   }));
   const pages = SITE_PAGES.map(([href, title, keywords = []]) => ({
@@ -46,8 +51,8 @@ export function GET() {
   // The frozen module records carry no keywords; take the sport, topic, summary and stat abbreviation from the library.
   const moduleKeywords = new Map<string, string[]>(library.filter(entry => entry.kind === "source").map(entry =>
     [`module:${entry.id}`, [entry.sport, entry.category, entry.description, abbrev(entry.id)].filter(Boolean)] as const));
-  // Drop frozen records that now resolve to a redirect stub (/analytics, /analytics/findings/retraction).
-  const kept = (original.records as Array<{ id: string; href: string }>).filter(r => resolveRedirect(r.href.replace(/\/+$/, "") || "/") === null)
-    .map(r => moduleKeywords.has(r.id) ? { ...r, keywords: moduleKeywords.get(r.id) } : r);
+  // Drop the frozen "Home" record for /analytics (SITE_PAGES lists it) and records that resolve to a redirect stub.
+  const kept = (original.records as Array<{ id: string; href: string; title: string; keywords: string[] }>).filter(r => r.href.replace(/\/+$/, "") !== "/analytics" && resolveRedirect(r.href.replace(/\/+$/, "") || "/") === null)
+    .map(r => moduleKeywords.has(r.id) ? { ...r, keywords: moduleKeywords.get(r.id) } : RETITLED[r.href] ? { ...r, title: RETITLED[r.href], keywords: [...r.keywords, r.title] } : r);
   return Response.json({ records: [...kept, ...derived, ...papers, ...explainers, ...claims, ...pages, ...inspectorSearchRecords()] });
 }

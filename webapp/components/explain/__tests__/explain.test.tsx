@@ -37,7 +37,7 @@ describe("FunnelDetail -- all six stages, in order", () => {
 describe("ValidationDiscipline -- reject framed as success", () => {
   it("states an honest REJECT is the product working", () => {
     render(<ValidationDiscipline />);
-    expect(screen.getByText(/why most signals honestly reject/i)).toBeTruthy();
+    expect(screen.getByText(/eight checks, and why most signals are rejected/i)).toBeTruthy();
     expect(screen.getByText(/nested-cv anti-selection/i)).toBeTruthy();
   });
 });

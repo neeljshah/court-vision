@@ -2,9 +2,9 @@
   "slug": "min",
   "pack": "nba_teams",
   "display_name": "Minnesota Timberwolves",
-  "one_liner": "Minnesota's Anthony Edwards logged 7,730.4 minutes -- the largest top-contributor minute total of any team in this manifest.",
+  "one_liner": "Minnesota's Anthony Edwards logged 7,730.4 minutes -- the most of any team's minutes leader in this manifest.",
   "three_things": [
-    "7,730.4 minutes from one player is the heaviest single-player load in the league here.",
+    "The 7,730.4 minutes cover the whole sample, not one season.",
     "His PRA-per-36 rate over that span is 37.8.",
     "The team scored 118.5 per game on a 102.6 pace proxy."
   ],

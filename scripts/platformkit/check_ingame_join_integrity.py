@@ -20,10 +20,9 @@ CHECKS (per game file, all read-only):
 
 Exits 1 when any label disagreement exists, else 0.
 
-INVARIANTS: read-only on data/; platformkit-only; ASCII; no edge/ROI language.
-Per-file test:
-  python -m pytest \
-      scripts/platformkit/test_check_ingame_join_integrity.py -q
+Read-only on data/. The tick corpus, the two modules named above and the test file
+(scripts/platformkit/test_check_ingame_join_integrity.py) are in the private tree only;
+the public copy is source to read, or to run on your own files with --root.
 """
 from __future__ import annotations
 

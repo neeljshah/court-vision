@@ -1,4 +1,4 @@
-"""Golden-set schema + validation for the eval gate (blueprint N1).
+"""Golden-set schema + validation for the eval gate.
 
 Self-contained (stdlib only). validate_golden() enforces the leak guard
 (every feature's availability_date must be strictly before the prediction time)

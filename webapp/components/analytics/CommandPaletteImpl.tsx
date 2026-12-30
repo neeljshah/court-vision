@@ -28,8 +28,8 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const EXTRA_DESTINATIONS: Rec[] = [
   { id: "page-measurement-lab", title: "Measurement lab", subtitle: "Inspect published measurements and source context", href: "/analytics/lab", type: "page", keywords: ["lab", "measurement", "tables"] },
   { id: "page-compare-profiles", title: "Compare profiles", subtitle: "Compare published Atlas profiles", href: "/analytics/compare", type: "page", keywords: ["compare", "profiles", "atlas"] },
-  { id: "page-evidence-platform", title: "Evidence & Platform", subtitle: "Browse source-linked visual evidence", href: "/analytics/evidence", type: "page", keywords: ["evidence", "platform", "charts", "sources"] },
-  { id: "page-working-papers", title: "Working papers", subtitle: "Read the published working papers", href: "/analytics/papers", type: "page", keywords: ["papers", "working papers", "research"] },
+  { id: "page-evidence-platform", title: "Chart gallery", subtitle: "Published charts, linked to their sources", href: "/analytics/evidence", type: "page", keywords: ["evidence", "platform", "charts", "sources"] },
+  { id: "page-working-papers", title: "Research papers", subtitle: "Read the published working papers", href: "/analytics/papers", type: "page", keywords: ["papers", "working papers", "research"] },
 ];
 const SCOPES: Array<{ value: "all" | PaletteType; label: string }> = [
   { value: "all", label: "All" }, { value: "page", label: "Pages" }, { value: "entity", label: "Entities" }, { value: "module", label: "Modules" }, { value: "finding", label: "Findings" },
@@ -85,15 +85,17 @@ export function CommandPalette({ initialOpen = false, returnFocusTo = null }: { 
       .catch(() => setLoadState("error"));
   }, [loadState]);
 
-  // Default (empty-query) list: findings + top-level pages only, not all 1,549 entities.
+  // Default (empty-query) list: findings + top-level pages only, not every entity. Under the
+  // Entities or Modules scope that would leave nothing, so those list their first 30 rows.
   const inScope = useCallback((records: Rec[]): Rec[] => (
     scope === "all" ? records : records.filter((record) => record.type === scope)
   ), [scope]);
 
   const defaults = useCallback((): Rec[] => {
     const all = Array.from(recordsRef.current.values());
+    if (scope === "entity" || scope === "module") return inScope(all).slice(0, 30);
     return inScope(all.filter((r) => r.type === "page" || r.type === "finding"));
-  }, [inScope]);
+  }, [inScope, scope]);
 
   // loadState is a dependency: the records are lazy-fetched AFTER the palette
   // opens, so this must re-run when they arrive (idle->loading->ready) or an
@@ -156,6 +158,8 @@ export function CommandPalette({ initialOpen = false, returnFocusTo = null }: { 
   const select = (r: Rec) => {
     setOpen(false);
     setQuery("");
+    // Plain HTML pages in public/, outside the router.
+    if (["/tracking", "/soccer-tracking"].includes(r.href)) return window.location.assign(`${BASE_PATH}${r.href}/`);
     // Cross-group jumps need a full load so globals.css and analytics.css never coexist.
     if (group(r.href) !== group(window.location.pathname)) window.location.assign(BASE_PATH + r.href);
     else router.push(r.href);

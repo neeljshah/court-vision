@@ -40,8 +40,8 @@ Broadcast NBA video -> court coordinates -> behavioral features, on a single con
 *(Honest scope: per-player CV attribution is ~4% in production and CV-feature SHAP ~0 today --
 documented, not hidden. CV is the engineering lineage, not a claimed predictive moat.)*
 
-Football broadcast tracking (December 2026) is a separate work sample; position accuracy in metres
-has not been scored: [write-up](FOOTBALL_TRACKING.md).
+Football broadcast tracking (December 2026) is a separate work sample; the error of a player's
+position is not measured yet: [write-up](FOOTBALL_TRACKING.md).
 
 ### ML modeling + a converged 4-sport predictor
 - Leak-free prop models on a 20,354-row chronological holdout (PTS MAE ~4.83, REB ~1.92, AST ~1.39, FG3M ~0.89,
@@ -125,6 +125,7 @@ intelligence prior with the realized mid-game state sharpens the win-prob foreca
 
 - NBA win-prob Brier **0.209 -> 0.159** (real private corpus, leak-free OOS).
 - MLB win-prob Brier **0.241 -> 0.126**.
+- The first published values did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
 
 Most of this is the score itself: a score-only forecaster reaches 0.172 (NBA) and 0.128 (MLB), so the
 pregame prior adds about 0.014 in NBA and 0.001 in MLB ([INGAME_PROOF.md](INGAME_PROOF.md)).

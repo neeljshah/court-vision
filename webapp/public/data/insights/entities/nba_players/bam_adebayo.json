@@ -2,11 +2,11 @@
   "slug": "bam_adebayo",
   "pack": "nba_players",
   "display_name": "Bam Adebayo",
-  "one_liner": "Bam Adebayo posts 20.5 points and 10.7 rebounds per 36 minutes with 4 assists -- center production with playmaking attached.",
+  "one_liner": "Bam Adebayo posts 20.5 points, 10.7 rebounds and 4 assists per 36 minutes.",
   "three_things": [
-    "The double-double rate is steady: 20.5 points and 10.7 rebounds per 36.",
+    "20.5 points and 10.7 rebounds are rates per 36 minutes, not per-game averages.",
     "He adds 4 assists per 36, below the rates of Jokic, Sabonis and Sengun among the centers in this set.",
-    "The jumper stays unfinished: 33.2 percent from three, 76.3 percent from the line."
+    "33.2 percent from three, 76.3 percent from the line."
   ],
   "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used.",
   "cited": [

@@ -1,4 +1,7 @@
-"""The eval-gate CLI -- the contract every future change is judged by (blueprint N1).
+"""The eval-gate CLI: scores a predictor on a fixed fixture and fails on a regression or a leak.
+
+Private checkout only: needs scripts/platformkit/combo and tests/fixtures/golden/game_states.json,
+neither published. Public check: python -m pytest scripts/platformkit/eval_gate/test_leak_contract.py -q
 
 `python -m scripts.platformkit.eval_gate.run_gate --golden` runs end-to-end OFFLINE
 (< 60s, no network, no data/): loads the SYNTHETIC golden fixture, runs the leak-free
@@ -7,10 +10,7 @@ walk_forward with the deterministic offline predictor, scores each corpus (BSS, 
 BEATS / MATCHES / BEHIND, applies the regression-vs-frozen-baseline rule, prints a
 one-screen ASCII scoreboard, and exits 0/1 (1 on regression on EITHER corpus or a leak).
 
-HONESTY: the golden fixture is a SYNTHETIC reproducibility / regression ANCHOR, NOT a
-real calibration claim. BSS <= 0 / MATCHES_CLOSE is an HONEST SUCCESS, never a failure.
-The gate BLOCKS only on regression-vs-frozen-baseline or a leak-guard assertion -- never
-on "fails to beat the close". The LLM never emits a probability here.
+The golden fixture is synthetic, not a calibration claim. Only a regression or a leak blocks.
 """
 from __future__ import annotations
 import argparse
@@ -98,9 +98,9 @@ def _verdict(bss: float, dm, bm: float, bc: float) -> str:
 
 def evaluate_corpus(name: str, predict_fn: Callable, states: List[dict]) -> dict:
     """Score one corpus end-to-end. Never blocks on a non-beat; only regression / leak."""
-    # S40b / RT-18: the gate is the fail-closed path, so it opts into the ALLOW-list
-    # redaction. A settled column added to the fixture schema later raises LeakError here
-    # instead of reaching predict_fn (measured before the fix: Brier 0.0000, no LeakError).
+    # Fail closed: strict redaction passes only an allow-list of keys. A settled column
+    # added to the fixture schema later therefore raises LeakError here
+    # instead of reaching predict_fn.
     res = walk_forward(states, predict_fn, select_inside=True, strict_redaction=True)
     # feature-selection-inside-window is non-negotiable: a False flag fails the run
     regressed = res.select_inside is not True
@@ -154,10 +154,10 @@ K_SOURCES = ("corpora", "ledger")
 
 
 def resolve_n_trials(k_source="corpora", ledger_path=None, allow_noncanonical_ledger=False) -> int:
-    """S51: the K this sweep prices its deflation at. `corpora` (default) = len(CORPORA),
-    today's behaviour byte for byte and the ONLY source --golden accepts (opens nothing
+    """The K (number of trials) this sweep prices its deflation at. `corpora` (default) = len(CORPORA),
+    the ONLY source --golden accepts (opens nothing
     under data/). `ledger` = the canonical FWER ledger's max k_cumulative, READ-ONLY (this
-    module charges no trial); a non-canonical ledger is REFUSED under the same S40b/RT-3
+    module charges no trial); a non-canonical ledger is REFUSED under the same
     rule as backtest_runner, since a fresh path restarts K and LOOSENS the per-test bar."""
     if k_source not in K_SOURCES:
         raise ValueError(f"k_source must be one of {list(K_SOURCES)}, got {k_source!r}")
@@ -251,7 +251,7 @@ def run_gate_in_process(predict_fn: Callable, states: Optional[List[dict]] = Non
         rows.append({"corpus": slot, "status": "CORPUS_ABSENT (skip)",
                      "n_trials_this_sweep": n_trials})
     for r in rows:
-        r["k_source"] = k_source          # S51: which K convention priced this sweep
+        r["k_source"] = k_source          # which K convention priced this sweep
     return rows
 
 
@@ -282,8 +282,8 @@ def _print_scoreboard(rows: List[dict]) -> None:
               f"{_fmt(r['ece'])}{_fmt(r['sharpness'])}{_fmt(r['dm_p'])}{r['n_trials_this_sweep']:>4}  "
               f"{r['verdict']:<14}{('YES' if r['regressed'] else 'no'):>5}")
     print("-" * 96)
-    # S51: the K column already carries K; name the SOURCE only when it is not the default,
-    # so the default sweep's stdout stays byte-identical to the pre-S51 gate.
+    # The K column already carries K; name its SOURCE only when it is not the default,
+    # so the default scoreboard text does not change.
     if rows and rows[0].get("k_source", "corpora") != "corpora":
         print("K source: %s (K=%s)" % (rows[0]["k_source"], rows[0]["n_trials_this_sweep"]))
     print("GOLDEN FIXTURE = SYNTHETIC ANCHOR (not a real calibration claim); "

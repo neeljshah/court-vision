@@ -2,8 +2,8 @@
 
 Scans out/*.json (analytics modules) + out/atlas_*_manifest.json + docs/img/*.png
 and emits out/site_manifest.json: one honest row per analytics module for the
-website to render, plus top-level counts. Paths are REPO-RELATIVE only (clone-safe;
-never a box-local absolute like C:/Users/neelj/...).
+website to render, plus top-level counts. Paths are repo-relative only, so the
+manifest works on a fresh clone.
 
 Run:  python -m scripts.platformkit.analytics_showcase.build_site_manifest
 Check: python -m scripts.platformkit.analytics_showcase.build_site_manifest --check
@@ -11,6 +11,7 @@ Check: python -m scripts.platformkit.analytics_showcase.build_site_manifest --ch
 import glob
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -118,9 +119,23 @@ def _checks_green():
     if not p.exists():
         return {"green": None, "pass": 0, "total": 0}
     try:
-        rows = json.loads(p.read_text(encoding="utf-8"))
+        return _tally(json.loads(p.read_text(encoding="utf-8")))
     except (OSError, ValueError):
         return {"green": None, "pass": 0, "total": 0}
+
+
+def _committed_checks_green():
+    """The same tally from the report at git HEAD, or None without git. check_all.py
+    rewrites the report on disk, so a second run must still find the committed totals."""
+    ref = "HEAD:" + _rel(_OUT / "check_all_report.json")
+    try:
+        r = subprocess.run(["git", "show", ref], cwd=_REPO, capture_output=True, timeout=30)
+        return _tally(json.loads(r.stdout)) if r.returncode == 0 else None
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def _tally(rows):
     if not isinstance(rows, list):
         return {"green": None, "pass": 0, "total": 0}
     passed = sum(1 for r in rows if isinstance(r, dict) and r.get("status") == "PASS")
@@ -198,6 +213,7 @@ def check():
     assert _MANIFEST.exists(), f"recorded manifest absent: {_rel(_MANIFEST)}"
     m = json.loads(_MANIFEST.read_text(encoding="utf-8"))
     _validate(m)
+    assert m["checks_green"] in (_checks_green(), _committed_checks_green()), "stale check totals"
     print(f"PASS -- site_manifest.json: {m['module_count']} modules, "
           f"{m['atlas_card_count']} atlas cards, checks_green={m['checks_green']['green']}")
 

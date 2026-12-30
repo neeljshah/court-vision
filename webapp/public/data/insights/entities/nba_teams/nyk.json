@@ -2,11 +2,11 @@
   "slug": "nyk",
   "pack": "nba_teams",
   "display_name": "New York Knicks",
-  "one_liner": "New York ran a 98.2 pace proxy -- second-slowest in this manifest -- and still scored 115.7 points per game.",
+  "one_liner": "New York ran a 98.2 pace proxy -- second-slowest in this manifest -- and scored 115.7 points per game.",
   "three_things": [
-    "98.2 pace proxy against 115.7 points per game: efficient possessions, few of them.",
+    "98.2 pace proxy and 115.7 points per game are both from the latest season only.",
     "Jalen Brunson led the team with 7,566.2 minutes.",
-    "His 37.9 PRA-per-36 rate is among the highest top-contributor box lines here."
+    "His PRA-per-36 rate is 37.9."
   ],
   "context_note": "The 'top contributor' is the player with the most total minutes for that team across the 3-season sample, not necessarily its best or highest-scoring player. PRA-per-36 sums points, rebounds, and assists per 36 minutes -- a raw box rate, not an impact metric. ppg_latest_season and pace_proxy_latest_season are single-season figures while games_total spans three seasons, and pace_proxy is a proxy, not official possession-based pace. The manifest is descriptive_only, with no schedule, opponent, or roster-continuity adjustment. League-wide rank statements were computed by sorting all 30 teams in this manifest on the named field; the underlying values are read verbatim.",
   "cited": [

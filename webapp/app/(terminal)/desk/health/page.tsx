@@ -20,6 +20,16 @@ export const metadata: Metadata = pageMeta("/desk/health/", {
 
 const EXPORT = "webapp/public/data/desk/latest.json";
 
+/** The codes the nightly receipts print (scripts/platformkit/execution/paper_night*.py), in plain words. */
+const CODES: [string, string][] = [
+  ["COMPLETE", "every step ran to its end"],
+  ["PARTIAL", "at least one step failed, was stopped or was not started"],
+  ["child_nonzero_exit", "a step ended with an error"],
+  ["step_deadline_exceeded", "a step was stopped at its time limit"],
+  ["ceiling_exceeded", "a step was stopped for using more memory than its limit"],
+  ["free_ram_below_floor", "a step was not started because the computer had too little free memory"],
+];
+
 function Reason({ children }: { children: string }) {
   return <p className="px-3 py-2 text-xs text-stale">{children}</p>;
 }
@@ -55,6 +65,17 @@ export default function DeskHealthPage() {
             ? `no heartbeat in this export, because ${recorderRefusal.reason}.`
             : "the export carries its in-game section; see the in-game page."}
         </p>
+      </Section>
+
+      <Section title="What the codes mean">
+        <dl className="grid gap-1 px-3 py-2 text-xs sm:grid-cols-2" data-testid="health-codes">
+          {CODES.map(([code, words]) => (
+            <div key={code}>
+              <dt className="inline font-data text-foreground">{code}: </dt>
+              <dd className="inline text-muted-foreground">{words}</dd>
+            </div>
+          ))}
+        </dl>
       </Section>
 
       <Section title="Host uptime per day" asOf={uptime?.asOf} source={UPTIME_SRC}>
@@ -125,8 +146,11 @@ export default function DeskHealthPage() {
 
       <Section title="Sources read by this export" asOf={desk?.generated_at_utc} source={EXPORT}>
         {desk ? (
-          <T head={["path", "sha256", "mtime UTC"]}
-            rows={desk.sources.map((s) => [receiptHref(s.path) ? s.path : `${s.path} (not published)`, (s.sha256 ?? "-").slice(0, 16), s.mtime_utc ?? "-"])} />
+          <details className="px-3 py-2 text-xs">
+            <summary className="min-h-6 cursor-pointer py-1 underline">show {desk.sources.length} files with their checksums</summary>
+            <T head={["path", "sha256", "mtime UTC"]}
+              rows={desk.sources.map((s) => [receiptHref(s.path) ? s.path : `${s.path} (not published)`, (s.sha256 ?? "-").slice(0, 16), s.mtime_utc ?? "-"])} />
+          </details>
         ) : <NotAvailable refusals={refusalsFor(desk, "sources")} />}
       </Section>
     </DeskShell>

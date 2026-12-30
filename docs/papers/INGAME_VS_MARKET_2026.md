@@ -27,6 +27,7 @@ decomposition ([`docs/INGAME_PROOF.md`](../INGAME_PROOF.md) section 2a) shows th
 | NBA | 0.209 | 0.172 | 0.159 | -0.037 of -0.050 (~73%) |
 | MLB | 0.241 | 0.128 | 0.126 | -0.113 of -0.115 (~99%) |
 
+The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
 These are improvements against a STATIC pregame prior, labelled calibration, not a market comparison.
 Anyone watching the game, a live book included, gets the mechanical share for free. So the bar for an
 in-game model is not the prior; it is the live price on the same tick.

@@ -18,10 +18,10 @@ import { Panel, PanelHead, Num } from "@/components/ui/terminal";
 import { githubDoc } from "@/components/shell/nav";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
-import { DELTA_HEADER, CELL_FLOOR, modelMinusMarketCell, underFloor } from "./ledger";
+import { DELTA_HEADER, CELL_FLOOR, modelMinusMarketCell, underFloor, verdictCounts, verdictWords } from "./ledger";
 
 export const metadata: Metadata = pageMeta("/receipts/", {
-  title: "Receipts",
+  title: "Receipts: every scored comparison",
   description:
     "The calibration receipts ledger: model vs. market sharpness per sport/market, " +
     "as measured, losses included. No dollar edge claimed.",
@@ -81,21 +81,28 @@ export default function ReceiptsPage() {
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
           {PRODUCT_NAME} receipts
         </h1>
+        <p className="mt-2 text-sm leading-relaxed text-foreground">
+          An archive from July 2026, not updated since: how my forecasts scored against the market price on past
+          games, losses included. These are scores, not picks, and nothing was traded.
+        </p>
+        {data ? (
+          <p className="mt-2 text-sm leading-relaxed text-foreground" data-testid="receipt-counts">
+            {data.rows.length} rows in all. {verdictCounts(data.rows).map(([w, n]) => `${n} ${n === 1 ? "row" : "rows"}: ${w}`).join("; ")}.
+          </p>
+        ) : null}
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Every row below is read verbatim from a machine-readable artifact on disk
-          (path cited per row) -- no number here is hand-typed. This ledger claims
-          calibration/sharpness only, never a dollar edge, ROI, or bankroll result;
-          verdicts include losses (MARKET_SHARPER_PROVISIONAL, UNDERPOWERED) exactly
-          as measured. Every row is retrospective. MODEL_SHARPER_PROVISIONAL is a small-sample
-          diagnostic, not evidence of market outperformance; in the MLB in-game rows the market
-          price can be up to 10 minutes old. The difference column is shown as model minus market;
+          Brier and CRPS are error scores: lower is better, and 0 would mean no error. Each row is one
+          scored comparison between a forecast and the market price, with the file it was read from. All rows look back at past games.
+          MODEL_SHARPER_PROVISIONAL marks a small-sample diagnostic, not a result against the
+          market; in the MLB in-game rows the market price can be up to 10 minutes old. No return
+          or profit is claimed. The difference column is model minus market;
           RECEIPTS.md stores it as market minus model, so its signs are reversed. Full history:{" "}
           <a className="font-data text-foreground underline" href={githubDoc("RECEIPTS.md")}>RECEIPTS.md</a> in the repo
           root.
         </p>
-        <p className="mt-3 text-[11px] font-mono uppercase tracking-wide text-stale">
-          Archived ledger from July 2026, not updated since. The forward paper series that
-          started 2026-10-06 is a separate record, on the Desk page.
+        <p className="mt-2 text-sm text-muted-foreground">
+          The forward paper series that started 2026-10-06 is a separate record, on{" "}
+          <Link className="underline" href="/desk/">the desk page</Link>.
         </p>
       </header>
 
@@ -158,7 +165,7 @@ export default function ReceiptsPage() {
                           href={`/receipts/${i}`}
                           className="text-primary underline decoration-dotted underline-offset-2 hover:no-underline"
                         >
-                          {r.sport_market}
+                          {r.sport_market}<span className="sr-only">{" at " + r.checkpoint.replace(/[|_]/g, " ")}</span>
                         </Link>
                       </td>
                       <td className="px-3 py-1.5">{r.checkpoint}</td>
@@ -171,7 +178,7 @@ export default function ReceiptsPage() {
                       <td className={`px-3 py-1.5 font-mono text-[11px] font-bold ${verdictClass(r.verdict, r.n)}`}>
                         {underFloor(r.verdict, r.n) ? (
                           <span data-role="qualifier" title={r.verdict}>cannot tell (n below the {CELL_FLOOR}-game floor)</span>
-                        ) : r.verdict}
+                        ) : <>{r.verdict}<span className="block font-sans text-xs font-normal text-muted-foreground">{verdictWords(r.verdict, r.n)}</span></>}
                       </td>
                       <td className="px-3 py-1.5 font-data text-[11px] text-faint"><a className="underline" href={githubDoc(r.src)}>{r.src}</a></td>
                     </tr>

@@ -1,224 +1,96 @@
-# CourtVision — Where This Is Going
+# CourtVision: where this is going
 
-> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](REPRODUCE.md).
+> **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](REPRODUCE.md).
 
-> A longer-form narrative on the product, the platform, and the honest intellectual
-> trajectory. Technical architecture: [ARCHITECTURE.md](ARCHITECTURE.md).
-> Start with the honest numbers: [docs/JOB_EVIDENCE_PACKET.md](docs/JOB_EVIDENCE_PACKET.md).
+> This page holds the aims. What is measured is in the [evidence packet](docs/JOB_EVIDENCE_PACKET.md), the order of work is in the [roadmap](docs/ROADMAP.md), and the technical design is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ---
 
-## What this is — and what it isn't
+## What this is, and what it isn't
 
-CourtVision is an AI-native sports intelligence system. The current form is an NBA
-prediction engine: broadcast video → court-coordinate CV tracking → 151-file
-intelligence layer → calibrated player-game projections → a self-improving research loop
-that discovers, validates, ships, and retires signals.
+CourtVision forecasts NBA, MLB, soccer and tennis games as probabilities and scores them against the market's own prices. A second program turns TV footage into player positions. I built both alone, directing AI coding agents.
 
-The honest accounting is in the repo itself, because the most important thing about this
-project is what it *refused* to claim.
+**Where the forecasts stand.** No model here scored better than the closing price. The NBA moneyline gap is not resolved (372 games, underpowered). MLB moneyline and soccer over/under 2.5 trail the close ([recompute](docs/evidence/pregame/DM_RECOMPUTE_2026-09-24.md)).
 
-Against real sportsbook closing lines, the prop models are roughly break-even-minus-vig.
-The market is efficient; the system confirms that, rather than hiding it behind inflated
-numbers. What survived adversarial self-audit: leak-free prop MAE of PTS ~4.83 / REB ~1.92
-/ AST ~1.39 / FG3M ~0.89 (20,354-row chronological holdout, re-measured 2026-07-20; the separate
-walk-forward out-of-fold measurement reads 4.58/1.90/1.34/0.88), win-probability accuracy 70.9% / Brier 0.193, and a
-broadcast-video CV pipeline that ran at ~$0.10–0.13 per game on a consumer GPU (the earlier basketball pipeline, paused since 2026-09-17). (The earlier
-"one durable ~+4–5% signal on assists" claim is RETRACTED 2026-07-21 — regime-dependent, broke
-in the playoffs; no dollar/ROI edge is claimed anywhere.)
+**What survived my own audit:**
 
-What this is **not**: a profitable betting operation, a P&L track record, or a system
-with a demonstrated edge on closing lines. The forward paper series has run since 2026-10-06 and, as of 2026-10-23, has no verdict and no
-closing-line-value reading ([packet section 5](docs/JOB_EVIDENCE_PACKET.md)). Zero real money has been placed, by design.
+- Player-stat error on a chronological holdout of 20,354 rows, re-measured 2026-07-20: PTS ~4.83 / REB ~1.92 / AST ~1.39 / FG3M ~0.89. A separate walk-forward out-of-fold measurement reads 4.58/1.90/1.34/0.88.
+- Winner model on three-fold walk-forward: 70.9% correct, Brier 0.193. Neither figure is compared with a published benchmark.
+- An earlier claim of a durable ~+4-5% signal on assists is RETRACTED (2026-07-21): it depended on the period and broke in the playoffs.
 
-The value proposition to a serious evaluator is not the headline metrics — it's the
-methodology: a system sophisticated enough to catch its own measurement artifacts, document
-them openly, and retract them.
+**What it is not:** a betting operation, a return record, or a system with an edge on closing prices. No real money has been placed, by design. The published window of the forward paper series is 2026-10-06 to 2026-10-22; as of 2026-10-23 it had no verdict and no closing-line-value reading ([packet section 5](docs/JOB_EVIDENCE_PACKET.md)).
 
 ---
 
-## The engineering thesis — why broadcast CV changes the economics
+## Aim 1: positions from ordinary TV footage
 
-Sports analytics has a cost structure problem. The data that *actually* explains basketball
-outcomes — defender location at the moment of a shot, spacing as a convex hull at release,
-fatigue accumulated through movement — comes from player-tracking systems that cost
-six to seven figures per season to license (Sportradar, Second Spectrum). Those systems run
-on dedicated in-arena cameras with proprietary computer vision, sold to teams and
-broadcasters at prices that structurally exclude researchers and small operators.
+The data that describes play, such as who stood where when a shot was taken, usually comes from dedicated cameras in the arena. A broadcast shows part of the same movement. The aim is to turn that footage into positions good enough to use.
 
-The broadcast feed changes that equation. Every NBA game is filmed with broadcast cameras,
-distributed freely (via streaming) or cheaply (via cable), and contains all the spatial
-information those licensed systems derive — it's just not yet extracted. A CV pipeline that
-converts the broadcast feed to court coordinates produces the same *class* of spatial data
-at ~$0.10–0.13 per game on a consumer GPU. That's a cost-per-game reduction of four to
-five orders of magnitude.
+**Football, a working sample.** Seven full broadcasts went through; one failed the camera check and is left out. On the other six the map is on for 99.2 of their 587 minutes (17%), with at least one person placed; five have ball marks, shirt numbers and names. How far a dot is from the player's true spot is not measured ([write-up](docs/FOOTBALL_TRACKING.md)).
 
-The thesis: if broadcast-derived CV features carry predictive information that book pricing
-doesn't currently account for, that gap is a structural advantage. The current honest answer
-is that CV features show SHAP importance ≈ 0 in production prop models — the plumbing is
-complete but the signal isn't demonstrated yet. That's a roadmap item, not a hidden failure.
-It's stated plainly because it's the discipline.
+**Basketball, in development.** The earlier pipeline is paused since 2026-09-17: identities drifted, and the frozen audit accepted no game for coordinates. I estimated its cost at about $0.48 per game on a consumer GPU (about 6 hours at an assumed $0.08 an hour; not re-measured). The new one is built only on my own models and has no full-game result.
 
-Whether or not broadcast CV produces a betting edge, the engineering value is independent:
-a team, broadcast partner, or data vendor that wants behavioral spatial data from any game
-in the archive — not just games with dedicated tracking — could in principle extract it from the broadcast.
-*Status 2026-12-14: the earlier basketball pipeline is paused and no game passed its coordinate-quality audit, so this is a thesis, not a demonstrated capability. Separate football work: seven full broadcasts processed, positions cover part of each, accuracy in metres not scored ([write-up](docs/FOOTBALL_TRACKING.md)).*
+**What would show the aim is met:** an error in metres against points a person marked, on a match I never used, with the map on for most of the wide shots.
+
+**A second aim, not shown:** that such positions help a forecast. I have found no measured forecast lift from them. An earlier version gave this as SHAP importance ≈ 0; the recorded lift file is private and holds no CV data. The test is the same walk-forward gate every other signal has to pass.
+
+(An earlier version put commercial tracking at six to seven figures a season and drew a saving from it. I have no source for the price; both statements are withdrawn.)
 
 ---
 
-## The intelligence layer — the part that understands the game
+## Aim 2: forecasts that can be questioned
 
-Most prediction systems stop at a number. CourtVision also produces an *explanation*:
-1,249 player dossiers (up to 28 statistical categories, archetype-labeled, scheme-tagged),
-30 team scheme cards, a 690-node knowledge graph, and a grounded AI chat surface that
-answers basketball questions against pre-extracted facts rather than hallucinating.
+A number alone does not say why. The private tree holds a layer meant to explain a forecast: 1,249 player dossiers (up to 28 statistical categories), 30 team scheme cards, a 690-node knowledge graph, and a 291,625-pair player-against-player matchup matrix built from 2,214 raw tracking files across three seasons. These are counts of what was built, not evidence that it improves a forecast.
 
-The intelligence layer isn't decorative. It's the substrate for the self-improving research
-loop: the loop's ARM B writes new atlas sections back into the player profiles, so the
-system's understanding of each player deepens automatically as more games are processed.
-It's also what makes predictions *interrogable* — when the engine projects a number, the
-player's dossier explains why: form, matchup, scheme context, historical role under similar
-defensive coverage.
+The aim is that every answer comes from a stored fact with its source, and that a question without one is refused.
 
-The 291,625-pair player-vs-player matchup matrix (built from 2,214 raw tracking files
-across three seasons) and the archetype×scheme interaction tables represent a different kind
-of value than MAE metrics. They encode how *this* type of player performs against *that*
-type of defense — the kind of structured basketball knowledge that is useful to front offices
-and broadcast analysts independent of any betting application.
+**What would show the aim is met:** sampled answers whose figures all recompute from the file they cite, and a forecast error that falls when the layer is added. The second has not been shown.
 
 ---
 
-## The self-improving loop — the research machine
+## Aim 3: a research loop that rejects more than it ships
 
-The piece that makes CourtVision more than a static ML stack is the two-arm autonomous
-discovery loop (`src/loop/`).
+The loop (`src/loop/`, private) has two arms. One turns model errors into candidate signals and tests each: an expanding walk-forward in which every fold must improve, a shuffled control (z ≥ 3), the added value over the full model, and a false-discovery correction across the family. The other writes derived findings back into the player dossiers and marks what is unknown.
 
-ARM A mines residuals from existing models into candidate signals, instantiates a leaf
-`signals/<name>.py`, and passes it through a hard statistical gate: expanding walk-forward
-(all folds must improve), null-shuffle permutation control (z ≥ 3), ablation-vs-full
-marginal lift, and Benjamini-Hochberg FDR across the hypothesis family. Most candidates
-are correctly rejected. The gate is built to *refute*, not confirm.
+None of the 60 candidate signal classes shipped. My audits withdrew the inflated headline figures, assists among them. I kept only the verdicts of those 60, not each signal's statistics, so they cannot yet be tested as one family; that is on the [roadmap](docs/ROADMAP.md).
 
-ARM B writes new atlas sections into the player intelligence layer — not hallucinated
-summaries, but derived statistical findings with explicit REAL-vs-unknown marking, point-in-
-time-correct computation, and confound flagging.
-
-The loop is what caught and retracted the system's own inflated headline numbers — including
-its own former "durable assists edge," retracted 2026-07-21 as regime-dependent once it broke
-in the playoffs. An agent loop that only ever ships is just automated overfit. The value is in
-the honest REJECTs.
-
-The loop architecture is domain-agnostic by design. The gate, the ledger, the hypothesis
-contract, the atlas section protocol — none of them know what sport they're running on.
-That's intentional.
+**What would show the aim is met:** a signal that passes the family test and then holds on games played after it was written down. A loop that never finds one is an acceptable answer.
 
 ---
 
-## The platform direction — kernel + adapter architecture
+## Aim 4: one core, many sports
 
-The long-term vision is a **domain-agnostic, multi-sport forecasting and decision engine**.
-
-A June 2026 audit of the 430-module codebase showed that approximately **38% of the code
-is already sport-agnostic**: the honest validation gate, the walk-forward CV harness,
-calibration machinery, Kelly/CLV/devig math, the Monte Carlo simulation framework (minus
-basketball rules), the self-improving loop orchestration, the brain/flags registry, the
-fusion/reconciliation layer, and the serving scaffolds. That code runs on any sport. Most
-of the rest is NBA-specific (possession rules, prop models, PBP parsers, the basketball
-CV pipeline, ratings, team-system builders, NBA API connectors) and moves cleanly to
-`domains/nba/`.
-
-The target architecture:
+The aim is a core that knows nothing about any sport, with a thin adapter for each one:
 
 ```
-kernel/                     ← planned home of the sport-agnostic code (~38% of the codebase)
-  loop/                     honest gate, discovery daemon, ledger
-  calibration/              isotonic calibration, conformal prediction
-  validation/               CLV tracker, walk-forward harness
-  sim/                      Monte Carlo framework (pluggable outcome model)
-  brain/                    flag registry, control brain, discovery gate
-  prediction/               Kelly, devig, decision engine, shadow logger
-
-domains/
-  nba/                      ← the current system, reorganized as an adapter
-    sim/                    possession model, basketball rules, PBP parsers
-    cv/                     broadcast CV pipeline (basketball court geometry)
-    prediction/             prop models, win-prob stack, in-play heads
-    intel/                  NBA intelligence builders, rating systems
-    api/                    trading desk templates, NBA-specific endpoints
-  tennis/                   ← built; so are mlb/ and soccer/
-    ...
+kernel/      shared code: test gate, calibration, removing the margin, simulation, records
+domains/     one adapter per sport: basketball_nba/, mlb/, soccer/, tennis/
 ```
 
-**The contract:** adding a new sport = writing a `domains/<sport>/` adapter that implements
-seven config/protocol objects. The kernel never changes. The honest-edge discipline — that
-accuracy ≠ edge, CLV > ROI, and nothing ships un-gated — is meant to be baked into the kernel as
-invariants, so that no domain adapter can weaken the gate.
+**Today:** the four adapters run on one contract in the private tree. Each supplies a runtime context with nine required fields, a feature specification and an ingest manifest. The kernel holds configuration, testing and proof metrics; its other planned packages are stubs, and most shared code still runs outside it ([platform page](docs/PLATFORM.md)). (A June 2026 estimate that about 38% of the 430-module codebase was independent of the sport is withdrawn: no module classification backs it.)
 
-The kernel's value is that it embeds the methodology itself: a new sport inherits a
-calibrated, leak-free, self-improving research infrastructure from day one, rather than
-being built on the same ad-hoc foundations that most sports-prediction projects start with
-and never fix.
-
-The NBA system is the reference implementation and the proof that the methodology works
-end-to-end. Every future domain adapter builds on that proof.
-
-More detail: [docs/PLATFORM.md](docs/PLATFORM.md)
+**What would show the aim is met:** a fifth sport added without changing the kernel, with the same leak checks and the same comparison with the close as the first four.
 
 ---
 
-## What needs to be true for this to matter
+## What has to happen next
 
-The honest answer is that the platform is at an early proving stage. Several things need
-to land before the vision is validated:
+These are open, and none is guaranteed.
 
-**1. A forward-captured calibration record.** The forward paper series has run since 2026-10-06
-and, as of 2026-10-23, has no verdict and no closing-line-value reading
-(docs/JOB_EVIDENCE_PACKET.md section 5). Until it does, the strongest evidence is the methodology — the harnesses, the gate, the documented
-self-corrections — not a P&L number. That's the honest position and worth defending.
-
-**2. CV features that actually move the model.** Today, CV-derived features show SHAP ≈ 0
-in production. The plumbing is complete; the signal isn't there yet. The roadmap path is
-more clean-games tracking to build the corpus, then a rigorous feature-selection campaign
-with the same gate that rejects everything else.
-
-**3. A second-domain proof (adapters done).** MLB, soccer and tennis adapters now run on the same
-contract as the NBA system ([docs/PLATFORM.md](docs/PLATFORM.md)); their pregame forecasts trail the
-devigged close. Most of the shared code has not been moved into `kernel/` yet.
-
-**4. Team or broadcast commercial validation.** The spatial features CourtVision extracts
-(defender pressure, spacing, play type, shot quality by context) are what NBA front offices
-buy from Second Spectrum for six-figure annual contracts. The first external customer that
-pays for broadcast-derived spatial data validates the cost-structure thesis independently
-of any betting application.
-
-The open items are not guaranteed; they are the next testable milestones.
+1. **A forward record large enough to read.** Each cell needs at least 30 games; none had them in the published window.
+2. **Tracking checked by a person, in metres.** Every tracking check so far was made by AI readers or by code.
+3. **The shared code moved into the kernel,** so that a new sport cannot skip the test gate.
+4. **An outside user.** Someone who needs positions from footage and tries mine on their own question. There is none so far. (An earlier version quoted six-figure contracts for such data, without a source; withdrawn.)
 
 ---
 
-## The honest framing for evaluators
+## How I work
 
-The strongest thing this project demonstrates is not any individual metric. It's a way of
-working:
+- I build the check that could disprove a claim along with the claim.
+- I write down negative results.
+- Nothing ships until the gate passes it.
 
-- Build ambitious systems with real engineering depth.
-- Build the instruments to disprove your own claims.
-- Document the negative results in writing.
-- Ship only what the gate approves.
-
-That methodology is rare and it's more durable than any single model's MAE. The prop MAE
-numbers are the baseline; they are not compared here with a published benchmark. The self-caught
-leaks, the retracted headlines, the honest limitations file — those are the differentiator.
-
-A system that publishes a fake +18.38% ROI (a figure this project retracted; see docs/JOB_EVIDENCE_PACKET.md section 4) is easy to build. A system that catches the
-artifact, root-causes it to specific lines of code, documents it publicly, and retires the
-inflated claim is harder. That's what CourtVision is.
-
----
-
-*For technical architecture: [ARCHITECTURE.md](ARCHITECTURE.md)*
-*For the honest numbers and do-not-claim list: [docs/JOB_EVIDENCE_PACKET.md](docs/JOB_EVIDENCE_PACKET.md)*
-*For the platform roadmap: [docs/PLATFORM.md](docs/PLATFORM.md)*
-*For open gaps and limitations: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md)*
+The best example is my own +18.38% return figure, which I retracted. The grader followed the market's own lean and never read the model. I traced it to the lines of code and published the cause ([packet section 4](docs/JOB_EVIDENCE_PACKET.md)). What is still wrong or missing is in the [known limitations](docs/KNOWN_LIMITATIONS.md).
 
 
 ---

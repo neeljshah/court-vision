@@ -15,6 +15,8 @@ export type ReceiptTableRow = {
   artifact: string;
   /** Receipt chip for the artifact, when it resolves to a staged JSON. */
   chip?: ReceiptChipProps;
+  /** The cell names files that are not in the public repository. */
+  isPrivate?: boolean;
 };
 
 export function ReceiptTable({ rows }: { rows: ReceiptTableRow[] }) {
@@ -28,8 +30,8 @@ export function ReceiptTable({ rows }: { rows: ReceiptTableRow[] }) {
         <thead>
           <tr className="border-b border-border text-left">
             {hasLabel && <th scope="col" className="microlabel px-3 py-1.5">claim</th>}
-            {hasValue && <th scope="col" className="microlabel px-3 py-1.5">receipt</th>}
-            <th scope="col" className="microlabel px-3 py-1.5">committed artifact</th>
+            {hasValue && <th scope="col" className="microlabel px-3 py-1.5">result</th>}
+            <th scope="col" className="microlabel px-3 py-1.5">file</th>
           </tr>
         </thead>
         <tbody>
@@ -50,6 +52,7 @@ export function ReceiptTable({ rows }: { rows: ReceiptTableRow[] }) {
               )}
               <td className="px-3 py-1.5 font-data text-[11px] leading-relaxed text-faint">
                 {inline(r.artifact)}
+                {r.isPrivate && <span className="ml-1 text-muted-foreground">(private repository)</span>}
                 {r.chip && <ReceiptChip {...r.chip} />}
               </td>
             </tr>

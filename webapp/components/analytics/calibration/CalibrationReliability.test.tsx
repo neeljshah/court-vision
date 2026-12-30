@@ -48,10 +48,20 @@ describe("CalibrationReliability", () => {
     expect(await screen.findByRole("heading", { name: "50% to 60% probability bin" })).toBeInTheDocument();
   });
 
+  it("writes the inspected bin to the URL over the one the link carried", async () => {
+    window.history.replaceState(null, "", "/analytics/calibration?sport=mlb&series=model&bin_lo=0.5&bin_hi=0.6");
+    render(<CalibrationReliability series={series} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Inspect bin, Model 0% to 10%" }));
+    await waitFor(() => expect(new URLSearchParams(window.location.search).get("bin_lo")).toBe("0"));
+    expect(new URLSearchParams(window.location.search).get("bin_hi")).toBe("0.1");
+  });
+
   it("draws on the validated palette with direct labels, hover targets and a table toggle", async () => {
     window.history.replaceState(null, "", "/analytics/calibration");
     render(<CalibrationReliability series={series} />);
     const svg = await screen.findByTestId("reliability-diagram");
+    const first = series[0].bins.find(bin => bin.meanP !== null && bin.meanY !== null)!;
+    expect(svg.getAttribute("aria-label")).toContain(`${first.meanP!.toFixed(2)} predicted, ${first.meanY!.toFixed(2)} observed`);
     const strokes = [...svg.querySelectorAll("path")].map(p => p.getAttribute("stroke"));
     expect(strokes).toEqual(["var(--series-1)", "var(--series-2)"]);
     expect(within(svg).getByText("Model")).toBeInTheDocument();

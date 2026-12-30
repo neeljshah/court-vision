@@ -27,9 +27,11 @@ export const metadata: Metadata = pageMeta("/methodology/", {
     "one proof command, and a list of what is not claimed.",
 });
 
-const VERIFIED_ROWS: { badge: string; tone: string; meaning: string }[] = [
+// plain: the badge in everyday words, shown before its full meaning.
+const VERIFIED_ROWS: { badge: string; plain: string; tone: string; meaning: string }[] = [
   {
     badge: "edge_claimed:false",
+    plain: "Scored, with no claim against the market.",
     tone: "text-info border-info/50",
     meaning:
       "Measured out of sample, with no claim of an advantage over the market: " +
@@ -37,6 +39,7 @@ const VERIFIED_ROWS: { badge: string; tone: string; meaning: string }[] = [
   },
   {
     badge: "descriptive_only",
+    plain: "A summary of past data.",
     tone: "text-info border-info/50",
     meaning:
       "A descriptive summary of past data (atlas cards). Not a prediction and not " +
@@ -44,6 +47,7 @@ const VERIFIED_ROWS: { badge: string; tone: string; meaning: string }[] = [
   },
   {
     badge: "MODEL_SHARPER_PROVISIONAL",
+    plain: "The model scored better, on a small sample.",
     tone: "text-success border-success/50",
     meaning:
       "The model scored sharper than the live market on this cell (CRPS or Brier) " +
@@ -52,6 +56,7 @@ const VERIFIED_ROWS: { badge: string; tone: string; meaning: string }[] = [
   },
   {
     badge: "MARKET_SHARPER_PROVISIONAL",
+    plain: "The market scored better.",
     tone: "text-danger border-danger/50",
     meaning:
       "The market scored sharper than the model here and the interval excludes " +
@@ -59,6 +64,7 @@ const VERIFIED_ROWS: { badge: string; tone: string; meaning: string }[] = [
   },
   {
     badge: "UNDERPOWERED",
+    plain: "Cannot tell: the sample is too small.",
     tone: "text-faint border-border",
     meaning:
       "The sample was too small to separate model from market. Neutral, not green: " +
@@ -66,6 +72,7 @@ const VERIFIED_ROWS: { badge: string; tone: string; meaning: string }[] = [
   },
   {
     badge: "VALIDATION_PENDING",
+    plain: "Not measured here yet.",
     tone: "text-stale border-stale/50",
     meaning:
       "The cited artifact was not built on this clone, so the number is not yet " +
@@ -93,17 +100,28 @@ export default function MethodologyPage() {
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
           How every number here is checked
         </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          This page says how a number earns a place on this site and what the site
-          is forbidden to claim. The headline result of those checks: pregame, the
-          model trails the <Term id="devigged-close">devigged close</Term> on MLB
-          moneyline and soccer over/under 2.5; on NBA moneyline it cannot tell (interval
-          includes zero; underpowered). In play, its win probabilities score behind
-          the live Kalshi price on the same ticks for MLB and international soccer
-          (measured before a join-integrity repair; the MLB verdict survived two
-          repairs, the soccer verdict has not been re-established). A recorded null is a result, not a failure. To check a figure, open
-          its receipt chip or run the one-command harness below.
-        </p>
+        <div className="text-sm leading-relaxed text-muted-foreground" data-testid="methodology-lede">
+          <p className="m-0 text-base text-foreground">
+            This page says how a number earns a place on this site and what the site is forbidden to
+            claim. To check a figure, open its receipt chip (the small R) or run the one-command harness below.
+          </p>
+          <p className="m-0 mt-3">The headline result of those checks:</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5">
+            <li>
+              <b className="text-foreground">Before the game:</b> the model trails the{" "}
+              <Term id="devigged-close">devigged close</Term> on MLB
+              moneyline and soccer over/under 2.5; on NBA moneyline it cannot tell (interval
+              includes zero; underpowered).
+            </li>
+            <li>
+              <b className="text-foreground">During the game:</b> its win probabilities score behind
+              the live Kalshi price on the same ticks for MLB and international soccer
+              (measured before a join-integrity repair; the MLB verdict survived two
+              repairs, the soccer verdict has not been re-established).
+            </li>
+            <li>A test that finds nothing is recorded as a result, not hidden as a failure.</li>
+          </ul>
+        </div>
       </header>
 
       <HonestBanner kind="no_edge" />
@@ -171,7 +189,7 @@ export default function MethodologyPage() {
                   )}
                 </dt>
                 <dd className="m-0 text-sm leading-relaxed text-muted-foreground">
-                  {r.meaning}
+                  <b className="text-foreground">{r.plain}</b> {r.meaning}
                 </dd>
               </div>
             ))}

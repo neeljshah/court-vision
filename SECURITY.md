@@ -17,11 +17,11 @@ You can expect an acknowledgement within 72 hours.
 
 - `data/`, `vault/`, and planning trees are not part of the maintained `master` tree today. Older
   branches and commits predate the public/private split (2026-09-17) and do not all meet this rule.
-  A pre-push guard
-  (`scripts/hooks/prepush_guard.py`) refuses any push that touches a private tree or adds a
-  credential pattern, and refuses non-fast-forward updates.
+  A local pre-push guard
+  (`scripts/hooks/prepush_guard.py`), when installed, refuses a push that touches a private tree or
+  adds a credential pattern, and refuses non-fast-forward updates.
 - Secrets belong in environment variables only; the private repository's `.env.example` lists names, never values. GitHub secret scanning and push protection are on. This describes current practice, not every older commit.
 - The order-lifecycle code has no reachable live path by default: it sits behind two gates plus
   a hard refusal in the code, and is tested against a mock exchange (`scripts/platformkit/execution/executor/`).
-- Public JSON published to the site passes a scrub and receipt check in CI before deploy
-  (`webapp/scripts/verify-public-json.mjs`).
+- Before the site is built, its published JSON is checked for parse errors, non-finite numbers and
+  expected shape (`webapp/scripts/verify-public-json.mjs`). That check is not a secrets scrub.

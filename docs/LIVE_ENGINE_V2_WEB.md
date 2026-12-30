@@ -136,7 +136,8 @@ distribution being repriced.
 
 > **HONESTY RAIL:** the "Why" drawer explains forecaster QUALITY, not a betting edge.
 > A live book sees the same state. In-game conditioning is a measured CALIBRATION gain over a
-> static pregame prior (NBA Brier ~0.209 -> ~0.159; leak-free endQ3 Brier ~0.141); against the
+> static pregame prior (NBA Brier ~0.209 -> ~0.159, a first published value that did not reproduce in the
+> [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): 0.219 -> 0.163; leak-free endQ3 Brier ~0.141); against the
 > live market price the in-game models are behind (MLB 0.2377 vs 0.2067, 227 games, on a corpus that
 > later failed a join-integrity check; the segmented 178-game revision is still behind;
 > [EVIDENCE.md](../EVIDENCE.md) section C). The `edge_claimed` field on

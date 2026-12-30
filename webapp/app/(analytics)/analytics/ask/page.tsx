@@ -16,7 +16,6 @@ const BUCKETS = [
   { key: "calibration-market", label: "Calibration & the market" },
   { key: "players-teams", label: "Players & teams" },
   { key: "system-honesty", label: "How the system works" },
-  { key: "no_data_honest", label: "Data availability" },
 ];
 function buildTours(entries: AskEntry[]): AskTour[] {
   return BUCKETS.map(b => ({ label: b.label, questions: entries.filter(e => e.bucket === b.key).slice(0, 2).map(e => e.q) })).filter(t => t.questions.length > 0);
@@ -44,8 +43,8 @@ export default function AskPage() {
   return <div className="cv-workspace"><div className={`cv-workspace-inner ${styles.page}`}>
     <header className="cv-masthead"><div>
       <p className="cv-eyebrow"><span className="cv-square" /> Search over prepared answers / Published evidence</p>
-      <h1>Start with a question.<br />Follow the evidence.</h1>
-      <p>Ask Scout is a search over prepared answers: each result is a committed corpus entry shown verbatim with its source, and with its as-of date where the source publishes one. Nothing is generated and nothing is live. A question with no prepared answer says so and offers the closest prepared topics.</p>
+      <h1>Search the prepared answers</h1>
+      <p>Type a question and Ask Scout finds the closest answer already written, with its source and date where there is one. No model runs, nothing is generated and nothing is live. If there is no prepared answer, it says so.</p>
     </div></header>
     <div className={styles.coverage} role="group" aria-label="Search coverage">
       <span><b>{entries.length.toLocaleString("en-US")}</b> searchable entries</span>
@@ -53,11 +52,11 @@ export default function AskPage() {
     </div>
     <AskBox entries={entries} tours={buildTours(entries)} />
     <section className={styles.next} aria-labelledby="scout-next">
-      <h2 id="scout-next">Turn an answer into an investigation.</h2>
+      <h2 id="scout-next">Look closer</h2>
       <div className={styles.tierGrid}>
         <Link href="/analytics/compare/"><span>01 / Compare</span><h3>Put two profiles side by side</h3><p>Compare reported metrics and available percentiles within the same population.</p></Link>
         <Link href="/analytics/lab/"><span>02 / Measure</span><h3>Explore a measurement</h3><p>Change metrics, inspect individual observations, and download the rows behind a chart.</p></Link>
-        <Link href="/analytics/evidence/"><span>03 / Inspect</span><h3>Open the evidence gallery</h3><p>Explore published visualizations alongside their methods and source artifacts.</p></Link>
+        <Link href="/analytics/evidence/"><span>03 / Inspect</span><h3>Open the chart gallery</h3><p>Explore published visualizations alongside their methods and source artifacts.</p></Link>
       </div>
     </section>
     <details className={styles.connect}>

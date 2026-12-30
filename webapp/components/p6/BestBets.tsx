@@ -172,7 +172,7 @@ function BetCard({
       <ModelMarketBar modelProb={b.model_prob} marketProb={b.market_prob} />
       <div className="flex justify-between font-data text-[10px] tabular text-faint">
         <span>
-          <span className="text-s-model">model {fmtPct(b.model_prob, false)}</span>
+          <span className="text-primary">model {fmtPct(b.model_prob, false)}</span>
           {" / "}
           <span className="text-s-market">market {fmtPct(b.market_prob, false)}</span>
         </span>

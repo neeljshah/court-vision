@@ -4,6 +4,7 @@
 // Server-only (node:fs). A missing/malformed file THROWS (build-time failure is the honest outcome).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { VERDICT_QUALIFIER, type PacketVerdict } from "./packetVerdicts";
 
 export const CANONICAL_PATH = "docs/evidence/CANONICAL_FIGURES.json";
 
@@ -58,4 +59,21 @@ export function headlineFigures(): CanonicalFigure[] {
   if (missing.length) throw new Error(`headlineFigures: missing keys in ${CANONICAL_PATH}: ${missing.join(", ")}`);
   return got.map((g) => g.f as CanonicalFigure)
     .sort((a, b) => (b.n ?? 0) - (a.n ?? 0));
+}
+
+/** One figure's verdict in plain words: "MLB moneyline trails the close". */
+export function verdictPhrase(f: CanonicalFigure): string {
+  const q = VERDICT_QUALIFIER[f.verdict as PacketVerdict];
+  const words = f.verdict === "TRAILS_CLOSE" ? "trails the close"
+    : f.verdict === "MATCHES_CLOSE" && f.ci95 && f.ci95[0] <= 0 && f.ci95[1] >= 0 ? "cannot tell (interval includes zero; underpowered)"
+    : `${f.verdict}${q ? ` (${q})` : ""}`;
+  return `${f.sport === "soccer" ? "Soccer" : f.sport.toUpperCase()} ${f.market} ${words}`;
+}
+
+/** The line a single game page prints: one game proves nothing, and the many-game verdict for its sport. */
+export function closeNote(sport: string): string {
+  const one = "One game cannot be scored against the close (the last market price before the start).";
+  const f = headlineFigures().find((row) => row.sport === sport);
+  if (!f) return `${one} No many-game verdict is published here for this sport.`;
+  return `${one} Verdict over ${f.n?.toLocaleString("en-US") ?? "many"} games: ${verdictPhrase(f)} (as of ${f.as_of}).`;
 }

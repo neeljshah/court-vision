@@ -413,6 +413,19 @@ main { overflow-wrap: break-word; }
     radial-gradient(farthest-side at 100% 50%, hsl(var(--foreground) / 0.25), transparent) right / 14px 100% no-repeat scroll;
 }
 
+/* A wide table that stacks under 1200px: each row is a grid of its cells, the value cells carry their
+   column name (data-label above, data-prefix inline), and a data-wide cell (the verdict) takes a full
+   line, so nothing sits off screen. */
+@media (max-width: 1199px) {
+  .stack-table, .stack-table tbody { display: block; }
+  .stack-table thead { display: none; }
+  .stack-table tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 12px; padding: 10px 12px; }
+  .stack-table td { padding: 0; text-align: left; white-space: normal; }
+  .stack-table td[data-wide] { grid-column: 1 / -1; }
+  .stack-table td[data-prefix]::before { content: attr(data-prefix) " "; }
+  .stack-table td[data-label]::before { content: attr(data-label); display: block; font: 600 12px/1.5 ui-sans-serif, system-ui, sans-serif; color: hsl(var(--muted-foreground)); }
+}
+
 /* Printing from the dark theme: light-theme inks on white, since browsers drop backgrounds. */
 @media print {
   :root.dark {

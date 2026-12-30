@@ -5,8 +5,8 @@
   "one_liner": "Victor Wembanyama grabs 13.1 rebounds and scores 27.8 points per 36 minutes while shooting 34.2 percent from three.",
   "three_things": [
     "He averaged 13.1 rebounds per 36 minutes across the seasons covered.",
-    "He carries a 27.8-points-per-36 scoring load while stretching to the three-point line at 34.2 percent.",
-    "The sample is still young: 179 games across three seasons."
+    "27.8 points per 36 minutes and 34.2 percent from three.",
+    "He played 179 games across three seasons."
   ],
   "context_note": "Numbers are per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not a full career; the manifest is descriptive_only, with no adjustment for opponent, teammates, role, or shot difficulty and a career_min_minutes>=800 inclusion floor.",
   "cited": [

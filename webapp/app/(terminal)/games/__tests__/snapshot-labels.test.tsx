@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import mlbSnapshot from "@/public/demo-data/api_predict_mlb.json";
 import nbaSnapshot from "@/public/demo-data/api_predict_nba.json";
 import soccerIntlSnapshot from "@/public/demo-data/api_predict_soccer_intl.json";
@@ -30,6 +30,7 @@ vi.mock("../SlateAgeBar", () => ({
 afterEach(() => {
   getPredict.mockReset();
   bestbets.mockReset();
+  window.history.replaceState(null, "", "/games/");
   vi.unstubAllEnvs();
   vi.resetModules();
 });
@@ -73,11 +74,11 @@ describe("Games snapshot labels", () => {
 
     render(<SlateCards slateAsOf="2026-07-16T01:45:31Z" />);
     await waitFor(() =>
-      expect(screen.getByText("0 snapshot games")).toBeInTheDocument(),
+      expect(screen.getByText("no snapshot games")).toBeInTheDocument(),
     );
     expect(screen.getByTestId("slate-empty").textContent)
       .toBe("No games on the published slate (snapshot as of 2026-07-16)");
-    expect(screen.getAllByText(/no games in published snapshot/i)).not.toHaveLength(0);
+    expect(screen.getAllByText("There are no MLB games in the published data captured 2026-07-16.")).not.toHaveLength(0);
   });
 
   it("keeps live labels in normal mode", async () => {
@@ -90,7 +91,7 @@ describe("Games snapshot labels", () => {
     page.unmount();
 
     render(<SlateCards />);
-    await waitFor(() => expect(screen.getByText("0 live games")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("no live games")).toBeInTheDocument());
     expect(screen.getAllByText(/no games live now/i)).not.toHaveLength(0);
   });
 
@@ -131,10 +132,32 @@ describe("Games snapshot labels", () => {
     await waitFor(() =>
       expect(screen.getByText(`${mlbSnapshot.predictions.length - 8} snapshot games`)).toBeInTheDocument(),
     );
-    expect(screen.getByText(/^8 archived MLB games are not shown: the snapshot lists their home and away teams in reverse\.$/)).toBeInTheDocument();
+    expect(screen.getByText(/^8 archived MLB games are not shown: the snapshot lists their home and away teams in reverse, and the model's probabilities were computed on that reversed order\.$/)).toBeInTheDocument();
     // Ticker SDKC is San Diego at Kansas City; BALHOU is stored the right way round and stays.
-    expect(screen.queryByRole("article", { name: "Kansas City at San Diego" })).toBeNull();
-    expect(screen.getByRole("article", { name: "Baltimore at Houston" })).toBeInTheDocument();
+    expect(screen.queryByRole("article", { name: "Kansas City Royals at San Diego Padres" })).toBeNull();
+    expect(screen.getByRole("article", { name: "Baltimore Orioles at Houston Astros" })).toBeInTheDocument();
+    expect(screen.getByRole("article", { name: "Los Angeles Dodgers at New York Yankees" })).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/Los Angeles D |New York [YM]\b/);
+  });
+
+  it("opens on the first sport with games and keeps the visitor's own tab", async () => {
+    getPredict.mockImplementation((sport: string) => Promise.resolve(
+      sport === "mlb" || sport === "soccer" ? emptyEnvelope(sport, { predictions: [{ ...record, sport }] }) : emptyEnvelope(sport)));
+    bestbets.mockResolvedValue({ status: "unavailable", reason: "no best bets" });
+    const { SlateCards } = await importGames(true);
+    const shown = () => [...document.querySelectorAll('[id^="slate-"]:not([hidden])')].map((el) => el.id);
+
+    const first = render(<SlateCards />);
+    await waitFor(() => expect(shown()).toEqual(["slate-mlb"]));
+    expect(screen.getByRole("link", { name: "MLB 1" })).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("link", { name: "NBA no games" })).toHaveAttribute("href", "#slate-nba");
+
+    window.history.replaceState(null, "", "#slate-nba");
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    await waitFor(() => expect(shown()).toEqual(["slate-nba"]));
+    first.unmount();
+    render(<SlateCards />);
+    await waitFor(() => expect(shown()).toEqual(["slate-nba"]));
   });
 
   it("renders a transport unavailable response as an error", async () => {
@@ -172,11 +195,12 @@ describe("Games snapshot labels", () => {
     expect(screen.getAllByRole("link", { name: /away at home/i })).toHaveLength(1);
     // The export holds no decision feed: no decision chip and no legend for one.
     expect(screen.queryByText(/decision unavailable/i)).toBeNull();
-    expect(screen.getByText("Detail not published in this snapshot")).toBeInTheDocument();
+    expect(screen.queryByText(/detail not published/i)).toBeNull();
+    expect(screen.getAllByText(/^1 of these 2 games opens a full page/)).toHaveLength(1);
 
     rerender(<SlateCards />);
     expect(screen.queryByRole("link", { name: /away at home/i })).toBeNull();
-    expect(screen.getAllByText("Detail not published in this snapshot")).toHaveLength(2);
+    expect(screen.getAllByText(/^None of these games opens a full page/)).toHaveLength(1);
 
     rerender(<SlateCards publishedGames={[]} />);
     expect(screen.queryByRole("link", { name: /away at home/i })).toBeNull();

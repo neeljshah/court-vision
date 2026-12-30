@@ -2,11 +2,11 @@
   "slug": "james_harden",
   "pack": "nba_players",
   "display_name": "James Harden",
-  "one_liner": "James Harden averages 8.7 assists per 36 minutes across 219 games -- more playmaking than scoring at 21.7 points.",
+  "one_liner": "James Harden averages 8.7 assists and 21.7 points per 36 minutes across 219 games.",
   "three_things": [
-    "He averaged 8.7 assists and 21.7 points per 36 minutes across the seasons covered.",
+    "Both figures are rates per 36 minutes, not per-game averages.",
     "He played 219 games over the window.",
-    "He remains reliable at the line, converting 87.7 percent of free throws."
+    "87.7 percent on free throws."
   ],
   "context_note": "Numbers are per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not a full career; the manifest is descriptive_only, with no adjustment for opponent, teammates, role, or shot difficulty and a career_min_minutes>=800 inclusion floor. Field-goal percentage of 42.4 reflects a heavy three-point and drawn-foul diet the raw rate does not separate.",
   "cited": [

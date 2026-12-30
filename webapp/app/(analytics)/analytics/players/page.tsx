@@ -70,7 +70,8 @@ function readInsights(pack: string): Insight[] {
 function fmt(v: unknown): string {
   if (v === null || v === undefined) return "--";
   if (typeof v === "boolean") return v ? "yes" : "no";
-  if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(parseFloat(v.toFixed(3)));
+  // A nonzero value that three decimals would print as 0 keeps its sign and size.
+  if (typeof v === "number") return Number.isInteger(v) ? String(v) : String(parseFloat(v.toFixed(3)) || parseFloat(v.toPrecision(2)));
   return String(v);
 }
 // Pad integer-valued pct/per36 cells to one decimal so a whole number does not
@@ -90,6 +91,10 @@ function nameFor(entry: Entry): string {
   const full = entry.key_numbers.team_full_name;
   if (typeof full === "string" && full) return full;
   return entry.entity.replace(/^(pitch_type|team):/, "$1 ").replace(/_/g, " ");
+}
+/** Filter text: NBA team rows show the full name, so their published code (LAL, GSW) is searchable too. */
+function searchName(pack: string, name: string, code: string): string {
+  return (pack === "nba_teams" ? `${name} ${code}` : name).toLowerCase();
 }
 // table columns: rank every scalar key_number by fill rate across the WHOLE pack,
 // then take the six densest (dropping any column >50% blank). Trusting entries[0]'s
@@ -136,8 +141,8 @@ function sportLabel(sport: string | undefined): string {
 }
 
 export const metadata: Metadata = pageMeta("/analytics/players/", {
-  title: "Players and teams",
-  description: "1,549 descriptive cards across basketball, baseball, soccer, and tennis. Measured historical rates, each with its sample rule stated.",
+  title: "Player, team, pitch and calibration profiles",
+  description: "Browse historical player and team statistics, MLB pitch types and calibration checkpoints. See which observations qualified.",
 });
 
 const STYLES = `
@@ -193,7 +198,7 @@ function AtlasTableSection({ pack, entries, heading, id, routeEntries = entries 
     {pack.slug === "soccer" && <p style={{ color: "var(--ink-2)", fontSize: 13, marginBottom: 8 }}>{SOCCER_WINDOW_NOTE}</p>}
     <p style={{ color: "var(--ink-3)", fontSize: 12, marginBottom: 14 }}>Published fields: {fieldDefinitions}.</p>
     <div className="pl-tblwrap"><table className="pl-tbl"><thead><tr><th scope="col">Entity</th>{colKeys(entries).map((key) => <th key={key} scope="col">{label(key)}</th>)}</tr></thead>
-      <tbody>{rows.map(({ slug, entry }) => <tr key={slug} data-name={nameFor(entry).toLowerCase()}><td><Link href={`/analytics/players/${pack.slug}/${slug}`} prefetch={false}>{nameFor(entry)}</Link></td>{colKeys(entries).map((key) => <td key={key} className="num">{fmtCell(key, entry.key_numbers[key])}</td>)}</tr>)}</tbody>
+      <tbody>{rows.map(({ slug, entry }) => <tr key={slug} data-name={searchName(pack.slug, nameFor(entry), entry.entity)}><td><Link href={`/analytics/players/${pack.slug}/${slug}`} prefetch={false}>{nameFor(entry)}</Link></td>{colKeys(entries).map((key) => <td key={key} className="num">{fmtCell(key, entry.key_numbers[key])}</td>)}</tr>)}</tbody>
     </table></div>
   </section>;
 }
@@ -212,13 +217,13 @@ export default function EntitiesIndexPage() {
         <h1 className="serif" style={{ fontWeight: 500, fontSize: "clamp(2.4rem,5vw,3.4rem)", lineHeight: 1.05, letterSpacing: "-.02em", margin: "6px 0 10px" }}>Players and teams</h1>
         <p style={{ maxWidth: 680, color: "var(--ink-2)", fontSize: 18, lineHeight: 1.6 }}>
           {totalCards.toLocaleString()} descriptive cards across {new Set(PACKS.map((p) => p.sport)).size - 1} sports.
-          Each profile includes observations meeting the stated sample requirements &mdash; per-36 rates, surface splits, pitch distributions &mdash;
-          not a projection. {marquee.length} carry a precomputed Scout read; the rest are in the pack tables below.
+          They show what already happened (per-36 rates, surface splits, pitch mixes) and predict nothing; each states its
+          minimum sample. {marquee.length} have a short written note, shown first. The full tables follow.
         </p>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "var(--paper-tint)", border: "1px solid var(--rule-strong)", borderRadius: 8, padding: "8px 14px", fontSize: 13, color: "var(--ink-2)", marginTop: 16 }}>
           <span className="dot d-desc" style={{ width: 8, height: 8 }} /> Descriptive only &mdash; published rates and stated sample floors.
         </div>
-        <p style={{ color: "var(--ink-3)", fontSize: 13, marginTop: 12 }}>Each table lists its as-of date and stamps the pack manifest it is read from; each card links its source artifact. <Link href="/">Analytics hub</Link> &middot; <Link href="/methodology/">Methodology</Link></p>
+        <p style={{ color: "var(--ink-3)", fontSize: 13, marginTop: 12 }}>Each table lists its as-of date and stamps the pack manifest it is read from; each card links its source artifact. <Link href="/analytics/">Analytics by question</Link> &middot; <Link href="/methodology/">Methodology</Link></p>
       </header>
 
       <EntityFilter packs={packs.flatMap(({ pack, manifest }) => manifest?.entries.length ? [{
@@ -229,12 +234,12 @@ export default function EntitiesIndexPage() {
 
       <section aria-label="Profiles with accompanying analysis" className="pl-fsec" style={{ marginBottom: 8, marginTop: 20 }}>
         <h2 className="serif" style={{ fontWeight: 500, fontSize: 28, marginBottom: 4 }}>Profiles with accompanying analysis</h2>
-        <p style={{ color: "var(--ink-3)", fontSize: 14, marginBottom: 18 }}>{marquee.length} entities Scout has already read and cited.</p>
+        <p style={{ color: "var(--ink-3)", fontSize: 14, marginBottom: 18 }}>{marquee.length} cards with a written note and its source.</p>
         <div className="pl-marq">
           {marquee.map(({ ins, sport, packLabel }) => {
             const hero = heroStat(ins);
             return (
-              <Link key={`${ins.pack}/${ins.slug}`} href={`/analytics/players/${ins.pack}/${ins.slug}`} prefetch={false} className="pl-card" data-name={ins.display_name.toLowerCase()}>
+              <Link key={`${ins.pack}/${ins.slug}`} href={`/analytics/players/${ins.pack}/${ins.slug}`} prefetch={false} className="pl-card" data-name={searchName(ins.pack, ins.display_name, ins.slug)}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
                   <span aria-hidden style={{ width: 7, height: 7, borderRadius: "50%", background: SPORT_COLOR[sport] }} />
                   <span className="overline" style={{ color: "var(--ink-3)" }}>{packLabel}</span>

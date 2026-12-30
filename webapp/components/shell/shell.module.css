@@ -36,7 +36,7 @@
 .navLink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 14px;
   color: var(--sh-muted); text-decoration: none; border-bottom: 2px solid transparent; }
 .navLink:hover { color: var(--sh-ink); text-decoration: none; }
-.navLink[aria-current="page"] { color: var(--sh-ink); font-weight: 600; border-bottom-color: var(--sh-accent); }
+.navLink[aria-current] { color: var(--sh-ink); font-weight: 600; border-bottom-color: var(--sh-accent); }
 .tools { margin-left: auto; display: flex; align-items: center; gap: 6px; }
 .tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
   min-width: 44px; padding: 0 10px; font: inherit; font-size: 14px; color: var(--sh-ink);
@@ -49,9 +49,9 @@
   max-height: calc(100vh - 57px); max-height: calc(100dvh - 57px); overflow-y: auto; }
 .mobileMenu .navList { flex-direction: column; }
 .mobileMenu .navLink { border-bottom: 0; border-left: 3px solid transparent; }
-.mobileMenu .navLink[aria-current="page"] { border-left-color: var(--sh-accent); }
+.mobileMenu .navLink[aria-current] { border-left-color: var(--sh-accent); }
 
-@media (max-width: 899px) {
+@media (max-width: 979px) {
   .row > nav, .hideNarrow, .kbd { display: none; }
   .menuButton { display: inline-flex; }
 }
@@ -67,8 +67,9 @@
 }
 
 /* ---- breadcrumbs ---- */
-.crumbs { max-width: 1200px; margin: 0 auto; padding: 8px 16px 0; font-size: 13px; color: var(--sh-muted); }
-.crumbs ol { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; gap: 4px; }
+/* width: in the flex-column body, auto margins alone shrink the bar to its text and centre it. */
+.crumbs { width: 100%; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 8px 16px 0; font-size: 13px; color: var(--sh-muted); }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; list-style: none; margin: 0; padding: 0; gap: 4px; }
 .crumbs li + li::before { content: ">"; margin-right: 4px; color: var(--sh-muted); }
 .crumbs a { color: var(--sh-ink); text-decoration: underline; text-underline-offset: 2px; }
 
@@ -76,7 +77,7 @@
 .footer { margin-top: 48px; background: var(--sh-card); color: var(--sh-muted); border-top: 1px solid var(--sh-rule);
   font-size: 14px; line-height: 1.6; }
 .footInner { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 16px; }
-.footer ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; gap: 4px 16px; }
+.footer ul { display: flex; flex-wrap: wrap; align-items: center; list-style: none; margin: 0; padding: 0; gap: 4px 16px; }
 .footer a { display: inline-flex; align-items: center; min-height: 32px; color: var(--sh-ink);
   text-decoration: underline; text-underline-offset: 2px; }
 .footer p { margin: 0; }
@@ -88,6 +89,8 @@
 .notFound ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .notFound a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sh-ink);
   text-decoration: underline; text-underline-offset: 2px; }
+.notFound li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+.note { color: var(--sh-muted); font-size: 14px; }
 .page { min-height: 100vh; background: var(--sh-page); }
 :global(body):has(.page) { margin: 0; }
 
@@ -95,6 +98,9 @@
    inside the box (a 2px offset would be clipped). Ring colour: the analytics token, else the
    terminal one, else the shell blue; each already switches with the theme. */
 .palette :global([cmdk-input]:focus-visible) { outline: 2px solid var(--focus-ring, hsl(var(--ring, 212 67% 50%))); outline-offset: -2px; }
+
+/* The row Enter will open. */
+.palette :global([cmdk-item][aria-selected="true"]) { background: var(--paper-tint); outline: 2px solid var(--ink); outline-offset: -2px; }
 
 /* The analytics CommandPalette reads analytics tokens; map them onto the terminal tokens
    on terminal pages only (the dialog portals to body, so the mapping sits on body). */

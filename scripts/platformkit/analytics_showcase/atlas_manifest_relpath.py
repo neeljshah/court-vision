@@ -1,7 +1,7 @@
 """Rewrite atlas manifest card_path values to repo-relative (clone-safe).
 
 The 7 built atlas manifests (out/atlas_*_manifest.json) historically stored
-ABSOLUTE card_path values ("C:\\Users\\neelj\\nba-ai-system\\docs\\img\\...")
+ABSOLUTE card_path values ("C:\\Users\\<name>\\<repo>\\docs\\img\\...")
 which break on a fresh clone / any other machine. This rewriter makes every
 entry's card_path repo-relative + forward-slashed (e.g.
 "docs/img/atlas/nba/nolan_traore.png"); the atlas_card resolver rejoins it

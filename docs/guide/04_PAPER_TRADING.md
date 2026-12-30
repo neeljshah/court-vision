@@ -142,7 +142,8 @@ P&L - fees. Source: `scripts/platformkit/pm_trading/pnl.py`.
 
 The in-game conditioning layer is the one measured calibration win in the
 system (NBA Brier 0.209 -> 0.159, MLB 0.241 -> 0.126 pooled over end of Q1/Q2/Q3 and
-after innings 3/5/7; scoped to real-corpus OOS, calibration not $). The paper loop
+after innings 3/5/7; scoped to real-corpus OOS, calibration not $;
+the first published values did not reproduce in the [stricter re-run](../evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128). The paper loop
 exercises it on live games:
 
 `scripts/platformkit/pm_trading/live_ingame.py` ingests the MLB live linescore

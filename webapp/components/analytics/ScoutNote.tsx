@@ -59,7 +59,7 @@ function Glyph({ neutral }: { neutral: boolean }) {
   );
 }
 
-export function ScoutNote({ envelope }: { envelope: ScoutEnvelope }) {
+export function ScoutNote({ envelope, label = "Scout" }: { envelope: ScoutEnvelope; label?: string }) {
   const noData = envelope.status === "no_data";
   const prose = noData ? envelope.prose || NO_DATA_PROSE : envelope.prose;
   const chips = noData ? [] : envelope.chips || [];
@@ -75,7 +75,7 @@ export function ScoutNote({ envelope }: { envelope: ScoutEnvelope }) {
   };
 
   return (
-    <aside style={wrap} aria-label="Scout note">
+    <aside style={wrap} aria-label={label === "Scout" ? "Scout note" : label}>
       <Glyph neutral={noData} />
       <div style={{ minWidth: 0 }}>
         <span
@@ -89,7 +89,7 @@ export function ScoutNote({ envelope }: { envelope: ScoutEnvelope }) {
             color: "var(--ink-3)",
           }}
         >
-          Scout
+          {label}
         </span>
         <p
           style={{

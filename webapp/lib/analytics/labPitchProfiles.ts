@@ -34,11 +34,11 @@ export function buildPitchProfilesLabDataset(source: Source): LabDataset {
     f("p50", "Median velocity", "mph"),
     f("p10", "10th-percentile velocity", "mph"),
     f("p90", "90th-percentile velocity", "mph"),
-    f("pct", "Pitch share (%)"),
+    f("pct", "Pitch share (% of all pitches)"),
     f("mix_n", "Pitch-mix observations", "number", 0),
     f("velocity_n", "Velocity observations", "number", 0),
     f("velocity_span", "P90-P10 velocity span", "mph", 1),
-    f("velocity_coverage", "Velocity measurement coverage", "percent", 3),
+    f("velocity_coverage", "Velocity measurement coverage", "percent", 5),
   ];
   const total = count(source.n_pitches);
   // Published definition: the source names its sport, its pitch total, and (only by the
@@ -87,7 +87,8 @@ export function buildPitchProfilesLabDataset(source: Source): LabDataset {
         p50,
         p10,
         p90,
-        pct: finite(raw.pct),
+        // From the counts: the published share is already rounded to two decimals, which turns rare types into 0.
+        pct: mixN !== null && total !== null && total > 0 ? 100 * mixN / total : null,
         mix_n: mixN,
         velocity_n: velocityN,
         velocity_span: span,

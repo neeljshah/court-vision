@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REQUIRED_PAGES = [
-  "/", "/games", "/desk", "/desk/health", "/paper-trading", "/evidence", "/evidence/retractions",
+  "/", "/start", "/games", "/desk", "/desk/health", "/paper-trading", "/evidence", "/evidence/retractions",
   "/receipts", "/about", "/how-it-works", "/methodology", "/graveyard",
 ];
 

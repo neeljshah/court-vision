@@ -12,14 +12,12 @@ import { findingHref } from "@/lib/analytics/findingHref";
 import { EXPLORATORY_NOTE } from "@/components/analytics/findings/FindingTemplate";
 
 export const metadata: Metadata = pageMeta("/analytics/findings/", {
-  title: "Findings",
+  title: "Findings: short exhibits and failed tests",
   description:
-    "Dated descriptive exhibits: retractions, effective sample size, verdict flips, and MLB leaderboards linked to published source artifacts.",
+    "Dated exhibits from NBA, MLB, soccer and tennis data: numbers taken apart, tests that failed, and tables with their limits stated.",
 });
 
-
-// One entry per findings page. Descriptions say what the exhibit IS, plainly --
-// these are the surfaces that make the honesty posture concrete, not marketing.
+const SPORT: Record<string, string> = { all: "Cross-sport", nba: "NBA", mlb: "MLB", soccer: "Soccer", tennis: "Tennis" };
 
 const h1: CSSProperties = {
   fontFamily: "var(--font-display)",
@@ -61,7 +59,7 @@ export default function FindingsIndexPage() {
       </p>
       <p style={lede} data-role="exploratory">{EXPLORATORY_NOTE}</p>
 
-      <div style={{ display: "grid", gap: 16, marginTop: 32, gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", maxWidth: 900 }}>
+      <div style={{ display: "grid", gap: 16, marginTop: 32, gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}>
         {findingsIndex.map((f) => (
           // prefetch={false}: static export has no RSC prefetch payload, so the
           // default hover/viewport prefetch only 404s -- disable it on these cards.
@@ -71,7 +69,7 @@ export default function FindingsIndexPage() {
             </div>
             <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--ink-2)" }}>{f.dek}</p>
             <p className="mono" style={{ marginTop: 12, fontSize: 12, color: "var(--ink-3)" }}>
-              {f.asOf ? `as of ${f.asOf.slice(0, 10)}` : "date not published"} / {f.sport}
+              {f.asOf ? `as of ${f.asOf.slice(0, 10)}` : "date not published"} / {SPORT[f.sport] ?? f.sport}
             </p>
             <p className="mono" style={{ marginTop: 4, fontSize: 12, color: "var(--ink-3)" }}>{f.artifactStatus}</p>
           </Link>

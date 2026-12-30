@@ -1,4 +1,17 @@
-'Paper-execution-quality audit for the rescued pod paper-trading ledger.\n\nReads data/pod_backup_2026_07_20/frontend/clv_ledger.jsonl (83 rows) plus the\nsettle-status snapshot and today-snapshot from the same backup, and reports\nEXECUTION-QUALITY analytics only: fill/placed counts, settle status split,\ndivergence distribution (model_prob vs implied prob at the taken price, in\nprobability points -- this is a pre-trade sizing signal, NOT realized CLV),\nand honest degrade notes for fields the corpus does not actually have\n(clv_pct is null for every row here -- no independent close feed was\ncaptured, so CLV itself could not be measured, only reported as such).\n\nPaper only. No money/return/bankroll claims anywhere in this output.\nedge_claimed=False always.\n'
+"""Paper-execution-quality audit for the rescued pod paper-trading ledger.
+
+Reads data/pod_backup_2026_07_20/frontend/clv_ledger.jsonl (83 rows) plus the
+settle-status snapshot and today-snapshot from the same backup, and reports
+EXECUTION-QUALITY analytics only: fill/placed counts, settle status split,
+divergence distribution (model_prob vs implied prob at the taken price, in
+probability points -- this is a pre-trade sizing signal, NOT realized CLV),
+and honest degrade notes for fields the corpus does not actually have
+(clv_pct is null for every row here -- no independent close feed was
+captured, so CLV itself could not be measured, only reported as such).
+
+Paper only. No money/return/bankroll claims anywhere in this output.
+edge_claimed=False always.
+"""
 import argparse
 import json
 import os

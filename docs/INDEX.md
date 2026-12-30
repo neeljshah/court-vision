@@ -1,6 +1,6 @@
 # Documentation Index -- the whole system, link by link
 
-> **Repository layout note (2026-09-17).** The public repository is the evidence surface: the analytics site, the documentation, the evidence artifacts, the eval gate and the sport-blind kernel. The production engine, adapters, API, operational tooling and bulk corpora (`src/`, `api/`, `domains/`, most of `scripts/` and `tests/`, `data/`) are kept in a private repository; reviewers can request read access. A path cited below that is not in this tree resolves there at tag `pre-minimize-2026-09-17`.
+> **Repository layout note (2026-09-17).** The public repository is the evidence surface: the analytics site, the documentation, the evidence artifacts, the eval gate and the sport-blind kernel. The production engine, adapters, API, operational tooling and bulk corpora (`src/`, `api/`, `domains/` except its four public hypothesis ledgers, most of `scripts/` and `tests/`, `data/`) are kept in a private repository; reviewers can request read access. A path cited below that is not in this tree resolves there at tag `pre-minimize-2026-09-17`.
 
 > **This is the map.** Land here from the [README](../README.md) and you can reach every
 > aspect of the system by following links -- from the raw data feeds, through the models, the
@@ -23,6 +23,7 @@
 | **Quant / methodology** | [quant-methodology](quant-methodology.md) -> [backtest-methodology](backtest-methodology.md) -> [research/validation-methodology](research/validation-methodology.md) -> [MARKET_EFFICIENCY_PROOF](MARKET_EFFICIENCY_PROOF.md) |
 | **Market-efficiency researcher** | [MARKET_EFFICIENCY_PROOF](MARKET_EFFICIENCY_PROOF.md) -> [quant-methodology](quant-methodology.md) -> [JOB_EVIDENCE_PACKET](JOB_EVIDENCE_PACKET.md) -> [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md) |
 | **Operator / deployer** | [PRODUCTION_RUNBOOK](PRODUCTION_RUNBOOK.md) -> operations/data-pipeline *(private repository)* -> [LIVE_OPERATOR_RUNBOOK](LIVE_OPERATOR_RUNBOOK.md) -> [DEPLOY_RAILWAY](DEPLOY_RAILWAY.md) |
+| **Tracking reviewer** | [football sample](FOOTBALL_TRACKING.md) -> [checks and limits](FOOTBALL_TRACKING_QA.md) -> [earlier basketball audit](TRACKING.md) |
 | **Curious how AI built it** | [BUILT_WITH_CLAUDE](BUILT_WITH_CLAUDE.md) |
 | **Want the long-form tour** | [SYSTEM_TOUR](SYSTEM_TOUR.md) (the pre-2026-09-17 README, kept whole) |
 
@@ -44,7 +45,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 | Stage | What happens | Go deep |
 |-------|--------------|---------|
 | **1. DATA** | Keyless, leak-free, as-of-stamped ingest across four sports (ESPN, MLB StatsAPI, Sackmann, football-data) + prediction markets (Kalshi, Polymarket) + DFS prop feeds (Underdog, PrizePicks, FanDuel, DraftKings) | [DATA](DATA.md) - [data_schema](data_schema.md) - operations/data-pipeline *(private repository)* |
-| **2. SIGNALS** | Leak-safe per-entity features + priors: team ratings (Elo / EW-Poisson / serve-hold), per-player per-exposure rates, ~190-feature NBA prop stack, 48 atlases, playstyle archetypes | [signal-inventory](signal-inventory.md) - [models/feature-inventory](models/feature-inventory.md) - [INTELLIGENCE](INTELLIGENCE.md) - [PLAYER_INTELLIGENCE](PLAYER_INTELLIGENCE.md) |
+| **2. SIGNALS** | Leak-safe per-entity features + priors: team ratings (Elo / EW-Poisson / serve-hold), per-player per-exposure rates, ~190-feature NBA prop stack, 48 private atlas-section builders (30 player, 18 team), playstyle archetypes | [signal-inventory](signal-inventory.md) - [models/feature-inventory](models/feature-inventory.md) - [INTELLIGENCE](INTELLIGENCE.md) - [PLAYER_INTELLIGENCE](PLAYER_INTELLIGENCE.md) |
 | **3. MODELS** | One calibrated win-probability per sport (the anchor) + per-player count distributions (Poisson / Negative-Binomial, dispersion-calibrated) | [ML_MODELS](ML_MODELS.md) - [models/model-registry](models/model-registry.md) - [models/calibration](models/calibration.md) |
 | **4. ENGINES** | JointDistribution (coherent score matrix) + possession Monte-Carlo sim (emergent teammate correlation) + the live repricer (conditions on realized state) | [architecture/possession-simulator](architecture/possession-simulator.md) - [LIVE_ENGINE_V2](LIVE_ENGINE_V2.md) |
 | **5. PREDICTIONS** | One seam -> the full market surface (ML / totals / spreads / 1X2 / BTTS / correct-score / prop ladders / SGP), pregame and in-game | [PREDICTOR_PLATFORM](PREDICTOR_PLATFORM.md) - [PREDICTOR_QUICKSTART](PREDICTOR_QUICKSTART.md) |
@@ -56,18 +57,19 @@ reprice. Follow the links to go as deep as you want at any stage.
 ## Full document tree
 
 ### Front door / orientation
-- **[CourtVision site](https://neeljshah.github.io/court-vision/)** -- **the live product**: the calibration scoreboard, paper desk record, research, evidence and Ask Scout in one site; 77 measurement modules and 1,549 entity atlas cards, each number carrying its artifact path ([site guide](ANALYTICS_SITE.md))
+- **[CourtVision site](https://neeljshah.github.io/court-vision/)** -- **the live product**: the calibration scoreboard, paper desk record, research, evidence and Ask Scout in one site; 77 measurement modules and 1,549 atlas cards (1,462 of them for entities), with artifact paths on the measurement pages ([site guide](ANALYTICS_SITE.md))
 - [INDEX](INDEX.md) -- this documentation map
 - [docs/README](README.md) -- the shorter landing page GitHub shows for the docs directory
 - [README](../README.md) -- the funnel narrative end-to-end with honest numbers
-- [START_HERE](START_HERE.md) -- stale origin-era orientation retained with its supersession warning
+- [START_HERE](START_HERE.md) -- three reading paths: five minutes, thirty minutes, a code review
+- [FAQ](FAQ.md) -- fifteen reviewer questions, each with its source
 - [USE_WITH_CLAUDE](USE_WITH_CLAUDE.md) -- local fail-closed Claude client setup
 - [ARCHITECTURE](../ARCHITECTURE.md) -- end-to-end technical map (root)
 - [VISION](../VISION.md) -- the long-form thesis: what it is, what it is not
 - [CLAUDE](../CLAUDE.md) / [AGENTS](../AGENTS.md) -- agent-onboarding (how an AI picks up the repo cold)
 - [PROJECT_INDEX](PROJECT_INDEX.md) -- the older role-based doc hub (this INDEX supersedes it)
 - [repository_structure](repository_structure.md) -- historical target structure notes and canonical-path guidance
-- [ROADMAP](ROADMAP.md) -- historical development phase log
+- [ROADMAP](ROADMAP.md) -- what comes next, with the result that would end each item; the old phase log in short
 - [SYSTEM_OVERVIEW](SYSTEM_OVERVIEW.md) -- one-screen system summary
 - [GLOSSARY](GLOSSARY.md) -- every term defined once
 - [CHANGELOG](../CHANGELOG.md) -- version history
@@ -78,9 +80,9 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [JOB_EVIDENCE_PACKET](JOB_EVIDENCE_PACKET.md) -- **the single truth-source**: every number's proof + the do-not-claim list
 - [HONESTY_SYSTEM](HONESTY_SYSTEM.md) -- the discipline stack itself: lint -> gates -> independent validators -> preregistration -> retraction list -> ops detectors -> git guards, with a worked REJECT
 - [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md) -- open gaps, unproven claims, honest nulls
-- [PROOFS](PROOFS.md) -- the provability index: every claim -> its runnable leak-free proof
-- [MARKET_EFFICIENCY_PROOF](MARKET_EFFICIENCY_PROOF.md) -- the full-season walk-forward showing mainlines are efficient
-- [INGAME_PROOF](INGAME_PROOF.md) -- the one measured calibration win: in-game conditioning sharpens the win-prob forecaster (calibration, not a dollar edge)
+- [PROOFS](PROOFS.md) -- the proof index: each claim -> its leak-free proof module (most need private inputs)
+- [MARKET_EFFICIENCY_PROOF](MARKET_EFFICIENCY_PROOF.md) -- held-out pregame forecasts against the close: the NBA moneyline gap is not resolved (372 games, underpowered), MLB moneyline and soccer over/under 2.5 trail
+- [INGAME_PROOF](INGAME_PROOF.md) -- in-game conditioning lowers Brier against a static pregame prior; the cleaned MLB model still trails the live price
 - [CALIBRATION_DIAGRAM](CALIBRATION_DIAGRAM.md) -- reliability table + Murphy Brier decomposition (self-checked), worked on a withdrawn MLB in-game corpus
 - [EVAL_PLATFORM_MAPPING](EVAL_PLATFORM_MAPPING.md) -- the existing gates mapped to the eval primitives Braintrust/Galileo/Arize productize
 - [CEILING](CEILING.md) -- the realistic bounds on edge claims
@@ -88,11 +90,11 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [CLV_AND_MARKOUT](CLV_AND_MARKOUT.md) -- the methods page for closing-line comparison, CLV and maker markout
 - [KALSHI_NOTE](KALSHI_NOTE.md) -- Kalshi fees, maker versus taker, and why the desk is paper only
 - [CALIBRATION_RECORD](CALIBRATION_RECORD.md) -- per-sport calibration audit
-- [RECEIPTS](../RECEIPTS.md) -- append-only receipts ledger: every calibration number read verbatim from a machine artifact, verdicts include losses
+- [RECEIPTS](../RECEIPTS.md) -- one retrospective batch of benchmark rows read from recorded artifacts and rounded for display; verdicts include losses
 
 ### Evidence pages (claim -> receipt -> reproduce, one per claim family)
 - [evidence/README](evidence/README.md) -- **the evidence hub**: all pages grouped (honesty / calibration-market / engineering / frontier), each with its strongest receipt, plus the one-command `check_all.py` proof
-- [evidence/model_cards](evidence/model_cards/INDEX.json) -- one model card per forecaster a public number comes from (intended use, data, validation, measured result, limits, artifact sha256); checked by `python -m scripts.platformkit.eval_gate.model_card_check`
+- [evidence/model_cards](evidence/model_cards/INDEX.json) -- one model card per forecaster a public number comes from (intended use, data, validation, measured result, limits, artifact sha256); `python -m scripts.platformkit.eval_gate.model_card_check` checks them, and on the public tree of 2026-12-29 it fails (exit 1): the sha256 pinned on the forward desk card for `walkforward.py` no longer matches the file. It also skips artifacts that are private
 - [evidence/SESSION_2026-09-01_INDEX](evidence/SESSION_2026-09-01_INDEX.md) -- public-safe session index: tracking audit, harness hardening, and paper-execution receipts
 - [evidence/retraction-story](evidence/retraction-story.md) -- the flagship: the instruments that refuted my own headline numbers
 - [evidence/ingame-conditioning](evidence/ingame-conditioning.md) -- a static-to-conditional calibration finding, market-comparison losses stated plainly
@@ -105,20 +107,20 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [evidence/mcp-live-demo](evidence/mcp-live-demo.md) -- three real MCP envelopes captured live: receipt-backed answers, the caveat ladder, and the system disclosing when the market is sharper
 - [evidence/market-disagreement](evidence/market-disagreement.md) -- when we disagree with the market, who wins -- bucketed by disagreement size, over time
 - [ANALYTICS_CATALOG](ANALYTICS_CATALOG.md) -- every analytic the system computes: artifact path, chart, honest caveat, in one catalog
-- [ATLAS](ATLAS.md) -- the card-atlas gallery: 1,549 floor-gated `DESCRIPTIVE_ONLY` entity cards across 7 packs (NBA players/teams, MLB pitching/batters, calibration, tennis, soccer), served by the MCP `atlas_card` resolver
+- [ATLAS](ATLAS.md) -- the card-atlas gallery: 1,549 floor-gated `DESCRIPTIVE_ONLY` cards (1,462 entities, 61 pitch populations, 26 calibration) across 7 packs (NBA players/teams, MLB pitching/batters, calibration, tennis, soccer), served by the MCP `atlas_card` resolver
 - [evidence/industry-metrics](evidence/industry-metrics.md) -- the industry player-metric landscape mapped: three honest approximations built, RAPM-family declared out of reach
 - [evidence/player-props](evidence/player-props.md) -- the 7-stat projection stack measured two ways, each number bound to its label
 - [evidence/answer-engine](evidence/answer-engine.md) -- the fail-closed answer engine: one resolver per question, refusals measured (125/125 edge-language refused)
 - [evidence/data-layer](evidence/data-layer.md) -- keyless, leak-safe, self-auditing data platform (statcast 693k, claims corpus 103k, matchup matrix 291k)
 - [evidence/possession-simulator](evidence/possession-simulator.md) -- possession Monte Carlo whose teammate correlation emerges from mechanics, graded by state cell
 - [evidence/operations-reliability](evidence/operations-reliability.md) -- unattended systems that fail visibly: sentinels, watchdog, and the health readout that honestly reports RED
-- [evidence/knowledge-engine](evidence/knowledge-engine.md) -- sports folklore in, recorded verdicts out: 50.4% survival over 256 testable mechanisms, nulls published
+- [evidence/knowledge-engine](evidence/knowledge-engine.md) -- sports folklore in, recorded verdicts out: 129 of 256 testable ledger rows confirmed (50.4%) in the 2026-07-22 snapshot, where repeat runs can count more than once; nulls published
 - [evidence/execution-honesty](evidence/execution-honesty.md) -- the paper-execution stack with no path to a real order, whose audit publishes its own nulls
 - [evidence/novel-analytics](evidence/novel-analytics.md) -- frontier measurements with adversarial prior-art checks attached: information-arrival, overreaction spectrum, mechanism survival, comeback atlas, kernel transfer -- honest prior-art verdicts included (three INCREMENTAL, one ALREADY_DONE_ON_CORE_METHOD, one N/A), and the market beating our in-game model stated in numbers
 - [evidence/ai-engineering](evidence/ai-engineering.md) -- the five 2026 AI-eng hiring skills mapped to committed artifacts: evals, fail-closed answers, MCP, guardrails, cost-aware routing
-- [evidence/entity-atlas](evidence/entity-atlas.md) -- 1,549 analytics cards (1,462 per-entity) with declared floors and manifest-verified counts, served fail-closed by the atlas_card resolver
-- [evidence/true-intelligence](evidence/true-intelligence.md) -- the counterfactual/context/microstructure/claim-scoreboard/cross-sport wave: what-if, why, when, who-grades-the-graders, with not_buildable verdicts shown beside the wins (fwd scoreboard 121 verified vs 134 null-or-worse)
-- [evidence/analytical-depth](evidence/analytical-depth.md) -- the recorded-analytics inventory as evidence: 23 modules, the claims-corpus generated-vs-validated split, the Statcast base, tick microstructure, fail-closed QA coverage
+- [evidence/entity-atlas](evidence/entity-atlas.md) -- 1,549 analytics cards (1,462 per-entity, 61 pitch-population, 26 calibration) with declared floors and manifest-verified counts, served fail-closed by the atlas_card resolver
+- [evidence/true-intelligence](evidence/true-intelligence.md) -- the counterfactual/context/microstructure/claim-scoreboard/cross-sport wave: what-if, why, when, who-grades-the-graders, with not_buildable verdicts shown beside the wins (July 11, 2026 scoreboard of 259 families: 121 verified, 134 null or worse, 4 provisional)
+- [evidence/analytical-depth](evidence/analytical-depth.md) -- the July 2026 recorded-analytics inventory as evidence: 23 modules, the claims-corpus generated-vs-validated split, the Statcast base, tick microstructure, fail-closed QA coverage
 
 ### Product / platform
 - [PREDICTOR_PLATFORM](PREDICTOR_PLATFORM.md) -- full product: thesis, scorecards, architecture
@@ -129,7 +131,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [PRODUCT_ONE_PAGER](PRODUCT_ONE_PAGER.md) -- one-page pitch
 - [DEMO](DEMO.md) -- deterministic walkthrough (environment, CLIs, API, CV)
 - [PRODUCT_DEMO](PRODUCT_DEMO.md) -- the 15-minute path: system health, prediction, oracle receipt, composed board, honesty ledgers
-- [PUBLIC_EVIDENCE](PUBLIC_EVIDENCE.md) -- 60-second funnel scan
+- [PUBLIC_EVIDENCE](PUBLIC_EVIDENCE.md) -- short summary: headline numbers and their checks
 - [HIRE_PACKAGE](HIRE_PACKAGE.md) / [SELL-READINESS](SELL-READINESS.md) -- portfolio framing
 
 ### Methodology / validation
@@ -147,12 +149,12 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [architecture](architecture.md) -- alternate architecture narrative
 
 ### Models & signals
-- [ML_MODELS](ML_MODELS.md) -- validated metrics (Brier / MAE / ECE) per sport + model
+- [ML_MODELS](ML_MODELS.md) -- measured metrics (Brier / MAE / ECE) per sport + model
 - [models/model-registry](models/model-registry.md) -- artifact inventory
 - [models/calibration](models/calibration.md) -- Platt / isotonic / temperature / Shin devig
-- [models/feature-inventory](models/feature-inventory.md) -- ~190-feature stack, per-feature WF result
-- [signal-inventory](signal-inventory.md) -- 48 atlases + trained-signal catalog
-- [INTELLIGENCE](INTELLIGENCE.md) -- 151-file intelligence-layer manifest
+- [models/feature-inventory](models/feature-inventory.md) -- ~190 enumerated columns, with walk-forward verdicts per candidate block (not per feature)
+- [signal-inventory](signal-inventory.md) -- atlas sections (48 private builders) + trained-signal catalog
+- [INTELLIGENCE](INTELLIGENCE.md) -- guide to the private 151-file intelligence layer; it catalogs an early subset
 - [PLAYER_INTELLIGENCE](PLAYER_INTELLIGENCE.md) -- per-player dossier showcase
 - [MEMORY_GRAPH](MEMORY_GRAPH.md) -- the knowledge-graph structure
 
@@ -162,6 +164,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [decisions](decisions.md) -- decision-engine logic, tier floors, no-bet policy
 - [label_strategy](label_strategy.md) -- prop labeling (reliable / thin / reject), CLV tiering
 - [live calibration scoreboard](https://neeljshah.github.io/court-vision/) -- model against the devigged close, with intervals and receipts ([EVIDENCE.md](../EVIDENCE.md) section A)
+- [scoreboard](scoreboard.md) -- short pointer page to the live scoreboard (the unused weekly template was removed)
 - [PAPER_TRADING_STACK](PAPER_TRADING_STACK.md) -- the paper-trading ledger + fill-sim + analytics stack (never real money)
 
 ### Live / in-game
@@ -180,7 +183,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 
 ### Serving / API / front-end
 - [API](API.md) -- the FastAPI surface (endpoints, contracts)
-- [ASK_SURFACES](ASK_SURFACES.md) -- the question-answering layer: ask() families, composers, trait profiles, paper analytics (VERIFIED claims only, honest UNANSWERABLE)
+- [ASK_SURFACES](ASK_SURFACES.md) -- the question-answering layer: ask() families, composers, trait profiles (VERIFIED claims only, honest UNANSWERABLE), and paper analytics, which reads a separate ledger
 - [MCP_QUICKSTART](MCP_QUICKSTART.md) -- connect the fail-closed MCP server (private distribution) to Claude Code / Desktop; what works without the data lake and what returns NO_DATA
 - [MCP_TOOLS](MCP_TOOLS.md) -- per-tool reference for the 9 MCP tools + the envelope contract (ok / no_data / not_supported / refused)
 - [MCP_SERVER](MCP_SERVER.md) -- MCP server overview, entry point, and client setup
@@ -194,8 +197,8 @@ reprice. Follow the links to go as deep as you want at any stage.
 - operations/ *(private repository)* -- data-pipeline, deployment, full-game-production, RunPod runbooks, backfill
 
 ### Tracking: current football work and the earlier basketball pipeline
-- [FOOTBALL_TRACKING](FOOTBALL_TRACKING.md) -- football broadcast tracking work sample: how it works, spot checks, limits (2026-12-14)
-- [FOOTBALL_TRACKING_QA](FOOTBALL_TRACKING_QA.md) -- football tracking questions and answers: checks, failures, what carries to a new match (2026-12-14)
+- [Football tracking page](https://neeljshah.github.io/court-vision/soccer-tracking/) and [write-up](FOOTBALL_TRACKING.md) -- football broadcast tracking work sample: how it works, spot checks, limits (first published 2026-12-14; text updated 2026-12-29)
+- [FOOTBALL_TRACKING_QA](FOOTBALL_TRACKING_QA.md) -- football tracking questions and answers: checks, failures, what carries to a new match (first published 2026-12-14; text updated 2026-12-29)
 - [TRACKING](TRACKING.md) -- the frozen September 2026 audit of the earlier generation: multi-sport tracking status, coordinate contract, demo evidence (2026-09-01)
 - [CV_TRACKING](CV_TRACKING.md) -- the earlier basketball broadcast-video CV pipeline internals (paused since 2026-09-17)
 - [tracking_pipeline](tracking_pipeline.md) -- the tracking orchestrator
@@ -214,6 +217,7 @@ reprice. Follow the links to go as deep as you want at any stage.
 - [papers/PREGAME_VS_CLOSE_2026](papers/PREGAME_VS_CLOSE_2026.md) -- pregame pricing from public data versus the devigged close
 - [papers/INGAME_VS_MARKET_2026](papers/INGAME_VS_MARKET_2026.md) -- in-game state models against the live venue price
 - [papers/INPLAY_LATENCY_2026](papers/INPLAY_LATENCY_2026.md) -- a latency readout from committed ledgers
+- [evidence/DESK_UPTIME_2026-10-20](evidence/DESK_UPTIME_2026-10-20.md) -- how many scheduled nights the paper desk scored, from tracked receipts only
 - [research/validation-methodology](research/validation-methodology.md) -- the CLV-over-ROI validation doctrine
 - [experiments](experiments.md) -- historical model-experiment log
 - [improvements](improvements.md) -- historical CV/tracking improvement log
@@ -228,5 +232,6 @@ reprice. Follow the links to go as deep as you want at any stage.
 ---
 
 *Honesty rail (applies to every linked doc): all prediction numbers are calibration / sharpness,
-never a dollar edge; candidate prop edges are tiered HYPOTHESIS -> CALIBRATION-PROVEN -> CLV-PROVEN
-and proven only by forward CLV. Truth-source: [JOB_EVIDENCE_PACKET](JOB_EVIDENCE_PACKET.md).*
+never a dollar edge; candidate signals are tiered HYPOTHESIS (untested) -> CALIBRATION-PROVEN (lower out-of-sample error than the line) -> CLV-PROVEN (positive forward closing-line value),
+and no tier permits a real order: the system is paper only, and all six [go-live gates](GO_LIVE_GATES.md) must pass before a
+separate human decision. Truth-source: [JOB_EVIDENCE_PACKET](JOB_EVIDENCE_PACKET.md).*

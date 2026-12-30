@@ -27,7 +27,7 @@ describe("how-it-works on the static build", () => {
     expect(findings).not.toMatch(/FULLY GREEN|live grid/);
     expect(findings).toContain("recorded deep-data gate artifacts");
     expect(screen.getByRole("link", { name: "Explore the Games snapshot" })).toHaveAttribute("href", "/games");
-    expect(screen.getByRole("link", { name: "Inspect Desk health" })).toHaveAttribute("href", "/desk/health");
+    expect(screen.getByRole("link", { name: "Read the evidence" })).toHaveAttribute("href", "/evidence");
   });
 
   it("hides the status pills and points to no parity status", async () => {

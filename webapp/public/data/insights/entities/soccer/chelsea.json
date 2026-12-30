@@ -2,13 +2,13 @@
  "slug": "chelsea",
  "pack": "soccer",
  "display_name": "Chelsea",
- "one_liner": "Chelsea kept zero clean sheets in its last 10 matches (clean_sheet_rate_l10 0), conceding 1.9 goals per game over that span.",
+ "one_liner": "Chelsea kept zero clean sheets in its last 10 matches, conceding 1.9 goals per game over that span.",
  "three_things": [
-  "Not one shutout in the trailing-10 window, against a 0.2432 clean-sheet rate across the season.",
-  "The defense is the whole story: ga_l10 1.9 against gf_l10 0.9.",
-  "Points followed -- ppg_l10 0.7 with a 0.2 win rate."
+  "The clean-sheet rate is 0 over the last 10, against 0.2432 across the season.",
+  "1.9 goals conceded per game against 0.9 scored.",
+  "0.7 points per game over the last 10, with a 0.2 win rate."
  ],
- "context_note": "Descriptive trailing-10 and season rates as of the corpus end -- not a prediction and not a causal claim. Ten-match windows are small: one hot or cold stretch moves ppg_l10, gd_l10, and the clean-sheet rates substantially. Home and away splits each use their own 10 prior matches, so they can reach back further than the overall window. Nothing here adjusts for roster, injuries, competition, or fixture strength.",
+ "context_note": "Descriptive trailing-10 and season rates as of the corpus end -- not a prediction and not a causal claim. Ten-match windows are small: one hot or cold stretch moves points per game, goal difference and the clean-sheet rates substantially. Home and away splits each use their own 10 prior matches, so they can reach back further than the overall window. Nothing here adjusts for roster, injuries, competition, or fixture strength.",
  "cited": [
   {
    "path": "webapp/public/data/showcase/atlas_soccer_manifest.json",

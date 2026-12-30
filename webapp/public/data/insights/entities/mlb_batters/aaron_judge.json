@@ -2,11 +2,11 @@
  "slug": "aaron_judge",
  "pack": "mlb_batters",
  "display_name": "Aaron Judge",
- "one_liner": "When Aaron Judge connected in 2025, his batted balls graded to a .451 estimated wOBA on contact -- the best contact quality among the 485 batters in this pull.",
+ "one_liner": "When Aaron Judge connected in 2025, his batted balls averaged a .451 estimated wOBA on contact -- the highest among the 485 batters in this pull.",
  "three_things": [
-  "Top-end power: 90th-percentile exit velocity 109.5 mph, third-hardest among the 485 batters in this pull.",
-  "Loud on average too -- 87.6 mph mean exit velocity across 698 rows with recorded exit velocity.",
-  "Pitchers refused to feed him heat: four-seam fastballs were just 24.5% of the 2,715 pitches he saw."
+  "90th-percentile exit velocity 109.5 mph, third-highest among the 485 batters in this pull.",
+  "Mean exit velocity 87.6 mph across 698 rows with recorded exit velocity.",
+  "Four-seam fastballs were 24.5% of the 2,715 pitches he saw. The data do not say why."
  ],
  "context_note": "Descriptive only, from a single 2025 Statcast pull (>=300 pitches-faced floor). Exit-velocity figures use the 698 rows with recorded exit velocity from 2,715 pitches seen. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model -- it says nothing about walks, strikeouts, or actual results. This pull carries no swing/miss or launch-angle column, so there is no whiff rate or barrel profile. Not park-, role-, or opponent-adjusted; not a prediction. Ranks are among the 485 batters in this pull with at least 300 pitches faced.",
  "cited": [

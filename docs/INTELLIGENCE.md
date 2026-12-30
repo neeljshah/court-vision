@@ -379,9 +379,9 @@ A candid accounting of the wiring, end to end, so the gap between *plumbed* and 
 
 | Path | Wired? | Measured effect today |
 |---|---|---|
-| Dossier fields -> prop model features (PTS/REB/AST/FG3M...) | Yes | Competitive leak-free WF accuracy; **point-accuracy lift attributable to the intelligence layer ~= 0** |
+| Dossier fields -> prop model features (PTS/REB/AST/FG3M...) | Yes | Leak-free WF accuracy, not compared with a published benchmark; **point-accuracy lift attributable to the intelligence layer ~= 0** |
 | CV behavioral features -> prop models | Yes (imputed for non-CV games) | **SHAP ~= 0** (`cv_lift_report.json: has_cv_data: false`); lift gated on the 80-game retrain |
-| Scheme / clutch / rest tables -> possession Monte Carlo rate multipliers | Yes | Structure validated (teammate-rho emerges ~= -0.10, as of the 2026-06-02 build; the number is not carried by a receipt file); **no SGP / totals dollar edge claimed** |
+| Scheme / clutch / rest tables -> possession Monte Carlo rate multipliers | Yes | Structure checked (teammate-rho emerges ~= -0.10, as of the 2026-06-02 build; the number is not carried by a receipt file); **no SGP / totals dollar edge claimed** |
 | `cv_quality_per_game` -> selection gate | Yes | Real: low-homography games are downweighted regardless of model confidence |
 | Intelligence features -> vs. devigged closing line | Yes (graded) | **CLV ~= 0** — market efficient; the model matches or trails the close and does not beat it |
 | In-game / freshness frontier | Partial | The *thesis* (this is where the gap is) — calibration gains only, **no vs-close edge measured** |

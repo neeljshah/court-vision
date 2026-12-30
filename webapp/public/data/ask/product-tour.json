@@ -31,7 +31,8 @@
     "status": "ok",
     "answer": "Start at /analytics/calibration if you want to know whether the predictions are any good; it shows the model trailing the market in-game. Go to /analytics/the-loop if you want to know how the system decides what to believe.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "tour",
@@ -103,7 +104,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/players is the atlas front door, and NBA players live under /analytics/players/nba_players/<slug>. The pack holds 482 players who clear a floor of 800 career minutes out of 807 eligible. Each card is a descriptive career summary -- per-36 rates, shooting percentages, games and minutes -- not a projection.",
+    "answer": "/analytics/players is the atlas front door, and NBA players live under /analytics/players/nba_players/<slug>. The pack holds the 482 of 807 player IDs that clear a floor of 800 career minutes. Each card is a descriptive career summary -- per-36 rates, shooting percentages, games and minutes -- not a projection.",
     "source_artifact": "webapp/public/data/showcase/atlas_nba_manifest.json",
     "as_of": "2026-04-12"
    },
@@ -163,7 +164,8 @@
     "status": "ok",
     "answer": "The public soccer modules include /analytics/m/soccer_calibration_pack and /analytics/m/soccer_form_stability; team profiles are at /analytics/players/#soccer. The graded international soccer in-game Brier exhibit has 4,265 rows: model 0.332522 versus market 0.195157, with model-versus-market BSS -0.7039. It describes this published corpus, not a live forecast. This descriptive artifact was generated 2026-09-16; its observation window is not published. Counts are graded rows, not games.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "tour",
@@ -201,7 +203,8 @@
     "status": "ok",
     "answer": "Four modules and an explainer. /analytics/m/calibration_by_market_type splits it by market, /analytics/m/calibration_over_time compares two month groups, /analytics/m/calibration_stability puts game-resampled intervals on the reliability bins, /analytics/m/state_conditioned_calibration conditions on game state, and /analytics/explainers/what-calibration-means explains why the market is the benchmark. Calibration checkpoints also have their own atlas pack at /analytics/players/#calibration.",
     "source_artifact": "webapp/public/data/showcase/calibration_by_market_type.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "tour",
@@ -314,7 +317,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/m/blowout_dynamics finds the point of no return from the score path alone, and /analytics/m/comeback_atlas compares model, market and observed NBA win rates by lead and time left. The market-side companion is /analytics/m/xsport_structure, where NBA favorites past a 0.85 in-game price held on 98.54% of recorded ticks. About half of the NBA ticks in that corpus were recorded after the final buzzer, so the share looks better than it would on live ticks alone.",
+    "answer": "/analytics/m/blowout_dynamics finds the point of no return from the score path alone, and /analytics/m/comeback_atlas compares model, market and observed NBA win rates by lead and time left. The market-side companion is /analytics/m/xsport_structure, where 98.54% of the observations in 23 NBA game-state groups came from home wins. Those are the groups whose average home win probability was at least 85% in the market. About half of the NBA ticks in that corpus were recorded after the final buzzer, so the share looks better than it would on live ticks alone.",
     "source_artifact": "webapp/public/data/showcase/xsport_structure.json",
     "as_of": "2026-07-18"
    },
@@ -465,7 +468,7 @@
    ],
    "a": {
     "status": "ok",
-    "answer": "/analytics/explainers/reading-an-entity-card is written for exactly that. The short version: the cards are descriptive career summaries behind declared floors -- NBA players need 800 career minutes, which admits 482 of 807 -- and nothing on them is a forecast.",
+    "answer": "/analytics/explainers/reading-an-entity-card is written for exactly that. The short version: the cards are descriptive career summaries behind declared floors -- NBA players need 800 career minutes, which admits 482 of 807 player IDs -- and nothing on them is a forecast.",
     "source_artifact": "webapp/public/data/showcase/atlas_nba_manifest.json",
     "as_of": "2026-04-12"
    },
@@ -619,7 +622,8 @@
     "status": "ok",
     "answer": "Explore /analytics/m/info_arrival_curve for paired model, market and naive Brier at game-time checkpoints, /analytics/m/market_convergence for market entropy, and /analytics/m/novel_market_foresight_premium for their per-bit comparison. MFP compares the market price on the same in-game tick, not a closing reference, with one scoreboard-only model; it does not show why the two differ. MLB's current MFP path is non-monotonic. Published snapshot dated 2026-09-17; the observation window is not published.",
     "source_artifact": "webapp/public/data/showcase/novel_market_foresight_premium.json",
-    "as_of": "unknown",
+    "as_of": "2026-09-17",
+    "date_kind": "snapshot",
     "explore_path": "/analytics/m/novel_market_foresight_premium"
    },
    "tags": [
@@ -696,7 +700,8 @@
     "status": "refused",
     "answer": "No. This is a calibration product, and the published modules are descriptive. /analytics/m/brier_skill_scores shows the model trailing the market on in-game win probability at every published MLB and international soccer checkpoint. On /analytics/m/cross_sport_scoreboard the NBA end-of-first-quarter row is market-sharper and the three later NBA rows are underpowered.",
     "source_artifact": "webapp/public/data/showcase/brier_skill_scores.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-16",
+    "date_kind": "snapshot"
    },
    "tags": [
     "tour",
@@ -715,7 +720,8 @@
     "status": "ok",
     "answer": "Two. /analytics/m/xsport_structure applies one reliability methodology across sports and honestly records three of four as not_buildable, and /analytics/m/kernel_transfer states which cross-sport axes are legitimate at all -- the Murphy reliability component is comparable, CRPS on run totals is not.",
     "source_artifact": "webapp/public/data/showcase/kernel_transfer.json",
-    "as_of": "unknown"
+    "as_of": "2026-09-17T00:05:53.901291+00:00",
+    "date_kind": "snapshot"
    },
    "tags": [
     "tour",

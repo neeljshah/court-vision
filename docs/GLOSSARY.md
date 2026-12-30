@@ -5,9 +5,8 @@
 ## Honesty / proof vocabulary
 
 - **CLV (Closing Line Value)** -- the difference between the price you got and the market's
-  *closing* price on the same outcome. Positive CLV = you beat the number before it sharpened. The
-  honest, forward-looking yardstick for "did we have an edge", because it is far less noisy than
-  raw profit.
+  *closing* price on the same outcome. Positive CLV = you beat the number before it sharpened. It is a
+  diagnostic that is less noisy than raw results, not a permission to bet.
 - **Edge** -- a genuine, repeatable divergence between the model's probability and the *fair*
   (devigged) market probability, where the model is correct out-of-sample. Distinct from accuracy.
 - **Calibration** -- whether predicted probabilities match observed frequencies (of events you call
@@ -16,9 +15,9 @@
   edge; edge lives where the model *correctly* diverges from the market.
 - **Evidence tiers** -- how a candidate edge is labeled: **HYPOTHESIS** (plausible, unmeasured) ->
   **CALIBRATION-PROVEN** (sharper than the line OOS, leak-free) -> **CLV-PROVEN** (forward CLV
-  accrues at sample size; the only bar that justifies real money) -> **REJECTED**.
+  accrues at sample size) -> **REJECTED**. A tier is a label, not a permission; see Paper trading.
 - **Paper trading** -- recording bets and grading them without real money. The system is paper-only;
-  real money is human-gated behind a CLV record.
+  all six pre-registered gates in [GO_LIVE_GATES](GO_LIVE_GATES.md) must pass before a separate human decision.
 
 ## Validation vocabulary
 
@@ -27,7 +26,8 @@
 - **Walk-forward (WF) cross-validation** -- train on the past, test on the strictly-later future,
   rolling forward. The realistic test for time-series; avoids the look-ahead bias of random folds.
 - **Purge / embargo** -- dropping (purging) training rows whose outcome window overlaps the test
-  set, and skipping (embargoing) a gap after it, so adjacent-in-time leakage cannot occur.
+  set, and skipping (embargoing) a gap after it, to reduce adjacent-in-time leakage. The walk-forward guard here
+  excludes same-team games within 48 hours and the same matchup within three days; it cannot show that every input is safe.
 - **Truncation-invariance** -- a feature at time T is byte-identical whether or not later events
   exist in the data; a strong leak test.
 - **OOS (out-of-sample)** -- measured on data not used to fit the model.
@@ -39,8 +39,8 @@
   isn't noise; **noise-p0** is a control that rejects "added flexibility" artifacts.
 - **Benjamini-Hochberg (FDR)** -- false-discovery-rate control when testing many candidate signals,
   so a few false positives don't slip through multiple-comparisons.
-- **Parity matrix** -- a cross-sport check that each sport's adapter output byte-matches its feature
-  spec and all ingests are valid. **GREEN** = aligned.
+- **Parity matrix** -- a cross-sport check of data inventory, ingest manifest and feature columns. **GREEN** =
+  no built cell failed; a part not built yet can be marked unavailable. Byte equality needs a separate test.
 
 ## Scoring metrics
 
@@ -56,12 +56,12 @@
 - **MDE (minimum detectable effect)** -- the smallest Brier gap a row's 95% interval could have
   resolved, 1.429 x the interval half-width (DM_RECOMPUTE_2026-09-24); a row whose measured gap
   is below its MDE is underpowered, so MATCHES_CLOSE (underpowered) means "not resolved", not
-  parity.
+  parity. The factor 1.429 stands for 80% power, which is a stricter question than the 95% interval itself.
 - **Calibration vs resolution (Murphy decomposition)** -- Brier splits into reliability (the
   calibration error: how far observed frequency sits from the forecast in each bin, fixable by
   recalibrating) and resolution (how much the forecasts separate outcomes: information that
   recalibrating cannot manufacture). A market can lead on resolution while both forecasters are
-  calibrated.
+  calibrated. The full identity has a third term: Brier = reliability - resolution + uncertainty (the base rate).
 
 ## Modeling vocabulary
 
@@ -85,7 +85,8 @@
   pie rather than a hand-tuned matrix. See [architecture/possession-simulator](architecture/possession-simulator.md).
 - **JointDistribution** -- the coherent score matrix from which every derived market is read.
 - **Atlas** -- a deep descriptive + correlation table of a player/team dimension (usage role, pace
-  fit, matchup splits, clutch shape, ...). 48 of them (30 player + 18 team).
+  fit, matchup splits, clutch shape, ...). The private layer has 48 section builders (30 player + 18 team); the published
+  atlas cards are a separate set.
 - **Archetype / playstyle** -- a role (striker, holding-mid, keeper; power-hitter, strikeout-pitcher;
   high-usage creator, 3-and-D wing, rim-runner; big-server, grinder, returner) used as the shrinkage
   prior. The graph is built on playstyles, never on people.
@@ -107,7 +108,7 @@
   accounts for informed-trader bias.
 - **EV (expected value)** -- `p * payout - 1`; the per-unit expected return of a bet.
 - **Kelly / fractional / quarter-Kelly** -- bankroll-optimal bet sizing; the system caps at a
-  fraction (quarter-Kelly) and is correlation-aware.
+  fraction (quarter-Kelly). Its correlation matrix is empty, so selections are treated as independent.
 - **Tier floors (A / B / C)** -- minimum EV thresholds a bet must clear to be surfaced; below the
   floor = **no bet**. Output is in **units, never dollars**.
 - **Line shopping** -- comparing the same bet across books to take the best available price.
@@ -118,8 +119,8 @@
 
 - **Keyless source** -- a feed usable without an API key (ESPN site API, MLB StatsAPI, Sackmann,
   football-data); preferred for resilience and zero cost.
-- **Kalshi / Polymarket** -- regulated / on-chain **prediction markets** (low-/no-vig: the fair
-  price *is* the tradeable price). The system quotes them paper-only; no calibration advantage
+- **Kalshi / Polymarket** -- regulated / on-chain **prediction markets** A quoted price
+  can differ from one you can trade at: spreads, available depth and fees matter. The system quotes them paper-only; no calibration advantage
   against them has been shown.
 - **DFS feeds (Underdog / PrizePicks / FanDuel / DraftKings)** -- daily-fantasy / sportsbook prop
   lines; the prop lines the system prices against. No edge is claimed on them.
@@ -130,7 +131,7 @@
 
 ## Architecture vocabulary
 
-- **Kernel** -- the sport-blind, validated core machinery shared by every sport.
+- **Kernel** -- the sport-blind core machinery shared by every sport.
 - **Adapter / domain** -- the per-sport plug-in (`domains/<sport>/`): feature spec + ingest manifest
   + builder. Adding a sport is an adapter, not a kernel rewrite. See [PLATFORM](PLATFORM.md).
 - **Platformkit** -- the tooling layer (`scripts/platformkit/`): proof harnesses, eval gates, odds
@@ -139,7 +140,7 @@
   (none of them recompute).
 - **Computer vision (CV) lineage** -- the broadcast-video tracking pipeline (YOLOv8n -> SIFT
   homography -> Kalman + Hungarian -> OSNet re-ID -> EasyOCR -> EventDetector) the platform grew out
-  of. Engineering history; its features carry ~0 measured predictive value today. See [CV_TRACKING](CV_TRACKING.md).
+  of. Engineering history: the frozen audit accepted no game for coordinates, and no forecast lift was measured. See [CV_TRACKING](CV_TRACKING.md).
 
 ## Platform / execution vocabulary (2026-07)
 
@@ -148,7 +149,7 @@
   goes blind every evening once the date rolls past midnight UTC while West Coast games are still
   live. See [INGEST_PIPELINES](INGEST_PIPELINES.md).
 - **Census (data census)** -- `data/frontend/ops/data_census.json`, a machine-readable,
-  regenerate-on-demand inventory of every derivable data family per sport (61 across NBA / MLB /
+  regenerate-on-demand inventory (kept in the private tree) of every derivable data family per sport (NBA / MLB /
   soccer / soccer_intl / tennis / WNBA / NPB / KBO / cross-sport-market), each tagged BUILT /
   PARTIAL / UNBUILT; UNBUILT families carry a `leverage_rank` feeding the standing cross-sport
   priority queue. See [DATA_DEPTH](DATA_DEPTH.md).
@@ -160,7 +161,7 @@
   fixed criteria (sample size in both independent halves, both-halves profitability, CLV
   significance, after-cost units, trust + eval-gate honesty, excess win rate) a paper channel must
   clear before a units figure means anything. Read-only, RED / AMBER / GREEN, fail-closed on any
-  missing input. See [PAPER_TRADING_STACK](PAPER_TRADING_STACK.md).
+  missing input. It is a paper screen, separate from the six go-live gates. See [PAPER_TRADING_STACK](PAPER_TRADING_STACK.md).
 - **id-aware G1** -- the phase-tier regression gate that compares per-test node ids (not aggregate
   pass/fail counts) against a frozen baseline, so a genuinely new failure can't be masked by an
   unrelated new pass, and a pre-existing flaky failure doesn't block work that never touched it.
@@ -172,7 +173,7 @@
   [ASK_SURFACES](ASK_SURFACES.md).
 - **pairs_for_claim_stores subset loading** -- the loader composers must call instead of a bare
   `load_verified_claims()`: restricts claim-source pairs to a named subset of stores so a composer
-  never whole-loads a GB-scale bulk claim store (e.g. `nba_player_box_rate`, 59,710 rows) into
+  never whole-loads a GB-scale bulk claim store (e.g. `nba_player_box_rate`, 59,706 rows generated and verified in the 2026-07-22 export; an undated earlier count said 59,710) into
   memory. See [ASK_SURFACES](ASK_SURFACES.md).
 - **STUCK detector** -- a counter of consecutive processing ticks that had open work and zero
   completions; past a threshold (e.g. 24 ticks / ~6h at a 900s settlement cadence) it flips a

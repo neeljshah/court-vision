@@ -69,6 +69,7 @@ PLOTTERS = {
     "market_convergence": lambda m, d: m.plot({s: _int_keys(v) for s, v in d["checkpoints"].items()}, m.OUT_PNG),
     "market_overreaction": lambda m, d: m.plot(_live(d["buckets"]), m.OUT_PNG),
     "comeback_atlas": lambda m, d: m._render_png(d, m._OUT_PNG),
+    "cross_sport_scoreboard": lambda m, d: m.plot(d),
 }
 
 

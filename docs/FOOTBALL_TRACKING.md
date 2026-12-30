@@ -1,9 +1,9 @@
 # Football broadcast tracking (work sample, December 2026)
 
-This is the written record of a football tracking sample that turns an ordinary TV broadcast into player
-positions on the pitch. Figures and limits are copied from the football page.
+I turned TV footage into a map of the players I could see.
+[Watch a move](https://neeljshah.github.io/court-vision/soccer-tracking/) or
+[download a sample CSV](https://neeljshah.github.io/court-vision/soccer-tracking/sample_output.csv).
 
-- Football tracking page: https://neeljshah.github.io/court-vision/soccer-tracking/
 - Tracking plan by sport: https://neeljshah.github.io/court-vision/tracking/
 - Questions and answers: [FOOTBALL_TRACKING_QA.md](FOOTBALL_TRACKING_QA.md)
 
@@ -11,17 +11,19 @@ positions on the pitch. Figures and limits are copied from the football page.
 
 ## What goes in and what comes out
 
-I built a system that turns Premier League TV broadcasts into pitch maps: players by team, the ball, shirt
-numbers and names. It needs only the broadcast, plus the public team sheet for names, and I trained every
-network myself. Of seven matches, six have player positions, on between 4 and 30 of about 97 to 100 broadcast
-minutes each, and five have a ball. Near the painted lines the map is typically 0.2 to 0.3 m off on the frames
-it keeps; the error of a player's position is not measured yet. Of the 99.2 mapped minutes, 52.8 have 11 or
-more of the 22 club players on the map. One player's path there typically runs unbroken for 1.2 seconds, not
-counting tracks under one second (two seconds on two matches). Upper limit: wide shots with at least three
-visible pitch markings, about 60% of these broadcasts. AI readers sorted random stills to estimate it, on
-matches I also used for tuning.
+The TV camera follows the ball. Players slip out of view, and every camera cut breaks their paths. I built a
+moving pitch map from Premier League broadcasts and trained every network in it myself. My detector found 511
+of 556 people (92%) in wide shots it had not trained on, judged against boxes an AI model drew. My
+shirt-number read, one number per track, agreed with an AI reader on 212 of the 215 tracks it could read
+clearly. I ran seven full broadcasts. Tottenham 5-3 Chelsea failed my camera check, so I left it out. On the
+other six the map is on for 99.2 of their 587 minutes (17%), with at least one person placed, and never all
+22. In sampled wide shots the map had 45 of 586 outfield player sightings (8%). On frames I kept, the median
+gap between my drawn pitch and the paint was 0.16 m sideways to a line and 0.30 m at a crossing. I have not
+measured how far a player is from his true spot. Potential minutes are an upper estimate from random stills
+sorted by AI readers: the time I mapped, plus unused wide shots with at least three visible pitch markings.
+Both together are about 60% of these six broadcasts.
 
-| Match | Minutes with positions | Upper limit (minutes) | Moving map | Ball | Starters named |
+| Match | Minutes with at least one person | Potential minutes (estimate) | On the moving map | Ball marks shown | Starters named |
 |---|---|---|---|---|---|
 | Man United 1-6 Man City | 30.1 | 51 | yes | yes | 19 |
 | Chelsea 3-2 Arsenal | 25.1 | 67 | yes | yes | 17 |
@@ -31,53 +33,58 @@ matches I also used for tuning.
 | Crystal Palace 0-3 Chelsea | 4.1 | 58 | no | no | no |
 | Tottenham 5-3 Chelsea | not used | - | no | no | no |
 
-Starters named: how many of the 22 had a name for 30 seconds or more.
+Starters named: how many of the 22 had their name on the map for 30 seconds or more in total. Substitutes are
+not counted.
 
-Minutes and named shares on Man United 1-6 Man City and Chelsea 4-0 Man United still count touchline people
-who are not players. Across six matches, 114 of 148 random touchline dots both readers agreed on were not
-players.
+On Man United 1-6 Man City and Chelsea 4-0 Man United my minutes and named shares can still count people on
+the touchline who are not players. Unnamed dots out there are at most 1.0% of the club-dot time on those two.
+On the other matches I leave flagged tracks out unless they have a shirt number. Across six matches, I sampled
+one dot per track by the touchline, and 114 of the 148 both readers agreed on were not players.
 
 ## How the checks were made
 
-- Who checked: an AI reader, not a person, not told the answer. For the camera and the drawn ball marks it saw
-  the drawing.
-- Camera, tracker, position, team, shirt and ball checks were run on matches also used to tune the system, so
-  they are not a score for a new broadcast.
+- No person has marked the test pictures yet. In every picture check the judge was an AI model, which I call
+  an AI reader. Two AI readers are two runs of the same model.
+- Camera, tracker, position, team, shirt and ball checks were run on matches also used to tune the system
+  (choose its settings). They do not show how it would do on a new broadcast.
 - Player detector: tested on 45 and 54 wide-shot frames it never trained on, from 4 matches (the stadium of 1
   of those matches also appears in training).
 
-The sample covers only the wide shots of live play. Only the player detector was tested on frames it never
-trained on, in two tests; the stadium of 1 of those matches also appears in training. So the camera, tracker,
-position, team, shirt and ball results do not show how the system would do on a new broadcast.
+The sample covers only the wide shots of live play.
 
 ## How it works
 
-| Step | How it works | Spot check |
-|---|---|---|
-| Find the players | My detector finds people in the wide shot. | 511 of 556 people (92%) found, 0.80 false finds a frame; in an earlier test 664 of 752 (88%), 1.59 a frame. |
-| Follow them | A tracker links each player from frame to frame within a camera shot. | Spot check on three matches I tuned on: in 53 wide-shot stills two AI readers, two runs of one model, agreed on 586 outfield players. The tracker had 481 of them (82%). Players both readers missed are not counted. The map had 45 of the 586, because it was on at only 5 of the 53 stills. That was a low draw: over all wide-shot time on these three matches it is on for 20%. |
-| Sort the teams | Kit colour sorts people into the two clubs and, where it can, the officials. | 271 of 286 labels right, one match under my 90% mark; I then made three fixes, tuned on these same matches. |
-| Work out the camera | The painted pitch lines show where the camera points, so players can be placed. | 82 of 90 frames the map filter kept had the drawn pitch lines on the painted ones, three matches. A fourth match got 27 of 80 readings, a fifth 13 of 30 frames. |
-| Read the shirts | A reader finds shirt numbers, and the public team sheet gives the name. | 212 of 215 first shirt reads (one number per player track) right where the AI reader could read it, on four matches. |
-| Find the ball | A separate network marks the ball. | 276 of 295 drawn marks on the ball; only 10 of 53 and 14 of 65 visible balls marked right, on two matches. |
+| Step | How it works |
+|---|---|
+| Find the players | I look for people in the wide shots, the main camera view of live play, and box each one I find. |
+| Follow them | I link the boxes from frame to frame. One linked run is a track. It ends when I lose the person or the camera cuts. |
+| Sort the teams | I use shirt colours to tell the two clubs and, where I can, the officials apart. |
+| Work out the camera | I match the painted lines to a pitch drawing (camera calibration) and place the people on it. Where my line check fails, the map is off. Some poor fits still get through. |
+| Read the shirts | For my first read, I average shirt-number scores from up to five pictures per track. I trained the reader on shirts I drew in code. |
+| Find the ball | A separate network finds the ball. |
 
 ## Results
 
-| Measured | Result | Data | Judge | Verdict |
+| What I measured | What I found | Pictures used | Who checked | What this tells me |
 |---|---|---|---|---|
-| Player detector | 511 of 556 people (92%) found, 0.80 false finds a frame; in an earlier test 664 of 752 (88%), 1.59 a frame | 45 and 54 unseen frames | Compared with AI-drawn boxes | Good on wide shots |
-| Camera map | 82 of 90 frames the map filter kept had the drawn pitch lines on the painted ones, three matches. A fourth match got 27 of 80 readings, a fifth 13 of 30 frames | Tuning matches | AI readers | Good on three, weak on four |
-| Position by pitch zone | 231 of 231 by penalty area or centre circle, 254 of 254 by third, 192 of 192 by near or far side, in clear cases where both readers agreed. A map 2 metres off still passes; a player's error in metres is not measured | Tuning matches | Two AI readers | Coarse zone check only |
-| Map against the painted lines | Lines not used to aim the camera: typically 0.16 m to the side (0.06 to 0.39 by match). Line crossings: 0.30 m (0.10 to 0.50), mostly around the penalty areas | Tuning matches; 413 (sides) and 373 (crossings) of 480 sampled frames the map kept | Measured against the paint | Near painted lines only; players not measured |
-| Teams | 271 of 286 labels right, one match under my 90% mark; I then made three fixes, tuned on these same matches | Tuning matches | Two AI readers | Good before the fixes, one weak match |
-| Officials | 58 of 60 official labels right on three matches, drawn by label; 16 of 18 on a fourth, not used | Tuning matches | Two AI readers | Right when labelled; misses not counted |
-| Shirt numbers | 212 of 215 first shirt reads (one number per player track) right where the AI reader could read it, on four matches | Tuning matches | AI reader | Right when read; many players not named |
-| Ball | 276 of 295 drawn marks on the ball; only 10 of 53 and 14 of 65 visible balls marked right, on two matches | Tuning matches; on those two, only marks scoring 0.60 or more | AI readers | Right when drawn, most balls missed |
+| Player detector | 511 of 556 people (92%) found, 0.80 extra boxes a frame; in an earlier test 664 of 752 (88%), 1.59 a frame | 45 and 54 unseen frames | Compared with AI-drawn boxes | Good on wide shots |
+| Camera map | 82 of 90 frames the map filter kept had the drawn pitch lines on the painted ones, three matches. A fourth match got 27 of 80 readings, two readings per frame, a fifth 13 of 30 frames | Tuning matches | AI readers | On three matches all 90 frames were on or close; I left one match out |
+| Position by pitch zone | 231 of 231 by penalty area or centre circle, 254 of 254 by third, 192 of 192 by near or far side, in clear cases where both readers agreed. The average still passed after 2-metre shifts; a player's error in metres is not measured | Tuning matches | Two AI readers | Coarse zone check only |
+| Map against the painted lines | Lines left out of the final aim and zoom: typically 0.16 m to the side (0.06 to 0.39 by match). Line crossings: 0.30 m (0.10 to 0.50), mostly around the penalty areas | Tuning matches; 413 (sides) and 373 (crossings) of 480 sampled frames the map kept | Measured against the paint | Near painted lines only; players not measured |
+| Club and referee labels | 271 of 286 labels right, one match under my 90% mark; I then made three fixes, tuned on these same matches | Tuning matches | Two AI readers | Good before the fixes, one weak match |
+| Officials | 58 of 60 official labels right on three matches, drawn by label; 16 of 18 on a fourth, not used | Tuning matches | Two AI readers | I did not count missed officials |
+| Shirt numbers | 212 of 215 first shirt reads (one number per player track) right where the AI reader could read it, on four matches | Tuning matches | AI reader | Clear reads only; many players not named |
+| Ball | 276 of 295 drawn marks on the ball; only 10 of 53 and 14 of 65 visible balls marked right, on two matches | Tuning matches; I checked drawn marks and missed balls separately | AI readers | Most judged marks right; most visible balls missed |
 
-### When the shirt could be read, the first read was almost always right
+Following the players. Spot check on three matches I tuned on: in 53 wide-shot stills two AI readers agreed on
+586 outfield player sightings. My tracker had a box within 30 pixels of 481 (82%). Players both missed are not
+counted. The map had 45 of the 586. It was on at only 5 of the 53 stills. Over all wide-shot time on these
+three matches it is on for 20%.
 
-The AI reader could read the shirt on 215 of 240 sampled tracks. Chelsea 4-0 Man United had its own check,
-listed below.
+### My first shirt reads against an AI reader
+
+I sampled 240 tracks with shirt numbers on four matches. An AI reader, not told my number, could clearly read
+215, and my first read matched 212.
 
 | Match | Result |
 |---|---|
@@ -86,31 +93,37 @@ listed below.
 | Man City 2-1 Liverpool | 58 of 58 |
 | Chelsea 5-0 Huddersfield | 47 of 48 |
 
-### On three matches, the frames the map kept have their lines on or close to the paint
+### Pitch lines against the paint: close on three matches, rougher on four
 
-30 frames a match, picked at random from those the map kept. Chelsea 4-0 Man United uses an older camera step
-and does worse (27 of 80 readings on the lines).
+Each row is one match, on frames the map kept. A row of 30 is 30 frames read once, and a row of 80 is 40
+frames read twice.
 
 | Match | Result |
 |---|---|
 | Man United 1-6 Man City | 28 on, 2 close, 0 off, of 30 frames |
 | Chelsea 3-2 Arsenal | 26 on, 4 close, 0 off, of 30 frames |
 | Man City 2-1 Liverpool | 28 on, 2 close, 0 off, of 30 frames |
+| Chelsea 4-0 Man United | 27 on, 35 close, 18 off, of 80 readings |
+| Chelsea 5-0 Huddersfield | 13 on, 14 close, 3 off, of 30 frames |
+| Crystal Palace 0-3 Chelsea | 38 on, 38 close, 4 off, of 80 readings |
+| Tottenham 5-3 Chelsea | 6 on, 24 close, 50 off, of 80 readings |
 
-### A coarse check: the right part of the pitch, not metres
+### Did I put the player in the right part of the pitch?
 
-Clear cases on five matches where two AI readers gave the same answer. An error of 2 metres would still pass.
+On five matches I asked which zone a player stood in. Here I count cases where my dot was clear of a zone line
+and two AI readings agreed.
 
 | Question | Result |
 |---|---|
 | Penalty area, centre circle or elsewhere | 231 of 231 |
-| Left, middle or right third | 254 of 254 |
+| Third of the pitch, from goal to goal | 254 of 254 |
 | Near or far side | 192 of 192 |
 
-### When a ball mark is drawn, it is usually on the ball
+### Ball marks on the ball, of those an AI reader could judge
 
-Most visible balls get no mark: on two matches the ball was marked right on 10 of 53 and 14 of 65 frames where
-it could be seen. On those two, the bars count only marks scoring 0.60 or more out of 1.
+Most visible balls get no mark: I marked 10 of 53 correctly on Chelsea 3-2 Arsenal and 14 of 65 on Chelsea 4-0
+Man United. Those counts include weaker marks between strong ones. Here I counted only marks the reader could
+judge, and on those two matches only marks scoring 0.60 or more.
 
 | Match | Result |
 |---|---|
@@ -120,18 +133,19 @@ it could be seen. On those two, the bars count only marks scoring 0.60 or more o
 | Chelsea 4-0 Man United | 59 of 59 |
 | Chelsea 5-0 Huddersfield | 52 of 60 |
 
-### Team labels on the weakest match improved after I sorted it again
+### Chelsea 5-0 Huddersfield, before and after I sorted the shirt colours again
 
-Labels that were right. Each bar is its own sample, checked by two AI readers.
+Here I count club and official labels the AI readers agreed were right. I sampled different dots before and
+after the change.
 
-| Match | Result |
+| Sample | Labels right out of labels judged |
 |---|---|
-| Chelsea 5-0 Huddersfield, before | 47 of 55 |
-| Chelsea 5-0 Huddersfield, after | 59 of 59 |
+| Before | 47 of 55 |
+| After | 59 of 59 |
 
-### 17% of the broadcast minutes are on the map
+### The map is on for 17% of the broadcast time
 
-Tottenham 5-3 Chelsea is left out: its drawn pitch was mostly off the painted lines.
+I mapped six matches, for 4 to 30 minutes each. Tottenham 5-3 Chelsea is left out.
 
 | Match | Result |
 |---|---|
@@ -146,110 +160,128 @@ Each match is rounded to a tenth of a minute, so the rows can differ from the to
 
 ## What it does today
 
-- Reads some shirt numbers.
-- Draws pitch maps, average positions and time for named players.
+- I map visible players by team from recorded wide TV shots.
+- My detector found 92% of AI-marked people in unseen wide shots, and 88% (664 of 752) in an earlier test.
+- I read shirt numbers. My first read matched 212 of 215 tracks an AI reader could read clearly.
+- I add names from the public team sheet and show where the named players appeared.
+- I export positions with their times, as in the sample file.
 
 ## What it does not do yet
 
-- Player position error is not measured: that needs positions marked by people, on a new match.
-- It is not for speed, distance or full-match event data.
-- It loses the camera on many wide shots.
-- A name lasts only until the next camera cut, and it runs on recorded matches, not live.
-- Goalkeepers take their club's colour but are not labelled as goalkeepers. The player on the ball is not
-  marked.
+- No player error in metres or standard tracking score (such as HOTA or IDF1) yet: both need marks by people.
+- In sampled wide shots, only 8% of outfield player sightings reached the map. It was off in most.
+- I miss most visible balls: my map marked 10 of 53 on one match and 14 of 65 on another.
+- Paths and names end at every camera cut. Gaps and jumps make speed and distance unreliable.
+- I work from recorded matches, not live TV. This sample has no event feed.
+- Some goalkeepers have no club colour, and none is labelled as one. I do not show who has the ball.
 
-How often a track changes player over a whole match is not measured. In short clips of up to five seconds from
-three tuning matches, 52 players were followed, one per clip, for 192 seconds in all. The track number changed
-15 times, and at 46 of 430 checks no track was close to the player. Two AI readers, two runs of one model,
-marked where he was.
+I have no full-match count of how often a player gets a new track number (ID switches). I followed one player
+per clip in the video, in 52 five-second clips from three matches, and checked him about every half second.
+From the first agreed sighting in each clip to the last, that adds up to 192 seconds. I counted 15 changes of
+track number across those clips. At 46 of 430 checks no track was within 30 pixels of him. Two runs of the
+same AI model marked where he was.
 
 The [questions and answers](FOOTBALL_TRACKING_QA.md) give the matches and numbers behind the coverage, naming,
 touchline and camera limits.
 
 ## What comes next
 
-- Measure player position error in metres on a new match.
-- Find out why the camera is lost so often.
-- Link each player across camera cuts.
-- Have people check the AI readers' samples.
-- More matches, broadcasts and stadiums.
+- First, compare my dots, in metres, with positions people mark on a match I have not used.
+- Look at the wide shots I rejected and find where the pitch lines stop matching.
+- Test whether shirt numbers and kit colours can link a player again after a camera cut.
+- Have people check the same pictures the AI readers saw.
+- Try more matches, broadcasts and stadiums.
 
 ## How each number was checked
+
+<details>
+<summary>Open the full list</summary>
 
 ### Who checked, and the player detector
 
 - Claude Sonnet, an Anthropic AI model, read the later camera check on three matches.
-- Both detector tests used one network. Close-ups stay weak: 21 of 120 people found in the newer test.
+- I did not tell the AI reader my answer, but for camera and ball marks it saw my drawing, a weaker kind of
+  check.
+- I used one network in both detector tests. Close-ups stay weak: 21 of 120 people found in the newer test.
 - 7 full broadcasts went in; players are found in the wide main-camera shots, and placed on the pitch in 6
   matches.
 - That is 1.06 million frames in 7 matches.
-- Every network was trained from random weights; the shirt reader learned from synthetic shirts my code draws.
+- I trained every network from scratch. AI models made labels for the detector and the ball network.
 
 ### Camera and positions
 
-- The 20-second stretches are chosen spells of unbroken play, not random ones. In some, up to about half of
-  the time has no positions, and the map shows grey rings or an empty pitch.
+- I picked these 20-second stretches, so they are not typical. Each is one camera shot with the map on for
+  over half of the time, and I preferred those without gaps. An AI model checked three pictures of each.
+- I removed 14 of my first picks where it flagged two or more misplaced or wrongly coloured dots, and checked
+  replacements the same way.
+- Still, 16 of the 31 shown have moments without positions, up to about half of the time.
 - No player position error in metres is claimed, in the sample file or elsewhere.
-- Spot check on three matches I tuned on: in 53 wide-shot stills two AI readers, two runs of one model, agreed
-  on 586 outfield players. The tracker had 481 of them (82%). Players both readers missed are not counted.
-- The map had 45 of the 586, because it was on at only 5 of the 53 stills. That was a low draw: over all
-  wide-shot time on these three matches it is on for 20%.
-- The map filter keeps a frame only when at least 95% of the predicted pitch lines lie within 6 pixels of
-  paint. That is measured on the nearest sampled frames before and after it in the same shot.
-- The metre check used tuning matches, and frames that had passed the map filter; 57% of frames with tracked
-  positions do. Frames that fail it are in no minutes figure and no named share.
-- It searched for the left-out lines within about 2.5 m of the stored map, without refitting the camera's
+- I keep a frame only when at least 95% of the points I sample along the projected lines on grass fall within
+  6 pixels of paint.
+- I look at the nearest samples at or before and at or after that frame, in the same shot.
+- I checked distances on matches I had used for tuning, and only on frames I kept. I kept 57% of the frames
+  with tracked positions. I leave the rest out of mapped time and the share of dots with names.
+- I looked for the left-out lines within about 2.5 m of the stored map, without refitting the camera's
   position, roll or lens.
 - It is not independent of the original camera. With the camera position also refitted the line figure is 0.22
   m, 90% within 0.75 m.
-- Typically means the median. 90% of lines are within 0.66 m, and of crossings within 0.83 m. Worst: Chelsea
-  4-0 Man United on lines (0.39 m), Chelsea 3-2 Arsenal at crossings (0.50 m).
-- 67 of 480 frames had too few lines left, and 640 of 2,182 crossings in view could not be measured.
+- Typically means the median. I gave each frame equal weight. The 90th percentile was 0.66 m for points on
+  lines and 0.83 m for crossings.
+- Worst: Chelsea 4-0 Man United on lines (0.39 m), Chelsea 3-2 Arsenal at crossings (0.50 m).
+- 67 of 480 frames had too few lines left. My camera model put 2,182 possible crossings in view. I left 640
+  out of the final calculation.
 - Nine in ten crossings are at the penalty and goal areas. I assumed a 105 by 68 m pitch; a painted line is up
   to 12 cm wide.
 - The camera figure, 82 of 90, covers three matches: Man United 1-6 Man City, Chelsea 3-2 Arsenal and Man City
   2-1 Liverpool. On Chelsea 5-0 Huddersfield one reader judged 30 frames: 13 on, 14 close, 3 off.
-- A stability check of the camera failed. I refitted it on random halves of the fitting frames, 12, 12 and 11
-  times on the three main matches. The measure was the share of held-back frames that pass the map filter.
-- No repeat came within 2 percentage points of the full fit.
-- Chelsea 4-0 Man United uses an older camera step, so expect rougher positions there. Two AI readers each
-  judged the same 40 mapped frames. Of 80 readings, 27 were on the painted lines, 35 close and 18 off.
+- A stability check of the camera failed. I fitted the camera again on random halves of its fitting frames,
+  12, 12 and 11 times on the three main matches.
+- On frames I had set aside, fewer then passed my automatic line check, every time.
+- The drop was 12.9 to 14.2 percentage points on Man United 1-6 Man City, 2.1 to 2.7 on Chelsea 3-2 Arsenal
+  and 4.3 to 4.8 on Man City 2-1 Liverpool. I had allowed a drop of 2 percentage points.
+- Chelsea 4-0 Man United uses an older camera step, so expect rougher positions there. Each of the 40 mapped
+  frames got two AI readings. Of 80 readings, 27 were on the painted lines, 35 close and 18 off.
 - On Tottenham 5-3 Chelsea, this check found the drawn pitch off the painted lines in 50 of 80 readings, so
   its positions and minutes are left out.
 - On Crystal Palace 0-3 Chelsea, 38 of 80 readings were on the painted lines, 38 close and 4 off.
 - For the position check, two AI readers, both the same model, looked at 300 TV pictures, 60 from each of five
   matches. In each they said where one marked person stood.
-- The map agreed on every person clear of a zone line whom both readers placed the same way. Five clear cases
-  are left out: in four a reader disagreed with the map, in one a reader abstained.
-- A map drawn 2 metres off would still pass, and one 4 metres off could. The check would miss a map turned
-  right round.
-- 99.2 of 587 broadcast minutes on six matches have player positions (17%).
-- Of those 99.2 minutes, 9.4 have 16 or more of the 22 club players on the map. No frame has all 22. One path
-  in ten passes 4.9 seconds, 513 of 32,411 pass 10 seconds and none passes 30.
-- A path breaks when the map filter refuses a frame, when the tracker loses the box or when the player leaves
-  the picture. The counts cannot tell the last two apart.
-- These are counts on tuning matches, not an accuracy check. Tracks shorter than one second (two seconds on
-  two matches) are left off the map and are not counted, so the typical path is really shorter.
+- The map agreed in each case where my dot was clear of the boundary and both readers agreed.
+- Five more clear cases are left out because the two AI readings differed: in four, one put the player outside
+  my zone, and in the fifth, one could not tell.
+- Clear of a line means more than 2 metres for penalty areas and the centre circle, 5 for thirds and 4 for
+  near or far side.
+- I shifted the dots by the same distance in four directions. Even at 4 metres the average still passed. The
+  check would miss a map turned right round.
+- I mapped at least one person in 99.2 of 587 broadcast minutes across six matches (17%).
+- For 52.8 of the 99.2 mapped minutes I had at least 11 dots in club colours. For 9.4 minutes I had at least
+  16. I never had 22 at once.
+- The median unbroken stretch of a club dot was 1.2 seconds. One in ten lasted longer than 4.9 seconds. Of
+  32,411 stretches, 513 lasted longer than 10 seconds and none longer than 30.
+- A stretch ends at a missing frame, a change of track or a cut. These counts come from matches I used for
+  tuning. They describe what I could put on the map.
+- I left out tracks shorter than one second, or two seconds on two matches, so I cannot give a median for all
+  tracks.
 - Positions cover only part of each broadcast: 31% of Man United 1-6 Man City, 26% of Chelsea 3-2 Arsenal and
   17% of Man City 2-1 Liverpool.
 - On the rest: 14% of Chelsea 4-0 Man United, 10% of Chelsea 5-0 Huddersfield and 4% of Crystal Palace 0-3
   Chelsea.
-- A minute counts when the camera view was worked out and at least one player was placed. Replays, close-ups
-  and frames where the camera was lost do not count.
-- The upper limit comes from 1,173 stills drawn at random from 7 matches and sorted by AI readers. Two agreed
-  on 289 of 298.
-- It is no promise that the system can use those shots. Wide shots the page's filter missed were sampled only
-  on Chelsea 3-2 Arsenal.
-- Two AI readers agreed on 148 of 180 random touchline dots: 114 were not players (warm-up substitutes,
-  stewards or assistant referees).
-- On Chelsea 5-0 Huddersfield, fewer dots carry a name. A first check of all label types missed the pass mark
-  when doubtful reads were counted, so only the strictest read is shown, checked on a new draw.
+- I add up the frames with at least one person on the pitch map, officials included. I leave out replays,
+  close-ups and frames where the camera step failed.
+- For the potential minutes, AI readers sorted 1,173 random stills from 7 matches. The two sets of readings
+  matched on 289 of 298 stills. Two batches had identical files.
+- On the mapped matches I sampled frames that failed the map filter. Only on Chelsea 3-2 Arsenal did I also
+  sample frames outside the shots classed as wide. I may still be unable to map some of those views.
+- I sampled one dot per track near or beyond the touchline. Two AI readers agreed on 148 of 180: 114 were
+  officials or other people who were not players.
+- On Chelsea 5-0 Huddersfield, fewer dots carry a name. I fell short when I counted doubtful reads, so I
+  checked a fresh sample and show only my strictest reads.
 - Its half-time point is known only to within 5.5 minutes, so 36 named seconds near it are left out of average
   positions.
-- Man City 2-1 Liverpool is left out of the chart of where the ball was. Its 16% middle third was too low,
-  because the ball there was often not placed.
+- On Man City 2-1 Liverpool the ball was in midfield for 16% of its mapped ball time. I often missed it there,
+  so I show no split.
 - On Man City 2-1 Liverpool, Chelsea 4-0 Man United and Chelsea 5-0 Huddersfield the middle third is too low
-  for players too, so their bars show no split.
+  for players too. I show only total time there, for up to eight players a club.
 - The average positions leave out players named for under 30 seconds.
 
 ### Teams
@@ -268,9 +300,9 @@ touchline and camera limits.
   labels were right. They were drawn by label, so this is not comparable with the other team checks.
 - On Chelsea 4-0 Man United the same change fell just short: 16 of 18 were right, under my 90% mark.
 - Of 12 goalkeepers in the first team check, 11 had no team colour. Some still have none.
-- No two changes were checked together.
-- The new colours are used on the moving map and in the counts of club players and unbroken paths. The shares
-  of player time with a name and the other figures still use the old labels.
+- I tested each change separately.
+- The new colours are used on the moving map and in the counts of club players and unbroken paths. The other
+  figures, including time under a name, still use the earlier labels.
 - Still wrong: some officials show in a club colour, and a few players show as officials. The goalkeeper rule
   could not learn the shirt of Arsenal's goalkeeper.
 - On the moving map, the officials change touches 4 tracks (78 dots), all on Chelsea 3-2 Arsenal.
@@ -278,60 +310,75 @@ touchline and camera limits.
 ### Shirts and names
 
 - The shirt figure covers every match with names except Chelsea 4-0 Man United.
-- A first read is one number for a player within a camera shot, averaged over the five shirt pictures my
-  number network was surest of.
-- Three matches also show other kinds of label. Each kind was checked on its own against a pass mark of 90%
-  right, fixed before the check. Every kind in use passed.
-- On the two Man City matches, fainter reads got 94 of 102 and reads of every frame 160 of 166. On Man City
-  2-1 Liverpool, labels carried across a short gap in a track got 33 of 34.
-- Only 34 of the 100 carried samples could be read, so most were not checked.
+- A first read is one number for a track. It is based on the average scores from up to five pictures my number
+  network was surest of.
+- On three of the matches with extra kinds of label I checked each kind separately against a pass mark of 90%
+  right, fixed before the check. I kept those that met it.
+- On the other one I checked the kinds together. On the two Man City matches, fainter reads got 94 of 102 and
+  reads of every frame 160 of 166.
+- On Man City 2-1 Liverpool, labels carried across a short gap in a track got 33 of 34. Only 34 of the 100
+  carried samples could be read, so most were not checked.
 - On Man United 1-6 Man City the carried labels got 16 of 18, under the mark, with only 18 of 60 samples
   readable, so they are not used.
 - On Chelsea 3-2 Arsenal, labels where two reading methods agree got 45 of 46.
 - Three kinds failed there and are not used alone: fainter reads 36 of 41, every-frame reads 37 of 46, labels
   carried across a track break 22 of 25.
-- On Chelsea 4-0 Man United a first check got 40 of 45, under the pass mark.
-- I then added a rule that holds a label back when another line-up number sharing a digit was read at least as
-  often as the label's number. That held back 64 of 1,100 labels.
-- A new check of all kinds of label together got 55 of 56, not added to the counts above. I cannot say the
-  rule is why it passed.
-- Named share of mapped player time: 50% on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal and 45% on Man
-  City 2-1 Liverpool. On Chelsea 4-0 Man United it is 31%, on Chelsea 5-0 Huddersfield 17%.
+- On Chelsea 4-0 Man United a first check got 40 of 45, under the pass mark of 90%.
+- I then held a label back if its track was also read as a similar number, in at least three frames and at
+  least as often as the label's number.
+- Similar means another number in that club's line-up that shares a digit. That held back 64 of 1,100 labels.
+  The next sample I drew mixed first reads, less certain reads and numbers found by checking every frame.
+- It got 55 of 56, not added to the counts above. Every label in it had passed the rule, so it does not test
+  the rule itself.
+- I know of one wrong shirt number on this match that still reached the map.
+- Share of club dots named, before later fixes: 50% on Man United 1-6 Man City, 26% on Chelsea 3-2 Arsenal and
+  45% on Man City 2-1 Liverpool. On Chelsea 4-0 Man United it is 31%, on Chelsea 5-0 Huddersfield 17%.
+- The later fixes corrected some colours and hid dots well off the pitch.
 
 ### Ball
 
-- Each match's figure in the chart is counted out of the frames the checker could judge.
-- Chelsea 3-2 Arsenal and Chelsea 4-0 Man United first failed, with 43 and 45 right of the 60 frames drawn for
-  each. They then passed a second check limited to marks scoring 0.60 or more.
-- Crystal Palace 0-3 Chelsea failed at 13 of 60 frames drawn, so no ball is drawn there.
-- The two matches tested for missed balls are Chelsea 3-2 Arsenal and Chelsea 4-0 Man United. There the figure
-  covers only marks the network gave a score of 0.60 or more out of 1.
-- The map draws some weaker marks, which were checked apart.
-- I also tested a retrained ball finder. It did not reach the gain I had asked for on either of two matches,
-  so I kept the old one.
+- For each match I counted only the marks the reader could judge.
+- Chelsea 3-2 Arsenal and Chelsea 4-0 Man United first failed, with 43 and 45 right of the 60 frames sampled
+  for each. They then passed a second check, on new frames, limited to marks scoring 0.60 or more.
+- Crystal Palace 0-3 Chelsea failed at 13 of 60 frames sampled, so no ball is drawn there. My pass mark was
+  85%.
+- The two matches tested for missed balls are Chelsea 3-2 Arsenal and Chelsea 4-0 Man United. There the count
+  above uses only the second check, on marks scoring at least 0.60 out of 1.
+- When I counted missed balls, I also allowed weaker marks supported by nearby frames.
+- I also tested a retrained ball finder. I had asked for 10 percentage points more visible balls on each of
+  two matches.
+- It marked 14 of 53 on Chelsea 3-2 Arsenal and no more than before on Chelsea 4-0 Man United, so I kept the
+  old one.
 
 ### Timing
 
-- On one desktop graphics card, finding, following and sorting players took 97.9 minutes for a 97.8-minute
-  broadcast, timed once. From its speed, I estimate the ball network needs 6 hours a match. No match has been
-  timed end to end.
+- I timed one run on a desktop graphics card, with other jobs running. Sorting shots, finding people, tracking
+  them and sorting teams took 97.9 minutes for a 97.8-minute broadcast.
+- From short runs of the retrained ball network, I estimate about 6 hours a match for that version. No match
+  has been timed end to end.
 
 ### Also planned
 
 - Faster stages and a faster machine, toward live use.
 
+</details>
+
 ## Other sports
 
-- Basketball: The earlier basketball pipeline is paused. A new one, built only on my own models, was started
-  in December 2026. It is still in development. Placing the court lines passed a check by AI readers on still
-  frames from international (FIBA) and US college courts, all development games. On NBA courts it came just
-  short: without four special floors, 94 of 118 readings were fully on the painted lines (79.7%); the pass
-  mark was 80%. With them it was 119 of 148 (80.4%). Two answer files covering seven frames were identical, so
-  those frames may have been judged only once. Without them the counts are 80 of 104 (76.9%) and 105 of 134
-  (78.4%). The people detector draws slightly too many wrong boxes to pass. Finding the ball and reading shirt
-  numbers are not good enough yet.
-- Tennis: Planned, not started.
-- Baseball: Planned, not started.
+- Basketball: I followed people in short clips. The same person can have several tracks. I have no full-game
+  result. My court lines passed a check by AI readers on still frames from international (FIBA) and US college
+  courts. I used those games for development. A reading is one AI reader's answer on one frame. An answer file
+  holds one reader's answers for a batch of frames. Four NBA games had special floors, cup or alternate
+  designs with a recoloured lane or a pattern. They differ from an ordinary NBA floor, so I marked them before
+  the check and count them apart. On NBA courts they came just short: without four special floors, 94 of 118
+  readings were fully on the painted lines (79.7%); the pass mark was 80%. With them it was 119 of 148
+  (80.4%). Two answer files covering seven frames were identical, so those frames may have been judged only
+  once. Without them the counts are 80 of 104 (76.9%) and 105 of 134 (78.4%). The people detector draws
+  slightly too many extra boxes to pass. Finding the ball and reading shirt numbers are not good enough yet.
+  The earlier basketball pipeline is paused. The new one, built only on my own models, is still in
+  development.
+- Tennis: I plan to try the football method here.
+- Baseball: I plan to try the football method here.
 - The plan for each sport: https://neeljshah.github.io/court-vision/tracking/
 
 ## Where the code is

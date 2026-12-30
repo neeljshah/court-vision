@@ -2,10 +2,10 @@
   "slug": "austin_riley",
   "pack": "mlb_batters",
   "display_name": "Austin Riley",
-  "one_liner": "Austin Riley reached 105.8 mph at the 90th percentile of exit velocity while seeing a zone-heavy 52.5 percent of pitches in the strike zone.",
+  "one_liner": "Austin Riley reached 105.8 mph at the 90th percentile of exit velocity; 52.5 percent of the pitches he saw with a classified location were in the strike zone.",
   "three_things": [
-    "105.8 mph at the 90th percentile is legitimate top-end power.",
-    "The 52.5 percent zone rate says pitchers kept challenging him anyway.",
+    "105.8 mph is the 90th percentile of his recorded exit velocities, not his average.",
+    "52.5 percent of pitches with a classified location were in the rulebook zone. That is a location count; it does not show what pitchers intended.",
     "591 rows with recorded exit velocity. Estimated wOBA on contact was .332."
   ],
   "context_note": "Descriptive only, from a single 2025 Statcast pull (pitches_faced_2025>=300 floor, 485 of 671 batters). Exit-velocity figures use rows with recorded exit velocity. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model: it says nothing about walks, strikeouts, or actual results. This pull carries no swing/miss or launch-angle column, so there is no whiff rate and no barrel profile here. Not park-, role-, or opponent-adjusted, and not a prediction.",

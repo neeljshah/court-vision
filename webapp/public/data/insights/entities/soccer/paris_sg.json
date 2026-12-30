@@ -4,9 +4,9 @@
  "display_name": "Paris SG",
  "one_liner": "Paris SG kept a clean sheet in 54.55% of its season matches -- the highest season shutout rate in this set.",
  "three_things": [
-  "Unusually road-strong: 2.4 points per game over the prior 10 away actually tops 2.2 over the prior 10 at home.",
-  "Tight at the back recently too: a 0.6 clean-sheet rate with 0.8 goals conceded per game over the last 10.",
-  "Well-rounded form over the last 10: 2.1 goals per game, a goal difference of +1.3 per game and a 0.7 win rate."
+  "2.4 points per game over the prior 10 away, 2.2 over the prior 10 at home.",
+  "A 0.6 clean-sheet rate with 0.8 goals conceded per game over the last 10.",
+  "2.1 goals per game over the last 10, a goal difference of +1.3 per game and a 0.7 win rate."
  ],
  "context_note": "Descriptive last-10 and season rates as of the corpus end, not a prediction and not a causal claim. An away-over-home tilt across a short window is often noise, not a structural trait; these figures carry no opponent, injury, or venue adjustment.",
  "cited": [

@@ -4,9 +4,9 @@
   "display_name": "Myles Turner",
   "one_liner": "Myles Turner shoots 38.4 percent from three as a center while contributing 8.1 rebounds per 36 minutes.",
   "three_things": [
-    "38.4 percent from three from the five spot.",
-    "The rebounding rate, 8.1 per 36, is modest for the position -- the cost of standing outside.",
-    "Scoring sits at 19.2 per 36 on 49 percent shooting."
+    "38.4 percent from three. The atlas does not report how many he took.",
+    "8.1 rebounds per 36 minutes.",
+    "19.2 points per 36 minutes on 49 percent from the field."
   ],
   "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used.",
   "cited": [

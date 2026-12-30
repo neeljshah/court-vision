@@ -13,7 +13,7 @@ import { typeset } from "@/lib/analytics/format";
 
 export const metadata: Metadata = pageMeta("/analytics/explainers/", {
   title: "Explainers",
-  description: `${readEssays().length} long-form essays on how the possession simulator thinks, what calibration means, and why the graveyard of null results is the point.`,
+  description: `${readEssays().length} essays on how the possession simulator works, what calibration means, and why rejected ideas are kept on the record.`,
 });
 
 type Essay = { slug: string; title: string; dek: string; cited: string[] };

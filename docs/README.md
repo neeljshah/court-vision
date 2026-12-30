@@ -1,13 +1,12 @@
 # Documentation
 
-This is the `docs/` folder landing page -- the entry point GitHub shows when you browse into
-this directory. For the exhaustive, hand-curated map of every tracked document (organized by
-reader role and by funnel stage), see **[docs/INDEX.md](INDEX.md)**. This page is a shorter
-front door into the same material, organized by subsystem instead.
+[Football tracking](FOOTBALL_TRACKING.md) turns TV wide shots into pitch maps; a player's position
+error is not measured yet ([checks and limits](FOOTBALL_TRACKING_QA.md)).
 
-**Start at the root [README.md](../README.md)** if you haven't already -- it has the funnel
-narrative, the honest headline numbers, and the quickstart. Come here when you want to go one
-level deeper into a specific layer of the system.
+[Forecast evidence](../EVIDENCE.md) links each result to its source. Also start with
+[what was retracted](JOB_EVIDENCE_PACKET.md#4-retired-figures-retracted-or-unverifiable-not-claimed-anywhere-in-this-repository),
+[a public check you can run](../REPRODUCE.md) or the [full documentation index](INDEX.md).
+Files ending in `.previous` or `.superseded_*` are historical copies.
 
 > **Non-negotiable framing.** This is a calibrated predictor, not a betting-edge product. The
 > honest, defensible win is "match the devigged close within noise" on efficient pregame markets (measured: NBA moneyline indistinguishable at an underpowered n=372; MLB moneyline and soccer O/U 2.5 TRAIL the close with 95% CIs above zero; corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24),
@@ -24,7 +23,8 @@ level deeper into a specific layer of the system.
 | **Architecture** | System overview, layer-by-layer data flow, directory map, design invariants | [docs/architecture/](architecture/) -- start at [system-overview.md](architecture/system-overview.md) |
 | **Kernel** | The sport-blind `kernel/` -- configuration schemas, conformance and golden-set kit, proof metrics; the other packages are empty placeholders | [docs/kernel/](kernel/) -- start at [README.md](kernel/README.md) |
 | **Platformkit** | The `scripts/platformkit/` toolkit -- CLIs, gates, ledgers, proof harnesses | [docs/platformkit/](platformkit/) -- start at [README.md](platformkit/README.md) |
-| **Domains** | Per-sport adapters (`domains/<sport>/`) -- NBA, MLB, soccer, tennis, WNBA, ... | [docs/domains/](domains/) -- start at [README.md](domains/README.md) |
+| **Domains** | Per-sport hypothesis ledgers are public (`domains/<sport>/`: NBA, MLB, soccer, tennis); the adapters are private | [docs/domains/](domains/) -- start at [README.md](domains/README.md) |
+| **Tracking** | Football broadcast tracking work sample, and the basketball record | [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md) - [TRACKING.md](TRACKING.md) |
 | **Models** | Model registry, calibration methodology, feature inventory, signal factory | [docs/models/](models/) -- start at [README.md](models/README.md) |
 | **In-play** | The live/in-game conditioning layer -- the one measured, calibrated gain (against a static prior; behind the live market) | [LIVE_ENGINE_V2.md](LIVE_ENGINE_V2.md) |
 | **Execution** | Line-shopping, devig, sizing, paper-trading, CLV grading | [EXECUTION_GUIDE.md](EXECUTION_GUIDE.md) - [BETTING.md](BETTING.md) - [architecture/execution-engine.md](architecture/execution-engine.md) |

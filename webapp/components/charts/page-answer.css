@@ -1,0 +1,35 @@
+/* PageAnswer and the small tables beside it. Tokens only. */
+.pa { max-width: 860px; margin-top: 18px; padding: 16px 20px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: var(--radius-card); background: var(--paper-raised); }
+.pa dl { display: grid; gap: 10px; margin: 0; }
+.pa dl > div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 2px 16px; }
+.pa dt { padding-top: 3px; color: var(--ink-3); font-size: 12px; font-weight: 700; }
+.pa dd { margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
+.pa .pa-main dd { color: var(--ink); font-size: 16px; }
+.pa a, .pa-block a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.pa-block { max-width: 860px; margin-top: 28px; color: var(--ink-2); font-size: 14px; line-height: 1.65; }
+.pa-block h3 { margin: 0 0 6px; color: var(--ink); font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; }
+.pa-block ol, .pa-block ul { margin: 8px 0 0 20px; }
+.pa-block ol { list-style: decimal; }
+.pa-block li + li { margin-top: 6px; }
+.pa-reading { max-width: 860px; margin-top: 12px; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+.pa-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.pa-table th, .pa-table td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.pa-table thead th { color: var(--ink-3); font-size: 12px; }
+.pa-table tbody th { color: var(--ink); font-weight: 600; }
+@media (max-width: 680px) {
+  .pa { padding: 14px; }
+  .pa dl > div { grid-template-columns: minmax(0, 1fr); }
+  .pa-table, .pa-table tbody { display: block; }
+  .pa-table thead { display: none; }
+  .pa-table tr { display: grid; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .pa-table th, .pa-table td { display: block; padding: 0; border: 0; }
+  .pa-table td::before { content: attr(data-label) ": "; color: var(--ink-3); }
+  /* Wide tables after the box scroll sideways on a phone: say so. The three exclusions fit the
+     screen (verdict table and pitch mix) or label themselves (run history). */
+  .pa ~ [data-scroll-region]::before,
+  .pa ~ * [data-scroll-region]:not(:has(> .cal-verdicts), .cc-mix *, .ch-scroll)::before {
+    content: "Swipe sideways to see every column.";
+    position: sticky; left: 0; display: block; width: max-content; max-width: 100%;
+    padding: 8px 10px; color: var(--ink-3); font: 500 12px var(--font-sans);
+  }
+}

@@ -27,8 +27,8 @@ export const REDIRECTS: Record<string, Redirect> = {
   "/lab/": { to: "/analytics/lab/", label: "Research: measurement lab" },
   "/lab/counterfactual/": { to: "/analytics/state-reliability/", label: "Calibration: state reliability" },
   "/lab/microstructure/": { to: "/analytics/lab/", label: "Research: measurement lab" },
-  "/analytics/": { to: "/", label: "Home" },
   "/use-it/": { to: "/about/", label: "About" },
+  "/analytics/about/": { to: "/about/", label: "About" },
 };
 
 /** Retired dynamic families (no page is exported any more). ponytail: atlas pack and

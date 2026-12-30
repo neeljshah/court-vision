@@ -33,17 +33,19 @@ interface ChartDialogProps {
 function ChartDialog({ chart }: ChartDialogProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const presentation = getPublishedChartPresentation(chart.id);
+  const action = presentation.approved ? "View chart" : "View data and limitations";
+  const note = presentation.approved ? presentation.readingNote : undefined;
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <button ref={triggerRef} className="evidence-preview" type="button" aria-label={`View chart: ${chart.title}`}>
+        <button ref={triggerRef} className="evidence-preview" type="button" aria-label={`${action}: ${chart.title}`}>
           {presentation.approved ? <img src={chart.imageSrc} alt="" loading="lazy" /> : <span className="evidence-data-preview" data-testid="published-data-figure"><strong>{chart.status === "under-review" ? "Under-review data preview" : "Published data figure"}</strong><span>{chart.description}</span></span>}
-          <span>View chart</span>
+          <span>{action}</span>
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="evidence-dialog-overlay" />
-        <Dialog.Content className="cv-workspace evidence-dialog" aria-describedby={`chart-description-${chart.id}`} onCloseAutoFocus={(event) => {
+        <Dialog.Content className="cv-workspace evidence-dialog" aria-describedby={`chart-description-${chart.id}${note ? ` chart-note-${chart.id}` : ""}`} onCloseAutoFocus={(event) => {
           event.preventDefault();
           triggerRef.current?.focus();
         }}>
@@ -51,7 +53,8 @@ function ChartDialog({ chart }: ChartDialogProps) {
             <div><Dialog.Title>{chart.title}</Dialog.Title><span className={`evidence-status-chip ${chart.status}`}>{statusLabel(chart.status)}</span><p id={`chart-description-${chart.id}`}>{asOfLabel(chart.asOf)}</p></div>
             <Dialog.Close className="evidence-dialog-close" aria-label="Close chart"><X size={19} aria-hidden="true" /></Dialog.Close>
           </div>
-          {presentation.approved ? <img src={chart.imageSrc} alt={`${chart.title} chart`} /> : <figure className="evidence-data-dialog" data-testid="published-data-figure"><figcaption>{chart.description}</figcaption><p>{presentation.reason}</p><a href={chart.sourceUrl} target="_blank" rel="noreferrer">Source data (JSON)</a></figure>}
+          {presentation.approved ? <><img src={chart.imageSrc} alt={chart.description} />{note && <p id={`chart-note-${chart.id}`}>{note}</p>}</> : <figure className="evidence-data-dialog" data-testid="published-data-figure"><figcaption>{chart.description}</figcaption><p>{presentation.reason}</p></figure>}
+          <p><a href={chart.sourceUrl} target="_blank" rel="noreferrer">Source data (JSON)</a></p>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

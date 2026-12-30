@@ -16,6 +16,7 @@ import { GAME_SPORTS, sportLabel, matchSlateGame } from "./card-utils";
 import { SlateAgeBar } from "./SlateAgeBar";
 import { Panel, PanelHead } from "@/components/ui/terminal";
 import { cn } from "@/lib/utils";
+import { clubNames, mlbRowReversed } from "@/lib/mlbTeams";
 import { fetchSlate, type BoardSport, type Slate } from "@/lib/board";
 import { isSnapshotMode } from "@/lib/fetchHonest";
 
@@ -29,12 +30,14 @@ type SportState = {
   err?: string;
 };
 
-/** Archived MLB rows that list home and away in reverse: the ticker is away team then home team. */
-const REVERSED_MLB_IDS = new Set([
-  "KXMLBGAME-26JUL182008SFSEA", "KXMLBGAME-26JUL181610TEXATL", "KXMLBGAME-26JUL181610PITCLE",
-  "KXMLBGAME-26JUL181610SDKC", "KXMLBGAME-26JUL181610STLAZ", "KXMLBGAME-26JUL181610TBBOS",
-  "KXMLBGAME-26JUL181420MINCHC", "KXMLBGAME-26JUL172140WSHATH",
-]);
+const gameCount = (s: SportState): number => (s.env?.status === "ok" ? s.env.predictions?.length ?? 0 : 0);
+const isResolved = (s: SportState): boolean => Boolean(s.env || s.err);
+
+/** The sport the page opens on: the first one, in tab order, that has games. Null until known, or when none has. */
+function firstWithGames(states: SportState[]): string | null {
+  const s = states.find((row) => !isResolved(row) || gameCount(row) > 0);
+  return s && gameCount(s) > 0 ? s.sport : null;
+}
 
 type PublishedGame = { sport: string; game_id: string };
 
@@ -42,22 +45,25 @@ function isPredictEnvelope(value: unknown): value is PredictEnvelope {
   return !!value && typeof value === "object" && Array.isArray((value as PredictEnvelope).predictions);
 }
 
-// SlateCards -- the /games hub body. For every sport it pulls the latest
-// predict envelope (/api/predict/{sport}) for the matchups + coherent
-// prediction, and the best-bets envelope (/api/v1/bestbets/{sport}) for the
-// per-game best-bet chip. Each sport degrades INDEPENDENTLY to an honest empty
-// state: an offseason / unavailable sport shows a clear message, NEVER a fake
-// slate. UNITS / probability only -- NO $.
+// SlateCards -- the /games hub body. Per sport: the predict envelope (matchups and
+// prediction) and the best-bets envelope (chip). Each sport degrades on its own to an
+// honest empty state, NEVER a fake slate. UNITS / probability only -- NO $.
 export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: PublishedGame[]; slateAsOf?: string | null }) {
   const [states, setStates] = useState<SportState[]>(
     GAME_SPORTS.map((s) => ({ sport: s, env: null, edges: {}, slate: null })),
   );
+  // The visitor's own choice lives in the URL hash (#slate-mlb), so a reload or Back keeps it.
+  const [picked, setPicked] = useState<string | null>(null);
+  useEffect(() => {
+    const read = () => setPicked(GAME_SPORTS.find((s) => window.location.hash === `#slate-${s}`) ?? null);
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
 
   useEffect(() => {
-    // Live polling: fan out the per-sport predict + best-bets fetches on an
-    // interval. Each tick uses its own AbortController so an unmount / re-tick
-    // cancels the prior in-flight requests. Failures degrade per-sport (honest
-    // empty state); a failed poll never blanks a previously-good slate.
+    // Live polling: each tick has its own AbortController, so an unmount or re-tick cancels
+    // the requests in flight. A failed poll never blanks a previously good slate.
     const SLATE_POLL_MS = 120_000;
     let cancelled = false;
     let ac = new AbortController();
@@ -71,7 +77,7 @@ export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: Pub
         api.getPredict(sport, signal).then((d) => {
           if (cancelled) return;
           const kept = isPredictEnvelope(d)
-            ? (d.predictions ?? []).filter((r) => !REVERSED_MLB_IDS.has(r.game_id)) : [];
+            ? (d.predictions ?? []).filter((r) => !mlbRowReversed(r)).map((r) => clubNames(sport, r)) : [];
           setStates((prev) =>
             prev.map((row) =>
               row.sport === sport
@@ -84,8 +90,7 @@ export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: Pub
             ),
           );
         });
-        // Best-bets envelope (per-game best-bet chip). Failures are non-fatal:
-        // clear prior decisions so unavailable data cannot imply a fresh decision.
+        // Best-bets chip. A failure clears prior decisions, so old data never looks fresh.
         api.bestbets(sport, signal).then((d) => {
           if (cancelled || signal.aborted) return;
           const env = d as BestBetsEnvelope;
@@ -100,12 +105,11 @@ export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: Pub
             ),
           );
         });
-        // Board slate (best price + book per side, from /api/board/slate).
-        // Failure is non-fatal -- cards fall back to the predict envelope's
-        // own market rows, never a fabricated price.
+        // Board slate (best price per side). On failure cards show the predict envelope's own rows.
         fetchSlate(sport as BoardSport)
-          .then((slate) => {
+          .then((raw) => {
             if (cancelled) return;
+            const slate = raw?.games ? { ...raw, games: raw.games.map((g) => clubNames(sport, g)) } : raw;
             setStates((prev) =>
               prev.map((row) => (row.sport === sport ? { ...row, slate } : row)),
             );
@@ -124,16 +128,15 @@ export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: Pub
     };
   }, []);
 
-  const totalGames = states.reduce(
-    (n, s) =>
-      n + (s.env && s.env.status === "ok" ? s.env.predictions?.length ?? 0 : 0),
-    0,
-  );
+  const totalGames = states.reduce((n, s) => n + gameCount(s), 0);
+  const withDetail = states.reduce((n, s) => n + (gameCount(s) ? s.env?.predictions ?? [] : [])
+    .filter((r) => publishedGames?.some((g) => g.sport === s.sport && g.game_id === r.game_id)).length, 0);
+  const active = picked ?? firstWithGames(states);
 
   const boardEmpty = totalGames === 0 && states.every((s) => s.env && !s.err);
   const sections = states.map((s) => (
-    <div id={`slate-${s.sport}`} key={s.sport} className="scroll-mt-28">
-      <SportSlate state={s} publishedGames={publishedGames} />
+    <div id={`slate-${s.sport}`} key={s.sport} className="scroll-mt-28" hidden={!boardEmpty && active !== null && s.sport !== active}>
+      <SportSlate state={s} publishedGames={publishedGames} slateAsOf={slateAsOf} />
     </div>
   ));
 
@@ -141,12 +144,10 @@ export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: Pub
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
         <p className="font-data text-[11px] text-faint">
-          One prediction per game, in probabilities and paper units. Before the game the model
-          trails the closing price on MLB moneyline and soccer over/under 2.5; on NBA moneyline we
-          cannot tell.
+          One prediction per game, in probabilities and paper units.
         </p>
         <span className="shrink-0 border border-border px-1.5 py-px font-data text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-          {states.every((s) => s.env || s.err) ? totalGames : "loading"} {isSnapshotMode ? "snapshot" : "live"} games
+          {states.every(isResolved) ? totalGames || "no" : "loading"} {isSnapshotMode ? "snapshot" : "live"} {totalGames === 1 ? "game" : "games"}
         </span>
       </div>
 
@@ -157,17 +158,28 @@ export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: Pub
         </p>
       )}
 
-      {/* Sport quick-nav: scrolls to the section below -- every sport stays
-          in the DOM at once (independent honest-empty states per sport), this
-          is just a fast jump-to. */}
+      {isSnapshotMode && states.every(isResolved) && withDetail < totalGames ? (
+        <p role="note" className="text-xs leading-relaxed text-muted-foreground">
+          {withDetail ? `${withDetail} of these ${totalGames} games ${withDetail === 1 ? "opens" : "open"} a full page (marked "open game")` : "None of these games opens a full page"}:
+          the public export saves the full page for only a few games per sport.
+        </p>
+      ) : null}
+
+      {/* Sport tabs: plain hash links. Every sport stays in the DOM (each has its own
+          empty state); only the chosen one is shown. */}
       {!boardEmpty && <nav aria-label="Games by sport" className="sticky top-14 z-10 flex gap-1 overflow-x-auto border-b border-border bg-background py-2">
-        {GAME_SPORTS.map((s) => (
+        {states.map((s) => (
           <a
-            key={s}
-            href={`#slate-${s}`}
-            className="min-h-[32px] shrink-0 border border-border px-3 py-1.5 font-data text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:border-primary hover:text-foreground"
+            key={s.sport}
+            href={`#slate-${s.sport}`}
+            aria-current={active === s.sport ? "true" : undefined}
+            className={cn(
+              "min-h-[32px] shrink-0 border px-3 py-1.5 font-data text-[11px] font-bold uppercase tracking-wider hover:border-primary hover:text-foreground",
+              active === s.sport ? "border-primary text-foreground" : "border-border text-muted-foreground",
+            )}
           >
-            {sportLabel(s)}
+            {sportLabel(s.sport)}
+            {isResolved(s) ? <span className="font-normal"> {s.err ? "unavailable" : gameCount(s) || "no games"}</span> : null}
           </a>
         ))}
       </nav>}
@@ -191,29 +203,32 @@ export function SlateCards({ publishedGames, slateAsOf }: { publishedGames?: Pub
 function SportSlate({
   state,
   publishedGames,
+  slateAsOf,
 }: {
   state: SportState;
   publishedGames?: PublishedGame[];
+  slateAsOf?: string | null;
 }) {
   const { sport, env, edges, slate, withheld, err } = state;
   const label = sportLabel(sport);
+  const captured = (env?.generated_at ?? slateAsOf)?.slice(0, 10);
+  const emptyLine = `There are no ${label} games in the published data${captured ? ` captured ${captured}` : ""}.`;
 
   let body: React.ReactNode;
   if (err) {
     body = <div className="p-3"><Unavailable reason={err} /></div>;
   } else if (!env) {
-    body = <p className="p-3 font-data text-xs text-faint">loading...</p>;
+    body = <p className="p-3 font-data text-xs text-faint">{isSnapshotMode ? "Loading the archived games (needs JavaScript)." : "loading..."}</p>;
   } else if (env.status !== "ok") {
     // Honest offseason / no-snapshot state -- never a fabricated slate.
+    const why = env.reason || env.note || env.honest_note;
     body = (
-      <p className="p-3 font-data text-xs text-muted-foreground">
-        {env.reason ||
-          env.note ||
-          env.honest_note ||
-          (isSnapshotMode
-            ? `no games in published snapshot (${label.toLowerCase()})`
-            : `no games available for ${label.toLowerCase()} right now (offseason / no live slate)`)}
-      </p>
+      <div className="flex flex-col gap-1 p-3 text-xs text-muted-foreground">
+        {isSnapshotMode ? <p>{emptyLine}</p> : null}
+        {why ? <p>{why}</p> : isSnapshotMode ? null : (
+          <p>{`no games available for ${label.toLowerCase()} right now (offseason / no live slate)`}</p>
+        )}
+      </div>
     );
   } else {
     const preds: PredictRecord[] = env.predictions || [];
@@ -221,7 +236,7 @@ function SportSlate({
       body = (
         <p className="p-3 font-data text-xs text-muted-foreground">
           {isSnapshotMode
-            ? `no games in published snapshot (${label.toLowerCase()})`
+            ? emptyLine
             : `no games live now (${label.toLowerCase()})`}
         </p>
       );
@@ -250,8 +265,7 @@ function SportSlate({
     }
   }
 
-  const count =
-    env && env.status === "ok" ? env.predictions?.length ?? 0 : 0;
+  const count = gameCount(state);
 
   return (
     <Panel>
@@ -259,14 +273,14 @@ function SportSlate({
         title={label}
         right={
           <>
-          <SlateAgeBar generatedAt={env?.generated_at ?? null} />
+          {env || err ? <SlateAgeBar generatedAt={env?.generated_at ?? null} /> : null}
           <span
             className={cn(
               "border px-1.5 py-px font-data text-[10px] font-bold uppercase tracking-wider",
               count > 0 ? "border-success text-up" : "border-border text-muted-foreground",
             )}
           >
-            {count} games
+            {err ? "unavailable" : !env ? "loading" : count === 0 ? "no games" : `${count} ${count === 1 ? "game" : "games"}`}
           </span>
           </>
         }
@@ -274,7 +288,8 @@ function SportSlate({
       {withheld ? (
         <p role="note" className="border-b border-border px-3 py-2 text-xs text-muted-foreground">
           {withheld} archived {label} {withheld === 1 ? "game is" : "games are"} not shown: the snapshot
-          lists {withheld === 1 ? "its" : "their"} home and away teams in reverse.
+          lists {withheld === 1 ? "its" : "their"} home and away teams in reverse, and the model&apos;s
+          probabilities were computed on that reversed order.
         </p>
       ) : null}
       {body}

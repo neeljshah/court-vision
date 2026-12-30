@@ -31,12 +31,8 @@ function fmtTs(iso: string | null): string {
   if (!iso) return EMPTY_CELL;
   const t = Date.parse(iso);
   if (Number.isNaN(t)) return EMPTY_CELL;
-  return new Date(t).toLocaleString("en-US", {
-    month: "short",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  // UTC, so the built page and every reader show the same time.
+  return `${new Date(t).toISOString().slice(0, 16).replace("T", " ")} UTC`;
 }
 
 function DetailRow({
@@ -65,17 +61,23 @@ type Props = {
 export function ExecutionDetail({ row, loading, error }: Props) {
   if (loading) {
     return (
+      <>
+      <h1 className="mb-3 font-mono text-base font-normal text-foreground">Paper fill</h1>
       <Panel title="Execution detail">
         <p className="text-sm text-muted-foreground">loading...</p>
       </Panel>
+      </>
     );
   }
 
   if (error || !row) {
     return (
+      <>
+      <h1 className="mb-3 font-mono text-base font-normal text-foreground">Paper fill</h1>
       <Panel title="Execution detail">
         <Unavailable reason={error ?? "trade not found"} />
       </Panel>
+      </>
     );
   }
 

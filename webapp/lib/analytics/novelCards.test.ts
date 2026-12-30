@@ -42,7 +42,7 @@ describe("selectNovelMeasurement", () => {
       verdict: "rest verdict",
       caveat: "rest caveat",
       panels: {
-        rest_differential: { n_games: "4793" },
+        rest_differential: { n_games: "4793", cells: [{ cell: "equal", n_games: "2639" }] },
         contrast_vs_equal_rest: [{ cell: "home +2 or more", n_games: "259", delta_vs_equal: contrast, ci95: ["0.0257", "0.1502"] }],
       },
     };
@@ -50,7 +50,8 @@ describe("selectNovelMeasurement", () => {
 
     expect(card.lead).toBe(contrast);
     expect(card.interval).toContain(String(artifact.panels.contrast_vs_equal_rest[0].ci95[0]));
-    expect(card.denominator).toBe("259 home +2 games, from 4,793 NBA games");
+    expect(card.denominator).toBe("259 games with at least two extra home rest days versus 2,639 equal-rest games");
+    expect(card.leadLabel).toBe("home win-rate difference with at least two extra rest days versus equal rest");
   });
 
   it("selects the starter-rest bucket frequencies", () => {

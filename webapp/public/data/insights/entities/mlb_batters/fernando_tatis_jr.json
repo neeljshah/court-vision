@@ -2,11 +2,11 @@
  "slug": "fernando_tatis_jr",
  "pack": "mlb_batters",
  "display_name": "Fernando Tatis Jr.",
- "one_liner": "Fernando Tatis Jr. averaged 85.9 mph off the bat across 776 rows with recorded exit velocity in 2025 -- hard contact as a baseline.",
+ "one_liner": "Fernando Tatis Jr. averaged 85.9 mph off the bat across 776 rows with recorded exit velocity in 2025.",
  "three_things": [
-  "Top-end exit velocity 106.4 mph.",
+  "90th-percentile exit velocity 106.4 mph.",
   ".367 estimated wOBA on contact.",
-  "Only 46.7% of his 2,591 pitches were in the rulebook zone; four-seam fastballs were 27.9%."
+  "46.7% of pitches with a classified location were in the rulebook zone. Four-seamers made up 27.9% of all 2,591 pitches."
  ],
  "context_note": "Descriptive only, from a single 2025 Statcast pull (>=300 pitches-faced floor). Exit-velocity figures use the 776 rows with recorded exit velocity from 2,591 pitches seen. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model -- it ignores walks and strikeouts. No swing/miss or launch-angle column in this pull, so no whiff rate or barrel profile. Not park- or opponent-adjusted; not a prediction.",
  "cited": [

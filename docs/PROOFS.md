@@ -3,7 +3,7 @@
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
 > Every prediction claim in this project is backed by a runnable, leak-free / OOS proof
-> module. This is the index: each proof maps to the claim it backs, HOW it stays leak-free,
+> module in the private tree (most do not run on a public clone; see the note above). This is the index: each proof maps to the claim it backs, HOW it stays leak-free,
 > a runtime class, and the exact command to reproduce it. The honesty truth-source for the
 > numbers is `docs/JOB_EVIDENCE_PACKET.md` -- cite that; this file points at the code that
 > generates them.
@@ -24,7 +24,8 @@ the private corpora, but they print demo numbers, not the canonical ones below (
 section 3). For those in-game rows, what reproduces is the direction: conditional sharper than static. **EXCEPTION: the NBA in-game row prints
 no-improvement on the committed fixture** (the synthetic pregame Elo in the fixture
 already anchors near the realized outcome -- a SYNTHETIC ANCHOR ARTIFACT). The canonical
-NBA in-game number (0.209 -> 0.159 Brier) is a real-corpus measurement; reproducing it
+NBA in-game number (0.209 -> 0.159 Brier; the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md)
+did not reproduce it: 0.219 -> 0.163) is a real-corpus measurement; reproducing it
 requires the full private corpus (data/domains/basketball_nba). The fixture run is
 still useful: it confirms the harness runs end-to-end and is leak-free.
 
@@ -57,7 +58,7 @@ numbers source).
 
 ## Headline results (CANONICAL NUMBERS; calibration/sharpness, never a $ edge)
 
-### Beat-the-close (PREGAME, leak-free OOS held-out 2nd half; lower = more accurate)
+### Pregame against the close (leak-free OOS held-out 2nd half; lower = closer to the result)
 Source: `vault/_Edge_Maps/_Beat_The_Close.md`. Lower Brier/RMSE wins.
 
 | Sport / market | Metric | Our model | Close | Verdict | Why |
@@ -84,6 +85,8 @@ Source: `vault/_Edge_Maps/_Ingame_Scoreboard.md`. Lower Brier = sharper.
 | Soccer 1X2 | half-time | 0.626 -> 0.502 Brier | WIN | direction reproduces on the fixture |
 | Soccer O/U-2.5 | half-time | 0.264 -> 0.176 Brier | WIN | direction reproduces on the fixture |
 | Tennis | after set 1 | 0.219 -> 0.151 Brier | WIN | direction reproduces on the fixture |
+
+The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
 
 The sharpest forecaster FUSES the pregame intelligence (ratings) AS THE PRIOR with the
 realized state -- not either alone. For MLB/Soccer/Tennis the direction reproduces on the fixture.

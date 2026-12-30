@@ -28,6 +28,7 @@ function receiptFor(answer: AskAnswer): ReceiptData {
   return {
     sourceArtifact: answer.source_artifact,
     asOf: answer.as_of && answer.as_of !== "unknown" ? answer.as_of : undefined,
+    dateKind: answer.date_kind,
     verdict: stamp.verdict,
     label: stamp.label,
   };

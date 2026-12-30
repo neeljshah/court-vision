@@ -41,9 +41,8 @@ function redirectFixture() {
   };
   for (const route of routes) writeRoute(route);
   const stub = destination => `<link rel="canonical" href="https://neeljshah.github.io/court-vision${destination}"><meta http-equiv="refresh" content="0; url=/court-vision${destination}"><a href="/court-vision${destination}">Moved</a>`;
-  writeRoute("/analytics/", stub("/"));
   writeRoute("/analytics/findings/retraction/", stub("/evidence/retractions/"));
-  const locations = routes.filter(route => !["/analytics/", "/analytics/findings/retraction/"].includes(route));
+  const locations = routes.filter(route => route !== "/analytics/findings/retraction/");
   const writeSitemap = included => writeFileSync(resolve(fixture, "sitemap.xml"), `<urlset>${included.map(route => `<url><loc>https://neeljshah.github.io/court-vision${route}</loc></url>`).join("")}</urlset>`);
   writeSitemap(locations);
   const records = Array.from({ length: 33 }, (_, index) => ({ id: `research-fixture-${index}`, href: "/analytics/research-fixture" }));
@@ -52,7 +51,7 @@ function redirectFixture() {
   return { fixture, writeRoute, stub, locations, writeSitemap };
 }
 
-test("retired redirect fixtures accept only the two mapped destinations", () => {
+test("retired redirect fixtures accept only the mapped destination", () => {
   const { fixture } = redirectFixture();
   try {
     assert.deepEqual(verifyExport(fixture, "/court-vision").failures, []);
@@ -68,7 +67,7 @@ test("retired redirect fixtures do not exempt arbitrary canonical routes from th
   } finally { rmSync(fixture, { recursive: true, force: true }); }
 });
 
-for (const [route, destination] of [["/analytics/", "/"], ["/analytics/findings/retraction/", "/evidence/retractions/"]]) {
+for (const [route, destination] of [["/analytics/findings/retraction/", "/evidence/retractions/"]]) {
   for (const problem of ["missing target", "missing sitemap target", "wrong canonical", "wrong refresh", "missing original route"]) {
     test(`retired redirect fixtures reject ${problem} for ${route}`, () => {
       const { fixture, writeRoute, stub, locations, writeSitemap } = redirectFixture();

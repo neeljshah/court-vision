@@ -104,6 +104,17 @@ export function loadUptime(rel = UPTIME_SRC): Uptime | null {
 
 export type Issues = { file: string; date: string; open: number; total: number };
 
+export const LIVE_SHADOW_DIR = "docs/evidence/forward/live_shadow";
+
+/** Newest published night of the live quote recorder (live_shadow/<D>.json), or null. */
+export function newestRecorderNight(): string | null {
+  try {
+    return readdirSync(join(REPO, LIVE_SHADOW_DIR)).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().pop()?.slice(0, 10) ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /** Newest docs/evidence/forward/issues/<D>.md and its "counts: open=N total=M" line. */
 export function loadIssues(): Issues | null {
   try {

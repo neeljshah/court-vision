@@ -1,6 +1,7 @@
 // Grounded client-side retrieval for Ask Scout's committed answer corpus.
 // It ranks corpus fields only; it never generates or alters an answer. A query
 // without a direct match gets no answer text, only the closest prepared questions.
+import type { DateKind } from "./artifactProvenance";
 import { entityForms, normalizeEntityName, resolveEntityIntent, type AtlasEntity } from "./askEntityIntent";
 import { closestQuestions, isDirect, norm, rankEntries, SPORT_TERMS, tokens } from "./askRank";
 export type AskStatus = "ok" | "no_data" | "refused";
@@ -9,7 +10,7 @@ export interface AskAnswer {
   status: AskStatus;
   answer: string;
   source_artifact: string;
-  as_of?: string; source_module_ids?: string[];
+  as_of?: string; date_kind?: DateKind; source_module_ids?: string[];
   explore_path?: string;
 }
 export interface AskEntry {

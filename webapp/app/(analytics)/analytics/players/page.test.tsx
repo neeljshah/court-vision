@@ -70,6 +70,22 @@ describe("EntitiesIndexPage", () => {
     }
   });
 
+  it("finds an NBA team by its published code as well as its name", () => {
+    render(<EntitiesIndexPage />);
+    const search = screen.getByRole("searchbox", { name: "Filter entities by name" });
+    const teams = screen.getByRole("heading", { name: "NBA teams" }).closest("section") as HTMLElement;
+    for (const value of ["GSW", "Golden State"]) {
+      fireEvent.input(search, { target: { value } });
+      expect(teams).toBeVisible();
+      expect(within(teams).getByRole("row", { name: /golden state/i })).toBeVisible();
+    }
+  });
+
+  it("keeps the sign and size of a value that rounds to zero", () => {
+    render(<EntitiesIndexPage />);
+    expect(screen.getByRole("link", { name: /^Tomas Berdych/ }).closest("tr")).toHaveTextContent("-0.0003");
+  });
+
   it("points each filtered pack at its first matching table and counts all matching rows", () => {
     render(<EntitiesIndexPage />);
     const search = screen.getByRole("searchbox", { name: "Filter entities by name" });

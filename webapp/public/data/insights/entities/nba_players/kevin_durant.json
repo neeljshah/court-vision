@@ -4,9 +4,9 @@
   "display_name": "Kevin Durant",
   "one_liner": "Kevin Durant's line reads 52.3 / 41.8 / 85.8 from the field, three, and the line while scoring 26.0 points per 36 minutes.",
   "three_things": [
-    "Rare efficiency across all three shooting zones: 52.3 percent from the field, 41.8 from three, 85.8 at the line.",
-    "The scoring rate is 26.0 points per 36 minutes over 215 games, one of the larger game counts in this set.",
-    "Playmaking is secondary at 4.6 assists per 36 minutes, in line with a score-first role."
+    "52.3 percent from the field, 41.8 from three, 85.8 at the line.",
+    "26.0 points per 36 minutes over 215 games.",
+    "4.6 assists per 36 minutes."
   ],
   "context_note": "Numbers are per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not a full career; the manifest is descriptive_only, with no adjustment for opponent, teammates, role, or shot difficulty and a career_min_minutes>=800 inclusion floor. A rate says nothing about usage or the quality of the shots taken.",
   "cited": [

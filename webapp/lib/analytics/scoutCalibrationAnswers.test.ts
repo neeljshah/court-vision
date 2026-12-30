@@ -135,7 +135,8 @@ describe("revision 2 calibration Scout answers", () => {
       expect(copy, q).toBeDefined();
       expect(copy, q).toMatchObject(bucket!);
       expect(result?.entry?.a, q).toEqual(bucket?.a);
-      expect(bucket?.a, q).toMatchObject({ status: "ok", source_artifact: path(id), as_of: "unknown" });
+      expect(bucket?.a, q).toMatchObject({ status: "ok", source_artifact: path(id),
+        as_of: id === "kernel_transfer" ? kernel.generated_at : sourceDates[id], date_kind: "snapshot" });
       for (const phrase of phrases) expect(answer(q), q).toContain(phrase);
       if (id === "calibration_over_time") {
         expect(answer(q), q).toContain("exact first and last observation dates are not published");

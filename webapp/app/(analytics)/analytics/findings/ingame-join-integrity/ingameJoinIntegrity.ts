@@ -9,6 +9,15 @@ function number(value: number): string {
   return value.toLocaleString("en-US");
 }
 
+/** The receipt's own reason for the exclusions contradicts its file counts, so the page states the counted rule; the receipt stays as published. */
+const RECEIPT_EXCLUSION_REASON = /, because mixed-game files were dropped whole,.*? exclusions applied on top\./;
+
+function correctedReading(regeneration: IngameRegenerationReceipt): string[] {
+  const wholeFiles = regeneration.segmentation.per_sport.mlb.files_quarantined;
+  return regeneration.reading.map(paragraph => paragraph.replace(RECEIPT_EXCLUSION_REASON,
+    `. The procedure kept the segment linked to the outcome when identifiable. It set aside ${number(wholeFiles)} entire MLB files with no recorded game state.`));
+}
+
 export function buildIngameJoinIntegrityFinding(
   receipt: IngameIntegrityReceipt,
   regeneration: IngameRegenerationReceipt,
@@ -50,7 +59,7 @@ export function buildIngameJoinIntegrityFinding(
       method: regeneration.method.summary,
       corpus: regeneration.method.corpus_after,
       checkerVerdict: regeneration.checker.verdict,
-      reading: regeneration.reading,
+      reading: correctedReading(regeneration),
       rows: regeneration.artifacts.map(row => ({
         artifact: resolveArtifact(row.artifact),
         population: row.n_field,

@@ -4,9 +4,9 @@
   "display_name": "Tyrese Maxey",
   "one_liner": "Tyrese Maxey scores 25.7 points per 36 minutes and shoots 88 percent from the line across 6,991.8 minutes in 185 games.",
   "three_things": [
-    "25.7 points per 36 with 6 assists -- lead-guard usage, not a spot-up role.",
+    "25.7 points per 36 minutes with 6 assists.",
     "88 percent free-throw shooting and 36.2 percent from three.",
-    "The minutes-per-game load is heavy: 6,991.8 minutes over only 185 appearances."
+    "6,991.8 minutes over 185 games."
   ],
   "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used.",
   "cited": [

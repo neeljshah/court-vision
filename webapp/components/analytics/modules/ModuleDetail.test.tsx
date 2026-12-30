@@ -27,6 +27,25 @@ describe("ModuleDetail", () => {
     expect(screen.getByText(/Historical source artifact:/)).toContainHTML("download");
     expect(screen.queryByText(/Anchor -1\.73|Effect -0\.38|Raw -1\.73/)).not.toBeInTheDocument();
   });
+  it("keeps every line-movement feed and separates a coverage gap from a measured zero", () => {
+    const movement = { ...mod, id: "micro_absorption", chart_path: "micro_absorption.png" };
+    const feed = (n: number) => ({ status: "ok", n_series_used: 5, n_move_pairs: 9, final_hour_movement_share: 0, move_by_bucket: { "0-1h": { n } } });
+    const sports = { ...Object.fromEntries(["a", "b", "c", "d", "e"].map(id => [id, feed(3)])), soccer: feed(0), kbo: { status: "insufficient_data" }, npb: { status: "insufficient_data" } };
+    render(<ModuleDetail mod={movement} out={{ sports }} subtitle="Published." insight={null} />);
+    const table = within(screen.getByTestId("published-data-figure"));
+    expect(table.getByText("All 8 feeds")).toBeVisible();
+    const rows = table.getAllByRole("row").slice(1).map(row => row.textContent);
+    expect(rows).toEqual([...["a", "b", "c", "d", "e"].map(id => `${id}ok590`), "soccerok59Unavailable (no final-hour pairs)", "kboinsufficient_data---", "npbinsufficient_data---"]);
+  });
+
+  it.each([
+    ["pitch_sequencing", { n_transitions: 512289, by_class: [{ class: "all", n_in_matrix: 489035 }] }, "512,289 transitions overall, 489,035 in the all-count matrix"],
+    ["mlb_velo_bands", { n_analyzed: 690490, n_pitches_raw: 693037 }, "690,490 pitches analyzed of 693,037 raw"],
+  ])("states the published sample size of %s", (id, artifact, text) => {
+    render(<ModuleDetail mod={{ ...mod, id }} out={artifact} subtitle="Published." insight={null} />);
+    expect(screen.getByText(text, { exact: false })).toBeInTheDocument();
+  });
+
   it("places authored guidance directly below the chart figure", () => {
     render(<ModuleDetail mod={mod} out={out} subtitle="When a lead becomes permanent." insight={{ how_to_read: "For each (sport, threshold), decided_frac_of_games is how often that gap ever became permanent and decided_clock_median is the typical clinch time; cells below the game floor are masked.", cited: [{ field: "games", value: 20, path: mod.out_path }] }} />);
     const figure = screen.getByRole("img", { name: "Blowout dynamics chart" }).closest("figure");

@@ -2,13 +2,13 @@
  "slug": "tottenham",
  "pack": "soccer",
  "display_name": "Tottenham",
- "one_liner": "Tottenham took more points on the road than at home over the last 10 (ppg_away_l10 0.9 vs ppg_home_l10 0.4) and kept no clean sheets at home at all.",
+ "one_liner": "Tottenham averaged 0.9 points per game over its prior 10 away matches and 0.4 over its prior 10 at home, with no clean sheets at home.",
  "three_things": [
-  "The home/away inversion is the anomaly: 0.4 points per game at home, 0.9 away.",
-  "clean_sheet_rate_home 0 against clean_sheet_rate_away 0.2.",
-  "Overall the window is poor -- ppg_l10 0.9, gd_l10 -0.6."
+  "0.4 points per game at home, 0.9 away.",
+  "Clean-sheet rate 0 over the prior 10 at home against 0.2 over the prior 10 away.",
+  "0.9 points per game over the last 10 and a goal difference of -0.6 per game."
  ],
- "context_note": "Descriptive trailing-10 and season rates as of the corpus end -- not a prediction and not a causal claim. Ten-match windows are small: one hot or cold stretch moves ppg_l10, gd_l10, and the clean-sheet rates substantially. Home and away splits each use their own 10 prior matches, so they can reach back further than the overall window. Nothing here adjusts for roster, injuries, competition, or fixture strength.",
+ "context_note": "Descriptive trailing-10 and season rates as of the corpus end -- not a prediction and not a causal claim. Ten-match windows are small: one hot or cold stretch moves points per game, goal difference and the clean-sheet rates substantially. Home and away splits each use their own 10 prior matches, so they can reach back further than the overall window. Nothing here adjusts for roster, injuries, competition, or fixture strength.",
  "cited": [
   {
    "path": "webapp/public/data/showcase/atlas_soccer_manifest.json",

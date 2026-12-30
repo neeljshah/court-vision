@@ -97,7 +97,7 @@ test("crawl tallies by family, ranks offenders by severity and counts external h
 
 test("readRedirects parses the exact and prefix maps out of lib/redirects.ts", () => {
   const { stubs, prefixStubs } = readRedirects();
-  assert.equal(stubs["/analytics/"], "/");
+  assert.equal(stubs["/today/"], "/desk/");
   assert.equal(stubs["/evidence/retraction-story/"], "/evidence/retractions/");
   assert.ok(prefixStubs.some((r) => r.from === "/paper/" && r.to === "/paper-trading/"));
 });

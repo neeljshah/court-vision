@@ -10,6 +10,9 @@
 
 import Link from "next/link";
 import { SlateCards } from "./SlateCards";
+import { GAME_SPORTS, sportLabel } from "./card-utils";
+import { CardLegend } from "@/components/games_depth/CardLegend";
+import { SportVerdicts } from "@/components/games_depth/SportVerdicts";
 import { HONEST_DISCLAIMER } from "@/lib/api";
 import { isSnapshotMode } from "@/lib/fetchHonest";
 import { readManifest } from "@/lib/manifest.server";
@@ -56,9 +59,13 @@ export default async function GamesPage() {
       {captured ? (
         <p role="note" className="border border-stale/50 bg-card px-3 py-2 text-sm leading-relaxed text-muted-foreground">
           Archived snapshot. This board was captured on {captured} and is not updated. The games are
-          over. It shows how the forecast pages look; it is not a set of current picks.
+          over. It shows how the forecast pages look; it is not a set of current picks. Paper only: no
+          order was placed on any of them.
         </p>
       ) : null}
+
+      <SportVerdicts sports={GAME_SPORTS.map((s) => ({ sport: s, label: sportLabel(s) }))} />
+      {captured ? <CardLegend /> : null}
 
       <SlateCards publishedGames={publishedGames} slateAsOf={manifest?.generated_at ?? null} />
 

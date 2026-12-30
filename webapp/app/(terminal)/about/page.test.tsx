@@ -72,7 +72,7 @@ describe("About page", () => {
     expect(screen.getByRole("link", { name: "football tracking page" })).toHaveAttribute("href", expect.stringMatching(/\/soccer-tracking\/$/));
     expect(screen.getByRole("link", { name: "tracking plan by sport" })).toHaveAttribute("href", expect.stringMatching(/\/tracking\/$/));
     const text = container.querySelector("#tracking")!.closest("section")!.textContent ?? "";
-    expect(text).toMatch(/position accuracy in metres has not been scored/);
+    expect(text).toMatch(/the error of a player's position is not measured yet/);
     expect(text).not.toMatch(/\d/);
   });
 });

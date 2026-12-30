@@ -1,8 +1,9 @@
-"""Tests for the leak-free walk-forward harness. stdlib only; standalone or pytest."""
+"""Tests for the leak-free walk-forward harness.
+
+Run from the repository root: python -m pytest scripts/platformkit/eval_gate/test_walkforward.py -q
+"""
 from __future__ import annotations
-import os as _os, sys as _sys  # noqa: E402
-_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))  # blueprint uses bare sibling imports; make them work under "python -m pytest" from the repo root too
-from walkforward import LeakError, walk_forward, assert_vintage, redact_test_view
+from scripts.platformkit.eval_gate.walkforward import LeakError, walk_forward, assert_vintage, redact_test_view
 
 
 def _s(game_id, ts, home, away, **kw):
@@ -103,7 +104,7 @@ def test_select_inside_flag_recorded():
 
 
 def test_s40b_rt18_new_settled_column_is_not_handed_to_the_predictor():
-    """RT-18: the deny-list let ANY new settled column through. Measured before the fix:
+    """The deny-list let ANY new settled column through. Measured before the fix:
     a state carrying `final_margin` let an oracle score Brier 0.0000 with no LeakError."""
     states = [_s(f"g{i}", f"2024-02-{10+i:02d}T19:00:00", f"H{i}", f"V{i}",
                  final_margin=10.0) for i in range(4)]

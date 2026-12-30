@@ -5,8 +5,8 @@
   "one_liner": "Jalen Green scores 23 points per 36 minutes on 42.3 percent shooting.",
   "three_things": [
     "23 points per 36 on 42.3 percent from the field and 34 percent from three.",
-    "The line is generated from difficulty, not from easy looks -- but nothing here measures shot quality.",
-    "Free-throw accuracy of 80.1 percent is the steadiest number in the profile."
+    "Nothing here measures shot quality or difficulty.",
+    "80.1 percent on free throws."
   ],
   "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used. Shot difficulty is not measured anywhere in this manifest.",
   "cited": [

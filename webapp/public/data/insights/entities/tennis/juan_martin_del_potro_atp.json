@@ -2,9 +2,9 @@
  "slug": "juan_martin_del_potro_atp",
  "pack": "tennis",
  "display_name": "Juan Martin del Potro (ATP)",
- "one_liner": "Hard court is clearly del Potro's surface: a career win rate of 0.754, ahead of clay by a clay-minus-hard gap of -0.1254.",
+ "one_liner": "Juan Martin del Potro won 0.754 of his career hard-court matches, with a clay-minus-hard gap of -0.1254.",
  "three_things": [
-  "The strength is hard court: a career win rate of 0.754 vs 0.6286 on clay.",
+  "A career win rate of 0.754 on hard courts against 0.6286 on clay.",
   "One of the larger hard-over-clay gaps in this set (career clay minus hard -0.1254).",
   "Grass career win rate is below the 30-match floor and shows n/a -- the card is partial (4 of 10 metrics)."
  ],

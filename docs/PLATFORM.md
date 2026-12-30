@@ -2,13 +2,13 @@
 
 > **Repository layout note.** This page describes the full private tree. The engine, adapters, API, most operational scripts, fixtures, packaging files and corpora it names (`src/`, `api/`, most of `domains/`, `scripts/` and `tests/`, `data/`) are not in the public repository, so most commands here do not run on a public clone; reviewers can request read access. What does run is listed in [REPRODUCE.md](../REPRODUCE.md).
 
-> **Status (2026-06-15): SHIPPED -- four sport adapters built.** NBA, MLB, Soccer, and Tennis predictors are built and validated against real corpora. The product is one converged, calibrated prediction platform: a single win-prob per sport anchors a coherent pregame surface plus an in-game repricer, exposed through `domains/<sport>/predictor.py` and the unified `scripts/platformkit/predict_matchup.py` CLI. For the full product narrative read **[docs/PREDICTOR_PLATFORM.md](PREDICTOR_PLATFORM.md)**; for the honest, adversarially-audited numbers read **[docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)** (the single truth source).
+> **Status (2026-06-15): SHIPPED -- four sport adapters built.** NBA, MLB, Soccer, and Tennis predictors are built and scored against real corpora (pregame they match or trail the close). The product is one converged, calibrated prediction platform: a single win-prob per sport anchors a coherent pregame surface plus an in-game repricer, exposed through `domains/<sport>/predictor.py` and the unified `scripts/platformkit/predict_matchup.py` CLI. For the full product narrative read **[docs/PREDICTOR_PLATFORM.md](PREDICTOR_PLATFORM.md)**; for the honest, adversarially-audited numbers read **[docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)** (the single truth source).
 
 ---
 
 ## The Thesis
 
-The NBA system took months of work to reach production quality (the whole repository, all sports included, held 5,504 commits at the 2026-09-07 audit). A naive port to a second sport would cost another several months each -- because the machinery would be rebuilt from scratch every time.
+The NBA system took months of work to build (the whole repository, all sports included, held 5,504 commits at the 2026-09-07 audit). A naive port to a second sport would cost another several months each -- because the machinery would be rebuilt from scratch every time.
 
 The insight is that the hard, compounding work is sport-agnostic:
 
@@ -21,7 +21,7 @@ The insight is that the hard, compounding work is sport-agnostic:
 
 None of that belongs to basketball. It belongs to the infrastructure layer. The sport-specific pieces -- data connectors, event taxonomy, stat definitions, market structures -- are thin adapters that consume the infrastructure.
 
-**Adding a sport requires writing mostly the adapter.** The validated machinery compounds across sports without being rebuilt. This thesis is now PROVEN: four sports share one kernel and one prediction surface.
+**Adding a sport requires writing mostly the adapter.** The shared machinery is meant to be reused across sports without being rebuilt. What is built: four sport adapters run on one shared contract and one prediction surface, and `kernel/` holds the configuration schemas, the conformance and golden-set kit and the proof metrics. What is a placeholder: the other `kernel/` packages (`loop`, `sim_framework`, `calibration`, `decision`, `brain` and the rest) are one-line stubs, and most of the machinery they are reserved for still runs from private modules.
 
 ---
 
@@ -179,14 +179,14 @@ Two AST-only guards keep the seams honest at the import layer (`scripts/platform
 
 ## Current State: Four Sport Adapters and Their Leak-Free Proof Modules
 
-Four domain adapters are built and validated against real corpora -- `basketball_nba`, `mlb`, `soccer`, `tennis` -- each importing the shared machinery. The platform now ships:
+Four domain adapters are built and scored against real corpora (pregame they match or trail the close) -- `basketball_nba`, `mlb`, `soccer`, `tennis` -- each importing the shared machinery. The platform now ships:
 
 - A pregame surface per sport (`cohesive_read` -> `predict` / `to_jd`)
 - An in-game repricer per sport (`live_read` -> `predict_live`)
 - The unified CLI `scripts/platformkit/predict_matchup.py` (`cv-matchup`)
 - Leak-free / OOS proof modules, including fixture-backed scoreboards (private tree; recorded outputs are in [PROOFS.md](PROOFS.md))
 
-The kernel is being isolated into `kernel/` so a new adapter imports it cleanly; much of the validated machinery already lives sport-blind.
+The kernel is being isolated into `kernel/` so a new adapter imports it cleanly; much of the shared machinery is already sport-blind.
 
 ### Run it
 
@@ -230,6 +230,8 @@ on the fixture, not the numbers below).
 | MLB (after inning 3/5/7) | 0.241 -> 0.126 | direction reproduces on the fixture |
 | Soccer 1X2 (half-time) | 0.626 -> 0.502 ; O/U-2.5 0.264 -> 0.176 | direction reproduces on the fixture |
 | Tennis (after set 1) | 0.219 -> 0.151 | direction reproduces on the fixture |
+
+The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
 
 **The thesis:** pregame matches the devigged close on NBA moneyline at an underpowered n and trails it
 by small, interval-resolved margins on MLB moneyline and soccer O/U 2.5; totals and ATP also trail,
@@ -363,7 +365,7 @@ Additional sports each add an adapter without touching the kernel. Kernel improv
 
 ## Origin / NBA Computer-Vision Lineage
 
-CourtVision began as an NBA broadcast-video computer-vision pipeline (YOLOv8 detection -> SIFT homography -> Kalman+Hungarian tracking -> OSNet re-ID -> EasyOCR -> event detection) that turns broadcast footage into court coordinates at roughly $0.10/game. That pipeline is real engineering history and remains the NBA adapter's data substrate, but it is **not** the product, and **no CV edge is claimed** -- the spatial-feature SHAP contribution to today's prediction surface is ~0. The product is the four-sport calibrated predictor described above.
+CourtVision began as an NBA broadcast-video computer-vision pipeline (YOLOv8 detection -> SIFT homography -> Kalman+Hungarian tracking -> OSNet re-ID -> EasyOCR -> event detection) that turned broadcast footage into estimated court coordinates (paused since 2026-09-17; its audit accepted no game as coordinate-quality evidence). That pipeline is real engineering history, but it is **not** the product, and **no CV edge is claimed** -- the spatial-feature SHAP contribution to today's prediction surface is ~0. The product is the four-sport calibrated predictor described above.
 
 ---
 

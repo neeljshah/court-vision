@@ -2,10 +2,10 @@
  "slug": "holger_rune_atp",
  "pack": "tennis",
  "display_name": "Holger Rune (ATP)",
- "one_liner": "Holger Rune's career clay-minus-hard gap is essentially zero (-0.0058), but recent form shows a clear clay tilt at 0.0881.",
+ "one_liner": "Holger Rune's career clay-minus-hard gap is -0.0058; in the recent window it is 0.0881.",
  "three_things": [
-  "Career hard 0.6322 and clay 0.6264 -- indistinguishable.",
-  "Recent clay is 0.7091 against 0.621 on hard, a real separation.",
+  "Career hard 0.6322 and clay 0.6264.",
+  "Recent clay is 0.7091 against 0.621 on hard.",
   "Both grass win rates are n/a: the sample never reaches the floor."
  ],
  "context_note": "Descriptive career and recent-form surface win rates as of the corpus end -- not a prediction and not a causal claim. Per-surface floors apply (n>=30 career for a surface win rate, n>=25 each side for the clay-minus-hard gap, n>=15 for grass adaptation), evaluated independently for career and recent form; a metric below its floor shows n/a and is never fabricated. Nothing here adjusts for era, opponent quality, draw, or injury.",

@@ -9,13 +9,13 @@ import { Panel, PanelHead, Num } from "@/components/ui/terminal";
 import { ReceiptChip } from "@/components/showcase/ReceiptChip";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo/meta";
-import { GateStatus, GateStatusLegend, VerdictLabel, gateStatusesIn, isGateStatus, isPacketVerdict } from "@/components/evidence";
+import { GateStatus, GateStatusLegend, VERDICT_MEANING, VerdictLabel, gateStatusesIn, isGateStatus, isPacketVerdict } from "@/components/evidence";
 
 export const metadata: Metadata = pageMeta("/graveyard/", {
-  title: "Graveyard",
+  title: "Rejected ideas",
   description:
-    "None of the 60 candidate signal classes has shipped. Kept here: nulls, " +
-    "REJECT verdicts, and mechanisms that did not survive replication.",
+    "Ideas I tested, counted by result, with the ones that failed. " +
+    "None of the 60 candidate signal classes has shipped.",
 });
 
 type HonestySport = {
@@ -56,7 +56,7 @@ const SPORT_NAME: Record<string, string> = { nba: "NBA", basketball_nba: "NBA", 
 const sportName = (k: string) => SPORT_NAME[k] ?? k;
 const PACKET_URL = "https://github.com/neeljshah/court-vision/blob/master/docs/JOB_EVIDENCE_PACKET.md";
 const GRAVEYARD_LEAD =
-  "Every idea we tested is kept here, including the ones that failed. A 'confirmed' hypothesis held up in its own test; that is not the same as shipping, and none of the 60 candidate signal classes has shipped (verdicts only: per-signal statistics were not archived, so the family-wide test cannot be computed).";
+  "Every idea I tested is kept here, including the ones that failed. A 'confirmed' hypothesis held up in its own test; that is not the same as shipping, and none of the 60 candidate signal classes has shipped (verdicts only: per-signal statistics were not archived, so the family-wide test cannot be computed).";
 
 type Survival = { n: number; n_testable: number; n_confirmed: number; survival_rate: number };
 /** nba and basketball_nba are the same sport under two ledger keys: one row, counts summed. */
@@ -91,6 +91,15 @@ const REASON_NAME: Record<string, string> = {
   planted_null: "planted-null control",
 };
 
+/** Plain meaning of the log's own words (INSUFFICIENT: the packet's game count rule is about another table). */
+const OTHER_WORD: Record<string, string> = {
+  "NOT-REPLICATED": "Held on one data set but not on a second one.",
+  DEFER: "Could not be built with the data I had, so there is no decision.",
+  TIER3_BLOCKED: "Could not be run: the data it needs was missing.",
+  INSUFFICIENT: "Too little data to decide.",
+};
+const count = (v?: number | null) => (v == null ? "an unknown number of" : v.toLocaleString("en-US"));
+
 function Bar({ share }: { share: number }) {
   return (
     <div className="h-1.5 w-full bg-surface-2">
@@ -116,23 +125,29 @@ export default function GraveyardPage() {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
       <header>
-        <p className="microlabel">honesty / graveyard</p>
+        <p className="microlabel">evidence / rejected ideas</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-          The graveyard
+          Rejected ideas (the graveyard)
         </h1>
         <p className="mt-1 font-data text-[11px] text-faint" data-role="asof">as of {asOf ?? "not dated in the staged artifacts"}</p>
+        <p className="mt-2 text-base leading-relaxed text-foreground" data-role="what">
+          An idea here is something that might improve a forecast, such as rest days or recent form. In the
+          test log one row is one test result, and an idea tested again gets a new row:{" "}
+          {count(rejects?.full_history_row_count)} rows, of which {count(rejects?.reject_row_count)} rejected the idea or put it aside.{" "}
+          {count(rejects?.latest_per_signal_graveyard_count)} ideas stand rejected on their latest test.
+        </p>
         <p className="mt-2 text-sm leading-relaxed text-foreground" data-role="lead">
           {GRAVEYARD_LEAD}{" "}
           <a href={PACKET_URL} className="underline">Source: evidence packet, section 4 (corrected 2026-09-03)</a>.
         </p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          {honesty?.headline ??
-            "Every killed signal is recorded here at the same size as anything shipped. A REJECT or NULL is honest market-efficiency evidence, not a failure."}
+          Why keep a rejected idea? So that I do not test it again as if it were new, and so that you can
+          see how many tries stand behind anything that passed.
         </p>
       </header>
 
       <Panel>
-        <PanelHead title="nulls by sport (validation ledgers)" asOf={honesty?.generated_at ?? null} right={<ReceiptChip {...honestyChip} />} />
+        <PanelHead title="ideas tested, by sport and result" asOf={honesty?.generated_at ?? null} right={<ReceiptChip {...honestyChip} />} />
         <div role="region" aria-label="Nulls by sport" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <table className="w-full border-collapse text-sm">
             <thead>
@@ -165,42 +180,42 @@ export default function GraveyardPage() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Panel>
-          <PanelHead title="reject ledger" right={<ReceiptChip {...rejectChip} />} />
+          <PanelHead title="the test log" right={<ReceiptChip {...rejectChip} />} />
           <div className="p-3 text-sm">
             <div className="flex items-baseline gap-2">
               <span className="text-lg font-semibold text-foreground"><Num>{rejects?.reject_row_count ?? "--"}</Num></span>
-              <span className="text-muted-foreground">reject or defer rows</span>
+              <span className="text-muted-foreground">rows that rejected an idea or put it aside</span>
             </div>
             <div className="mt-1 font-data text-[11px] text-faint">
-              <Num>{rejects?.full_history_row_count ?? "--"}</Num> total verdict rows across all reruns -- <Num>{rejects?.latest_per_signal_graveyard_count ?? "--"}</Num> distinct (sport, signal) currently on a REJECT-family verdict
+              <Num>{rejects?.full_history_row_count ?? "--"}</Num> rows in all, repeats included; <Num>{rejects?.latest_per_signal_graveyard_count ?? "--"}</Num> ideas (counted per sport) stand rejected on their latest test
             </div>
-            {rejects?.history_vs_latest_disclosure && (
-              <p className="mt-2 text-[11px] leading-relaxed text-faint">{rejects.history_vs_latest_disclosure}</p>
-            )}
+            <p className="mt-2 text-[11px] leading-relaxed text-faint">
+              The two counts differ because the same idea was tested many times, and because the latest result of some ideas is no longer a rejection.
+            </p>
           </div>
         </Panel>
         <Panel>
-          <PanelHead title="mechanism survival (testable hypotheses)" right={<ReceiptChip {...survivalChip} />} />
+          <PanelHead title="ideas that held up in their own test" right={<ReceiptChip {...survivalChip} />} />
           <div className="p-3 text-sm">
             <div className="flex items-baseline gap-2">
               <span className="text-lg font-semibold text-foreground">
                 {survival?.overall ? `${(survival.overall.survival_rate * 100).toFixed(1)}%` : "--"}
               </span>
-              <span className="text-muted-foreground">survived (confirmed / testable)</span>
+              <span className="text-muted-foreground">of the ideas that could be tested</span>
             </div>
             <div className="mt-1 font-data text-[11px] text-faint">
-              <Num>{survival?.overall?.n_confirmed ?? "--"}</Num> confirmed of <Num>{survival?.overall?.n_testable ?? "--"}</Num> testable, <Num>{survival?.overall?.n ?? "--"}</Num> total hypotheses
+              <Num>{survival?.overall?.n_confirmed ?? "--"}</Num> held up of <Num>{survival?.overall?.n_testable ?? "--"}</Num> that could be tested; <Num>{survival?.overall?.n ?? "--"}</Num> written down in all
             </div>
             <p className="mt-2 text-[11px] leading-relaxed text-faint">
               The research loop page counts one more, because it still files one ARTIFACT_CONFIRMED row as confirmed; that verdict means the pattern was shown to be an artifact.
             </p>
-            {survival?.note && <p className="mt-2 text-[11px] leading-relaxed text-faint">{survival.note}</p>}
+            <p className="mt-2 text-[11px] leading-relaxed text-faint">Repeat runs of one idea each count. Holding up in one test is not the same as being used in a forecast.</p>
           </div>
         </Panel>
       </div>
 
       <Panel>
-        <PanelHead title="verdicts and gate statuses by type (full history)" />
+        <PanelHead title="every result in the test log, by type" />
         <div role="region" aria-label="Verdicts and gate statuses by type" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <table className="w-full border-collapse text-sm" data-testid="ledger-by-type">
             <caption className="sr-only">Verdicts and gate statuses by type, full history</caption>
@@ -218,8 +233,10 @@ export default function GraveyardPage() {
                       <span data-role="ship-gloss" className="ml-2 font-sans font-normal text-muted-foreground">
                         ({count} = SHIP rows the per-signal ledger gate logged across all reruns; none of the 60 candidate classes shipped)
                       </span>)}</>
-                      : isPacketVerdict(verdict) ? <VerdictLabel verdict={verdict} qualifier={false} />
-                      : verdict}
+                      : <>
+                          {isPacketVerdict(verdict) ? <VerdictLabel verdict={verdict} qualifier={false} /> : verdict}
+                          <span className="ml-2 font-sans font-normal text-muted-foreground">{OTHER_WORD[verdict] ?? (isPacketVerdict(verdict) ? VERDICT_MEANING[verdict] : "")}</span>
+                        </>}
                   </td>
                   <td className="px-3 py-1.5 text-right"><Num>{count}</Num></td>
                 </tr>
@@ -233,12 +250,12 @@ export default function GraveyardPage() {
       </Panel>
 
       <Panel>
-        <PanelHead title="reject reason categories" />
+        <PanelHead title="which check rejected the idea" />
         <div className="flex flex-col gap-2 p-3">
           <p className="text-[11px] leading-relaxed text-faint">Each label names the check or sweep that recorded the rejection.</p>
           {reasonRows.map(([reason, count]) => (
-            <div key={reason} className="grid grid-cols-[11rem_1fr_3rem] items-center gap-3 text-sm">
-              <span className="truncate font-data text-[11px] text-muted-foreground" title={reason}>{REASON_NAME[reason] ?? reason}</span>
+            <div key={reason} className="grid grid-cols-[8rem_1fr_3rem] sm:grid-cols-[11rem_1fr_3rem] items-center gap-3 text-sm">
+              <span className="font-data text-[11px] text-muted-foreground" title={reason}>{REASON_NAME[reason] ?? reason}</span>
               <Bar share={count / reasonMax} />
               <span className="text-right"><Num>{count}</Num></span>
             </div>
@@ -248,13 +265,13 @@ export default function GraveyardPage() {
 
       {survival?.by_sport && (
         <Panel>
-          <PanelHead title="survival rate by sport" />
+          <PanelHead title="share that held up, by sport" />
           <div role="region" aria-label="Survival rate by sport" tabIndex={0} className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-border text-left">
                   <Th label="Sport" raw="sport" right={false} />
-                  <Th label="Hypotheses" raw="n" />
+                  <Th label="Ideas" raw="n" />
                   <Th label="Could be tested" raw="n_testable" />
                   <Th label="Held up in its own test" raw="n_confirmed" />
                   <Th label="Share that held up" raw="survival_rate" />

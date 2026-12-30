@@ -1,11 +1,10 @@
 ## Change
 
-<!-- What does this PR do? One paragraph. -->
+<!-- What does this PR do, and why? One paragraph. -->
 
-## Motivation
+## Checks
 
-<!-- Why is this change needed? Link to issue or explain the context. -->
-
-## Tests
-
-- [ ] Per-file unit tests pass (`python -m pytest tests/path/to/test_file.py -q`)
+- [ ] What I ran or read to check it, the result, and anything skipped (code: the covering test file, one at a time)
+- [ ] Every number added or changed points to a file in this repository
+- [ ] No betting-edge, ROI or profit wording
+- [ ] No private material or credentials

@@ -108,19 +108,19 @@ export function sportLabel(s: string): string {
 }
 
 /**
- * Match a predict-envelope record to its /api/board/slate row by team pair.
- * The two services can use different game_id schemes, so team names are the
- * only reliable join key. No match -> null (honest: never fabricate a price).
+ * Match a predict-envelope record to its /api/board/slate row: the same game_id first (two
+ * games of one series share a team pair), else the team pair, because the two services can
+ * use different game_id schemes. No match -> null (honest: never fabricate a price).
  * ponytail: best-effort string match, not a canonical team-id join; upgrade
  * if the two services ever disagree on team-name spelling.
  */
 export function matchSlateGame(
   slate: Slate | null | undefined,
-  rec: Pick<PredictRecord, "home" | "away">,
+  rec: Pick<PredictRecord, "home" | "away"> & { game_id?: string },
 ): SlateGame | null {
   if (!slate?.games?.length) return null;
   const key = (away: string, home: string) =>
     `${away.trim().toUpperCase()}|${home.trim().toUpperCase()}`;
   const want = key(rec.away, rec.home);
-  return slate.games.find((g) => key(g.away, g.home) === want) ?? null;
+  return slate.games.find((g) => g.game_id === rec.game_id) ?? slate.games.find((g) => key(g.away, g.home) === want) ?? null;
 }

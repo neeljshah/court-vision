@@ -20,7 +20,7 @@ All figures in this opening are from the audited
 |---|---:|---|
 | NBA player props | PTS MAE 4.83; REB 1.92; AST 1.39; FG3M 0.89 | Production-model chronological holdout: 20,354 player-game rows, scored through the production inference path. |
 | Win probability | 0.709 accuracy; 0.193 Brier | Three-fold walk-forward measurement. |
-| In-game conditioning | NBA Brier 0.209 to 0.159; MLB 0.241 to 0.126 | Real-corpus out-of-sample conditioning result. It measures forecast quality, not a tradable advantage. |
+| In-game conditioning | NBA Brier 0.209 to 0.159; MLB 0.241 to 0.126 | Real-corpus out-of-sample conditioning result; the first published values did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128. It measures forecast quality, not a tradable advantage. |
 | Pregame market comparison | Trails the devigged close on MLB moneyline (+0.0039 Brier, 95% CI [+0.0028, +0.0051]) and soccer O/U 2.5 (+0.0076, [+0.0059, +0.0092]) and is indistinguishable from it on NBA moneyline at an underpowered n=372 (corrected 2026-10-06 from DM_RECOMPUTE_2026-09-24) | Team-strength markets across six independent corpora; the documented outcome is market efficiency. |
 
 ## Credible rigor: the result includes the rejects
@@ -33,9 +33,7 @@ All figures in this opening are from the audited
 
 ## Demos
 
-[Demo evidence](evidence/demo/) is the stable entry point for rendered clips. Rendering is in
-progress; the index is intentionally ready for additional clips as they land and records what is
-currently available.
+[Football tracking](FOOTBALL_TRACKING.md) shows the pitch drawings, the checks and their limits.
 
 ## Evidence navigation
 
@@ -94,7 +92,8 @@ the operator, not the visitor. Same artifacts, same honesty rails, denser presen
 
 The proof harness is the first thing to run: `check_all.py` runs each analytics module's `--check`
 self-verification on a bare clone -- **97 PASS, 0 FAIL, 14 without a check** in the
-[committed report](../scripts/platformkit/analytics_showcase/out/check_all_report.json), committed artifacts only, no private data.
+[committed report](../scripts/platformkit/analytics_showcase/out/check_all_report.json) of 2026-10-20, committed artifacts only, no private data.
+The 97 are the files that contain a `--check` flag; one of them, `_clone_safe.py`, is a shared helper that only mentions it.
 
 The private distribution also ships a working **MCP server** — clone it, connect it to Claude Code
 or Claude Desktop, and ask in plain English: scouting reports, comparables,
@@ -351,6 +350,8 @@ Source: a live `scripts.platformkit.ingame_scoreboard` run against the real tick
 | Soccer | 1X2 0.626 -> 0.502; O/U 0.264 -> 0.176  | half-time                           |
 | Tennis | 0.219 -> 0.151                          | after set 1 (leak-free leader)      |
 
+The NBA and MLB values above are the first published ones; they did not reproduce in the [stricter re-run](evidence/harness/S261_ingame_headline_rederive_v2_attempt2_2026-09-04.md): NBA 0.219 -> 0.163, MLB 0.249 -> 0.128.
+
 **Reading it.** Pregame is indistinguishable from the devigged close on NBA moneyline (underpowered, n=372) and TRAILS it on MLB moneyline and soccer O/U 2.5 (2026-09-24 recompute), and is also BEHIND on
 totals / ATP by freshness data the market sees and we cannot -- a data-bound gap, not a model
 defect. The sharpest forecaster FUSES the pregame intelligence prior with the realized state. We
@@ -457,7 +458,7 @@ beating the close / a CV predictive moat (CV SHAP ~ 0 in production today).
 
 The platform grew out of **CourtVision**, an NBA broadcast-video CV pipeline (YOLOv8n detection ->
 SIFT homography -> Kalman + Hungarian tracking -> OSNet re-ID -> EasyOCR -> EventDetector) that
-turns a raw broadcast into court-coordinate data at ~$0.10-0.13 / full game on one consumer GPU (an earlier estimate, not re-measured).
+turns a raw broadcast into court-coordinate data on one consumer GPU, at an estimated ~$0.48 per game in compute (about 6 hours at $0.08 an hour; not re-measured; [CV_TRACKING](CV_TRACKING.md)).
 It is where the validation machinery came from -- but it is lineage, not the product: the
 CV-derived features carry ~0 measured predictive value today (SHAP ~ 0), and are not sold as an
 edge. Full audited account: [docs/JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md) section 2;

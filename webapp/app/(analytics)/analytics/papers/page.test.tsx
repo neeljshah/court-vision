@@ -1,3 +1,4 @@
+import { PAPER_OPENINGS } from "@/components/analytics/papers/paperOpenings";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import PapersIndex from "@/components/analytics/papers/PapersIndex";
@@ -27,7 +28,9 @@ describe("PapersIndexPage", () => {
     expect(card.textContent).toContain(paper!.date);
     expect(card.textContent).toContain(SPORT_LABELS[paper!.sport]);
     expect(card.textContent).toContain(`${paper!.evidence.length} artifacts`);
-    expect(card.textContent).toContain(paper!.abstract.slice(0, 60));
+    expect(card.textContent).toContain(PAPER_OPENINGS[paper!.slug].found);
+    expect(document.querySelectorAll(".paper-card-abstract")).toHaveLength(loadPapers().length);
+    for (const line of document.querySelectorAll(".paper-card-abstract")) expect(line.textContent).not.toMatch(/\.\.\.$/);
   });
 
   it("narrows the list with a keyword select and restores it", () => {

@@ -27,7 +27,7 @@ Cite it; this repo does not restate retracted figures outside of it and
 | **[JOB_EVIDENCE_PACKET.md](JOB_EVIDENCE_PACKET.md)** | **TRUTH-SOURCE.** Every claim's proof artifact, adversarially audited, plus the explicit do-not-claim / retraction list. Read this first. |
 | **[PREDICTOR_PLATFORM.md](PREDICTOR_PLATFORM.md)** | The product, in full: the thesis, the two scorecards (beat-the-close + in-game), the kernel/adapter architecture, why the rigor is the sell. |
 | **[PREDICTOR_QUICKSTART.md](PREDICTOR_QUICKSTART.md)** | Run a calibrated prediction in minutes: slim install, one matchup (pregame + in-game), reproduce the scoreboards on committed fixtures. |
-| **[PRODUCT_ONE_PAGER.md](PRODUCT_ONE_PAGER.md)** | The one-page pitch: what it predicts, how good vs the market, why trust it, run-it-in-60-seconds. |
+| **[PRODUCT_ONE_PAGER.md](PRODUCT_ONE_PAGER.md)** | The one-page pitch: what it predicts, how good vs the market, why trust it, how to run it. |
 | **[PROOFS.md](PROOFS.md)** | The provability index: every prediction claim mapped to its runnable, leak-free / OOS proof module + the exact reproduce command. |
 | **[KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)** | Explicit validation gaps, unvalidated claims, and the retraction context. |
 
@@ -101,7 +101,7 @@ kernel rewrite.
 
 ## Tracking: current football work and the earlier basketball pipeline
 
-Current tracking work is the football broadcast sample (first two rows of the table).
+Current tracking work is the football broadcast sample (first two rows of the table) and a new basketball pipeline in development ([tracking plan by sport](https://neeljshah.github.io/court-vision/tracking/)).
 
 The platform grew out of **CourtVision**, an earlier NBA broadcast-video computer-vision
 pipeline, paused since 2026-09-17. This is real, substantial engineering and the origin of the validation
@@ -112,8 +112,8 @@ docs below document that CV pipeline as engineering evidence:
 
 | Document | Description |
 |----------|-------------|
-| [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md) | Football broadcast tracking work sample: how it works, spot checks, limits (2026-12-14). |
-| [FOOTBALL_TRACKING_QA.md](FOOTBALL_TRACKING_QA.md) | Football tracking questions and answers: checks, failures, what carries to a new match (2026-12-14). |
+| [FOOTBALL_TRACKING.md](FOOTBALL_TRACKING.md) | Football broadcast tracking work sample: how it works, spot checks, limits (2026-12-24). |
+| [FOOTBALL_TRACKING_QA.md](FOOTBALL_TRACKING_QA.md) | Football tracking questions and answers: checks, failures, what carries to a new match (2026-12-24). |
 | [CV_TRACKING.md](CV_TRACKING.md) | The CV pipeline: YOLOv8n -> SIFT homography -> Kalman + Hungarian -> OSNet re-ID. |
 | [architecture/cv-pipeline.md](architecture/cv-pipeline.md) | Full CV layer design. |
 | [ML_MODELS.md](ML_MODELS.md) | The NBA prop / win-prob model stack. |

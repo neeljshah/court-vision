@@ -53,7 +53,7 @@ describe("CompareExperience controls", () => {
     expect(screen.getByText("0.750")).toBeInTheDocument();
     expect(screen.getByText("No published comparable profiles for this profile.")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Percentile ladder" })).toBeInTheDocument();
-    expect(screen.getByText("1 measurements recorded for both profiles")).toBeInTheDocument();
+    expect(screen.getByText("1 measurement with published ranks for both profiles")).toBeInTheDocument();
     expect(screen.getByText(/Higher means a higher raw measured value, never better/)).toBeInTheDocument();
     await waitFor(() => expect(window.location.search).toContain("pack=nba_players"));
     expect(window.location.search).toContain("a=alpha");
@@ -130,6 +130,17 @@ describe("CompareExperience controls", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "Baseball" })).toHaveAttribute("aria-pressed", "true"));
     expect(screen.getByRole("combobox", { name: "Pack" })).toHaveValue("mlb_batters");
     expect(window.location.search).toBe("?pack=mlb_batters");
+  });
+
+  it("selects the current name on click, so the first letter typed replaces it", async () => {
+    render(<CompareExperience />);
+    for (const [label, name] of [["Profile A", "Alpha"], ["Profile B", "Beta"]]) {
+      const box = await screen.findByLabelText<HTMLInputElement>(label);
+      await waitFor(() => expect(box).toHaveValue(name));
+      box.setSelectionRange(0, 0);
+      fireEvent.click(box);
+      expect([box.selectionStart, box.selectionEnd]).toEqual([0, name.length]);
+    }
   });
 
   it("commits a datalist keyboard selection on Enter", async () => {

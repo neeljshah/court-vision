@@ -17,6 +17,7 @@ import {
   STALE_AFTER_MS,
 } from "@/lib/board";
 import { humanizeMatchup } from "@/lib/betdesc";
+import { tickerDay } from "@/lib/mlbTeams";
 
 function fmtProb(p: number | null | undefined): string {
   return p == null ? "--" : p.toFixed(3).replace(/^0/, "");
@@ -68,10 +69,11 @@ export function GameCard({
     ? "Decision data is unavailable. This does not establish a no-bet decision."
     : "The decision feed reports no selected bets. A rejection reason is not inferred.";
   const cap = newestCapture(slateGame?.markets);
-  const boardStale = cap !== null && Date.now() - cap.getTime() > STALE_AFTER_MS;
+  const boardStale = !isSnapshotMode && cap !== null && Date.now() - cap.getTime() > STALE_AFTER_MS;
   const tipoff = rec.tipoff ? fmtUtc(rec.tipoff) : null;
   // A Kalshi ticker carries its own team order, so it stays visible; other feed ids mean nothing to a reader.
   const feedMatchup = humanizeMatchup(rec.game_id);
+  const listedDay = tickerDay(rec.game_id);
   const boardNoDraw = drawPriceMissing(sport, slateGame?.markets);
   const recNoDraw = drawPriceMissing(sport, rec.markets);
 
@@ -93,7 +95,7 @@ export function GameCard({
           </div>
           {/* Tipoff + decoded ticker -- secondary metadata */}
           <div className="mt-0.5 font-data text-[10px] tracking-wide text-faint">
-            {tipoff ?? "start time not recorded"}
+            {tipoff ?? (listedDay ? `${listedDay}, start time not recorded` : "start time not recorded")}
             {feedMatchup && feedMatchup !== rec.game_id ? (
               <>
                 <span className="mx-1.5 text-border">&middot;</span>
@@ -171,7 +173,7 @@ export function GameCard({
                   {side === "home" ? rec.home : rec.away}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="text-s-model">{fmtProb(modelProb)}</span>
+                  <span className="text-primary">{fmtProb(modelProb)}</span>
                   {boardNoDraw ? null : (
                     <>
                       <span className="text-faint">/</span>
@@ -229,7 +231,7 @@ export function GameCard({
       {/* Best-bet chip footer: UNITS + tier, or honest NO BET. NO $.        */}
       {/* The published snapshot carries no decision feed, so it has no chip. */}
       {/* ------------------------------------------------------------------ */}
-      <div className="mt-auto flex items-center justify-between border-t border-border px-4 py-3">
+      {isSnapshotMode && !detailPublished ? null : <div className="mt-auto flex items-center justify-between border-t border-border px-4 py-3">
         {isSnapshotMode ? <span /> : chip.decision === "bet" ? (
           <span
             className="inline-flex items-center gap-1.5"
@@ -262,13 +264,15 @@ export function GameCard({
             </span>
           </span>
         )}
-        <span
-          className="font-data text-[10px] text-faint transition-colors group-hover:text-muted-foreground"
-          aria-hidden
-        >
-          {detailPublished ? "open game \u2192" : "detail not published"}
-        </span>
-      </div>
+        {detailPublished ? (
+          <span
+            className="font-data text-[10px] text-faint transition-colors group-hover:text-muted-foreground"
+            aria-hidden
+          >
+            {"open game \u2192"}
+          </span>
+        ) : null}
+      </div>}
     </>
   );
 
@@ -289,9 +293,6 @@ export function GameCard({
   return (
     <article aria-label={`${rec.away} at ${rec.home}`} className={className}>
       {content}
-      <p className="border-t border-border px-4 py-2 font-data text-[10px] text-faint">
-        Detail not published in this snapshot
-      </p>
     </article>
   );
 }

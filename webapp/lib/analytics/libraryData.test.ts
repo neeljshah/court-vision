@@ -54,6 +54,7 @@ describe("getLibraryEntries", () => {
     expect(entries.find(entry => entry.id === "state-reliability" && entry.kind === "inspector")?.integrityNotice).toContain("revision 1 values withdrawn");
     expect(sources.find(entry => entry.id === "novel_live_clock_fraction")?.integrityNotice).toContain("revision 1 values withdrawn");
     expect(sources.find(entry => entry.id === "ess_ledger")?.integrityNotice).toBe("Source integrity: under review (a stale input awaits recomposition).");
+    expect(sources.find(entry => entry.id === "novel_schedule_fatigue_tax")?.integrityNotice).toContain("(offensive rating effect withheld because the source measured scoring margin)");
     expect(sources.find(entry => entry.id === "statcast_showcase")?.integrityNotice).toBeUndefined();
     expect(entries.filter(entry => entry.kind === "paper" && entry.integrityNotice).length).toBeGreaterThan(0);
     expect(entries.find(entry => entry.id === "what-calibration-means" && entry.kind === "explainer")?.integrityNotice).toContain("revision 1 values withdrawn");

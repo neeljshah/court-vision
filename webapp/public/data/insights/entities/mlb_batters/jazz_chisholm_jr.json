@@ -5,8 +5,8 @@
   "one_liner": "Jazz Chisholm Jr. produced a .341 estimated wOBA on contact. His exit-velocity figures use 603 recorded rows, with a 104.1 mph 90th percentile.",
   "three_things": [
     ".341 estimated wOBA on contact. Exit-velocity figures use 603 recorded rows.",
-    "The top end, 104.1 mph, outpaces the 83.8 mph average by a wide margin.",
-    "He saw 2,086 pitches at a 48.9 percent zone rate."
+    "104.1 mph at the 90th percentile of exit velocity against an 83.8 mph average.",
+    "He saw 2,086 pitches; 48.9 percent of those with a classified location were in the rulebook zone."
   ],
   "context_note": "Descriptive only, from a single 2025 Statcast pull (pitches_faced_2025>=300 floor, 485 of 671 batters). Exit-velocity figures use rows with recorded exit velocity. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model: it says nothing about walks, strikeouts, or actual results. This pull carries no swing/miss or launch-angle column, so there is no whiff rate and no barrel profile here. Not park-, role-, or opponent-adjusted, and not a prediction.",
   "cited": [

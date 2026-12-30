@@ -5,8 +5,8 @@
   "one_liner": "Domantas Sabonis grabs 14 rebounds per 36 minutes and passes for 7.1 assists.",
   "three_things": [
     "14 rebounds per 36 is the highest rebounding rate among the players profiled here.",
-    "7.1 assists per 36 from a center is the other half of the anomaly.",
-    "He converts 58.7 percent from the field and even 38.1 percent from three."
+    "7.1 assists per 36 minutes.",
+    "58.7 percent from the field and 38.1 percent from three."
   ],
   "context_note": "Per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not full-career figures. The manifest is descriptive_only: no adjustment for opponent, teammates, role, or shot difficulty, and a career_min_minutes>=800 inclusion floor applies. Games and minutes measure availability, not how well those minutes were used. Comparisons are scoped to the players with insight files in this set. Rebound rate carries no lineup or scheme adjustment.",
   "cited": [

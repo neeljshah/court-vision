@@ -4,9 +4,9 @@
   "display_name": "Jayson Tatum",
   "one_liner": "Jayson Tatum averages 26.5 points and 8.6 rebounds per 36 minutes over 162 games in the sample.",
   "three_things": [
-    "A wing scorer who also rebounds: 26.5 points and 8.6 rebounds per 36 minutes.",
-    "He gets to the line and converts, hitting 82.4 percent on free throws.",
-    "Three-point efficiency is average at 35.5 percent, a volume-over-touch profile from deep."
+    "26.5 points and 8.6 rebounds per 36 minutes.",
+    "82.4 percent on free throws.",
+    "35.5 percent from three."
   ],
   "context_note": "Numbers are per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not a full career; the manifest is descriptive_only, with no adjustment for opponent, teammates, role, or shot difficulty and a career_min_minutes>=800 inclusion floor. Three-point percentage is unadjusted for shot difficulty.",
   "cited": [

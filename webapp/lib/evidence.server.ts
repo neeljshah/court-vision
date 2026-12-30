@@ -261,7 +261,7 @@ export function buildClaimPage(
 
   let md = "";
   try {
-    md = readFileSync(join(src.evidenceDir ?? EVIDENCE_DIR, `${clean}.md`), "utf-8");
+    md = readFileSync(join(src.evidenceDir ?? EVIDENCE_DIR, `${clean}.md`), "utf-8").replace(/\r\n/g, "\n");
   } catch {
     md = "";
   }

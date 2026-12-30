@@ -4,9 +4,9 @@
   "display_name": "Stephen Curry",
   "one_liner": "Stephen Curry pairs 28.9 points per 36 minutes with 40.0 percent from three and 92.7 percent from the line.",
   "three_things": [
-    "The shooting profile is the story: 40.0 percent from three and 92.7 percent at the free-throw line.",
+    "40.0 percent from three and 92.7 percent on free throws.",
     "He scores 28.9 points per 36 minutes across 187 games in the window.",
-    "Overall field-goal percentage is a comparatively modest 45.3, consistent with a high three-point diet."
+    "45.3 percent from the field overall, threes included. The atlas does not report shot locations."
   ],
   "context_note": "Numbers are per-36-minute rates over a 3-season sample (seasons_played: 3), not per-game and not a full career; the manifest is descriptive_only, with no adjustment for opponent, teammates, role, or shot difficulty and a career_min_minutes>=800 inclusion floor. Field-goal percentage is unadjusted for shot location, so a lower mark reflects shot mix, not necessarily worse touch.",
   "cited": [

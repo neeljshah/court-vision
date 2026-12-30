@@ -4,9 +4,9 @@
  "display_name": "Man City",
  "one_liner": "Man City kept a clean sheet in half of its last 10 matches (a rate of 0.5) while conceding just 0.8 goals per game.",
  "three_things": [
-  "Both ends humming: 2.0 goals scored and 0.8 conceded per game over the last 10, for a goal difference of +1.2.",
-  "Clean sheets are a season-long trait, not a hot streak (season clean-sheet rate 0.4324).",
-  "Slightly home-leaning form: 2.4 points per game over the prior 10 at home vs 1.7 over the prior 10 away, 2.2 over the last 10 overall."
+  "2.0 goals scored and 0.8 conceded per game over the last 10, for a goal difference of +1.2 per game.",
+  "The season clean-sheet rate is 0.4324.",
+  "2.4 points per game over the prior 10 at home vs 1.7 over the prior 10 away, 2.2 over the last 10 overall."
  ],
  "context_note": "Descriptive last-10 and season rates as of the corpus end, not a prediction and not a causal claim. Clean-sheet rate over 10 games is a coarse count; these figures carry no opponent, injury, or venue adjustment and revert as the window rolls.",
  "cited": [

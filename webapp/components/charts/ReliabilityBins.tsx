@@ -163,6 +163,17 @@ export function ReliabilityBins({
       >
         PREDICTED
       </text>
+      <text
+        x={9}
+        y={PAD.t + plotH / 2}
+        transform={`rotate(-90 9 ${PAD.t + plotH / 2})`}
+        textAnchor="middle"
+        fill="hsl(var(--faint))"
+        className="microlabel"
+        style={{ fontSize: 9 }}
+      >
+        OBSERVED
+      </text>
     </svg>
   );
 }

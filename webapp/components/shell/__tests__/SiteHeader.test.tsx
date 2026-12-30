@@ -8,7 +8,7 @@ vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 
 import { SiteHeader } from "../SiteHeader";
 
-const ORDER = ["Home", "Desk", "Calibration", "Research", "Evidence", "About"];
+const ORDER = ["Home", "Tracking", "Calibration", "Evidence", "Research", "Desk", "About"];
 
 beforeEach(() => {
   pathname = "/";
@@ -25,26 +25,28 @@ describe("SiteHeader", () => {
     // next/link drops the trailing slash in jsdom; the export adds it (trailingSlash: true)
     const norm = (h: string | null) => (h ?? "").replace(/\/+$/, "") || "/";
     expect(links.map((l) => norm(l.getAttribute("href")))).toEqual([
-      "/", "/desk", "/analytics/calibration", "/analytics/papers", "/evidence", "/about",
+      "/", "/tracking", "/analytics/calibration", "/evidence", "/analytics", "/desk", "/about",
     ]);
   });
 
   it.each([
-    ["/", "Home"],
+    ["/", "Home", "page"],
     ["/court-vision/games/mlb/x/", "Home"],
+    ["/desk/", "Desk", "page"],
     ["/desk/health/", "Desk"],
+    ["/analytics/compare/", "Research"],
     ["/paper-trading/", "Desk"],
     ["/analytics/state-reliability/", "Calibration"],
     ["/analytics/findings/tennis/", "Research"],
     ["/receipts/3/", "Evidence"],
     ["/evidence/retractions/", "Evidence"],
     ["/how-it-works/", "About"],
-  ])("highlights the current section for %s", (path, label) => {
+  ])("highlights the current section for %s", (path, label, state = "location") => {
     pathname = path;
     render(<SiteHeader />);
     const current = within(screen.getByRole("navigation", { name: "Main" })).getAllByRole("link")
-      .filter((l) => l.getAttribute("aria-current") === "page");
-    expect(current.map((l) => l.textContent)).toEqual([label]);
+      .filter((l) => l.hasAttribute("aria-current"));
+    expect(current.map((l) => [l.textContent, l.getAttribute("aria-current")])).toEqual([[label, state]]);
   });
 
   it("opens the mobile menu with aria-expanded and closes it on Escape, returning focus", () => {
@@ -55,7 +57,7 @@ describe("SiteHeader", () => {
     fireEvent.click(button);
     expect(button).toHaveAttribute("aria-expanded", "true");
     const menu = screen.getByRole("navigation", { name: "Main menu" });
-    expect(within(menu).getAllByRole("link").map((l) => l.textContent).slice(0, 6)).toEqual(ORDER);
+    expect(within(menu).getAllByRole("link").map((l) => l.textContent).slice(0, ORDER.length)).toEqual(ORDER);
     fireEvent.keyDown(document, { key: "Escape" });
     expect(button).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByRole("navigation", { name: "Main menu" })).toBeNull();

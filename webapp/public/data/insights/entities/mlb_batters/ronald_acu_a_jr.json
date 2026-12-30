@@ -2,11 +2,11 @@
  "slug": "ronald_acu_a_jr",
  "pack": "mlb_batters",
  "display_name": "Ronald Acuna Jr.",
- "one_liner": "Ronald Acuna Jr.'s batted balls graded to a .397 estimated wOBA on contact in 2025 -- elite quality in this pull.",
+ "one_liner": "Ronald Acuna Jr.'s batted balls averaged a .397 estimated wOBA on contact in 2025.",
  "three_things": [
   "The pull has 520 rows with recorded exit velocity over 1,766 pitches seen.",
-  "Top-end power intact: 90th-percentile exit velocity 106.1 mph.",
-  "Average exit velocity 83.4 mph; four-seam fastballs were 29.6% of his diet."
+  "90th-percentile exit velocity 106.1 mph.",
+  "Average exit velocity 83.4 mph; four-seam fastballs were 29.6% of the pitches he saw."
  ],
  "context_note": "Descriptive only, from a single 2025 Statcast pull (>=300 pitches-faced floor). He saw 1,766 pitches, and 520 rows have recorded exit velocity. The 520 rows support the exit-velocity figures. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model that ignores walks and strikeouts. No swing/miss or launch-angle column in this pull. Not park- or opponent-adjusted; not a prediction.",
  "cited": [

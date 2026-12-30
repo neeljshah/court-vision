@@ -49,7 +49,7 @@ it("retains the atlas zero without turning unknown attempts into a measured gap"
 
   for (const [left, right] of [[gobert, curry], [curry, gobert], [gobert, player("james_wiseman")]]) {
     rerender(<ComparisonResults {...props} a={left} b={right} />);
-    expect(insights).toHaveTextContent("8 measurements recorded for both profiles");
+    expect(insights).toHaveTextContent("8 measurements with published ranks for both profiles");
     expect(insights).toHaveTextContent("no attempts");
     expect(within(insights).queryByText("Corpus 3P %")).toBeNull();
     expect(within(ladder).queryByText("Corpus 3P %")).toBeNull();
@@ -68,7 +68,7 @@ it("retains the atlas zero without turning unknown attempts into a measured gap"
   }
 
   rerender(<ComparisonResults {...props} a={player("tyrese_maxey")} b={curry} />);
-  expect(insights).toHaveTextContent("9 measurements recorded for both profiles");
+  expect(insights).toHaveTextContent("9 measurements with published ranks for both profiles");
   expect(ladder).toHaveTextContent("90 among 482 published profiles");
   expect(cells()[1]).not.toHaveTextContent("Attempts unknown");
   expect(gobert.percentiles.career_fg3_pct).toBe(2);
@@ -83,7 +83,7 @@ it("identifies the player behind each team leader result without ranking the nam
   const insights = screen.getByRole("region", { name: "Largest measured differences" });
   const ladder = screen.getByRole("region", { name: "Percentile ladder" });
   const table = screen.getByRole("table");
-  expect(insights).toHaveTextContent("6 measurements recorded for both profiles");
+  expect(insights).toHaveTextContent("6 measurements with published ranks for both profiles");
   expect(insights).toHaveTextContent("most total minutes");
   expect(insights).toHaveTextContent("points, rebounds and assists per 36 minutes");
   expect(insights).toHaveTextContent("Points per game and the pace proxy cover the latest season in the sample.");
@@ -189,7 +189,7 @@ it("uses plain language when profiles do not share a measurement", () => {
     key: "nba_players", nInPack: 2, metricKeys: ["unshared"], entities: [a, b],
   };
   render(<ComparisonResults pack={pack} a={a} b={b} manifest="atlas_nba_manifest.json" surface="hard" onSurfaceChange={() => undefined} />);
-  expect(screen.getByText("These profiles have no numerical measurements in common.")).toBeInTheDocument();
+  expect(screen.getByText("No shared ranked measurements for this pair.")).toBeInTheDocument();
 });
 
 it("routes calibration cards to raw values without generic ranks or comparable sections", () => {

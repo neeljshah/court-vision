@@ -43,17 +43,25 @@ export default function HowItWorksPage() {
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
           How {PRODUCT_NAME} works
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          One pipeline turns raw game data into a single calibrated prediction per
-          market, then re-validates every stage. Markets are efficient: pregame, the model
-          trails the devigged close on MLB moneyline and soccer O/U 2.5, and the NBA sample is
-          too small to tell; in-game conditioning improves calibration against a
-          static pregame prior, not against the live market. In play, the model scored behind the
-          live Kalshi price on MLB and international soccer (measured before a join-integrity
-          repair; the MLB verdict survived two repairs, the soccer verdict has not been
-          re-established).{" "}
-          <span className="text-foreground">No dollar edge is claimed.</span>
+        <p className="mt-2 text-base leading-relaxed text-foreground">
+          One pipeline turns raw game data into one probability forecast per market, then checks
+          every stage again. No model here scored better than the closing price. No dollar edge is claimed.
         </p>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted-foreground" data-testid="results-in-words">
+          <li>
+            <b className="text-foreground">Before the game:</b> the model trails the devigged close (the last price, with
+            the bookmaker&apos;s margin removed) on MLB moneyline and soccer O/U 2.5. The NBA sample is too small to tell.
+          </li>
+          <li>
+            <b className="text-foreground">During the game:</b> the model scored behind the live Kalshi price on MLB and
+            international soccer. That was measured before a repair of how games and prices were matched: the
+            MLB verdict survived two repairs, the soccer verdict has not been re-established.
+          </li>
+          <li>
+            <b className="text-foreground">What did help:</b> using the state of the game improves calibration against my own
+            fixed pregame forecast, not against the live market.
+          </li>
+        </ul>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           The forecasting engine, its API server and its MCP server are private and are not in the public
           repository, which holds this site, the documentation, the evidence and the evaluation code.
@@ -81,10 +89,10 @@ export default function HowItWorksPage() {
           {isSnapshotMode ? "Explore the Games snapshot" : "See it on live Games"}
         </Link>
         <Link
-          href="/desk/health/"
+          href="/evidence/"
           className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background"
         >
-          Inspect Desk health
+          Read the evidence
         </Link>
       </div>
     </div>

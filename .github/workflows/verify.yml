@@ -1,0 +1,38 @@
+# verify -- recomputes the one results row of the README that the public tree allows
+# (soccer over/under 2.5, published forecasts against the closing price) on every push.
+# Green means: the recomputed scores equal the stated figures and the holdout file matches the
+# checksum on its card. It does not rebuild the forecasts, and the other rows need private data:
+# the run lists them as not recomputable.
+#
+# Packages: numpy is the only third-party import of verify_public.py (through score_vs_close.py
+# and dm_test.py); pytest runs its test file. No secrets, no data download.
+name: verify
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install NumPy and pytest
+        run: python -m pip install "numpy>=1.24" pytest
+
+      - name: Recompute the published soccer row
+        run: python -m scripts.platformkit.eval_gate.verify_public
+
+      - name: Test the check itself (a changed holdout must fail)
+        run: python -m pytest scripts/platformkit/eval_gate/test_verify_public.py -q

@@ -4,9 +4,9 @@
  "display_name": "Juan Soto",
  "one_liner": "Juan Soto saw 2,940 pitches in 2025, fifth-most among the 485 batters in this pull.",
  "three_things": [
-  "Elite contact underneath the patience: .429 estimated wOBA on contact, behind only Aaron Judge in this pull.",
-  "Hard contact on average -- 87.3 mph mean exit velocity over 738 rows with recorded exit velocity.",
-  "Four-seam fastballs were only 25.2% of what he saw, and 49.7% of pitches landed in the rulebook zone."
+  ".429 estimated wOBA on contact, second to Aaron Judge in this pull.",
+  "87.3 mph mean exit velocity over 738 rows with recorded exit velocity.",
+  "Four-seam fastballs were 25.2% of what he saw, and 49.7% of pitches with a classified location landed in the rulebook zone."
  ],
  "context_note": "Descriptive only, from a single 2025 Statcast pull (>=300 pitches-faced floor). Exit-velocity figures use the 738 rows with recorded exit velocity from 2,940 pitches seen. Estimated wOBA on contact uses rows with recorded model estimates, whose count is not reported here, and is a batted-ball model -- it says nothing about walks or strikeouts, which are the core of Soto's game. No swing/miss or launch-angle column in this pull, so no whiff or chase rate here. Not park- or opponent-adjusted; not a prediction. Ranks are among the 485 batters in this pull with at least 300 pitches faced.",
  "cited": [

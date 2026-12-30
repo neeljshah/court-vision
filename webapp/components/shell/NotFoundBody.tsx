@@ -1,4 +1,4 @@
-// components/shell/NotFoundBody.tsx -- the 404 content: links to the six sections, plus an
+// components/shell/NotFoundBody.tsx -- the 404 content: links to the site sections, plus an
 // inline script that sends retired dynamic-family URLs (lib/redirects.ts PREFIX_REDIRECTS,
 // e.g. an old /atlas/<pack>/<entity>/ link) to their new home instead of a dead end.
 import Link from "next/link";
@@ -17,13 +17,14 @@ export function NotFoundBody() {
       <p>404: not found</p>
       <h1 id="nf-title">This page is not in the record.</h1>
       <p>
-        The link is out of date or the page was retired. Nothing here is made up to fill the gap.
-        These are the six sections of the site:
+        The link is out of date, or the page was moved or retired. Search is in the header. These are
+        the sections of the site:
       </p>
       <ul>
         {SITE_NAV.map((item) => (
           <li key={item.href}>
-            <Link href={item.href} prefetch={false}>{item.label}</Link>
+            {item.static ? <a href={`${BASE_PATH}${item.href}`}>{item.label}</a> : <Link href={item.href} prefetch={false}>{item.label}</Link>}
+            <span className={s.note}>{item.note}</span>
           </li>
         ))}
       </ul>

@@ -83,6 +83,7 @@ describe("MeasurementLab sport filtering and inspection", () => {
     ] }] };
     render(<MeasurementLab data={censored} />);
     expect(screen.getByText(/TENNIS: >6\.0 \(censored\)/)).toBeInTheDocument();
+    expect(screen.queryByText(/excluded from numeric ranking/)).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Inspect TENNIS/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Data table" }));
     expect(screen.getAllByText("TENNIS").length).toBeGreaterThanOrEqual(1);

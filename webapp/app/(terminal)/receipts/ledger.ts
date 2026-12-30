@@ -16,6 +16,24 @@ export function modelMinusMarketCell(deltaCi: string): string {
   return d ? `${fmt(d.delta)} [${fmt(d.ci[0])}, ${fmt(d.ci[1])}]` : deltaCi;
 }
 
+/** Each ledger verdict in plain words, printed beside its code. */
+const VERDICT_WORDS: Record<string, string> = {
+  UNDERPOWERED: `cannot tell (under ${CELL_FLOOR} games, or an interval that includes zero)`,
+  MARKET_SHARPER_PROVISIONAL: "the market scored better (provisional)",
+  MODEL_SHARPER_PROVISIONAL: "the model had the lower error on a small sample against a price up to 10 minutes old, which is not a result against the market",
+  NO_MARKET_COMPARISON_IN_ARTIFACT: "no market price to compare with",
+};
+export function verdictWords(verdict: string, n: number | string): string {
+  return VERDICT_WORDS[underFloor(verdict, n) ? "UNDERPOWERED" : verdict] ?? verdict.replace(/_/g, " ").toLowerCase();
+}
+
+/** How many rows carry each verdict, in words, most frequent first. */
+export function verdictCounts(rows: { verdict: string; n: number | string }[]): [string, number][] {
+  const m = new Map<string, number>();
+  for (const r of rows) m.set(verdictWords(r.verdict, r.n), (m.get(verdictWords(r.verdict, r.n)) ?? 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+}
+
 /** A MODEL_SHARPER read on fewer games than the pre-registered cell floor is not a result. */
 export function underFloor(verdict: string, n: number | string): boolean {
   return verdict.startsWith("MODEL_SHARPER") && Number(n) < CELL_FLOOR;

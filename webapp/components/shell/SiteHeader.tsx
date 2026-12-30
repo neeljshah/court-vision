@@ -1,29 +1,35 @@
 "use client";
-// components/shell/SiteHeader.tsx -- the ONE site header: wordmark, the six-item nav
+// components/shell/SiteHeader.tsx -- the ONE site header: wordmark, the site nav
 // (components/shell/nav.ts), search (opens the CommandPalette; "/" also opens it),
 // Ask Scout, theme toggle. Narrow screens get a disclosure menu (aria-expanded,
 // Escape closes and returns focus). Every target is at least 44 px. ASCII only.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { SITE_NAV, sectionFor } from "./nav";
+import { SITE_NAV, normalizePath, sectionFor } from "./nav";
 import { applyTheme } from "./theme";
 import s from "./shell.module.css";
 
-function NavItems({ current, onNavigate }: { current: string | null; onNavigate?: () => void }) {
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+function NavItems({ current, pathname, onNavigate }: { current: string | null; pathname: string | null; onNavigate?: () => void }) {
   return (
     <ul className={s.navList}>
       {SITE_NAV.map((item) => (
         <li key={item.href}>
-          <Link
-            href={item.href}
-            prefetch={false}
-            className={s.navLink}
-            aria-current={current === item.href ? "page" : undefined}
-            onClick={onNavigate}
-          >
-            {item.label}
-          </Link>
+          {item.static ? (
+            <a href={`${BASE_PATH}${item.href}`} className={s.navLink} onClick={onNavigate}>{item.label}</a>
+          ) : (
+            <Link
+              href={item.href}
+              prefetch={false}
+              className={s.navLink}
+              aria-current={current === item.href ? (normalizePath(pathname) === normalizePath(item.href) ? "page" : "location") : undefined}
+              onClick={onNavigate}
+            >
+              {item.label}
+            </Link>
+          )}
         </li>
       ))}
     </ul>
@@ -82,11 +88,12 @@ export function SiteHeader() {
   return (
     <header className={s.header}>
       <div className={s.row}>
-        <Link href="/" prefetch={false} className={s.brand} aria-label="CourtVision home">
+        <Link href="/" prefetch={false} className={s.brand} aria-label="CourtVision home"
+          aria-current={normalizePath(pathname) === "/" ? "page" : undefined}>
           CourtVision
         </Link>
         <nav aria-label="Main">
-          <NavItems current={current} />
+          <NavItems current={current} pathname={pathname} />
         </nav>
         <div className={s.tools}>
           <button
@@ -115,7 +122,7 @@ export function SiteHeader() {
       </div>
       {open && (
         <nav id="site-menu" aria-label="Main menu" className={s.mobileMenu}>
-          <NavItems current={current} onNavigate={() => setOpen(false)} />
+          <NavItems current={current} pathname={pathname} onNavigate={() => setOpen(false)} />
           <ul className={s.navList}>
             <li>
               <Link href="/analytics/ask/" prefetch={false} className={s.navLink} onClick={() => setOpen(false)}>

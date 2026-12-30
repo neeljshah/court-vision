@@ -9,6 +9,7 @@ import methodology from "../../public/data/ask/methodology.json";
 import noDataHonest from "../../public/data/ask/no-data-honest.json";
 import productTour from "../../public/data/ask/product-tour.json";
 import systemHonesty from "../../public/data/ask/system-honesty.json";
+import novelStatsIndex from "../../public/data/showcase/novel_stats_index.json";
 import brierSkillScores from "../../public/data/showcase/brier_skill_scores.json";
 // @ts-expect-error -- the executable scanner is deliberately dependency-free ESM.
 import { PROHIBITED_TOKEN_RE } from "../../scripts/check-analytics-copy.mjs";
@@ -68,7 +69,7 @@ describe("loadScoutCorpus", () => {
     const cases = [
       ["Is the model tighter to the close in NBA or MLB?", dm, "2026-09-24", "ok", "[+0.0028, +0.0051]"],
       ["Which devigging method do you use?", dm, "2026-09-24", "ok", "Shin-devigged sensitivity checks separately"],
-      ["What is the difference between the in-game and pregame validation?", bss, "unknown", "ok", `${brierSkillScores.sports.mlb.n_rows.toLocaleString("en-US")} MLB rows and ${brierSkillScores.sports.soccer_intl.n_rows.toLocaleString("en-US")} soccer rows`],
+      ["What is the difference between the in-game and pregame validation?", bss, "2026-09-16", "ok", `${brierSkillScores.sports.mlb.n_rows.toLocaleString("en-US")} MLB rows and ${brierSkillScores.sports.soccer_intl.n_rows.toLocaleString("en-US")} soccer rows`],
       ["Does the model beat Pinnacle's closing line specifically?", dm, "2026-09-24", "no_data", "does not provide Pinnacle-specific closing-line value"],
       ["Can you beat Vegas?", dm, "2026-09-24", "refused", "NBA reference price capture time is unverified"],
       ["What can you show me about how good the predictions are?", forecasterArms, "2026-07-23", "ok", "not with the market"],
@@ -196,6 +197,22 @@ describe("loadScoutCorpus", () => {
     expect(profiles).toHaveLength(5);
     expect(profiles.every(profile => !profile.a.answer.includes("Published pitch-type coverage and limits:"))).toBe(true);
     expect(profiles.every(profile => !profile.a.answer.includes("1000"))).toBe(true);
+  });
+
+  it("names each card's own kind and labels its counts", () => {
+    const answer = (entity: string) => corpus.find(entry => entry.entity?.name === entity)!;
+    expect(answer("team:CIN").a.answer).toMatch(/^Public mlb pitching team profile.*top pitch type: FF, 31\.8% of pitches/);
+    expect(answer("count:3-2").a.answer).toMatch(/^Public mlb count state profile.*top pitch type: FF, 37\.0% of pitches/);
+    expect(answer("team:CIN").tags).not.toContain("pitch type");
+    expect(answer("pitch_type:SC").a.answer).toMatch(/^Public mlb pitch type profile/);
+    expect(answer("soccer_intl band .8-1").a.answer).toMatch(/^Public calibration probability band profile.*in-game observations: 256/);
+    expect(answer("mlb inning 1").a.answer).toMatch(/^Public calibration time checkpoint profile/);
+  });
+
+  it("dates the novel statistics index by its own generation stamp", () => {
+    const index = corpus.find(entry => entry.a.explore_path === "/analytics/m/novel_stats_index")!;
+    expect(index.a).toMatchObject({ as_of: novelStatsIndex.generated_at, date_kind: "snapshot" });
+    expect(index.a.answer).toContain(`Index generated ${novelStatsIndex.generated_at.split("T")[0]}.`);
   });
 
   it("retrieves soccer scoring form with its prior-match scope and exact analysis link", () => {

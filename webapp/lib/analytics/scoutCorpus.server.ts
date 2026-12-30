@@ -9,7 +9,10 @@ const root = () => join(process.cwd(), "public", "data");
 const packs = ["atlas_nba_manifest", "atlas_nba_teams_manifest", "atlas_mlb_batters_manifest", "atlas_mlb_pitch_manifest", "atlas_soccer_manifest", "atlas_tennis_manifest", "atlas_calibration_manifest"];
 function readRequired<T>(relative: string): T { const parsed: unknown = JSON.parse(readFileSync(join(root(), relative), "utf8")); if (!parsed || typeof parsed !== "object") throw new Error(`Invalid Scout source: ${relative}`); return parsed as T; }
 function sources(): ScoutSources {
-  const siteManifest = readRequired<ScoutSources["siteManifest"]>("showcase/site_manifest.json");
+  const published = readRequired<ScoutSources["siteManifest"]>("showcase/site_manifest.json");
+  // The novel statistics index was regenerated after the manifest was written: its own stamp is the true one.
+  const siteManifest = { ...published, modules: published.modules.map(record => record.id === "novel_stats_index"
+    ? { ...record, as_of: readRequired<{ generated_at: string }>("showcase/novel_stats_index.json").generated_at, date_kind: "snapshot" as const } : record) };
   const manifestById = new Map(siteManifest.modules.map(record => [record.id, record]));
   const inspectorArtifacts = analysisDestinations.flatMap(destination => destination.sourceModuleIds.map(id => { const manifest = manifestById.get(id); if (!manifest) throw new Error(`Missing Inspector source in site manifest: ${id}`); return { id, artifact: `webapp/public/data/showcase/${id}.json`, asOf: manifest.as_of, data: readRequired<unknown>(`showcase/${id}.json`) }; }));
   const papers = readdirSync(join(root(), "papers")).filter(file => file.endsWith(".json")).map(file => readRequired<ScoutSources["papers"][number]>(`papers/${file}`));

@@ -41,7 +41,7 @@ const BUDGETS = new Map([
 ]);
 const ASSET_EXTENSIONS = /\.(?:json|png|jpe?g|webp|gif|svg|avif|ico)$/i;
 // Exact retired analytics routes from lib/redirects.ts; all other routes stay required.
-const RETIRED_ROUTES = new Map([["/analytics/", "/"], ["/analytics/findings/retraction/", "/evidence/retractions/"]]);
+const RETIRED_ROUTES = new Map([["/analytics/findings/retraction/", "/evidence/retractions/"]]);
 
 function attribute(tag, name) {
   return tag.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`, "i"))?.[1] ?? null;
@@ -253,7 +253,7 @@ export function verifyExport(out, basePath = BASE_PATH) {
   if (existsSync(manifestFile)) {
     try {
       const manifest = JSON.parse(readFileSync(manifestFile, "utf8"));
-      if (![`${BASE_PATH}/games`, `${BASE_PATH}/games/`].includes(manifest.start_url)) failures.push(`manifest start_url is not base-prefixed (${safePath(manifest.start_url || "missing")})`);
+      if (manifest.start_url !== `${BASE_PATH}/`) failures.push(`manifest start_url is not base-prefixed (${safePath(manifest.start_url || "missing")})`);
       if (manifest.scope !== `${BASE_PATH}/`) failures.push(`manifest scope is not base-prefixed (${safePath(manifest.scope || "missing")})`);
     } catch { failures.push("manifest.webmanifest is invalid JSON"); }
   }

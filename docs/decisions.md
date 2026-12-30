@@ -18,7 +18,7 @@ This document records key architectural decisions, the alternatives considered, 
 
 **Why YOLOv8n:**
 - Detectron2 is not installable on Python 3.10 + PyTorch 2.1. No workaround available.
-- YOLOv8n runs at 5.7 fps on RTX 4060 — sufficient for real-time processing
+- YOLOv8n runs at 5.7 fps on RTX 4060: slower than a 30 fps broadcast, so recorded games only
 - Judged good enough for tracking at the time; detection accuracy was never measured against labels
 - `ultralytics` API is clean: `model(frame, classes=[0], conf=0.35)`
 
@@ -136,7 +136,7 @@ This document records key architectural decisions, the alternatives considered, 
 **Decision:** Use XGBoost as the primary framework across the trained model set (now grown well beyond the original 18 -- 31 prop model files plus 21+ LightGBM quantile models and hundreds of total artifacts in `data/models/`; `prop_model_stack.py` supports XGBoost, LightGBM, and CatBoost).
 
 **Why XGBoost:**
-- Tabular data with 27-52 features: XGBoost outperforms neural nets at this scale
+- Tabular data with 27-52 features: XGBoost was chosen over neural nets (a separate comparison of six architectures reached the same MAE range, [CEILING.md](CEILING.md))
 - Fast training: full model trains in <60 seconds on CPU
 - Interpretable: `feature_importances_` + SHAP values available
 - Robust to missing values (handles NaN natively)

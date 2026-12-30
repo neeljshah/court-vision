@@ -1,4 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, it } from "vitest";
 import IngameJoinIntegrityPage from "./page";
 
@@ -36,6 +38,9 @@ it("shows the regeneration before/after table and links the regeneration receipt
   expect(screen.getByText(/27,076 of the 78,986 MLB ticks, 34\.3 percent/)).toBeInTheDocument();
   expect(screen.getByText(/excluded 51,635, 65\.4 percent/)).toBeInTheDocument();
   expect(screen.getByText(/excluded 4,738, 52\.6 percent/)).toBeInTheDocument();
+  const quarantined = JSON.parse(readFileSync(join(process.cwd(), "public/data/audits/mlb-ingame-regeneration.json"), "utf8")).segmentation.per_sport.mlb.files_quarantined;
+  expect(screen.getByText(new RegExp(`It set aside ${quarantined} entire MLB files with no recorded game state\\.`))).toBeInTheDocument();
+  expect(document.body).not.toHaveTextContent("mixed-game files were dropped whole");
   expect(screen.queryByText(/a third of the MLB ticks/i)).not.toBeInTheDocument();
   expect(screen.queryByText(/widens every interval/i)).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Read the full regeneration receipt" })).toHaveAttribute("href", expect.stringContaining("/data/audits/mlb-ingame-regeneration.json"));
