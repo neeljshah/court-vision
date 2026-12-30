@@ -1,7 +1,7 @@
 # `kernel/` — the sport-blind machinery
 
 > **Status (2026-12-30): current.** The 34 files under `kernel/` were counted again on this date. Most of the folder is reserved
-> names; `config`, `testing`, `validation/proof_metrics.py` and `paths.py` hold code. Short version: [`kernel/README.md`](../../kernel/README.md).
+> names; `config`, `testing`, `validation/proof_metrics.py` and `paths.py` hold code. Short version: [short-version.md](short-version.md).
 
 `kernel/` is where the platform's sport-agnostic contract lives: the typed configuration every
 domain adapter must supply (`SportContext`), the mechanical conformance checks that validate it,

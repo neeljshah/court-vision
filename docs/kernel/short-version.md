@@ -30,12 +30,12 @@ show up in that list as a sentence.
 ## What this does not show
 
 - That one engine predicts every sport equally well. The forecasts and their results are per sport, in the
-  [evidence packet](../docs/JOB_EVIDENCE_PACKET.md).
+  [evidence packet](../JOB_EVIDENCE_PACKET.md).
 - That a feature sees no future data. The check called truncation invariance here only confirms that the event log adds up to the
   final score.
 
 ## Read next
 
-- [docs/kernel/README.md](../docs/kernel/README.md): each part in detail, and what has code today
-- [docs/kernel/module-reference.md](../docs/kernel/module-reference.md): file by file
-- [docs/domains/README.md](../docs/domains/README.md): the four sport adapters, which are private
+- [README.md](README.md): each part in detail, and what has code today
+- [module-reference.md](module-reference.md): file by file
+- [docs/domains/README.md](../domains/README.md): the four sport adapters, which are private
