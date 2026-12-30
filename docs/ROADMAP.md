@@ -1,185 +1,100 @@
-# Development Roadmap — CourtVision
+# Roadmap
 
-*Historical phase log. Last detailed update: 2026-04-15. For the forward roadmap see [the root ROADMAP.md](../ROADMAP.md).*
+*Written 2026-12-30. An order of work, not a schedule: no dates are promised. A result that ends a line of work gets published like any other.*
 
-> **Current state (2026-05-25 snapshot; superseded by 51+ commits since — see [docs/CLAUDE-state.md](CLAUDE-state.md)):** Phases 1–13.5 complete as of this snapshot. Phase G (CV game collection) has since reached 88 game videos (target 80 CLEAN met). **Gate 1 (CLV validation vs Pinnacle close) has since RUN** — 8,360 walk-forward bets at DK/FD/MGM/BetRivers; see docs/CLAUDE-state.md for the verdict. This file is the detailed phase log; for the forward roadmap see [the root ROADMAP.md](../ROADMAP.md). For the live cycle-by-cycle ship log see [CHANGELOG.md](../CHANGELOG.md) and [docs/CLAUDE-state.md](CLAUDE-state.md).
+## Where the project stands at the end of 2026
 
----
+| Program | State | The one figure to know |
+|---|---|---|
+| Forecasting against the closing price | No model here scored better than the close | MLB winner: Brier 0.2429 against the close's 0.2390, 13,992 games. It trails by 0.0039 (95% interval 0.0028 to 0.0051) |
+| Football tracking from TV footage | Runs on full recorded broadcasts | The map is on for 99.2 of 587 minutes (17%), six matches |
+| Basketball tracking on my own models | In development, no full-game result | NBA court lines: 94 of 118 readings fully on the painted lines (79.7%); my pass mark was 80% |
+| Public site and evidence | Live, a frozen export with dated snapshots | 110 saved-result scripts: 95 pass, 0 fail, 15 have no check (my run of 2026-12-30) |
 
-## World-Class Alignment (2026-04-13)
+Sources: [evidence packet](JOB_EVIDENCE_PACKET.md), [football write-up](FOOTBALL_TRACKING.md), [tracking plan by sport](https://neeljshah.github.io/court-vision/tracking/), [README](../README.md). Football and basketball checks were read by AI models or measured by code; no person has marked the pictures yet.
 
-Non-negotiable gates:
-- No official metric can rely on synthetic backtest fallback.
-- Model promotion requires calibration and drift checks.
-- API changes require contract tests and schema compatibility checks.
-- CV progress measured on fixed benchmark clips, not ad-hoc runs.
+## Next, in order
 
-Priority stack:
-1. Contract safety and schema consistency.
-2. Backtesting/calibration rigor and claim-evidence consistency.
-3. Security and runtime hardening.
-4. CV coverage quality and registry density.
-5. Commercial packaging.
+Each row says what I will build, the measurement that decides it, and the result that would make me stop.
 
----
+### Forecasting
 
-## Phase Overview
+I do not promise to beat the close. These rows are about finding out more, with enough games to tell.
 
-*Session 36 | 2026-05-25 | Tests: 2,661 pass on RunPod (~26 fail — tracking + pyarrow transients) / 1040 pass locally on core suite | Models: 85 trained artifacts across ~120 prediction modules | CV: 17 quality / 29 usable / 75 attempted (target 80 CLEAN)*
+| # | What I will build | What decides it | What would make me stop | Depends on |
+|---|---|---|---|---|
+| 1 | A larger NBA test against the close | Today's 372 games can only detect a Brier gap of about 0.0152; the gap seen is 0.0069. I add games until the test can detect 0.0069 | The interval lies wholly above zero: the NBA model trails, as MLB and soccer do, and I stop tuning this rating model. A gap below zero counts for nothing until a second, separate set of games repeats it | More seasons of NBA closing prices I may use |
+| 2 | Lineup and injury records stamped with the time I received them | Forecast error with and without them, on the same games, using only items received before the close | No drop in error: I withdraw "the market has fresher information" as my explanation for trailing on totals and tennis | A feed that records when each item arrived |
+| 3 | The 60 signal classes run again as one family, keeping every game's score | One test over all 60 together, so that a lucky one does not pass. I kept only the first verdicts, so that test cannot be run today | None passes: I close the catalog and add no further variations of rest days and recent form | The private game data |
+| 4 | The live-price comparison repeated on the files separated by game | The model's Brier score minus the live price's, by game. On 177 MLB games the model is behind by 0.0170 (95% interval 0.0083 to 0.0254) | It is behind again: I keep the in-game model only as an update of my own forecast and stop comparing new versions with the live price | The separated price files |
+| 5 | A forward paper record large enough to read | At least 30 games in a cell. In the published window (2026-10-06 to 2026-10-22) no cell reached 30 and none of 61 games judged passed the data-quality check | Games still fail that check once the recording gaps are closed: it stays a log of operations and I stop calling it a test. If a full cell shows the model behind the price, I publish that | A computer that stays on, and complete price recordings |
 
-| Phase | Name | Status | Key Deliverable |
-|---|---|---|---|
-| 1 | Data Infrastructure | ✅ Done | PostgreSQL schema, schedule context, lineup data |
-| 2 | Tracker Bug Fixes | ✅ Done | Team color re-ID, EventDetector, 431 tests |
-| 2.5 | CV Quality Upgrades | ✅ Done | Broadcast mode, OCR brightness norm, OSNet re-ID wired |
-| 3 | NBA Data Collection | ✅ Done | 622 gamelogs, 221K shots, 98.4% PBP |
-| 3.5 | Expanded Data Collection | 🟡 Partial | BBRef advanced fetched; Odds API + full injury history pending |
-| 4 | Tier 1 ML Models | ✅ Done | Win prob 0.7094 acc WF, 7 props, 5 game models, xFG v1 |
-| 4.5 | Betting + Lifecycle Models | ✅ Done | load_management, injury_risk/return, breakout, public_fade, soft_book_lag |
-| 4.6 | Feature Wiring | ✅ Done | Props 30→57 features, all models retrained |
-| 4.7 | Prediction Quality Stack | ✅ Done | Ridge meta-stack, temporal weighting, confidence-gated output |
-| 4.8 | Quantitative Betting Infra | ✅ Done | Kelly + CLV + cross-book arb + portfolio construction |
-| 4.9 | Backtesting + Validation | ✅ Done | Strategy backtester, paper trading, /backtest endpoint |
-| 5 | External Factors | ✅ Done | Injury monitor, ref tracker, line monitor |
-| G | Full Game Data Collection | ✅ Done | 88 game videos collected (target 80 CLEAN met) |
-| 6 | Full Game Processing + Rich Events | ✅ Done | Rich events aggregated, CV features wired, 266 enriched possessions |
-| 7 | Tier 2–3 ML Models | ✅ Done | xFG v2, props retrained with CV features |
-| 8 | Possession Simulator v1 | ✅ Done | 7-model chain, 10K Monte Carlo <30s |
-| 9 | Feedback Loop + NLP | ✅ Done | Nightly pipeline, auto-retrain, NLP injury models |
-| 10 | Tier 4–5 Volume Models | ✅ Done | 15 models (8 Tier4 + 7 Tier5), stubs with safe defaults |
-| 10.5 | Advanced CV Signals | ✅ Done | Coverage type, shot arc, biomechanics extractors |
-| 11 | Betting Infrastructure + Live | ✅ Done | live_models.py (M70-M75), BettingEdge, CLVTracker, ArbDetector |
-| 12 | Full Monte Carlo | ✅ Done | FoulTrouble/GarbageTime/Q4Usage wired, 7-stat distributions |
-| 13 | FastAPI Backend | ✅ Done | ~99 endpoints across 12+ routers, in-process TTL cache |
-| **13.5** | **100-game Readiness** | ✅ **Done** | Prop stack wired, isotonic calibration, dedup+crash isolation, backtest endpoint, correlation matrix, CV fatigue, STL features |
-| **Gate 1** | **CLV Validation** | ✅ **RUN** | 8,360 walk-forward bets at DK/FD/MGM/BetRivers — see docs/CLAUDE-state.md for the full verdict |
-| **14** | **80-game RunPod Run** | ⏳ **NEXT** | Stage videos to 80 CLEAN, launch pod, retrain with CV features, fit calibration, /backtest gate |
-| 15 | Analytics Dashboard | 🔲 | Next.js + D3 shot charts + 10 chart types |
-| 16 | AI Chat Interface | 🔲 | Claude API + tool use + render_chart inline |
-| 16B | Live Win Probability LSTM | 🔲 | 200+ games, LSTM hidden dim 256, WebSocket real-time |
-| 17 | Infrastructure | 🔲 | Docker, CI/CD, cloud GPU, drift monitoring |
-| 18 | Calibration + Scale | 🔲 | Full season automation, production monitoring |
+No real money is part of any row. The conditions for that are [written down separately](GO_LIVE_GATES.md), and none is claimed as met.
 
----
+### Football tracking
 
-## Current State (Phase 13.5 Complete)
+Rows 1 to 3 are in order of how much they lose today. Rows 4 and 5 check the output and do not wait for them; row 4 is the first measurement I want.
 
-### What's Built
+| # | What I will build | What decides it | What would make me stop | Depends on |
+|---|---|---|---|---|
+| 1 | A camera fit that holds on more wide shots. This is the largest loss: in sampled wide shots the map had 45 of 586 outfield player sightings (8%) | Minutes with the map on, above today's 99.2 of 587 (17%), with the added frames read against the paint like the first 90 (82 of 90 on the lines) | Two different methods in a row add minutes only by letting worse fits through: I publish 17% as the limit of this approach | Nothing; the final figure needs a match I have not used |
+| 2 | Links that keep one player across a camera cut, from shirt number and kit colour | The median unbroken stretch of a club dot, 1.2 seconds today, and the share of sampled links that are right | Fewer than 90% of the links are right: I show short paths only | Row 1, and shirt numbers that can be read |
+| 3 | A ball finder that misses less. It marked 10 of 53 visible balls on one match and 14 of 65 on another | 10 percentage points more visible balls on each of two matches, with at least 85% of drawn marks still on the ball. One retrained network already missed this mark | A second one misses it too: I keep the present finder and show nothing about who has the ball | More labelled ball pictures |
+| 4 | The distance in metres between my dot and the spot a person marks | Median and 90th percentile, on a match I have not used. Today only the drawn lines are measured: a median 0.16 m to the side of the paint, 0.30 m at a crossing | The median is over 2 metres, the margin my penalty-area check used: I stop publishing positions and keep only zones | A person to mark the points, and a new match |
+| 5 | One check that does not rest on AI readers | A person reads the same pictures the AI readers saw; I publish how often they agree | They agree on fewer than 90%: every result that rests on those readers is marked as unchecked until it is read again | A person who has not seen my answers |
 
-**CV Pipeline**
-- YOLOv8n detection → SIFT homography → Kalman+Hungarian → OSNet re-ID (512-dim) → EasyOCR → EventDetector
-- 88 game videos collected (target 80 CLEAN met)
-- See `data/` for current per-game quality breakdown
+### Basketball tracking
 
-**ML Models (85 trained artifacts)**
-- Win probability (5-way NNLS stack): 0.7094 acc / 0.193 Brier (3-fold walk-forward); 0.717 acc / 0.188 Brier (single-split)
-- Player props × 7 holdout MAE (`data/models/model_registry.json`): PTS 4.12, REB 1.84, AST 1.52, FG3M 0.91, TOV 0.76, STL 0.48, BLK 0.42
-- Game models × 5: total, spread, blowout, first-half, pace
-- xFG v1: Brier 0.226, 221K shots
-- DNP predictor: AUC 0.979
-- Tier 4–5 models: 15 specialist models (closeout, rebound, help def, momentum, foul drawing...)
-- Full model registry in `data/models/model_registry.json`
+| # | What I will build | What decides it | What would make me stop | Depends on |
+|---|---|---|---|---|
+| 1 | Court lines that hold on NBA floors | 80% of readings fully on the paint, on NBA games not used before. Last time: 94 of 118 without four special floors, 119 of 148 with them | It falls short on a second new set: I work on international and US college courts only, where the check passed (98 of 110, development games) | New NBA games |
+| 2 | A people finder with fewer extra boxes | At least 90% found with at most 2 extra boxes a frame, on games kept out of training. Last time: 1,113 of 1,190 found (93.5%), 2.12 extra | The extra boxes fall only when people are lost below 90%: I keep the present one and state its error | More labelled frames |
+| 3 | Joining the broken tracks of one person | 95% of clearly judged joins right. The last joiner got 46 of 52 | The next joiner is under 95% as well: paths stay short and I name no players | Row 2 |
+| 4 | A position check on one full NBA game | Gap in metres between mapped feet and known points across the court, and the share of the game with a map. So far only players standing on a painted line are measured: a median 0.37 metres, on development games | The map is on for too little of the game to sample the whole court: I go back to row 1 before any other game | Rows 1 to 3 |
 
-**API (~99 endpoints across 12+ routers)**
-- `api/main.py`: /health, /simulate, /simulate_game, /over_prob, /props, /edge, /win-prob, /lineup, /backtest
-- `predictions_router.py`: /predictions/props, /injury-risk, /breakout, /lineup-optimizer, /game, /today
-- `models_router.py`: /predictions/shot, /win, /player-impact
-- `analytics_router.py`: /analytics/shot-chart, /tracking, /lineup-stats
-- `dashboard_router.py`: /chat, /analytics/clv-summary, /analytics/edges/today
-- Plus `courtvision_router.py`, `execution_router.py`, `clv_router.py`, `devig_router.py`, `lines_router.py`, `live_game_router.py`, `stitch_router.py`, `_risk_router.py`
+Finding the ball (182 of 296 frames right) and reading shirt numbers (47 of 138 readable tracks right) are not good enough yet. They come after row 4.
 
-**Infrastructure**
-- Kelly + CLV + cross-book arb (betting_portfolio.py)
-- Prop backtester + paper trading (prop_backtester.py)
-- Isotonic calibration layer on prop probabilities
-- Dedup-by-hash + per-game crash isolation in run_phase_g.py
-- RunPod launch scripts (scripts/launch_single_gpu_pod.sh, watch_and_sync.sh)
+### Public site and evidence
 
----
+| # | What I will build | What decides it | What would make me stop | Depends on |
+|---|---|---|---|---|
+| 1 | More rows of the results table that a visitor can recompute. Today it is one, soccer | The public command prints the same figures as the table | The price data may not be published: the row keeps its "cannot be recomputed here" label | The terms of each price source |
+| 2 | A check for the 15 saved results that have none | Scripts with a check, out of 110, and zero failures | A result cannot be re-checked from public files: it is labelled so, or leaves the site's front pages | Nothing |
+| 3 | A five-minute read of the main pages by people who do not know the project. So far AI models did this | The reader can say what was measured and what failed | A page still fails after two rewrites: I fold it into another page | Willing readers |
 
-## Open Issues (pre-Phase 14)
+## Not planned, and why
 
-| # | Issue | Severity |
-|---|-------|---------|
-| 1 | Gate 1 (CLV validation) has since RUN — see docs/CLAUDE-state.md for the verdict | (resolved) |
-| 2 | Isotonic calibration layer — verify end-to-end wiring before live sizing | CRITICAL |
-| 3 | Underprediction bias on all 7 prop models (predict below closing line) | HIGH |
-| 4 | STL R²=0.18 — add opp_to_rate + opp_pace to player_props.py | HIGH |
-| 5 | Correlation matrix in kelly_corr not populated (assumes zero) | HIGH |
-| 6 | CV fatigue minutes — verify wired into possession_simulator | MEDIUM |
+- **Betting with real money.** No measurement here supports it.
+- **More pregame signals of the same kind.** None of the 60 classes shipped; the family test (forecasting, row 3) comes first.
+- **Live tracking.** I work from recorded matches, and the map is off for most of a broadcast.
+- **Speed and distance per player.** Gaps and jumps in the paths make them unreliable.
+- **Tennis and baseball tracking now.** Both are on the [plan by sport](https://neeljshah.github.io/court-vision/tracking/), after the football camera and the NBA court lines.
 
----
+## Done, kept for the record
 
-## Next: Phase 14 — 80-Game RunPod Run (as of the 2026-05-25 snapshot)
+This page was a phase log until 2026-12-30, last updated in detail on 2026-04-15 with a 2026-05-25 snapshot. The [last published copy](https://github.com/neeljshah/court-vision/blob/7cfcdec9d1e1b726fce635484b3b4081866232fb/docs/ROADMAP.md) has it in full, before later corrections. "Done" there meant that the code existed, not that a result held up. Everything below is private work from March to May 2026 on the earlier basketball system. **These are not current results**; those are in the [evidence packet](JOB_EVIDENCE_PACKET.md).
 
-**Gate 1 has since run** — see docs/CLAUDE-state.md for the walk-forward verdict. This section is the original pre-Gate-1 plan, kept for historical context.
-
-```bash
-bash scripts/launch_single_gpu_pod.sh <IP> <PORT>
-bash scripts/watch_and_sync.sh
-```
-
-**Phase 14 targets (80-game run):**
-- Reach 80 CLEAN games (from 29 usable at the time of this snapshot)
-- Prop model retrain with CV features → pts R² target 0.55+
-- Isotonic calibration fitted on new volume
-- /backtest gate passed for all 7 props
-
----
-
-## Completed Phases — Detail
-
-### Phase 1 — Data Infrastructure ✅ (2026-03-12)
-- PostgreSQL: 9 tables, 2 views (`database/schema.sql`)
-- schedule_context.py, lineup_data.py, nba_stats.py, db.py
-
-### Phase 2 — Tracker Bug Fixes ✅ (2026-03-17)
-- Dynamic KMeans team color, ball position fallback, frozen player eviction
-- Mean HSV replaces per-crop → 2 fps → 15 fps
-- SIFT_INTERVAL=15, SIFT_SCALE=0.5 → 44s → ~4s SIFT overhead
-
-### Phase 3 — NBA API Data ✅ (2026-03-17)
-- 622 gamelogs, 221,866 shots, 3,627 PBP games (98.4%)
-- 569 players: advanced, hustle, on/off, matchups, synergy
-- 1,225+ historical closing lines, 523 contracts, 736 BBRef players
-
-### Phase 4 — Tier 1 ML Models ✅ (2026-03-18)
-- Win prob (5-way NNLS stack): 0.7094 acc / 0.193 Brier (3-fold walk-forward); 0.717 acc / 0.188 Brier (single-split)
-- Props × 7 MAE (walk-forward, N=99,818): PTS 4.62, REB 1.90, AST 1.36, FG3M 0.89, TOV 0.89, STL 0.72, BLK 0.44
-- xFG v1: Brier 0.226, DNP: AUC 0.979, Matchup: R²=0.796
-
-### Phase 4.5–4.9 ✅ (2026-03-18 through 2026-04-07)
-- load_management, injury_risk/return, breakout, public_fade, soft_book_lag trained
-- 30→57 features wired (hustle, synergy, shot dashboard, contested%, defender dist)
-- Ridge meta-stack, Kelly + CLV + arb detection, strategy backtester
-
-### Phases 6–13.5 ✅ (2026-04-07 through 2026-04-15)
-- Full game processing pipeline wired end-to-end
-- All prediction modules scaffolded (~120 modules in src/prediction/ as of 2026-05-25)
-- Possession simulator: 7-model chain, 10K Monte Carlo <30s
-- FastAPI: 24 endpoints, in-process TTL cache
-- 100-game readiness hardening: crash isolation, calibration, correlation matrix, backtest gate
-
----
-
-## Accuracy Progression
-
-| Phase | Win Prob | Props R² (pts) | xFG Brier |
-|---|---|---|---|
-| 4 — initial training | 69.1% | 0.47 | 0.226 |
-| 14 — after 100-game retrain | ~71–73% (target) | ~0.55 (target) | ~0.200 (target) |
-| Full season (200+ games) | ~74–76% | ~0.65 | ~0.185 |
-
-## Data Volume Milestones
-
-| Games Processed | Models Unlocked |
+| Phases | What was built |
 |---|---|
-| 41 (current) | All current models |
-| 100 (Phase 14) | Calibration fitted, xFG v2 improved, props retrain |
-| 200+ (Phase 16B) | LSTM live win probability |
+| 1 to 3.5 | Database (9 tables, 2 views), schedule and lineup data, tracker fixes, NBA data: 622 game logs, 221,866 shots, 3,627 games of play-by-play (98.4%), 569 players, 1,225+ closing lines, 523 contracts, 736 Basketball-Reference players. Odds feed and full injury history stayed partial |
+| 4 to 4.9 | First models (winner, seven player stats, five game models, shot quality, availability), 30 to 57 input features, stake sizing, paper trading, backtester |
+| 5 to 7, G | Injury, referee and price monitors; 88 game videos collected against a target of 80; 266 enriched possessions; second shot model |
+| 8 to 12 | Possession simulator (seven models in a chain, 10,000 runs in under 30 s), nightly retraining, 15 smaller models, live models |
+| 13, 13.5 | API (24 endpoints in April, about 99 by May), 100-game readiness work |
+| Gate 1 | 8,360 walk-forward bets regraded at DraftKings, FanDuel, BetMGM and BetRivers closes: no edge found. A comparison with Pinnacle closes had not run |
+| 14 to 18, as planned then | 80-game cloud run (never recorded as done; the pipeline has been paused since 2026-09-17), dashboard, chat, live win-probability network, infrastructure, full-season scale |
 
----
-*Last verified: 2026-05-25*
+Figures this page used to print, relabelled:
+
+- **Winner model:** 0.7094 correct, Brier 0.193 (three-fold walk-forward), the pair the packet still carries; 0.717 and 0.188 on a single split; 69.1% correct at first training.
+- **Player stats, mean absolute error, two older sets:** registry holdout PTS 4.12, REB 1.84, AST 1.52, FG3M 0.91, TOV 0.76, STL 0.48, BLK 0.42; walk-forward on 99,818 rows PTS 4.62, REB 1.90, AST 1.36, FG3M 0.89, TOV 0.89, STL 0.72, BLK 0.44. Superseded by the [packet's holdout](JOB_EVIDENCE_PACKET.md) (PTS 4.83, 20,354 rows).
+- **Other fit scores, not re-measured:** shot quality Brier 0.226, availability AUC 0.979, matchup R2 0.796, points R2 0.47, steals R2 0.18.
+- **Targets, never results:** winner 71 to 73%, then 74 to 76%; points R2 0.55, then 0.65; shot quality Brier 0.200, then 0.185.
+- **Volume in May 2026:** 85 model files, about 120 prediction modules, 75 games attempted, 29 usable, 17 of good quality (an ingest label: no game later passed the coordinate audit). Tests: 2,661 passed and about 26 failed on the cloud machine; 1,040 passed on the laptop's core set.
+- **Speed of the earlier tracker:** 2 to 15 frames a second, court matching 44 s to about 4 s. Withdrawn as a claim; the packet reads about 7 to 11 frames a second.
+- **Issues open then:** end-to-end wiring of the calibration layer, low forecasts on all seven player stats (only points was measured later, about 0.45 low), an empty correlation matrix, the fatigue input. Current status: [known limitations](KNOWN_LIMITATIONS.md).
+
+What changed release by release: [changelog](../CHANGELOG.md).
 
 
 ---

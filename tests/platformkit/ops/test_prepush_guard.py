@@ -162,3 +162,25 @@ def test_case9_allowlisted_tree_passes_on_the_public_remote(tmp_path):
     sha = _commit(work, "kernel/validation/m.py", "z = 3\n", "kernel sample")
     p = _run(work, sha, base, url=PUBLIC_URL)
     assert p.returncode == 0, _err(p)
+
+
+def test_case11_only_the_root_roadmap_is_refused(tmp_path):
+    work, base = _setup(tmp_path)
+    ok = _commit(work, "docs/ROADMAP.md", "public roadmap\n", "public roadmap")
+    p = _run(work, ok, base)
+    assert p.returncode == 0, _err(p)
+    bad = _commit(work, "ROADMAP.md", "local plan\n", "local plan")
+    p = _run(work, bad, ok)
+    assert p.returncode != 0
+    assert "ROADMAP.md" in _err(p)
+
+
+def test_case12_the_one_public_note_under_docs_research_is_allowed(tmp_path):
+    work, base = _setup(tmp_path)
+    ok = _commit(work, "docs/research/validation-methodology.md", "note\n", "public note")
+    p = _run(work, ok, base)
+    assert p.returncode == 0, _err(p)
+    bad = _commit(work, "docs/research/other.md", "private note\n", "private note")
+    p = _run(work, bad, ok)
+    assert p.returncode != 0
+    assert "docs/research/" in _err(p)

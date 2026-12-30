@@ -58,7 +58,7 @@ def shin_devig(p_over: float, p_under: float) -> tuple[float, float]:
     return (p_over - z) / (1 - 2*z), (p_under - z) / (1 - 2*z)
 ```
 
-Implementation: [`src/prediction/betting_edge.py`](../../src/prediction/betting_edge.py)
+Implementation: `src/prediction/betting_edge.py` (private repository)
 
 ### Step 4: Compute CLV per bet
 
@@ -113,7 +113,7 @@ Reliability diagram: plot `prob_true` vs `prob_pred`. A well-calibrated model li
 
 Fix: Platt scaling or isotonic regression on holdout set.
 
-Implementation: [`src/prediction/player_props.py`](../../src/prediction/player_props.py) (CalibrationLayer)
+Implementation: `src/prediction/player_props.py` (private repository) (CalibrationLayer)
 
 ---
 
@@ -127,7 +127,7 @@ CLV testing uses historical data. The internal model validation uses walk-forwar
 3. Purge window: drop any game involving the same team within 48 hours of the test game (kills trivial autocorrelation)
 4. K-fold cross-validation is NOT used — it is a correctness bug on time-ordered data
 
-The walk-forward harness: [`src/prediction/prop_backtester.py`](../../src/prediction/prop_backtester.py)
+The walk-forward harness: `src/prediction/prop_backtester.py` (private repository)
 
 ---
 

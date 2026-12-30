@@ -29,6 +29,9 @@ ALLOWLIST_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 
 PRIVATE_PREFIXES = ("data/", "vault/", ".planning/", "docs/research/",
                     "docs/strategy/", ".claude/")
+# One document under a private prefix has long been public (it is in the public
+# repository); a commit that edits it may be pushed. Every other path there stays refused.
+PUBLIC_UNDER_PRIVATE = ("docs/research/validation-methodology.md",)
 
 SECRET_PATTERNS = [
     ("sk- api key", re.compile(r"sk-[A-Za-z0-9]{20,}")),
@@ -60,11 +63,13 @@ def _is_zero(sha):
 
 def _bad_path(path):
     for pre in PRIVATE_PREFIXES:
+        if path in PUBLIC_UNDER_PRIVATE:
+            continue
         if path == pre.rstrip("/") or path.startswith(pre):
             return "private tree " + pre
     parts = path.split("/")
     base = parts[-1]
-    if base == "ROADMAP.md":
+    if path == "ROADMAP.md":
         return "ROADMAP.md (local-only plan)"
     if "youtube_cookies" in base:
         return "cookie jar"
